@@ -1,6 +1,6 @@
 # Speaking Lab 2.0 — Production readiness checklist
 
-**Updated:** Nov 24, 2026, Slice 10. Owner: Mr. Bennett.
+**Updated:** Nov 25, 2026, L6 (interactive curriculum review and classroom readiness). Owner: Mr. Bennett.
 
 Use this before moving `dev` to `main`. `main` is the only branch that deploys to https://stevenbennett-hub.github.io/speaking-lab/.
 - **Do not merge `dev` into `main`** until every row you need says *Approved for production*.
@@ -35,6 +35,8 @@ Four separate questions for each area:
 | My Learning Checklist, Weekly Grading Checkpoint, weekly assessment overview | ✅ (216 tests; browser 27/27; print 12/12; privacy audit 60/60) | ⬜ Unit 1 tasks, proposed grading, exceptions, Spanish draft | ✅ | ⬜ |
 | Certificates, portfolio, Email to Myself (portable achievements) | ✅ (tests; browser; privacy audit 60/60) | ⬜ wording, Spanish draft, district privacy review | ✅ | ⬜ |
 | Achievement celebrations | ✅ (tests; browser) | ⬜ awaiting review | ✅ | ⬜ |
+| Interactive curriculum: Guided Learning in Today's Lesson, concept lessons (C1.2, C2.1–C2.6, C3 Unit 2, C4 Unit 3, C5 Unit 4, C6 Unit 5, C7 Unit 6), objective checks, diagrams (including the Enlarge dialog) | ✅ (unit and browser tests; production filter) | ⬜ every lesson, check and diagram draft: review packet (`docs/learn/review/`) | ⬜ after approval and the VoiceOver test | ⬜ |
+| Narration (L4 player; no recordings) | ✅ player; local-only review of unreviewed recordings | ⬜ scripts and voices (`docs/learn/narration/REVIEW_WORKFLOW.md`) | n/a (no audio) | ⬜ needs L7 approval |
 | College Public Speaking pathway | ✅ off by default | ⬜ Unit 5 college objectives, Spanish notice | n/a (not piloted) | ⬜ stays off unless authorized |
 | Development preview (separate storage) | ✅ | n/a | ✅ | n/a (never deployed to production) |
 | Accessibility (target WCAG 2.2 AA; not a formal claim) | ◐ automated and keyboard checks done | ⬜ screen-reader pass | ✅ | ⬜ |
@@ -56,6 +58,9 @@ Four separate questions for each area:
 - [ ] College enrollment notice wording confirmed (English required wording; Spanish is a draft).
 - [x] Teacher-verified badges: framework decisions approved (`docs/proposals/teacher-verified-rubric-mapping.md`).
 - [ ] Confirm the Canvas rubrics match the site rubrics, then set up Canvas Outcomes. Badges stay pending until then.
+- [ ] **Concept lessons:** the Instructor Decision Summary (short form) and, where needed, the Instructor Review Packet read and each lesson's review record completed (thirteen areas: `docs/learn/review/README.md`). Approval recorded by Mr. Bennett in each lesson file (status, English and Spanish review, rights). Open issues (`docs/learn/review/issues.json`) decided.
+- [ ] **Objective checks** (w01d2, w01d3, w01d4, w01d5, w02d1, w02d2, w03d4, w13d1, w13d4) and the **four diagrams** (English and Spanish) approved.
+- [ ] **Agenda activity types** set in the Lesson Manager where useful (optional; nothing is classified automatically).
 - [ ] Unit 1 Instructor Playbook (draft) reviewed. Video segments previewed and filled in. Review notes in `docs/playbook/UNIT1_CONTENT_REVIEW.md` accepted or declined.
 
 ## 2. Spanish language review
@@ -128,11 +133,18 @@ Four separate questions for each area:
 - [ ] Anonymous feedback collected (`docs/pilot/STUDENT_FEEDBACK.md`). Top problems fixed before a full release.
 - [ ] Typed-journal code given only to students with that permission; Canvas submission steps tried.
 
+- [ ] **Release requirement:** the manual VoiceOver test on a district MacBook, following `docs/learn/review/VOICEOVER_CHECKLIST.md` (sections A–F: Guided Learning, concept cards, narration controls, language switching, Full Lesson view, keyboard focus and zoom). Automated tests don't replace it.
+- [ ] Concept lessons (before students first see them, L5): a manual VoiceOver test on a district MacBook. Complete a whole lesson with the keyboard and VoiceOver, including a knowledge check (feedback announced), resume, and the printable version. Since L3.1, also: the assigned-reading box, a folded "Explore the Textbook", a practice card with Skip for now, a vocabulary card with "Say it" and "Cognate", and a diagram (VoiceOver reads its alt text). Since L4, also the narration player (once recordings exist): "Listen (this card)" becomes "Pause (this card)", "Playing." and "Paused." are announced, Speed is a labelled pop-up, and an unavailable recording is announced as text. Since L5, also a whole Guided Learning day in Today's Lesson: the Guided Learning / Full Lesson switch (pressed state announced), "Step N of M", the step list (current step announced), "See today's full agenda", Previous and Next step, an objective check, a concept step with its own card navigation, "Welcome back" resume and "Return to the beginning", at 200% zoom too.
+
 ## 13. GitHub deployment safeguards
 - [ ] Settings → Environments → github-pages → Deployment branches = `main` only.
 - [x] `deploy.yml` deploys only from `main` after `node --test tests/*.test.mjs` passes. It refuses `preview.json`.
 - [x] The `speaking-lab-preview` repository's `preview.yml` is yours, untouched. No second preview workflow exists in this repository.
 - [ ] All tests pass on `dev` in GitHub Actions before merging.
+
+- [x] Concept-lesson deploy safeguard (approved Nov 25, 2026): the `main` deploy builds `_site/` with `node tests/tools/learn-prod-filter.mjs site _site`. Before a release, run it locally and read its report. Confirm that every concept lesson, objective-check day and recording meant for students is approved, and that nothing unapproved remains (the step fails the deploy if it does). C8: it also prunes the Extended Learning catalog (`extended` in `data/learn/index.json`) to approved lessons and non-empty areas, and verifies the artifact's catalog independently.
+- [ ] Before each release: run the filter locally and confirm its report lists only what you expect to leave out.
+- [x] Remember: the public repository and the preview are not private storage. Drafts there must contain nothing sensitive.
 
 ## 14. Backup and rollback
 - [x] The live site before 2.0 is tagged `v1-live-2026-11-23`.

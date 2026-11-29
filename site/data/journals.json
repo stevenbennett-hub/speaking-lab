@@ -579,7 +579,7 @@
       "meeting": 7,
       "focus": {
         "en": "Speaking vs preparation outlines; using evidence",
-        "es": "Esquema para hablar y esquema de preparación; uso de evidencia"
+        "es": "Esquema de exposición y esquema de preparación; uso de evidencia"
       },
       "prompt": {
         "en": "Choose one main point. List a fact, an example or a piece of testimony that supports it. Which type of evidence is strongest for this audience, and why?",
@@ -611,7 +611,7 @@
           "ejemplos",
           "testimonio",
           "esquema de preparación",
-          "esquema para hablar"
+          "esquema de exposición"
         ]
       },
       "status": {

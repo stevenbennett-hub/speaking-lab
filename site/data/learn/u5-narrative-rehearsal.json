@@ -1,0 +1,509 @@
+{
+  "schema": 1,
+  "id": "u5-narrative-rehearsal",
+  "version": "0.1.3",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C6 original bilingual draft; proposed placement w11d5; localized instructional graphics."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+      "note": "College narrative speech time standardized at 4–6 minutes (issue I-41): c04 now states both pathways' times instead of asking college students to confirm. No other change."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c07 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text and caption. No text, objective or check changed."
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-11-27",
+      "by": "ChatGPT / Claude integration",
+      "note": "C10.9: added draft narrative-speaking illustration(s) (c01); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Rehearsing your narrative",
+    "es": "Ensayar tu narración"
+  },
+  "summary": {
+    "en": "How can keywords support a natural delivery?",
+    "es": "¿Cómo pueden las palabras clave apoyar una exposición natural?"
+  },
+  "essentialQuestion": {
+    "en": "How can keywords support a natural delivery?",
+    "es": "¿Cómo pueden las palabras clave apoyar una exposición natural?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 5,
+    "module": "narrative",
+    "topic": "narrative-rehearsal",
+    "textbook": [
+      {
+        "chapter": 11
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can make a key-word card and rehearse my story within 3–5 minutes.",
+      "es": "Puedo hacer una tarjeta de palabras clave y ensayar mi historia en 3 a 5 minutos."
+    },
+    "lang": {
+      "en": "I can tell my story from key words instead of reading sentences.",
+      "es": "Puedo contar mi historia a partir de palabras clave en lugar de leer oraciones."
+    },
+    "college": {
+      "en": "I can rehearse extemporaneously from a key-word outline and revise my delivery to fit a 4–6 minute time frame.",
+      "es": "Puedo ensayar de forma extemporánea con un esquema de palabras clave y ajustar mi forma de hablar a un tiempo de 4 a 6 minutos."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "term": {
+        "en": "Keyword",
+        "es": "Palabra clave"
+      },
+      "def": {
+        "en": "A short cue that helps recall an idea.",
+        "es": "Una pista breve que ayuda a recordar una idea."
+      }
+    },
+    {
+      "id": "term-2",
+      "term": {
+        "en": "Extemporaneous",
+        "es": "Extemporáneo"
+      },
+      "def": {
+        "en": "Prepared delivery using notes rather than a memorized script.",
+        "es": "Exposición preparada con notas en vez de un texto memorizado."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts) — Chapter 11: Delivery",
+      "author": "Kris Barton and Barbara G. Tucker, via GALILEO Open Learning Materials",
+      "publisher": "Open textbook registry",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Edition 4.2 (OpenALG Manifold) — Chapter 11: Delivery",
+      "author": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
+      "publisher": "Open textbook registry",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 11,
+      "title": {
+        "en": "Delivery",
+        "es": "Delivery (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 11,
+      "title": {
+        "en": "Delivery",
+        "es": "Delivery (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Rehearsing your narrative",
+        "es": "Ensayar tu narración"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "How can keywords support a natural delivery?",
+          "Write a few keywords for each part of your arc."
+        ],
+        "es": [
+          "¿Cómo pueden las palabras clave apoyar una exposición natural?",
+          "Escribe unas palabras clave para cada parte del arco."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u5-narrative-rehearsal/u5-narrative-rehearsal-c01-c109.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student holds a small stack of index cards and speaks while a classmate listens.",
+          "es": "Un estudiante sostiene unas tarjetas y habla mientras una compañera escucha."
+        },
+        "caption": {
+          "en": "Use keywords as reminders instead of reading an entire script.",
+          "es": "Usa palabras clave como recordatorios en vez de leer un guion completo."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "term-1",
+        "term-2"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "My cue is ___; I will pause after ___."
+          ],
+          "es": [
+            "Mi pista es ___; haré una pausa después de ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Build a cue card",
+        "es": "Prepara una tarjeta de apoyo"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Write a few keywords for each part of your arc. Include an opening cue, turning point and final lesson. A cue card is not a script: use it to recall ideas, then speak in your own words. The Story Builder can organize your plan; no full formal outline is required by the narrative assignment.",
+          "Use the assigned Story Builder activity to arrange your cues before rehearsal."
+        ],
+        "es": [
+          "Escribe unas palabras clave para cada parte del arco. Incluye una pista para el inicio, el punto de giro y la enseñanza final. Una tarjeta no es un guion: úsala para recordar ideas y habla con tus propias palabras. El Constructor de historias puede organizar tu plan; la tarea narrativa no exige un esquema formal completo.",
+          "Usa la actividad asignada del Constructor de historias para ordenar tus pistas antes de ensayar."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u5-narrative-rehearsal/concept-1.en.svg",
+          "es": "media/learn/u5-narrative-rehearsal/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Build a cue card: Full sentence; Keyword cue; I missed the bus and asked for help.; Bus → ask → plan.",
+          "es": "Prepara una tarjeta de apoyo: Oración completa; Pista breve; Perdí el autobús y pedí ayuda.; Autobús → pedir → plan."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Rehearse and revise",
+        "es": "Ensaya y revisa"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Practice the entire story aloud with an approved timer. Notice where you rush or lose the thread. Cut unnecessary details, add a transition if needed, and pause at the turning point. High school narrative speeches are 3–5 minutes; college narrative speeches are 4–6 minutes."
+        ],
+        "es": [
+          "Practica toda la historia en voz alta con un temporizador autorizado. Observa dónde te apresuras o pierdes el hilo. Elimina detalles innecesarios, añade una transición si hace falta y haz una pausa en el punto de giro. Los discursos narrativos de preparatoria duran de 3 a 5 minutos; los universitarios, de 4 a 6 minutos."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u5-narrative-rehearsal/concept-2.en.svg",
+          "es": "media/learn/u5-narrative-rehearsal/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Rehearse and revise: Practice; Time; Revise; Practice again.",
+          "es": "Ensaya y revisa: Ensaya; Cronometra; Revisa; Vuelve a ensayar."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the examples",
+        "es": "Compara los ejemplos"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "text": {
+            "en": "Card: bus / late / ask / arrive / plan.",
+            "es": "Tarjeta: autobús / tarde / pedir ayuda / llegar / planificar."
+          },
+          "why": {
+            "en": "Brief cues support natural speaking.",
+            "es": "Las pistas breves apoyan una exposición natural."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "text": {
+            "en": "Card: every sentence of the speech in tiny type.",
+            "es": "Tarjeta: cada oración del discurso en letra diminuta."
+          },
+          "why": {
+            "en": "Reading a script limits flexible delivery.",
+            "es": "Leer un guion limita la flexibilidad al exponer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "What is the best way to revise after a rushed rehearsal?",
+          "es": "¿Cuál es la mejor revisión después de un ensayo apresurado?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Speak faster throughout the story.",
+              "es": "Hablar más rápido durante toda la historia."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Speed can reduce comprehension.",
+              "es": "La rapidez puede reducir la comprensión."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Remove less important details and practice the key moments again.",
+              "es": "Eliminar detalles menos importantes y volver a practicar los momentos clave."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Keep the meaning while improving pace.",
+              "es": "Conserva el significado y mejora el ritmo."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Read a complete script to avoid pausing.",
+              "es": "Leer un guion completo para evitar pausas."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A script is not the assigned delivery method.",
+              "es": "Un guion no es el método de exposición asignado."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Keep the meaning while improving pace.",
+          "es": "Conserva el significado y mejora el ritmo."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it with a partner",
+        "es": "Pruébalo con un compañero"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Practice a 30-second segment using only keywords. Ask a partner where a pause would help.",
+        "es": "Practica un segmento de 30 segundos usando solo palabras clave. Pregunta a un compañero dónde ayudaría una pausa."
+      },
+      "frames": {
+        "en": [
+          "My cue is ___; I will pause after ___."
+        ],
+        "es": [
+          "Mi pista es ___; haré una pausa después de ___."
+        ]
+      },
+      "image": {
+        "src": "media/learn/u5-narrative-rehearsal/scene-story-practice.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student in a dark sweatshirt practices telling a story to classmates.",
+          "es": "Un estudiante con sudadera oscura practica cómo contar una historia ante sus compañeros."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+        "license": "original",
+        "layout": "inline",
+        "width": 1672,
+        "height": 941,
+        "caption": {
+          "en": "Try one pause and one purposeful gesture as you practice. Sitting or standing are both fine.",
+          "es": "Prueba una pausa y un gesto con propósito mientras practicas. Puedes hacerlo sentado o de pie."
+        }
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze your choices",
+        "es": "Universidad: analiza tus decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "path": "col",
+      "body": {
+        "en": [
+          "Evaluate how pacing, a deliberate pause and emphasis support the theme. Rehearse from cues and compare two versions, using the confirmed college time requirement."
+        ],
+        "es": [
+          "Evalúa cómo el ritmo, una pausa deliberada y el énfasis apoyan el tema. Ensaya con pistas y compara dos versiones usando el tiempo universitario confirmado."
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Keep the meaning while improving pace.",
+          "The card and timed speaking practice work together."
+        ],
+        "es": [
+          "Conserva el significado y mejora el ritmo.",
+          "La tarjeta y el ensayo oral cronometrado funcionan juntos."
+        ]
+      }
+    }
+  ]
+}

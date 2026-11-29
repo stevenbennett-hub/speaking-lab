@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "package": "C9.1 corrected bilingual infographics (Unit 1)",
+  "date": "2026-11-26",
+  "by": "Claude (directed by Mr. Bennett, Nov 26, 2026)",
+  "note": "C9.1 visual integration: a corrected bilingual infographic (English and Spanish files, AI-assisted, fictional people) on {cards}, replacing a held C9 asset that never reached the site, with a short alt text, the full text version and a caption. Draft: human Spanish review and VoiceOver review outstanding. No lesson text, objective, check or narration changed.",
+  "held": [
+    {
+      "lesson": "u1-transactional-communication",
+      "card": "c01",
+      "replaces_held_asset": "02-the-speaking-lab-communication-process.webp",
+      "reason": "Held by Mr. Bennett (Nov 26, 2026): repeats the accurate c04 model diagram without new instruction."
+    }
+  ],
+  "placements": [
+    {
+      "lesson": "u1-keyword-rehearsal",
+      "card": "c03",
+      "replaces_held_asset": "04-keyword-rehearsal-in-the-speaking-lab.webp",
+      "kind": "diagram",
+      "src": {
+        "en": "media/learn/u1-keyword-rehearsal/c91-02-keyword-rehearsal.en.svg",
+        "es": "media/learn/u1-keyword-rehearsal/c91-02-keyword-rehearsal.es.svg"
+      },
+      "assets": {
+        "en": "unit-1-corrected/02-keyword-rehearsal.en.svg",
+        "es": "unit-1-corrected/02-keyword-rehearsal.es.svg"
+      },
+      "alt": {
+        "en": "Infographic: Rehearse from keywords. Use brief cues to recall ideas, not a script to read word for word.",
+        "es": "Infografía: Ensaya con palabras clave. Usa recordatorios breves para recordar ideas, no un guion para leer palabra por palabra."
+      },
+      "text": {
+        "en": "Use brief cues to recall ideas, not a script to read word for word. Opening: Choose a cue for your opening and central idea. Main points: Keep a few keywords, transitions and any needed source-credit cues. Practice aloud: Try a comfortable posture, sitting or standing. Look toward listeners when comfortable and appropriate. Revise the cues: Keep the message and evidence accurate; honor approved accommodations. Example cues: guitar  •  first lesson  •  patience  •  keep practicing",
+        "es": "Usa recordatorios breves para recordar ideas, no un guion para leer palabra por palabra. Inicio: Elige un recordatorio para el inicio y la idea central. Puntos principales: Conserva palabras clave, transiciones y los datos necesarios de las fuentes. Ensaya en voz alta: Adopta una postura cómoda, sentado o de pie. Mira hacia el público cuando sea cómodo y apropiado. Revisa las notas: Mantén exactos el mensaje y las pruebas; respeta las adaptaciones autorizadas. Ejemplo: guitarra  •  primera lección  •  paciencia  •  seguir practicando"
+      },
+      "caption": {
+        "en": "Read the graphic as an example; the lesson text remains authoritative.",
+        "es": "Lee el gráfico como un ejemplo; el texto de la lección sigue siendo la referencia principal."
+      },
+      "credit": "Original bilingual infographic composed by ChatGPT for The Speaking Lab; AI-assisted illustration, fictional people and settings where depicted.",
+      "license": "original"
+    },
+    {
+      "lesson": "u1-speech-anxiety",
+      "card": "c03",
+      "replaces_held_asset": "05-speech-anxiety-what-you-may-feel.webp",
+      "kind": "diagram",
+      "src": {
+        "en": "media/learn/u1-speech-anxiety/c91-03-speech-anxiety.en.svg",
+        "es": "media/learn/u1-speech-anxiety/c91-03-speech-anxiety.es.svg"
+      },
+      "assets": {
+        "en": "unit-1-corrected/03-speech-anxiety.en.svg",
+        "es": "unit-1-corrected/03-speech-anxiety.es.svg"
+      },
+      "alt": {
+        "en": "Infographic: Notice nerves without judging. People experience speaking anxiety differently. Nervousness does not define your ability.",
+        "es": "Infografía: Observa los nervios sin juzgar. Cada persona vive la ansiedad al hablar de manera diferente. Los nervios no definen tu capacidad."
+      },
+      "text": {
+        "en": "People experience speaking anxiety differently. Nervousness does not define your ability. Possible signs: A faster heartbeat, a shaky voice or worried thoughts may occur. Prepare: Practice a brief opening or rehearse aloud. Pause and focus: Breathe comfortably and focus on one idea you want listeners to understand. Ask for support: If anxiety makes participation difficult, talk privately with your teacher. You do not have to share personal feelings publicly. No strategy guarantees that nerves disappear.",
+        "es": "Cada persona vive la ansiedad al hablar de manera diferente. Los nervios no definen tu capacidad. Posibles señales: Pueden aparecer latidos rápidos, voz temblorosa o pensamientos de preocupación. Prepárate: Practica un inicio breve o ensaya en voz alta. Haz una pausa y enfócate: Respira con comodidad y céntrate en una idea que quieras transmitir. Pide apoyo: Si la ansiedad dificulta tu participación, habla en privado con tu profesor. No tienes que compartir sentimientos personales en público. Ninguna estrategia garantiza que los nervios desaparezcan."
+      },
+      "caption": {
+        "en": "Read the graphic as an example; the lesson text remains authoritative.",
+        "es": "Lee el gráfico como un ejemplo; el texto de la lección sigue siendo la referencia principal."
+      },
+      "credit": "Original bilingual infographic composed by ChatGPT for The Speaking Lab; AI-assisted illustration, fictional people and settings where depicted.",
+      "license": "original"
+    },
+    {
+      "lesson": "u1-delivery-fundamentals",
+      "card": "c04",
+      "replaces_held_asset": "07-the-speaking-lab-strong-delivery.webp",
+      "kind": "diagram",
+      "src": {
+        "en": "media/learn/u1-delivery-fundamentals/c91-04-strong-delivery.en.svg",
+        "es": "media/learn/u1-delivery-fundamentals/c91-04-strong-delivery.es.svg"
+      },
+      "assets": {
+        "en": "unit-1-corrected/04-strong-delivery.en.svg",
+        "es": "unit-1-corrected/04-strong-delivery.es.svg"
+      },
+      "alt": {
+        "en": "Infographic: Delivery that supports meaning. Choose communication strategies that make your message easier to follow.",
+        "es": "Infografía: Una exposición que facilita la comprensión. Elige estrategias de comunicación que ayuden al público a seguir tu mensaje."
+      },
+      "text": {
+        "en": "Choose communication strategies that make your message easier to follow. Voice: Use an audible volume and a comfortable pace. Pause and vary emphasis; do not strain. Gestures: Use purposeful movement when it supports your ideas. Posture: Choose a stable, comfortable position; sitting or standing can work. Audience connection: Look toward listeners when comfortable and appropriate. Respect cultural differences and approved accommodations. Eye contact and posture alone do not prove attention, confidence or respect.",
+        "es": "Elige estrategias de comunicación que ayuden al público a seguir tu mensaje. Voz: Usa un volumen audible y un ritmo cómodo. Haz pausas y varía el énfasis sin forzar la voz. Gestos: Usa movimientos intencionales cuando apoyen tus ideas. Postura: Elige una posición estable y cómoda; puedes estar sentado o de pie. Conexión con el público: Mira hacia el público cuando sea cómodo y apropiado. Respeta las diferencias culturales y las adaptaciones autorizadas. El contacto visual y la postura por sí solos no demuestran atención, confianza ni respeto."
+      },
+      "caption": {
+        "en": "Read the graphic as an example; the lesson text remains authoritative.",
+        "es": "Lee el gráfico como un ejemplo; el texto de la lección sigue siendo la referencia principal."
+      },
+      "credit": "Original bilingual infographic composed by ChatGPT for The Speaking Lab; AI-assisted illustration, fictional people and settings where depicted.",
+      "license": "original"
+    },
+    {
+      "lesson": "u1-communication-barriers",
+      "card": "c03",
+      "replaces_held_asset": "08-noise-and-communication-barriers.webp",
+      "kind": "comparison",
+      "src": {
+        "en": "media/learn/u1-communication-barriers/c91-05-communication-barriers.en.svg",
+        "es": "media/learn/u1-communication-barriers/c91-05-communication-barriers.es.svg"
+      },
+      "assets": {
+        "en": "unit-1-corrected/05-communication-barriers.en.svg",
+        "es": "unit-1-corrected/05-communication-barriers.es.svg"
+      },
+      "alt": {
+        "en": "Infographic: Noise is more than sound. A communication barrier can affect either participant.",
+        "es": "Infografía: El ruido es más que sonido. Una barrera de comunicación puede afectar a cualquiera de los interlocutores."
+      },
+      "text": {
+        "en": "A communication barrier can affect either participant. Physical noise: A nearby side conversation makes the message harder to hear. Semantic noise: “Put it over there” is unclear without a reference point. Internal distraction: Worry or divided attention can interfere with understanding. Protect attention: Use district computers for the current task. Close computers during speeches. Put earbuds away during speeches and discussions. Follow approved accommodations. Students surrender phones during security screening when entering school. Phones are returned at the end of the day. Ask a clarifying question.",
+        "es": "Una barrera de comunicación puede afectar a cualquiera de los interlocutores. Ruido físico: Una conversación cercana dificulta oír el mensaje. Ruido semántico: «Ponlo allí» no es claro sin un punto de referencia. Distracción interna: La preocupación o la atención dividida pueden interferir en la comprensión. Protege la atención: Usa las computadoras del distrito para la tarea actual. Ciérralas durante las exposiciones. Guarda los audífonos durante exposiciones y conversaciones en clase. Respeta las adaptaciones autorizadas. Los estudiantes entregan sus teléfonos celulares durante el proceso de revisión de seguridad al ingresar a la escuela. Se les devuelven al finalizar la jornada escolar. Haz una pregunta aclaratoria."
+      },
+      "caption": {
+        "en": "Read the graphic as an example; the lesson text remains authoritative.",
+        "es": "Lee el gráfico como un ejemplo; el texto de la lección sigue siendo la referencia principal."
+      },
+      "credit": "Original bilingual infographic composed by ChatGPT for The Speaking Lab; AI-assisted illustration, fictional people and settings where depicted.",
+      "license": "original"
+    },
+    {
+      "lesson": "u1-transactional-communication",
+      "card": "c05",
+      "replaces_held_asset": "09-feedback-in-action-classroom-loop.webp",
+      "kind": "diagram",
+      "src": {
+        "en": "media/learn/u1-transactional-communication/c91-06-feedback-in-action.en.svg",
+        "es": "media/learn/u1-transactional-communication/c91-06-feedback-in-action.es.svg"
+      },
+      "assets": {
+        "en": "unit-1-corrected/06-feedback-in-action.en.svg",
+        "es": "unit-1-corrected/06-feedback-in-action.es.svg"
+      },
+      "alt": {
+        "en": "Infographic: Feedback in one classroom exchange. An example of clarification—not the complete transactional model.",
+        "es": "Infografía: Retroalimentación en un intercambio en clase. Un ejemplo de aclaración, no el modelo transaccional completo."
+      },
+      "text": {
+        "en": "An example of clarification—not the complete transactional model. A shares an instruction: “Open the outline.” B asks a question: “The speaking outline?” A clarifies: “Yes, the outline you will use while speaking.” Both keep interpreting: Words, expressions and gestures can be sent and received throughout the exchange. Feedback offers clues. Check meaning instead of assuming understanding.",
+        "es": "Un ejemplo de aclaración, no el modelo transaccional completo. A comparte una instrucción: «Abre el esquema».  B hace una pregunta: «¿El esquema de exposición?».  A aclara: «Sí, el esquema que usarás mientras hablas».  Ambas personas siguen interpretando: Las palabras, expresiones y gestos pueden enviarse y recibirse durante todo el intercambio. La retroalimentación ofrece pistas. Comprueba el significado en vez de suponer que se entendió."
+      },
+      "caption": {
+        "en": "Read the graphic as an example; the lesson text remains authoritative.",
+        "es": "Lee el gráfico como un ejemplo; el texto de la lección sigue siendo la referencia principal."
+      },
+      "credit": "Original bilingual infographic composed by ChatGPT for The Speaking Lab; AI-assisted illustration, fictional people and settings where depicted.",
+      "license": "original"
+    }
+  ]
+}

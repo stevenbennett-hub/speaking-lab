@@ -1,0 +1,552 @@
+{
+  "schema": 1,
+  "id": "u2-thesis-organization",
+  "version": "0.1.1",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C3 original bilingual draft, with localized instructional diagrams and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.6 artwork package (instructor-requested)",
+      "note": "C10.6 cinematic opening photograph on c01 (fictional people and settings; any printed or on-screen text is illustrative only), with bilingual alt text and caption. No lesson text, objective, check, journal or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Thesis and Speech Organization",
+    "es": "Tesis y organización del discurso"
+  },
+  "summary": {
+    "en": "Once you have researched your Heritage Month person, decide what the audience should take away.",
+    "es": "Después de investigar a la persona del Mes de la Herencia, decide qué debe recordar el público."
+  },
+  "essentialQuestion": {
+    "en": "How can a thesis guide the audience through a speech?",
+    "es": "¿Cómo puede una tesis orientar al público durante un discurso?"
+  },
+  "minutes": {
+    "hs": 9,
+    "col": 12
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 2,
+    "module": "research",
+    "topic": "thesis-organization",
+    "textbook": [
+      {
+        "chapter": 6
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can write a thesis that previews three main points and choose an organizational pattern.",
+      "es": "Puedo escribir una tesis que anticipe tres puntos principales y elegir un patrón de organización."
+    },
+    "lang": {
+      "en": "I can use the words thesis, main point, chronological and topical correctly.",
+      "es": "Puedo usar correctamente las palabras tesis, punto principal, cronológico y temático."
+    },
+    "college": {
+      "en": "I can compare organizational patterns and justify a choice.",
+      "es": "Puedo comparar patrones de organización y justificar una elección."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "thesis",
+      "term": {
+        "en": "thesis",
+        "es": "tesis"
+      },
+      "pronounce": {
+        "en": "THEE-sis"
+      },
+      "cognate": true,
+      "def": {
+        "en": "A complete statement of the central idea.",
+        "es": "Una declaración completa de la idea central."
+      }
+    },
+    {
+      "id": "main-point",
+      "term": {
+        "en": "main point",
+        "es": "punto principal"
+      },
+      "pronounce": {
+        "en": "MAYN POYNT"
+      },
+      "def": {
+        "en": "A major idea that develops the thesis.",
+        "es": "Una idea central que desarrolla la tesis."
+      }
+    },
+    {
+      "id": "chronological",
+      "term": {
+        "en": "chronological",
+        "es": "cronológico"
+      },
+      "pronounce": {
+        "en": "kron-uh-LOJ-i-kul"
+      },
+      "cognate": true,
+      "def": {
+        "en": "Organized by time or sequence.",
+        "es": "Organizado por tiempo o secuencia."
+      }
+    },
+    {
+      "id": "topical",
+      "term": {
+        "en": "topical",
+        "es": "temático"
+      },
+      "pronounce": {
+        "en": "TOP-i-kul"
+      },
+      "def": {
+        "en": "Organized by categories or aspects of a subject.",
+        "es": "Organizado por categorías o aspectos de un tema."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original examples and diagrams; aligned with existing pacing. No legacy text or imagery reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 6: Organizing and Outlining Your Speech",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/06:_Organizing_and_Outlining_Your_Speech",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 6: Organizing and Outlining Your Speech",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/676312be-93fa-4b49-b7d1-08280319fc26",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 6,
+      "title": {
+        "en": "Organizing and Outlining Your Speech",
+        "es": "Organizing and Outlining Your Speech (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/06:_Organizing_and_Outlining_Your_Speech",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 6,
+      "title": {
+        "en": "Organizing and Outlining Your Speech",
+        "es": "Organizing and Outlining Your Speech (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/676312be-93fa-4b49-b7d1-08280319fc26",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Thesis and Speech Organization",
+        "es": "Tesis y organización del discurso"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Once you have researched your Heritage Month person, decide what the audience should take away. A **thesis** states the central idea, while the main points develop it. For this assignment, preview three main points that you can support. A clear pattern makes the message easier to follow."
+        ],
+        "es": [
+          "Después de investigar a la persona del Mes de la Herencia, decide qué debe recordar el público. Una **tesis** expresa la idea central; los puntos principales la desarrollan. Para esta tarea, anticipa tres puntos principales que puedas respaldar. Un patrón claro facilita seguir el mensaje."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u2-thesis-organization/u2-thesis-organization-c01-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "Hands arrange color-coded index cards into one central idea with grouped supporting points on a desk.",
+          "es": "Unas manos organizan tarjetas de colores en una idea central con grupos de puntos de apoyo sobre un escritorio."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration of organizing a thesis and main points with color-coded note cards.",
+          "es": "Ilustración de la organización de una tesis y puntos principales con tarjetas de colores."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "thesis",
+        "main-point",
+        "chronological",
+        "topical"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "My central idea is ___. My three points are ___."
+          ],
+          "es": [
+            "Mi idea central es ___. Mis tres puntos son ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "A thesis connects the points",
+        "es": "Una tesis conecta los puntos"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A specific purpose tells you what you want listeners to gain; a thesis tells listeners the idea you will develop. A useful informative thesis is a clear declarative sentence, not a question or broad label. Preview the three points in the order you will actually present them."
+        ],
+        "es": [
+          "Un propósito específico indica qué quieres que aprenda el público; una tesis comunica la idea que desarrollarás. Una tesis informativa útil es una oración declarativa clara, no una pregunta o etiqueta amplia. Anticipa los tres puntos en el orden en que los presentarás."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-thesis-organization/concept-1.en.svg",
+          "es": "media/learn/u2-thesis-organization/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Thesis: a contribution develops: Origins — How it began; Work — What the person did; Impact — What changed.",
+          "es": "Tesis: desarrollo de una contribución: Orígenes — Cómo comenzó; Trabajo — Qué hizo la persona; Impacto — Qué cambió."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Choose a logical pattern",
+        "es": "Elige un patrón lógico"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Chronological organization follows events or stages. Topical organization separates a subject into distinct aspects. Spatial order follows physical location; cause-effect explores relationships between events. Choose the pattern that fits your purpose and evidence. In a short informative speech, do not force a pattern that your research cannot support."
+        ],
+        "es": [
+          "La organización cronológica sigue acontecimientos o etapas. La temática divide el asunto en aspectos distintos. El orden espacial sigue ubicaciones físicas; causa y efecto explora relaciones entre acontecimientos. Elige el patrón que se ajuste al propósito y a la evidencia. No fuerces un patrón que la investigación no pueda respaldar."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-thesis-organization/concept-2.en.svg",
+          "es": "media/learn/u2-thesis-organization/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Three possible patterns: Chronological — Beginning → development → later results; Topical — Education • work • community; Cause and effect — Conditions → documented effects.",
+          "es": "Tres patrones posibles: Cronológico — Inicio → desarrollo → resultados; Temático — Educación • trabajo • comunidad; Causa y efecto — Condiciones → efectos documentados."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Focused thesis",
+            "es": "Tesis delimitada"
+          },
+          "text": {
+            "en": "Fictional example: A neighborhood reading program began with volunteers, developed through school partnerships, and widened access to books.",
+            "es": "Ejemplo ficticio: Un programa de lectura del vecindario comenzó con voluntarios, se desarrolló mediante alianzas escolares y amplió el acceso a los libros."
+          },
+          "why": {
+            "en": "This central idea previews origins, work and impact. In your actual speech, support each part with verified evidence.",
+            "es": "Esta idea central anticipa orígenes, trabajo e impacto. En tu discurso real, respalda cada parte con evidencia verificada."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Topic only",
+            "es": "Solo tema"
+          },
+          "text": {
+            "en": "My speech is about a person.",
+            "es": "Mi discurso trata de una persona."
+          },
+          "why": {
+            "en": "It names a topic without communicating a central idea.",
+            "es": "Nombra un tema sin comunicar una idea central."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Your research explains how a project began, developed and changed over time. Which pattern fits best?",
+          "es": "Tu investigación explica cómo un proyecto comenzó, se desarrolló y cambió con el tiempo. ¿Qué patrón encaja mejor?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Topical, because every speech must use categories.",
+              "es": "Temático, porque todo discurso debe usar categorías."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Topical can work, but time is central here.",
+              "es": "El temático puede funcionar, pero aquí el tiempo es central."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Chronological, because the sequence is meaningful.",
+              "es": "Cronológico, porque la secuencia tiene sentido."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Correct: the audience follows the development in time.",
+              "es": "Correcto: el público sigue el desarrollo en el tiempo."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Spatial, because every event happened somewhere.",
+              "es": "Espacial, porque todo acontecimiento ocurrió en algún lugar."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Location is not the organizing relationship here.",
+              "es": "La ubicación no es la relación organizadora aquí."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Use a clear thesis. Preview the three supported points.",
+          "es": "Usa una tesis clara. Anticipa los tres puntos respaldados."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "State a draft thesis and three planned points for your speech. Ask a partner to repeat the order back. Revise if the points overlap or do not develop the thesis.",
+        "es": "Expresa una tesis provisional y tres puntos previstos para tu discurso. Pide a tu pareja de trabajo que repita el orden. Revisa si los puntos se superponen o no desarrollan la tesis."
+      },
+      "frames": {
+        "en": [
+          "My central idea is ___. My three points are ___."
+        ],
+        "es": [
+          "Mi idea central es ___. Mis tres puntos son ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas. Ask for clarification if needed."
+        ],
+        "es": [
+          "Usa tus propias ideas. Pide aclaraciones si las necesitas."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Compare two possible structures for the same researched topic. A chronological speech can reveal development; a topical one may better compare contributions. Explain how the pattern changes what the audience notices. Separate evidence of cause from a mere sequence of events."
+        ],
+        "es": [
+          "Compara dos estructuras posibles para el mismo tema investigado. Un discurso cronológico puede revelar el desarrollo; uno temático puede comparar mejor las contribuciones. Explica cómo cambia el patrón lo que nota el público. Separa evidencia de causalidad de una mera secuencia de acontecimientos."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "lab",
+      "heading": {
+        "en": "Apply your learning",
+        "es": "Aplica lo aprendido"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "links": [
+        {
+          "lab": "obuild",
+          "why": {
+            "en": "Apply these ideas using the existing course activity.",
+            "es": "Aplica estas ideas usando la actividad existente del curso."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Use a clear thesis.",
+          "Preview the three supported points.",
+          "Choose a logical pattern."
+        ],
+        "es": [
+          "Usa una tesis clara.",
+          "Anticipa los tres puntos respaldados.",
+          "Elige un patrón lógico."
+        ]
+      }
+    }
+  ]
+}

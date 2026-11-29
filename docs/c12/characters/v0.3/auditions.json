@@ -1,0 +1,57 @@
+{
+  "status": "text only; not authorized for recording",
+  "lines": {
+    "jordan": {
+      "en": [
+        "I thought I had it figured out. Turns out I missed the most important part.",
+        "Okay, that makes sense. What if we try it one more time?",
+        "Wait, you mean that pause was on purpose?"
+      ],
+      "es": [
+        "Creí que ya lo tenía claro. Resulta que me perdí lo más importante.",
+        "Ah, tiene sentido. ¿Y si lo intentamos una vez más?",
+        "Espera, ¿quieres decir que esa pausa fue a propósito?"
+      ]
+    },
+    "maya": {
+      "en": [
+        "I practiced the introduction, but I still felt nervous when it was my turn.",
+        "What did you notice when I stopped talking?",
+        "Exactly. Sometimes a good question makes all the difference."
+      ],
+      "es": [
+        "Ensayé la introducción, pero todavía sentí nervios cuando me tocó hablar.",
+        "¿Qué notaste cuando dejé de hablar?",
+        "Exacto. A veces una buena pregunta hace toda la diferencia."
+      ]
+    },
+    "imani": {
+      "en": [
+        "Before we start, let’s make sure everyone gets a chance to contribute.",
+        "I rushed that part. Could you tell me where I lost you?",
+        "That helps. I’ll try it again with a little more space between ideas."
+      ],
+      "es": [
+        "Antes de empezar, asegurémonos de que todos tengan la oportunidad de participar.",
+        "Me apresuré en esa parte. ¿Me dices en qué momento dejaste de entenderme?",
+        "Eso ayuda. Lo intentaré de nuevo con un poco más de espacio entre las ideas."
+      ]
+    },
+    "mateo": {
+      "en": [
+        "I tried following the directions, but I ended up with something completely different.",
+        "Can you show me that step again? I think I missed something.",
+        "Oh, now I get it. Let me explain it back to you."
+      ],
+      "es": [
+        "Intenté seguir las instrucciones, pero terminé con algo completamente distinto.",
+        "¿Me muestras ese paso otra vez? Creo que me perdí algo.",
+        "Ah, ya entendí. Déjame explicártelo con mis propias palabras."
+      ]
+    }
+  },
+  "raw_text_characters": {
+    "en": 737,
+    "es": 762
+  }
+}

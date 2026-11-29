@@ -1,0 +1,440 @@
+{
+  "schema": 1,
+  "id": "u1-respectful-audience",
+  "version": "0.1.4",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-28",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "Original bilingual classroom communication lesson; proposed placement for teacher review."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "Align technology expectations and takeaways with instructor policy; preserve card IDs and draft status."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-25",
+      "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+      "note": "Spanish terminology (docs/learn/TERMINOLOGY.md T-1, T-4, T-6): \"profesor\" (c07); \"orador\" in the language objective and the \"distraction\" definition; \"compañero(s) de clase\" where the text means classmates (c01, c05, c06). Partner-work wording and \"quien habla\" in c06 feedback and c09 kept. No English change."
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
+    },
+    {
+      "version": "0.1.4",
+      "date": "2026-11-28",
+      "by": "Claude (directed by Mr. Bennett, Nov 28, 2026, Module 1 acceptance finding 002)",
+      "note": "c03: removed the opening sentence about surrendering phones at security screening (English and Spanish), which is a school procedure rather than lesson content. The rest of the card is unchanged. The c03 narration (EN/ES) no longer matches and is listed for re-recording."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Respectful Classroom Communication",
+    "es": "Comunicación respetuosa en el aula"
+  },
+  "summary": {
+    "en": "Help every speaker feel heard through attentive, considerate audience behavior.",
+    "es": "Ayuda a que cada persona se sienta escuchada mediante una conducta atenta y respetuosa."
+  },
+  "essentialQuestion": {
+    "en": "How can an audience help a speaker succeed?",
+    "es": "¿Cómo puede el público ayudar a que una persona tenga éxito al hablar?"
+  },
+  "minutes": {
+    "hs": 7,
+    "col": 9
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 1,
+    "module": "communication",
+    "topic": "respectful-audience",
+    "textbook": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can choose respectful audience behaviors and explain why they help speakers.",
+      "es": "Puedo elegir conductas respetuosas del público y explicar por qué ayudan a quienes hablan."
+    },
+    "lang": {
+      "en": "I can explain a respectful behavior using “I can help the speaker by ___.”",
+      "es": "Puedo explicar una conducta respetuosa con «Puedo ayudar al orador al ___»."
+    },
+    "college": {
+      "en": "I can distinguish attentive participation from assumptions about another person’s behavior.",
+      "es": "Puedo distinguir la participación atenta de las suposiciones sobre la conducta de otra persona."
+    }
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "The Speaking Lab classroom expectations and original instructional writing",
+      "author": "ChatGPT; classroom expectations supplied by instructor",
+      "license": "original",
+      "use": "written",
+      "notes": "Aligned to docs/CLASSROOM_TECHNOLOGY_POLICY.md and site/data/playbook/classroom.json. No textbook or legacy expression reproduced. Spanish remains draft."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "audience",
+      "term": {
+        "en": "audience",
+        "es": "público"
+      },
+      "pronounce": {
+        "en": "AW-dee-uhns"
+      },
+      "def": {
+        "en": "The people receiving a message.",
+        "es": "Las personas que reciben un mensaje."
+      }
+    },
+    {
+      "id": "respect",
+      "term": {
+        "en": "respect",
+        "es": "respeto"
+      },
+      "pronounce": {
+        "en": "ri-SPEKT"
+      },
+      "cognate": true,
+      "def": {
+        "en": "Treating others with consideration and dignity.",
+        "es": "Tratar a otras personas con consideración y dignidad."
+      }
+    },
+    {
+      "id": "distraction",
+      "term": {
+        "en": "distraction",
+        "es": "distracción"
+      },
+      "pronounce": {
+        "en": "di-STRAK-shun"
+      },
+      "cognate": true,
+      "def": {
+        "en": "Something that draws attention away from the speaker or message.",
+        "es": "Algo que desvía la atención del orador o del mensaje."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Everyone deserves to be heard",
+        "es": "Todos merecen ser escuchados"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "Speaking in front of others takes effort. **Respect is something we practice**, whether we are speaking or listening. Your choices as an audience member can help classmates focus and feel comfortable sharing their ideas."
+        ],
+        "es": [
+          "Hablar frente a otras personas requiere esfuerzo. **El respeto se practica**, tanto al hablar como al escuchar. Tus decisiones como parte del público pueden ayudar a tus compañeros de clase a concentrarse y sentirse cómodos al compartir sus ideas."
+        ]
+      },
+      "image": {
+        "src": "media/learn/u1-respectful-audience/scene-attentive-classroom.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student presents while classmates listen.",
+          "es": "Un estudiante expone mientras sus compañeros escuchan."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "audience",
+        "respect",
+        "distraction"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "I can show respect by ___."
+          ],
+          "es": [
+            "Puedo mostrar respeto al ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Get ready to listen",
+        "es": "Prepárate para escuchar"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "Use your district computer only for today’s learning tasks. Earbuds and headphones stay put away all class unless an approved accommodation requires them or the teacher permits an instructional activity. Permission never covers unrelated media or music.",
+          "**During speeches,** close your laptop and put away earbuds unless an approved accommodation requires their use. During classroom discussions, earbuds also stay away unless an accommodation requires them. If presenting, dispose of gum before speaking."
+        ],
+        "es": [
+          "Usa la computadora del distrito solo para las tareas de aprendizaje de hoy. Los audífonos deben permanecer guardados durante toda la clase, salvo por una adaptación autorizada o con permiso del profesor para una actividad educativa. El permiso no incluye música ni contenidos ajenos a la tarea.",
+          "**Durante las presentaciones,** cierra la computadora y guarda los audífonos, salvo cuando una adaptación autorizada requiera su uso. Durante las discusiones en clase, guarda también los audífonos salvo por una adaptación autorizada. Si vas a presentar, tira el chicle antes de hablar."
+        ]
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Protect the speaking space",
+        "es": "Cuida el espacio para hablar"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "Stay seated during a speech unless you have an approved accommodation or an urgent need. Save unrelated questions until the speaker finishes. Avoid side conversations, mocking expressions and deliberate distractions. **Support the person even if you disagree with the message.**"
+        ],
+        "es": [
+          "Permanece en tu asiento durante un discurso, salvo que tengas una adaptación autorizada o una necesidad urgente. Espera a que termine la presentación para hacer preguntas sobre otros temas. Evita conversaciones paralelas, gestos de burla y distracciones intencionales. **Apoya a la persona aunque no estés de acuerdo con su mensaje.**"
+        ]
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Choose a respectful response",
+        "es": "Elige una respuesta respetuosa"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Respectful choice",
+            "es": "Decisión respetuosa"
+          },
+          "text": {
+            "en": "In a fictional classroom, a speaker loses their place. A listener waits quietly and lets them continue.",
+            "es": "En un aula imaginaria, una persona pierde el hilo de su discurso. Alguien del público espera en silencio y deja que continúe."
+          },
+          "why": {
+            "en": "The listener gives the speaker time without adding pressure.",
+            "es": "La persona que escucha le da tiempo sin aumentar la presión."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Distracting choice",
+            "es": "Decisión que distrae"
+          },
+          "text": {
+            "en": "A listener starts a side conversation while a classmate is presenting.",
+            "es": "Alguien del público inicia una conversación mientras un compañero de clase está presentando."
+          },
+          "why": {
+            "en": "The conversation competes with the speech for attention.",
+            "es": "La conversación compite con el discurso por la atención del público."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "A classmate is giving a speech and you have a question about a different assignment. What is the best ordinary response?",
+          "es": "Un compañero de clase está dando un discurso y tienes una pregunta sobre otra tarea. ¿Cuál es la mejor respuesta en circunstancias normales?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Ask a nearby student right away.",
+              "es": "Preguntarle de inmediato a alguien que esté cerca."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "That could distract the speaker and listeners.",
+              "es": "Eso podría distraer a quien habla y al público."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Wait until the speech ends, unless the need is urgent.",
+              "es": "Esperar a que termine el discurso, salvo que sea urgente."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. This protects the speaking space.",
+              "es": "Sí. Así cuidas el espacio para hablar."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Open your laptop and search while the speaker talks.",
+              "es": "Abrir tu computadora y buscar mientras habla tu compañero de clase."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Keep your attention on the presentation unless an accommodation applies.",
+              "es": "Mantén la atención en la presentación, salvo que corresponda una adaptación."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Unrelated questions can usually wait; urgent needs and approved accommodations are exceptions.",
+          "es": "Las preguntas sobre otros temas normalmente pueden esperar; las necesidades urgentes y las adaptaciones autorizadas son excepciones."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Practice a supportive response",
+        "es": "Practica una respuesta de apoyo"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "When your teacher permits partner talk, take turns introducing yourselves using one complete sentence. Listen without interrupting, then repeat one detail your partner chose to share.",
+        "es": "Cuando tu profesor permita conversar en parejas, túrnense para presentarse con una oración completa. Escucha sin interrumpir y luego repite un detalle que tu compañero haya decidido compartir."
+      },
+      "frames": {
+        "en": [
+          "I am ___.",
+          "I heard you say ___."
+        ],
+        "es": [
+          "Soy ___.",
+          "Te escuché decir ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Choose a detail you are comfortable sharing. You may skip or use an approved alternative."
+        ],
+        "es": [
+          "Elige un detalle que te sientas cómodo compartiendo. Puedes omitir la actividad o usar una alternativa autorizada."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "Respect is not one posture",
+        "es": "El respeto no tiene una sola postura"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "path": "col",
+      "body": {
+        "en": [
+          "**Attention is not always visible in the same way.** A listener may look away, move, use assistive technology or need another accommodation while still listening carefully. Evaluate the communication itself rather than assuming someone’s intent from their posture or eye contact."
+        ],
+        "es": [
+          "**La atención no siempre se manifiesta de la misma manera.** Una persona puede mirar hacia otro lado, moverse, usar tecnología de apoyo o necesitar otra adaptación y aun así escuchar con atención. Evalúa la comunicación en lugar de suponer la intención de alguien por su postura o contacto visual."
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Take these habits with you",
+        "es": "Lleva contigo estos hábitos"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "During speeches, close laptops and put away earbuds unless an approved accommodation requires them.",
+          "Protect the speaker’s time and space.",
+          "Respect every speaker; urgent needs and approved accommodations are honored."
+        ],
+        "es": [
+          "Durante las presentaciones, cierra la computadora y guarda los audífonos salvo cuando una adaptación autorizada requiera su uso.",
+          "Cuida el tiempo y el espacio de quien habla.",
+          "Respeta a todas las personas que presentan; se atienden las necesidades urgentes y las adaptaciones autorizadas."
+        ]
+      }
+    }
+  ],
+  "apply": [
+    {
+      "lab": "audlab",
+      "why": {
+        "en": "Practice identifying respectful audience choices.",
+        "es": "Practica cómo identificar decisiones respetuosas del público."
+      }
+    }
+  ]
+}

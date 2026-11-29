@@ -14,6 +14,32 @@
   const isObj = x => !!x && typeof x === "object" && !Array.isArray(x);
   const dayKeys = () => { const k = []; for (let w = 1; w <= 16; w++) for (let d = 1; d <= 5; d++) k.push(`w${String(w).padStart(2, "0")}d${d}`); return k; };
   const TYPES = ["closure", "noJournal", "journal", "extend"];
+  /** Optional activity types for agenda items (L6). Set only by the teacher in the Lesson Manager, never inferred.
+      lessons.json days[k].agendaTypes = one entry per agenda item of that planned day (its own agenda, or the single
+      pacing-guide item when it has none): a type id, or null when not specified. Labels and descriptions: EN + ES (draft). */
+  const AGENDA_TYPES = [
+    { id: "individual", label: { en: "Independent learning", es: "Aprendizaje individual" }, expect: { en: "You work through new material on your own, at your own pace.", es: "Trabajas con material nuevo por tu cuenta, a tu propio ritmo." } },
+    { id: "partner", label: { en: "Partner discussion", es: "Conversación en pareja" }, expect: { en: "You talk with one classmate. Listen, then share your thinking.", es: "Conversas con un compañero. Escucha y luego comparte lo que piensas." } },
+    { id: "group", label: { en: "Group activity", es: "Actividad en grupo" }, expect: { en: "You work with a small group. Everyone contributes and listens.", es: "Trabajas con un grupo pequeño. Todos aportan y escuchan." } },
+    { id: "teacher", label: { en: "Teacher-led instruction", es: "Instrucción dirigida por el profesor" }, expect: { en: "Your teacher explains or models. Listen, take notes and ask questions.", es: "Tu profesor explica o modela. Escucha, toma notas y haz preguntas." } },
+    { id: "speaking", label: { en: "Speaking practice", es: "Práctica oral" }, expect: { en: "You practice speaking in a low-stakes way. It is practice, not a graded speech.", es: "Practicas hablar sin presión. Es práctica, no un discurso calificado." } },
+    { id: "presentation", label: { en: "Formal presentations", es: "Presentaciones formales" }, expect: { en: "Speeches are given to the class. Speakers present; the audience listens respectfully.", es: "Se presentan discursos a la clase. Quienes presentan hablan; el público escucha con respeto." } },
+    { id: "research", label: { en: "Research and writing", es: "Investigación y redacción" }, expect: { en: "You find, read and evaluate sources, and write.", es: "Buscas, lees y evalúas fuentes, y escribes." } },
+    { id: "preparation", label: { en: "Independent preparation", es: "Preparación individual" }, expect: { en: "You prepare your own work, such as an outline or rehearsal.", es: "Preparas tu propio trabajo, como un esquema o un ensayo." } },
+    { id: "reflection", label: { en: "Reflection", es: "Reflexión" }, expect: { en: "You look back at what you learned and how it went.", es: "Repasas lo que aprendiste y cómo te fue." } }
+  ];
+  const AGENDA_TYPE_IDS = AGENDA_TYPES.map(t => t.id);
+  /** C8 (authorized short-week protection, docs/learn/review/SCHEDULING_PROTECTION_PROPOSAL.md): three kinds of planned
+      work. Set by Mr. Bennett only; the Schedule Health report suggests a kind from the wording but never applies it. */
+  const WORK_KINDS = [
+    { id: "flexible", label: { en: "Flexible instructional content", es: "Contenido de instrucción flexible" } },
+    { id: "essential", label: { en: "Essential activity or checkpoint", es: "Actividad esencial o punto de control" } },
+    { id: "performance", label: { en: "Protected performance (speech day)", es: "Presentación protegida (día de discursos)" } }
+  ];
+  const WORK_KIND_IDS = WORK_KINDS.map(t => t.id);
+  const GROUP_KEYS = ["fall odd", "fall even", "spring odd", "spring even"];
+  /** How many agenda items a planned day has: its own agenda, or the one pacing-guide item. */
+  const agendaCount = ls => isObj(ls) && isObj(ls.agenda) && Array.isArray(ls.agenda.en) && ls.agenda.en.length ? ls.agenda.en.length : 1;
   const clone = x => JSON.parse(JSON.stringify(x));
 
   /** Teacher-friendly override kinds, mapped onto the existing override types (no new scheduling system). */
@@ -85,7 +111,27 @@
             for (const f of ["name", "expect", "written", "oral", "portfolio"]) if (r[f] !== undefined) { if (!isObj(r[f])) err("lessons", k, `research ${f} must have English and Spanish text`); else both(r[f], "lessons", k, `research ${f}`, false); }
           }
         }
+        if (ls.agendaTypes !== undefined) {
+          if (!Array.isArray(ls.agendaTypes)) err("lessons", k, "agenda activity types must be a list (one per agenda item; null = not specified)");
+          else {
+            ls.agendaTypes.forEach((t, i) => { if (t !== null && !AGENDA_TYPE_IDS.includes(t)) err("lessons", k, `agenda item ${i + 1}: unknown activity type "${t}" (use ${AGENDA_TYPE_IDS.join(", ")} or leave it unspecified)`); });
+            if (ls.agendaTypes.length > agendaCount(ls)) warn("lessons", k, `agenda activity types: ${ls.agendaTypes.length} types for ${agendaCount(ls)} agenda item(s); the extra types are ignored. Check them in the Lesson Manager.`);
+          }
+        }
         if (ls.status) for (const l of ["en", "es"]) if (ls.status[l] && !["draft", "approved"].includes(ls.status[l])) err("lessons", k, `status.${l} must be draft or approved`);
+        // C8 (authorized short-week protection): the kind of planned work, set only by Mr. Bennett (never inferred), and an
+        // optional recovery class per semester and group for an essential day that folds. Lesson keys, never dates.
+        if (ls.kind !== undefined && !WORK_KIND_IDS.includes(ls.kind)) err("lessons", k, `kind must be one of ${WORK_KIND_IDS.join(", ")}`);
+        if (ls.ifFolded !== undefined) {
+          if (!isObj(ls.ifFolded) || !Object.keys(ls.ifFolded).length) err("lessons", k, "short-week recovery must name a semester and group and a planned day ({ \"fall odd\": \"w05d4\" })");
+          else for (const [g, to] of Object.entries(ls.ifFolded)) {
+            if (!GROUP_KEYS.includes(g)) err("lessons", k, `short-week recovery: "${g}" must be one of ${GROUP_KEYS.join(", ")}`);
+            if (typeof to !== "string" || !/^w(0[1-9]|1[0-6])d[1-5]$/.test(to) || !L.days[to]) err("lessons", k, `short-week recovery for ${g}: "${to}" is not a planned day`);
+            else if (to === k) err("lessons", k, `short-week recovery for ${g} must be another planned day`);
+            else if (L.days[to].kind === "performance") err("lessons", k, `short-week recovery for ${g}: ${to} is a protected performance (speech day)`);
+          }
+          if (ls.kind !== "essential") warn("lessons", k, "short-week recovery is meant for essential activities and checkpoints; set the kind to essential");
+        }
       }
     }
     // journals.json
@@ -206,5 +252,5 @@
   const LESSON_TEXT = ["title", "learn", "col", "lang", "success", "agenda", "exit"], JOURNAL_TEXT = ["title", "focus", "prompt", "expect", "alt", "share", "frames", "vocab"];
   const statusOf = (lessons, k) => (lessons.days[k] && lessons.days[k].status) || lessons.status || { en: "draft", es: "draft" };
 
-  root.SLManage = { reviewAfterEdit, LESSON_TEXT, JOURNAL_TEXT, realAt, EDITABLE, FILE, KINDS, TYPES, validate, conflicts, isPast, addOverride, removeOverride, changed, importFile, backup, duplicateLesson, statusOf, dayKeys, realDate };
+  root.SLManage = { AGENDA_TYPES, WORK_KINDS, WORK_KIND_IDS, GROUP_KEYS, agendaCount, reviewAfterEdit, LESSON_TEXT, JOURNAL_TEXT, realAt, EDITABLE, FILE, KINDS, TYPES, validate, conflicts, isPast, addOverride, removeOverride, changed, importFile, backup, duplicateLesson, statusOf, dayKeys, realDate };
 })(typeof window !== "undefined" ? window : globalThis);

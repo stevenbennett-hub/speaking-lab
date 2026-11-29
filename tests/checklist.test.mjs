@@ -186,5 +186,8 @@ test("accessibility: labels, pressed state, text with every icon, keyboard focus
   assert.match(ck, /\$\{ICO\[k\]\}\$\{h\(proposed \? L\("Proposed graded", "Calificación propuesta"\) : T\(K\)\)\}/, "graded is a word, not only a color");
   assert.match(ck, /const again = root\.document\.getElementById\(id\); if \(again\) again\.focus\(\);/);
   assert.match(read("../site/css/app.css"), /\.ck-kind\.ck-graded \{[^}]*text-transform: uppercase/);
-  assert.match(read("../site/js/student.js"), /\$\{window\.SLChecklist && SLChecklist\.panel \? SLChecklist\.panel\(\) : ""\}\n      <div class="sl2-panel">\$\{viewToday\(u\)\}<\/div>/, "on Today's Lesson, not a new navigation tab");
+  // Updated (L6): still on Today's Lesson, not a new navigation tab. When Guided Learning shows today's lesson, its
+  // compact task summary (the same tasks, SLChecklist.lessonSummary(day, { guided: true })) stands in for the panel.
+  assert.match(read("../site/js/student.js"), /\$\{window\.SLChecklist && SLChecklist\.panel && !guidedLesson \? SLChecklist\.panel\(\) : ""\}\n      <div class="sl2-panel">\$\{body\}<\/div>/, "on Today's Lesson, not a new navigation tab");
+  assert.match(read("../site/js/student.js"), /const body = viewToday\(u\), guidedLesson = !!\(window\.SLGuided && SLGuided\.mode\(\) === "guided" && body\.includes\('id="gl-root"'\)\);/);
 });

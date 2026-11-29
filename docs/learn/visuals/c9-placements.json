@@ -1,0 +1,373 @@
+{
+  "$comment": "C9 (Nov 25, 2026, directed by Mr. Bennett): placements of ChatGPT's generated scenes (fictional people; AI-generated). Applied by tests/tools/visual-place.py (idempotent): copies the optimized WebP from the handoff folder into site/media/learn/<lesson>/, sets the card's image (kind illustration, ai true, layout, size, pixel size, bilingual alt and caption) and records a change note. Future packages add rows here; no renderer change is needed. Held assets are listed under held with the reason.",
+  "schema": 1,
+  "package": "C9 (speaking-lab-C9-visual-handoff-updated.zip)",
+  "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+  "placements": [
+    {
+      "asset": "unit-1/01-nervous-student-finds-her-voice.webp",
+      "lesson": "u1-speech-anxiety",
+      "card": "c01",
+      "file": "media/learn/u1-speech-anxiety/scene-nervous-student.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "A student pauses with note cards before speaking.",
+        "es": "Una estudiante hace una pausa con sus tarjetas antes de hablar."
+      },
+      "why": "Opening scenario: a relatable moment before speaking (text-free)."
+    },
+    {
+      "asset": "unit-1/03-attentive-classroom.webp",
+      "lesson": "u1-respectful-audience",
+      "card": "c01",
+      "file": "media/learn/u1-respectful-audience/scene-attentive-classroom.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "A student presents while classmates listen.",
+        "es": "Un estudiante expone mientras sus compañeros escuchan."
+      },
+      "why": "Audience norms opening: classmates listening to a speaker."
+    },
+    {
+      "asset": "unit-1/06-confident-classroom-presentation.webp",
+      "lesson": "u1-delivery-fundamentals",
+      "card": "c01",
+      "file": "media/learn/u1-delivery-fundamentals/scene-classroom-presentation.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "Classmates listen to a student presenting at a podium.",
+        "es": "Los compañeros escuchan a una estudiante que presenta desde un atril."
+      },
+      "why": "Delivery opening: posture, voice and gesture in a real classroom moment."
+    },
+    {
+      "asset": "unit-2/01-audience-analysis.webp",
+      "lesson": "u2-audience-analysis",
+      "card": "c01",
+      "file": "media/learn/u2-audience-analysis/scene-audience-analysis.webp",
+      "layout": "inline",
+      "size": "small",
+      "alt": {
+        "en": "Student addresses two classmates.",
+        "es": "Un estudiante se dirige a dos compañeros."
+      },
+      "why": "A speaker adapting to listeners. Small contextual crop (551 × 270): kept at its own size.",
+      "superseded": {
+        "by": "C10.6",
+        "date": "2026-11-26",
+        "archive": "docs/learn/visuals/archive/media/learn/u2-audience-analysis/scene-audience-analysis.webp",
+        "now": "media/learn/u2-audience-analysis/u2-audience-analysis-c01-hero.webp"
+      }
+    },
+    {
+      "asset": "unit-2/03-listening-peer-feedback.webp",
+      "lesson": "u2-listening-peer-feedback",
+      "card": "c01",
+      "file": "media/learn/u2-listening-peer-feedback/scene-listening-peer-feedback.webp",
+      "layout": "inline",
+      "size": "small",
+      "alt": {
+        "en": "Two students discuss a written draft.",
+        "es": "Dos estudiantes comentan un borrador."
+      },
+      "why": "Two classmates discussing a draft: feedback in action. Small contextual crop (551 × 270): kept at its own size.",
+      "superseded": {
+        "by": "C10.6",
+        "date": "2026-11-26",
+        "archive": "docs/learn/visuals/archive/media/learn/u2-listening-peer-feedback/scene-listening-peer-feedback.webp",
+        "now": "media/learn/u2-listening-peer-feedback/u2-listening-peer-feedback-c01-hero.webp"
+      }
+    },
+    {
+      "asset": "unit-2/04-topic-and-purpose.webp",
+      "lesson": "u2-topic-and-purpose",
+      "card": "c01",
+      "file": "media/learn/u2-topic-and-purpose/scene-topic-and-purpose.webp",
+      "layout": "inline",
+      "size": "small",
+      "alt": {
+        "en": "A student considers ideas near a wall of sticky notes.",
+        "es": "Un estudiante considera ideas cerca de una pared con notas adhesivas."
+      },
+      "why": "Thinking through ideas before choosing a topic. Small contextual crop (551 × 270): kept at its own size.",
+      "superseded": {
+        "by": "C10.6",
+        "date": "2026-11-26",
+        "archive": "docs/learn/visuals/archive/media/learn/u2-topic-and-purpose/scene-topic-and-purpose.webp",
+        "now": "media/learn/u2-topic-and-purpose/u2-heritage-month-topic-selection-c01-hero.webp"
+      }
+    },
+    {
+      "asset": "unit-2/05-gale-search-strategies.webp",
+      "lesson": "u2-gale-search-strategies",
+      "card": "c01",
+      "file": "media/learn/u2-gale-search-strategies/scene-gale-search-strategies.webp",
+      "layout": "inline",
+      "size": "small",
+      "alt": {
+        "en": "A student reads a laptop screen.",
+        "es": "Una estudiante lee la pantalla de una computadora portátil."
+      },
+      "why": "Focused research at a laptop (not the actual Gale interface). Small contextual crop (551 × 270): kept at its own size.",
+      "superseded": {
+        "by": "C10.6",
+        "date": "2026-11-26",
+        "archive": "docs/learn/visuals/archive/media/learn/u2-gale-search-strategies/scene-gale-search-strategies.webp",
+        "now": "media/learn/u2-gale-search-strategies/u2-database-research-c01-hero.webp"
+      }
+    },
+    {
+      "asset": "unit-2/06-credible-sources.webp",
+      "lesson": "u2-credible-sources",
+      "card": "c01",
+      "file": "media/learn/u2-credible-sources/scene-credible-sources.webp",
+      "layout": "inline",
+      "size": "small",
+      "alt": {
+        "en": "A student reads a book in the library.",
+        "es": "Un estudiante lee un libro en la biblioteca."
+      },
+      "why": "Reading a source closely. Small contextual crop (551 × 270): kept at its own size.",
+      "superseded": {
+        "by": "C10.6",
+        "date": "2026-11-26",
+        "archive": "docs/learn/visuals/archive/media/learn/u2-credible-sources/scene-credible-sources.webp",
+        "now": "media/learn/u2-credible-sources/u2-credible-sources-c01-hero.webp"
+      }
+    },
+    {
+      "asset": "unit-2/07-reading-research-notes.webp",
+      "lesson": "u2-reading-research-notes",
+      "card": "c01",
+      "file": "media/learn/u2-reading-research-notes/scene-reading-research-notes.webp",
+      "layout": "inline",
+      "size": "small",
+      "alt": {
+        "en": "A student writes in a notebook.",
+        "es": "Una estudiante escribe en un cuaderno."
+      },
+      "why": "Taking notes while reading. Small contextual crop (551 × 270): kept at its own size.",
+      "superseded": {
+        "by": "C10.6",
+        "date": "2026-11-26",
+        "archive": "docs/learn/visuals/archive/media/learn/u2-reading-research-notes/scene-reading-research-notes.webp",
+        "now": "media/learn/u2-reading-research-notes/u2-active-reading-c01-hero.webp"
+      }
+    },
+    {
+      "asset": "unit-2/08-oral-citations.webp",
+      "lesson": "u2-oral-citations",
+      "card": "c01",
+      "file": "media/learn/u2-oral-citations/scene-oral-citations.webp",
+      "layout": "inline",
+      "size": "small",
+      "alt": {
+        "en": "A student practices speaking with a note card.",
+        "es": "Una estudiante practica una exposición con una tarjeta."
+      },
+      "why": "Speaking from a note card: citing aloud. Small contextual crop (551 × 270): kept at its own size.",
+      "superseded": {
+        "by": "C10.6",
+        "date": "2026-11-26",
+        "archive": "docs/learn/visuals/archive/media/learn/u2-oral-citations/scene-oral-citations.webp",
+        "now": "media/learn/u2-oral-citations/u2-oral-citations-c01-hero.webp"
+      }
+    },
+    {
+      "asset": "unit-2/09-speech-outlines.webp",
+      "lesson": "u2-speech-outlines",
+      "card": "c01",
+      "file": "media/learn/u2-speech-outlines/scene-speech-outlines.webp",
+      "layout": "inline",
+      "size": "small",
+      "alt": {
+        "en": "A student organizes index cards on a table.",
+        "es": "Un estudiante organiza tarjetas sobre una mesa."
+      },
+      "why": "Arranging cards: organizing an outline. Small contextual crop (551 × 270): kept at its own size.",
+      "superseded": {
+        "by": "C10.6",
+        "date": "2026-11-26",
+        "archive": "docs/learn/visuals/archive/media/learn/u2-speech-outlines/scene-speech-outlines.webp",
+        "now": "media/learn/u2-speech-outlines/u2-speaking-outline-c01-hero.webp"
+      }
+    },
+    {
+      "asset": "unit-2/10-supporting-evidence.webp",
+      "lesson": "u2-supporting-evidence",
+      "card": "c01",
+      "file": "media/learn/u2-supporting-evidence/scene-supporting-evidence.webp",
+      "layout": "inline",
+      "size": "small",
+      "alt": {
+        "en": "A student explains an idea to a peer.",
+        "es": "Un estudiante explica una idea a una compañera."
+      },
+      "why": "Explaining an idea to a classmate with support. Small contextual crop (551 × 270): kept at its own size.",
+      "superseded": {
+        "by": "C10.6",
+        "date": "2026-11-26",
+        "archive": "docs/learn/visuals/archive/media/learn/u2-supporting-evidence/scene-supporting-evidence.webp",
+        "now": "media/learn/u2-supporting-evidence/u2-supporting-evidence-c01-hero.webp"
+      }
+    },
+    {
+      "asset": "unit-4/new-artwork/repotting-a-plant.webp",
+      "lesson": "u4-plan-process",
+      "card": "c01",
+      "file": "media/learn/u4-plan-process/scene-repotting-a-plant.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "A student shows a potted plant with tools and supplies arranged on the demonstration table.",
+        "es": "Una estudiante muestra una planta en maceta con herramientas y materiales organizados en la mesa de demostración."
+      },
+      "why": "Opening scenario: materials, sequence and a visible outcome."
+    },
+    {
+      "asset": "unit-4/new-artwork/measuring-and-mixing.webp",
+      "lesson": "u4-concrete-directions",
+      "card": "c01",
+      "file": "media/learn/u4-concrete-directions/scene-measuring-and-mixing.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "A student pours liquid from a measuring cup into a mixing bowl while explaining the process.",
+        "es": "Una estudiante vierte líquido de una taza medidora en un tazón mientras explica el proceso."
+      },
+      "caption": {
+        "en": "Illustration only. Food demonstrations need Mr. Bennett's approval and allergy and hygiene precautions.",
+        "es": "Solo es una ilustración. Las demostraciones con alimentos necesitan la aprobación del Sr. Bennett y precauciones de alergias e higiene."
+      },
+      "why": "Precise measurements and signposts."
+    },
+    {
+      "asset": "unit-4/new-artwork/showing-a-process-on-screen.webp",
+      "lesson": "u4-step-visuals",
+      "card": "c01",
+      "file": "media/learn/u4-step-visuals/scene-process-on-screen.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "A student demonstrates a pour-over process with an enlarged image of the equipment on the screen behind her.",
+        "es": "Una estudiante demuestra un proceso de vertido con una imagen ampliada del equipo en la pantalla detrás de ella."
+      },
+      "caption": {
+        "en": "Illustration only, not permission for hot-water demonstrations. Follow your teacher's safety rules.",
+        "es": "Solo es una ilustración; no autoriza demostraciones con agua caliente. Sigue las normas de seguridad de tu profesor."
+      },
+      "why": "An enlarged visual helps the back row see the step."
+    },
+    {
+      "asset": "unit-5/new-artwork/telling-a-personal-story.webp",
+      "lesson": "u5-stories-attention",
+      "card": "c01",
+      "file": "media/learn/u5-stories-attention/scene-telling-a-story.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "A student tells a story with expressive hands as classmates listen.",
+        "es": "Una estudiante cuenta una historia con gestos expresivos mientras sus compañeros escuchan."
+      },
+      "why": "Opening scenario: what helps listeners follow and care?"
+    },
+    {
+      "asset": "unit-5/new-artwork/connecting-a-story-to-listeners.webp",
+      "lesson": "u5-vivid-details",
+      "card": "c01",
+      "file": "media/learn/u5-vivid-details/scene-connecting-with-listeners.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "A student in a plaid shirt speaks with open hands while classmates listen.",
+        "es": "Un estudiante con camisa a cuadros habla con las manos abiertas mientras sus compañeros escuchan."
+      },
+      "why": "Pairs with the show-versus-tell model on c03."
+    },
+    {
+      "asset": "unit-5/new-artwork/expressive-story-delivery.webp",
+      "lesson": "u5-narrative-rehearsal",
+      "card": "c07",
+      "file": "media/learn/u5-narrative-rehearsal/scene-story-practice.webp",
+      "layout": "inline",
+      "alt": {
+        "en": "A student in a dark sweatshirt practices telling a story to classmates.",
+        "es": "Un estudiante con sudadera oscura practica cómo contar una historia ante sus compañeros."
+      },
+      "caption": {
+        "en": "Try one pause and one purposeful gesture as you practice. Sitting or standing are both fine.",
+        "es": "Prueba una pausa y un gesto con propósito mientras practicas. Puedes hacerlo sentado o de pie."
+      },
+      "why": "Practice card: supporting imagery for speaking practice."
+    },
+    {
+      "asset": "unit-6/new-artwork/civic-argument.webp",
+      "lesson": "u6-debatable-question",
+      "card": "c01",
+      "file": "media/learn/u6-debatable-question/scene-civic-argument.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "A student presents before classmates with civic imagery on the classroom screen.",
+        "es": "Un estudiante expone ante sus compañeros con imágenes cívicas en la pantalla del aula."
+      },
+      "why": "Opening scenario: a debatable public decision (not an actual meeting or endorsement)."
+    },
+    {
+      "asset": "unit-6/new-artwork/presenting-a-position.webp",
+      "lesson": "u6-claim-arguments",
+      "card": "c01",
+      "file": "media/learn/u6-claim-arguments/scene-presenting-a-position.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "A student speaks at a lectern with open hands as classmates listen.",
+        "es": "Un estudiante habla desde un atril con las manos abiertas mientras sus compañeros escuchan."
+      },
+      "why": "Opening scenario: what claim, evidence and reasoning would listeners need?"
+    },
+    {
+      "asset": "unit-6/new-artwork/presentation-with-evidence-visuals.webp",
+      "lesson": "u6-persuasive-slides",
+      "card": "c04",
+      "file": "media/learn/u6-persuasive-slides/scene-evidence-visuals.webp",
+      "layout": "inline",
+      "alt": {
+        "en": "A student presents beside images of wind turbines, a bar chart and a seedling.",
+        "es": "Una estudiante expone junto a imágenes de aerogeneradores, un gráfico de barras y una planta joven."
+      },
+      "caption": {
+        "en": "The chart on the screen is part of the illustration, not real data. What would it need to count as evidence?",
+        "es": "El gráfico de la pantalla es parte de la ilustración, no datos reales. ¿Qué necesitaría para contar como evidencia?"
+      },
+      "why": "Concept card: what makes a slide visual evidence."
+    }
+  ],
+  "held": [
+    {
+      "asset": "unit-1/02-the-speaking-lab-communication-process.webp",
+      "reason": "English-only infographic; shows a turn-taking (linear) exchange. Keep the accurate transactional model (u1-transactional-communication). Needs a simultaneous-exchange correction and a Spanish version."
+    },
+    {
+      "asset": "unit-1/04-keyword-rehearsal-in-the-speaking-lab.webp",
+      "reason": "English-only; eye-contact and posture callouts need accommodation-aware wording; Spanish version needed."
+    },
+    {
+      "asset": "unit-1/05-speech-anxiety-what-you-may-feel.webp",
+      "reason": "English-only; symptom reassurance is overgeneralized (not medical guidance); Spanish version needed."
+    },
+    {
+      "asset": "unit-1/07-the-speaking-lab-strong-delivery.webp",
+      "reason": "English-only; eye-contact and posture language must honor approved accommodations; Spanish version needed."
+    },
+    {
+      "asset": "unit-1/08-noise-and-communication-barriers.webp",
+      "reason": "English-only; depicts phones in class (conflicts with the classroom technology policy); Spanish version needed."
+    },
+    {
+      "asset": "unit-1/09-feedback-in-action-classroom-loop.webp",
+      "reason": "English-only; would need to be framed as one feedback example, not the whole transactional model; Spanish version needed."
+    },
+    {
+      "asset": "unit-1/10-turning-nerves-into-courage.webp",
+      "reason": "Not used: same student and scene as the speech-anxiety opening (01); the glowing light is decorative. Available for a future card."
+    },
+    {
+      "asset": "unit-2/02-listening-peer-feedback.webp",
+      "reason": "Not used: the listening lesson uses 03 (two students discussing a draft), which shows feedback rather than only listening."
+    }
+  ]
+}

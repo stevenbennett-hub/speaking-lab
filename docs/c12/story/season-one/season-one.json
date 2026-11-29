@@ -1,0 +1,616 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "baseline": "speaking-lab-dev-C12-PhaseB-C10.10-complete.zip",
+  "legacy": "Existing btp/episode-1.json The Misunderstanding, Jordan and Alex, unchanged; separate fictional case study, not the new Jordan.",
+  "episodes": [
+    {
+      "id": "season1-1",
+      "unit": 1,
+      "theme": "Finding Your Voice",
+      "title": {
+        "en": "The First Step",
+        "es": "El primer paso"
+      },
+      "cast": "Jordan, Maya",
+      "story": "Jordan freezes during an informal rehearsal. Maya gives him time, asks what would help, and practices with him using a keyword card. Jordan chooses a manageable next step rather than instantly overcoming anxiety.",
+      "takeaway": "A pause is not failure. Listening and preparation can make a speaking task more manageable.",
+      "lessons": [
+        {
+          "id": "u1-speech-anxiety",
+          "title": {
+            "en": "Speech Anxiety and Confidence",
+            "es": "Ansiedad al hablar y confianza"
+          },
+          "objective": {
+            "en": "I can explain why speaking nerves are normal and choose two strategies to manage them.",
+            "es": "Puedo explicar por qué los nervios al hablar son normales y elegir dos estrategias para manejarlos."
+          }
+        },
+        {
+          "id": "u1-respectful-audience",
+          "title": {
+            "en": "Respectful Classroom Communication",
+            "es": "Comunicación respetuosa en el aula"
+          },
+          "objective": {
+            "en": "I can choose respectful audience behaviors and explain why they help speakers.",
+            "es": "Puedo elegir conductas respetuosas del público y explicar por qué ayudan a quienes hablan."
+          }
+        },
+        {
+          "id": "u1-keyword-rehearsal",
+          "title": {
+            "en": "Rehearsing from Keywords",
+            "es": "Ensayar con palabras clave"
+          },
+          "objective": {
+            "en": "I can prepare a key-word note card and rehearse my speech with a partner.",
+            "es": "Puedo preparar una tarjeta de notas con palabras clave y ensayar mi discurso con un compañero."
+          }
+        }
+      ],
+      "practice": "Rehearse a short opening with two chosen anxiety-management strategies and a keyword card; partner offers one specific observation.",
+      "callback": "In Unit 6 Jordan recalls the keyword card and the supportive pause.",
+      "status": "draft",
+      "media": {
+        "available": false
+      }
+    },
+    {
+      "id": "season1-2",
+      "unit": 2,
+      "theme": "Searching for the Truth",
+      "title": {
+        "en": "Too Good to Be True",
+        "es": "Demasiado bueno para ser verdad"
+      },
+      "cast": "Mateo, Maya, Jordan",
+      "story": "While researching a Heritage Month figure, Mateo finds an impressive but unattributed claim in a fictional online post. Maya asks where it came from. They investigate independent sources and discover the claim is unsupported. Mateo removes it and prepares a verified oral citation.",
+      "takeaway": "A compelling claim is not necessarily credible; check before sharing.",
+      "lessons": [
+        {
+          "id": "u2-topic-and-purpose",
+          "title": {
+            "en": "Choosing a Topic and Purpose",
+            "es": "Elección del tema y propósito"
+          },
+          "objective": {
+            "en": "I can choose a Heritage Month person and narrow my topic to fit the audience and time.",
+            "es": "Puedo elegir a una persona para el Mes de la Herencia y enfocar mi tema según el público y el tiempo."
+          }
+        },
+        {
+          "id": "u2-credible-sources",
+          "title": {
+            "en": "Evaluating Credible Sources",
+            "es": "Evaluar fuentes confiables"
+          },
+          "objective": {
+            "en": "I can evaluate a source for credibility and relevance to a claim.",
+            "es": "Puedo evaluar la credibilidad y pertinencia de una fuente para una afirmación."
+          }
+        },
+        {
+          "id": "u2-gale-search-strategies",
+          "title": {
+            "en": "Finding Sources in Gale",
+            "es": "Búsqueda de fuentes en Gale"
+          },
+          "objective": {
+            "en": "I can log in to Gale and find at least one credible source about my person.",
+            "es": "Puedo entrar a Gale y encontrar al menos una fuente confiable sobre mi persona."
+          }
+        },
+        {
+          "id": "u2-reading-research-notes",
+          "title": {
+            "en": "Reading Research and Taking Notes",
+            "es": "Lectura de investigación y toma de notas"
+          },
+          "objective": {
+            "en": "I can use Gale reference entries and articles, and the Cite tool, to gather credible information.",
+            "es": "Puedo usar entradas de referencia y artículos de Gale, y la herramienta Cite, para reunir información confiable."
+          }
+        },
+        {
+          "id": "u2-oral-citations",
+          "title": {
+            "en": "Citing Sources Out Loud",
+            "es": "Citas orales de fuentes"
+          },
+          "objective": {
+            "en": "I can deliver an oral citation that names who, their credentials, where and when.",
+            "es": "Puedo decir una cita oral que nombra quién, sus credenciales, dónde y cuándo."
+          }
+        },
+        {
+          "id": "u2-supporting-evidence",
+          "title": {
+            "en": "Supporting Main Points with Evidence",
+            "es": "Respaldo de puntos principales con evidencia"
+          },
+          "objective": {
+            "en": "I can support each main point with facts, examples or testimony.",
+            "es": "Puedo apoyar cada punto principal con datos, ejemplos o testimonios."
+          }
+        }
+      ],
+      "practice": "Use Gale or another instructor-approved source to verify a claim about the assigned person. Explain credibility and relevance and practice an oral citation.",
+      "callback": "Unit 3 uses the verified research notes; Unit 6 revisits the distinction between popularity and evidence.",
+      "status": "draft",
+      "media": {
+        "available": false
+      }
+    },
+    {
+      "id": "season1-3",
+      "unit": 3,
+      "theme": "Stories That Deserve to Be Told",
+      "title": {
+        "en": "More Than a Name",
+        "es": "Más que un nombre"
+      },
+      "cast": "Maya, Imani, Jordan",
+      "story": "Maya has a list of dates about her Heritage Month figure, but her practice audience cannot explain why the achievements matter. Imani asks which documented experience helps explain the contribution. Maya reorganizes the speech around roots, achievements and legacy, retaining accurate citations.",
+      "takeaway": "Informative storytelling connects documented details to meaning without inventing facts.",
+      "lessons": [
+        {
+          "id": "u3-informative-foundations",
+          "title": {
+            "en": "Informative Speaking",
+            "es": "Discurso informativo"
+          },
+          "objective": {
+            "en": "I can explain the purpose of an informative speech and how it differs from persuasion.",
+            "es": "Puedo explicar el propósito de un discurso informativo y en qué se diferencia de la persuasión."
+          }
+        },
+        {
+          "id": "u3-roots-achievements",
+          "title": {
+            "en": "Early Life, Roots and Achievements",
+            "es": "Primeros años, raíces y logros"
+          },
+          "objective": {
+            "en": "I can build slides that present my person's early life, roots and achievements accurately.",
+            "es": "Puedo crear diapositivas que presenten con precisión la infancia, las raíces y los logros de mi persona."
+          }
+        },
+        {
+          "id": "u3-challenges-legacy",
+          "title": {
+            "en": "Challenges, Contributions and Legacy",
+            "es": "Desafíos, contribuciones y legado"
+          },
+          "objective": {
+            "en": "I can build slides that explain the challenges my person overcame and their legacy.",
+            "es": "Puedo crear diapositivas que expliquen los desafíos que superó mi persona y su legado."
+          }
+        },
+        {
+          "id": "u3-true-stories",
+          "title": {
+            "en": "True Stories That Teach",
+            "es": "Historias verdaderas que enseñan"
+          },
+          "objective": {
+            "en": "I can add a short true story to each main point so the audience connects with my person.",
+            "es": "Puedo agregar una historia corta y real a cada punto principal para que el público conecte con mi persona."
+          }
+        },
+        {
+          "id": "u3-rehearse-revise",
+          "title": {
+            "en": "Rehearsal, Feedback and Revision",
+            "es": "Ensayo, retroalimentación y revisión"
+          },
+          "objective": {
+            "en": "I can rehearse my full speech with a timer and use peer feedback to improve it.",
+            "es": "Puedo ensayar mi discurso completo con cronómetro y usar la retroalimentación de mis compañeros para mejorarlo."
+          }
+        }
+      ],
+      "practice": "Choose one verified story from your research, connect it to a main point and explain the evidence for it.",
+      "callback": "Maya remembers that a story can teach in Unit 5; the research habits transfer to Unit 6.",
+      "status": "draft",
+      "media": {
+        "available": false
+      }
+    },
+    {
+      "id": "season1-4",
+      "unit": 4,
+      "theme": "Show Me How",
+      "title": {
+        "en": "Easier Said Than Done",
+        "es": "Es más fácil decirlo que hacerlo"
+      },
+      "cast": "Imani, Mateo",
+      "story": "Imani demonstrates folding a simple paper stand using vague instructions. Mateo follows literally and ends up with a different result. They switch roles, use concrete directions and signposts, and test a backup visual.",
+      "takeaway": "A good demonstration is designed for the audience, not merely performed by the expert.",
+      "lessons": [
+        {
+          "id": "u4-plan-process",
+          "title": {
+            "en": "Choose and Plan a Demonstration",
+            "es": "Elige y planifica una demostración"
+          },
+          "objective": {
+            "en": "I can choose a process to demonstrate and plan its steps within the prop rules.",
+            "es": "Puedo elegir un proceso para demostrar y planear sus pasos siguiendo las reglas de utilería."
+          }
+        },
+        {
+          "id": "u4-concrete-directions",
+          "title": {
+            "en": "Clear Language and Signposts",
+            "es": "Lenguaje claro e indicadores verbales"
+          },
+          "objective": {
+            "en": "I can make directions clear with concrete language and signposts.",
+            "es": "Puedo hacer que las instrucciones sean claras con lenguaje concreto y señalizadores."
+          }
+        },
+        {
+          "id": "u4-step-visuals",
+          "title": {
+            "en": "Visuals for Step-by-Step Instruction",
+            "es": "Imágenes para instrucciones paso a paso"
+          },
+          "objective": {
+            "en": "I can build slides and step photos that make each step easy to follow.",
+            "es": "Puedo crear diapositivas y fotos de los pasos que hagan fácil seguir cada paso."
+          }
+        },
+        {
+          "id": "u4-props-and-speaking",
+          "title": {
+            "en": "Speak While Using Props",
+            "es": "Habla mientras usas objetos"
+          },
+          "objective": {
+            "en": "I can practice my demonstration with props while speaking to the audience.",
+            "es": "Puedo practicar mi demostración con utilería mientras le hablo al público."
+          }
+        },
+        {
+          "id": "u4-demo-rehearsal",
+          "title": {
+            "en": "Timed Rehearsal and Backup Plans",
+            "es": "Ensayo cronometrado y planes alternativos"
+          },
+          "objective": {
+            "en": "I can run a full timed rehearsal with props and fix what slows me down.",
+            "es": "Puedo hacer un ensayo completo y cronometrado con utilería y corregir lo que me hace más lento."
+          }
+        }
+      ],
+      "practice": "Using an approved safe process, have a partner follow the directions; revise one ambiguous step and rehearse with a backup plan.",
+      "callback": "Imani learns to invite feedback instead of solving every problem alone.",
+      "status": "draft",
+      "media": {
+        "available": false
+      }
+    },
+    {
+      "id": "season1-5",
+      "unit": 5,
+      "theme": "Everyone Has a Story",
+      "title": {
+        "en": "The Little Things",
+        "es": "Las pequeñas cosas"
+      },
+      "cast": "Jordan, Maya, Imani, Mateo",
+      "story": "Jordan thinks only dramatic events make good stories. Mateo describes an ordinary moment when a first attempt at a project failed and a friend helped. The group identifies its turning point and lesson. Everyone chooses what they are comfortable sharing.",
+      "takeaway": "A meaningful story needs a clear arc and purposeful details, not private or dramatic disclosures.",
+      "lessons": [
+        {
+          "id": "u5-stories-attention",
+          "title": {
+            "en": "Why stories hold attention",
+            "es": "Por qué las historias captan la atención"
+          },
+          "objective": {
+            "en": "I can explain why stories hold attention and how narratives and anecdotes work in speeches.",
+            "es": "Puedo explicar por qué las historias mantienen la atención y cómo funcionan las narrativas y las anécdotas en los discursos."
+          }
+        },
+        {
+          "id": "u5-choose-story",
+          "title": {
+            "en": "Choosing a true story",
+            "es": "Elegir una historia verdadera"
+          },
+          "objective": {
+            "en": "I can choose a true story I am comfortable sharing that has a clear lesson.",
+            "es": "Puedo elegir una historia real que me siento cómodo compartiendo y que tiene una lección clara."
+          }
+        },
+        {
+          "id": "u5-narrative-arc",
+          "title": {
+            "en": "Building a narrative arc",
+            "es": "Construir el arco narrativo"
+          },
+          "objective": {
+            "en": "I can map my story's arc: hook, setting, build-up, turning point, after and lesson.",
+            "es": "Puedo trazar el arco de mi historia: gancho, ambiente, desarrollo, punto de giro, después y lección."
+          }
+        },
+        {
+          "id": "u5-vivid-details",
+          "title": {
+            "en": "Bringing stories to life",
+            "es": "Dar vida a las historias"
+          },
+          "objective": {
+            "en": "I can bring my story to life with vivid details and tell it to a partner.",
+            "es": "Puedo darle vida a mi historia con detalles vívidos y contársela a un compañero."
+          }
+        },
+        {
+          "id": "u5-narrative-rehearsal",
+          "title": {
+            "en": "Rehearsing your narrative",
+            "es": "Ensayar tu narración"
+          },
+          "objective": {
+            "en": "I can make a key-word card and rehearse my story within 3–5 minutes.",
+            "es": "Puedo hacer una tarjeta de palabras clave y ensayar mi historia en 3 a 5 minutos."
+          }
+        }
+      ],
+      "practice": "Privately plan a comfortable true story using the six-part arc. Share one chosen detail or use a fictional rehearsal example.",
+      "callback": "The group remembers their early efforts when making a case for peer practice in Unit 6.",
+      "status": "draft",
+      "media": {
+        "available": false
+      }
+    },
+    {
+      "id": "season1-6",
+      "unit": 6,
+      "theme": "Your Voice Can Change the World",
+      "title": {
+        "en": "Something Worth Saying",
+        "es": "Algo que vale la pena decir"
+      },
+      "cast": "All four",
+      "story": "The group proposes a voluntary peer speech-practice opportunity during an existing supervised school activity, subject to staff approval. They gather reliable information, address supervision and scheduling concerns fairly, refine a feasible call to action, and present the proposal. The film ends with a request to consider a pilot, not a guaranteed policy change.",
+      "takeaway": "Ethical persuasion combines credible evidence, respect for other views and an achievable action.",
+      "lessons": [
+        {
+          "id": "u6-understanding-persuasion",
+          "title": {
+            "en": "Understanding Persuasion",
+            "es": "Entender la persuasión"
+          },
+          "objective": {
+            "en": "I can identify the intended response in a persuasive message.",
+            "es": "Puedo identificar la respuesta que busca un mensaje persuasivo."
+          }
+        },
+        {
+          "id": "u6-ethos-pathos-logos",
+          "title": {
+            "en": "Ethos, Pathos and Logos",
+            "es": "Ethos, pathos y logos"
+          },
+          "objective": {
+            "en": "I can identify and evaluate the three persuasive appeals.",
+            "es": "Puedo identificar y evaluar los tres recursos persuasivos."
+          }
+        },
+        {
+          "id": "u6-claim-arguments",
+          "title": {
+            "en": "Building a thesis and arguments",
+            "es": "Construir una tesis y argumentos"
+          },
+          "objective": {
+            "en": "I can write a clear thesis and plan three arguments that support it.",
+            "es": "Puedo escribir una tesis clara y planear tres argumentos que la apoyen."
+          }
+        },
+        {
+          "id": "u6-evidence-map",
+          "title": {
+            "en": "Organizing evidence for persuasion",
+            "es": "Organizar evidencia para persuadir"
+          },
+          "objective": {
+            "en": "I can organize my research so each argument has evidence and a citation.",
+            "es": "Puedo organizar mi investigación para que cada argumento tenga evidencia y una cita."
+          }
+        },
+        {
+          "id": "u6-counterargument",
+          "title": {
+            "en": "Counterarguments and respectful rebuttals",
+            "es": "Contraargumentos y refutaciones respetuosas"
+          },
+          "objective": {
+            "en": "I can state the strongest counterargument and answer it with a respectful rebuttal.",
+            "es": "Puedo plantear el contraargumento más fuerte y responderlo con una refutación respetuosa."
+          }
+        },
+        {
+          "id": "u6-persuasive-closing",
+          "title": {
+            "en": "Conclusions and calls to action",
+            "es": "Conclusiones y llamados a la acción"
+          },
+          "objective": {
+            "en": "I can write a conclusion that restates my thesis and ends with a strong clincher.",
+            "es": "Puedo escribir una conclusión que repita mi tesis y termine con un cierre fuerte."
+          }
+        },
+        {
+          "id": "u6-persuasive-rehearsal",
+          "title": {
+            "en": "Rehearsing with evidence and feedback",
+            "es": "Ensayar con evidencia y retroalimentación"
+          },
+          "objective": {
+            "en": "I can rehearse my full persuasive speech with a timer and collect peer feedback.",
+            "es": "Puedo ensayar mi discurso persuasivo completo con cronómetro y recibir retroalimentación de mis compañeros."
+          }
+        }
+      ],
+      "practice": "Students still choose their own approved ProCon question; use the fictional proposal to analyze a thesis, evidence, counterargument and call to action.",
+      "callback": "Jordan uses keywords; Maya credits sources; Imani invites feedback; Mateo checks claims before sharing.",
+      "status": "draft",
+      "media": {
+        "available": false
+      }
+    },
+    {
+      "id": "season1-x",
+      "unit": "x",
+      "theme": "Extended Learning",
+      "title": {
+        "en": "Look How Far We’ve Come",
+        "es": "Mira cuánto hemos avanzado"
+      },
+      "cast": "All four",
+      "story": "At a fictional end-of-term club gathering, Mateo welcomes the audience, Maya introduces a guest, Imani presents a fictional recognition, and Jordan offers a short farewell. A separate water-cup toast option celebrates the group. No award is tied to SkillScore, grades or real students.",
+      "takeaway": "Adapt the purpose, tone and structure of special-occasion remarks.",
+      "lessons": [
+        {
+          "id": "x-occasion-match",
+          "title": {
+            "en": "Match the moment",
+            "es": "Adapta tu mensaje al momento"
+          },
+          "objective": {
+            "en": "I can adapt a short ceremonial message to the occasion, audience and purpose.",
+            "es": "Puedo adaptar un mensaje ceremonial breve a la ocasión, al público y al propósito."
+          }
+        },
+        {
+          "id": "x-occasion-introduce",
+          "title": {
+            "en": "Introduce a speaker",
+            "es": "Presenta a un orador"
+          },
+          "objective": {
+            "en": "I can introduce a speaker with an accurate name, relevant qualification and clear handoff.",
+            "es": "Puedo presentar a un orador con su nombre correcto, una credencial pertinente y una transición clara."
+          }
+        },
+        {
+          "id": "x-occasion-awards",
+          "title": {
+            "en": "Present and accept an award",
+            "es": "Entrega y recibe un premio"
+          },
+          "objective": {
+            "en": "I can distinguish an award presentation from an acceptance speech and deliver each appropriately.",
+            "es": "Puedo distinguir un discurso de entrega de premio de uno de agradecimiento y ofrecer cada uno de forma adecuada."
+          }
+        },
+        {
+          "id": "x-occasion-toast",
+          "title": {
+            "en": "Give a memorable toast",
+            "es": "Ofrece un brindis memorable"
+          },
+          "objective": {
+            "en": "I can deliver a short toast that honors someone through a specific memory and a shared wish.",
+            "es": "Puedo ofrecer un brindis breve que honre a alguien mediante un recuerdo específico y un buen deseo compartido."
+          }
+        },
+        {
+          "id": "x-occasion-farewell",
+          "title": {
+            "en": "Graduation and farewell speeches",
+            "es": "Discursos de graduación y despedida"
+          },
+          "objective": {
+            "en": "I can create a brief graduation or farewell message with a shared memory, meaning and forward-looking close.",
+            "es": "Puedo crear un mensaje breve de graduación o despedida con un recuerdo compartido, su significado y un cierre orientado al futuro."
+          }
+        }
+      ],
+      "practice": "Choose one special-occasion practice task; use fictional details or consenting, verified details. No recording or personal disclosure required.",
+      "callback": "The final line echoes the series theme: every voice matters; every story has meaning.",
+      "status": "draft",
+      "media": {
+        "available": false
+      }
+    }
+  ],
+  "pilot": {
+    "id": "season1-1",
+    "status": "draft",
+    "runtime_target_seconds": 77,
+    "note": "Shot windows are planning estimates, not verified captions. Dialogue is original, separate from existing Unit 1 conversations. Narrator optional: use Adam EN / Marto ES if separately approved, or show prompt as accessible text.",
+    "shots": [
+      {
+        "shot": 1,
+        "window": "0–9",
+        "visual": "Quiet classroom after school. Jordan holds a keyword card; Maya sits nearby, laptop closed.",
+        "speaker": "Jordan",
+        "en": "Okay. My first point is… um…",
+        "es": "Bueno. Mi primera idea es… eh…"
+      },
+      {
+        "shot": 2,
+        "window": "9–18",
+        "visual": "Hold a respectful silence; Maya waits. Jordan lowers the card.",
+        "speaker": "Jordan",
+        "en": "I knew it a minute ago. Why does my brain do this?",
+        "es": "Hace un minuto me lo sabía. ¿Por qué me pasa esto?"
+      },
+      {
+        "shot": 3,
+        "window": "18–28",
+        "visual": "Maya speaks calmly, with no demand for eye contact.",
+        "speaker": "Maya",
+        "en": "Want a moment, or would it help if we practiced just the opening?",
+        "es": "¿Quieres un momento o te ayudaría practicar solo el comienzo?"
+      },
+      {
+        "shot": 4,
+        "window": "28–38",
+        "visual": "Jordan sets the card on the desk, takes a comfortable breath, and looks at the three keyword prompts.",
+        "speaker": "Jordan",
+        "en": "Just the opening. And I’m going to use my keywords instead of trying to remember every sentence.",
+        "es": "Solo el comienzo. Voy a usar mis palabras clave en vez de intentar recordar cada oración."
+      },
+      {
+        "shot": 5,
+        "window": "38–48",
+        "visual": "Maya waits while Jordan begins again.",
+        "speaker": "Jordan",
+        "en": "Think about the last time someone really listened to you. What made that different?",
+        "es": "Piensa en la última vez que alguien te escuchó de verdad. ¿Qué hizo que fuera diferente?"
+      },
+      {
+        "shot": 6,
+        "window": "48–60",
+        "visual": "Jordan completes the short practice. Maya offers one observation.",
+        "speaker": "Maya",
+        "en": "That question gave me something to think about. Want to try the next point?",
+        "es": "Esa pregunta me hizo pensar. ¿Quieres intentar la siguiente idea?"
+      },
+      {
+        "shot": 7,
+        "window": "60–69",
+        "visual": "Jordan smiles slightly, still holding the card.",
+        "speaker": "Jordan",
+        "en": "Yeah. I’m still nervous, but I can do the next part.",
+        "es": "Sí. Todavía estoy nervioso, pero puedo seguir con la siguiente parte."
+      },
+      {
+        "shot": 8,
+        "window": "69–77",
+        "visual": "End frame with optional reading time; neutral background and bilingual localized text, not burned into footage.",
+        "speaker": "Narrator",
+        "en": "What helped Jordan take the next step? What could help you?",
+        "es": "¿Qué ayudó a Jordan a dar el siguiente paso? ¿Qué podría ayudarte a ti?"
+      }
+    ]
+  }
+}

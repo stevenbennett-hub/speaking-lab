@@ -1,0 +1,24 @@
+{
+  "$comment": "Shared bilingual terminology for curriculum authors (Mr. Bennett, Nov 25, 2026). Human guide: docs/learn/TERMINOLOGY.md. Used by tests/tools/learn-terms.mjs to REPORT variants in Spanish text for review; it never changes text. 'flag' lists variants worth a look; whether each one is wrong depends on context (a partner is not always a classmate; 'meta' can mean a persuasive goal).",
+  "schema": 1,
+  "terms": [
+    { "id": "teacher", "en": "teacher", "es": "profesor", "flag": ["docente", "docentes", "maestro", "maestra", "maestros", "maestras"],
+      "note": "Use \"profesor\" for the classroom teacher in student-facing instruction (\"tu profesor\", \"el profesor\"). \"Sr. Bennett\" is fine where the English names him." },
+    { "id": "classmate", "en": "classmate", "es": "compañero de clase", "flag": ["compañero", "compañera", "compañeros", "compañeras"],
+      "note": "\"Compañero de clase\" for a classmate. A partner in pair work may stay \"compañero\" or \"pareja\" when context makes it clear. Inclusive phrasing such as \"un compañero o una compañera\" is welcome where natural." },
+    { "id": "audience", "en": "audience", "es": "público", "flag": ["audiencia", "oyentes"],
+      "note": "\"Público\" for a speech audience." },
+    { "id": "speaking-outline", "en": "speaking outline", "es": "esquema de exposición", "flag": ["esquema para hablar"],
+      "note": "Authorized by Mr. Bennett, Nov 25, 2026 (I-37). A cue card (\"tarjeta de pistas\") is a different object and keeps its name." },
+    { "id": "preparation-outline", "en": "preparation outline", "es": "esquema de preparación", "flag": [],
+      "note": "Authorized by Mr. Bennett, Nov 25, 2026 (I-37); already the only form in use." },
+    { "id": "speaker", "en": "speaker", "es": "orador", "flag": ["hablante", "hablantes", "presentador", "presentadora", "quien habla", "la persona que habla"],
+      "note": "\"Orador\" (\"oradora\", \"oradores\") for a person giving a speech. \"Quien habla\" is a natural, gender-inclusive alternative in a sentence about whoever is speaking; keep it where it reads better, but name the role \"orador\" in definitions and objectives." },
+    { "id": "earbuds", "en": "headphones or earbuds", "es": "audífonos", "flag": ["auriculares", "cascos"],
+      "note": "Matches the classroom technology policy (\"Usa audífonos con el permiso del profesor.\")." },
+    { "id": "feedback", "en": "feedback", "es": "retroalimentación", "flag": ["comentarios"],
+      "note": "\"Comentarios\" is fine for comments on a draft; for the communication-model term and speaking feedback use \"retroalimentación\"." },
+    { "id": "objective", "en": "learning objective", "es": "objetivo de aprendizaje", "flag": ["meta de aprendizaje", "meta de hoy"],
+      "note": "\"Objetivo de aprendizaje\" for the day's learning objective; \"objetivo de lenguaje\" for the language objective. \"Meta\" is fine for other goals (a persuasive goal: \"meta persuasiva\")." }
+  ]
+}

@@ -40,7 +40,12 @@
      change anytime, never a proficiency level; progress is unaffected. Translations (speakup-support = "1") are always
      on for Guided and optional for the others. Earlier choices carry over: the "learning English" pathway starts on
      Guided; everyone else on Supported. Learning goals are the same at every level. */
-  const SUPPORT_LEVELS = ["guided", "supported", "independent"];
+  // C12 Phase D (Nov 27): four language-support levels, a default for how much support appears first, never a measured
+  // English level. Stored values stay compatible: guided = 1 Understanding Together, supported = 2 Building Connections,
+  // growing = 3 Growing Independence (new), independent = 4 Independent Application. Every support stays reachable at
+  // every level, nothing changes the level automatically (only the student or the ELD pathway default), and SkillScore
+  // never reads it.
+  const SUPPORT_LEVELS = ["guided", "supported", "growing", "independent"];
   const supportLevel = () => { const v = get(K.level); return SUPPORT_LEVELS.includes(v) ? v : path() === "eld" ? "guided" : "supported"; };
   const supportsOn = () => supportLevel() === "guided" || get(K.support) === "1";
   const group = () => (classGroup === "odd" || classGroup === "even" ? classGroup : null);
@@ -189,7 +194,10 @@
     root.innerHTML = EXTRA[route.name] ? EXTRA[route.name].view(route) : route.name === "start" ? viewStart() : route.name === "today" ? viewTodayPage() : route.name === "unit" ? viewUnit() : route.name === "achievements" ? viewAchievements() : viewHome();
     if (EXTRA[route.name] && EXTRA[route.name].after) EXTRA[route.name].after(route);
     if (route.name === "unit") mountUnitParts();
+    // C12 Phase B: My Learning Journey (SkillScore and lesson badges) on My Achievements, filled by js/skillscore.js.
+    if (route.name === "achievements" && window.SLSkill && SLSkill.ui && SLSkill.ui.journey) SLSkill.ui.journey(lang);
     if (route.name === "home" && window.SLCourse) SLCourse.afterHome();
+    if (window.SLGuided && SLGuided.mount) SLGuided.mount(root); // L5: fills the Guided Learning steps, if this view has a lesson
     if (focus) { const hd = root.querySelector("h1"); if (hd) { hd.tabIndex = -1; hd.focus({ preventScroll: true }); } window.scrollTo(0, 0); }
   }
   /** In the student view, "My course" is the current header link. */
@@ -214,13 +222,13 @@
   const refresh = () => { navLabel(); if (route && !root.hidden) { const y = window.scrollY; draw(false); window.scrollTo(0, y); } };
 
   const dot = x => (/\.$/.test(x) ? x : x + ".");
-  const teacherNote = at => `<p class="sl2-teachnote" role="note">${L(`Teacher view: students cannot open this unit until ${dot(fmtAt(at))}`, `Vista del maestro: los estudiantes no pueden abrir esta unidad hasta el ${dot(fmtAt(at))}`)}</p>`;
+  const teacherNote = at => `<p class="sl2-teachnote" role="note">${L(`Teacher view: students cannot open this module until ${dot(fmtAt(at))}`, `Vista del maestro: los estudiantes no pueden abrir este módulo hasta el ${dot(fmtAt(at))}`)}</p>`;
   /** The notice shown instead of an unreleased unit's lessons, in the student view and the classic guide. */
   function lockedNotice(id) {
     const cur = currentUnitId();
-    return `<div class="sl2-card sl2-locked" data-notr><p>${ICON.lock} <b>${L(`Unit ${id} is not open yet.`, `La Unidad ${id} todavía no está abierta.`)}</b> ${L(`It opens ${fmtAt(releasedAt(id))} (Central Time). Released units stay open for review.`, `Se abre el ${fmtAt(releasedAt(id))} (hora del centro). Las unidades ya abiertas siguen disponibles para repasar.`)}</p>
+    return `<div class="sl2-card sl2-locked" data-notr><p>${ICON.lock} <b>${L(`Module ${id} is not open yet.`, `El Módulo ${id} todavía no está abierto.`)}</b> ${L(`It opens ${fmtAt(releasedAt(id))} (Central Time). Released modules stay open for review.`, `Se abre el ${fmtAt(releasedAt(id))} (hora del centro). Los módulos ya abiertos siguen disponibles para repasar.`)}</p>
       <p>${L("Vocabulary, practice labs, research resources and the rubrics stay available.", "El vocabulario, los laboratorios de práctica, los recursos de investigación y las rúbricas siguen disponibles.")}</p>
-      ${cur && unitOpen(cur) ? `<p><a class="btn" href="#/unit/${cur}">${L(`Go to the current unit (Unit ${cur})`, `Ir a la unidad actual (Unidad ${cur})`)}</a></p>` : `<p><a class="btn" href="#/">${L("My course", "Mi curso")}</a></p>`}</div>`;
+      ${cur && unitOpen(cur) ? `<p><a class="btn" href="#/unit/${cur}">${L(`Go to the current module (Module ${cur})`, `Ir al módulo actual (Módulo ${cur})`)}</a></p>` : `<p><a class="btn" href="#/">${L("My course", "Mi curso")}</a></p>`}</div>`;
   }
 
   /* ---------- entrance: three pathways ---------- */
@@ -236,7 +244,7 @@
           L("Instructor authorization required.", "Se requiere autorización del maestro."),
           `<span class="sl2-lockline">${ICON.lock} <span id="sl2-colnote">${colOk ? L("Teacher code required", "Se necesita el código del maestro") : L("Not offered at this time", "No se ofrece en este momento")}</span></span>`)}
         ${tile("hs", L("I am a speech student", "Soy estudiante de oratoria"), L("High School Speech", "Oratoria de preparatoria"),
-          L("Six units, one clear lesson each day, and practice labs for every speech.", "Seis unidades, una lección clara cada día y laboratorios de práctica para cada discurso."))}
+          L("Six modules, one clear lesson each day, and practice labs for every speech.", "Seis módulos, una lección clara cada día y laboratorios de práctica para cada discurso."))}
         ${tile("eld", L("I am learning English", "Estoy aprendiendo inglés"), L("High School Speech with language supports", "Oratoria de preparatoria con apoyos de idioma"),
           L("The same course and goals, with vocabulary, sentence starters and English–Spanish side by side.", "El mismo curso y las mismas metas, con vocabulario, inicios de oración e inglés y español lado a lado."))}
       </div>
@@ -274,22 +282,22 @@
       const jf = S.journalFor(t, opts(g));
       todayLine = jf.state === "today" ? L(`You have class today, ${fmtLong(t)}.`, `Hoy tienes clase, ${fmtLong(t)}.`)
         : jf.state === "next" ? L(`No class today for your periods. Next class: ${fmtLong(jf.date)}.`, `Hoy no hay clase para tus periodos. Próxima clase: ${fmtLong(jf.date)}.`)
-        : L("The course is complete. You can review every unit.", "El curso terminó. Puedes repasar todas las unidades.");
+        : L("The course is complete. You can review every module.", "El curso terminó. Puedes repasar todos los módulos.");
     }
     const lv = supportLevel();
     return `<div class="wrap sl2 app-view" data-notr id="sl2-main">
       <p class="app-eyebrow">${L("Your learning journey", "Tu recorrido de aprendizaje")}</p>
       <div class="sl2-top">
         <div><h1 class="sl2-h1">${L("My Course", "Mi curso")}</h1>
-          <p class="sl2-lead">${L("Six units, five speeches and one voice: yours.", "Seis unidades, cinco discursos y una voz: la tuya.")}</p>
+          <p class="sl2-lead">${L("Six modules, five speeches and one voice: yours.", "Seis módulos, cinco discursos y una voz: la tuya.")}</p>
           <p class="sl2-meta">${h(pname)} · ${L("Language support", "Apoyo de idioma")}: <b>${es() ? SUPPORT_TXT[lv][0][1] : SUPPORT_TXT[lv][0][0]}</b> · <a href="#/preferences">${L("Change in Preferences", "Cambiar en Preferencias")}</a></p></div>
       </div>
       ${groupBar()}
       ${todayLine ? `<p class="sl2-today">${h(todayLine)}</p>` : ""}
-      ${curInfo && curInfo.open ? `<p><a class="btn primary sl2-go" href="#/today">${L(`Go to today's lesson · Unit ${cur}`, `Ir a la lección de hoy · Unidad ${cur}`)}</a></p>` : ""}
+      ${curInfo && curInfo.open ? `<p><a class="btn primary sl2-go" href="#/today">${L(`Go to today's lesson · Module ${cur}`, `Ir a la lección de hoy · Módulo ${cur}`)}</a></p>` : ""}
       ${window.SLCourse ? SLCourse.welcome() : ""}
       ${achLink()}
-      <h2 class="sl2-h2">${L("Units", "Unidades")}</h2>
+      <h2 class="sl2-h2">${L("Modules", "Módulos")}</h2>
       <ol class="sl2-tiles app-grid">${infos.map(i => tile(i, i.u.id === cur)).join("")}</ol>
       <p class="sl2-small">${L("Progress is saved only in this browser on this computer, and it is not your official grade. Opening a page never counts as mastery. Use Preferences to back up your work.", "El progreso se guarda solo en este navegador y en esta computadora, y no es tu calificación oficial. Abrir una página nunca cuenta como dominio. Usa Preferencias para hacer una copia de tu trabajo.")}</p>
       ${window.SLCourse ? SLCourse.feature() : ""}
@@ -301,11 +309,11 @@
     const pr = i.pr, prog = i.state === "locked" ? L(`Opens ${fmtAt(i.at)}`, `Se abre el ${fmtAt(i.at)}`)
       : pr.quizBest == null && pr.testBest == null ? L("Not started on this computer", "Sin empezar en esta computadora")
       : [pr.quizBest != null ? L(`Reading check ${pr.quizBest}%`, `Comprobación de lectura ${pr.quizBest}%`) : "", pr.testBest != null ? L(`Practice test ${pr.testBest}%`, `Examen de práctica ${pr.testBest}%`) : ""].filter(Boolean).join(" · ");
-    const action = !i.open ? "" : `<a class="btn${isCur ? " primary" : ""} sl2-tile-go" href="#/unit/${u.id}" aria-label="${h((isCur ? L("Continue", "Continuar") : i.state === "completed" ? L("Review", "Repasar") : i.state === "inprogress" ? L("Continue", "Continuar") : L("Start", "Empezar")) + " " + L("Unit", "Unidad") + " " + u.id + ": " + title)}">${isCur || i.state === "inprogress" ? L("Continue", "Continuar") : i.state === "completed" ? L("Review", "Repasar") : L("Start", "Empezar")}</a>`;
+    const action = !i.open ? "" : `<a class="btn${isCur ? " primary" : ""} sl2-tile-go" href="#/unit/${u.id}" aria-label="${h((isCur ? L("Continue", "Continuar") : i.state === "completed" ? L("Review", "Repasar") : i.state === "inprogress" ? L("Continue", "Continuar") : L("Start", "Empezar")) + " " + L("Module", "Módulo") + " " + u.id + ": " + title)}">${isCur || i.state === "inprogress" ? L("Continue", "Continuar") : i.state === "completed" ? L("Review", "Repasar") : L("Start", "Empezar")}</a>`;
     const asg = u.assign && (u.assign[level === "col" ? "col" : "hs"] || u.assign.hs);
     const labsN = (UNIT_LABS[u.id] || []).length, badges = AC().badges.filter(b => (b.units || []).includes(u.id) && b.status === "active").length;
     return `<li class="sl2-tile app-unit is-${i.state}${isCur ? " is-current" : ""}" style="--acc: var(--u${u.id})">
-      <div class="app-unithead">${unitArt(u.id)}<p class="sl2-tile-n">${L("Unit", "Unidad")} ${u.id} · ${L("Weeks", "Semanas")} ${u.weeks[0]}–${u.weeks[u.weeks.length - 1]}${isCur ? ` <span class="sl2-cur">${L("Current unit", "Unidad actual")}</span>` : ""}</p></div>
+      <div class="app-unithead">${unitArt(u.id)}<p class="sl2-tile-n">${L("Module", "Módulo")} ${u.id} · ${L("Weeks", "Semanas")} ${u.weeks[0]}–${u.weeks[u.weeks.length - 1]}${isCur ? ` <span class="sl2-cur">${L("Current module", "Módulo actual")}</span>` : ""}</p></div>
       <h3 class="sl2-tile-t">${h(title)}</h3>
       <p class="sl2-tile-b">${h(blurb)}</p>
       ${asg ? `<p class="sl2-small app-asg"><b>${L("Speech", "Discurso")}:</b> ${h(trText(asg.name))}</p>` : ""}
@@ -316,9 +324,10 @@
     </li>`;
   }
   const SUPPORT_TXT = {
-    guided: [["Guided", "Guiado"], ["English and Spanish side by side, vocabulary open, sentence frames and step-by-step help.", "Inglés y español lado a lado, vocabulario abierto, marcos de oración y ayuda paso a paso."]],
-    supported: [["Supported", "Con apoyo"], ["Academic vocabulary and sentence starters; Spanish when you turn it on.", "Vocabulario académico e inicios de oración; español cuando lo actives."]],
-    independent: [["Independent", "Independiente"], ["Academic English; supports stay folded until you open them.", "Inglés académico; los apoyos quedan cerrados hasta que los abras."]],
+    guided: [["Understanding Together", "Comprendiendo juntos"], ["English and Spanish side by side, vocabulary open, sentence frames and step-by-step help.", "Inglés y español lado a lado, vocabulario abierto, marcos de oración y ayuda paso a paso."]],
+    supported: [["Building Connections", "Construyendo conexiones"], ["Key vocabulary with translations, sentence starters and language help open; Spanish side by side when you turn it on.", "Vocabulario clave con traducciones, inicios de oración y ayuda de idioma abiertos; español lado a lado cuando lo actives."]],
+    growing: [["Growing Independence", "Creciendo en independencia"], ["Translations on vocabulary and sentence starters stay visible; the language-help panel starts folded. Open anything, anytime.", "Las traducciones del vocabulario y los inicios de oración siguen visibles; el panel de ayuda de idioma empieza cerrado. Abre lo que quieras, cuando quieras."]],
+    independent: [["Independent Application", "Aplicación independiente"], ["Academic English first; every support stays one click away, folded until you open it.", "Primero el inglés académico; cada apoyo queda a un clic, cerrado hasta que lo abras."]],
   };
   let supFoldOpen = false; // keeps the compact panel open after a change (the page redraws)
   function supportToggle(compact) {
@@ -328,7 +337,8 @@
       <div class="sl2-supopts">${SUPPORT_LEVELS.map(v => `<label title="${h(es() ? SUPPORT_TXT[v][1][1] : SUPPORT_TXT[v][1][0])}"><input type="radio" name="sl2-suplv" value="${v}" data-sl2-suplv${lv === v ? " checked" : ""}> ${es() ? SUPPORT_TXT[v][0][1] : SUPPORT_TXT[v][0][0]}</label>`).join("")}</div>
       <p class="sl2-small">${h(es() ? SUPPORT_TXT[lv][1][1] : SUPPORT_TXT[lv][1][0])}</p>
       <label class="sl2-suptr"><input type="checkbox" data-sl2-support ${on ? "checked" : ""} ${lv === "guided" ? "disabled" : ""}> ${L("Show Spanish (English) side by side", "Mostrar inglés (español) lado a lado")}</label>
-      <p class="sl2-small">${L("A learning preference, not a language level. Change it anytime; your progress stays.", "Es una preferencia de aprendizaje, no un nivel de idioma. Cámbiala cuando quieras; tu progreso se conserva.")}</p></fieldset>`;
+      <p class="sl2-small">${L("A learning preference, not a language level. Change it anytime; your progress stays.", "Es una preferencia de aprendizaje, no un nivel de idioma. Cámbiala cuando quieras; tu progreso se conserva.")}</p>
+      <p class="sl2-small">${L("Every level has the same goals and the same work. Narration, translation, vocabulary, accommodations and every other support stay available at every level, and using them never lowers your SkillScore.", "Todos los niveles tienen las mismas metas y el mismo trabajo. La narración, la traducción, el vocabulario, las adaptaciones y todos los demás apoyos siguen disponibles en cada nivel, y usarlos nunca baja tu SkillScore.")}</p></fieldset>`;
   }
   function groupBar() {
     const g = group();
@@ -341,14 +351,19 @@
   /* ---------- unit environment ---------- */
   function viewUnit() {
     const u = unitById(route.id), i = unitInfo(u), title = trText(u.title);
-    const tabs = [["today", L("Today", "Hoy"), ""], ["lessons", L("Lessons and journals", "Lecciones y diarios"), "/lessons"], ["guide", L("Unit guide", "Guía de la unidad"), "/guide"], ["labs", L("Labs and studios", "Laboratorios y estudios"), "/labs"]];
-    const head = `<p class="sl2-back"><a href="#/">← ${L("All units", "Todas las unidades")}</a></p>
-      <p class="sl2-kicker">${L("Unit", "Unidad")} ${u.id} · <span class="sl2-state-in">${ICON[STATE[i.state].icon]} ${es() ? STATE[i.state].es : STATE[i.state].en}</span></p>
+    const tabs = [["today", L("Today", "Hoy"), ""], ["lessons", L("Lessons and journals", "Lecciones y diarios"), "/lessons"], ["guide", L("Module guide", "Guía del módulo"), "/guide"], ["labs", L("Labs and studios", "Laboratorios y estudios"), "/labs"]];
+    const head = `<p class="sl2-back"><a href="#/">← ${L("All modules", "Todos los módulos")}</a></p>
+      <p class="sl2-kicker">${L("Module", "Módulo")} ${u.id} · <span class="sl2-state-in">${ICON[STATE[i.state].icon]} ${es() ? STATE[i.state].es : STATE[i.state].en}</span></p>
       <h1 class="sl2-h1">${h(title)}</h1>${supportToggle(true)}${i.preview ? teacherNote(i.at) : ""}`;
     if (!i.open) return `<div class="wrap sl2 sl2-unit" style="--acc: var(--u${u.id})" id="sl2-main" data-notr>${head}${lockedNotice(u.id)}</div>`;
+    if (route.tab === "today") {
+      // Nov 28: a class meeting in Guided Learning fills the view (see viewTodayPage); everything else keeps the unit tabs.
+      const body = route.day ? viewDay(u, route.day, true) : viewToday(u);
+      if (window.SLGuided && SLGuided.mode() === "guided" && body.includes('id="gl-root"')) return `<div class="wrap sl2 sl2-unit app-view cm-page" style="--acc: var(--u${u.id})" id="sl2-main"><div data-notr>${i.preview ? teacherNote(i.at) : ""}${body}</div></div>`;
+    }
     return `<div class="wrap sl2 sl2-unit" style="--acc: var(--u${u.id})" id="sl2-main">
       <div data-notr>${head}
-      <nav class="sl2-tabs" aria-label="${L("Unit sections", "Secciones de la unidad")}">${tabs.map(([k, t, p]) => `<a href="#/unit/${u.id}${p}"${route.tab === k ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav></div>
+      <nav class="sl2-tabs" aria-label="${L("Module sections", "Secciones del módulo")}">${tabs.map(([k, t, p]) => `<a href="#/unit/${u.id}${p}"${route.tab === k ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav></div>
       <div class="sl2-panel" id="sl2-panel">${route.tab === "today" ? `<div data-notr>${route.day ? viewDay(u, route.day, true) : viewToday(u)}</div>` : route.tab === "lessons" ? `<div data-notr>${viewArchive(u)}</div>` : route.tab === "labs" ? `<div data-notr>${viewStudios(u)}</div><div id="sl2-slot-labs"></div>` : `<div id="sl2-slot-units"></div>`}</div>
     </div>`;
   }
@@ -370,7 +385,7 @@
     return `<h2 class="sl2-h2">${L("Featured experiences and studios", "Experiencias destacadas y estudios")}</h2><ul class="sl2-studios">${list.map(x => studioCard(x, u.id)).join("")}</ul>`;
   }
   function studioCard(x, uid) {
-    const intro = x.introduces === uid && x.units.length > 1 ? ` <span class="sl2-pill">${L("Introduced in this unit", "Se presenta en esta unidad")}</span>` : "";
+    const intro = x.introduces === uid && x.units.length > 1 ? ` <span class="sl2-pill">${L("Introduced in this module", "Se presenta en este módulo")}</span>` : "";
     const act = x.status !== "available" ? `<span class="sl2-soon">${L("Coming soon", "Próximamente")}</span>`
       : x.route ? `<a class="btn" href="${h(x.route)}">${L("Open", "Abrir")}<span class="sr"> ${h(pick(x.title))}</span></a>`
       : x.href ? `<a class="btn" href="${h(x.href)}" target="_blank" rel="noopener">${L("Open", "Abrir")}<span class="sr"> ${h(pick(x.title))} ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a>`
@@ -389,26 +404,32 @@
     // Not a class day for this unit right now: say so honestly, and point to the right place.
     let msg;
     if (jf.state === "done") msg = L("The course is complete. Your lessons and journals stay here for review.", "El curso terminó. Tus lecciones y diarios quedan aquí para repasar.");
-    else if (jf.state === "today") msg = L(`Today's class is in Unit ${jf.unit}.`, `La clase de hoy es de la Unidad ${jf.unit}.`);
+    else if (jf.state === "today") msg = L(`Today's class is in Module ${jf.unit}.`, `La clase de hoy es del Módulo ${jf.unit}.`);
     else {
       const off = offReason(t), dow = parseD(t).getDay(), why = off ? (es() ? (REASON_ES[off] || off) : off) : dow === 0 || dow === 6 ? L("the weekend", "fin de semana") : L("not a class day for your periods", "no es día de clase para tus periodos");
-      msg = L(`No class today (${why}). Next class: ${fmtLong(jf.date)}, Unit ${jf.unit}. The lesson opens that morning at ${fmtTime(D.calendar.releaseTime)}.`, `Hoy no hay clase (${why}). Próxima clase: ${fmtLong(jf.date)}, Unidad ${jf.unit}. La lección se abre esa mañana a las ${fmtTime(D.calendar.releaseTime)}.`);
+      msg = L(`No class today (${why}). Next class: ${fmtLong(jf.date)}, Module ${jf.unit}. The lesson opens that morning at ${fmtTime(D.calendar.releaseTime)}.`, `Hoy no hay clase (${why}). Próxima clase: ${fmtLong(jf.date)}, Módulo ${jf.unit}. La lección se abre esa mañana a las ${fmtTime(D.calendar.releaseTime)}.`);
     }
     return `<div class="sl2-card sl2-status"><h2 class="sl2-h2">${L("Today", "Hoy")} · ${h(fmtLong(t))}</h2><p>${h(msg)}</p>
-      <p>${jf.state === "today" && jf.unit !== u.id ? `<a class="btn primary" href="#/unit/${jf.unit}">${L(`Go to Unit ${jf.unit}`, `Ir a la Unidad ${jf.unit}`)}</a> ` : ""}${last ? `<a class="btn" href="#/unit/${u.id}/day/${last.date}">${L("Open the most recent lesson", "Abrir la lección más reciente")} (${h(fmtShort(last.date))})</a> ` : ""}<a class="btn" href="#/unit/${u.id}/lessons">${L("All lessons", "Todas las lecciones")}</a></p></div>
+      <p>${jf.state === "today" && jf.unit !== u.id ? `<a class="btn primary" href="#/unit/${jf.unit}">${L(`Go to Module ${jf.unit}`, `Ir al Módulo ${jf.unit}`)}</a> ` : ""}${last ? `<a class="btn" href="#/unit/${u.id}/day/${last.date}">${L("Open the most recent lesson", "Abrir la lección más reciente")} (${h(fmtShort(last.date))})</a> ` : ""}<a class="btn" href="#/unit/${u.id}/lessons">${L("All lessons", "Todas las lecciones")}</a></p></div>
 `;
   }
   /** Slice 12: Today's Lesson as its own view: the current unit's Today content (calendar, odd/even group, release
       dates, overrides, ?date= preview, journal numbering all come from viewToday/lessonModel, unchanged). */
   function viewTodayPage() {
     const u = unitById(route.id), i = unitInfo(u);
+    // L6: when Guided Learning shows today's lesson, its compact task summary replaces the full checklist panel (one
+    // checklist per view); the Full Lesson view, and days without a lesson, keep the panel.
+    const body = viewToday(u), guidedLesson = !!(window.SLGuided && SLGuided.mode() === "guided" && body.includes('id="gl-root"'));
+    // Nov 28 (visual design handoff): the class meeting is its own full-width view (course map, heading, one card, one
+    // navigation pair); the page heading, checklist panel and tabs are not repeated above it.
+    if (guidedLesson) return `<div class="wrap sl2 sl2-unit app-view cm-page" style="--acc: var(--u${u.id})" id="sl2-main"><div data-notr>${i.preview ? teacherNote(i.at) : ""}${body}</div></div>`;
     return `<div class="wrap sl2 sl2-unit app-view app-today" style="--acc: var(--u${u.id})" id="sl2-main"><div data-notr>
-      <p class="app-eyebrow">${L("Unit", "Unidad")} ${u.id} · ${L("Today", "Hoy")} · ${h(fmtLong(today()))}</p>
+      <p class="app-eyebrow">${L("Module", "Módulo")} ${u.id} · ${L("Today", "Hoy")} · ${h(fmtLong(today()))}</p>
       <h1 class="sl2-h1">${L("Today’s Lesson", "Lección de hoy")}</h1>
-      <p class="sl2-meta">${h(trText(u.title))} · <a href="#/unit/${u.id}/lessons">${L("Lessons and journals", "Lecciones y diarios")}</a> · <a href="#/unit/${u.id}/guide">${L("Unit guide", "Guía de la unidad")}</a></p>
+      <p class="sl2-meta">${h(trText(u.title))} · <a href="#/unit/${u.id}/lessons">${L("Lessons and journals", "Lecciones y diarios")}</a> · <a href="#/unit/${u.id}/guide">${L("Module guide", "Guía del módulo")}</a></p>
       ${i.preview ? teacherNote(i.at) : ""}
-      ${window.SLChecklist && SLChecklist.panel ? SLChecklist.panel() : ""}
-      <div class="sl2-panel">${viewToday(u)}</div></div></div>`;
+      ${window.SLChecklist && SLChecklist.panel && !guidedLesson ? SLChecklist.panel() : ""}
+      <div class="sl2-panel">${body}</div></div></div>`;
   }
   function dayParts(u, day, g) {
     const v = weeks(), w = S.courseWeekOf(day, v);
@@ -418,6 +439,15 @@
     const keys = items.map(x => lessonKey(w === 0 ? 1 : w, x.k));
     return { w, items, keys, lessons: keys.map(k => D.lessons.days[k]).filter(Boolean) };
   }
+  /** C8 (authorized short-week protection): "fall odd" for this page's semester and a period group. */
+  const groupKey = g => { const sem = S.semesterOf ? S.semesterOf(D.calendar, startDate) : null; return sem && (g === "odd" || g === "even") ? sem + " " + g : null; };
+  /** C8: does this planned day fold for this group in this page's semester (the page's own weekPlan; pathway = level)? */
+  const keyFolded = (key, g) => { const m = /^w(\d\d)d([1-5])$/.exec(key || ""); if (!m || !g || !courseWeeks()) return false; const it = weekPlan(+m[1], g)[+m[2] - 1]; return !!(it && it.fold); };
+  /** C8: essential planned days that fold for this group and name one of these keys as their recovery class
+      (lessons.json kind + ifFolded, set by Mr. Bennett). Shown as "Also today (short week)"; requirements and due dates unchanged. */
+  const recoveriesFor = (keys, g) => { const gk = groupKey(g); if (!gk) return [];
+    return Object.entries(D.lessons.days).filter(([k, x]) => x && x.ifFolded && keys.includes(x.ifFolded[gk]) && !keys.includes(k) && keyFolded(k, g))
+      .map(([k]) => { const m = /^w(\d\d)d([1-5])$/.exec(k), it = weekPlan(+m[1], g)[+m[2] - 1]; return { key: k, t: it ? it.t : k }; }); };
   /** Everything about one class, from the existing data: used by the student dashboard, presentation mode,
       the substitute plan and the weekly plan, so they always agree. Lesson fields the teacher adds in the
       Lesson Manager (title, agenda, exit, activities, Canvas link, featured labs) replace the defaults. */
@@ -427,11 +457,16 @@
     if (!parts) return null;
     const ls = parts.lessons, w = parts.w === 0 ? 1 : parts.w, col = level === "col", unit = m ? m.unit : (S.unitOfWeek(D.units.units, w) || {}).id;
     const titled = ls.find(x => x.title && pick(x.title));
-    const agenda = parts.items.flatMap((x, n) => { const own = ls[n] && ls[n].agenda; return own ? (es() ? own.es : own.en).map(t => ({ t, speech: false })) : [{ t: trText(x.t), speech: x.speech }]; });
+    // L6: each item carries its optional activity type (lessons.json agendaTypes, set by the teacher; null = not specified).
+    const typeOf = (n, i) => { const a = ls[n] && ls[n].agendaTypes; return Array.isArray(a) && typeof a[i] === "string" ? a[i] : null; };
+    const agenda = parts.items.flatMap((x, n) => { const own = ls[n] && ls[n].agenda; return own ? (es() ? own.es : own.en).map((t, i) => ({ t, speech: false, type: typeOf(n, i) })) : [{ t: trText(x.t), speech: x.speech, type: typeOf(n, 0) }]; });
+    // C8: recovered essential work from a folded day of a short week, after the class's own agenda (one note each).
+    const rec = recoveriesFor(parts.keys, g);
+    rec.forEach(r => agenda.push({ t: L("Also today (short week): ", "También hoy (semana corta): ") + trText(r.t), speech: false, type: null, recover: r.key }));
     const dues = window.nextDues ? nextDues(20).filter(e => (e.type === "speech" ? e.days.some(d => isoD(d) === day) : isoD(e.d) === day)) : [];
     const uniq = a => [...new Set(a)];
     return {
-      day, group: g, meeting: m, unit, week: parts.w, extendOf: m && m.extendOf || null, keys: parts.keys, lessons: ls,
+      day, group: g, meeting: m, unit, week: parts.w, extendOf: m && m.extendOf || null, keys: parts.keys, lessons: ls, recovered: rec.map(r => r.key),
       title: titled ? pick(titled.title) : trText(topicOf(w)) || "", topic: trText(topicOf(w)) || "",
       objectives: ls.map(x => ({ learn: col && x.col ? x.col : x.learn, lang: x.lang })),
       journal: m ? m.journal : null, agenda, dues,
@@ -523,25 +558,30 @@
     if (day > t || !S.isOpen(S.lessonReleaseAt(day, opts(g)), now())) return `<div class="sl2-card sl2-locked"><p>${ICON.lock} ${L(`This lesson opens ${dot(fmtAt(S.lessonReleaseAt(day, opts(g))))}`, `Esta lección se abre el ${dot(fmtAt(S.lessonReleaseAt(day, opts(g))))}`)}</p></div>`;
     const m = S.meetings(opts(g)).find(x => x.date === day);
     if (!m) return `<div class="sl2-card"><p>${L("Your class does not meet on this day.", "Tu clase no se reúne este día.")}</p><p><a class="btn" href="#/unit/${u.id}/lessons">${L("All lessons", "Todas las lecciones")}</a></p></div>`;
-    if (m.unit !== u.id) return `<div class="sl2-card"><p>${L(`This class belongs to Unit ${m.unit}.`, `Esta clase pertenece a la Unidad ${m.unit}.`)} <a href="#/unit/${m.unit}/day/${day}">${L("Open it there", "Ábrela allí")}</a></p></div>`;
+    if (m.unit !== u.id) return `<div class="sl2-card"><p>${L(`This class belongs to Module ${m.unit}.`, `Esta clase pertenece al Módulo ${m.unit}.`)} <a href="#/unit/${m.unit}/day/${day}">${L("Open it there", "Ábrela allí")}</a></p></div>`;
     const M = lessonModel(day, g), j = M.journal, sup = supportsOn(), col = level === "col";
+    // L5: Guided Learning (default) or the Full Lesson view (js/learn.js, SLGuided). Both come from this same lesson model.
+    const gm = !!(window.SLGuided && SLGuided.mode() === "guided");
     const two = (o, cls) => { const a = pick(o), b = sup ? other(o) : ""; return `<p${cls ? ` class="${cls}"` : ""}>${h(a)}${b && b !== a ? `<span class="sl2-alt" lang="${es() ? "en" : "es"}">${h(b)}</span>` : ""}</p>`; };
     const objs = M.objectives.map((o, n) => `<div class="sl2-obj">
         ${M.objectives.length > 1 ? `<p class="sl2-objn">${L("Part", "Parte")} ${n + 1}</p>` : ""}
         <h3>${L("Learning objective", "Objetivo de aprendizaje")}</h3>${two(o.learn)}
         <h3>${L("Language objective", "Objetivo de lenguaje")}</h3>${two(o.lang)}</div>`).join("");
     const exp = j && j.experience && D.studios.experiences.find(x => x.id === j.experience);
+    // L5: shared by the Full Lesson view (below) and the Guided Learning steps (js/learn.js), so both show the same journal.
+    const jCols = j ? `<div class="sl2-cols"><div><h3>${L("Vocabulary", "Vocabulario")}</h3><ul class="sl2-chips">${j.vocab.en.map((wd, x) => `<li>${h(es() ? j.vocab.es[x] : wd)}${sup ? ` <span class="sl2-alt" lang="${es() ? "en" : "es"}">${h(es() ? wd : j.vocab.es[x])}</span>` : ""}</li>`).join("")}</ul></div>
+        ${(() => { const list = `<ul class="sl2-frames">${j.frames.en.map((f, x) => `<li>${h(es() ? j.frames.es[x] : f)}${sup ? `<span class="sl2-alt" lang="${es() ? "en" : "es"}">${h(es() ? f : j.frames.es[x])}</span>` : ""}</li>`).join("")}</ul>`;
+          return supportLevel() === "independent" ? `<details class="sl2-fold"><summary>${L("Sentence starters (optional)", "Inicios de oración (opcional)")}</summary>${list}</details>` : `<div><h3>${L("Sentence starters", "Inicios de oración")}</h3>${list}</div>`; })()}</div>` : "";
+    const jSteps = j ? `${supportLevel() === "guided" ? `<ol class="sl2-steps-mini" aria-label="${L("How to do your journal", "Cómo hacer tu diario")}"><li>${L("Read the prompt. Ask: what is the question?", "Lee la pregunta. Pregúntate: ¿qué me pide?")}</li><li>${L("Look at the vocabulary words.", "Mira las palabras de vocabulario.")}</li><li>${L("Choose a sentence starter.", "Elige un inicio de oración.")}</li><li>${L("Write for 10 minutes in your journal.", "Escribe 10 minutos en tu diario.")}</li><li>${L("Stand up and share with someone new.", "Ponte de pie y comparte con alguien nuevo.")}</li></ol>` : ""}` : "";
     const journal = j ? `<section class="sl2-card sl2-journal app-step" aria-labelledby="sl2-jh">
         <p class="sl2-kicker">02 · ${ICON.pen} ${L("Daily Learning Journal", "Diario de aprendizaje")} #${m.number} · ${L("Set", "Grupo")} ${m.set} ${L("(Journals", "(Diarios")} ${(m.set - 1) * 10 + 1}–${m.set * 10}, 100 ${L("points)", "puntos)")}</p>
         <h2 class="sl2-h2" id="sl2-jh">${h(pick(j.title || j.focus))}</h2>
         ${two(j.prompt, "sl2-prompt")}
         <p class="sl2-how"><b>${h(pick(j.expect || DEFAULT_EXPECT))}</b>${j.alt ? ` <span>${L("Prefer not to share something personal?", "¿Prefieres no compartir algo personal?")} ${h(pick(j.alt))}</span>` : ""}</p>
-        <div class="sl2-cols"><div><h3>${L("Vocabulary", "Vocabulario")}</h3><ul class="sl2-chips">${j.vocab.en.map((wd, x) => `<li>${h(es() ? j.vocab.es[x] : wd)}${sup ? ` <span class="sl2-alt" lang="${es() ? "en" : "es"}">${h(es() ? wd : j.vocab.es[x])}</span>` : ""}</li>`).join("")}</ul></div>
-        ${(() => { const list = `<ul class="sl2-frames">${j.frames.en.map((f, x) => `<li>${h(es() ? j.frames.es[x] : f)}${sup ? `<span class="sl2-alt" lang="${es() ? "en" : "es"}">${h(es() ? f : j.frames.es[x])}</span>` : ""}</li>`).join("")}</ul>`;
-          return supportLevel() === "independent" ? `<details class="sl2-fold"><summary>${L("Sentence starters (optional)", "Inicios de oración (opcional)")}</summary>${list}</details>` : `<div><h3>${L("Sentence starters", "Inicios de oración")}</h3>${list}</div>`; })()}</div>
-        ${supportLevel() === "guided" ? `<ol class="sl2-steps-mini" aria-label="${L("How to do your journal", "Cómo hacer tu diario")}"><li>${L("Read the prompt. Ask: what is the question?", "Lee la pregunta. Pregúntate: ¿qué me pide?")}</li><li>${L("Look at the vocabulary words.", "Mira las palabras de vocabulario.")}</li><li>${L("Choose a sentence starter.", "Elige un inicio de oración.")}</li><li>${L("Write for 10 minutes in your journal.", "Escribe 10 minutos en tu diario.")}</li><li>${L("Stand up and share with someone new.", "Ponte de pie y comparte con alguien nuevo.")}</li></ol>` : ""}
+        ${jCols}
+        ${jSteps}
         <div class="sl2-share">${ICON.people} <div><h3>${L("Stand and share", "Ponte de pie y comparte")}</h3>${two(j.share)}<p class="sl2-small">${L("When you finish writing, stand up and share with someone new in the room.", "Cuando termines de escribir, ponte de pie y comparte con alguien nuevo del salón.")}</p></div></div>
-        ${digitalJournal(day, m, j)}
+        ${gm ? "" : digitalJournal(day, m, j)}
         ${exp ? `<p class="sl2-small">${L("Connected experience:", "Experiencia relacionada:")} ${exp.status === "available" && exp.route ? `<a href="${h(exp.route)}">${h(pick(exp.title))}</a>` : h(pick(exp.title))}${exp.status === "available" ? "" : ` (${L("coming soon", "próximamente")})`}</p>` : ""}
       </section>` : `<section class="sl2-card sl2-journal"><p>${L("No journal is assigned for this class.", "No hay diario asignado para esta clase.")}${m.note ? ` (${h(m.note)})` : ""}</p></section>`;
     const canvas = M.canvas.map(c => `<li><b>${L("Canvas:", "Canvas:")}</b> <a href="${h(c.url)}" target="_blank" rel="noopener">${h(c.label ? pick(c.label) : L("Open the assignment", "Abrir la tarea"))}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`);
@@ -550,28 +590,58 @@
       .concat(canvas)
       .concat(M.dues.map(e => `<li><b>${L("Turn in:", "Entregar:")}</b> ${h(es() ? e.t[1] : e.t[0])} · <a href="https://myapps.classlink.com/home" target="_blank" rel="noopener">${L("Canvas through ClassLink", "Canvas por ClassLink")}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`))
       .concat([`<li>${M.exit ? `<b>${L("Exit reflection:", "Reflexión final:")}</b> ${h(pick(M.exit))}` : L("Exit check: test yourself against today's success criteria.", "Revisión final: compárate con los criterios de éxito de hoy.")}</li>`]).join("");
+    // L6: Guided Learning's agenda shows the teacher-set activity type and its short description (never inferred).
+    const AT = window.SLManage && SLManage.AGENDA_TYPES ? Object.fromEntries(SLManage.AGENDA_TYPES.map(x => [x.id, x])) : {};
+    const uniqTypes = a => [...new Set(a.map(x => x.type).filter(Boolean))];
+    const glAgenda = [`<li>${L("Daily Learning Journal: write for 10 minutes, then stand and share with someone new.", "Diario de aprendizaje: escribe 10 minutos y luego ponte de pie y comparte con alguien nuevo.")}</li>`]
+      .concat(M.agenda.map(x => { const t = x.type && AT[x.type]; return `<li>${x.speech ? `<b>${L("Speeches:", "Discursos:")}</b> ` : ""}${h(x.t)}${t ? ` <span class="gl-type">${h(pick(t.label))}</span><br><span class="lr-small">${h(pick(t.expect))}</span>` : ""}</li>`; }))
+      .concat(canvas)
+      .concat(M.dues.map(e => `<li><b>${L("Turn in:", "Entregar:")}</b> ${h(es() ? e.t[1] : e.t[0])} · <a href="https://myapps.classlink.com/home" target="_blank" rel="noopener">${L("Canvas through ClassLink", "Canvas por ClassLink")}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`))
+      .concat([`<li>${M.exit ? `<b>${L("Exit reflection:", "Reflexión final:")}</b> ${h(pick(M.exit))}` : L("Exit check: test yourself against today's success criteria.", "Revisión final: compárate con los criterios de éxito de hoy.")}</li>`]).join("");
     const labIds = M.activities.length ? M.activities.concat((UNIT_LABS[u.id] || []).filter(x => !M.activities.includes(x))) : (UNIT_LABS[u.id] || []);
     const labs = labIds.filter(id => LAB_NAMES[id]).map((id, n) => `<button type="button" class="btn${n < M.activities.length ? " primary" : ""}" data-sl2-lab="${id}">${h(es() ? LAB_NAMES[id][1] : LAB_NAMES[id][0])}</button>`).join(" ");
     const studios = D.studios.experiences.filter(x => (x.units.includes(u.id) || M.featured.includes(x.id)) && (x.audience === "all" || col) && x.status === "available");
     // Slice 12: readings, model speeches and videos come from the existing course data (chapters, VIDEOS, SPEECHES).
-    const reads = (u.reads || []).filter(c => typeof CH !== "undefined" && CH[c]).map(c => `<li><a href="${h(BOOK + CH[c][0])}" target="_blank" rel="noopener">${L("Ch.", "Cap.")} ${c}: ${h(trText(CH[c][1]))}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`).join("");
+    const book = c => typeof bookChapter === "function" ? bookChapter(c) : (typeof CH !== "undefined" && CH[c] ? { url: BOOK + CH[c][0], title: CH[c][1] } : null);
+    const reads = (u.reads || []).filter(c => typeof CH !== "undefined" && CH[c] && book(c)).map(c => `<li><a href="${h(book(c).url)}" target="_blank" rel="noopener">${L("Ch.", "Cap.")} ${c}: ${h(trText(book(c).title))}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`).join("");
     const vids = (typeof VIDEOS !== "undefined" && VIDEOS[u.id] || []).slice(0, 3).map(v => `<li><a href="${h(v.url)}" target="_blank" rel="noopener">${h(v.title)}<span class="sr"> ${L("(YouTube, opens in a new tab)", "(YouTube, se abre en una pestaña nueva)")}</span> ↗</a>${v.note ? ` <span class="sl2-small">${h(v.note)}</span>` : ""}</li>`).join("");
     const models = (typeof SPEECHES !== "undefined" ? SPEECHES : []).filter(x => x.unit === u.id).map(x => `<li><a href="#/resources/speeches">${h(x.title)}</a> <span class="sl2-small">${h(x.speaker)}</span></li>`).join("");
     const asg = u.assign && (u.assign[col ? "col" : "hs"] || u.assign.hs), pr = P.unit(u.id);
     const progress = `<p>${ICON[STATE[unitInfo(u).state].icon]} ${es() ? STATE[unitInfo(u).state].es : STATE[unitInfo(u).state].en}${pr.quizBest != null ? ` · ${L("Reading check", "Comprobación de lectura")} ${pr.quizBest}%` : ""}${pr.testBest != null ? ` · ${L("Practice test", "Examen de práctica")} ${pr.testBest}%` : ""}</p>
       <p class="sl2-small">${L("Self-check progress saved in this browser; not a grade. Canvas is the official record.", "Progreso de autoevaluación guardado en este navegador; no es una calificación. Canvas es el registro oficial.")}</p><p><a href="#/achievements">${L("My Achievements", "Mis logros")} →</a></p>`;
-    return `<div class="sl2-day">
+    // L5: the Guided Learning steps reuse these pieces (no second copy of the lesson data).
+    GLP[day] = {
+      unit: u.id, day, keys: M.keys, journalId: j ? j.id : null, number: m.number, speech: M.agenda.some(x => x.speech), extendOf: M.extendOf, draft: M.draft,
+      title: M.title, objectives: objs || `<p>${L("No objectives are set for this day.", "No hay objetivos para este día.")}</p>`,
+      success: M.success.length ? `<ul class="sl2-success">${M.success.map(x => `<li>${ICON.check} ${h(x)}</li>`).join("")}</ul>` : "",
+      journal: j ? `<p class="sl2-kicker">${ICON.pen} ${L("Daily Learning Journal", "Diario de aprendizaje")} #${m.number}</p><h3 class="sl2-h3">${h(pick(j.title || j.focus))}</h3>${two(j.prompt, "sl2-prompt")}
+        <p class="sl2-how"><b>${h(pick(j.expect || DEFAULT_EXPECT))}</b>${j.alt ? ` <span>${L("Prefer not to share something personal?", "¿Prefieres no compartir algo personal?")} ${h(pick(j.alt))}</span>` : ""}</p>${jCols}${jSteps}${gm ? digitalJournal(day, m, j) : ""}` : "",
+      // Nov 28 (class meeting): the journal without its own heading (the screen gives it), and Canvas work only when assigned.
+      journalTitle: j ? pick(j.title || j.focus) : "", journalBody: j ? `${two(j.prompt, "sl2-prompt")}
+        <p class="sl2-how"><b>${h(pick(j.expect || DEFAULT_EXPECT))}</b>${j.alt ? ` <span>${L("Prefer not to share something personal?", "¿Prefieres no compartir algo personal?")} ${h(pick(j.alt))}</span>` : ""}</p>${jCols}${jSteps}${gm ? digitalJournal(day, m, j) : ""}` : "",
+      canvas: canvas.length || M.dues.length ? `<ul class="sl2-agenda">${canvas.join("")}${M.dues.map(e => `<li><b>${L("Turn in:", "Entregar:")}</b> ${h(es() ? e.t[1] : e.t[0])} · <a href="https://myapps.classlink.com/home" target="_blank" rel="noopener">${L("Canvas through ClassLink", "Canvas por ClassLink")}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`).join("")}</ul>` : "",
+      share: j ? `<div class="sl2-share">${ICON.people} <div>${two(j.share)}<p class="sl2-small">${L("When you finish writing, stand up and share with someone new in the room.", "Cuando termines de escribir, ponte de pie y comparte con alguien nuevo del salón.")}</p></div></div>` : "",
+      agenda: `<ol class="sl2-agenda">${glAgenda}</ol>`, agendaTypes: uniqTypes(M.agenda), agendaItems: M.agenda.map(x => ({ t: x.t, speech: !!x.speech, type: x.type || null, recover: x.recover || null })),
+      apply: `<h3 class="sl2-h3">${M.activities.length ? L("Today's activities", "Actividades de hoy") : L("Activities for this module", "Actividades de este módulo")}</h3><p class="sl2-btns">${labs}</p>${studios.length ? `<ul class="sl2-studios">${studios.map(x => studioCard(x, u.id)).join("")}</ul>` : ""}<p class="sl2-small"><a href="#/labs">${L("All Learning Labs", "Todos los laboratorios")} →</a></p>`,
+      tasks: gm && window.SLChecklist && SLChecklist.lessonSummary ? (day2, open) => SLChecklist.lessonSummary(day2, { guided: true, open }) : null,
+      hasActivities: M.activities.length > 0, hasLabs: labIds.some(id => LAB_NAMES[id]) || studios.length > 0, exit: M.exit ? pick(M.exit) : null, ai: aiCard(M.ai, true)
+    };
+    const modeBar = window.SLGuided ? `<div class="gl-modes sl2-noprint" role="group" aria-label="${L("How to show today's lesson", "Cómo mostrar la lección de hoy")}">
+      <button type="button" class="gl-mode${gm ? " is-on" : ""}" data-gl-mode="guided" aria-pressed="${gm}">${L("Guided Learning", "Aprendizaje guiado")}</button><button type="button" class="gl-mode${gm ? "" : " is-on"}" data-gl-mode="full" aria-pressed="${!gm}">${L("Full Lesson view", "Vista completa de la lección")}</button>
+      <span class="sl2-small">${gm ? L("One step at a time. The whole agenda is always one click away.", "Un paso a la vez. La agenda completa siempre está a un clic.") : L("Everything for today on one page.", "Todo lo de hoy en una sola página.")}</span></div>` : "";
+    // Nov 28 (class meeting): in Guided Learning the course map holds the view switch, so the mode bar shows only in the Full Lesson view.
+    return `<div class="gl-wrap" data-gl-day="${h(day)}" data-gl-unit="${u.id}">${gm ? "" : modeBar}${gm ? `<div class="gl-root" id="gl-root" data-notr><p class="sl2-small">${L("Loading today's steps…", "Cargando los pasos de hoy…")}</p></div>` : ""}<div class="gl-full"${gm ? " hidden" : ""}>` + `<div class="sl2-day">
       <p class="sl2-kicker">${isPast ? `${L("Past lesson", "Lección anterior")} · ` : ""}${h(fmtLong(day))} · ${M.week === 0 ? L("Getting started", "Primeros días") : `${L("Week", "Semana")} ${M.week}`} · ${h(groupLabel(g, es()))}</p>
       <h2 class="sl2-h2 sl2-lesson">${isPast ? L("Lesson", "Lección") : L("Today's lesson", "Lección de hoy")}: ${h(M.title)}${M.topic && M.topic !== M.title ? ` <span class="sl2-week">${L("This week:", "Esta semana:")} ${h(M.topic)}</span>` : ""}</h2>
       ${M.extendOf ? `<p class="sl2-teachnote">${L(`Extended lesson: we continue the lesson from ${fmtLong(M.extendOf)}.`, `Lección extendida: continuamos la lección del ${fmtLong(M.extendOf)}.`)}</p>` : ""}
       ${M.draft ? `<p class="sl2-small">${L("Lesson objectives are drafts awaiting teacher review.", "Los objetivos de la lección son borradores en revisión del maestro.")}</p>` : ""}
-      ${window.SLChecklist && SLChecklist.lessonSummary && !(route && route.name === "today") ? SLChecklist.lessonSummary(day) : ""}
+      ${!gm && window.SLChecklist && SLChecklist.lessonSummary && !(route && route.name === "today") ? SLChecklist.lessonSummary(day) : ""}
       <div class="sl2-daygrid">
       <div class="sl2-daymain">
-      <section class="sl2-card app-step" aria-label="${L("Objectives", "Objetivos")}"><p class="app-eyebrow">01 · ${L("Learning goals", "Metas de aprendizaje")}</p>${objs || `<p>${L("No objectives are set for this day.", "No hay objetivos para este día.")}</p>`}</section>
+      <section class="sl2-card app-step" aria-label="${L("Objectives", "Objetivos")}"><p class="app-eyebrow">01 · ${L("Learning objectives", "Objetivos de aprendizaje")}</p>${objs || `<p>${L("No objectives are set for this day.", "No hay objetivos para este día.")}</p>`}</section>
       ${journal}
       <section class="sl2-card app-step"><p class="app-eyebrow">03 · ${L("Today’s learning", "El aprendizaje de hoy")}</p><h2 class="sl2-h3">${L("Today's agenda", "Agenda de hoy")}</h2><ol class="sl2-agenda">${agenda}</ol></section>
-      <section class="sl2-card app-step"><p class="app-eyebrow">04 · ${L("Practice", "Práctica")}</p><h2 class="sl2-h3">${M.activities.length ? L("Today's activities", "Actividades de hoy") : L("Activities for this unit", "Actividades de esta unidad")}</h2><p class="sl2-btns">${labs}</p>
+      <section class="sl2-card app-step"><p class="app-eyebrow">04 · ${L("Practice", "Práctica")}</p><h2 class="sl2-h3">${M.activities.length ? L("Today's activities", "Actividades de hoy") : L("Activities for this module", "Actividades de este módulo")}</h2><p class="sl2-btns">${labs}</p>
         ${studios.length ? `<ul class="sl2-studios">${studios.map(x => studioCard(x, u.id)).join("")}</ul>` : ""}<p class="sl2-small"><a href="#/labs">${L("All Learning Labs", "Todos los laboratorios")} →</a></p></section>
       </div>
       <aside class="sl2-dayside" aria-label="${L("Today at a glance", "Hoy de un vistazo")}">
@@ -583,19 +653,20 @@
         ${models ? `<p class="sl2-small"><b>${L("Model speeches", "Discursos modelo")}</b></p><ul class="sl2-links">${models}</ul>` : ""}
         ${vids ? `<p class="sl2-small"><b>${L("Example videos", "Videos de ejemplo")}</b></p><ul class="sl2-links">${vids}</ul><p class="sl2-small"><a href="#/resources/videos">${L("All example videos", "Todos los videos")} →</a></p>` : ""}</section>` : ""}
       ${asg ? `<section class="sl2-card"><h2 class="sl2-h3">${L("Assignment reminder", "Recordatorio de la tarea")}</h2><p><b>${h(trText(asg.name))}</b></p><p class="sl2-small">${asg.meta.map(x => h(trText(x))).join(" · ")}</p><p class="sl2-small"><a href="#/unit/${u.id}/guide">${L("Requirements and rubric", "Requisitos y rúbrica")} →</a></p></section>` : ""}
-      <section class="sl2-card"><h2 class="sl2-h3">${L("My progress in this unit", "Mi progreso en esta unidad")}</h2>${progress}</section>
+      <section class="sl2-card"><h2 class="sl2-h3">${L("My progress in this module", "Mi progreso en este módulo")}</h2>${progress}</section>
       </aside>
       </div>
       ${isPast ? `<p><a class="btn" href="#/unit/${u.id}/lessons">← ${L("All lessons", "Todas las lecciones")}</a></p>` : ""}
-    </div>`;
+    </div></div></div>`;
   }
+  const GLP = {}; // L5: day → the pieces of that day's lesson, for the Guided Learning steps
 
   /* ---------- archive ---------- */
   function viewArchive(u) {
     const g = group(); if (!g) return `<div class="sl2-card">${groupBar()}</div>`;
     const t = today(), n = now();
     const list = S.meetings(opts(g)).filter(m => m.unit === u.id && S.isOpen(S.lessonReleaseAt(m.date, opts(g)), n)).reverse();
-    if (!list.length) return `<div class="sl2-card"><p>${L("No lessons have opened in this unit yet.", "Todavía no se ha abierto ninguna lección en esta unidad.")}</p></div>`;
+    if (!list.length) return `<div class="sl2-card"><p>${L("No lessons have opened in this module yet.", "Todavía no se ha abierto ninguna lección en este módulo.")}</p></div>`;
     return `<h2 class="sl2-h2">${L("Lessons and journals", "Lecciones y diarios")}</h2>
       <p class="sl2-small">${L("Every lesson that has opened for your class, newest first. Use this if you were absent or want to review.", "Todas las lecciones que se han abierto para tu clase, de la más reciente a la más antigua. Úsalo si faltaste o quieres repasar.")}</p>
       <ol class="sl2-archive" reversed>${list.map(m => { const parts = dayParts(u, m.date, g), topic = trText(topicOf(parts.w === 0 ? 1 : parts.w));
@@ -609,7 +680,7 @@
     if (!d) { d = document.createElement("dialog"); d.id = "sl2Teacher"; d.setAttribute("aria-labelledby", "sl2TeacherH"); d.setAttribute("data-notr", ""); document.body.appendChild(d); }
     const on = teacherOn();
     d.innerHTML = `<div class="mw"><h2 id="sl2TeacherH">${L("Teacher tools", "Herramientas del maestro")}</h2>
-      <p class="sl2-small">${L("This is a classroom pacing control, not a secure sign-in. The site and its files are public, and anyone who learns the code can use it. Teacher view opens future units on this browser and lets you preview any date.", "Este es un control para el ritmo de la clase, no un inicio de sesión seguro. El sitio y sus archivos son públicos, y cualquiera que conozca el código puede usarlo. La vista del maestro abre unidades futuras en este navegador y permite ver cualquier fecha.")}</p>
+      <p class="sl2-small">${L("This is a classroom pacing control, not a secure sign-in. The site and its files are public, and anyone who learns the code can use it. Teacher view opens future modules on this browser and lets you preview any date.", "Este es un control para el ritmo de la clase, no un inicio de sesión seguro. El sitio y sus archivos son públicos, y cualquiera que conozca el código puede usarlo. La vista del maestro abre unidades futuras en este navegador y permite ver cualquier fecha.")}</p>
       ${on ? `<p class="sl2-btns"><a class="btn primary" href="#/teacher" data-sl2-close>${L("Open the Lesson Manager", "Abrir el administrador de lecciones")}</a> <a class="btn" href="#/present" data-sl2-close>${L("Present today's lesson", "Presentar la lección de hoy")}</a></p>
         <label for="sl2PrevDate"><b>${L("Preview the site on a date", "Ver el sitio en una fecha")}</b></label>
         <input id="sl2PrevDate" type="date" value="${h(today())}">
@@ -686,7 +757,7 @@
       return `<section class="sl2-achsec app-achsec is-${k}" aria-labelledby="sl2-lv-${k}"><p class="app-eyebrow">${h(pick(L0))}</p><h2 class="sl2-h2" id="sl2-lv-${k}">${L(HEAD[k][0], HEAD[k][1])}</h2><p class="sl2-small">${h(pick(L0.about))}</p><ul class="sl2-badges">${list.map(badgeCard).join("")}</ul></section>`; };
     const coming = st.res.filter(r => r.status === "coming");
     const unitRows = units.map(i => { const pr = i.pr, stt = STATE[i.state];
-      return `<tr><th scope="row">${L("Unit", "Unidad")} ${i.u.id}: ${h(trText(i.u.short))}</th><td>${pr.quizBest == null ? "—" : `${pr.quizBest}%${pr.mastered ? ` ${ICON.star}<span class="sr"> ${L("mastered", "dominado")}</span>` : ""}`}</td><td>${pr.testBest == null ? "—" : `${pr.testBest}%`}</td><td>${ICON[stt.icon]} ${es() ? stt.es : stt.en}</td></tr>`; }).join("");
+      return `<tr><th scope="row">${L("Module", "Módulo")} ${i.u.id}: ${h(trText(i.u.short))}</th><td>${pr.quizBest == null ? "—" : `${pr.quizBest}%${pr.mastered ? ` ${ICON.star}<span class="sr"> ${L("mastered", "dominado")}</span>` : ""}`}</td><td>${pr.testBest == null ? "—" : `${pr.testBest}%`}</td><td>${ICON[stt.icon]} ${es() ? stt.es : stt.en}</td></tr>`; }).join("");
     return `<div class="wrap sl2 app-view app-ach" id="sl2-main" data-notr>
       <p class="app-eyebrow">${L("My learning portfolio", "Mi portafolio de aprendizaje")}</p>
       <h1 class="sl2-h1">${L("My Achievements", "Mis logros")}</h1>
@@ -694,16 +765,17 @@
       <p class="sl2-print-only">${L(`Learning summary · printed ${fmtLong(today())}`, `Resumen de aprendizaje · impreso el ${fmtLong(today())}`)}</p>
       <dl class="sl2-stats">
         <div><dt>${L("Badges earned", "Insignias obtenidas")}</dt><dd>${st.res.filter(r => r.state === "earned").length} ${L("of", "de")} ${st.res.filter(r => r.status === "active").length}</dd></div>
-        <div><dt>${L("Units completed", "Unidades completadas")}</dt><dd>${done} ${L("of", "de")} 6</dd></div>
+        <div><dt>${L("Modules completed", "Módulos completados")}</dt><dd>${done} ${L("of", "de")} 6</dd></div>
         <div><dt>${L("Learning points", "Puntos de aprendizaje")}</dt><dd>${st.pts.total}</dd></div>
       </dl>
       <p class="sl2-small">${L("Learning points count each mastered lab activity, Beyond the Podium skill, reading check and practice test once, plus each badge. There are no leaderboards; this page is only for you.", "Los puntos de aprendizaje cuentan una vez cada actividad de laboratorio, habilidad de Beyond the Podium, comprobación de lectura y examen de práctica dominados, más cada insignia. No hay clasificaciones; esta página es solo para ti.")}</p>
       <p class="sl2-btns sl2-noprint"><a class="btn primary" href="#/portfolio">${L("My Communication Achievement Portfolio", "Mi portafolio de logros de comunicación")}</a> <button type="button" class="btn" data-mywork="1">${L("Back up my progress", "Copiar mi progreso")}</button> <button type="button" class="btn" data-sl2-print>${L("Print my learning summary", "Imprimir mi resumen de aprendizaje")}</button></p>
       ${window.SLCert ? SLCert.reminder() : ""}
       <p class="sl2-small sl2-noprint">${L("Certificates and the portfolio are records you can keep, print or share; they cannot restore progress. The progress backup file restores your progress on another computer. Ad Detective keeps its own records in its Notebook.", "Los certificados y el portafolio son registros que puedes guardar, imprimir o compartir; no restauran tu progreso. El archivo de copia restaura tu progreso en otra computadora. Ad Detective guarda sus propios registros en su Cuaderno.")}</p>
-      <h2 class="sl2-h2">${L("Unit completion", "Unidades completadas")}</h2>
-      <p class="sl2-small">${L("A unit is completed when its reading check is 80% or higher and its practice test is done.", "Una unidad está completada cuando su comprobación de lectura es de 80% o más y su examen de práctica está hecho.")}</p>
-      <div class="sl2-tablewrap"><table class="sl2-table"><thead><tr><th scope="col">${L("Unit", "Unidad")}</th><th scope="col">${L("Reading check (best)", "Comprobación de lectura (mejor)")}</th><th scope="col">${L("Practice test (best)", "Examen de práctica (mejor)")}</th><th scope="col">${L("Status", "Estado")}</th></tr></thead><tbody>${unitRows}</tbody></table></div>
+      <h2 class="sl2-h2">${L("Module completion", "Módulos completados")}</h2>
+      <p class="sl2-small">${L("A module is completed when its reading check is 80% or higher and its practice test is done.", "Un módulo está completado cuando su comprobación de lectura es de 80% o más y su examen de práctica está hecho.")}</p>
+      <div class="sl2-tablewrap"><table class="sl2-table"><thead><tr><th scope="col">${L("Module", "Módulo")}</th><th scope="col">${L("Reading check (best)", "Comprobación de lectura (mejor)")}</th><th scope="col">${L("Practice test (best)", "Examen de práctica (mejor)")}</th><th scope="col">${L("Status", "Estado")}</th></tr></thead><tbody>${unitRows}</tbody></table></div>
+      <section class="sl2-achsec" id="sk-journey" hidden aria-labelledby="sk-journey-h"></section>
       ${sec("knowledge")}${sec("applied")}
       ${(() => { const list = st.res.filter(r => indep.includes(r.badge.id) && r.status === "active"); return list.length ? `<section class="sl2-achsec app-achsec is-independent" aria-labelledby="sl2-lv-ind"><p class="app-eyebrow">${L("Applied learning", "Aprendizaje aplicado")}</p><h2 class="sl2-h2" id="sl2-lv-ind">${L("Independent mastery", "Dominio independiente")}</h2><p class="sl2-small">${L("Badges that bring several skills together across a whole experience, done on your own.", "Insignias que reúnen varias habilidades en toda una experiencia, hechas por tu cuenta.")}</p><ul class="sl2-badges">${list.map(badgeCard).join("")}</ul></section>` : ""; })()}
       ${sec("communication")}
@@ -788,6 +860,6 @@
   }
   try { achState(); } catch (e) {} // records anything already earned, silently (no celebration on load)
   try { if (window.SLSound) SLSound.unitOpened(null, openUnitIds(), false); } catch (e) {} // first visit: units already open are recorded silently
-  window.SL2 = { IN_APP, dayParts, addRoute, host, choosePath, supportToggle, groupBar, viewDay, unitById, STATE, AC, SUPPORT_LEVELS, path, colEnabled: () => COL_ENABLED, colUnlocked: () => colUnlocked(), siteBase, refresh, route: () => route, currentUnitId, unitInfo, lessonModel, opts, weeks, fmtLong, fmtShort, fmtAt, lessonKey, unitOpen, released, releasedAt, lockedNotice, achState, supportsOn, supportLevel, teacherOn, aiOf, aiNow, aiLevel, aiCard, ICON, h, L, pick, other, today, now, group, DEFAULT_EXPECT };
+  window.SL2 = { IN_APP, dayParts, addRoute, host, choosePath, supportToggle, groupBar, viewDay, unitById, STATE, AC, SUPPORT_LEVELS, path, colEnabled: () => COL_ENABLED, colUnlocked: () => colUnlocked(), siteBase, refresh, route: () => route, currentUnitId, unitInfo, lessonModel, groupKey, keyFolded, recoveriesFor, glPieces: day => GLP[day] || null, opts, weeks, fmtLong, fmtShort, fmtAt, lessonKey, unitOpen, released, releasedAt, lockedNotice, achState, supportsOn, supportLevel, teacherOn, aiOf, aiNow, aiLevel, aiCard, ICON, h, L, pick, other, today, now, group, DEFAULT_EXPECT };
   go();
 })();

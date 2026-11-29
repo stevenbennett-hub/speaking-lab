@@ -50,7 +50,7 @@
         keys: p ? p.keys : [] });
       if (m.unit && m.unit !== prevUnit) { const U = u(m.unit);
         add({ id: `unit-${m.unit}`, type: "unit", cat: "unit", date: m.date, unit: m.unit, link: `#/unit/${m.unit}`,
-          title: { en: `Unit ${m.unit} begins${U ? `: ${U.title}` : ""}`, es: `Empieza la Unidad ${m.unit}${U ? `: ${tr(U.title)}` : ""}` } }); }
+          title: { en: `Module ${m.unit} begins${U ? `: ${U.title}` : ""}`, es: `Empieza el Módulo ${m.unit}${U ? `: ${tr(U.title)}` : ""}` } }); }
       prevUnit = m.unit || prevUnit;
       if (m.number && m.number % 10 === 0) { const js = ck.journalSet(m.set);
         add({ id: `journal-set-${m.set}`, type: "journal", cat: "journal", date: m.date, unit: m.unit, graded: { status: "approved", points: 100 },
@@ -79,7 +79,7 @@
       const U = u(Number(uid)), a = ck.speechAssessment(U, ctx.level, tr); if (!ds.length) continue;
       add({ id: `speech-${uid}`, type: "speech", cat: "speech", date: ds[0], end: ds[ds.length - 1], days: ds, unit: Number(uid),
         graded: a ? { status: "approved", points: a.points } : null, link: `#/unit/${uid}/guide`, task: a ? a.id : null,
-        title: { en: `Speeches: ${a ? a.title.en : `Unit ${uid}`}`, es: `Discursos: ${a ? a.title.es : `Unidad ${uid}`}` },
+        title: { en: `Speeches: ${a ? a.title.en : `Module ${uid}`}`, es: `Discursos: ${a ? a.title.es : `Módulo ${uid}`}` },
         note: { en: `Performance window for your class: ${ds.length} class day${ds.length > 1 ? "s" : ""}. Mr. Bennett sets the speaking order.`, es: `Periodo de presentaciones de tu clase: ${ds.length} día${ds.length > 1 ? "s" : ""} de clase. El Sr. Bennett decide el orden.` },
         canvas: a ? a.canvas : null });
     }
@@ -133,12 +133,12 @@
 
   const LABEL = {
     graded: ["Graded assignment", "Tarea calificada"], speech: ["Speeches", "Discursos"], journal: ["Journals", "Diarios"], assessment: ["Tests and due dates", "Exámenes y entregas"],
-    research: ["Research checkpoints", "Puntos de control de investigación"], prep: ["Preparation and rehearsal", "Preparación y ensayo"], unit: ["Units", "Unidades"],
+    research: ["Research checkpoints", "Puntos de control de investigación"], prep: ["Preparation and rehearsal", "Preparación y ensayo"], unit: ["Modules", "Módulos"],
     noschool: ["No school and short weeks", "Sin clases y semanas cortas"], class: ["My class days", "Mis días de clase"],
   };
   const TYPE = {
-    class: ["Class day", "Día de clase"], unit: ["Unit begins", "Empieza la unidad"], journal: ["Journal set", "Grupo de diarios"], speech: ["Speech performance window", "Periodo de discursos"],
-    graded: ["Graded assignment", "Tarea calificada"], test: ["Unit test", "Examen de unidad"], finals: ["Finals", "Exámenes finales"], due: ["Written work due", "Entrega de trabajo escrito"],
+    class: ["Class day", "Día de clase"], unit: ["Module begins", "Empieza el módulo"], journal: ["Journal set", "Grupo de diarios"], speech: ["Speech performance window", "Periodo de discursos"],
+    graded: ["Graded assignment", "Tarea calificada"], test: ["Module test", "Examen de módulo"], finals: ["Finals", "Exámenes finales"], due: ["Written work due", "Entrega de trabajo escrito"],
     research: ["Research checkpoint", "Punto de control de investigación"], prep: ["Speech preparation", "Preparación del discurso"], rehearsal: ["Rehearsal", "Ensayo"],
     holiday: ["Holiday or break", "Feriado o vacaciones"], closure: ["School closure", "Cierre"], pd: ["Professional development (no school)", "Capacitación docente (sin clases)"], short: ["Short week", "Semana corta"],
   };

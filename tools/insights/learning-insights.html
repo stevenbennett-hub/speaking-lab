@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Insights Prototype</title>
+<!-- Teacher Studio — Learning Insights: instructor-only PROTOTYPE with FICTIONAL data (Nov 28, 2026). Not part of the
+     student site. Runs locally; stores nothing; sends nothing. Analysis math: insights-core.js (tested). -->
+<style>
+:root { --bg: #F5F7FA; --surface: #FFFFFF; --surface2: #EEF1F6; --line: #D3D9E3; --ink: #1F2A44; --text: #2B3754; --muted: #56627A;
+  --accent: #1C6B5C; --accent-bg: #DDF3EB; --warn: #8A5A00; --warn-bg: #FBEBCB; --flag: #9B2C2C; --flag-bg: #FBE3E3; --bar: #1C6B5C; --bar2: #A9B3C7; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #141B2E; --surface: #1F2A44; --surface2: #253150; --line: #34405E; --ink: #EEF1F6; --text: #D7DEEA; --muted: #A9B3C7;
+  --accent: #8DD7BC; --accent-bg: #1E3A3A; --warn: #E9BB70; --warn-bg: #3A3020; --flag: #F2A3A3; --flag-bg: #3A2226; --bar: #8DD7BC; --bar2: #56627A; } }
+:root[data-theme="dark"] { --bg: #141B2E; --surface: #1F2A44; --surface2: #253150; --line: #34405E; --ink: #EEF1F6; --text: #D7DEEA; --muted: #A9B3C7;
+  --accent: #8DD7BC; --accent-bg: #1E3A3A; --warn: #E9BB70; --warn-bg: #3A3020; --flag: #F2A3A3; --flag-bg: #3A2226; --bar: #8DD7BC; --bar2: #56627A; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 16px; }
+h1 { color: var(--ink); font-size: 1.5rem; margin: .2rem 0; } h2 { color: var(--ink); font-size: 1.15rem; margin: 1.2rem 0 .5rem; } h3 { color: var(--ink); font-size: 1rem; margin: .8rem 0 .3rem; }
+.fict { position: sticky; top: 0; z-index: 5; background: var(--warn-bg); color: var(--ink); border-bottom: 2px solid var(--warn); padding: 8px 16px; font-weight: 700; text-align: center; }
+.muted { color: var(--muted); } .small { font-size: .85rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 12px; }
+.filters label { display: grid; gap: 2px; font-size: .85rem; font-weight: 600; color: var(--ink); }
+select { width: 100%; max-width: 100%; min-width: 0; }
+.filters label { min-width: 0; }
+select, button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; min-height: 36px; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.tabs button[aria-selected="true"] { background: var(--accent); color: var(--surface); border-color: var(--accent); font-weight: 700; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.tile b { display: block; font-size: 1.5rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tile.ev { border-top: 4px solid var(--accent); } .tile.pe { border-top: 4px solid var(--warn); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .85rem; margin: 6px 0; }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.legend .ev::before { background: var(--accent); } .legend .pe::before { background: var(--warn); }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { color: var(--ink); font-size: .85rem; background: var(--surface2); position: sticky; top: 0; }
+td.n { text-align: right; } th.n { text-align: right; }
+.chip { display: inline-block; padding: 0 .5em; border-radius: 999px; font-size: .78rem; font-weight: 700; border: 1px solid currentColor; margin: 1px 2px; }
+.chip.flag { color: var(--flag); background: var(--flag-bg); } .chip.info { color: var(--muted); } .chip.ok { color: var(--accent); background: var(--accent-bg); } .chip.pe { color: var(--warn); background: var(--warn-bg); }
+.bars { display: grid; gap: 4px; margin: 6px 0; }
+.bar { display: grid; grid-template-columns: 2.2em 1fr 4.5em; gap: 8px; align-items: center; font-size: .85rem; }
+.bar i { display: block; height: 14px; border-radius: 4px; background: var(--bar2); min-width: 2px; }
+.bar.key i { background: var(--bar); }
+details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.note { border-left: 4px solid var(--warn); background: var(--warn-bg); padding: 8px 12px; border-radius: 6px; margin: 8px 0; }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-weight: 700; color: var(--ink); }
+.flow span { padding: 6px 10px; border-radius: 8px; background: var(--accent-bg); }
+.flow b { color: var(--muted); }
+.ci { color: var(--muted); font-size: .78rem; font-weight: 400; white-space: nowrap; }
+.hm td.n { min-width: 4.5em; }
+.linkbtn { border: 0; background: none; color: var(--accent); text-decoration: underline; padding: 0 4px; min-height: 0; font-size: .8rem; }
+@media (max-width: 640px) { .wrap { padding: 12px; } }
+</style>
+</head>
+<body>
+<div class="fict" role="note">FICTIONAL DATA — a prototype for review. No real students, classes or results.</div>
+<div class="wrap">
+  <p class="muted small">Teacher Studio · Learning Insights · instructor only · Unit 1 · prototype (Nov 28, 2026)</p>
+  <h1>Learning Insights</h1>
+  <p>Evidence of learning to improve instruction and the curriculum. It never ranks or labels students or teachers. Small groups are hidden (“&lt;5”, or the threshold you choose below), and percentages come with a 95% range: with class-sized samples, treat results as signals, not conclusions. Recommendations are suggestions for your judgment; nothing here changes the curriculum.</p>
+  <div class="legend" aria-label="Kinds of information"><span class="ev">Assessment evidence (answers to questions)</span><span class="pe">Student perceptions (Your Voice Matters)</span></div>
+  <section class="card" aria-labelledby="fh"><h2 id="fh" style="margin-top:0">Filters</h2><div class="filters" id="filters"></div></section>
+  <div class="tabs" role="tablist" aria-label="Views" id="tabs"></div>
+  <section id="view" class="card" role="tabpanel" tabindex="-1" aria-live="polite"></section>
+</div>
+<script src="insights-core.js"></script>
+<script src="fictional-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  // Corrections (Nov 28): questions are id@version everywhere; discrimination only with real rest-score evidence; counts AND
+  // percentages suppressed (with complementary suppression and whole-cohort suppression); assessment types; matched growth;
+  // attempted vs completed; 95% ranges. Nothing is stored (dismissed flags are page memory only) and nothing is sent.
+  var C = window.SLInsights, D = window.SL_INSIGHTS_DATA;
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var F = { path: "all", period: "all", day: "all", lesson: "all", objective: "all", q: "all", type: "all", lang: "all", min: "5" }, TAB = "overview", DISMISSED = {};
+  var LT = "&lt;" + C.MIN_CELL;
+  var TYPE = { recall: "Knowledge and recall", conceptual: "Conceptual understanding", application: "Academic application", transfer: "Real-world transfer" };
+  var lessonOf = function (id) { return D.lessons.filter(function (l) { return l.lesson === id; })[0]; };
+  var key = function (q) { return q.id + "@" + q.version; };
+  var qOf = function (k) { return D.questions.filter(function (q) { return key(q) === k; })[0]; };
+  /** A rate object from the core: "64% (62–66)", "<5" when suppressed, "—" when unavailable (never 0). */
+  function R(r, noci) { if (!r || r.unavailable || r.n === 0) return "—"; if (r.suppressed) return LT; return r.pct + "%" + (noci ? "" : ' <span class="ci">(' + r.ci[0] + "–" + r.ci[1] + ")</span>"); }
+  var P = function (v) { return v == null ? "—" : v + "%"; };
+  var qs = function () { return D.questions.filter(function (q) { return (F.lesson === "all" || q.lesson === F.lesson) && (F.day === "all" || q.day === F.day) && (F.objective === "all" || q.lesson + ":" + q.objective === F.objective) && (F.type === "all" || q.type === F.type); }); };
+  function scope(rows) {
+    var ids = {}; qs().forEach(function (q) { ids[key(q)] = 1; });
+    return C.filter(rows, { path: F.path, period: F.period, day: F.day, lesson: F.lesson, lang: F.lang }).filter(function (r) { var k = r.q + "@" + r.v; return ids[k] && (F.q === "all" || k === F.q); });
+  }
+  var scopeFB = function () { return C.filter(D.feedback, { path: F.path, period: F.period, day: F.day, lesson: F.lesson, lang: F.lang }); };
+  var roster = function () { return C.filter(D.students, { path: F.path, period: F.period }).map(function (s) { return s.s; }); };
+  function sel(id, label, opts) {
+    return '<label>' + label + '<select data-f="' + id + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(F[id]) === String(o[0]) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select></label>";
+  }
+  function filters() {
+    var objs = []; D.lessons.forEach(function (l) { if (F.lesson === "all" || F.lesson === l.lesson) l.objectives.forEach(function (o) { objs.push([l.lesson + ":" + o.id, l.title.en.slice(0, 22) + " · " + o.id + ": " + (o.text.en || o.text).slice(0, 40)]); }); });
+    document.getElementById("filters").innerHTML =
+      sel("path", "Pathway", [["all", "All"], ["hs", "High school"], ["col", "College"]]) +
+      sel("period", "Class period", [["all", "All periods"]].concat(D.meta.periods.map(function (p) { return [p.id, p.label]; }))) +
+      sel("day", "Class day", [["all", "All Unit 1 days"]].concat(D.lessons.map(function (l) { return [l.day, l.day]; }))) +
+      sel("lesson", "Concept lesson", [["all", "All lessons"]].concat(D.lessons.map(function (l) { return [l.lesson, l.title.en]; }))) +
+      sel("objective", "Objective", [["all", "All objectives"]].concat(objs)) +
+      sel("type", "Question type", [["all", "All types"]].concat(C.TYPES.map(function (t) { return [t, TYPE[t]]; }))) +
+      sel("q", "Question (version)", [["all", "All questions"]].concat(qs().map(function (q) { return [key(q), q.lesson.replace("u1-", "") + " " + q.bankId + " (v" + q.version + ")"]; }))) +
+      sel("lang", "Question language", [["all", "English and Spanish"], ["en", "English version"], ["es", "Spanish version"]]) +
+      sel("min", "Hide groups smaller than", [["5", "5 (proposed)"], ["10", "10 (stricter)"]]);
+  }
+  var TABS = [["overview", "Overview"], ["objectives", "Objectives"], ["questions", "Questions"], ["transfer", "Understanding vs. application"], ["voice", "Student voice"], ["recs", "Recommendations"], ["growth", "Growth"], ["improve", "Improvement log"]];
+  function tabs() { document.getElementById("tabs").innerHTML = TABS.map(function (t) { return '<button role="tab" id="t-' + t[0] + '" aria-selected="' + (TAB === t[0]) + '" aria-controls="view" data-tab="' + t[0] + '" tabindex="' + (TAB === t[0] ? 0 : -1) + '">' + t[1] + "</button>"; }).join(""); }
+  function mean(fb, id) { var v = fb.map(function (f) { return f.r[id]; }).filter(function (x) { return x != null && x > 0; }); return v.length >= C.MIN_CELL ? Math.round(10 * v.reduce(function (a, b) { return a + b; }, 0) / v.length) / 10 : null; }
+  function mastery(lesson) { var m = C.filter(D.mastery, { path: F.path, period: F.period, lesson: lesson }); if (F.day !== "all") m = m.filter(function (x) { return x.day === F.day; }); return C.rate(m.filter(function (x) { return x.skillscore >= 80; }).length, m.length); }
+  var GUARD = '<p class="note">Fewer than ' + "{k}" + " students in this selection: everything is hidden to protect privacy. Widen the filters.</p>";
+  var lessonsIn = function () { return D.lessons.filter(function (l) { return (F.lesson === "all" || l.lesson === F.lesson) && (F.day === "all" || l.day === F.day); }); };
+  function overview() {
+    var rows = scope(D.responses);
+    if (!C.cohortOk(rows)) return "<h2>Overview</h2>" + GUARD.replace("{k}", C.MIN_CELL);
+    var a = C.accuracy(rows), g = C.matchedGrowth(rows), fb = scopeFB(), ids = qs().filter(function (q) { return F.q === "all" || key(q) === F.q; });
+    var part = C.participation(rows, roster(), ids.map(key));
+    var ms = lessonsIn().map(function (l) { return mastery(l.lesson); }), mk = 0, mn = 0; ms.forEach(function (x) { if (!x.suppressed && x.n) { mk += x.k; mn += x.n; } });
+    var bt = C.byType(rows, D.questions);
+    return "<h2>Overview</h2><div class=\"tiles\">" +
+      '<div class="tile ev"><span class="small">Attempted</span><b>' + R(part.attempted, true) + '</b><span class="small muted">opened the questions · ' + C.cell(part.roster) + " on the roster in scope</span></div>" +
+      '<div class="tile ev"><span class="small">Completed</span><b>' + R(part.completed, true) + '</b><span class="small muted">answered every question in scope · ' + C.cell(part.partial) + " partly</span></div>" +
+      '<div class="tile ev"><span class="small">First-attempt accuracy</span><b>' + R(a.first) + '</b><span class="small muted">' + C.cell(a.firstN) + " first answers · " + esc(a.first.label) + "</span></div>" +
+      '<div class="tile ev"><span class="small">Later-attempt accuracy</span><b>' + R(a.later) + '</b><span class="small muted">' + C.cell(a.laterN) + " retries (only students who retried)</span></div>" +
+      '<div class="tile ev"><span class="small">Same students: first → latest</span><b>' + R(g.first, true) + " → " + R(g.latest, true) + '</b><span class="small muted">' + C.cell(g.pairs) + " matched answers (same question and version)</span></div>" +
+      '<div class="tile ev"><span class="small">SkillScore mastery (80+)</span><b>' + R(C.rate(mk, mn), true) + '</b><span class="small muted">a different measure from accuracy</span></div>' +
+      '<div class="tile ev"><span class="small">Not answered (missing)</span><b>' + C.cell(a.missing) + '</b><span class="small muted">never counted as incorrect</span></div>' +
+      '<div class="tile pe"><span class="small">Perceived understanding (1–4)</span><b>' + (mean(fb, "yv-understand") || "—") + '</b><span class="small muted">' + C.cell(fb.length) + " feedback forms</span></div></div>" +
+      "<h3>By question type (first attempts)</h3><div class=\"tiles\">" + C.TYPES.map(function (t) { return '<div class="tile ev"><span class="small">' + TYPE[t] + "</span><b>" + R(bt[t], true) + '</b><span class="small muted">' + C.cell(bt[t].n) + " answers</span></div>"; }).join("") + "</div>" +
+      "<h3>By class day</h3><div class=\"tw\"><table><thead><tr><th>Day</th><th>Concept lesson</th><th class=\"n\">First</th><th class=\"n\">Same students, latest</th><th class=\"n\">SkillScore 80+</th><th class=\"n\">Missing</th><th class=\"n\">Understanding (perceived)</th><th class=\"n\">Clarity (perceived)</th><th>Review</th></tr></thead><tbody>" +
+      lessonsIn().map(function (l) {
+        var r = rows.filter(function (x) { return x.lesson === l.lesson; }); if (!C.cohortOk(r)) return "<tr><td>" + l.day + "</td><td>" + esc(l.title.en) + '</td><td class="n" colspan="7">' + LT + " students</td></tr>";
+        var A = C.accuracy(r), G = C.matchedGrowth(r), f = fb.filter(function (x) { return x.lesson === l.lesson; }), u = mean(f, "yv-understand"), d = C.discrepancy(u, A.first.suppressed ? null : A.firstPct);
+        return "<tr><td>" + l.day + "</td><td>" + esc(l.title.en) + '</td><td class="n">' + R(A.first) + '</td><td class="n">' + R(G.latest, true) + '</td><td class="n">' + R(mastery(l.lesson), true) + '</td><td class="n">' + C.cell(A.missing) + '</td><td class="n">' + (u || "—") + '</td><td class="n">' + (mean(f, "yv-clarity") || "—") + "</td><td>" + (d ? '<span class="chip pe" title="' + esc(d) + '">Perception ≠ evidence</span>' : "") + "</td></tr>";
+      }).join("") + "</tbody></table></div>" +
+      '<p class="small muted">“Same students, latest” compares each student\'s first and latest answer to the same question and version, so a change reflects those students, not a different group answering. “Perception ≠ evidence” marks a lesson where students\' ratings and answers point in different directions. Neither is a judgment of a student.</p>';
+  }
+  /** Objective × period heatmap of first-attempt accuracy, with complementary suppression across the periods of a row. */
+  function objectives() {
+    var rows = scope(D.responses); if (!C.cohortOk(rows)) return "<h2>Objectives</h2>" + GUARD.replace("{k}", C.MIN_CELL);
+    var pers = D.meta.periods.filter(function (p) { return F.period === "all" || F.period === p.id; }), out = "";
+    D.lessons.forEach(function (l) {
+      if (F.lesson !== "all" && l.lesson !== F.lesson) return;
+      l.objectives.forEach(function (o) {
+        if (F.objective !== "all" && F.objective !== l.lesson + ":" + o.id) return;
+        var ids = qs().filter(function (q) { return q.lesson === l.lesson && q.objective === o.id; }).map(key);
+        if (!ids.length) { out += "<tr><td>" + esc(l.title.en) + "</td><td>" + o.id + ": " + esc(o.text.en || o.text) + '</td><td colspan="' + (pers.length + 3) + '" class="muted">No question on this objective in the selection (no data, not a weakness).</td></tr>'; return; }
+        var r = rows.filter(function (x) { return ids.indexOf(x.q + "@" + x.v) >= 0; }), A = C.accuracy(r);
+        var cnt = {}, per = {}; pers.forEach(function (p) { var a = C.accuracy(r.filter(function (x) { return x.period === p.id; })); per[p.id] = a; cnt[p.id] = a.firstN; });
+        var S = C.suppressSet(cnt, A.firstN);
+        var wrong = {}; r.filter(function (x) { return x.attempt === 1 && x.correct === false; }).forEach(function (x) { var k = x.q + "@" + x.v + "|" + x.choice; wrong[k] = (wrong[k] || 0) + 1; });
+        var top = Object.keys(wrong).sort(function (a, b) { return wrong[b] - wrong[a]; })[0], q = top ? qOf(top.split("|")[0]) : null, opt = q ? q.options.filter(function (x) { return x.id === top.split("|")[1]; })[0] : null;
+        out += "<tr><td>" + esc(l.title.en) + "</td><td>" + o.id + ": " + esc(o.text.en || o.text) + '</td><td class="n">' + ids.length + '</td><td class="n">' + R(A.first, true) + "</td>" +
+          pers.map(function (p) { return '<td class="n">' + (S[p.id].suppressed ? LT : R(per[p.id].first, true)) + "</td>"; }).join("") +
+          "<td>" + (opt && wrong[top] >= C.MIN_CELL ? esc(opt.text.en) : "—") + "</td></tr>";
+      });
+    });
+    return "<h2>Objectives</h2><p class=\"small\">First-attempt accuracy by objective and class period. A period that differs may reflect attendance, pacing, sample size or the chance to learn: investigate before drawing conclusions. When one period's cell is hidden, a second is hidden too, so the hidden one can't be worked out.</p>" +
+      "<div class=\"tw\"><table class=\"hm\"><thead><tr><th>Lesson</th><th>Objective</th><th class=\"n\">Questions</th><th class=\"n\">All</th>" + pers.map(function (p) { return '<th class="n">' + esc(p.id) + "</th>"; }).join("") + "<th>Most common wrong answer</th></tr></thead><tbody>" + out + "</tbody></table></div>";
+  }
+  var FLAGNAME = { "possible-key-issue": "Check the key", "possible-ambiguity": "Possibly ambiguous", "low-discrimination": "Low discrimination", "unused-distractor": "Rarely chosen option", difficult: "Difficult", "language-version-difference": "EN/ES differ" };
+  function questions() {
+    var rows = scope(D.responses), all = C.filter(D.responses, { path: F.path, period: F.period, lang: F.lang }); if (!C.cohortOk(rows)) return "<h2>Questions (item analysis)</h2>" + GUARD.replace("{k}", C.MIN_CELL);
+    var list = qs().filter(function (q) { return F.q === "all" || key(q) === F.q; });
+    return "<h2>Questions (item analysis)</h2><p class=\"small\">First attempts only, for each exact question <b>and version</b> (results are never pooled across versions). A flag is a reason to look at the question, never proof that it is defective, and nothing is changed automatically. Discrimination needs " + C.MIN_DISC + " students who each answered at least " + C.settings().MIN_REST + " other questions, with varied scores; otherwise it shows as unavailable. The English/Spanish comparison needs " + C.MIN_LANG + " answers in each.</p>" +
+      list.map(function (q) {
+        var a = C.itemAnalysis(all.filter(function (r) { return F.day === "all" || r.day === F.day; }), q), demo = D.meta.demoPatterns.filter(function (p) { return p.q === q.id; })[0];
+        var sm = a.n < C.MIN_CELL, flags = a.flags.filter(function (f) { return !DISMISSED[key(q) + "|" + f.kind]; }), hidden = a.flags.length - flags.length;
+        var bars = q.options.map(function (o) { var c = a.dist[o.id]; return '<div class="bar' + (o.correct ? " key" : "") + '"><span>' + o.id.toUpperCase() + (o.correct ? " ✓" : "") + '</span><i style="width:' + (c.suppressed ? 0 : c.pct || 0) + '%" aria-hidden="true"></i><span>' + (c.suppressed ? LT : P(c.pct)) + "</span></div>"; }).join("");
+        var d = a.discrimination;
+        return '<div class="card"><h3>' + esc(q.lesson.replace("u1-", "")) + " · " + q.bankId + ' <span class="muted small">v' + q.version + " · " + esc(TYPE[q.type] || "") + " · objective " + q.objective + " · " + q.day + "</span></h3>" +
+          (q.fictionalRevision ? '<p class="note small">' + esc(q.fictionalRevision) + "</p>" : "") +
+          "<p>" + esc(q.prompt.en) + '</p><p class="muted small" lang="es">' + esc(q.prompt.es) + "</p>" +
+          (sm ? '<p class="note">Fewer than ' + C.MIN_CELL + " answers in this selection: hidden.</p>" :
+          '<p><b>' + R(a.correct) + "</b> correct on the first try · " + a.n + " answers · " + C.cell(a.missing) + " not answered · " + esc(a.correct.label) + "</p>" +
+          "<p class=\"small\">Discrimination: " + (d.index === null ? '<span class="muted">' + esc(d.reason) + "</span>" : d.index + " (point-biserial " + (d.pbis === null ? "—" : d.pbis) + "; upper group " + d.groups.upper + ", lower group " + d.groups.lower + " students)") +
+          " · English " + R(a.byLang.en, true) + " (" + C.cell(a.byLang.en.n) + ") / Spanish " + R(a.byLang.es, true) + " (" + C.cell(a.byLang.es.n) + ")" + (a.comparable ? "" : ' <span class="muted">(too few to compare)</span>') + "</p>" +
+          '<div class="bars" role="img" aria-label="Answer choices: ' + q.options.map(function (o) { var c = a.dist[o.id]; return o.id.toUpperCase() + (o.correct ? " (key)" : "") + " " + (c.suppressed ? "fewer than " + C.MIN_CELL : (c.pct || 0) + "%"); }).join(", ") + '">' + bars + "</div>" +
+          (flags.length ? "<p>" + flags.map(function (f) { return '<span class="chip ' + (f.info ? "info" : "flag") + '">' + esc(FLAGNAME[f.kind] || f.kind) + "</span>"; }).join("") + "</p><ul>" + flags.map(function (f) { return '<li class="small">' + esc(f.note) + ' <button type="button" class="linkbtn" data-dismiss="' + esc(key(q) + "|" + f.kind) + '">Dismiss for now</button></li>'; }).join("") + "</ul>" : '<p><span class="chip ok">No review flags</span></p>') +
+          (hidden ? '<p class="small muted">' + hidden + ' flag(s) dismissed for this session. <button type="button" class="linkbtn" data-undismiss="' + esc(key(q)) + '">Show again</button></p>' : "") +
+          "<details><summary>Options and distractors</summary><div class=\"tw\"><table><thead><tr><th>Option</th><th>Text</th><th class=\"n\">Chosen</th><th class=\"n\">Upper group</th><th class=\"n\">Lower group</th></tr></thead><tbody>" +
+          q.options.map(function (o) { var dx = a.distractors.filter(function (x) { return x.id === o.id; })[0], c = a.dist[o.id]; return "<tr><td>" + o.id.toUpperCase() + (o.correct ? " (key)" : "") + "</td><td>" + esc(o.text.en) + '</td><td class="n">' + (c.suppressed ? LT : P(c.pct)) + '</td><td class="n">' + (dx && dx.upper !== null ? dx.upper + "%" : "—") + '</td><td class="n">' + (dx && dx.lower !== null ? dx.lower + "%" : "—") + "</td></tr>"; }).join("") +
+          "</tbody></table></div><p class=\"small muted\">Upper and lower groups: about the top and bottom 27% of students by their answers to the other questions (tied scores stay together). A distractor that works is chosen more by the lower group. “—” means unavailable, never zero.</p></details>") +
+          (demo ? '<p class="note small"><b>Demonstration:</b> ' + esc(demo.note) + "</p>" : "") + "</div>";
+      }).join("");
+  }
+  function transfer() {
+    var rows = scope(D.responses); if (!C.cohortOk(rows)) return "<h2>Understanding vs. application</h2>" + GUARD.replace("{k}", C.MIN_CELL);
+    return "<h2>Understanding vs. application</h2><p class=\"small\">For each lesson, the <b>same students'</b> first-attempt accuracy on knowledge and conceptual questions compared with real-world transfer questions (academic application shown separately). A gap suggests students understand the idea but find it harder to apply in unfamiliar situations. A transfer answer is about a described, hypothetical situation: <b>it is never evidence of what a student does outside class.</b></p>" +
+      "<div class=\"tw\"><table><thead><tr><th>Day</th><th>Lesson</th><th class=\"n\">Students (both kinds)</th><th class=\"n\">Recall + conceptual</th><th class=\"n\">Academic application</th><th class=\"n\">Real-world transfer</th><th class=\"n\">Gap</th><th>Review</th></tr></thead><tbody>" +
+      lessonsIn().map(function (l) {
+        var g = C.transferGap(rows.filter(function (x) { return x.lesson === l.lesson; }), D.questions);
+        return "<tr><td>" + l.day + "</td><td>" + esc(l.title.en) + '</td><td class="n">' + C.cell(g.students) + '</td><td class="n">' + R(g.understanding, true) + '</td><td class="n">' + R(g.application, true) + '</td><td class="n">' + R(g.transfer, true) + '</td><td class="n">' + (g.gap === null || g.students < C.MIN_CELL ? "—" : (g.gap > 0 ? "+" : "") + g.gap + " pts") + "</td><td>" + (g.flag ? '<span class="chip flag">Understands, harder to apply</span>' : g.students < C.settings().MIN_GAP ? '<span class="muted small">too few to compare</span>' : "") + "</td></tr>";
+      }).join("") + "</tbody></table></div><p class=\"small muted\">Ideas when a gap appears: more real-world examples in whole-class instruction, a Take It With You discussion, or an interactive lab. A gap is flagged when the same students reach 70% or more on understanding and at least 20 points less on transfer, with " + C.settings().MIN_GAP + " or more students.</p>";
+  }
+  var CONSTRUCTS = [["yv-understand", "Understanding (1–4)"], ["yv-clarity", "Clarity (1–4)"], ["yv-load", "Amount of new information (1–4; 4 = too much)"], ["yv-vocab", "Vocabulary (useful 1–3)"], ["yv-conversation", "Conversations (useful 1–3)"], ["yv-highlight", "Word highlighting (useful 1–3)"], ["yv-narration", "Narration (useful 1–3)"], ["yv-bilingual", "English/Spanish supports (useful 1–3)"], ["yv-visuals", "Pictures and activities (useful 1–3)"]];
+  function voice() {
+    var fb = scopeFB(); if (fb.length < C.MIN_CELL) return "<h2>Student voice (perceptions)</h2>" + GUARD.replace("{k}", C.MIN_CELL);
+    var possible = roster().length * lessonsIn().length, rr = C.rate(fb.length, possible);
+    var rows = CONSTRUCTS.map(function (c) {
+      var asked = fb.filter(function (f) { return f.r[c[0]] != null; }), used = asked.filter(function (f) { return f.r[c[0]] > 0; });
+      return "<tr><td>" + c[1] + '</td><td class="n">' + C.cell(asked.length) + '</td><td class="n">' + (mean(fb, c[0]) || (used.length && used.length < C.MIN_CELL ? LT : "—")) + '</td><td class="n">' + (/useful/.test(c[1]) ? C.cell(asked.length - used.length) : "") + "</td></tr>";
+    }).join("");
+    var rd = fb.filter(function (f) { return f.r["yv-reading"] != null; }), hard = rd.filter(function (f) { return f.r["yv-reading"] > 0; });
+    var com = D.comments.filter(function (c) { return (F.lesson === "all" || c.lesson === F.lesson) && (F.period === "all" || c.period === F.period) && (F.day === "all" || c.day === F.day); });
+    return "<h2>Student voice (perceptions)</h2><p class=\"small\">Optional, ungraded Your Voice Matters answers, shown apart from assessment evidence. “Didn't use it” is counted separately, not as a low rating.</p>" +
+      '<p><b>Response rate:</b> ' + R(rr, true) + " (" + C.cell(fb.length) + " forms of " + possible + " possible). Students who chose not to respond may differ from those who did, so averages describe respondents only.</p>" +
+      '<div class="tw"><table><thead><tr><th>Question</th><th class="n">Answers</th><th class="n">Average</th><th class="n">Didn\'t use it</th></tr></thead><tbody>' + rows + "</tbody></table></div>" +
+      "<h3>Reading</h3><p>" + (rd.length < C.MIN_CELL ? "Fewer than " + C.MIN_CELL + " answers." : "Hard words or sentences reported in " + R(C.rate(hard.length, rd.length), true) + " of " + rd.length + " answers. This is about the materials, not a measure of any student's reading.") + "</p>" +
+      "<h3>Comments by theme</h3><p class=\"small muted\">Themes are assigned by the instructor; comments are never summarized or judged automatically, and no change is made from a single comment.</p>" +
+      (com.length ? "<ul>" + com.map(function (c) { return "<li><span class=\"chip info\">" + esc(c.theme) + "</span> " + esc(c.en) + ' <span class="muted small">(' + esc(lessonOf(c.lesson).title.en) + ")</span></li>"; }).join("") + "</ul>" : "<p>No comments in this selection.</p>");
+  }
+  var ACTIVITY = {
+    "whole-class": "Five-minute reteach: revisit the lesson's key card together, think-pair-share one example, then a fresh check question.",
+    "brief-check": "Open the next class with one quick question on the idea and a 30-second discussion of why the answer works.",
+    "small-group": "During partner practice, meet briefly with a small group, walk through one worked example, and let them try a new question.",
+    "another-example": "Show one contrasting example: the common wrong idea beside the correct one, and ask students what changed.",
+    "question-review": "Before reteaching, reread the flagged question with its options; check the key and whether two answers could be defended.",
+    "real-world": "Walk through one of the lesson's Take It With You situations as a class, then ask pairs to invent a new situation where the idea applies.",
+    "material-clarity": "Note which card students found unclear (comments, clarity ratings) and record a proposed clarification in the improvement log.",
+    enrichment: "Offer the related Extended Learning lesson or an application challenge from the lesson's practice."
+  };
+  function recs() {
+    var rows = scope(D.responses), fb = scopeFB(); if (!C.cohortOk(rows)) return "<h2>Recommendations (advisory)</h2>" + GUARD.replace("{k}", C.MIN_CELL);
+    return "<h2>Recommendations (advisory)</h2><p class=\"note\">Suggestions only. They consider first answers and the same students' later answers, need your judgment, and never name or label a student. 60%, 80% and 90% are provisional review points.</p>" +
+      lessonsIn().map(function (l) {
+        var r = rows.filter(function (x) { return x.lesson === l.lesson; }); if (!C.cohortOk(r)) return "";
+        var A = C.accuracy(r), G = C.matchedGrowth(r); if (!A.firstN || A.first.suppressed) return "";
+        var wrong = {}; r.filter(function (x) { return x.attempt === 1 && x.correct === false; }).forEach(function (x) { var k = x.q + "@" + x.v + "|" + x.choice; wrong[k] = (wrong[k] || 0) + 1; });
+        var top = Object.keys(wrong).sort(function (a, b) { return wrong[b] - wrong[a]; })[0], mis = null;
+        if (top && wrong[top] >= Math.max(C.MIN_CELL, A.firstN * 0.12)) { var q = qOf(top.split("|")[0]), o = q.options.filter(function (x) { return x.id === top.split("|")[1]; })[0]; mis = "“" + o.text.en + "”"; }
+        var all = C.filter(D.responses, { path: F.path, period: F.period, lang: F.lang });
+        var flagged = D.questions.filter(function (q) { return q.lesson === l.lesson; }).some(function (q) { return C.itemAnalysis(all, q).flags.some(function (f) { return !f.info && !DISMISSED[key(q) + "|" + f.kind]; }); });
+        var tg = C.transferGap(r, D.questions), f = fb.filter(function (x) { return x.lesson === l.lesson; });
+        var list = C.recommend({ firstPct: A.firstPct, latestPct: G.latest.suppressed ? null : G.latest.pct, n: A.firstN, misconception: mis, itemFlags: flagged, transferGap: tg.flag, clarity: mean(f, "yv-clarity") });
+        var disc = C.discrepancy(mean(f, "yv-understand"), A.firstPct);
+        return '<div class="card"><h3>' + l.day + " · " + esc(l.title.en) + ' <span class="muted small">first ' + R(A.first, true) + " · same students, latest " + R(G.latest, true) + " · " + A.firstN + " answers</span></h3>" +
+          (disc ? '<p><span class="chip pe">Perception ≠ evidence</span> ' + esc(disc) + "</p>" : "") +
+          (list.length ? "<ul>" + list.map(function (x) { return "<li><b>" + esc(x.text) + '</b><br><span class="small">Suggested activity: ' + esc(ACTIVITY[x.kind]) + "</span></li>"; }).join("") + "</ul>" : "<p class=\"muted\">No suggestions for this lesson in this selection.</p>") +
+          '<p class="small">Materials: lesson <code>#/concept/' + l.lesson + '</code> (card deep links <code>#/concept/' + l.lesson + '/card/cNN</code>) in the Speaking Lab review site.</p></div>';
+      }).join("");
+  }
+  function growth() {
+    var rows = scope(D.responses); if (!C.cohortOk(rows)) return "<h2>Growth</h2>" + GUARD.replace("{k}", C.MIN_CELL);
+    return "<h2>Growth</h2><p class=\"small\">Within each lesson, the <b>same students</b> on the <b>same question and version</b>: their first answer against their latest. Comparing different groups of students (for example all first answers against only the retries) would mix learning with a change in who answered, so it isn't shown as growth. Different lessons measure different concepts: a change between days is not a trend in one skill.</p><div class=\"tw\"><table><thead><tr><th>Day</th><th>Lesson</th><th class=\"n\">Matched answers</th><th class=\"n\">First</th><th class=\"n\">Latest</th><th class=\"n\">Change</th><th class=\"n\">Retried</th></tr></thead><tbody>" +
+      lessonsIn().map(function (l) { var r = rows.filter(function (x) { return x.lesson === l.lesson; }); if (!r.length) return ""; var g = C.matchedGrowth(r); var sm = g.first.suppressed || !C.cohortOk(r);
+        return "<tr><td>" + l.day + "</td><td>" + esc(l.title.en) + '</td><td class="n">' + C.cell(g.pairs) + '</td><td class="n">' + (sm ? LT : R(g.first)) + '</td><td class="n">' + (sm ? "" : R(g.latest)) + '</td><td class="n">' + (sm || g.change === null ? "" : (g.change >= 0 ? "+" : "") + g.change + " pts") + '</td><td class="n">' + C.cell(g.retried) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+  }
+  function improve() {
+    return "<h2>Continuous improvement</h2><div class=\"flow\" aria-label=\"Workflow\"><span>Design</span><b>→</b><span>Teach</span><b>→</b><span>Collect evidence</span><b>→</b><span>Analyze</span><b>→</b><span>Improve</span><b>↺</b></div>" +
+      "<p class=\"small\">Every change is the instructor's decision, recorded with its evidence, the curriculum version and later results. Improvement after a change is evidence worth noting, not proof that the change caused it.</p>" +
+      D.improvements.map(function (e) {
+        return '<div class="card"><h3>' + esc(e.id) + ' <span class="chip info">' + esc(e.status) + "</span></h3><p><b>Problem:</b> " + esc(e.problem) + "</p><p><b>Evidence:</b></p><ul>" + e.evidence.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+          "<p><b>Adjustment:</b> " + esc(e.adjustment) + "</p><p><b>Decision:</b> " + esc(e.decision) + "</p><p><b>Implemented:</b> lesson version " + esc(e.implemented.lessonVersion.from) + " → " + esc(e.implemented.lessonVersion.to) + "; questions " + esc(e.implemented.questionVersions) + "</p>" +
+          "<p><b>After:</b> first-attempt accuracy " + e.after.firstPct + "% (" + e.after.n + " answers)</p><p class=\"note small\">" + esc(e.after.note) + "</p></div>";
+      }).join("");
+  }
+  var VIEWS = { overview: overview, objectives: objectives, questions: questions, transfer: transfer, voice: voice, recs: recs, growth: growth, improve: improve };
+  function draw(focus) { C.configure({ MIN_CELL: Number(F.min) }); LT = "&lt;" + C.MIN_CELL; filters(); tabs(); document.getElementById("view").innerHTML = VIEWS[TAB](); document.getElementById("view").setAttribute("aria-labelledby", "t-" + TAB); if (focus) { var b = document.getElementById("t-" + TAB); if (b) b.focus(); } }
+  document.addEventListener("change", function (e) { var k = e.target.getAttribute && e.target.getAttribute("data-f"); if (!k) return; F[k] = e.target.value; if (k === "lesson") { F.objective = "all"; F.q = "all"; } if (k === "objective" || k === "day" || k === "type") F.q = "all"; draw(); var s = document.querySelector('[data-f="' + k + '"]'); if (s) s.focus(); });
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-tab]"); if (t) { TAB = t.getAttribute("data-tab"); draw(true); return; }
+    var dm = e.target.closest && e.target.closest("[data-dismiss]"); if (dm) { DISMISSED[dm.getAttribute("data-dismiss")] = 1; draw(); return; }
+    var ud = e.target.closest && e.target.closest("[data-undismiss]"); if (ud) { var p = ud.getAttribute("data-undismiss") + "|"; Object.keys(DISMISSED).forEach(function (k) { if (k.indexOf(p) === 0) delete DISMISSED[k]; }); draw(); }
+  });
+  document.getElementById("tabs").addEventListener("keydown", function (e) { var keys = { ArrowRight: 1, ArrowLeft: -1, Home: "first", End: "last" }; if (!(e.key in keys)) return; var i = TABS.map(function (t) { return t[0]; }).indexOf(TAB), k = keys[e.key]; TAB = TABS[k === "first" ? 0 : k === "last" ? TABS.length - 1 : (i + k + TABS.length) % TABS.length][0]; draw(true); e.preventDefault(); });
+  draw();
+})();
+</script>
+</body>
+</html>

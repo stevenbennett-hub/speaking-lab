@@ -1,0 +1,476 @@
+{
+  "schema": 1,
+  "id": "u6-persuasive-slides",
+  "version": "0.1.1",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C7 original bilingual draft; proposed placement w14d3; localized instructional graphics."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c04 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text and caption. No text, objective or check changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Slides that support an argument",
+    "es": "Diapositivas que apoyan un argumento"
+  },
+  "summary": {
+    "en": "How can a slide make reasoning easier to follow?",
+    "es": "¿Cómo puede una diapositiva facilitar seguir el razonamiento?"
+  },
+  "essentialQuestion": {
+    "en": "How can a slide make reasoning easier to follow?",
+    "es": "¿Cómo puede una diapositiva facilitar seguir el razonamiento?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 6,
+    "module": "persuasive",
+    "topic": "persuasive-slides",
+    "textbook": [
+      {
+        "chapter": 9
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can build slides for my introduction and three arguments.",
+      "es": "Puedo crear diapositivas para mi introducción y mis tres argumentos."
+    },
+    "lang": {
+      "en": "I can write each argument as a short claim with key evidence.",
+      "es": "Puedo escribir cada argumento como una afirmación corta con su evidencia clave."
+    },
+    "college": {
+      "en": "I can build slides for the attention, need and satisfaction steps.",
+      "es": "Puedo crear diapositivas para los pasos de atención, necesidad y satisfacción."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "term": {
+        "en": "Visual hierarchy",
+        "es": "Jerarquía visual"
+      },
+      "def": {
+        "en": "The arrangement that directs attention to important information.",
+        "es": "Organización que dirige la atención hacia información importante."
+      }
+    },
+    {
+      "id": "term-2",
+      "term": {
+        "en": "Attribution",
+        "es": "Atribución"
+      },
+      "def": {
+        "en": "Acknowledging the creator or source of material.",
+        "es": "Reconocer al creador o la fuente de un material."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts) — Chapter 9: Presentation Aids in Speaking",
+      "author": "Kris Barton and Barbara G. Tucker, via GALILEO Open Learning Materials",
+      "publisher": "Open textbook registry",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/09:_Presentation_Aids_in_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Edition 4.2 (OpenALG Manifold) — Chapter 9: Presentation Aids in Speaking",
+      "author": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
+      "publisher": "Open textbook registry",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f797f761-6fe2-459c-9954-4446c5d47ad7",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 9,
+      "title": {
+        "en": "Presentation Aids in Speaking",
+        "es": "Presentation Aids in Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/09:_Presentation_Aids_in_Speaking",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 9,
+      "title": {
+        "en": "Presentation Aids in Speaking",
+        "es": "Presentation Aids in Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f797f761-6fe2-459c-9954-4446c5d47ad7",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Slides that support an argument",
+        "es": "Diapositivas que apoyan un argumento"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "How can a slide make reasoning easier to follow?",
+          "Use the assigned persuasive template."
+        ],
+        "es": [
+          "¿Cómo puede una diapositiva facilitar seguir el razonamiento?",
+          "Usa la plantilla persuasiva asignada."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ]
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "term-1",
+        "term-2"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "This slide supports ___ with ___; I can make ___ clearer."
+          ],
+          "es": [
+            "Esta diapositiva apoya ___ con ___; puedo aclarar ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Give each slide a job",
+        "es": "Da una función a cada diapositiva"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Use the assigned persuasive template. High school: the introduction sets up the thesis, then each argument slide supports a reason. College: develop the attention, need and satisfaction steps. Use a meaningful heading, concise evidence or a relevant visual and an appropriate source credit. Explain the reasoning aloud; the slide should not be your full speech."
+        ],
+        "es": [
+          "Usa la plantilla persuasiva asignada. Preparatoria: la introducción prepara la tesis y cada diapositiva de argumento apoya una razón. Universidad: desarrolla los pasos de atención, necesidad y satisfacción. Usa un título significativo, evidencia concisa o una imagen pertinente y el crédito adecuado. Explica el razonamiento en voz alta; la diapositiva no debe ser tu discurso completo."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-persuasive-slides/concept-1.en.svg",
+          "es": "media/learn/u6-persuasive-slides/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Give each slide a job: Cluttered slide; Focused slide; Full script + decorations; Claim + evidence + source.",
+          "es": "Da una función a cada diapositiva: Diapositiva saturada; Diapositiva concreta; Guion completo + adornos; Afirmación + evidencia + fuente."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Show evidence honestly",
+        "es": "Muestra la evidencia con honestidad"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Use a graph only when its scale, labels and source help the audience interpret real data accurately. Avoid distorted scales, unlabeled numbers or visuals unrelated to the claim. Readable text and meaningful contrast matter more than decoration. Keep citation details accurate and preserve the existing References slide requirements."
+        ],
+        "es": [
+          "Usa una gráfica solo cuando su escala, etiquetas y fuente ayuden al público a interpretar datos reales con precisión. Evita escalas distorsionadas, cifras sin etiquetas o imágenes ajenas a la afirmación. El texto legible y el contraste significativo importan más que la decoración. Mantén citas precisas y conserva los requisitos de la diapositiva de referencias."
+        ]
+      },
+      "image": {
+        "src": "media/learn/u6-persuasive-slides/scene-evidence-visuals.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student presents beside images of wind turbines, a bar chart and a seedling.",
+          "es": "Una estudiante expone junto a imágenes de aerogeneradores, un gráfico de barras y una planta joven."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+        "license": "original",
+        "layout": "inline",
+        "width": 1672,
+        "height": 941,
+        "caption": {
+          "en": "The chart on the screen is part of the illustration, not real data. What would it need to count as evidence?",
+          "es": "El gráfico de la pantalla es parte de la ilustración, no datos reales. ¿Qué necesitaría para contar como evidencia?"
+        }
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the examples",
+        "es": "Compara los ejemplos"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "text": {
+            "en": "A slide headed “Access after activities” with one verified data point, source and concise visual.",
+            "es": "Una diapositiva titulada «Acceso después de actividades» con un dato verificado, fuente e imagen concisa."
+          },
+          "why": {
+            "en": "The design guides attention to the argument.",
+            "es": "El diseño dirige la atención hacia el argumento."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "text": {
+            "en": "A slide containing the entire argument as a dense paragraph plus unrelated clip art.",
+            "es": "Una diapositiva con todo el argumento en un párrafo denso e imágenes sin relación."
+          },
+          "why": {
+            "en": "The audience must choose between reading and listening.",
+            "es": "El público debe elegir entre leer y escuchar."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which slide revision best supports a persuasive argument?",
+          "es": "¿Qué revisión de diapositiva apoya mejor un argumento persuasivo?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Add a decorative picture and shrink the evidence.",
+              "es": "Añade una imagen decorativa y reduce el tamaño de la evidencia."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Decoration should not compete with the evidence.",
+              "es": "La decoración no debe competir con la evidencia."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Remove the source credit to make more room.",
+              "es": "Elimina el crédito de la fuente para tener más espacio."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Keep attribution while simplifying the design.",
+              "es": "Mantén la atribución al simplificar el diseño."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Keep a focused claim, readable relevant evidence and an accurate source credit.",
+              "es": "Conserva una afirmación concreta, evidencia legible y pertinente y un crédito preciso."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The audience can follow and evaluate the evidence.",
+              "es": "El público puede seguir y evaluar la evidencia."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "The audience can follow and evaluate the evidence.",
+          "es": "El público puede seguir y evaluar la evidencia."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it with a partner",
+        "es": "Pruébalo con un compañero"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Show one current slide to a partner. Ask them to state its claim in one sentence and point to the evidence. Revise if the claim or source is hard to locate.",
+        "es": "Muestra una diapositiva actual a un compañero. Pídele expresar la afirmación en una oración y señalar la evidencia. Revisa si cuesta encontrar la afirmación o la fuente."
+      },
+      "frames": {
+        "en": [
+          "This slide supports ___ with ___; I can make ___ clearer."
+        ],
+        "es": [
+          "Esta diapositiva apoya ___ con ___; puedo aclarar ___."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze your choices",
+        "es": "Universidad: analiza tus decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "path": "col",
+      "body": {
+        "en": [
+          "For attention, need and satisfaction, identify what the audience must understand at each step. A problem slide should document the problem; a solution slide should show how the proposed remedy addresses its causes. Avoid presenting a solution’s hoped-for benefit as an observed result."
+        ],
+        "es": [
+          "Para atención, necesidad y satisfacción, identifica qué debe comprender el público en cada paso. Una diapositiva del problema debe documentarlo; una de solución debe mostrar cómo la propuesta aborda sus causas. Evita presentar un beneficio esperado como un resultado observado."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-persuasive-slides/concept-2.en.svg",
+          "es": "media/learn/u6-persuasive-slides/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "First three Monroe steps: Attention; Need; Satisfaction; Why listen?; What is wrong?; What can help?.",
+          "es": "Primeros tres pasos de Monroe: Atención; Necesidad; Satisfacción; ¿Por qué escuchar?; ¿Qué problema hay?; ¿Qué puede ayudar?."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "The audience can follow and evaluate the evidence.",
+          "The slides should make your planned argument structure visible."
+        ],
+        "es": [
+          "El público puede seguir y evaluar la evidencia.",
+          "Las diapositivas deben hacer visible la estructura argumentativa prevista."
+        ]
+      }
+    }
+  ]
+}

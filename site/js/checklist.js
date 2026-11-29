@@ -47,7 +47,7 @@
     if (!unit || !unit.assign) return null;
     const a = unit.assign[pathOf(level)] || unit.assign.hs; if (!a) return null;
     const pts = (a.meta || []).map(x => /^(\d+)\s*points$/i.exec(String(x).trim())).find(Boolean);
-    return { id: `u${unit.id}-speech`, unit: unit.id, status: "approved", derived: "units.json", points: pts ? Number(pts[1]) : null,
+    return { id: `u${unit.id}-speech`, unit: unit.id, status: "approved", derived: "modules.json", points: pts ? Number(pts[1]) : null,
       title: { en: a.name, es: tr(a.name) }, rubric: `#/unit/${unit.id}/guide`,
       what: { en: (a.meta || []).filter(x => !/points$/i.test(x)).join(" · "), es: (a.meta || []).filter(x => !/points$/i.test(x)).map(tr).join(" · ") },
       canvas: { en: "Present in class on your speech day. Mr. Bennett scores speeches with the rubric in Canvas; there is nothing to upload here.", es: "Presenta en clase el día de tu discurso. El Sr. Bennett califica los discursos con la rúbrica en Canvas; aquí no hay nada que subir." } };
@@ -108,6 +108,8 @@
           title: { en: name ? name[0] : lab, es: name ? name[1] : lab }, how: { en: "Today's activity in the Speaking Lab.", es: "La actividad de hoy en el Speaking Lab." } });
       }
     }
+    // L5: Learn Today's Concept (optional; recorded only from the student's own practice record, never a grade).
+    if (ctx.concepts && parts && parts.keys) for (const t of ctx.concepts(parts.keys, meeting.date)) add(t);
     return out;
   }
   const AUTO_LAB = { listenlab: "listen", audlab: "aud" };
@@ -121,6 +123,7 @@
       else if (task.auto === "listen" && src && src.listenFinal != null) rec = { best: src.listenFinal, mastered: src.listenFinal >= 80 };
       else if (task.auto === "aud" && src && src.audBest != null) rec = { best: src.audBest, of: 10 };
       else if (task.auto === "ai" && src && n(src.ai)) rec = { parts: n(src.ai), of: 3 };
+      else if (/^concept:/.test(task.auto || "") && window.SLLearn && SLLearn.placementRecord) { const r = SLLearn.placementRecord(task.auto.slice(8)); if (r && r.finished) rec = { concept: true, on: r.finished }; }
       return rec ? { done: true, how: "auto", rec } : { done: false, how: "auto" };
     }
     if (task.report === "canvas") return store.canvas[task.id] ? { done: true, how: "canvas", on: store.canvas[task.id] } : { done: false, how: "canvas" };
@@ -170,7 +173,9 @@
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const store = () => readStore(get(KEY));
-  const ctxFor = data => ({ data, units: D.units.units, level: lvl(), lessons: D.lessons.days, labNames: D.units.labNames, tr: s => (typeof trText === "function" ? trText(s) : s) });
+  const ctxFor = data => ({ data, units: D.units.units, level: lvl(), lessons: D.lessons.days, labNames: D.units.labNames, tr: s => (typeof trText === "function" ? trText(s) : s),
+    // L5: concept lessons placed on the meeting's keys that this viewer may see (js/learn.js); none until approved for students.
+    concepts: (keys, date) => (window.SLLearn && SLLearn.conceptTasks ? SLLearn.conceptTasks(keys, date) : []) });
   const parts = (date, g) => { const p = X.dayParts ? X.dayParts(null, date, g) : null; return p ? { keys: p.keys, items: p.items.map((x, n) => ({ ...x, key: p.keys[n] })) } : { keys: [], items: [] }; };
   const partsFor = g => m => parts(m.extendOf || m.date, g);
   const fmtDay = d => new Date(d + "T12:00:00Z").toLocaleDateString(es() ? "es-US" : "en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
@@ -193,12 +198,13 @@
   let VIEW = "today"; // this page view only
 
   function src() { try { return X.achState().src; } catch (e) { return null; } }
-  function chapterLink(n) { return typeof CH !== "undefined" && typeof BOOK !== "undefined" && CH[n] ? BOOK + CH[n][0] : null; }
+  function chapterLink(n) { if (typeof bookChapter === "function") { const b = bookChapter(n); return b ? b.url : null; } return typeof CH !== "undefined" && typeof BOOK !== "undefined" && CH[n] ? BOOK + CH[n][0] : null; }
   function taskHref(t) { return t.href || (t.chapter ? chapterLink(t.chapter) : null); }
 
   function stateLine(t, c) {
     if (c.how === "auto") {
       if (!c.done) return `<p class="ck-state">${ICO.open} ${L("Not recorded yet. Speaking Lab records this when you finish the activity.", "Aún no registrado. Speaking Lab lo registra cuando terminas la actividad.")}</p>`;
+      if (c.rec.concept) return `<p class="ck-state is-auto">${ICO.auto} <b>${L("Recorded by Speaking Lab", "Registrado por Speaking Lab")}</b> · ${L("you reached the last card on this device. A practice record, not a grade; Canvas holds grades.", "llegaste a la última tarjeta en este dispositivo. Es un registro de práctica, no una calificación; las calificaciones están en Canvas.")}</p>`;
       const r = c.rec, det = r.best != null ? (r.of ? L(`best ${r.best} of ${r.of}`, `mejor ${r.best} de ${r.of}`) : L(`best ${r.best}%`, `mejor ${r.best}%`)) : r.parts != null ? L(`${r.parts} of ${r.of} skills mastered`, `${r.parts} de ${r.of} habilidades dominadas`) : "";
       return `<p class="ck-state is-auto">${ICO.auto} <b>${L("Recorded by Speaking Lab", "Registrado por Speaking Lab")}</b>${det ? ` · ${h(det)}` : ""}${r.mastered === false ? ` · ${L("80% or higher counts as mastered; retakes are allowed.", "80% o más cuenta como dominado; puedes repetirlo.")}` : ""}</p>`;
     }
@@ -270,7 +276,7 @@
     const st = store(), sr = src(), data = D.checklist, ctx = ctxFor(data);
     const tasksOf = m => meetingTasks(ctx, m, partsFor(wk.g)(m)).filter(t => t.date === m.date);
     // Same release rules as the lessons: a unit's tasks appear when the unit opens, a day's tasks when its lesson opens.
-    const lockedMsg = m => !X.unitOpen(m.unit) ? L(`Unit ${m.unit} opens ${X.fmtAt(X.releasedAt(m.unit))}.`, `La Unidad ${m.unit} se abre el ${X.fmtAt(X.releasedAt(m.unit))}.`)
+    const lockedMsg = m => !X.unitOpen(m.unit) ? L(`Module ${m.unit} opens ${X.fmtAt(X.releasedAt(m.unit))}.`, `El Módulo ${m.unit} se abre el ${X.fmtAt(X.releasedAt(m.unit))}.`)
       : m.date === wk.t && !S.isOpen(S.lessonReleaseAt(m.date, X.opts(wk.g)), X.now()) ? L(`Today's tasks appear when the lesson opens at ${fmtTimeOf(S.lessonReleaseAt(m.date, X.opts(wk.g)))}.`, `Las tareas de hoy aparecen cuando se abre la lección a las ${fmtTimeOf(S.lessonReleaseAt(m.date, X.opts(wk.g)))}.`) : null;
     const seg = `<div class="ck-seg semtog" role="group" aria-label="${L("Checklist view", "Vista de la lista")}"><button type="button" data-ck-view="today" aria-pressed="${VIEW === "today"}">${L("Today", "Hoy")}</button><button type="button" data-ck-view="week" aria-pressed="${VIEW === "week"}">${L("This Week", "Esta semana")}</button></div>`;
     const count = list => { const req = list.filter((t, i) => t.req && list.findIndex(x => x.id === t.id) === i); /* a task on several days (speech days) counts once */ return { done: req.filter(t => completion(t, st, sr).done).length, total: req.length }; };
@@ -304,7 +310,7 @@
   /* ---------- lesson pages: the tasks that belong to that lesson's date ---------- */
   /** A compact, date-specific summary on an individual lesson (archived or the unit's Today tab), with links to the full
       checklist. It only ever lists the tasks of that lesson's own class meeting, never today's tasks on a past lesson. */
-  function lessonSummary(day) {
+  function lessonSummary(day, opt) {
     const g = X.group(); if (!g) return "";
     const m = S.meetings(X.opts(g)).find(x => x.date === day); if (!m) return "";
     const st = store(), sr = src(), list = meetingTasks(ctxFor(D.checklist), m, partsFor(g)(m));
@@ -312,6 +318,12 @@
     const isToday = day === X.today(), done = list.filter(t => t.req && completion(t, st, sr).done).length, req = list.filter(t => t.req).length;
     const row = t => { const c = completion(t, st, sr), a = t.assess, graded = a && a.status === "approved";
       return `<li class="ck-mini-i${c.done ? " is-done" : ""}"><span class="ck-ctl">${control(t, c)}</span><span class="ck-mini-t">${h(T(t.title))}${graded ? ` ${kindChip("graded")}` : ""}${!t.req ? ` <span class="ck-opt">(${L("optional", "opcional")})</span>` : ""}</span></li>`; };
+    // L6: Guided Learning's compact, collapsible version: the same tasks and the same checkboxes (this browser only).
+    // Moving between steps never checks anything; only the student's own checkmark or an existing record does.
+    if (opt && opt.guided) return `<details class="ck-mini gl-tasks sl2-noprint" id="gl-tasks"${opt.open ? " open" : ""}><summary>${ICO.practice} ${isToday ? L("Today’s tasks", "Tareas de hoy") : L(`Tasks from this lesson · ${fmtDay(day)}`, `Tareas de esta lección · ${fmtDay(day)}`)} · ${L(`${done} of ${req} required done`, `${done} de ${req} obligatorias hechas`)}</summary>
+      <ul class="ck-mini-l">${list.map(row).join("")}</ul>
+      <p class="ck-small">${L("Your checkmarks are saved only in this browser. Moving between steps never checks anything. Canvas holds grades.", "Tus marcas se guardan solo en este navegador. Pasar de un paso a otro nunca marca nada. Las calificaciones están en Canvas.")}</p>
+      <p class="sl2-btns"><button type="button" class="btn" data-gl-mode="full" data-ck-goto="today">${L("Full checklist (Today and This Week)", "Lista completa (Hoy y Esta semana)")}</button></p><p class="sr" role="status" id="ckLive"></p></details>`;
     return `<section class="sl2-card ck-lesson" aria-labelledby="ckLH-${day}" data-notr>
       <h3 class="sl2-h3" id="ckLH-${day}">${ICO.practice} ${isToday ? L("Today’s tasks for this lesson", "Tareas de hoy para esta lección") : L(`Tasks from this lesson · ${fmtDay(day)}`, `Tareas de esta lección · ${fmtDay(day)}`)}</h3>
       <p class="ck-small">${L(`${done} of ${req} required tasks done.`, `${done} de ${req} tareas obligatorias hechas.`)} ${isToday ? "" : L("These belong to this lesson’s class day, not to today.", "Estas pertenecen al día de clase de esta lección, no a hoy.")}</p>

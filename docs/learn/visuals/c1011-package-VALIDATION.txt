@@ -1,0 +1,11 @@
+# Package validation
+
+Tested using the actual visual-apply.py from the Nov 28 dev archive, in an isolated minimal copy.
+
+```text
+5 placed (dry run); 0 already in place; 0 held; 0 conflict(s); 5 rows.
+5 placed; 0 already in place; 0 held; 0 conflict(s); 5 rows.
+0 placed; 5 already in place; 0 held; 0 conflict(s); 5 rows.
+```
+
+All five lesson JSONs match baseline after excluding only the new image and expected version/change-log updates. Full browser and regression testing not performed.

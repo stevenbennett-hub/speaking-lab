@@ -1,0 +1,133 @@
+{
+  "$comment": "C12 Phase B (Nov 27, 2026, draft): one lesson badge per concept lesson, earned at SkillScore 80+ (Advanced 90+, Mastery 100 are marks on the same badge). Every claim describes conceptual understanding shown in practice, never speaking performance. Names are the directive's, except 'Ethics in Communication' (the directive's 'Ethical Communicator' already names an applied badge in achievements.json; decision G2). Spanish needs human review. Phase C (Nov 27): unitAchievements (Communication Essentials = proficiency in every required Unit 1 lesson on the student's pathway + 80% on the Unit 1 practice quiz; draft).",
+  "version": 1,
+  "status": "draft",
+  "threshold": {
+    "badge": 80,
+    "advanced": 90,
+    "mastery": 100
+  },
+  "badges": [
+    {
+      "id": "respectful-listener",
+      "lesson": "u1-respectful-audience",
+      "unit": 1,
+      "name": {
+        "en": "Respectful Listener",
+        "es": "Oyente respetuoso"
+      },
+      "glyph": "ear",
+      "claim": {
+        "en": "Understands respectful audience behavior and why it helps speakers.",
+        "es": "Comprende la conducta respetuosa del público y por qué ayuda a quienes hablan."
+      }
+    },
+    {
+      "id": "connected-communicator",
+      "lesson": "u1-transactional-communication",
+      "unit": 1,
+      "name": {
+        "en": "Connected Communicator",
+        "es": "Comunicador conectado"
+      },
+      "glyph": "bridge",
+      "claim": {
+        "en": "Understands communication as a two-way, transactional process.",
+        "es": "Comprende la comunicación como un proceso transaccional de doble vía."
+      }
+    },
+    {
+      "id": "communication-builder",
+      "lesson": "u1-communication-barriers",
+      "unit": 1,
+      "name": {
+        "en": "Communication Builder",
+        "es": "Constructor de la comunicación"
+      },
+      "glyph": "tools",
+      "claim": {
+        "en": "Recognizes communication barriers and chooses ways to reduce them.",
+        "es": "Reconoce las barreras de la comunicación y elige formas de reducirlas."
+      }
+    },
+    {
+      "id": "confidence-builder",
+      "lesson": "u1-speech-anxiety",
+      "unit": 1,
+      "name": {
+        "en": "Confidence Builder",
+        "es": "Constructor de confianza"
+      },
+      "glyph": "climb",
+      "claim": {
+        "en": "Understands speech anxiety and strategies for managing it.",
+        "es": "Comprende la ansiedad al hablar en público y las estrategias para manejarla."
+      }
+    },
+    {
+      "id": "expressive-speaker",
+      "lesson": "u1-delivery-fundamentals",
+      "unit": 1,
+      "name": {
+        "en": "Expressive Speaker",
+        "es": "Orador expresivo"
+      },
+      "glyph": "mic",
+      "claim": {
+        "en": "Understands the vocal and nonverbal elements of delivery.",
+        "es": "Comprende los elementos vocales y no verbales de la presentación."
+      }
+    },
+    {
+      "id": "ethics-in-communication",
+      "lesson": "u1-ethical-communication",
+      "unit": 1,
+      "name": {
+        "en": "Ethics in Communication",
+        "es": "Ética en la comunicación"
+      },
+      "glyph": "scale",
+      "claim": {
+        "en": "Understands the principles of ethical communication.",
+        "es": "Comprende los principios de la comunicación ética."
+      }
+    },
+    {
+      "id": "rehearsal-ready",
+      "lesson": "u1-keyword-rehearsal",
+      "unit": 1,
+      "name": {
+        "en": "Rehearsal Ready",
+        "es": "Listo para ensayar"
+      },
+      "glyph": "notes",
+      "claim": {
+        "en": "Understands how to rehearse from keywords instead of a full script.",
+        "es": "Comprende cómo ensayar con palabras clave en lugar de un guion completo."
+      }
+    }
+  ],
+  "unitAchievements": [
+    {
+      "id": "communication-essentials",
+      "unit": 1,
+      "name": {
+        "en": "Communication Essentials",
+        "es": "Fundamentos de la comunicación"
+      },
+      "glyph": "star",
+      "requires": {
+        "lessons": "all",
+        "quiz": 80
+      },
+      "claim": {
+        "en": "Showed proficiency in every Module 1 concept lesson and at least 80% on the Module 1 practice quiz.",
+        "es": "Demostró competencia en todas las lecciones de concepto del Módulo 1 y al menos 80 % en la prueba de práctica del Módulo 1."
+      },
+      "note": {
+        "en": "A conceptual achievement. It is not a formal assessment grade and not a speaking-performance result.",
+        "es": "Es un logro conceptual. No es una calificación de evaluación formal ni un resultado de desempeño oral."
+      }
+    }
+  ]
+}

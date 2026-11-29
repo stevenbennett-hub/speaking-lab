@@ -1,0 +1,933 @@
+{
+  "schema": 1,
+  "lesson": "u1-keyword-rehearsal",
+  "version": "0.1.0",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "authors": [
+    "Claude (draft for Mr. Bennett's review, G1; independent review by ChatGPT planned)"
+  ],
+  "updated": "2026-11-27",
+  "note": "Practice questions only (SkillScore). Drawn from this lesson's own cards; each question names the card to revisit. Not graded; never a formal assessment. Human Spanish review required.",
+  "objectives": [
+    {
+      "id": "o1",
+      "essential": true,
+      "from": "learn",
+      "en": "Prepare a key-word note card that supports speaking in your own words.",
+      "es": "Preparar una tarjeta de palabras clave que apoye hablar con tus propias palabras."
+    },
+    {
+      "id": "o2",
+      "essential": true,
+      "from": "learn",
+      "en": "Rehearse aloud with a partner and revise notes using feedback.",
+      "es": "Ensayar en voz alta con un compañero y revisar las notas con la retroalimentación."
+    },
+    {
+      "id": "o3",
+      "essential": true,
+      "from": "lang",
+      "en": "Write key words and short phrases, not full sentences, to guide speaking.",
+      "es": "Escribir palabras clave y frases cortas, no oraciones completas, para guiar la presentación."
+    },
+    {
+      "id": "o4",
+      "essential": true,
+      "path": "col",
+      "from": "col",
+      "en": "Use a brief speaking outline to rehearse extemporaneously.",
+      "es": "Usar un esquema breve para ensayar de forma improvisada pero preparada."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "objective": "o1",
+      "tier": 1,
+      "kind": "single",
+      "prompt": {
+        "en": "What is the main purpose of a speaking note card?",
+        "es": "¿Cuál es el propósito principal de una tarjeta de notas para hablar?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "To prompt your memory as you speak",
+            "es": "Ayudarte a recordar mientras hablas"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "To hold the full text of your speech so you can read it word for word",
+            "es": "Contener el texto completo del discurso para leerlo palabra por palabra"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "To show the audience where your sources came from",
+            "es": "Mostrarle al público de dónde vienen tus fuentes"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "To replace rehearsal, since the card already holds what you'll say",
+            "es": "Reemplazar el ensayo, porque la tarjeta ya contiene lo que dirás"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Notes are cues: they help you remember ideas while your attention stays on communicating.",
+        "es": "Las notas son pistas: te ayudan a recordar las ideas mientras tu atención sigue en la comunicación."
+      },
+      "review": "c01"
+    },
+    {
+      "id": "q02",
+      "objective": "o1",
+      "tier": 1,
+      "kind": "single",
+      "prompt": {
+        "en": "What is extemporaneous delivery?",
+        "es": "¿Qué es la presentación improvisada pero preparada?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Prepared speaking using brief notes and flexible wording",
+            "es": "Hablar con preparación, usando notas breves y palabras flexibles"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Speaking with no preparation at all",
+            "es": "Hablar sin ninguna preparación"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Reading a full script word for word from a page or a screen",
+            "es": "Leer un guion completo palabra por palabra desde una hoja o una pantalla"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Reciting a speech you memorized exactly, line by line, in advance",
+            "es": "Recitar un discurso que memorizaste exactamente, línea por línea, con anticipación"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Extemporaneous delivery is prepared speaking with brief notes and flexible wording: neither reading nor improvising.",
+        "es": "La presentación improvisada pero preparada consiste en hablar con preparación, notas breves y palabras flexibles: ni leer ni improvisar."
+      },
+      "review": "c02"
+    },
+    {
+      "id": "q03",
+      "objective": "o1",
+      "tier": 2,
+      "kind": "single",
+      "prompt": {
+        "en": "Which parts of a speech does the lesson suggest putting on a note card?",
+        "es": "¿Qué partes de un discurso sugiere la lección poner en la tarjeta de notas?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Key words for the opening, main ideas and closing",
+            "es": "Palabras clave para el inicio, las ideas principales y el cierre"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Every sentence of the speech, so nothing important gets forgotten",
+            "es": "Cada oración del discurso, para que no se olvide nada importante"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Your opening, written out word for word",
+            "es": "Tu inicio, escrito palabra por palabra"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Extra jokes and stories to fill time if you finish too early",
+            "es": "Chistes e historias extra para llenar tiempo si terminas muy pronto"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Key words for the opening, main ideas and closing, plus brief cues for transitions or source credit when needed.",
+        "es": "Palabras clave para la introducción, las ideas principales y el cierre, y pistas breves para las transiciones o el crédito a las fuentes cuando haga falta."
+      },
+      "review": "c03"
+    },
+    {
+      "id": "q04",
+      "objective": "o1",
+      "tier": 2,
+      "kind": "single",
+      "prompt": {
+        "en": "Your speech uses a statistic from a source. What brief cue might you add to your card?",
+        "es": "Tu discurso usa una estadística de una fuente. ¿Qué pista breve podrías agregar a tu tarjeta?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A short reminder of the source to credit aloud",
+            "es": "Un recordatorio breve de la fuente para darle crédito en voz alta"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The page number where you found it",
+            "es": "El número de página donde la encontraste"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Nothing, since sources only need to appear on your slides",
+            "es": "Nada, porque las fuentes solo deben aparecer en tus diapositivas"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A full copy of the References slide, written out in small print",
+            "es": "Una copia completa de la diapositiva de referencias, en letra pequeña"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "The lesson suggests brief cues for source credit so you remember to cite aloud.",
+        "es": "La lección sugiere pistas breves para el crédito a las fuentes, para recordar citarlas en voz alta."
+      },
+      "review": "c03"
+    },
+    {
+      "id": "q05",
+      "objective": "o1",
+      "tier": 3,
+      "kind": "single",
+      "prompt": {
+        "en": "Why might writing a full sentence on your card hurt your delivery?",
+        "es": "¿Por qué escribir una oración completa en tu tarjeta podría perjudicar tu presentación?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It may tempt you to read instead of speaking naturally.",
+            "es": "Puede tentarte a leer en lugar de hablar con naturalidad."
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Full sentences are against the rules for every speaking assignment.",
+            "es": "Las oraciones completas van contra las reglas en toda tarea oral."
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It makes the card too crowded for the audience to read from their seats.",
+            "es": "Hace que la tarjeta quede tan llena que el público no la puede leer desde su asiento."
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Listeners can see the card.",
+            "es": "El público puede ver la tarjeta."
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "The lesson's example shows that a full sentence tempts you to read instead of speaking naturally.",
+        "es": "El ejemplo de la lección muestra que una oración completa te tienta a leer en lugar de hablar con naturalidad."
+      },
+      "review": "c04"
+    },
+    {
+      "id": "q06",
+      "objective": "o1",
+      "tier": 3,
+      "kind": "single",
+      "prompt": {
+        "en": "Which approach best matches “notes are cues”?",
+        "es": "¿Qué enfoque coincide mejor con «las notas son pistas»?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Prepare ahead, then speak in your own words using cues.",
+            "es": "Prepararte con anticipación y hablar con tus propias palabras usando pistas."
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Make up the whole speech on the spot, without any notes at all.",
+            "es": "Inventar todo el discurso en el momento, sin ninguna nota."
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Read the card from start to finish.",
+            "es": "Leer la tarjeta de principio a fin."
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Memorize the card word for word and recite it exactly.",
+            "es": "Memorizar la tarjeta palabra por palabra y recitarla tal cual."
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Prepared speaking in your own words is different from both reading every sentence and improvising without preparation.",
+        "es": "Hablar con preparación y con tus palabras es distinto de leer cada oración y de improvisar sin preparación."
+      },
+      "review": "c01"
+    },
+    {
+      "id": "q07",
+      "objective": "o2",
+      "tier": 1,
+      "kind": "single",
+      "prompt": {
+        "en": "During partner rehearsal, what should you ask your partner?",
+        "es": "Durante el ensayo en parejas, ¿qué debes preguntarle a tu compañero?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Which idea was clear and which cue needs adjusting",
+            "es": "Qué idea fue clara y qué pista hay que ajustar"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Whether your speech is perfect and ready to be graded",
+            "es": "Si tu discurso es perfecto y está listo para calificarse"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "To write your note card for you",
+            "es": "Que escriba tu tarjeta por ti"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "To time you with a stopwatch without needing to listen",
+            "es": "Que te tome el tiempo con un cronómetro sin necesidad de escuchar"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Asking which idea was clear and which cue to adjust turns feedback into a specific revision.",
+        "es": "Preguntar qué idea fue clara y qué pista ajustar convierte la retroalimentación en una revisión concreta."
+      },
+      "review": "c06"
+    },
+    {
+      "id": "q08",
+      "objective": "o2",
+      "tier": 2,
+      "kind": "single",
+      "prompt": {
+        "en": "While rehearsing, you forget your second main point every time. What is the best revision?",
+        "es": "Al ensayar, siempre olvidas tu segunda idea principal. ¿Cuál es la mejor revisión?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Change or add a cue that triggers that point.",
+            "es": "Cambiar o agregar una pista que te recuerde esa idea."
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Write out the whole point as a full paragraph on the card.",
+            "es": "Escribir toda la idea como un párrafo completo en la tarjeta."
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Drop the point from your speech so you can't forget it again.",
+            "es": "Quitar la idea del discurso para no volver a olvidarla."
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Stop rehearsing so you don't get nervous.",
+            "es": "Dejar de ensayar para no ponerte nervioso."
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Revising the cue fixes the recall problem without turning your card into a script.",
+        "es": "Revisar la pista resuelve el problema de memoria sin convertir tu tarjeta en un guion."
+      },
+      "review": "c06"
+    },
+    {
+      "id": "q09",
+      "objective": "o2",
+      "tier": 2,
+      "kind": "single",
+      "prompt": {
+        "en": "Why rehearse aloud with a partner instead of only silently?",
+        "es": "¿Por qué ensayar en voz alta con un compañero y no solo en silencio?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "You practice speaking aloud and hear what was clear.",
+            "es": "Practicas hablar en voz alta y escuchas qué fue claro."
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Partners can memorize your speech for you and remind you of lines.",
+            "es": "Tu compañero puede memorizar tu discurso y recordarte las líneas."
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Silent rehearsal isn't allowed.",
+            "es": "El ensayo en silencio no está permitido."
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It makes the speech longer.",
+            "es": "Hace que el discurso sea más largo."
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Rehearsing aloud builds the skill you'll use, and a partner's feedback shows what to revise.",
+        "es": "Ensayar en voz alta desarrolla la habilidad que vas a usar, y la retroalimentación de un compañero muestra qué revisar."
+      },
+      "review": "c06"
+    },
+    {
+      "id": "q10",
+      "objective": "o2",
+      "tier": 3,
+      "kind": "multi",
+      "prompt": {
+        "en": "Your partner says your opening was clear but your closing trailed off. Select ALL the good next steps.",
+        "es": "Tu compañero dice que tu introducción fue clara, pero tu cierre se fue apagando. Selecciona TODOS los buenos pasos siguientes."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Revise the closing cue so it's easier to recall.",
+            "es": "Revisar la pista del cierre para recordarla con más facilidad."
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Rehearse the closing aloud again.",
+            "es": "Volver a ensayar el cierre en voz alta."
+          },
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Keep the opening cue as it is.",
+            "es": "Dejar la pista de la introducción como está."
+          },
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Rewrite the whole card as a script.",
+            "es": "Reescribir toda la tarjeta como un guion."
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Use feedback specifically: fix what was unclear, rehearse it, and keep what worked.",
+        "es": "Usa la retroalimentación de forma concreta: corrige lo que no quedó claro, ensáyalo y conserva lo que funcionó."
+      },
+      "review": "c06"
+    },
+    {
+      "id": "q11",
+      "objective": "o3",
+      "tier": 1,
+      "kind": "single",
+      "prompt": {
+        "en": "What is a key word?",
+        "es": "¿Qué es una palabra clave?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A brief word or phrase that cues an idea",
+            "es": "Una palabra o frase breve que te recuerda una idea"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The longest, most impressive word you use in your speech",
+            "es": "La palabra más larga e impresionante que usas en tu discurso"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A vocabulary word your teacher assigns to every student",
+            "es": "Una palabra de vocabulario que el profesor asigna a todos"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A sentence from your speech written in full",
+            "es": "Una oración de tu discurso escrita completa"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "A key word is a brief word or phrase that cues an idea.",
+        "es": "Una palabra clave es una palabra o frase breve que te recuerda una idea."
+      },
+      "review": "c02"
+    },
+    {
+      "id": "q12",
+      "objective": "o3",
+      "tier": 1,
+      "kind": "single",
+      "prompt": {
+        "en": "Which of these notes would best help you speak in your own words about a time your soccer team lost?",
+        "es": "¿Cuál de estas notas te ayudaría mejor a hablar con tus propias palabras sobre una vez que tu equipo de fútbol perdió?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "“Soccer → teamwork → losing game → learned”",
+            "es": "«Fútbol → trabajo en equipo → partido perdido → aprendí»"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A full paragraph describing the soccer team and the season",
+            "es": "Un párrafo completo que describe al equipo de fútbol y la temporada"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "“Talk about soccer stuff and see where it goes”",
+            "es": "«Hablar de cosas de fútbol y ver qué sale»"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "“Soccer”",
+            "es": "«Fútbol»"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Brief cues in order recall the ideas without dictating each sentence.",
+        "es": "Las pistas breves y ordenadas te recuerdan las ideas sin dictarte cada oración."
+      },
+      "review": "c05"
+    },
+    {
+      "id": "q13",
+      "objective": "o3",
+      "tier": 2,
+      "kind": "single",
+      "prompt": {
+        "en": "Turn this sentence into key-word cues: “My grandmother taught me to cook, and it showed me how patience pays off.”",
+        "es": "Convierte esta oración en pistas de palabras clave: «Mi abuela me enseñó a cocinar, y eso me mostró que la paciencia vale la pena»."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "“Grandma • cooking • patience pays off”",
+            "es": "«Abuela • cocinar • la paciencia vale la pena»"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "“My grandmother taught me to cook, and it showed me”",
+            "es": "«Mi abuela me enseñó a cocinar, y eso me mostró»"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "“Cooking”",
+            "es": "«Cocinar»"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "“Remember the story”",
+            "es": "«Recordar la historia»"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Good cues capture each idea briefly. Copying half the sentence is still a script; one word may not recall the point.",
+        "es": "Las buenas pistas recogen cada idea en pocas palabras. Copiar media oración sigue siendo un guion; una sola palabra puede no recordarte la idea."
+      },
+      "review": "c04"
+    },
+    {
+      "id": "q14",
+      "objective": "o3",
+      "tier": 2,
+      "kind": "multi",
+      "prompt": {
+        "en": "Select ALL the entries that belong on a key-word note card.",
+        "es": "Selecciona TODAS las anotaciones que deben ir en una tarjeta de palabras clave."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "“Open: guitar, first lesson”",
+            "es": "«Inicio: guitarra, primera clase»"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "“Transition → why I kept going”",
+            "es": "«Transición → por qué seguí»"
+          },
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "“Cite: source + year”",
+            "es": "«Citar: fuente + año»"
+          },
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A full paragraph copied from your outline",
+            "es": "Un párrafo completo copiado de tu esquema"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Opening cues, transitions and source reminders all belong. A copied paragraph turns the card into a script.",
+        "es": "Las pistas de inicio, las transiciones y los recordatorios de fuentes sí van. Un párrafo copiado convierte la tarjeta en un guion."
+      },
+      "review": "c03"
+    },
+    {
+      "id": "q15",
+      "objective": "o3",
+      "tier": 3,
+      "kind": "single",
+      "prompt": {
+        "en": "A student's card says: “Cooking.” During rehearsal they freeze. What is the most likely issue?",
+        "es": "La tarjeta de un estudiante dice: «Cocinar». Durante el ensayo se queda en blanco. ¿Cuál es el problema más probable?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The cue is too vague to recall the ideas in order.",
+            "es": "La pista es demasiado vaga para recordar las ideas en orden."
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The card has too many key words for one short speech.",
+            "es": "La tarjeta tiene demasiadas palabras clave para un discurso corto."
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The student practiced too many times.",
+            "es": "El estudiante practicó demasiadas veces."
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The student needs a full script instead of any key words.",
+            "es": "El estudiante necesita un guion completo en lugar de palabras clave."
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Useful notes must support the message. One vague word may not recall the main ideas or their order.",
+        "es": "Las notas útiles deben apoyar el mensaje. Una sola palabra vaga puede no recordarte las ideas principales ni su orden."
+      },
+      "review": "c04"
+    },
+    {
+      "id": "q16",
+      "objective": "o4",
+      "tier": 2,
+      "kind": "single",
+      "prompt": {
+        "en": "What is a speaking outline?",
+        "es": "¿Qué es un esquema para hablar?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A condensed preparation outline with delivery cues",
+            "es": "Un esquema de preparación condensado con pistas de presentación"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The full manuscript of the speech, printed in large type",
+            "es": "El manuscrito completo del discurso, impreso en letra grande"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A list of sources only",
+            "es": "Solo una lista de fuentes"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A summary of the speech written after you deliver it",
+            "es": "Un resumen del discurso escrito después de presentarlo"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "A speaking outline condenses the preparation outline into cues for delivery.",
+        "es": "Un esquema para hablar resume el esquema de preparación en pistas para la presentación."
+      },
+      "review": "c07",
+      "path": "col"
+    },
+    {
+      "id": "q17",
+      "objective": "o4",
+      "tier": 3,
+      "kind": "multi",
+      "prompt": {
+        "en": "Select ALL the elements a college speaking outline should keep visible.",
+        "es": "Selecciona TODOS los elementos que un esquema universitario para hablar debe mantener visibles."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The thesis",
+            "es": "La tesis"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The order of the main points",
+            "es": "El orden de las ideas principales"
+          },
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Needed citation details",
+            "es": "Los datos de las citas que hagan falta"
+          },
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Every sentence of the introduction",
+            "es": "Cada oración de la introducción"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Keep the thesis, main-point order, transitions and needed citation details visible, as cues, not full sentences.",
+        "es": "Mantén visibles la tesis, el orden de las ideas principales, las transiciones y los datos de las citas, como pistas y no como oraciones completas."
+      },
+      "review": "c07",
+      "path": "col"
+    },
+    {
+      "id": "q18",
+      "objective": "o4",
+      "tier": 3,
+      "kind": "single",
+      "prompt": {
+        "en": "While rehearsing, a student shortens a cue so much that the statistic changes from 42% to “about half.” What does the lesson advise?",
+        "es": "Al ensayar, un estudiante acorta tanto una pista que la estadística cambia de 42 % a «casi la mitad». ¿Qué aconseja la lección?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Adjust cues without changing the evidence or meaning.",
+            "es": "Ajustar las pistas sin cambiar la evidencia ni el significado."
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Round all the numbers up or down so they're easier to say.",
+            "es": "Redondear todos los números para que sean más fáciles de decir."
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Remove statistics from speaking outlines.",
+            "es": "Quitar las estadísticas de los esquemas para hablar."
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Keep it as written, because listeners won't notice the change.",
+            "es": "Dejarlo como está, porque el público no notará el cambio."
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Cues can change, but the evidence must stay accurate: 42% is not “about half.”",
+        "es": "Las pistas pueden cambiar, pero la evidencia debe seguir siendo exacta: 42 % no es «casi la mitad»."
+      },
+      "review": "c07",
+      "path": "col"
+    }
+  ]
+}

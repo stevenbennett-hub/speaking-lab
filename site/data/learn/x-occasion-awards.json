@@ -1,0 +1,627 @@
+{
+  "schema": 1,
+  "id": "x-occasion-awards",
+  "version": "0.1.1",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C8 optional enrichment draft; original bilingual instruction, editorial scenario art and worked speech models. No planned-day placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-28",
+      "by": "ChatGPT",
+      "note": "Add approved fictional practice illustration to c08; preserve all existing instruction and visuals."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "visual design",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Present and accept an award",
+    "es": "Entrega y recibe un premio"
+  },
+  "summary": {
+    "en": "Recognize achievement clearly and respond with sincere gratitude.",
+    "es": "Reconoce un logro con claridad y responde con gratitud sincera."
+  },
+  "essentialQuestion": {
+    "en": "How do I recognize achievement without making the ceremony about myself?",
+    "es": "¿Cómo reconozco un logro sin convertir la ceremonia en algo centrado en mí?"
+  },
+  "minutes": {
+    "hs": 15,
+    "col": 18
+  },
+  "path": "all",
+  "alignment": {
+    "area": "special-occasion",
+    "module": "extended-learning",
+    "topic": "awards",
+    "textbook": [
+      {
+        "chapter": 15
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can distinguish an award presentation from an acceptance speech and deliver each appropriately.",
+      "es": "Puedo distinguir un discurso de entrega de premio de uno de agradecimiento y ofrecer cada uno de forma adecuada."
+    },
+    "lang": {
+      "en": "I can describe a specific achievement and express gratitude using concise sentences.",
+      "es": "Puedo describir un logro específico y expresar gratitud mediante frases concisas."
+    },
+    "college": {
+      "en": "I can evaluate how award criteria and acknowledgment shape a community’s values.",
+      "es": "Puedo evaluar cómo los criterios de un premio y el reconocimiento configuran los valores de una comunidad."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "recognition",
+      "term": {
+        "en": "recognition",
+        "es": "reconocimiento"
+      },
+      "def": {
+        "en": "Acknowledgment of an achievement or contribution.",
+        "es": "Valoración de un logro o una contribución."
+      },
+      "cognate": true
+    },
+    {
+      "id": "recipient",
+      "term": {
+        "en": "recipient",
+        "es": "persona premiada"
+      },
+      "def": {
+        "en": "The person receiving the award.",
+        "es": "La persona que recibe el premio."
+      },
+      "cognate": false
+    },
+    {
+      "id": "gratitude",
+      "term": {
+        "en": "gratitude",
+        "es": "gratitud"
+      },
+      "def": {
+        "en": "Sincere appreciation for something received.",
+        "es": "Aprecio sincero por algo recibido."
+      },
+      "cognate": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original bilingual lessons, fictional models, vector artwork and practice scenarios for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original instructional synthesis and vector artwork. All people and examples are fictional; no photograph, legacy slide, third-party illustration or copied textbook passage used."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 15: Special Occasion Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/15:_Special_Occasion_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment using current site textbook registry; no reproduced passage. Section-specific alignment and live links not independently verified in this handoff."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 15: Special Occasion Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/33e60bc4-09f0-4419-8e99-9c76b1bc959b",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment using current site textbook registry; no reproduced passage. Section-specific alignment and live links not independently verified in this handoff."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 15,
+      "title": {
+        "en": "Special Occasion Speaking",
+        "es": "Special Occasion Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/15:_Special_Occasion_Speaking",
+      "why": {
+        "en": "Explore ceremonial speaking in the related chapter. This is optional.",
+        "es": "Explora los discursos ceremoniales en el capítulo relacionado. Es opcional."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 15,
+      "title": {
+        "en": "Special Occasion Speaking",
+        "es": "Special Occasion Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/33e60bc4-09f0-4419-8e99-9c76b1bc959b",
+      "why": {
+        "en": "Explore ceremonial speaking in the related chapter. This is optional.",
+        "es": "Explora los discursos ceremoniales en el capítulo relacionado. Es opcional."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "type": "intro",
+      "heading": {
+        "en": "Two roles, one ceremony",
+        "es": "Dos funciones, una ceremonia"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Presenting an award and accepting one are two different tasks. The presenter explains what the award recognizes, connects the recipient to those criteria and announces the name. The recipient thanks the organization, acknowledges appropriate support and closes with gratitude. Both speeches should honor the moment rather than compete for attention.",
+          "At a fictional school service ceremony, a presenter recognizes a student who organized a welcoming group for new classmates. The presenter names the award’s purpose and gives a verified example. The recipient thanks the organizers and recognizes the team who helped. Both keep the focus on the contribution."
+        ],
+        "es": [
+          "Entregar un premio y recibirlo son dos tareas distintas. Quien lo entrega explica qué reconoce el premio, relaciona a la persona premiada con esos criterios y anuncia su nombre. Quien lo recibe agradece a la organización, reconoce el apoyo pertinente y cierra con gratitud. Ambos discursos deben honrar el momento sin competir por la atención.",
+          "En una ceremonia escolar ficticia de servicio, un presentador reconoce a una estudiante que organizó un grupo de bienvenida para sus nuevos compañeros de clase. El presentador nombra el propósito del premio y ofrece un ejemplo verificado. La premiada agradece a la organización y reconoce al equipo que ayudó. Ambos centran la atención en la contribución."
+        ]
+      },
+      "image": {
+        "src": "media/learn/x-occasion-awards/occasion-scene.svg",
+        "present": true,
+        "kind": "illustration",
+        "alt": {
+          "en": "Fictional award ceremony: a presenter and a smiling recipient hold a framed certificate between them on a warmly lit stage. The audience is seated in the foreground.",
+          "es": "Ceremonia de premiación ficticia: un presentador y una estudiante sonriente sostienen entre ambos un certificado enmarcado en un escenario con luz cálida. El público está sentado en primer plano."
+        },
+        "credit": "Original AI-assisted vector illustration by ChatGPT for The Speaking Lab",
+        "license": "original",
+        "sourceId": "s1",
+        "ai": true,
+        "caption": {
+          "en": "Original illustration · Fictional practice scenario",
+          "es": "Ilustración original · Situación ficticia de práctica"
+        }
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "id": "c01"
+    },
+    {
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words to use",
+        "es": "Palabras para usar"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "recognition",
+        "recipient",
+        "gratitude"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "This award recognizes ___.",
+            "The recipient demonstrated this by ___.",
+            "Thank you to ___ for ___."
+          ],
+          "es": [
+            "Este premio reconoce ___.",
+            "La persona premiada lo demostró al ___.",
+            "Gracias a ___ por ___."
+          ]
+        },
+        "tip": {
+          "en": "Read the example aloud before trying your own words.",
+          "es": "Lee el ejemplo en voz alta antes de probar tus propias palabras."
+        }
+      },
+      "id": "c02"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Model: presenting the award",
+        "es": "Modelo: entrega del premio"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "**Name the purpose.** The Welcome Award recognizes students who help others feel included.",
+          "**Give specific evidence.** This year’s recipient organized a team to greet new classmates and answer their questions.",
+          "**Announce and present.** Please join me in congratulating Riley Chen.",
+          "Fictional model. Confirm the award’s official name, recipient’s preferred name and accurate contributions before a real ceremony. Follow the host’s order for announcing, presenting and moving away from the microphone."
+        ],
+        "es": [
+          "**Nombra el propósito.** El Premio de Bienvenida reconoce a estudiantes que ayudan a otras personas a sentirse incluidas.",
+          "**Ofrece evidencia específica.** La estudiante premiada este año organizó un equipo para recibir a nuevos compañeros de clase y responder sus preguntas.",
+          "**Anuncia y entrega.** Acompáñenme a felicitar a Riley Chen.",
+          "Modelo ficticio. Confirma el nombre oficial del premio, el nombre preferido de la persona premiada y sus contribuciones exactas antes de una ceremonia real. Sigue el orden que establece la organización para anunciar, entregar y apartarte del micrófono."
+        ]
+      },
+      "list": {
+        "en": [
+          "Explain what is honored.",
+          "Connect the achievement to the criteria.",
+          "Pause for recognition and follow the ceremony plan."
+        ],
+        "es": [
+          "Explica qué se reconoce.",
+          "Relaciona el logro con los criterios.",
+          "Haz una pausa para el reconocimiento y sigue el plan de la ceremonia."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/x-occasion-awards/model-speech.en.svg",
+          "es": "media/learn/x-occasion-awards/model-speech.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Annotated fictional model speech, organized into Name the purpose, Give specific evidence, Announce and present. Full speech and annotations are in the text of this card.",
+          "es": "Discurso modelo ficticio anotado, organizado en Nombra el propósito, Ofrece evidencia específica, Anuncia y entrega. El discurso completo y las anotaciones aparecen en el texto de esta tarjeta."
+        },
+        "credit": "Original AI-assisted vector illustration by ChatGPT for The Speaking Lab",
+        "license": "original",
+        "sourceId": "s1",
+        "ai": true
+      },
+      "id": "c03"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Model: accepting the award",
+        "es": "Modelo: agradecimiento por el premio"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "**Thank the giver.** Thank you for this recognition.",
+          "**Share the credit.** Our welcome team made this possible, and I am grateful to everyone who helped.",
+          "**Close with meaning.** I hope every new student finds a place to belong here. Thank you.",
+          "Fictional acceptance model. Receive the recognition without diminishing your contribution or turning the speech into a list of every person you know. A sincere thank-you can be enough."
+        ],
+        "es": [
+          "**Agradece a quien entrega.** Gracias por este reconocimiento.",
+          "**Comparte el reconocimiento.** Nuestro equipo de bienvenida hizo esto posible, y agradezco a todas las personas que ayudaron.",
+          "**Cierra con sentido.** Espero que cada estudiante nuevo encuentre aquí un lugar donde pertenecer. Gracias.",
+          "Modelo ficticio de agradecimiento. Recibe el reconocimiento sin restar valor a tu contribución ni convertir el discurso en una lista de todas las personas que conoces. Un agradecimiento sincero puede ser suficiente."
+        ]
+      },
+      "list": {
+        "en": [
+          "Acknowledge the honor directly.",
+          "Name real support without inventing it.",
+          "Return to the value behind the award."
+        ],
+        "es": [
+          "Reconoce el honor directamente.",
+          "Reconoce el apoyo real sin inventarlo.",
+          "Vuelve al valor que representa el premio."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/x-occasion-awards/model-acceptance.en.svg",
+          "es": "media/learn/x-occasion-awards/model-acceptance.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Annotated fictional model speech, organized into Thank the giver, Share the credit, Close with meaning. Full speech and annotations are in the text of this card.",
+          "es": "Discurso modelo ficticio anotado, organizado en Agradece a quien entrega, Comparte el reconocimiento, Cierra con sentido. El discurso completo y las anotaciones aparecen en el texto de esta tarjeta."
+        },
+        "credit": "Original AI-assisted vector illustration by ChatGPT for The Speaking Lab",
+        "license": "original",
+        "sourceId": "s1",
+        "ai": true
+      },
+      "id": "c04"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Acceptance is not self-promotion",
+        "es": "Agradecer no es autopromocionarse"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "You can accept an award with confidence and humility at the same time. You need not apologize for receiving it. Recognize the relevant work, express gratitude and make a clear ending.",
+          "**Gratitude and credit.** “Thank you. Our team made this possible.” Accepts the honor and recognizes shared work.",
+          "**Ranking yourself.** “I deserved it more than everyone else.” Turns recognition into comparison and diminishes others."
+        ],
+        "es": [
+          "Puedes recibir un premio con confianza y humildad a la vez. No tienes que disculparte por recibirlo. Reconoce el trabajo pertinente, expresa gratitud y termina con claridad.",
+          "**Gratitud y reconocimiento.** «Gracias. Nuestro equipo hizo esto posible». Acepta el honor y reconoce el trabajo compartido.",
+          "**Ponerte por encima.** «Yo lo merecía más que todos los demás». Convierte el reconocimiento en una comparación y desvaloriza a los demás."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/x-occasion-awards/communication-choices.en.svg",
+          "es": "media/learn/x-occasion-awards/communication-choices.es.svg"
+        },
+        "present": true,
+        "kind": "comparison",
+        "alt": {
+          "en": "Acceptance is not self-promotion: Gratitude and credit — “Thank you. Our team made this possible.” Accepts the honor and recognizes shared work.; Ranking yourself — “I deserved it more than everyone else.” Turns recognition into comparison and diminishes others.",
+          "es": "Agradecer no es autopromocionarse: Gratitud y reconocimiento — «Gracias. Nuestro equipo hizo esto posible». Acepta el honor y reconoce el trabajo compartido.; Ponerte por encima — «Yo lo merecía más que todos los demás». Convierte el reconocimiento en una comparación y desvaloriza a los demás."
+        },
+        "credit": "Original AI-assisted vector illustration by ChatGPT for The Speaking Lab",
+        "license": "original",
+        "sourceId": "s1",
+        "ai": true
+      },
+      "id": "c05"
+    },
+    {
+      "type": "example",
+      "heading": {
+        "en": "Notice what changes",
+        "es": "Observa lo que cambia"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Presenter’s role",
+            "es": "Función de quien entrega"
+          },
+          "text": {
+            "en": "“This award recognizes consistent service. Riley organized weekly welcome meetings.”",
+            "es": "«Este premio reconoce el servicio constante. Riley organizó reuniones semanales de bienvenida»."
+          },
+          "why": {
+            "en": "Names the criteria and provides a concrete example.",
+            "es": "Nombra los criterios y aporta un ejemplo concreto."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Recipient’s misstep",
+            "es": "Error al recibirlo"
+          },
+          "text": {
+            "en": "“Actually, I should have won two awards.”",
+            "es": "«En realidad, debería haber ganado dos premios»."
+          },
+          "why": {
+            "en": "Redirects a shared celebration into a personal demand.",
+            "es": "Transforma una celebración compartida en una exigencia personal."
+          }
+        }
+      ],
+      "id": "c06"
+    },
+    {
+      "type": "check",
+      "heading": {
+        "en": "What would you choose?",
+        "es": "¿Qué elegirías?"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "decision",
+        "kind": "single",
+        "prompt": {
+          "en": "You are presenting an award, not accepting it. Which detail should you prioritize?",
+          "es": "Vas a entregar un premio, no a recibirlo. ¿Qué detalle debes priorizar?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "A story about how you once won a similar award.",
+              "es": "Una historia sobre cómo ganaste un premio similar."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Your own story shifts attention away from this recipient.",
+              "es": "Tu propia historia desvía la atención de la persona premiada."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "The criteria of this award and how the recipient met them.",
+              "es": "Los criterios de este premio y cómo los cumplió la persona premiada."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. The audience needs to understand the achievement being recognized.",
+              "es": "Sí. El público necesita entender el logro que se reconoce."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "A list of unrelated accomplishments from the recipient’s résumé.",
+              "es": "Una lista de logros no relacionados del currículum de la persona premiada."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Select accomplishments that directly illustrate why the award is being given.",
+              "es": "Selecciona logros que ilustren directamente por qué se entrega el premio."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "The presenter explains the significance; the recipient responds to it. Different roles serve the same shared recognition.",
+          "es": "Quien entrega explica el significado; quien recibe responde a él. Dos funciones distintas sirven al mismo reconocimiento compartido."
+        }
+      },
+      "id": "c07"
+    },
+    {
+      "type": "practice",
+      "heading": {
+        "en": "Try your own version",
+        "es": "Prueba tu propia versión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "solo",
+      "minutes": 3,
+      "prompt": {
+        "en": "Invent a fictional award for a useful contribution, such as helping a team or welcoming newcomers. Deliver a 30-second presentation, then switch roles and give a 20-second acceptance. Practice alone or with a consenting partner.",
+        "es": "Inventa un premio ficticio por una contribución útil, como ayudar a un equipo o recibir a personas nuevas. Entrega el premio con un discurso de 30 segundos; luego cambia de función y ofrece un agradecimiento de 20 segundos. Practica a solas o con un compañero que acepte participar."
+      },
+      "frames": {
+        "en": [
+          "This award recognizes ___.",
+          "The recipient demonstrated this by ___.",
+          "Thank you to ___ for ___."
+        ],
+        "es": [
+          "Este premio reconoce ___.",
+          "La persona premiada lo demostró al ___.",
+          "Gracias a ___ por ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Practice aloud in an appropriate place.",
+          "Use fictional details if you prefer. No recording or submission is needed."
+        ],
+        "es": [
+          "Practica en voz alta en un lugar apropiado.",
+          "Usa detalles ficticios si lo prefieres. No hace falta grabar ni entregar nada."
+        ]
+      },
+      "id": "c08",
+      "image": {
+        "src": "media/learn/x-occasion-awards/practice-award.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student presents a small gold trophy to a smiling peer while classmates applaud.",
+          "es": "Un estudiante entrega un pequeño trofeo dorado a una compañera sonriente mientras los demás aplauden."
+        },
+        "caption": {
+          "en": "Recognize a contribution and practice both presenting and accepting an award.",
+          "es": "Reconoce una contribución y practica tanto la entrega como la aceptación de un premio."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+        "license": "original",
+        "layout": "inline",
+        "width": 1280,
+        "height": 960
+      }
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "College: examine the choices",
+        "es": "Universidad: analiza las decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Award speeches express institutional values by defining what counts as achievement. Compare an award that honors only individual outcomes with one that recognizes collective contributions. What behavior might each encourage? An ethical presenter uses accurate criteria and avoids implying that unrecognized people did not contribute."
+        ],
+        "es": [
+          "Los discursos de premiación expresan valores institucionales al definir qué se considera un logro. Compara un premio que honra solo resultados individuales con otro que reconoce contribuciones colectivas. ¿Qué comportamientos podría fomentar cada uno? Quien entrega un premio de manera ética usa criterios precisos y evita insinuar que quienes no fueron premiados no contribuyeron."
+        ]
+      },
+      "path": "col",
+      "id": "c09"
+    },
+    {
+      "type": "takeaways",
+      "heading": {
+        "en": "Take this into your next event",
+        "es": "Lleva esto a tu próximo acto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Present: criteria, evidence, recipient.",
+          "Accept: thanks, acknowledgment, close.",
+          "Confirm ceremony protocol and names."
+        ],
+        "es": [
+          "Entrega: criterios, evidencia y persona premiada.",
+          "Agradecimiento: gratitud, reconocimiento y cierre.",
+          "Confirma el protocolo y los nombres."
+        ]
+      },
+      "id": "c10"
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "schema": 1,
+  "id": "u5-vivid-details",
+  "version": "0.1.3",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C6 original bilingual draft; proposed placement w11d4; localized instructional graphics."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C6/C7 review (directed by Mr. Bennett): diagram files carry lang, an SVG title id and a description (the card's alt text); distinct titles replace the repeated \"Compare storytelling choices\" (visible heading, SVG title, alt text); doubled final periods in alt text corrected. No other content change."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-11-27",
+      "by": "ChatGPT / Claude integration",
+      "note": "C10.9: added draft narrative-speaking illustration(s) (c07); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Bringing stories to life",
+    "es": "Dar vida a las historias"
+  },
+  "summary": {
+    "en": "How can a listener picture a scene without seeing it?",
+    "es": "¿Cómo puede el público imaginar una escena sin verla?"
+  },
+  "essentialQuestion": {
+    "en": "How can a listener picture a scene without seeing it?",
+    "es": "¿Cómo puede el público imaginar una escena sin verla?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 5,
+    "module": "narrative",
+    "topic": "vivid-details",
+    "textbook": [
+      {
+        "chapter": 10
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can bring my story to life with vivid details and tell it to a partner.",
+      "es": "Puedo darle vida a mi historia con detalles vívidos y contársela a un compañero."
+    },
+    "lang": {
+      "en": "I can use sensory words to show, not tell.",
+      "es": "Puedo usar palabras sensoriales para mostrar, no contar."
+    },
+    "college": {
+      "en": "I can use sensory language and devices such as dialogue, repetition and callback with purpose, and evaluate their effect with a partner.",
+      "es": "Puedo usar lenguaje sensorial y recursos como el diálogo, la repetición y la referencia al inicio con un propósito, y evaluar su efecto con un compañero."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "term": {
+        "en": "Sensory detail",
+        "es": "Detalle sensorial"
+      },
+      "def": {
+        "en": "A concrete detail involving sight, sound, touch, smell or taste.",
+        "es": "Detalle concreto relacionado con vista, oído, tacto, olfato o gusto."
+      }
+    },
+    {
+      "id": "term-2",
+      "term": {
+        "en": "Dialogue",
+        "es": "Diálogo"
+      },
+      "def": {
+        "en": "Words spoken in a conversation.",
+        "es": "Palabras dichas en una conversación."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts) — Chapter 10: Language",
+      "author": "Kris Barton and Barbara G. Tucker, via GALILEO Open Learning Materials",
+      "publisher": "Open textbook registry",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/10:_Language",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Edition 4.2 (OpenALG Manifold) — Chapter 10: Language",
+      "author": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
+      "publisher": "Open textbook registry",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/d4f15931-4da1-4a61-82ad-ecbd4ce97b21",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 10,
+      "title": {
+        "en": "Language",
+        "es": "Language (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/10:_Language",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 10,
+      "title": {
+        "en": "Language",
+        "es": "Language (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/d4f15931-4da1-4a61-82ad-ecbd4ce97b21",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Bringing stories to life",
+        "es": "Dar vida a las historias"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "How can a listener picture a scene without seeing it?",
+          "Instead of just saying you were nervous, describe what you noticed or did."
+        ],
+        "es": [
+          "¿Cómo puede el público imaginar una escena sin verla?",
+          "En vez de solo decir que estabas nervioso, describe lo que notaste o hiciste."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u5-vivid-details/scene-connecting-with-listeners.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student in a plaid shirt speaks with open hands while classmates listen.",
+          "es": "Un estudiante con camisa a cuadros habla con las manos abiertas mientras sus compañeros escuchan."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "term-1",
+        "term-2"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "I noticed ___; I heard ___; this mattered because ___."
+          ],
+          "es": [
+            "Noté ___; escuché ___; esto importó porque ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Show rather than label",
+        "es": "Muestra en vez de etiquetar"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Instead of just saying you were nervous, describe what you noticed or did. Select a detail that listeners can picture, such as a trembling hand or a quiet room. Do not overload the speech with adjectives; use details that support the story’s meaning."
+        ],
+        "es": [
+          "En vez de solo decir que estabas nervioso, describe lo que notaste o hiciste. Elige un detalle que el público pueda imaginar, como una mano temblorosa o una sala en silencio. No satures el discurso con adjetivos; usa detalles que apoyen el significado."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u5-vivid-details/concept-1.en.svg",
+          "es": "media/learn/u5-vivid-details/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Tell or show: details listeners can picture: Tell; Show; I was nervous.; My hand shook; the room fell silent.",
+          "es": "Decir o mostrar: detalles que el público imagina: Di; Muestra; Estaba nervioso.; Me tembló la mano; la sala quedó en silencio."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Use the voice of the story",
+        "es": "Usa la voz de la historia"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Dialogue can reveal a choice or relationship. Use accurate remembered words or honestly paraphrase if you do not remember exact wording. Repetition can emphasize a phrase; a callback returns to an earlier detail at the end. Use devices to clarify meaning, not to exaggerate a true experience."
+        ],
+        "es": [
+          "El diálogo puede revelar una decisión o relación. Usa palabras que recuerdes con precisión o parafrasea con honestidad si no recuerdas las palabras exactas. La repetición puede destacar una frase; una alusión final retoma un detalle anterior. Usa estos recursos para aclarar el significado, no para exagerar una experiencia verdadera."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u5-vivid-details/concept-2.en.svg",
+          "es": "media/learn/u5-vivid-details/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "A detail that opens and closes the story: Opening detail; Turning point; Closing callback; An empty chair; A friend arrives; The chair reminds me to include others.",
+          "es": "Un detalle que abre y cierra la historia: Detalle inicial; Punto de giro; Alusión final; Una silla vacía; Llega un amigo; La silla me recuerda incluir a otros."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the examples",
+        "es": "Compara los ejemplos"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "text": {
+            "en": "My hand shook as the room went quiet.",
+            "es": "Me tembló la mano cuando la sala quedó en silencio."
+          },
+          "why": {
+            "en": "Concrete details let the audience imagine the moment.",
+            "es": "Los detalles concretos permiten imaginar el momento."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "text": {
+            "en": "It was very, very, very scary.",
+            "es": "Fue muy, muy, muy aterrador."
+          },
+          "why": {
+            "en": "Intensity words alone give little picture of the scene.",
+            "es": "Las palabras de intensidad por sí solas dan poca imagen de la escena."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which revision helps the audience picture a moment?",
+          "es": "¿Qué revisión ayuda al público a imaginar un momento?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "It was an amazing and unforgettable day.",
+              "es": "Fue un día increíble e inolvidable."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "General judgments do not show the scene.",
+              "es": "Los juicios generales no muestran la escena."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "I will add a conversation that never happened.",
+              "es": "Añadiré una conversación que nunca ocurrió."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Invented dialogue undermines a true story.",
+              "es": "El diálogo inventado perjudica una historia verdadera."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "My shoes squeaked on the silent gym floor.",
+              "es": "Mis zapatos chirriaron sobre el piso del gimnasio silencioso."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Sound and setting create a specific image.",
+              "es": "El sonido y el lugar crean una imagen concreta."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Sound and setting create a specific image.",
+          "es": "El sonido y el lugar crean una imagen concreta."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it with a partner",
+        "es": "Pruébalo con un compañero"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Tell a partner one short scene using two purposeful details. Ask which detail helped them imagine it.",
+        "es": "Cuenta a un compañero una escena breve con dos detalles útiles. Pregunta qué detalle le ayudó a imaginarla."
+      },
+      "frames": {
+        "en": [
+          "I noticed ___; I heard ___; this mattered because ___."
+        ],
+        "es": [
+          "Noté ___; escuché ___; esto importó porque ___."
+        ]
+      },
+      "image": {
+        "src": "media/learn/u5-vivid-details/u5-vivid-details-c07-c109.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student in a burgundy sweater gestures with both hands while classmates listen around a table.",
+          "es": "Una estudiante con suéter color borgoña gesticula con ambas manos mientras sus compañeros escuchan alrededor de una mesa."
+        },
+        "caption": {
+          "en": "Describe one scene with two purposeful sensory details, then ask which detail helped your partner imagine it.",
+          "es": "Describe una escena con dos detalles sensoriales útiles y pregunta cuál ayudó a tu compañero a imaginarla."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "inline",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze your choices",
+        "es": "Universidad: analiza tus decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "path": "col",
+      "body": {
+        "en": [
+          "Compare dialogue, repetition and callback in your scene. Select at least two purposeful devices for the college assignment and explain the intended effect without inventing details."
+        ],
+        "es": [
+          "Compara diálogo, repetición y alusión final en tu escena. Elige al menos dos recursos útiles para la tarea universitaria y explica su efecto previsto sin inventar detalles."
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Sound and setting create a specific image.",
+          "A few relevant details bring the experience to life."
+        ],
+        "es": [
+          "El sonido y el lugar crean una imagen concreta.",
+          "Unos detalles relevantes dan vida a la experiencia."
+        ]
+      }
+    }
+  ]
+}

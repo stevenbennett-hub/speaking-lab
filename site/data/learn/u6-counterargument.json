@@ -1,0 +1,482 @@
+{
+  "schema": 1,
+  "id": "u6-counterargument",
+  "version": "0.1.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C7 original bilingual draft; proposed placement w14d4; localized instructional graphics."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C6/C7 review (directed by Mr. Bennett): diagram files carry lang, an SVG title id and a description (the card's alt text); distinct titles replace the repeated \"Compare storytelling choices\" (visible heading, SVG title, alt text); doubled final periods in alt text corrected. No other content change."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-27",
+      "by": "ChatGPT / Claude integration",
+      "note": "C10.10: added draft persuasive-speaking illustration(s) (c01); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Counterarguments and respectful rebuttals",
+    "es": "Contraargumentos y refutaciones respetuosas"
+  },
+  "summary": {
+    "en": "How can I answer a serious objection without misrepresenting it?",
+    "es": "¿Cómo respondo a una objeción seria sin deformarla?"
+  },
+  "essentialQuestion": {
+    "en": "How can I answer a serious objection without misrepresenting it?",
+    "es": "¿Cómo respondo a una objeción seria sin deformarla?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 6,
+    "module": "persuasive",
+    "topic": "counterargument",
+    "textbook": [
+      {
+        "chapter": 14
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can state the strongest counterargument and answer it with a respectful rebuttal.",
+      "es": "Puedo plantear el contraargumento más fuerte y responderlo con una refutación respetuosa."
+    },
+    "lang": {
+      "en": "I can use \"Some people argue ___. However, ___.\"",
+      "es": "Puedo usar \"Algunas personas sostienen que ___. Sin embargo, ___\"."
+    },
+    "college": {
+      "en": "I can anticipate the strongest objection from my decision-maker and answer it with evidence.",
+      "es": "Puedo anticipar la objeción más fuerte de la persona que decide y responderla con evidencia."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "term": {
+        "en": "Counterargument",
+        "es": "Contraargumento"
+      },
+      "def": {
+        "en": "A reason against a proposed claim or position.",
+        "es": "Razón contra una afirmación o postura propuesta."
+      }
+    },
+    {
+      "id": "term-2",
+      "term": {
+        "en": "Rebuttal",
+        "es": "Refutación"
+      },
+      "def": {
+        "en": "A reasoned response to a counterargument.",
+        "es": "Respuesta razonada a un contraargumento."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts) — Chapter 14: Logical Reasoning",
+      "author": "Kris Barton and Barbara G. Tucker, via GALILEO Open Learning Materials",
+      "publisher": "Open textbook registry",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/14:_Logical_Reasoning",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Edition 4.2 (OpenALG Manifold) — Chapter 14: Logical Reasoning",
+      "author": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
+      "publisher": "Open textbook registry",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/eeac0a9a-bf33-4c56-8da7-6b2230af5c8e",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 14,
+      "title": {
+        "en": "Logical Reasoning",
+        "es": "Logical Reasoning (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/14:_Logical_Reasoning",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 14,
+      "title": {
+        "en": "Logical Reasoning",
+        "es": "Logical Reasoning (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/eeac0a9a-bf33-4c56-8da7-6b2230af5c8e",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Counterarguments and respectful rebuttals",
+        "es": "Contraargumentos y refutaciones respetuosas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "How can I answer a serious objection without misrepresenting it?",
+          "State a serious opposing reason as its supporter would recognize it."
+        ],
+        "es": [
+          "¿Cómo respondo a una objeción seria sin deformarla?",
+          "Expresa una razón contraria seria de forma que quien la defiende la reconozca."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u6-counterargument/u6-counterargument-c01-c1010.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student in a plaid jacket gestures while classmates listen in a small group.",
+          "es": "Un estudiante con una chaqueta de cuadros gesticula mientras sus compañeros escuchan en un grupo pequeño."
+        },
+        "caption": {
+          "en": "Illustration: hear a different viewpoint before responding; restate the concern fairly.",
+          "es": "Ilustración: escucha un punto de vista diferente antes de responder; reformula la preocupación con justicia."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "term-1",
+        "term-2"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "A reasonable concern is ___; my response is ___ because ___."
+          ],
+          "es": [
+            "Una preocupación razonable es ___; mi respuesta es ___ porque ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Present the strongest objection",
+        "es": "Presenta la objeción más sólida"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "State a serious opposing reason as its supporter would recognize it. Do not select an obviously weak objection or attack a person. Acknowledge legitimate concerns, such as cost or access, and explain what the evidence does and does not establish."
+        ],
+        "es": [
+          "Expresa una razón contraria seria de forma que quien la defiende la reconozca. No elijas una objeción claramente débil ni ataques a una persona. Reconoce preocupaciones legítimas, como costo o acceso, y explica qué establece la evidencia y qué no."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-counterargument/concept-1.en.svg",
+          "es": "media/learn/u6-counterargument/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Present the strongest objection: Opposing reason; Acknowledge; Respond with evidence.",
+          "es": "Presenta la objeción más sólida: Razón contraria; Reconoce; Responde con evidencia."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Respond with reasons and evidence",
+        "es": "Responde con razones y evidencia"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A rebuttal may challenge an assumption, qualify a conclusion, show contrary evidence or concede a limitation and adjust the proposal. For a community-action speech, consider the decision-maker’s authority, budget and competing responsibilities. Respectful language does not mean you must agree with the objection."
+        ],
+        "es": [
+          "Una refutación puede cuestionar un supuesto, matizar una conclusión, mostrar evidencia contraria o admitir una limitación y ajustar la propuesta. En un discurso de acción comunitaria, considera la autoridad, presupuesto y responsabilidades de quien decide. El lenguaje respetuoso no significa que debas aceptar la objeción."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-counterargument/concept-2.en.svg",
+          "es": "media/learn/u6-counterargument/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Respond with reasons and evidence: Straw man; Fair objection; They hate progress.; They question the cost.",
+          "es": "Responde con razones y evidencia: Hombre de paja; Objeción justa; Odian el progreso.; Cuestionan el costo."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the examples",
+        "es": "Compara los ejemplos"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "text": {
+            "en": "A later bus may cost money. That is a real concern; compare verified cost and expected access benefits before recommending a pilot.",
+            "es": "Un autobús más tarde puede costar dinero. Es una preocupación real; compara el costo verificado y los beneficios de acceso esperados antes de recomendar una prueba piloto."
+          },
+          "why": {
+            "en": "The response acknowledges the objection and identifies needed evidence.",
+            "es": "La respuesta reconoce la objeción e identifica la evidencia necesaria."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "text": {
+            "en": "People who oppose the bus do not care about students.",
+            "es": "Quienes se oponen al autobús no se preocupan por los estudiantes."
+          },
+          "why": {
+            "en": "It attacks motives rather than answering the cost issue.",
+            "es": "Ataca motivos en vez de responder al costo."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which response best addresses the objection that a proposal costs too much?",
+          "es": "¿Qué respuesta aborda mejor la objeción de que una propuesta cuesta demasiado?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Acknowledge the cost, examine reliable cost estimates and discuss a feasible alternative.",
+              "es": "Reconoce el costo, examina estimaciones confiables y comenta una alternativa viable."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The response engages with the actual concern.",
+              "es": "La respuesta aborda la preocupación real."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Say opponents do not care about the problem.",
+              "es": "Di que quienes se oponen no se preocupan por el problema."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Motives do not resolve the budget question.",
+              "es": "Los motivos no resuelven la cuestión presupuestaria."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Repeat the benefits without addressing cost.",
+              "es": "Repite los beneficios sin abordar el costo."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Benefits matter, but the cost objection still needs an answer.",
+              "es": "Los beneficios importan, pero aún hay que responder a la objeción de costo."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "The response engages with the actual concern.",
+          "es": "La respuesta aborda la preocupación real."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it with a partner",
+        "es": "Pruébalo con un compañero"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Ask a partner to state a strong objection to your idea. Restate it accurately before answering with a reason and evidence you have or still need.",
+        "es": "Pide a un compañero expresar una objeción sólida a tu idea. Reformúlala fielmente antes de responder con una razón y evidencia que tienes o aún necesitas."
+      },
+      "frames": {
+        "en": [
+          "A reasonable concern is ___; my response is ___ because ___."
+        ],
+        "es": [
+          "Una preocupación razonable es ___; mi respuesta es ___ porque ___."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze your choices",
+        "es": "Universidad: analiza tus decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "path": "col",
+      "body": {
+        "en": [
+          "Compare a rebuttal that disputes the factual basis of an objection with one that accepts the objection and changes the proposal. Explain which is more appropriate for your decision-maker and identify what evidence would justify your choice."
+        ],
+        "es": [
+          "Compara una refutación que cuestiona la base factual de una objeción con otra que acepta la objeción y modifica la propuesta. Explica cuál es más apropiada para quien decide e identifica qué evidencia justificaría tu elección."
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "The response engages with the actual concern.",
+          "A strong response addresses a serious objection."
+        ],
+        "es": [
+          "La respuesta aborda la preocupación real.",
+          "Una respuesta sólida aborda una objeción seria."
+        ]
+      }
+    }
+  ]
+}

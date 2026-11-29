@@ -221,10 +221,11 @@
   }
   function head(ep, x, n) {
     const draftEs = es() && ep.status.es !== "approved";
-    return `<p class="sl2-back sl2-noprint"><a href="#/unit/${ep.unit}/labs">← ${L(`Unit ${ep.unit}: labs and studios`, `Unidad ${ep.unit}: laboratorios y estudios`)}</a></p>
+    return `<p class="sl2-back sl2-noprint"><a href="#/unit/${ep.unit}/labs">← ${L(`Module ${ep.unit}: labs and studios`, `Módulo ${ep.unit}: laboratorios y estudios`)}</a></p>
       <p class="sl2-kicker">${h(pick(ep.series))} · ${L("Episode", "Episodio")} ${ep.episode}</p>
       <h1 class="sl2-h1">${h(pick(ep.title))}</h1>
       <p class="btp-label">${h(pick(ep.label))}</p>
+      ${ep.standalone ? `<p class="btp-standalone">${h(pick(ep.standalone))}</p>` : ""}
       ${draftEs ? `<p class="btp-draft">${L("", "Traducción en borrador: el Sr. Bennett todavía la está revisando.")}</p>` : ""}
       ${SL2.teacherOn() ? teacherBox(ep) : ""}`;
   }
@@ -244,7 +245,7 @@
       ${j ? journalLink(j) : ""}`);
   }
   function journalLink(j) {
-    return `<section class="sl2-card btp-journal"><p class="sl2-kicker">${ICON.pen || ""} ${L("Connected journal", "Diario relacionado")}</p><h2 class="sl2-h2">${h(pick(j.title || j.focus))}</h2><p>${T(j.prompt)}</p><p class="sl2-small">${L("Your Unit 1 flex journal. Write it by hand in class (about 10 minutes), then stand and share with someone new. Use what you practiced here.", "Tu diario flexible de la Unidad 1. Escríbelo a mano en clase (unos 10 minutos) y luego ponte de pie y comparte con alguien nuevo. Usa lo que practicaste aquí.")}</p></section>`;
+    return `<section class="sl2-card btp-journal"><p class="sl2-kicker">${ICON.pen || ""} ${L("Connected journal", "Diario relacionado")}</p><h2 class="sl2-h2">${h(pick(j.title || j.focus))}</h2><p>${T(j.prompt)}</p><p class="sl2-small">${L("Your Module 1 flex journal. Write it by hand in class (about 10 minutes), then stand and share with someone new. Use what you practiced here.", "Tu diario flexible del Módulo 1. Escríbelo a mano en clase (unos 10 minutos) y luego ponte de pie y comparte con alguien nuevo. Usa lo que practicaste aquí.")}</p></section>`;
   }
   const mediaNote = () => `<p class="btp-missing">${L("The film will be added here by Mr. Bennett. Until then, use the transcript below: every activity in this lab works from the script.", "El Sr. Bennett agregará aquí el cortometraje. Mientras tanto, usa la transcripción de abajo: todas las actividades de este laboratorio funcionan con el guion.")}</p>`;
   function transcript(ep, open) {

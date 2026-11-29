@@ -1,0 +1,547 @@
+{
+  "schema": 1,
+  "id": "u6-understanding-persuasion",
+  "version": "0.3.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "Original bilingual C1 draft based on C0 manuscript and current curriculum map."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C1.1: textbook alignment, clearer examples and summaries, bilingual scaffolds and highlighted concepts. Draft review only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "L3.1 optional readings, vocabulary cues, speaking practice and aligned examples; draft review."
+    },
+    {
+      "version": "0.3.1",
+      "date": "2026-11-25",
+      "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+      "note": "Spanish terminology T-6 (c09: \"compañeros de clase\" for classmates; the partner instruction keeps \"compañero\")."
+    },
+    {
+      "version": "0.3.2",
+      "date": "2026-11-27",
+      "by": "ChatGPT / Claude integration",
+      "note": "C10.10: added draft persuasive-speaking illustration(s) (c01); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Understanding Persuasion",
+    "es": "Entender la persuasión"
+  },
+  "summary": {
+    "en": "Explore how speakers choose a realistic goal for their audience.",
+    "es": "Explora cómo los oradores eligen una meta realista para su público."
+  },
+  "minutes": {
+    "hs": 9,
+    "col": 11
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 6,
+    "module": "persuasive",
+    "topic": "understanding-persuasion",
+    "textbook": [
+      {
+        "chapter": 13,
+        "section": "13.2"
+      }
+    ],
+    "related": [
+      "u6-ethos-pathos-logos",
+      "u2-credible-sources"
+    ],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can identify the intended response in a persuasive message.",
+      "es": "Puedo identificar la respuesta que busca un mensaje persuasivo."
+    },
+    "lang": {
+      "en": "I can explain a speaker’s purpose using “The speaker wants the audience to ___.”",
+      "es": "Puedo explicar el propósito con «El orador quiere que el público ___». "
+    },
+    "college": {
+      "en": "I can adapt a persuasive goal to the audience’s existing position.",
+      "es": "Puedo adaptar una meta persuasiva a la postura inicial del público."
+    }
+  },
+  "essentialQuestion": {
+    "en": "What does a persuasive speaker want the audience to do or believe?",
+    "es": "¿Qué quiere un orador persuasivo que el público haga o crea?"
+  },
+  "vocabulary": [
+    {
+      "id": "persuasion",
+      "term": {
+        "en": "persuasion",
+        "es": "persuasión"
+      },
+      "def": {
+        "en": "An attempt to influence beliefs, attitudes or actions.",
+        "es": "Un intento de influir en creencias, actitudes o acciones."
+      },
+      "pronounce": {
+        "en": "per-SWAY-zhun"
+      },
+      "cognate": true
+    },
+    {
+      "id": "persuasive-goal",
+      "term": {
+        "en": "persuasive goal",
+        "es": "meta persuasiva"
+      },
+      "def": {
+        "en": "The response a speaker hopes to encourage.",
+        "es": "La respuesta que un orador espera promover."
+      }
+    },
+    {
+      "id": "attitude",
+      "term": {
+        "en": "attitude",
+        "es": "actitud"
+      },
+      "def": {
+        "en": "A favorable, unfavorable or neutral evaluation of an issue.",
+        "es": "Una valoración favorable, desfavorable o neutral de un tema."
+      },
+      "pronounce": {
+        "en": "AT-ih-tood"
+      },
+      "cognate": true
+    },
+    {
+      "id": "audience-adaptation",
+      "term": {
+        "en": "audience adaptation",
+        "es": "adaptación al público"
+      },
+      "def": {
+        "en": "Adjusting a message to the audience’s needs, knowledge and values.",
+        "es": "Ajustar un mensaje a las necesidades, conocimientos y valores del público."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts), 13.2 — A Definition of Persuasion",
+      "author": "Kris Barton and Barbara G. Tucker (textbook contributors)",
+      "publisher": "LibreTexts",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/13:_Persuasive_Speaking/13.02:_A_Definition_of_Persuasion",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Original instructional synthesis aligned with the identified section; see C1.1 crosswalk. No textbook wording or images reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "original",
+      "title": "Original instructional writing for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Fictional examples; C0 legacy topic inventory used for planning only, not adapted expression."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Version 4.2 (OpenALG Manifold), Chapter 13",
+      "author": "Barbara G. Tucker and Matthew LeHew (editors)",
+      "publisher": "Affordable Learning Georgia / Dalton State College",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/854ab4c2-e2c0-4c50-8a85-ef9d3d4bcab8",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter reading page includes section 13.2. Original synthesis; no copied wording or images."
+    }
+  ],
+  "cards": [
+    {
+      "type": "intro",
+      "heading": {
+        "en": "What is persuasion?",
+        "es": "¿Qué es la persuasión?"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Persuasion is an attempt to influence what people think, feel or do. A speaker might want listeners to reconsider an opinion, strengthen a belief they already hold, or take a specific action. Ethical persuasion gives people reasons to make their own decision rather than trying to force agreement."
+        ],
+        "es": [
+          "La persuasión es un intento de influir en lo que las personas piensan, sienten o hacen. Un orador puede querer que el público reconsidere una opinión, fortalezca una creencia que ya tiene o tome una medida concreta. La persuasión ética ofrece razones para que las personas decidan por sí mismas, en lugar de obligarlas a estar de acuerdo."
+        ]
+      },
+      "id": "c01",
+      "image": {
+        "src": "media/learn/u6-understanding-persuasion/u6-understanding-persuasion-c01-c1010.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student with long braids speaks with open hands to a group of classmates.",
+          "es": "Una estudiante con trenzas largas habla con las manos abiertas ante un grupo de compañeros."
+        },
+        "caption": {
+          "en": "Illustration: ethical persuasion invites listeners to consider reasons and make their own decisions.",
+          "es": "Ilustración: la persuasión ética invita al público a considerar razones y tomar sus propias decisiones."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words to know",
+        "es": "Palabras clave"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "terms": [
+        "persuasion",
+        "persuasive-goal",
+        "attitude",
+        "audience-adaptation"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "The speaker wants the audience to ___."
+          ],
+          "es": [
+            "El orador quiere que el público ___."
+          ]
+        }
+      },
+      "id": "c02"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Inform or persuade?",
+        "es": "¿Informar o persuadir?"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Imagine two speeches about a school garden. One explains how vegetables grow. The other asks the school to create a garden and explains why. Both can use accurate information. **The intended audience response distinguishes the purposes.** What does the speaker want listeners to believe or do afterward?"
+        ],
+        "es": [
+          "Imagina dos discursos sobre un huerto escolar. Uno explica cómo crecen las verduras. El otro pide crear un huerto y explica por qué. Ambos pueden usar información correcta. **La respuesta que se busca del público distingue los propósitos.** ¿Qué quiere el orador que el público crea o haga después?"
+        ]
+      },
+      "id": "c03"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Three persuasive goals",
+        "es": "Tres metas persuasivas"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A speaker may reinforce a belief, change a belief, or encourage action. **Match the goal to the audience’s starting point.** These are possible goals, not required steps."
+        ],
+        "es": [
+          "Un orador puede reforzar una creencia, cambiar una creencia o motivar una acción. **Adapta la meta a la postura inicial del público.** Son metas posibles, no pasos obligatorios."
+        ]
+      },
+      "id": "c04",
+      "image": {
+        "src": {
+          "en": "media/learn/u6-understanding-persuasion/persuasive-goals.en.svg",
+          "es": "media/learn/u6-understanding-persuasion/persuasive-goals.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Three parallel goals: reinforce, change, act.",
+          "es": "Tres metas paralelas: reforzar, cambiar, actuar."
+        },
+        "credit": "Original diagram for The Speaking Lab (Claude), draft for review",
+        "license": "original"
+      },
+      "mll": {
+        "frames": {
+          "en": [
+            "The speaker wants the audience to ___ because ___."
+          ],
+          "es": [
+            "El orador quiere que el público ___ porque ___."
+          ]
+        }
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "list": {
+        "en": [
+          "Reinforce: students already support a garden; strengthen that support.",
+          "Change: students think a garden wastes money; encourage them to reconsider.",
+          "Action: supporters have not volunteered; encourage them to sign up."
+        ],
+        "es": [
+          "Reforzar: los estudiantes ya apoyan un huerto; fortalece ese apoyo.",
+          "Cambiar: los estudiantes creen que un huerto es un gasto innecesario; anímalos a reconsiderarlo.",
+          "Motivar una acción: quienes apoyan el huerto aún no se han ofrecido como voluntarios; anímalos a inscribirse."
+        ]
+      }
+    },
+    {
+      "type": "check",
+      "heading": {
+        "en": "Try it",
+        "es": "Practica"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "A speaker explains a bus schedule and asks listeners to support a later bus. What makes the message persuasive?",
+          "es": "Un orador explica el horario del autobús y pide apoyo para un servicio más tarde. ¿Qué hace persuasivo el mensaje?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "It mentions transportation.",
+              "es": "Menciona el transporte."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The topic alone does not determine the purpose.",
+              "es": "El tema por sí solo no determina el propósito."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "It asks listeners to support a change.",
+              "es": "Pide al público que apoye un cambio."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The speaker seeks a decision or action.",
+              "es": "El orador busca una decisión o acción."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "It includes information.",
+              "es": "Incluye información."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Both types of speech can use information.",
+              "es": "Ambos tipos de discurso pueden usar información."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Identify the intended audience response, not just the topic.",
+          "es": "Identifica la respuesta que se busca del público, no solo el tema."
+        }
+      },
+      "id": "c05"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Adapt the goal",
+        "es": "Adapta la meta"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "The persuasion continuum represents attitudes from strong opposition through neutrality to strong support. **A realistic goal may be a small shift, not complete agreement.** Compare an opposed audience with an already supportive audience. Explain how you would adapt your message while respecting listeners’ freedom to decide."
+        ],
+        "es": [
+          "El continuo de la persuasión representa actitudes desde una fuerte oposición, pasando por la neutralidad, hasta un fuerte apoyo. **Una meta realista puede ser un cambio pequeño, no un acuerdo total.** Compara un público que se opone con otro que ya apoya la idea. Explica cómo adaptarías tu mensaje respetando su libertad de decidir."
+        ]
+      },
+      "path": "col",
+      "id": "c06"
+    },
+    {
+      "type": "takeaways",
+      "heading": {
+        "en": "Key ideas",
+        "es": "Ideas clave"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "points": {
+        "en": [
+          "Identify what the speaker wants the audience to believe or do.",
+          "Give reasons and respect audience choice."
+        ],
+        "es": [
+          "Identifica qué quiere el orador que el público crea o haga.",
+          "Ofrece razones y respeta las decisiones del público."
+        ]
+      },
+      "id": "c07"
+    },
+    {
+      "id": "c09",
+      "type": "practice",
+      "heading": {
+        "en": "Choose a persuasive goal",
+        "es": "Elige una meta persuasiva"
+      },
+      "sourceIds": [
+        "s2"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Imagine your classmates already support a school garden but have not volunteered. Tell a partner your goal and one reason to act. Switch roles.",
+        "es": "Imagina que tus compañeros de clase ya apoyan un huerto escolar, pero aún no se han ofrecido como voluntarios. Dile a un compañero tu meta y una razón para actuar. Cambien de papel."
+      },
+      "frames": {
+        "en": [
+          "My goal is to ___.",
+          "My audience already ___."
+        ],
+        "es": [
+          "Mi meta es ___.",
+          "Mi público ya ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Listen to your partner without interrupting."
+        ],
+        "es": [
+          "Escucha a tu compañero sin interrumpir."
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "heading": {
+        "en": "Apply your learning",
+        "es": "Aplica lo aprendido"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "links": [
+        {
+          "lab": "plab",
+          "why": {
+            "en": "Practice identifying persuasive goals.",
+            "es": "Practica cómo identificar metas persuasivas."
+          }
+        }
+      ],
+      "id": "c08"
+    }
+  ],
+  "apply": [
+    {
+      "lab": "plab",
+      "why": {
+        "en": "Practice identifying persuasive goals.",
+        "es": "Practica cómo identificar metas persuasivas."
+      }
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 13,
+      "section": "13.2",
+      "title": {
+        "en": "A Definition of Persuasion",
+        "es": "A Definition of Persuasion (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/13:_Persuasive_Speaking/13.02:_A_Definition_of_Persuasion"
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 13,
+      "title": {
+        "en": "Chapter 13: A Definition of Persuasion (chapter text)",
+        "es": "Capítulo 13: A Definition of Persuasion (texto del capítulo, en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/854ab4c2-e2c0-4c50-8a85-ef9d3d4bcab8",
+      "why": {
+        "en": "Find the relevant topic within the chapter.",
+        "es": "Busca el tema correspondiente dentro del capítulo."
+      }
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "schema": 1,
+  "id": "u1-communication-barriers",
+  "version": "0.1.3",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "Original bilingual C2.2 draft; proposed placement only."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+      "note": "Cognate markers for semantic/semántico (semantic noise) and physical/físico (physical noise)."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-26",
+      "by": "Claude (directed by Mr. Bennett, Nov 26, 2026)",
+      "note": "C9.1 visual integration: a corrected bilingual infographic (English and Spanish files, AI-assisted, fictional people) on c03, replacing a held C9 asset that never reached the site, with a short alt text, the full text version and a caption. Draft: human Spanish review and VoiceOver review outstanding. No lesson text, objective, check or narration changed."
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-11-26",
+      "by": "Claude, following instructor review of ChatGPT artwork",
+      "note": "C10.5 cinematic artwork on c01; fictional people, bilingual captions and alt text. No lesson text, objective, check or narration changed."
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-11-26",
+      "by": "Claude, applying ChatGPT's C9.1 layout correction (I-50)",
+      "note": "C10.5: c03 infographic replaced by ChatGPT's corrected files (box 4 overflow, policy lines); its text version updated to match. No lesson text, objective, check or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Communication Barriers and Feedback",
+    "es": "Barreras de comunicación y retroalimentación"
+  },
+  "summary": {
+    "en": "Use precise directions and feedback to reduce misunderstanding.",
+    "es": "Usa instrucciones precisas y retroalimentación para reducir malentendidos."
+  },
+  "essentialQuestion": {
+    "en": "How can we repair a misunderstanding?",
+    "es": "¿Cómo podemos resolver un malentendido?"
+  },
+  "minutes": {
+    "hs": 7,
+    "col": 9
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 1,
+    "module": "communication",
+    "topic": "communication-barriers",
+    "textbook": [
+      {
+        "chapter": 1,
+        "section": "1.3"
+      }
+    ]
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can explain how feedback and noise change how accurately a message is understood.",
+      "es": "Puedo explicar cómo la retroalimentación y el ruido cambian la precisión con que se entiende un mensaje."
+    },
+    "lang": {
+      "en": "I can give clear spoken directions using position words such as above, below, left of and next to.",
+      "es": "Puedo dar instrucciones orales claras usando palabras de posición como arriba, abajo, a la izquierda de y al lado de."
+    },
+    "college": {
+      "en": "I can distinguish possible sources of misunderstanding from evidence of their effects.",
+      "es": "Puedo distinguir posibles causas de un malentendido de las pruebas de sus efectos."
+    }
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional synthesis for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Aligned to current pacing and objectives. Fictional examples; no legacy text or images reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 1",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/01:_The_Basics_of_Public_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from the existing registry; section-level comparison pending."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 1",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/68cc432b-1be1-4172-8dd0-0e1c8a03acb8",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from the existing registry; section-level comparison pending."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 1,
+      "title": {
+        "en": "The Basics of Public Speaking",
+        "es": "The Basics of Public Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/01:_The_Basics_of_Public_Speaking",
+      "why": {
+        "en": "Review the communication model in Chapter 1.",
+        "es": "Repasa el modelo de comunicación en el capítulo 1."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 1,
+      "title": {
+        "en": "The Basics of Public Speaking",
+        "es": "The Basics of Public Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/68cc432b-1be1-4172-8dd0-0e1c8a03acb8",
+      "why": {
+        "en": "Review the communication model in Chapter 1.",
+        "es": "Repasa el modelo de comunicación en el capítulo 1."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "When meaning gets lost",
+        "es": "Cuando se pierde el significado"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "Two people can hear the same words and understand them differently. In the back-to-back drawing activity, a direction like “Put it over there” may not be precise enough. A clarifying question can help both partners identify what is missing and improve the message."
+        ],
+        "es": [
+          "Dos personas pueden oír las mismas palabras y entenderlas de manera diferente. En la actividad de dibujo de espaldas, una instrucción como «Ponlo allí» puede ser poco precisa. Una pregunta aclaratoria puede ayudar a ambos compañeros a identificar lo que falta y mejorar el mensaje."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u1-communication-barriers/scene-c105-communication-barriers.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "Two students sit back to back; one describes a drawing while the other pauses with a pencil.",
+          "es": "Dos estudiantes se sientan espalda con espalda; uno describe un dibujo y el otro hace una pausa con el lápiz."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Clarifying questions help us check meaning.",
+          "es": "Las preguntas de aclaración nos ayudan a comprobar el significado."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for communication repair",
+        "es": "Palabras para aclarar mensajes"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "clarification",
+        "semantic-noise",
+        "physical-noise"
+      ]
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Noise is more than sound",
+        "es": "El ruido es más que sonido"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "Physical noise might be a loud conversation nearby. Semantic noise occurs when people interpret a word differently. Internal distractions, such as worry, can also interfere. Watching unrelated media on a school computer divides attention. Technology should support the current learning task, not compete with it."
+        ],
+        "es": [
+          "El ruido físico puede ser una conversación fuerte cerca. El ruido semántico ocurre cuando las personas interpretan una palabra de forma diferente. Las distracciones internas, como la preocupación, también pueden interferir. Ver contenidos ajenos a la clase en una computadora escolar divide la atención. La tecnología debe apoyar la tarea actual, no competir con ella."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u1-communication-barriers/c91-05-communication-barriers.en.svg",
+          "es": "media/learn/u1-communication-barriers/c91-05-communication-barriers.es.svg"
+        },
+        "present": true,
+        "kind": "comparison",
+        "ai": true,
+        "alt": {
+          "en": "Infographic: Noise is more than sound. A communication barrier can affect either participant.",
+          "es": "Infografía: El ruido es más que sonido. Una barrera de comunicación puede afectar a cualquiera de los interlocutores."
+        },
+        "text": {
+          "en": "A communication barrier can affect either participant. Physical noise: A nearby side conversation makes the message harder to hear. Semantic noise: “Put it over there” is unclear without a reference point. Internal distraction: Worry or divided attention can interfere with understanding. Protect attention: Use district computers for the current task. Close computers during speeches. Put earbuds away during speeches and discussions. Follow approved accommodations. Students surrender phones during security screening when entering school. Phones are returned at the end of the day. Ask a clarifying question.",
+          "es": "Una barrera de comunicación puede afectar a cualquiera de los interlocutores. Ruido físico: Una conversación cercana dificulta oír el mensaje. Ruido semántico: «Ponlo allí» no es claro sin un punto de referencia. Distracción interna: La preocupación o la atención dividida pueden interferir en la comprensión. Protege la atención: Usa las computadoras del distrito para la tarea actual. Ciérralas durante las exposiciones. Guarda los audífonos durante exposiciones y conversaciones en clase. Respeta las adaptaciones autorizadas. Los estudiantes entregan sus teléfonos celulares durante el proceso de revisión de seguridad al ingresar a la escuela. Se les devuelven al finalizar la jornada escolar. Haz una pregunta aclaratoria."
+        },
+        "credit": "Original bilingual infographic composed by ChatGPT for The Speaking Lab; AI-assisted illustration, fictional people and settings where depicted.",
+        "license": "original",
+        "caption": {
+          "en": "Read the graphic as an example; the lesson text remains authoritative.",
+          "es": "Lee el gráfico como un ejemplo; el texto de la lección sigue siendo la referencia principal."
+        }
+      }
+    },
+    {
+      "id": "c04",
+      "type": "example",
+      "heading": {
+        "en": "Make directions precise",
+        "es": "Da instrucciones precisas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Vague direction",
+            "es": "Instrucción imprecisa"
+          },
+          "text": {
+            "en": "“Put a circle over there.”",
+            "es": "«Pon un círculo allí»."
+          },
+          "why": {
+            "en": "The listener has no clear reference point.",
+            "es": "Quien escucha no tiene un punto de referencia claro."
+          }
+        },
+        {
+          "kind": "example",
+          "label": {
+            "en": "Precise direction",
+            "es": "Instrucción precisa"
+          },
+          "text": {
+            "en": "“Draw a small circle above the square, with a gap between them.”",
+            "es": "«Dibuja un círculo pequeño arriba del cuadrado, dejando un espacio entre ellos»."
+          },
+          "why": {
+            "en": "The listener knows the shape, size and relative position.",
+            "es": "Quien escucha conoce la forma, el tamaño y la posición relativa."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c05",
+      "type": "check",
+      "heading": {
+        "en": "Choose useful feedback",
+        "es": "Elige retroalimentación útil"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Your partner says, “Draw a line next to it.” What would best clarify the direction?",
+          "es": "Tu compañero dice: «Dibuja una línea al lado». ¿Qué aclararía mejor la instrucción?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "“Next to which shape, and on which side?”",
+              "es": "«¿Al lado de qué figura y de qué lado?»"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. This identifies the missing reference and position.",
+              "es": "Sí. Esto identifica la referencia y la posición que faltan."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "“I heard you.”",
+              "es": "«Te escuché»."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Hearing does not establish which position was intended.",
+              "es": "Oír no establece qué posición se quiso indicar."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Guess and stop listening.",
+              "es": "Adivinar y dejar de escuchar."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Guessing leaves the ambiguity unresolved.",
+              "es": "Adivinar deja la ambigüedad sin resolver."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Useful feedback helps the sender and receiver check their shared understanding.",
+          "es": "La retroalimentación útil ayuda al emisor y al receptor a comprobar su comprensión compartida."
+        }
+      }
+    },
+    {
+      "id": "c06",
+      "type": "practice",
+      "heading": {
+        "en": "Try a direction aloud",
+        "es": "Prueba una instrucción en voz alta"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Before the scheduled drawing activity, describe where an imaginary triangle belongs relative to a square. Your partner asks one clarifying question. Revise the direction, then switch roles.",
+        "es": "Antes de la actividad de dibujo programada, describe dónde va un triángulo imaginario con respecto a un cuadrado. Tu compañero hace una pregunta aclaratoria. Reformula la instrucción y cambien de papel."
+      },
+      "frames": {
+        "en": [
+          "Draw ___ above/below/to the left of/next to ___.",
+          "Do you mean ___?"
+        ],
+        "es": [
+          "Dibuja ___ arriba/debajo/a la izquierda/al lado de ___.",
+          "¿Quieres decir ___?"
+        ]
+      }
+    },
+    {
+      "id": "c07",
+      "type": "concept",
+      "heading": {
+        "en": "College: test your explanation",
+        "es": "Universidad: comprueba tu explicación"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "A mismatch between two drawings shows a difference in interpretation, but it does not prove why it happened. Compare the instructions, questions and drawings before identifying a likely source of noise. More than one explanation may fit. Avoid assuming that a partner was careless simply because the drawings differ."
+        ],
+        "es": [
+          "Una diferencia entre dos dibujos muestra una diferencia de interpretación, pero no demuestra por qué ocurrió. Compara las instrucciones, las preguntas y los dibujos antes de identificar una posible fuente de ruido. Puede haber más de una explicación. Evita suponer que tu compañero fue descuidado solo porque los dibujos son distintos."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c08",
+      "type": "takeaways",
+      "heading": {
+        "en": "Repair the message",
+        "es": "Aclara el mensaje"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Use precise words and shared reference points.",
+          "Ask questions rather than guessing.",
+          "Compare understanding and revise the message."
+        ],
+        "es": [
+          "Usa palabras precisas y puntos de referencia compartidos.",
+          "Haz preguntas en lugar de adivinar.",
+          "Compara lo que entendieron y reformula el mensaje."
+        ]
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "clarification",
+      "term": {
+        "en": "clarification",
+        "es": "aclaración"
+      },
+      "pronounce": {
+        "en": "klar-uh-fih-KAY-shun"
+      },
+      "def": {
+        "en": "A request or explanation that makes a message clearer.",
+        "es": "Petición o explicación que hace más claro un mensaje."
+      }
+    },
+    {
+      "id": "semantic-noise",
+      "term": {
+        "en": "semantic noise",
+        "es": "ruido semántico"
+      },
+      "pronounce": {
+        "en": "sih-MAN-tik NOYZ"
+      },
+      "def": {
+        "en": "Interference caused by different interpretations of words or symbols.",
+        "es": "Interferencia causada por distintas interpretaciones de palabras o símbolos."
+      },
+      "cognate": true
+    },
+    {
+      "id": "physical-noise",
+      "term": {
+        "en": "physical noise",
+        "es": "ruido físico"
+      },
+      "pronounce": {
+        "en": "FIZ-ih-kuhl NOYZ"
+      },
+      "def": {
+        "en": "External interference such as competing sounds.",
+        "es": "Interferencia externa, como sonidos que compiten entre sí."
+      },
+      "cognate": true
+    }
+  ]
+}

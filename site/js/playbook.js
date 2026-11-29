@@ -228,7 +228,7 @@
   const getPlan = () => getJSON(PLAN, { v: 1, size: {} });
   const env = {
     labName: id => { const n = D.units && D.units.labNames && D.units.labNames[id]; return n ? n[0] : id; },
-    chapter: n => { try { /* global CH, BOOK (classic page) */ return typeof CH !== "undefined" && CH[n] ? { title: CH[n][1], url: BOOK + CH[n][0] } : null; } catch (e) { return null; } },
+    chapter: n => { try { /* global CH, BOOK (classic page) */ if (typeof bookChapter === "function") { const b = bookChapter(n); return b ? { title: b.title, url: b.url } : null; } return typeof CH !== "undefined" && CH[n] ? { title: CH[n][1], url: BOOK + CH[n][0] } : null; } catch (e) { return null; } },
   };
   let flash = "";
 
@@ -335,6 +335,7 @@
       <h2 class="sl2-h2">${header(pb, ctx, row, q.all, mod)}</h2>
       <p class="pb-draft" role="note">Quick Teach · ${segs.every(l => l.status === "approved") && segs.length ? "approved" : "draft"} · from the lesson data and the Instructor Playbook${B.ctx && B.ctx.drafts && B.ctx.drafts[pb.unit] ? " (including your unsaved-to-GitHub playbook edits)" : ""}.</p>
       ${c.over ? `<p class="pb-warn" role="alert"><b>Over by ${c.over} minutes.</b> Move a core activity to the next meeting.</p>` : ""}${speech}
+      ${window.SLLearn && SLLearn.quickLine ? SLLearn.quickLine(fresh, printing) : ""}
 ${(() => { const cl = fresh.filter(k => aiConflicts({ lessons: { [k]: pb.lessons[k] } }, D.lessons.days, D.aiperm).length); return cl.length ? `<p class="pb-warn" role="note"><b>AI note needs your confirmation (${h(cl.join(", "))}):</b> the playbook note says no AI use, but students see the lesson's permission below. ${printing ? "" : `<a href="#/teacher/playbook/${pb.unit}#pb-confirm">Details</a>`}</p>` : ""; })()}
       <div class="pbq-grid">
         <div class="pbq-main">

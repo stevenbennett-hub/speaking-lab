@@ -1,0 +1,478 @@
+{
+  "schema": 1,
+  "id": "u6-persuasive-rehearsal",
+  "version": "0.1.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C7 original bilingual draft; proposed placement w15d3; localized instructional graphics."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C6/C7 review (directed by Mr. Bennett): diagram files carry lang, an SVG title id and a description (the card's alt text); distinct titles replace the repeated \"Compare storytelling choices\" (visible heading, SVG title, alt text); doubled final periods in alt text corrected. No other content change."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-27",
+      "by": "ChatGPT / Claude integration",
+      "note": "C10.10: added draft persuasive-speaking illustration(s) (c01); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Rehearsing with evidence and feedback",
+    "es": "Ensayar con evidencia y retroalimentación"
+  },
+  "summary": {
+    "en": "How do I use rehearsal to make my persuasion clearer and fairer?",
+    "es": "¿Cómo uso el ensayo para hacer mi persuasión más clara y justa?"
+  },
+  "essentialQuestion": {
+    "en": "How do I use rehearsal to make my persuasion clearer and fairer?",
+    "es": "¿Cómo uso el ensayo para hacer mi persuasión más clara y justa?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 6,
+    "module": "persuasive",
+    "topic": "persuasive-rehearsal",
+    "textbook": [
+      {
+        "chapter": 11
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can rehearse my full persuasive speech with a timer and collect peer feedback.",
+      "es": "Puedo ensayar mi discurso persuasivo completo con cronómetro y recibir retroalimentación de mis compañeros."
+    },
+    "lang": {
+      "en": "I can ask for feedback on my strongest and weakest argument.",
+      "es": "Puedo pedir retroalimentación sobre mi argumento más fuerte y el más débil."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "term": {
+        "en": "Oral citation",
+        "es": "Cita oral"
+      },
+      "def": {
+        "en": "Spoken information that helps listeners identify a source.",
+        "es": "Información oral que ayuda al público a identificar una fuente."
+      }
+    },
+    {
+      "id": "term-2",
+      "term": {
+        "en": "Revision",
+        "es": "Revisión"
+      },
+      "def": {
+        "en": "A purposeful change based on evaluation or feedback.",
+        "es": "Cambio intencional basado en evaluación o retroalimentación."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts) — Chapter 11: Delivery",
+      "author": "Kris Barton and Barbara G. Tucker, via GALILEO Open Learning Materials",
+      "publisher": "Open textbook registry",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Edition 4.2 (OpenALG Manifold) — Chapter 11: Delivery",
+      "author": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
+      "publisher": "Open textbook registry",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 11,
+      "title": {
+        "en": "Delivery",
+        "es": "Delivery (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 11,
+      "title": {
+        "en": "Delivery",
+        "es": "Delivery (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Rehearsing with evidence and feedback",
+        "es": "Ensayar con evidencia y retroalimentación"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "How do I use rehearsal to make my persuasion clearer and fairer?",
+          "Practice aloud with the assigned slides, keyword notes and oral citations."
+        ],
+        "es": [
+          "¿Cómo uso el ensayo para hacer mi persuasión más clara y justa?",
+          "Practica en voz alta con las diapositivas asignadas, notas de palabras clave y citas orales."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u6-persuasive-rehearsal/u6-persuasive-rehearsal-c01-c1010.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student holds a note card and speaks to peers around a classroom table.",
+          "es": "Un estudiante sostiene una tarjeta de notas y habla con sus compañeros alrededor de una mesa del aula."
+        },
+        "caption": {
+          "en": "Rehearse a persuasive argument aloud and ask a partner for feedback on its reasons and evidence.",
+          "es": "Ensaya un argumento persuasivo en voz alta y pide a un compañero comentarios sobre sus razones y evidencia."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "term-1",
+        "term-2"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "One strength was ___; a useful revision is ___ because ___."
+          ],
+          "es": [
+            "Una fortaleza fue ___; una revisión útil es ___ porque ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Rehearse the whole speech",
+        "es": "Ensaya todo el discurso"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Practice aloud with the assigned slides, keyword notes and oral citations. High school speeches are 3–5 minutes and college community-action speeches are 5–7 minutes. Use a teacher-approved timer. Include the counterargument and conclusion, and notice where evidence is rushed or the audience needs a transition."
+        ],
+        "es": [
+          "Practica en voz alta con las diapositivas asignadas, notas de palabras clave y citas orales. Los discursos de preparatoria duran de 3 a 5 minutos y los universitarios de acción comunitaria de 5 a 7 minutos. Usa un temporizador autorizado. Incluye el contraargumento y la conclusión; observa dónde apresuras la evidencia o el público necesita una transición."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-persuasive-rehearsal/concept-1.en.svg",
+          "es": "media/learn/u6-persuasive-rehearsal/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Rehearse the whole speech: Rehearse aloud; Time; Get feedback; Revise.",
+          "es": "Ensaya todo el discurso: Ensaya en voz alta; Cronometra; Recibe retroalimentación; Revisa."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Use feedback to make a change",
+        "es": "Usa la retroalimentación para hacer un cambio"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Ask a partner what position they heard, which evidence was most convincing and which claim needs clarification. Check that sources are cited accurately and the opposing view is presented fairly. Revise one specific problem, then rehearse the changed section. Follow the academic integrity rules: AI is limited to grammar and spelling feedback on your own writing unless the teacher explicitly permits another use; disclose permitted use."
+        ],
+        "es": [
+          "Pregunta a un compañero qué postura escuchó, qué evidencia fue más convincente y qué afirmación necesita aclaración. Comprueba que las fuentes se citen con precisión y la postura contraria se presente con justicia. Revisa un problema concreto y ensaya la sección modificada. Sigue las reglas de integridad académica: la IA se limita a retroalimentación de gramática y ortografía de tu propio texto salvo permiso explícito del profesor para otro uso; declara el uso permitido."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-persuasive-rehearsal/concept-2.en.svg",
+          "es": "media/learn/u6-persuasive-rehearsal/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Use feedback to make a change: Vague feedback; Specific feedback; Sounds good.; Name the study before the statistic.",
+          "es": "Usa la retroalimentación para hacer un cambio: Retroalimentación vaga; Retroalimentación concreta; Suena bien.; Nombra el estudio antes de la cifra."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the examples",
+        "es": "Compara los ejemplos"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "text": {
+            "en": "I understood your claim, but I could not tell which study supported the number. Identify the source aloud before explaining it.",
+            "es": "Entendí tu afirmación, pero no supe qué estudio apoyaba la cifra. Identifica la fuente en voz alta antes de explicarla."
+          },
+          "why": {
+            "en": "Specific feedback suggests a revision the speaker can test.",
+            "es": "La retroalimentación concreta sugiere una revisión que el orador puede probar."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "text": {
+            "en": "Good job. Change everything.",
+            "es": "Buen trabajo. Cambia todo."
+          },
+          "why": {
+            "en": "The feedback does not identify a useful next step.",
+            "es": "La retroalimentación no identifica un siguiente paso útil."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "What is the best response to a partner who cannot identify the source of your statistic?",
+          "es": "¿Cuál es la mejor respuesta a un compañero que no identifica la fuente de tu estadística?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Remove the citation and say the number more confidently.",
+              "es": "Elimina la cita y di la cifra con más confianza."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Confidence does not replace attribution.",
+              "es": "La confianza no sustituye la atribución."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Add unrelated information to make the speech longer.",
+              "es": "Añade información sin relación para alargar el discurso."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Additional unrelated material does not clarify the source.",
+              "es": "El material adicional sin relación no aclara la fuente."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Check the source and practice a clear oral citation with the statistic.",
+              "es": "Comprueba la fuente y practica una cita oral clara junto con la estadística."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The revision addresses the precise comprehension problem.",
+              "es": "La revisión aborda el problema concreto de comprensión."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "The revision addresses the precise comprehension problem.",
+          "es": "La revisión aborda el problema concreto de comprensión."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it with a partner",
+        "es": "Pruébalo con un compañero"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Rehearse one argument or Monroe step aloud with a partner. Ask for one specific evidence or delivery improvement, then practice the revision.",
+        "es": "Ensaya un argumento o paso de Monroe en voz alta con un compañero. Pide una mejora concreta de evidencia o exposición y practica la revisión."
+      },
+      "frames": {
+        "en": [
+          "One strength was ___; a useful revision is ___ because ___."
+        ],
+        "es": [
+          "Una fortaleza fue ___; una revisión útil es ___ porque ___."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze your choices",
+        "es": "Universidad: analiza tus decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "path": "col",
+      "body": {
+        "en": [
+          "Evaluate whether your timed rehearsal gives enough time to document the need, explain the solution and answer objections before the action request. Use peer feedback to revise the balance, and preserve the source requirements rather than cutting necessary attribution to save time."
+        ],
+        "es": [
+          "Evalúa si tu ensayo cronometrado dedica suficiente tiempo a documentar la necesidad, explicar la solución y responder objeciones antes de pedir la acción. Usa retroalimentación para revisar el equilibrio y conserva los requisitos de fuentes en vez de recortar atribuciones necesarias para ahorrar tiempo."
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "The revision addresses the precise comprehension problem.",
+          "Timing and feedback reveal different improvements."
+        ],
+        "es": [
+          "La revisión aborda el problema concreto de comprensión.",
+          "El tiempo y la retroalimentación revelan mejoras distintas."
+        ]
+      }
+    }
+  ]
+}

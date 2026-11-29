@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaking Lab Review Hub</title>
+<style>
+/* Review Hub (C10.4): a start page for Mr. Bennett's review build. It only sets this browser's preview settings
+   (keys under "slpreview:", never a student's real progress) and opens the real site. */
+:root { --bg: #f5f7fa; --surface: #fff; --line: #d3d9e3; --ink: #1f2a44; --muted: #56627a; --accent: #1e4e8c; --accent-soft: #e3ecf8; --ok: #0f766e; --ok-soft: #dcf2ee; }
+@media (prefers-color-scheme: dark) { :root { --bg: #141b2e; --surface: #1f2a44; --line: #34405e; --ink: #eef1f6; --muted: #a9b3c7; --accent: #9ec0f0; --accent-soft: #253150; --ok: #5eead4; --ok-soft: #123430; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 60px; display: grid; gap: 26px; }
+h1 { margin: 0; font-size: 2rem; } h2 { margin: 0 0 4px; font-size: 1.3rem; } h3 { margin: 0; font-size: 1.05rem; }
+p { margin: 0; max-width: 72ch; } .muted { color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.persona { border: 2px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 6px; cursor: pointer; background: var(--surface); text-align: left; font: inherit; color: inherit; min-height: 44px; }
+.persona[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.persona:focus-visible, .btn:focus-visible, .day:focus-visible, select:focus-visible { outline: 3px solid var(--ok); outline-offset: 2px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.days { display: grid; gap: 8px; }
+.day { display: grid; grid-template-columns: 9.5rem 1fr auto; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.day b { font-variant-numeric: tabular-nums; }
+.chip { display: inline-block; padding: 1px 9px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); font-size: .82rem; font-weight: 700; }
+ul { margin: 0; padding-left: 20px; } li { margin: 2px 0; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+@media (max-width: 640px) { .day { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:grid;gap:8px">
+    <p class="muted"><b>Speaking Lab · Instructor review build</b> · <span id="built"></span> · not the student website</p>
+    <h1>Experience Unit 1</h1>
+    <p>Choose who you are, then a Unit 1 class day. The real site opens as that student would see it on that day (spring 2027 dates). Everything you do here is saved only in this browser's preview storage, apart from any student's real progress. Return to this page to switch.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="new-h">
+    <h2 id="new-h">New in this build: C12 Phase B pilot (draft)</h2>
+    <ul>
+      <li><b>Built (draft):</b> the SkillScore Challenge at the end of all seven Unit 1 lessons (129 draft bilingual questions, 18–19 per lesson, with college-only questions on the college pathway), seven lesson badges, rounds that end when the questions are used up (<b>Start a fresh round</b> keeps everything earned), the lesson completion screen with <b>Continue to Next Lesson</b> for every Unit 1 lesson, and <b>My Learning Journey</b> on <a data-go data-hash="#/achievements" href="index.html#/achievements">My Achievements</a>.</li>
+      <li><b>New (Phase C, draft):</b> the <a data-go data-hash="#/review/u1" href="index.html#/review/u1">Unit 1 Review</a> (also from <b>Begin Unit Review</b> on the last Unit 1 lesson): Remember the Journey, Review the Big Ideas, Make the Connections, a 25-question practice quiz from its own pool, a personalized study plan, and guidance toward your Canvas assessment. <b>Communication Essentials</b> = every lesson badge + 80% on the practice quiz. The pathway fix: a high school badge is kept on the college pathway, where the college score waits for the college objective.</li>
+      <li><b>Review:</b> every question with its answer, objective and lesson card is in <code>docs/c12/QUESTION_BANKS.md</code> (in the development archive).</li>
+      <li><b>Not built yet:</b> four language-support levels, Speaking Lab Conversations.</li>
+    </ul>
+    <div class="row"><button class="btn" type="button" id="sample">Load sample student progress</button><span id="sample-msg" role="status" aria-live="polite" class="muted">Fills this preview with an example: Respectful Listener earned (SkillScore 86, highest 92), Connected Communicator at Conceptual Mastery, Communication Barriers in progress (SkillScore 64). Only this review build is affected; "Clear preview data" removes it.</span></div>
+  </section>
+
+  <section class="panel" aria-labelledby="who-h">
+    <h2 id="who-h">1 · Who are you?</h2>
+    <div class="grid" role="group" aria-labelledby="who-h">
+      <button class="persona" type="button" data-p="hs" aria-pressed="true"><h3>High school Speech student</h3><span class="muted">English · high school pathway</span></button>
+      <button class="persona" type="button" data-p="col" aria-pressed="false"><h3>College Public Speaking student</h3><span class="muted">English · the site asks for your college code (yours, unchanged)</span></button>
+      <button class="persona" type="button" data-p="es" aria-pressed="false"><h3>Spanish-speaking learner</h3><span class="muted">Español · high school pathway</span></button>
+      <button class="persona" type="button" data-p="teacher" aria-pressed="false"><h3>Instructor</h3><span class="muted">Teacher tools: enter your teacher code on the dashboard</span></button>
+    </div>
+    <div class="row"><label for="grp">Class group</label>
+      <select id="grp" class="btn"><option value="odd">Odd block days</option><option value="even">Even block days</option></select>
+      <span class="muted" id="who-note"></span></div>
+  </section>
+
+  <section class="panel" aria-labelledby="day-h">
+    <h2 id="day-h">2 · Open a Unit 1 class</h2>
+    <p class="muted">Each class covers one or more planned days (the short first weeks of spring fold several together). <b>Open Today's Lesson</b> starts Guided Learning: goals, goal check, journal, Stand &amp; Share, agenda, concept lessons and reflection.</p>
+    <div class="days" id="days"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="les-h">
+    <h2 id="les-h">3 · Or open a Unit 1 concept lesson directly</h2>
+    <ul id="lessons"></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="les2-h">
+    <h2 id="les2-h">Units 2–6 artwork preview (C10.6–C10.10, draft)</h2>
+    <p class="muted">The new opening photographs on each lesson's first card (Unit 3 also has supplemental images: roots and achievements c08, college pathway; openings and closings c07 and c09). Unit 3 (C10.7R): new openings for informative foundations and presentation aids, and a rehearsal photograph on openings and closings c07. Unit 4 has openings and practice photographs (C10.8R). <b>New: Unit 5 (C10.9, "Everyone Has a Story")</b>: seven photographs, openings for choosing a story, narrative arc and narrative rehearsal, and practice photographs on card 7 of choosing a story, narrative arc, stories that hold attention and vivid details; the three earlier Unit 5 scenes are kept. <b>New: Unit 6 (C10.10, "Your Voice Can Change the World")</b>: seven openings (understanding persuasion, counterargument, evidence map, sound reasoning, fallacies and ads, persuasive rehearsal, persuasive closing); pictured documents are illustrations, not evidence, and the Ad Detective lab is unchanged. Held for your review and not shown: the generated timeline (I-57), the C10.7R true-stories alternative and the C10.10 persuasive-slides photograph (embedded English text). Units 2–6 are not narrated yet (they need their own approval).</p>
+    <ul id="lessons2"></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="nar-h">
+    <h2 id="nar-h">Narration in this build</h2>
+    <p id="nar"></p>
+    <p class="muted">Recordings in a review build are marked "not yet reviewed", so they play only on this computer, never on a published site. Listen buttons appear only where a recording exists; everything else stays text.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="reset-h">
+    <h2 id="reset-h">Start over</h2>
+    <p class="muted">Clears this review build's saved preview settings and practice records (only the "slpreview:" items in this browser).</p>
+    <div class="row"><button class="btn" type="button" id="reset">Clear preview data</button><span id="reset-msg" role="status" aria-live="polite" class="muted"></span></div>
+  </section>
+</div>
+<script>
+(function () {
+  "use strict";
+  var D = /*DATA*/null;
+  // In the single-file review (tests/tools/review-single.mjs) the hub runs in a frame: static links reopen that file.
+  if (typeof SELF === "string" && SELF) document.querySelectorAll("a[data-hash]").forEach(function (a) { a.href = SELF + a.getAttribute("data-hash"); a.target = "_top"; });
+  var P = "slpreview:", who = "hs";
+  var set = function (k, v) { try { if (v == null) localStorage.removeItem(P + k); else localStorage.setItem(P + k, v); } catch (e) {} };
+  var get = function (k) { try { return localStorage.getItem(P + k); } catch (e) { return null; } };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  document.getElementById("built").textContent = "built " + D.built;
+  var grp = document.getElementById("grp"); grp.value = get("speakup-group") === "even" ? "even" : "odd";
+  if (get("speakup-lang") === "es") who = "es"; else if (get("speakup-level") === "col") who = "col";
+  function apply() {
+    // The same settings a student chooses on the site's entrance page and Preferences.
+    var g = grp.value, es = who === "es", col = who === "col";
+    set("speakup-group", g); set("speakup-semester", "spring"); set("speakup-lang", es ? "es" : "en");
+    set("speakup-path", col ? "col" : "hs"); set("speakup-level", col ? "col" : "hs");
+  }
+  function lessonTitle(l) { return who === "es" ? l.es : l.en; }
+  function draw() {
+    document.querySelectorAll(".persona").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.p === who)); });
+    var note = { hs: "", col: "The first time, the site shows the college notice and asks for your college code.", es: "The whole site opens in Spanish.", teacher: "Open the dashboard, then Teacher tools: Quick Teach, the Lesson Manager and Schedule health." }[who];
+    document.getElementById("who-note").textContent = note;
+    var byKey = {}; D.lessons.forEach(function (l) { byKey[l.key] = l; });
+    document.getElementById("days").innerHTML = D.days[grp.value].map(function (d) {
+      var date = d[0], keys = d[1], dt = new Date(date + "T12:00:00");
+      var label = dt.toLocaleDateString(who === "es" ? "es" : "en-US", { weekday: "short", month: "short", day: "numeric" });
+      var concepts = keys.map(function (k) { return byKey[k] ? esc(lessonTitle(byKey[k])) : null; }).filter(Boolean);
+      var hash = who === "teacher" ? "#/" : "#/today";
+      return '<div class="day"><b>' + esc(label) + '</b><span>' + keys.join(", ") + (concepts.length ? ' · ' + concepts.join(" · ") : "") + '</span><a class="btn primary" data-go href="index.html?date=' + date + hash + '">' + (who === "teacher" ? "Open dashboard" : "Open Today's Lesson") + "</a></div>";
+    }).join("");
+    function li(l) { return '<li><a data-go href="index.html#/concept/' + l.id + '">' + esc(lessonTitle(l)) + "</a> <span class=\"muted\">(" + l.key + ")</span></li>"; }
+    document.getElementById("lessons").innerHTML = D.lessons.map(li).join("");
+    document.getElementById("lessons2").innerHTML = (D.lessons2 || []).map(li).join("");
+    narStatus();
+  }
+  // C10.5: count the recordings actually in this build (tools/get-narration.pl adds them to data/narration.json).
+  function narStatus() {
+    var el = document.getElementById("nar");
+    fetch("data/narration.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (N) {
+      var en = 0, es = 0; Object.keys(N.items || {}).forEach(function (id) { var it = N.items[id]; if (it.en && it.en.present) en++; if (it.es && it.es.present) es++; });
+      el.innerHTML = en + es ? '<span class="chip">' + (en + es) + " recordings</span> English (Adam): " + en + " · Spanish (Marto): " + es + ". Every Unit 1 step has Listen buttons and “Listen to this entire step”."
+        : "No recordings in this build yet. Open the kit with “Open Speaking Lab.command” to download them (free; nothing is generated).";
+    }).catch(function () { el.textContent = "Narration status unavailable."; });
+  }
+  document.addEventListener("click", function (e) {
+    var p = e.target.closest(".persona"); if (p) { who = p.dataset.p; draw(); return; }
+    if (e.target.closest("[data-go]")) apply();
+  });
+  grp.addEventListener("change", draw);
+  // C12: simulated progress for instructor testing (preview storage only; question ids and dates, like a real record).
+  document.getElementById("sample").addEventListener("click", function () {
+    var d = new Date(), iso = function (n) { var x = new Date(d.getTime() - n * 864e5); return x.toISOString().slice(0, 10); };
+    set("speakup-skill-v1", JSON.stringify({ v: 1, lessons: { "u1-respectful-audience": { score: 86, best: 92, badge: iso(3), advanced: iso(2), mastery: null,
+      seen: ["q01", "q02", "q03", "q04", "q05", "q06", "q07", "q09", "q10", "q11", "q13", "q14"], right: ["q01", "q02", "q03", "q04", "q05", "q06", "q07", "q09", "q10", "q11", "q14"], runs: 2, run: null, updated: iso(2) },
+      "u1-transactional-communication": { score: 100, best: 100, badge: iso(2), advanced: iso(2), mastery: iso(1),
+      seen: ["q01", "q02", "q03", "q04", "q05", "q06", "q07", "q08", "q09", "q10", "q11", "q12", "q13", "q14", "q15", "q16"], right: ["q01", "q02", "q03", "q04", "q05", "q06", "q07", "q08", "q09", "q10", "q11", "q12", "q13", "q14", "q15", "q16"], runs: 1, run: null, updated: iso(1) },
+      "u1-communication-barriers": { score: 64, best: 64, badge: null, advanced: null, mastery: null,
+      seen: ["q01", "q02", "q03", "q04", "q05", "q06", "q07"], right: ["q01", "q02", "q04", "q05", "q07"], runs: 1, run: null, updated: iso(0) } } }));
+    document.getElementById("sample-msg").textContent = "Sample progress loaded. Open Respectful Classroom Communication (last card) or My Achievements to see it.";
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    var n = 0; try { for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (k && k.indexOf(P) === 0) { localStorage.removeItem(k); n++; } } } catch (e) {}
+    document.getElementById("reset-msg").textContent = "Cleared " + n + " preview items.";
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

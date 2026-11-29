@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "package": "C10.5 Unit 1 cinematic artwork",
+  "date": "2026-11-26",
+  "by": "Claude, following instructor review of ChatGPT artwork",
+  "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students.",
+  "note": "C10.5 cinematic artwork on {cards}; fictional people, bilingual captions and alt text. No lesson text, objective, check or narration changed.",
+  "placements": [
+    {
+      "asset": "webp/u1-communication-barriers-c01-hero.webp",
+      "lesson": "u1-communication-barriers",
+      "card": "c01",
+      "file": "media/learn/u1-communication-barriers/scene-c105-communication-barriers.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "Two students sit back to back; one describes a drawing while the other pauses with a pencil.",
+        "es": "Dos estudiantes se sientan espalda con espalda; uno describe un dibujo y el otro hace una pausa con el lápiz."
+      },
+      "caption": {
+        "en": "Clarifying questions help us check meaning.",
+        "es": "Las preguntas de aclaración nos ayudan a comprobar el significado."
+      },
+      "why": "Clarifying questions help us check meaning."
+    },
+    {
+      "asset": "webp/u1-ethical-communication-c01-hero.webp",
+      "lesson": "u1-ethical-communication",
+      "card": "c01",
+      "file": "media/learn/u1-ethical-communication/scene-c105-ethical-communication.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "A student writes on a note card beside a printed article and closed laptop in a library.",
+        "es": "Una estudiante escribe en una tarjeta junto a un artículo impreso y una computadora cerrada en la biblioteca."
+      },
+      "caption": {
+        "en": "Keep track of where your information comes from.",
+        "es": "Registra de dónde proviene tu información."
+      },
+      "why": "Keep track of where your information comes from."
+    },
+    {
+      "asset": "webp/u1-keyword-rehearsal-c01-hero.webp",
+      "lesson": "u1-keyword-rehearsal",
+      "card": "c01",
+      "file": "media/learn/u1-keyword-rehearsal/scene-c105-keyword-rehearsal.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "A student rehearses with one small note card while a friend listens in a classroom.",
+        "es": "Un estudiante ensaya con una tarjeta pequeña mientras una compañera lo escucha en el aula."
+      },
+      "caption": {
+        "en": "Practice with brief cues rather than reading a full script.",
+        "es": "Ensaya con notas breves en lugar de leer un guion completo."
+      },
+      "why": "Practice with brief cues rather than reading a full script."
+    }
+  ]
+}

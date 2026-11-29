@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "package": "C9.1 Unit 3 editorial artwork",
+  "date": "2026-11-26",
+  "by": "Claude (directed by Mr. Bennett, Nov 26, 2026)",
+  "credit": "Original AI-assisted editorial vector artwork composed by ChatGPT for The Speaking Lab; fictional people and settings, not Wyandotte students",
+  "note": "C9.1 visual integration: a draft AI-assisted editorial illustration (fictional people and settings; never historical evidence) on {cards} from C9.1 Unit 3 editorial artwork, with bilingual alt text and caption where it shows fictional historical material. Placed as a draft for instructor review (Mr. Bennett chose to see this style in context, Nov 26, 2026). No text, objective or check changed.",
+  "alternates": [
+    "unit-3/08-evaluate-two-sources.webp",
+    "unit-3/09-exhibit-context.webp",
+    "unit-3/10-meaningful-closing.webp"
+  ],
+  "placements": [
+    {
+      "asset": "unit-3/01-informative-speaking.webp",
+      "lesson": "u3-informative-foundations",
+      "card": "c01",
+      "file": "media/learn/u3-informative-foundations/scene-c91-01-informative-speaking.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "A student explains a fictional community mural and portrait to classmates.",
+        "es": "Un estudiante explica un mural comunitario y un retrato ficticios a sus compañeros."
+      },
+      "why": "Illustrative heritage presentation; not a depiction of a real historical figure.",
+      "caption": {
+        "en": "Illustration: fictional people and mural, not a historical source.",
+        "es": "Ilustración: personas y mural ficticios, no una fuente histórica."
+      },
+      "superseded": {
+        "by": "C10.7",
+        "date": "2026-11-26",
+        "archive": "docs/learn/visuals/archive/media/learn/u3-informative-foundations/scene-c91-01-informative-speaking.webp",
+        "now": "media/learn/u3-informative-foundations/u3-informative-foundations-c01-c107-hero.webp"
+      }
+    },
+    {
+      "asset": "unit-3/02-opening-with-an-object.webp",
+      "lesson": "u3-speech-openings-closings",
+      "card": "c01",
+      "file": "media/learn/u3-speech-openings-closings/scene-c91-02-opening-with-an-object.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "A student uses a small object to introduce a classroom presentation.",
+        "es": "Un estudiante utiliza un objeto pequeño para iniciar una presentación en clase."
+      },
+      "why": "A relevant object can introduce a topic.",
+      "superseded": {
+        "by": "C10.7",
+        "date": "2026-11-26",
+        "archive": "docs/learn/visuals/archive/media/learn/u3-speech-openings-closings/scene-c91-02-opening-with-an-object.webp",
+        "now": "media/learn/u3-speech-openings-closings/u3-speech-openings-closings-c01-c107-hero.webp"
+      }
+    },
+    {
+      "asset": "unit-3/03-researching-roots.webp",
+      "lesson": "u3-roots-achievements",
+      "card": "c01",
+      "file": "media/learn/u3-roots-achievements/scene-c91-03-researching-roots.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "Two students examine fictional photographs and handwritten research notes at a library table.",
+        "es": "Dos estudiantes examinan fotografías ficticias y notas de investigación manuscritas en una mesa de la biblioteca."
+      },
+      "why": "Illustrative archival materials; verify actual historical sources separately.",
+      "caption": {
+        "en": "Illustration only; use verified historical sources in your speech.",
+        "es": "Solo una ilustración; usa fuentes históricas verificadas en tu discurso."
+      },
+      "superseded": {
+        "by": "C10.7",
+        "date": "2026-11-26",
+        "archive": "docs/learn/visuals/archive/media/learn/u3-roots-achievements/scene-c91-03-researching-roots.webp",
+        "now": "media/learn/u3-roots-achievements/u3-roots-achievements-c01-c107-hero.webp"
+      }
+    },
+    {
+      "asset": "unit-3/04-challenges-and-legacy.webp",
+      "lesson": "u3-challenges-legacy",
+      "card": "c01",
+      "file": "media/learn/u3-challenges-legacy/scene-c91-04-challenges-and-legacy.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "Students discuss fictional portraits, a mural and a map in an exhibit.",
+        "es": "Unos estudiantes comentan retratos ficticios, un mural y un mapa en una exposición."
+      },
+      "why": "Fictional exhibit, not evidence of an actual historical event.",
+      "caption": {
+        "en": "Fictional exhibit; verify actual historical evidence.",
+        "es": "Exposición ficticia; verifica las pruebas históricas reales."
+      },
+      "superseded": {
+        "by": "C10.7",
+        "date": "2026-11-26",
+        "archive": "docs/learn/visuals/archive/media/learn/u3-challenges-legacy/scene-c91-04-challenges-and-legacy.webp",
+        "now": "media/learn/u3-challenges-legacy/u3-challenges-legacy-c01-c107-hero.webp"
+      }
+    },
+    {
+      "asset": "unit-3/05-true-story-in-context.webp",
+      "lesson": "u3-true-stories",
+      "card": "c01",
+      "file": "media/learn/u3-true-stories/scene-c91-05-true-story-in-context.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "A student tells a story with fictional historical images behind her.",
+        "es": "Una estudiante cuenta una historia con imágenes históricas ficticias detrás de ella."
+      },
+      "why": "Use documented facts when telling a true story.",
+      "caption": {
+        "en": "Illustration only. A true story must be supported by a credible source.",
+        "es": "Solo una ilustración. Una historia real debe contar con el respaldo de una fuente confiable."
+      },
+      "superseded": {
+        "by": "C10.7",
+        "date": "2026-11-26",
+        "archive": "docs/learn/visuals/archive/media/learn/u3-true-stories/scene-c91-05-true-story-in-context.webp",
+        "now": "media/learn/u3-true-stories/u3-true-stories-c01-c107-hero.webp"
+      }
+    },
+    {
+      "asset": "unit-3/06-clear-presentation-aid.webp",
+      "lesson": "u3-presentation-aids",
+      "card": "c01",
+      "file": "media/learn/u3-presentation-aids/scene-c91-06-clear-presentation-aid.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "A speaker points to a large, simple illustrative map visible to listeners.",
+        "es": "Una estudiante señala un mapa ilustrativo grande y sencillo que el público puede ver."
+      },
+      "why": "Illustrative map, not geographic evidence.",
+      "caption": {
+        "en": "The map is illustrative, not geographic evidence.",
+        "es": "El mapa es ilustrativo, no una prueba geográfica."
+      },
+      "superseded": {
+        "by": "C10.7",
+        "date": "2026-11-26",
+        "archive": "docs/learn/visuals/archive/media/learn/u3-presentation-aids/scene-c91-06-clear-presentation-aid.webp",
+        "now": "media/learn/u3-presentation-aids/u3-presentation-aids-c01-c107-hero.webp"
+      }
+    },
+    {
+      "asset": "unit-3/07-peer-rehearsal.webp",
+      "lesson": "u3-rehearse-revise",
+      "card": "c01",
+      "file": "media/learn/u3-rehearse-revise/scene-c91-07-peer-rehearsal.webp",
+      "layout": "hero",
+      "alt": {
+        "en": "Two students rehearse with notes and a classroom timer.",
+        "es": "Dos estudiantes ensayan con notas y un temporizador de aula."
+      },
+      "why": "Practice with an approved classroom timer, not a phone.",
+      "superseded": {
+        "by": "C10.7",
+        "date": "2026-11-26",
+        "archive": "docs/learn/visuals/archive/media/learn/u3-rehearse-revise/scene-c91-07-peer-rehearsal.webp",
+        "now": "media/learn/u3-rehearse-revise/u3-rehearse-revise-c01-c107-rehearsal-feedback.webp"
+      }
+    }
+  ]
+}

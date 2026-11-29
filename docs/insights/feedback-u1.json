@@ -1,0 +1,57 @@
+{
+  "$comment": "Your Voice Matters: proposed Unit 1 student feedback instrument (Claude draft, Nov 28, 2026, for Mr. Bennett's review; the Spanish needs a fluent reviewer). Optional, anonymous where Canvas allows, never graded, never required, and never about personality, confidence as a grade, personal disclosure or moral development. Delivered through a district-approved Canvas ungraded survey; nothing is collected on the GitHub Pages site. 'Didn't use it' keeps non-use apart from a negative rating. Daily: the understanding question every day + two rotating questions + one optional comment (about 30-60 seconds). End of unit: the longer optional survey.",
+  "status": "draft",
+  "version": "0.1.0",
+  "privacy": {
+    "en": "Optional and not graded. Mr. Bennett reads the responses. Whether your name is attached depends on how the survey is set up in Canvas, and he will tell you before you start. Please don't include names or personal information in comments.",
+    "es": "Es opcional y no se califica. El profesor Bennett lee las respuestas. Que tu nombre aparezca o no depende de cómo esté configurada la encuesta en Canvas, y él te lo dirá antes de empezar. Por favor, no incluyas nombres ni información personal en los comentarios."
+  },
+  "scales": {
+    "understand": [{ "v": 1, "en": "Not yet", "es": "Todavía no" }, { "v": 2, "en": "A little", "es": "Un poco" }, { "v": 3, "en": "Mostly", "es": "En su mayoría" }, { "v": 4, "en": "I could explain it", "es": "Podría explicarlo" }],
+    "clarity": [{ "v": 1, "en": "Not clear", "es": "Nada claro" }, { "v": 2, "en": "Somewhat clear", "es": "Algo claro" }, { "v": 3, "en": "Clear", "es": "Claro" }, { "v": 4, "en": "Very clear", "es": "Muy claro" }],
+    "load": [{ "v": 1, "en": "Too little", "es": "Muy poco" }, { "v": 2, "en": "Just right", "es": "Lo justo" }, { "v": 3, "en": "A lot", "es": "Mucho" }, { "v": 4, "en": "Too much at once", "es": "Demasiado a la vez" }],
+    "useful": [{ "v": 0, "en": "I didn't use it", "es": "No lo usé" }, { "v": 1, "en": "Not useful", "es": "Nada útil" }, { "v": 2, "en": "Somewhat useful", "es": "Algo útil" }, { "v": 3, "en": "Very useful", "es": "Muy útil" }],
+    "reading": [{ "v": 0, "en": "No", "es": "No" }, { "v": 1, "en": "A few", "es": "Algunas" }, { "v": 2, "en": "Many", "es": "Muchas" }]
+  },
+  "items": [
+    { "id": "yv-understand", "construct": "perceived-understanding", "scale": "understand", "en": "How well do you understand today's main idea?", "es": "¿Qué tan bien entiendes la idea principal de hoy?" },
+    { "id": "yv-clarity", "construct": "lesson-clarity", "scale": "clarity", "en": "How clear was today's lesson?", "es": "¿Qué tan clara fue la lección de hoy?" },
+    { "id": "yv-load", "construct": "cognitive-load", "scale": "load", "en": "How much new information was there today?", "es": "¿Cuánta información nueva hubo hoy?" },
+    { "id": "yv-reading", "construct": "reading-difficulty", "scale": "reading", "en": "Were any words or sentences hard to read today?", "es": "¿Hubo palabras u oraciones difíciles de leer hoy?", "followup": { "kind": "text", "max": 60, "en": "If you like, which word? (optional)", "es": "Si quieres, ¿qué palabra? (opcional)" } },
+    { "id": "yv-vocab", "construct": "vocabulary-support", "scale": "useful", "en": "How useful were the vocabulary words and definitions?", "es": "¿Qué tan útiles fueron las palabras de vocabulario y sus definiciones?" },
+    { "id": "yv-conversation", "construct": "conversation-usefulness", "scale": "useful", "en": "How useful was today's Speaking Lab Conversation (Jordan and Maya)?", "es": "¿Qué tan útil fue la conversación de Speaking Lab de hoy (Jordan y Maya)?" },
+    { "id": "yv-highlight", "construct": "word-highlighting", "scale": "useful", "en": "How useful was following the highlighted words while listening?", "es": "¿Qué tan útil fue seguir las palabras resaltadas mientras escuchabas?" },
+    { "id": "yv-narration", "construct": "audio-narration", "scale": "useful", "en": "How useful was listening to the lesson narration?", "es": "¿Qué tan útil fue escuchar la narración de la lección?" },
+    { "id": "yv-bilingual", "construct": "bilingual-support", "scale": "useful", "en": "How useful were the English and Spanish supports?", "es": "¿Qué tan útiles fueron los apoyos en inglés y en español?" },
+    { "id": "yv-visuals", "construct": "illustrations-activities", "scale": "useful", "en": "How useful were the pictures, diagrams and activities?", "es": "¿Qué tan útiles fueron las imágenes, los diagramas y las actividades?" },
+    { "id": "yv-suggest", "construct": "suggestion", "kind": "text", "max": 200, "optional": true, "en": "One thing that would make this lesson easier to learn (optional):", "es": "Una cosa que haría más fácil aprender esta lección (opcional):" }
+  ],
+  "daily": {
+    "$comment": "Unit 1 class days (lesson keys, never dates). The understanding question every day; two rotating questions so no question repeats on consecutive days; the optional comment every day.",
+    "always": ["yv-understand", "yv-suggest"],
+    "rotation": {
+      "w01d1": ["yv-clarity", "yv-conversation"],
+      "w01d2": ["yv-load", "yv-vocab"],
+      "w01d3": ["yv-reading", "yv-visuals"],
+      "w01d4": ["yv-clarity", "yv-highlight"],
+      "w01d5": ["yv-load", "yv-narration"],
+      "w02d1": ["yv-reading", "yv-bilingual"],
+      "w02d2": ["yv-clarity", "yv-conversation"]
+    },
+    "targetSeconds": [30, 60]
+  },
+  "unitSurvey": {
+    "$comment": "End of Unit 1: optional, about 3-5 minutes; every construct once for the whole unit, plus two unit-level questions.",
+    "items": ["yv-understand", "yv-clarity", "yv-load", "yv-reading", "yv-vocab", "yv-conversation", "yv-highlight", "yv-narration", "yv-bilingual", "yv-visuals"],
+    "extra": [
+      { "id": "yv-unit-pace", "construct": "pace", "scale": "load", "en": "How was the pace of Unit 1 overall?", "es": "¿Cómo fue el ritmo de la Unidad 1 en general?" },
+      { "id": "yv-unit-most", "construct": "most-helpful", "kind": "choice", "multi": true, "en": "Which helped you learn the most in Unit 1? (choose any)", "es": "¿Qué te ayudó más a aprender en la Unidad 1? (elige las que quieras)",
+        "options": [
+          { "id": "cards", "en": "Lesson cards", "es": "Tarjetas de la lección" }, { "id": "conversations", "en": "Conversations", "es": "Conversaciones" },
+          { "id": "narration", "en": "Narration", "es": "Narración" }, { "id": "practice", "en": "Practice questions", "es": "Preguntas de práctica" },
+          { "id": "partners", "en": "Working with a partner", "es": "Trabajar con un compañero" }, { "id": "film", "en": "Beyond the Podium film", "es": "Película de Beyond the Podium" }
+        ] },
+      { "id": "yv-unit-suggest", "construct": "suggestion", "kind": "text", "max": 400, "optional": true, "en": "What should Mr. Bennett change or keep for the next class? (optional)", "es": "¿Qué debería cambiar o mantener el Sr. Bennett para la próxima clase? (opcional)" }
+    ]
+  }
+}

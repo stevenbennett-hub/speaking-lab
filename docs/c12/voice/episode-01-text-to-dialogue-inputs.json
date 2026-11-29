@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "status": "prepared, NOT generated; Episode 1 needs Mr. Bennett's separate authorization",
+  "episode": "u1-conversation-01",
+  "title": {
+    "en": "Is Anybody Actually Listening?",
+    "es": "¿Alguien está escuchando de verdad?"
+  },
+  "method": "ElevenLabs Text to Dialogue, model Eleven v4 (one request per language; total well under the 2,000-character request limit)",
+  "rules": [
+    "Paste each turn exactly as written; do not add speaker labels, tags or new lines.",
+    "Turn order and speakers exactly as below.",
+    "No music; gentle turn gaps; master to about -16 LUFS integrated, true peak <= -1 dBTP (measure)."
+  ],
+  "voices": {
+    "Jordan": {
+      "voice": "Marcos",
+      "voice_id": "MjDkeH2x9hCiWKXZtUPc"
+    },
+    "Maya": {
+      "voice": "Veronica",
+      "voice_id": "86U1Fs5aPKKkDKi9PRxz"
+    }
+  },
+  "inputs": {
+    "en": [
+      {
+        "speaker": "Maya",
+        "voice_id": "86U1Fs5aPKKkDKi9PRxz",
+        "text": "Yesterday I was practicing my introduction. I looked up, and you were already putting your notebook away."
+      },
+      {
+        "speaker": "Jordan",
+        "voice_id": "MjDkeH2x9hCiWKXZtUPc",
+        "text": "I thought you were done! You paused, and I figured the speech was over."
+      },
+      {
+        "speaker": "Maya",
+        "voice_id": "86U1Fs5aPKKkDKi9PRxz",
+        "text": "That pause was me trying to remember my next idea. Suddenly I felt like I had to hurry."
+      },
+      {
+        "speaker": "Jordan",
+        "voice_id": "MjDkeH2x9hCiWKXZtUPc",
+        "text": "Okay, that makes sense. Next time I’ll wait until you actually finish. I can keep my laptop closed and leave my questions for later."
+      },
+      {
+        "speaker": "Maya",
+        "voice_id": "86U1Fs5aPKKkDKi9PRxz",
+        "text": "And we don’t all listen in exactly the same way. Someone might look away or use an approved support and still be paying attention."
+      },
+      {
+        "speaker": "Jordan",
+        "voice_id": "MjDkeH2x9hCiWKXZtUPc",
+        "text": "So the audience has a job too. Not just sitting there until it’s our turn."
+      },
+      {
+        "speaker": "Maya",
+        "voice_id": "86U1Fs5aPKKkDKi9PRxz",
+        "text": "Exactly. What could you do today to help someone else feel heard?"
+      }
+    ],
+    "es": [
+      {
+        "speaker": "Maya",
+        "voice_id": "86U1Fs5aPKKkDKi9PRxz",
+        "text": "Ayer estaba ensayando mi introducción. Levanté la mirada y tú ya estabas guardando tu cuaderno."
+      },
+      {
+        "speaker": "Jordan",
+        "voice_id": "MjDkeH2x9hCiWKXZtUPc",
+        "text": "¡Pensé que habías terminado! Hiciste una pausa y creí que ya se había acabado el discurso."
+      },
+      {
+        "speaker": "Maya",
+        "voice_id": "86U1Fs5aPKKkDKi9PRxz",
+        "text": "Hice esa pausa para recordar mi siguiente idea. De repente sentí que tenía que apurarme."
+      },
+      {
+        "speaker": "Jordan",
+        "voice_id": "MjDkeH2x9hCiWKXZtUPc",
+        "text": "Ah, tiene sentido. La próxima vez esperaré hasta que de verdad termines. Puedo mantener cerrada mi computadora y dejar las preguntas para después."
+      },
+      {
+        "speaker": "Maya",
+        "voice_id": "86U1Fs5aPKKkDKi9PRxz",
+        "text": "Y no todos escuchamos exactamente de la misma manera. Alguien puede mirar hacia otro lado o usar un apoyo autorizado y aun así estar prestando atención."
+      },
+      {
+        "speaker": "Jordan",
+        "voice_id": "MjDkeH2x9hCiWKXZtUPc",
+        "text": "Entonces el público también tiene una responsabilidad. No se trata solo de esperar nuestro turno."
+      },
+      {
+        "speaker": "Maya",
+        "voice_id": "86U1Fs5aPKKkDKi9PRxz",
+        "text": "Exacto. ¿Qué podrías hacer hoy para ayudar a otra persona a sentirse escuchada?"
+      }
+    ]
+  },
+  "characters": {
+    "en": 664,
+    "es": 747
+  }
+}

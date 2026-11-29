@@ -1,0 +1,572 @@
+{
+  "schema": 1,
+  "id": "x-occasion-match",
+  "version": "0.1.1",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C8 optional enrichment draft; original bilingual instruction, editorial scenario art and worked speech models. No planned-day placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-28",
+      "by": "ChatGPT",
+      "note": "Add approved fictional practice illustration to c07; preserve all existing instruction and visuals."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "visual design",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Match the moment",
+    "es": "Adapta tu mensaje al momento"
+  },
+  "summary": {
+    "en": "Choose a message, tone and length that fit the people and the occasion.",
+    "es": "Elige un mensaje, un tono y una duración adecuados para el público y la ocasión."
+  },
+  "essentialQuestion": {
+    "en": "What does this moment need from me as a speaker?",
+    "es": "¿Qué necesita este momento de mí como orador?"
+  },
+  "minutes": {
+    "hs": 12,
+    "col": 15
+  },
+  "path": "all",
+  "alignment": {
+    "area": "special-occasion",
+    "module": "extended-learning",
+    "topic": "match",
+    "textbook": [
+      {
+        "chapter": 15
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can adapt a short ceremonial message to the occasion, audience and purpose.",
+      "es": "Puedo adaptar un mensaje ceremonial breve a la ocasión, al público y al propósito."
+    },
+    "lang": {
+      "en": "I can explain my choices using because, so and appropriate tone words.",
+      "es": "Puedo explicar mis decisiones usando porque, por eso y palabras que describan el tono."
+    },
+    "college": {
+      "en": "I can evaluate how ceremonial rhetoric reinforces or challenges shared values.",
+      "es": "Puedo evaluar cómo la retórica ceremonial refuerza o cuestiona valores compartidos."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "occasion",
+      "term": {
+        "en": "occasion",
+        "es": "ocasión"
+      },
+      "def": {
+        "en": "The event or circumstances that bring people together.",
+        "es": "El acontecimiento o las circunstancias que reúnen a las personas."
+      },
+      "cognate": true
+    },
+    {
+      "id": "tone",
+      "term": {
+        "en": "tone",
+        "es": "tono"
+      },
+      "def": {
+        "en": "The attitude expressed through words and delivery.",
+        "es": "La actitud que expresas mediante las palabras y la forma de hablar."
+      },
+      "cognate": true
+    },
+    {
+      "id": "purpose",
+      "term": {
+        "en": "purpose",
+        "es": "propósito"
+      },
+      "def": {
+        "en": "What you want your message to accomplish.",
+        "es": "Lo que quieres lograr con tu mensaje."
+      },
+      "cognate": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original bilingual lessons, fictional models, vector artwork and practice scenarios for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original instructional synthesis and vector artwork. All people and examples are fictional; no photograph, legacy slide, third-party illustration or copied textbook passage used."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 15: Special Occasion Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/15:_Special_Occasion_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment using current site textbook registry; no reproduced passage. Section-specific alignment and live links not independently verified in this handoff."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 15: Special Occasion Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/33e60bc4-09f0-4419-8e99-9c76b1bc959b",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment using current site textbook registry; no reproduced passage. Section-specific alignment and live links not independently verified in this handoff."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 15,
+      "title": {
+        "en": "Special Occasion Speaking",
+        "es": "Special Occasion Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/15:_Special_Occasion_Speaking",
+      "why": {
+        "en": "Explore ceremonial speaking in the related chapter. This is optional.",
+        "es": "Explora los discursos ceremoniales en el capítulo relacionado. Es opcional."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 15,
+      "title": {
+        "en": "Special Occasion Speaking",
+        "es": "Special Occasion Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/33e60bc4-09f0-4419-8e99-9c76b1bc959b",
+      "why": {
+        "en": "Explore ceremonial speaking in the related chapter. This is optional.",
+        "es": "Explora los discursos ceremoniales en el capítulo relacionado. Es opcional."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "type": "intro",
+      "heading": {
+        "en": "Read the room before you speak",
+        "es": "Observa la situación antes de hablar"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "The same words can feel welcoming at a celebration and uncomfortable at a solemn gathering. Before writing, consider who is present, what they have come to do, and what the moment calls for. You do not need a dramatic performance; you need a message that belongs in the room.",
+          "A community center is reopening after repairs. The first speaker welcomes volunteers and neighbors. The moment calls for warmth, gratitude and a brief explanation of why everyone is gathered. A long fundraising pitch would shift attention away from the celebration."
+        ],
+        "es": [
+          "Las mismas palabras pueden resultar acogedoras en una celebración e incómodas en un acto solemne. Antes de escribir, piensa en quién está presente, qué lo reúne y qué requiere el momento. No necesitas una actuación dramática; necesitas un mensaje adecuado para la situación.",
+          "Un centro comunitario vuelve a abrir después de unas reparaciones. La primera oradora da la bienvenida a los vecinos y voluntarios. El momento requiere calidez, gratitud y una breve explicación de por qué están reunidos. Una larga petición de donaciones desviaría la atención de la celebración."
+        ]
+      },
+      "image": {
+        "src": "media/learn/x-occasion-match/occasion-scene.svg",
+        "present": true,
+        "kind": "illustration",
+        "alt": {
+          "en": "Original fictional community-center opening: a speaker gestures toward volunteers and neighbors gathered beneath a festive canopy. People listen from different parts of the room.",
+          "es": "Escena ficticia original de la reapertura de un centro comunitario: una oradora hace un gesto hacia los voluntarios y vecinos reunidos bajo un toldo festivo. Varias personas escuchan desde distintas partes del lugar."
+        },
+        "credit": "Original AI-assisted vector illustration by ChatGPT for The Speaking Lab",
+        "license": "original",
+        "sourceId": "s1",
+        "ai": true,
+        "caption": {
+          "en": "Original illustration · Fictional practice scenario",
+          "es": "Ilustración original · Situación ficticia de práctica"
+        }
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "id": "c01"
+    },
+    {
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words to use",
+        "es": "Palabras para usar"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "occasion",
+        "tone",
+        "purpose"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "We are here to ___.",
+            "Thank you to ___ for ___.",
+            "I hope we can ___."
+          ],
+          "es": [
+            "Estamos aquí para ___.",
+            "Gracias a ___ por ___.",
+            "Espero que podamos ___."
+          ]
+        },
+        "tip": {
+          "en": "Read the example aloud before trying your own words.",
+          "es": "Lee el ejemplo en voz alta antes de probar tus propias palabras."
+        }
+      },
+      "id": "c02"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "A welcoming message that fits",
+        "es": "Una bienvenida adecuada"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "**Name the gathering.** Welcome back to our community center.",
+          "**Honor the people.** Thank you to the neighbors who helped make this room ready for us.",
+          "**Look ahead.** May this be a place where everyone feels welcome. Enjoy today’s celebration.",
+          "Model for a fictional opening. It names the event, recognizes people and ends with a shared hope. Ask the organizer about pronunciation, timing and accessibility before the event."
+        ],
+        "es": [
+          "**Nombra el motivo.** Bienvenidos de nuevo a nuestro centro comunitario.",
+          "**Reconoce a las personas.** Gracias a los vecinos que ayudaron a preparar este espacio.",
+          "**Mira hacia adelante.** Que este sea un lugar donde todos se sientan bienvenidos. Disfruten la celebración.",
+          "Modelo de una inauguración ficticia. Nombra el acto, reconoce a las personas y termina con una esperanza compartida. Antes del acto, pregunta a la organización sobre la pronunciación, la duración y la accesibilidad."
+        ]
+      },
+      "list": {
+        "en": [
+          "Locate everyone in the moment.",
+          "Recognize contributions without exaggeration.",
+          "Close with a shared value."
+        ],
+        "es": [
+          "Sitúa a todos en el momento.",
+          "Reconoce las contribuciones sin exagerar.",
+          "Cierra con un valor compartido."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/x-occasion-match/model-speech.en.svg",
+          "es": "media/learn/x-occasion-match/model-speech.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Annotated fictional model speech, organized into Name the gathering, Honor the people, Look ahead. Full speech and annotations are in the text of this card.",
+          "es": "Discurso modelo ficticio anotado, organizado en Nombra el motivo, Reconoce a las personas, Mira hacia adelante. El discurso completo y las anotaciones aparecen en el texto de esta tarjeta."
+        },
+        "credit": "Original AI-assisted vector illustration by ChatGPT for The Speaking Lab",
+        "license": "original",
+        "sourceId": "s1",
+        "ai": true
+      },
+      "id": "c03"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Same person, different occasion",
+        "es": "La misma persona, otra ocasión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Neither tone is always right. A reunion and a solemn gathering have different expectations. Consider the people, their cultural traditions and the organizer’s guidance. When unsure, ask rather than assume.",
+          "**Celebration.** “What a joy to see you here!” Warm, upbeat delivery fits a reunion.",
+          "**Solemn gathering.** “Thank you for being here together.” Calm pacing and space respect the moment."
+        ],
+        "es": [
+          "Ningún tono es siempre el correcto. Un reencuentro y un acto solemne tienen expectativas distintas. Considera a las personas, sus tradiciones culturales y las indicaciones de la organización. Si tienes dudas, pregunta en lugar de suponer.",
+          "**Celebración.** «¡Qué alegría verlos aquí!» Un tono alegre y cálido encaja en un reencuentro.",
+          "**Acto solemne.** «Gracias por estar aquí juntos». Un ritmo tranquilo y las pausas respetan el momento."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/x-occasion-match/communication-choices.en.svg",
+          "es": "media/learn/x-occasion-match/communication-choices.es.svg"
+        },
+        "present": true,
+        "kind": "comparison",
+        "alt": {
+          "en": "Same person, different occasion: Celebration — “What a joy to see you here!” Warm, upbeat delivery fits a reunion.; Solemn gathering — “Thank you for being here together.” Calm pacing and space respect the moment.",
+          "es": "La misma persona, otra ocasión: Celebración — «¡Qué alegría verlos aquí!» Un tono alegre y cálido encaja en un reencuentro.; Acto solemne — «Gracias por estar aquí juntos». Un ritmo tranquilo y las pausas respetan el momento."
+        },
+        "credit": "Original AI-assisted vector illustration by ChatGPT for The Speaking Lab",
+        "license": "original",
+        "sourceId": "s1",
+        "ai": true
+      },
+      "id": "c04"
+    },
+    {
+      "type": "example",
+      "heading": {
+        "en": "Notice what changes",
+        "es": "Observa lo que cambia"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Audience-centered",
+            "es": "Centrado en el público"
+          },
+          "text": {
+            "en": "“Thank you for coming to celebrate our volunteers.”",
+            "es": "«Gracias por venir a celebrar a nuestros voluntarios»."
+          },
+          "why": {
+            "en": "It names the occasion and the people being honored.",
+            "es": "Nombra la ocasión y a las personas homenajeadas."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Speaker-centered",
+            "es": "Centrado en el orador"
+          },
+          "text": {
+            "en": "“Before we start, let me tell you everything about my own career.”",
+            "es": "«Antes de comenzar, déjenme contarles toda mi trayectoria»."
+          },
+          "why": {
+            "en": "It redirects attention away from the purpose of the gathering.",
+            "es": "Desvía la atención del propósito del encuentro."
+          }
+        }
+      ],
+      "id": "c05"
+    },
+    {
+      "type": "check",
+      "heading": {
+        "en": "What would you choose?",
+        "es": "¿Qué elegirías?"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "decision",
+        "kind": "single",
+        "prompt": {
+          "en": "You are asked to open a five-minute volunteer recognition ceremony. What should guide your first sentence?",
+          "es": "Te piden inaugurar un acto de reconocimiento a voluntarios que dura cinco minutos. ¿Qué debería orientar tu primera frase?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "A complete history of the organization.",
+              "es": "Una historia completa de la organización."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "History can be useful, but it may take time from the recognition.",
+              "es": "La historia puede ser útil, pero podría restar tiempo al reconocimiento."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "The reason everyone is gathered and who is being recognized.",
+              "es": "El motivo de la reunión y a quiénes se reconoce."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. The event and the people determine what belongs in the opening.",
+              "es": "Sí. El acto y las personas determinan qué corresponde incluir al inicio."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "A joke that worked at a different event.",
+              "es": "Un chiste que funcionó en otro acto."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A successful joke elsewhere may not fit this group or occasion.",
+              "es": "Un chiste que funcionó en otra ocasión quizá no encaje con este público."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "A ceremonial message serves the moment. Check the event’s purpose, time and expectations before choosing what to say.",
+          "es": "Un mensaje ceremonial está al servicio del momento. Comprueba el propósito, el tiempo y las expectativas del acto antes de decidir qué decir."
+        }
+      },
+      "id": "c06"
+    },
+    {
+      "type": "practice",
+      "heading": {
+        "en": "Try your own version",
+        "es": "Prueba tu propia versión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "solo",
+      "minutes": 3,
+      "prompt": {
+        "en": "Choose a fictional team celebration or community welcome. Say a 20–30 second opening out loud. Repeat it for a more formal audience, changing two details. No recording is needed.",
+        "es": "Elige una celebración ficticia de un equipo o una bienvenida comunitaria. Di en voz alta una apertura de 20 a 30 segundos. Repítela para un público más formal, cambiando dos detalles. No necesitas grabarte."
+      },
+      "frames": {
+        "en": [
+          "We are here to ___.",
+          "Thank you to ___ for ___.",
+          "I hope we can ___."
+        ],
+        "es": [
+          "Estamos aquí para ___.",
+          "Gracias a ___ por ___.",
+          "Espero que podamos ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Practice aloud in an appropriate place.",
+          "Use fictional details if you prefer. No recording or submission is needed."
+        ],
+        "es": [
+          "Practica en voz alta en un lugar apropiado.",
+          "Usa detalles ficticios si lo prefieres. No hace falta grabar ni entregar nada."
+        ]
+      },
+      "id": "c07",
+      "image": {
+        "src": "media/learn/x-occasion-match/practice-welcome.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student addresses a small group in a room decorated for a celebration while another student arranges chairs.",
+          "es": "Una estudiante se dirige a un grupo pequeño en una sala decorada para una celebración mientras otro estudiante acomoda las sillas."
+        },
+        "caption": {
+          "en": "Adapt your opening to the occasion and the audience.",
+          "es": "Adapta tu saludo inicial a la ocasión y al público."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+        "license": "original",
+        "layout": "inline",
+        "width": 1280,
+        "height": 960
+      }
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "College: examine the choices",
+        "es": "Universidad: analiza las decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Ceremonial rhetoric (often called epideictic rhetoric) can affirm what a group values. Compare a welcome that recognizes only leaders with one that also recognizes behind-the-scenes volunteers. Which shared values does each emphasize? Who becomes visible or invisible? Adapt without claiming everyone shares the same beliefs."
+        ],
+        "es": [
+          "La retórica ceremonial (también llamada retórica epidíctica) puede afirmar los valores de un grupo. Compara una bienvenida que solo reconoce a los dirigentes con otra que también reconoce a quienes trabajan entre bastidores. ¿Qué valores compartidos destaca cada una? ¿Quién queda visible o invisible? Adapta el mensaje sin afirmar que todos comparten las mismas creencias."
+        ]
+      },
+      "path": "col",
+      "id": "c08"
+    },
+    {
+      "type": "takeaways",
+      "heading": {
+        "en": "Take this into your next event",
+        "es": "Lleva esto a tu próximo acto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Ask what the occasion needs.",
+          "Choose a tone that fits the people.",
+          "Stay focused on the shared purpose."
+        ],
+        "es": [
+          "Pregúntate qué requiere la ocasión.",
+          "Elige un tono adecuado para las personas.",
+          "Mantén el enfoque en el propósito común."
+        ]
+      },
+      "id": "c09"
+    }
+  ]
+}

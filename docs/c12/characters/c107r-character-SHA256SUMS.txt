@@ -1,0 +1,4 @@
+a1abf58d9cf4080124502691091d027a3620bce8c9e244b4d54a55c0709b548a  CHARACTER-GUIDE-DRAFT.md
+1b46274d48e6a09e110f0382baa50f77bf1628f98a0849f2fa6999b1d308f972  character-references/host-pair-option.webp
+12c8a63094fef5b7c8aebb2640e4b722fa80af5a861ace22bd1cd4543846bffa  character-references/supporting-group-option.webp
+81168dcb03dac15abfce22520fec3782f70aa6170651bca5c23073df7570243f  character-references/supporting-speaker-option.webp

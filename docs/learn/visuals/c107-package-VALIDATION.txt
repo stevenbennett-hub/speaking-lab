@@ -1,0 +1,5 @@
+C10.4 temporary extracted baseline; all 10 proposed placements tested (held row tested only for compatibility).
+Exact previous image objects matched; no diagrams overwritten.
+0 error(s), 0 warning(s) in 59 file(s).
+Core and daily narration script exports byte-for-byte unchanged.
+Full browser/regression tests on current dev not performed. Timeline remains held for instructor review.

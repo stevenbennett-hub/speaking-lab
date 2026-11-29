@@ -1,0 +1,587 @@
+{
+  "schema": 1,
+  "id": "u3-speech-openings-closings",
+  "version": "0.1.4",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C4 original bilingual draft with localized visual assets and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+      "note": "Spanish terminology (TERMINOLOGY_PROPOSAL.md, I-37): \"esquema de exposición\" for the speaking outline and \"público\" for the audience (language objective copies w06d2), with gender agreement. No English change."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-26",
+      "by": "Claude (directed by Mr. Bennett, Nov 26, 2026)",
+      "note": "C9.1 visual integration: a draft AI-assisted editorial illustration (fictional people and settings; never historical evidence) on c01 from C9.1 Unit 3 editorial artwork, with bilingual alt text and caption where it shows fictional historical material. Placed as a draft for instructor review (Mr. Bennett chose to see this style in context, Nov 26, 2026). No text, objective or check changed."
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.7 artwork package (instructor-requested)",
+      "note": "C10.7 cinematic artwork on c01, c09 (fictional people and settings; generated portraits, photographs and exhibits are not historical sources), with bilingual alt text and caption. No lesson text, objective, check, diagram or narration changed."
+    },
+    {
+      "version": "0.1.4",
+      "date": "2026-11-27",
+      "by": "ChatGPT / Claude integration",
+      "note": "C10.7R: updated draft illustrations (c07); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Introductions, Transitions and Conclusions",
+    "es": "Introducciones, transiciones y conclusiones"
+  },
+  "summary": {
+    "en": "Listeners cannot reread a live speech.",
+    "es": "El público no puede releer un discurso en vivo."
+  },
+  "essentialQuestion": {
+    "en": "How do you help listeners enter, follow and remember a speech?",
+    "es": "¿Cómo ayudas al público a iniciar, seguir y recordar un discurso?"
+  },
+  "minutes": {
+    "hs": 9,
+    "col": 12
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 3,
+    "module": "informative",
+    "topic": "speech-openings-closings",
+    "textbook": [
+      {
+        "chapter": 8
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can draft an introduction with a hook, a thesis and a preview, and plan transitions and a conclusion.",
+      "es": "Puedo escribir un borrador de introducción con un gancho, una tesis y un adelanto, y planear transiciones y una conclusión."
+    },
+    "lang": {
+      "en": "I can use signpost words such as first, next and finally to guide listeners.",
+      "es": "Puedo usar palabras señalizadoras como primero, luego y finalmente para guiar al público."
+    },
+    "college": {
+      "en": "I can evaluate a rhetorical opening and its audience effects.",
+      "es": "Puedo evaluar un inicio retórico y sus efectos en el público."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "hook",
+      "term": {
+        "en": "hook",
+        "es": "gancho inicial"
+      },
+      "def": {
+        "en": "An opening that earns attention and relates to the topic.",
+        "es": "Un inicio que capta la atención y se relaciona con el tema."
+      },
+      "pronounce": {
+        "en": "hook"
+      }
+    },
+    {
+      "id": "preview",
+      "term": {
+        "en": "preview",
+        "es": "adelanto"
+      },
+      "def": {
+        "en": "A brief guide to the main points.",
+        "es": "Una guía breve de los puntos principales."
+      },
+      "pronounce": {
+        "en": "PREE-vyoo"
+      }
+    },
+    {
+      "id": "signpost",
+      "term": {
+        "en": "signpost",
+        "es": "indicador verbal"
+      },
+      "def": {
+        "en": "A word or phrase that signals where the speech is going.",
+        "es": "Palabra o frase que indica hacia dónde va el discurso."
+      },
+      "pronounce": {
+        "en": "SYN-pohst"
+      }
+    },
+    {
+      "id": "conclusion",
+      "term": {
+        "en": "conclusion",
+        "es": "conclusión"
+      },
+      "def": {
+        "en": "The final part that brings the message to a close.",
+        "es": "La parte final que cierra el mensaje."
+      },
+      "pronounce": {
+        "en": "kun-KLOO-zhun"
+      },
+      "cognate": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 8: Introductions and Conclusions and Transitions",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/08:_Introductions_and_Conclusions_and_Transitions",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 8: Introductions and Conclusions",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/35f1f5a8-c9bc-4ee5-b5a3-1b08d361f50f",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 8,
+      "title": {
+        "en": "Introductions and Conclusions and Transitions",
+        "es": "Introductions and Conclusions and Transitions (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/08:_Introductions_and_Conclusions_and_Transitions",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 8,
+      "title": {
+        "en": "Introductions and Conclusions",
+        "es": "Introductions and Conclusions (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/35f1f5a8-c9bc-4ee5-b5a3-1b08d361f50f",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Introductions, Transitions and Conclusions",
+        "es": "Introducciones, transiciones y conclusiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Listeners cannot reread a live speech. A purposeful hook earns attention, a thesis states the central idea, and a preview names the route. Transitions connect points. A conclusion signals the end, reinforces the idea and leaves listeners with a meaningful final line."
+        ],
+        "es": [
+          "El público no puede releer un discurso en vivo. Un inicio atractivo capta la atención, una tesis expresa la idea central y un adelanto indica la ruta. Las transiciones conectan puntos. Una conclusión señala el final, refuerza la idea y deja una frase final significativa."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u3-speech-openings-closings/u3-speech-openings-closings-c01-c107-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student addresses classmates with a note card and a landscape projected behind her.",
+          "es": "Una estudiante habla ante sus compañeros con una tarjeta de notas y un paisaje proyectado detrás."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration: orient listeners with a clear opening and guide them toward a meaningful ending.",
+          "es": "Ilustración: orienta al público con un inicio claro y guíalo hacia un cierre significativo."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "hook",
+        "preview",
+        "signpost",
+        "conclusion"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "Now that we know ___, let’s examine ___."
+          ],
+          "es": [
+            "Ya sabemos ___; ahora examinemos ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "A worked opening",
+        "es": "Un inicio comentado"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "This fictional example opens with a question that belongs to the topic, explains why listeners might care, then states the central idea and previews the route. Establish credibility by explaining your research. Do not invent a shocking statistic merely to get attention."
+        ],
+        "es": [
+          "Este ejemplo ficticio comienza con una pregunta relacionada con el tema, explica por qué puede importar al público, expresa la idea central y anticipa la ruta. Establece credibilidad explicando tu investigación. No inventes una estadística impactante solo para captar la atención."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u3-speech-openings-closings/concept-1.en.svg",
+          "es": "media/learn/u3-speech-openings-closings/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Example: a fictional reading program: Hook — Where would you go if books were hard to find?; Relevance — Access to books affects how we learn.; Thesis + preview — This program expanded access: its origins, work and impact..",
+          "es": "Ejemplo: un programa de lectura ficticio: Gancho inicial — ¿Adónde irías si fuera difícil encontrar libros?; Relevancia — El acceso a libros influye en cómo aprendemos.; Tesis y adelanto — Este programa amplió el acceso: sus orígenes, obra e impacto.."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Connect and close",
+        "es": "Conecta y cierra"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A transition can briefly look back and point forward: “Now that we know how the program began, let’s examine its work.” At the end, review the central idea rather than introduce a new major point. A callback to your opening can create closure."
+        ],
+        "es": [
+          "Una transición puede mirar brevemente hacia atrás y señalar lo que sigue: «Ya sabemos cómo empezó el programa; ahora veamos su obra». Al final, repasa la idea central en vez de introducir un nuevo punto importante. Volver al inicio puede dar sentido de cierre."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u3-speech-openings-closings/concept-2.en.svg",
+          "es": "media/learn/u3-speech-openings-closings/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Example: a clear ending: Transition — From its beginnings, we move to its work.; Review — Origins, work and impact tell one story.; Final line — A book can open a door to learning..",
+          "es": "Ejemplo: un cierre claro: Transición — De sus comienzos pasamos a su obra.; Repaso — Orígenes, obra e impacto cuentan una historia.; Frase final — Un libro puede abrir una puerta al aprendizaje.."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Connected opening",
+            "es": "Inicio conectado"
+          },
+          "text": {
+            "en": "What makes a neighborhood resource accessible? Today I will explain how one program addressed that question.",
+            "es": "¿Qué hace accesible un recurso del vecindario? Hoy explicaré cómo un programa abordó esa pregunta."
+          },
+          "why": {
+            "en": "The hook prepares the topic.",
+            "es": "El gancho prepara el tema."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Unconnected opening",
+            "es": "Inicio desconectado"
+          },
+          "text": {
+            "en": "Here is a random joke before I start my biography.",
+            "es": "Aquí va un chiste al azar antes de comenzar mi biografía."
+          },
+          "why": {
+            "en": "Attention alone is not enough; connect it to the speech.",
+            "es": "La atención por sí sola no basta; conéctala al discurso."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which closing choice helps listeners remember the message?",
+          "es": "¿Qué cierre ayuda al público a recordar el mensaje?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Introduce a new major achievement without evidence.",
+              "es": "Introducir otro logro importante sin evidencia."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "New main points belong in the body.",
+              "es": "Los puntos nuevos pertenecen al desarrollo."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Repeat every sentence of the introduction.",
+              "es": "Repetir cada oración de la introducción."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Review the idea without copying the entire opening.",
+              "es": "Repasa la idea sin copiar todo el inicio."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Reinforce the thesis and return to the opening image.",
+              "es": "Reforzar la tesis y volver a la imagen inicial."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. This gives the speech a sense of completion.",
+              "es": "Sí. Esto da sentido de cierre al discurso."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Use a hook that fits the thesis. Connect points aloud.",
+          "es": "Usa un inicio que encaje con la tesis. Conecta los puntos en voz alta."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Say your opening and one transition to a partner. Ask whether the main idea and next point are clear.",
+        "es": "Di tu inicio y una transición a tu pareja de trabajo. Pregunta si la idea principal y el siguiente punto quedan claros."
+      },
+      "frames": {
+        "en": [
+          "Now that we know ___, let’s examine ___."
+        ],
+        "es": [
+          "Ya sabemos ___; ahora examinemos ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas and follow classroom expectations."
+        ],
+        "es": [
+          "Usa tus propias ideas y sigue las expectativas de la clase."
+        ]
+      },
+      "image": {
+        "src": "media/learn/u3-speech-openings-closings/u3-speech-openings-closings-c07-c107r.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student holding a note card rehearses aloud with a partner at a library table.",
+          "es": "Un estudiante con una tarjeta de notas ensaya en voz alta con una compañera en una mesa de la biblioteca."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "inline",
+        "width": 1672,
+        "height": 941,
+        "caption": {
+          "en": "Illustration: rehearse your opening and a transition with a partner, then ask whether the main idea and next point are clear.",
+          "es": "Ilustración: ensaya tu inicio y una transición con una pareja de trabajo; después pregunta si la idea principal y el siguiente punto quedan claros."
+        }
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Compare two hooks for the same speech. Evaluate relevance, credibility, emotional tone and the expectations each creates. Justify the one that best serves the evidence and audience."
+        ],
+        "es": [
+          "Compara dos inicios para el mismo discurso. Evalúa relevancia, credibilidad, tono emocional y las expectativas que crea cada uno. Justifica el que mejor sirve a la evidencia y al público."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Use a hook that fits the thesis.",
+          "Connect points aloud.",
+          "Close with the message, not new major evidence."
+        ],
+        "es": [
+          "Usa un inicio que encaje con la tesis.",
+          "Conecta los puntos en voz alta.",
+          "Cierra con el mensaje, no con nueva evidencia principal."
+        ]
+      },
+      "image": {
+        "src": "media/learn/u3-speech-openings-closings/u3-speech-openings-closings-c09-c107-meaningful-conclusion.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student holds note cards and gestures toward the audience at the front of a classroom.",
+          "es": "Una estudiante sostiene tarjetas de notas y hace un gesto hacia el público al frente del aula."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "inline",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration of addressing listeners while closing a speech.",
+          "es": "Ilustración de cómo dirigirse al público al cerrar un discurso."
+        }
+      }
+    }
+  ]
+}

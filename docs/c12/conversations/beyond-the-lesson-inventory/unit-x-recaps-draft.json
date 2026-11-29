@@ -1,0 +1,498 @@
+{
+  "schema": "speaking-lab-closing-conversations-proposal-v1",
+  "baseline": "speaking-lab-dev-2026-11-28.zip",
+  "status": "draft",
+  "scope": "Units 2–6 and optional Extended Learning; Unit 1 unchanged",
+  "episodes": [
+    {
+      "id": "x-recap-01",
+      "opening_id": "x-conversation-01",
+      "opening_title": {
+        "en": "More Than Just a Goodbye",
+        "es": "Más que una despedida"
+      },
+      "opening_source": "docs/c12/conversations/extended/extended-conversations-draft.json",
+      "opening_source_sha256": "d605f7f516ad8603d8978bc7257ef1d3d1b341bcefd5ab2472a54d91fcc95ee2",
+      "opening_transcript_sha256": {
+        "en": "5003120880d3254bc50df7b58a5a759fd52b33f332d6c37105117213662726e6",
+        "es": "3b692e666d71fda6ee4890d652d2bd27875a311d613fba916cfc9e730ea411dd"
+      },
+      "lesson": "x-occasion-match",
+      "lesson_title": {
+        "en": "Match the moment",
+        "es": "Adapta tu mensaje al momento"
+      },
+      "lesson_version": "0.1.0",
+      "unit": "x",
+      "planned_day": null,
+      "catalog_order": 48,
+      "kind": "closing",
+      "title": {
+        "en": "Same Celebration, Different Words",
+        "es": "La misma celebración, distintas palabras"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "mateo",
+        "maya",
+        "jordan",
+        "imani"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can adapt a short ceremonial message to the occasion, audience and purpose.",
+          "es": "Puedo adaptar un mensaje ceremonial breve a la ocasión, al público y al propósito."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Mateo",
+          "en": "I practiced two welcomes for our pretend gathering. One for friends and one for guests who haven't been in class.",
+          "es": "Ensayé dos bienvenidas para nuestra reunión ficticia. Una para amigos y otra para invitados que no han estado en clase."
+        },
+        {
+          "speaker": "Maya",
+          "en": "The second one explains what we're celebrating instead of assuming people know our jokes.",
+          "es": "La segunda explica qué celebramos en vez de suponer que la gente conoce nuestros chistes."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "And it still sounds like you.",
+          "es": "Y todavía suena a ti."
+        },
+        {
+          "speaker": "Imani",
+          "en": "The occasion, audience and purpose shape the message. Both can show the same gratitude.",
+          "es": "La ocasión, el público y el propósito dan forma al mensaje. Las dos pueden mostrar la misma gratitud."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "I think I'll leave the survival joke for another day.",
+          "es": "Creo que dejaré el chiste de sobrevivir para otro día."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "How would you adapt a welcome for a formal community event compared with a casual gathering of friends?",
+        "es": "¿Cómo adaptarías una bienvenida para un evento comunitario formal en comparación con una reunión informal de amigos?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 64,
+        "es": 68
+      },
+      "spoken_characters": {
+        "en": 371,
+        "es": 384
+      }
+    },
+    {
+      "id": "x-recap-02",
+      "opening_id": "x-conversation-02",
+      "opening_title": {
+        "en": "Not My Moment",
+        "es": "No es mi momento"
+      },
+      "opening_source": "docs/c12/conversations/extended/extended-conversations-draft.json",
+      "opening_source_sha256": "d605f7f516ad8603d8978bc7257ef1d3d1b341bcefd5ab2472a54d91fcc95ee2",
+      "opening_transcript_sha256": {
+        "en": "541f499a6c0f2dc01b401147561df176fb403f5609c191d8b902f036c814866f",
+        "es": "78c50550390b5f4be95c5ac9da3de544ca48347da4e4e4bd44e3cad5fc0529e2"
+      },
+      "lesson": "x-occasion-introduce",
+      "lesson_title": {
+        "en": "Introduce a speaker",
+        "es": "Presenta a un orador"
+      },
+      "lesson_version": "0.1.0",
+      "unit": "x",
+      "planned_day": null,
+      "catalog_order": 49,
+      "kind": "closing",
+      "title": {
+        "en": "The Floor Is Yours",
+        "es": "La palabra es tuya"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "mateo",
+        "imani",
+        "jordan"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can introduce a speaker with an accurate name, relevant qualification and clear handoff.",
+          "es": "Puedo presentar a un orador con su nombre correcto, una credencial pertinente y una transición clara."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Mateo",
+          "en": "I checked Imani's name pronunciation and the relevant experience she wanted me to mention. No “greatest speaker” this time.",
+          "es": "Comprobé la pronunciación del nombre de Imani y la experiencia pertinente que quería que mencionara. Esta vez nada de «la mejor oradora»."
+        },
+        {
+          "speaker": "Imani",
+          "en": "And you told the audience what the demonstration would cover.",
+          "es": "Y le dijiste al público de qué trataría la demostración."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "I ended with your name and stepped aside. It felt strange not adding another joke.",
+          "es": "Terminé con tu nombre y me hice a un lado. Se sintió raro no agregar otro chiste."
+        },
+        {
+          "speaker": "Imani",
+          "en": "That gave me a clear place to start.",
+          "es": "Eso me dio un momento claro para empezar."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "A good introduction makes the next voice easier to hear.",
+          "es": "Una buena presentación facilita escuchar la siguiente voz."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "Before introducing a guest at a work or community event, what would you verify and how would you hand over the floor?",
+        "es": "Antes de presentar a un invitado en un evento laboral o comunitario, ¿qué verificarías y cómo le cederías la palabra?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 62,
+        "es": 65
+      },
+      "spoken_characters": {
+        "en": 358,
+        "es": 373
+      }
+    },
+    {
+      "id": "x-recap-04",
+      "opening_id": "x-conversation-04",
+      "opening_title": {
+        "en": "Leave That Story Out",
+        "es": "Esa historia mejor no"
+      },
+      "opening_source": "docs/c12/conversations/extended/extended-conversations-draft.json",
+      "opening_source_sha256": "d605f7f516ad8603d8978bc7257ef1d3d1b341bcefd5ab2472a54d91fcc95ee2",
+      "opening_transcript_sha256": {
+        "en": "b7e74db0cd39c1acaca11206877cc244e2f444da13f7d980b5b9891d3a3dde5e",
+        "es": "e451e371bc97688385d18561518c83ba8c2ad5d9196f399d84df8427f6337596"
+      },
+      "lesson": "x-occasion-toast",
+      "lesson_title": {
+        "en": "Give a memorable toast",
+        "es": "Ofrece un brindis memorable"
+      },
+      "lesson_version": "0.1.0",
+      "unit": "x",
+      "planned_day": null,
+      "catalog_order": 50,
+      "kind": "closing",
+      "title": {
+        "en": "A Memory We Can Share",
+        "es": "Un recuerdo que podemos compartir"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "jordan",
+        "imani",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can deliver a short toast that honors someone through a specific memory and a shared wish.",
+          "es": "Puedo ofrecer un brindis breve que honre a alguien mediante un recuerdo específico y un buen deseo compartido."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "I practiced the toast with the rehearsal memory Imani said was okay to share. I kept it short and ended with a wish for her future.",
+          "es": "Ensayé el brindis con el recuerdo del ensayo que Imani dijo que podía compartir. Lo mantuve breve y terminé con un deseo para su futuro."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "Thanks for leaving my embarrassing moment out.",
+          "es": "Gracias por dejar fuera mi momento vergonzoso."
+        },
+        {
+          "speaker": "Imani",
+          "en": "The memory you chose meant something to me. Guests could understand it, too.",
+          "es": "El recuerdo que elegiste significaba algo para mí. Los invitados también podían entenderlo."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "And we didn't need a glass or a long speech to celebrate somebody.",
+          "es": "Y no necesitamos una copa ni un discurso largo para celebrar a alguien."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "How could you choose a kind, appropriate memory for a toast without revealing private or embarrassing details?",
+        "es": "¿Cómo podrías elegir un recuerdo amable y apropiado para un brindis sin revelar detalles privados o vergonzosos?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 59,
+        "es": 58
+      },
+      "spoken_characters": {
+        "en": 319,
+        "es": 344
+      }
+    },
+    {
+      "id": "x-recap-03",
+      "opening_id": "x-conversation-03",
+      "opening_title": {
+        "en": "Who Helped You Get Here?",
+        "es": "¿Quién te ayudó a llegar hasta aquí?"
+      },
+      "opening_source": "docs/c12/conversations/extended/extended-conversations-draft.json",
+      "opening_source_sha256": "d605f7f516ad8603d8978bc7257ef1d3d1b341bcefd5ab2472a54d91fcc95ee2",
+      "opening_transcript_sha256": {
+        "en": "59db1a631c43f2d0c00b8f90f5e8dad72d90ea4ae2882de7e4335260911fd88a",
+        "es": "7d2af705b215b9cde33df52de625d698bf3ed068378c02c89390057729d8bc8e"
+      },
+      "lesson": "x-occasion-awards",
+      "lesson_title": {
+        "en": "Present and accept an award",
+        "es": "Entrega y recibe un premio"
+      },
+      "lesson_version": "0.1.0",
+      "unit": "x",
+      "planned_day": null,
+      "catalog_order": 51,
+      "kind": "closing",
+      "title": {
+        "en": "Thank You, Really",
+        "es": "Gracias, de verdad"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "jordan",
+        "imani",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c05",
+        "c08",
+        "c09"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can distinguish an award presentation from an acceptance speech and deliver each appropriately.",
+          "es": "Puedo distinguir un discurso de entrega de premio de uno de agradecimiento y ofrecer cada uno de forma adecuada."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "For our practice award, I explained what it recognized and named one specific contribution. Then I handed it to Jordan.",
+          "es": "Para nuestro premio de práctica, expliqué qué reconocía y mencioné una contribución concreta. Luego se lo entregué a Jordan."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "I tried the acceptance again. I thanked the group and recognized the people who helped me without saying I didn't deserve it.",
+          "es": "Volví a ensayar la aceptación. Agradecí al grupo y reconocí a quienes me ayudaron sin decir que no lo merecía."
+        },
+        {
+          "speaker": "Imani",
+          "en": "Those are different jobs. The presenter explains the recognition; the recipient responds with gratitude.",
+          "es": "Son funciones distintas. Quien entrega el premio explica el reconocimiento; quien lo recibe responde con gratitud."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "And we can appreciate someone's work even when there isn't a trophy.",
+          "es": "Y podemos valorar el trabajo de alguien incluso cuando no hay un trofeo."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "If you receive recognition at work or in a club, how could you accept it graciously while acknowledging other people's support?",
+        "es": "Si recibes un reconocimiento en el trabajo o en un club, ¿cómo podrías aceptarlo con gratitud y reconocer el apoyo de otras personas?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 68,
+        "es": 68
+      },
+      "spoken_characters": {
+        "en": 416,
+        "es": 420
+      }
+    },
+    {
+      "id": "x-recap-05",
+      "opening_id": "x-conversation-05",
+      "opening_title": {
+        "en": "What We Take With Us",
+        "es": "Lo que nos llevamos"
+      },
+      "opening_source": "docs/c12/conversations/extended/extended-conversations-draft.json",
+      "opening_source_sha256": "d605f7f516ad8603d8978bc7257ef1d3d1b341bcefd5ab2472a54d91fcc95ee2",
+      "opening_transcript_sha256": {
+        "en": "7bb2cb289662be8756bae0c342de90afc594c79948d5d99df93fe32a3e773c79",
+        "es": "74023a8253ccfa67e447755dbad47056f458d503c90153e10a99e3971cea5952"
+      },
+      "lesson": "x-occasion-farewell",
+      "lesson_title": {
+        "en": "Graduation and farewell speeches",
+        "es": "Discursos de graduación y despedida"
+      },
+      "lesson_version": "0.1.0",
+      "unit": "x",
+      "planned_day": null,
+      "catalog_order": 52,
+      "kind": "closing",
+      "title": {
+        "en": "Keep Making Room",
+        "es": "Sigamos haciendo espacio"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "imani",
+        "mateo",
+        "maya",
+        "jordan"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can create a brief graduation or farewell message with a shared memory, meaning and forward-looking close.",
+          "es": "Puedo crear un mensaje breve de graduación o despedida con un recuerdo compartido, su significado y un cierre orientado al futuro."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Imani",
+          "en": "I revised my practice farewell. I kept our shared memory, explained what it meant to me and ended with a hope, not a prediction about everybody's future.",
+          "es": "Revisé mi despedida de práctica. Conservé nuestro recuerdo compartido, expliqué lo que significó para mí y terminé con una esperanza, no con una predicción sobre el futuro de todos."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "You'll graduate soon. We'll still be here next year.",
+          "es": "Pronto te graduarás. Nosotros seguiremos aquí el próximo año."
+        },
+        {
+          "speaker": "Maya",
+          "en": "And we'll have more stories to learn from.",
+          "es": "Y tendremos más historias de las que aprender."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "If someone walks into Speech feeling the way I did, I hope I remember to listen first.",
+          "es": "Si alguien entra a la clase de Oratoria sintiéndose como yo me sentía, espero recordar escuchar primero."
+        },
+        {
+          "speaker": "Imani",
+          "en": "That's something we can take with us. Thanks for listening.",
+          "es": "Eso es algo que podemos llevarnos. Gracias por escuchar."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "Imagine leaving a team, school or workplace. What shared memory, meaning and forward-looking hope could you express without assuming everyone had the same experience?",
+        "es": "Imagina que dejas un equipo, una escuela o un trabajo. ¿Qué recuerdo compartido, significado y esperanza para el futuro podrías expresar sin suponer que todos tuvieron la misma experiencia?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 71,
+        "es": 72
+      },
+      "spoken_characters": {
+        "en": 392,
+        "es": 448
+      }
+    }
+  ]
+}

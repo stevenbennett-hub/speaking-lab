@@ -1,0 +1,982 @@
+{
+  "schema": 1,
+  "lesson": "u1-ethical-communication",
+  "version": "0.1.0",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "authors": [
+    "Claude (draft for Mr. Bennett's review, G1; independent review by ChatGPT planned)"
+  ],
+  "updated": "2026-11-27",
+  "note": "Practice questions only (SkillScore). Drawn from this lesson's own cards; each question names the card to revisit. Not graded; never a formal assessment. Human Spanish review required.",
+  "objectives": [
+    {
+      "id": "o1",
+      "essential": true,
+      "from": "learn",
+      "en": "Explain plagiarism and how to paraphrase and quote honestly.",
+      "es": "Explicar el plagio y cómo parafrasear y citar con honestidad."
+    },
+    {
+      "id": "o2",
+      "essential": true,
+      "from": "learn",
+      "en": "Give credit out loud with an accurate oral citation.",
+      "es": "Dar crédito en voz alta con una cita oral precisa."
+    },
+    {
+      "id": "o3",
+      "essential": true,
+      "from": "learn",
+      "en": "Apply the class AI policy: grammar and spelling feedback by default, honest disclosure, assignment permissions.",
+      "es": "Aplicar la política de IA de la clase: retroalimentación de gramática y ortografía por defecto, divulgación honesta y permisos de cada tarea."
+    },
+    {
+      "id": "o4",
+      "essential": true,
+      "path": "col",
+      "from": "col",
+      "en": "Distinguish attribution, AI disclosure and assignment permission.",
+      "es": "Distinguir entre atribución, divulgación del uso de IA y permiso de la tarea."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "objective": "o1",
+      "tier": 1,
+      "kind": "single",
+      "prompt": {
+        "en": "What is plagiarism?",
+        "es": "¿Qué es el plagio?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Presenting another person's words or ideas as your own",
+            "es": "Presentar las palabras o ideas de otra persona como propias"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Using information from any outside source in a speech",
+            "es": "Usar información de cualquier fuente externa en un discurso"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Asking a classmate for feedback",
+            "es": "Pedirle retroalimentación a un compañero"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Practicing someone else's published speech out loud for fun",
+            "es": "Practicar en voz alta, por diversión, el discurso publicado de otra persona"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Plagiarism is presenting someone else's words or ideas as your own. Using sources with credit is not plagiarism.",
+        "es": "El plagio es presentar como propias las palabras o ideas de otra persona. Usar fuentes dando crédito no es plagio."
+      },
+      "review": "c02"
+    },
+    {
+      "id": "q02",
+      "objective": "o1",
+      "tier": 1,
+      "kind": "single",
+      "prompt": {
+        "en": "What is a paraphrase?",
+        "es": "¿Qué es una paráfrasis?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Expressing a source's idea in your own wording and structure",
+            "es": "Expresar la idea de una fuente con tus propias palabras y estructura"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Copying a source's sentence and changing a few of the words in it",
+            "es": "Copiar una oración de una fuente y cambiarle algunas palabras"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Reading a short quotation aloud with credit",
+            "es": "Leer en voz alta una cita breve con crédito"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Listing sources at the end",
+            "es": "Enumerar las fuentes al final"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "A paraphrase uses your own wording and structure, and it still needs credit.",
+        "es": "Una paráfrasis usa tus propias palabras y estructura, y aun así necesita crédito."
+      },
+      "review": "c02"
+    },
+    {
+      "id": "q03",
+      "objective": "o1",
+      "tier": 2,
+      "kind": "single",
+      "prompt": {
+        "en": "A student copies a sentence from an article and swaps three words for synonyms. What is this?",
+        "es": "Un estudiante copia una oración de un artículo y cambia tres palabras por sinónimos. ¿Qué es esto?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "An acceptable paraphrase that doesn't need any credit",
+            "es": "Una paráfrasis aceptable que no necesita crédito"
+          },
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Still too close to the source to count as their own",
+            "es": "Algo todavía demasiado parecido a la fuente para considerarse propio"
+          },
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A quotation",
+            "es": "Una cita textual"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Original writing, since some of the words are new",
+            "es": "Escritura original, porque algunas palabras son nuevas"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "The lesson says changing a few words does not make a passage your own. Paraphrasing means your own wording and structure, with credit.",
+        "es": "La lección dice que cambiar unas palabras no hace propio un fragmento. Parafrasear significa usar tus propias palabras y estructura, con crédito."
+      },
+      "review": "c03"
+    },
+    {
+      "id": "q04",
+      "objective": "o1",
+      "tier": 2,
+      "kind": "single",
+      "prompt": {
+        "en": "You want to use an author's exact words because they're powerful. What should you do?",
+        "es": "Quieres usar las palabras exactas de un autor porque son impactantes. ¿Qué debes hacer?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Identify them as a quotation and credit the source.",
+            "es": "Indicar que es una cita textual y dar crédito a la fuente."
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Use them without credit, since they're only a few words.",
+            "es": "Usarlas sin crédito, ya que son pocas palabras."
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Change one word so it no longer counts as a quotation.",
+            "es": "Cambiar una palabra para que ya no cuente como cita."
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Put the author in your references only.",
+            "es": "Poner al autor solo en tus referencias."
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Exact wording must be identified as a quotation and credited.",
+        "es": "Las palabras exactas deben señalarse como cita textual y llevar crédito."
+      },
+      "review": "c03"
+    },
+    {
+      "id": "q05",
+      "objective": "o1",
+      "tier": 3,
+      "kind": "multi",
+      "prompt": {
+        "en": "Select ALL the situations that need credit to a source.",
+        "es": "Selecciona TODAS las situaciones que necesitan dar crédito a una fuente."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Paraphrasing a statistic from a news article",
+            "es": "Parafrasear una estadística de un artículo de noticias"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Quoting a sentence from a book",
+            "es": "Citar textualmente una oración de un libro"
+          },
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Explaining an expert's idea in your own words",
+            "es": "Explicar con tus palabras la idea de un experto"
+          },
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Describing your own experience from last summer",
+            "es": "Describir tu propia experiencia del verano pasado"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Borrowed ideas and words need credit whether quoted or paraphrased. Your own experience is yours.",
+        "es": "Las ideas y palabras ajenas necesitan crédito, ya sea en cita textual o en paráfrasis. Tu propia experiencia es tuya."
+      },
+      "review": "c03"
+    },
+    {
+      "id": "q06",
+      "objective": "o2",
+      "tier": 1,
+      "kind": "single",
+      "prompt": {
+        "en": "What is an oral citation?",
+        "es": "¿Qué es una cita oral?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Telling listeners aloud where information came from",
+            "es": "Decirle al público en voz alta de dónde viene la información"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A slide at the end that lists every source used",
+            "es": "Una diapositiva final que enumera todas las fuentes usadas"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A quotation you memorize",
+            "es": "Una cita textual que memorizas"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A note to the teacher listing where ideas came from",
+            "es": "Una nota para el profesor que dice de dónde salieron las ideas"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "An oral citation tells listeners, out loud, where the information came from.",
+        "es": "Una cita oral le dice al público, en voz alta, de dónde viene la información."
+      },
+      "review": "c04"
+    },
+    {
+      "id": "q07",
+      "objective": "o2",
+      "tier": 2,
+      "kind": "single",
+      "prompt": {
+        "en": "Which oral citation is the strongest?",
+        "es": "¿Qué cita oral es la más sólida?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "“According to a 2024 county health department report, …”",
+            "es": "«Según un informe de 2024 del departamento de salud del condado, …»"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "“I read in an article somewhere that experts say…”",
+            "es": "«Leí en algún artículo que los expertos dicen que…»"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "“Some people say…”",
+            "es": "«Algunas personas dicen…»"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "“You can check the slide at the end of my speech for the source.”",
+            "es": "«Pueden revisar la diapositiva al final de mi discurso para ver la fuente»."
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "A strong oral citation names the source and, when available, the date and publication.",
+        "es": "Una buena cita oral nombra la fuente y, cuando se conocen, la fecha y la publicación."
+      },
+      "review": "c04"
+    },
+    {
+      "id": "q08",
+      "objective": "o2",
+      "tier": 2,
+      "kind": "single",
+      "prompt": {
+        "en": "You found a useful article but can't find its publication date. What should your oral citation do?",
+        "es": "Encontraste un artículo útil pero no encuentras su fecha de publicación. ¿Qué debe hacer tu cita oral?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Name the details you do have, without inventing a date.",
+            "es": "Nombrar los datos que sí tienes, sin inventar una fecha."
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Estimate a likely date so the citation looks complete.",
+            "es": "Calcular una fecha probable para que la cita se vea completa."
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Leave the source out, since the citation can't be complete.",
+            "es": "Omitir la fuente, porque la cita no puede estar completa."
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Say it is from this year.",
+            "es": "Decir que es de este año."
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "The lesson says not to invent missing details; cite what you can verify.",
+        "es": "La lección dice que no se inventan los datos que faltan; se cita lo que se puede comprobar."
+      },
+      "review": "c04"
+    },
+    {
+      "id": "q09",
+      "objective": "o2",
+      "tier": 3,
+      "kind": "single",
+      "prompt": {
+        "en": "A student puts every source on a References slide but never mentions a source while speaking. What is the problem?",
+        "es": "Un estudiante pone todas sus fuentes en una diapositiva de referencias, pero nunca menciona una fuente al hablar. ¿Cuál es el problema?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A References slide doesn't replace spoken credit.",
+            "es": "La diapositiva de referencias no reemplaza el crédito oral."
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "There's no problem, because the slide lists every source.",
+            "es": "No hay problema, porque la diapositiva enumera todas las fuentes."
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "References slides aren't allowed.",
+            "es": "Las diapositivas de referencias no están permitidas."
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Sources should only be cited in writing.",
+            "es": "Las fuentes solo se citan por escrito."
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Listeners need to hear where information comes from as they hear it.",
+        "es": "El público necesita oír de dónde viene la información en el momento en que la escucha."
+      },
+      "review": "c04"
+    },
+    {
+      "id": "q10",
+      "objective": "o2",
+      "tier": 3,
+      "kind": "single",
+      "prompt": {
+        "en": "A speaker paraphrases a scientist's finding but says it as if it were common knowledge. What should change?",
+        "es": "Un orador parafrasea un hallazgo de una científica, pero lo dice como si fuera de conocimiento general. ¿Qué debe cambiar?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Cite the scientist or study aloud.",
+            "es": "Citar en voz alta al científico o el estudio."
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Quote the finding word for word instead of paraphrasing it.",
+            "es": "Citar el hallazgo palabra por palabra en lugar de parafrasearlo."
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Remove the finding from the speech.",
+            "es": "Quitar el hallazgo del discurso."
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing, because paraphrased ideas don't need credit.",
+            "es": "Nada, porque las ideas parafraseadas no necesitan crédito."
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Paraphrased ideas still come from a source, so they need spoken credit.",
+        "es": "Las ideas parafraseadas siguen viniendo de una fuente, así que necesitan crédito oral."
+      },
+      "review": "c03"
+    },
+    {
+      "id": "q11",
+      "objective": "o3",
+      "tier": 1,
+      "kind": "single",
+      "prompt": {
+        "en": "Unless your teacher sets a different permission, what AI use is allowed in this class?",
+        "es": "Salvo que tu profesor indique otro permiso, ¿qué uso de la IA está permitido en esta clase?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Grammar and spelling feedback on your own written work",
+            "es": "Retroalimentación de gramática y ortografía sobre tu propio trabajo escrito"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Help brainstorming your topic and main points",
+            "es": "Ayuda para generar ideas sobre tu tema y tus ideas principales"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Writing your main points",
+            "es": "Escribir tus ideas principales"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Any use at all, as long as you disclose it after you finish",
+            "es": "Cualquier uso, siempre que lo divulgues al terminar"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "The class default is grammar and spelling feedback on your own written work only.",
+        "es": "La opción predeterminada de la clase es solo la retroalimentación de gramática y ortografía sobre tu propio trabajo escrito."
+      },
+      "review": "c05"
+    },
+    {
+      "id": "q12",
+      "objective": "o3",
+      "tier": 1,
+      "kind": "single",
+      "prompt": {
+        "en": "What is a disclosure?",
+        "es": "¿Qué es una divulgación?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A truthful statement about how a tool was used",
+            "es": "Una declaración verdadera sobre cómo se usó una herramienta"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A list of the sources you used in a speech",
+            "es": "Una lista de las fuentes que usaste en un discurso"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Written permission from the teacher to use AI tools",
+            "es": "Un permiso por escrito del profesor para usar herramientas de IA"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A quotation from an expert",
+            "es": "Una cita textual de un experto"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "A disclosure is a truthful statement about how a tool was used.",
+        "es": "Una divulgación es una declaración verdadera sobre cómo se usó una herramienta."
+      },
+      "review": "c02"
+    },
+    {
+      "id": "q13",
+      "objective": "o3",
+      "tier": 2,
+      "kind": "single",
+      "prompt": {
+        "en": "A student writes their own paragraph, asks AI for grammar feedback, decides which suggestions to accept and discloses it. Under the class default, this is…",
+        "es": "Un estudiante escribe su propio párrafo, le pide a la IA retroalimentación de gramática, decide qué sugerencias aceptar y lo divulga. Según la opción predeterminada de la clase, esto es…"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "permitted, because the ideas and wording stay the student's",
+            "es": "permitido, porque las ideas y las palabras siguen siendo del estudiante"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "not permitted, because AI use of any kind is forbidden in class",
+            "es": "no permitido, porque en clase está prohibido cualquier uso de la IA"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "permitted only without disclosure",
+            "es": "permitido solo si no se divulga"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "plagiarism",
+            "es": "plagio"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "This matches the lesson's “permitted feedback” example: the student retains responsibility and discloses the use.",
+        "es": "Esto coincide con el ejemplo de «retroalimentación permitida» de la lección: el estudiante conserva la responsabilidad y divulga el uso."
+      },
+      "review": "c06"
+    },
+    {
+      "id": "q14",
+      "objective": "o3",
+      "tier": 2,
+      "kind": "single",
+      "prompt": {
+        "en": "A classmate asks AI to write the opening of their speech and plans to say it's theirs. What's wrong?",
+        "es": "Un compañero le pide a la IA que escriba la introducción de su discurso y piensa decir que es suya. ¿Qué está mal?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "AI drafting isn't allowed by default, and claiming it is dishonest.",
+            "es": "Redactar con IA no está permitido por defecto, y presentarlo como propio es deshonesto."
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Nothing, as long as the opening is short.",
+            "es": "Nada, siempre que la introducción sea corta."
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It's fine as long as they edit some of the sentences first.",
+            "es": "Está bien siempre que primero editen algunas oraciones."
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It's only a problem if the teacher notices.",
+            "es": "Solo es un problema si el profesor lo nota."
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "The tool would replace the student's thinking and writing, which the class policy doesn't permit by default.",
+        "es": "La herramienta reemplazaría el pensamiento y la escritura del estudiante, algo que la política de la clase no permite por defecto."
+      },
+      "review": "c05"
+    },
+    {
+      "id": "q15",
+      "objective": "o3",
+      "tier": 3,
+      "kind": "single",
+      "prompt": {
+        "en": "Your teacher's instructions for one assignment allow AI to suggest research keywords. You're unsure whether AI may also outline your speech. What should you do?",
+        "es": "Las instrucciones de tu profesor para una tarea permiten que la IA sugiera palabras clave de búsqueda. No sabes si la IA también puede hacer el esquema de tu discurso. ¿Qué debes hacer?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Check the assignment's actual instructions or ask your teacher.",
+            "es": "Revisar las instrucciones reales de la tarea o preguntarle a tu profesor."
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Assume it's allowed, since some AI use is already permitted in class.",
+            "es": "Suponer que está permitido, ya que en clase ya se autoriza algo de IA."
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Use it for the outline and disclose that afterward.",
+            "es": "Usarla para el esquema y divulgarlo después."
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Ask a friend what they did.",
+            "es": "Preguntarle a un amigo qué hizo."
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Permission is set per assignment. When unsure, check the actual instructions; disclosure after the fact doesn't make unauthorized use acceptable.",
+        "es": "El permiso se fija para cada tarea. Si tienes dudas, revisa las instrucciones; divulgarlo después no vuelve aceptable un uso no autorizado."
+      },
+      "review": "c05"
+    },
+    {
+      "id": "q16",
+      "objective": "o3",
+      "tier": 3,
+      "kind": "single",
+      "prompt": {
+        "en": "Which situation shows a student keeping cognitive ownership of their work?",
+        "es": "¿Qué situación muestra a un estudiante que conserva la autoría intelectual de su trabajo?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Choosing which grammar fixes to accept in their own paragraph",
+            "es": "Elegir qué correcciones de gramática aceptar en su propio párrafo"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Pasting AI-written main points into an outline, then rewording them",
+            "es": "Pegar en un esquema ideas principales escritas por la IA y luego reformularlas"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Practicing aloud a speech that an AI tool generated for them",
+            "es": "Practicar en voz alta un discurso que una herramienta de IA generó"
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Letting AI choose the topic and thesis",
+            "es": "Dejar que la IA elija el tema y la tesis"
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Ownership means the ideas and wording are yours and you make the decisions.",
+        "es": "Conservar la autoría significa que las ideas y las palabras son tuyas y que tú tomas las decisiones."
+      },
+      "review": "c06"
+    },
+    {
+      "id": "q17",
+      "objective": "o4",
+      "tier": 2,
+      "kind": "single",
+      "prompt": {
+        "en": "What is the difference between a disclosure and a citation?",
+        "es": "¿Cuál es la diferencia entre una divulgación y una cita?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A disclosure explains tool use; a citation identifies a source of evidence or ideas.",
+            "es": "La divulgación explica el uso de una herramienta; la cita identifica la fuente de una evidencia o idea."
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "They're two names for the same kind of statement.",
+            "es": "Son dos nombres para el mismo tipo de declaración."
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A citation explains tool use; a disclosure names an author.",
+            "es": "La cita explica el uso de una herramienta; la divulgación nombra a un autor."
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A disclosure is only for college classes.",
+            "es": "La divulgación es solo para clases universitarias."
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "They serve different purposes, and neither makes unauthorized work acceptable.",
+        "es": "Cumplen propósitos distintos, y ninguna vuelve aceptable un trabajo no autorizado."
+      },
+      "review": "c09",
+      "path": "col"
+    },
+    {
+      "id": "q18",
+      "objective": "o4",
+      "tier": 3,
+      "kind": "single",
+      "prompt": {
+        "en": "A student uses AI to draft a section where AI drafting wasn't permitted, then adds a disclosure. Is the work now acceptable?",
+        "es": "Un estudiante usa la IA para redactar una sección cuando eso no estaba permitido, y luego agrega una divulgación. ¿Ahora el trabajo es aceptable?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "No: disclosure doesn't make unauthorized work acceptable.",
+            "es": "No: la divulgación no vuelve aceptable un trabajo no autorizado."
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Yes, because the use was disclosed.",
+            "es": "Sí, porque el uso se divulgó."
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Yes, as long as the drafted section is cited in APA style.",
+            "es": "Sí, siempre que la sección redactada se cite en estilo APA."
+          },
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Yes, if the disclosure appears clearly on the first page.",
+            "es": "Sí, si la divulgación aparece claramente en la primera página."
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Permission comes first. Disclosure and citation describe what happened; they don't authorize it.",
+        "es": "Primero va el permiso. La divulgación y la cita describen lo que ocurrió; no lo autorizan."
+      },
+      "review": "c09",
+      "path": "col"
+    },
+    {
+      "id": "q19",
+      "objective": "o4",
+      "tier": 3,
+      "kind": "multi",
+      "prompt": {
+        "en": "A college speech quotes a journal article, and AI was permitted for grammar checks. Select ALL the steps that apply.",
+        "es": "Un discurso universitario cita un artículo de revista académica, y la IA estaba permitida para revisar la gramática. Selecciona TODOS los pasos que corresponden."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Cite the article aloud and in APA where assigned.",
+            "es": "Citar el artículo en voz alta y en APA cuando se pida."
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Disclose the permitted grammar-check use.",
+            "es": "Divulgar el uso permitido para revisar la gramática."
+          },
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Follow the assignment's instructions on AI use.",
+            "es": "Seguir las instrucciones de la tarea sobre el uso de la IA."
+          },
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Cite the AI tool as the article's author.",
+            "es": "Citar la herramienta de IA como autora del artículo."
+          },
+          "correct": false
+        }
+      ],
+      "explain": {
+        "en": "Attribution, disclosure and permission are three separate responsibilities, and all three apply here.",
+        "es": "La atribución, la divulgación y el permiso son tres responsabilidades distintas, y aquí se aplican las tres."
+      },
+      "review": "c09",
+      "path": "col"
+    }
+  ]
+}

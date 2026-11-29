@@ -1,0 +1,530 @@
+{
+  "schema": 1,
+  "id": "u3-true-stories",
+  "version": "0.1.3",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C4 original bilingual draft with localized visual assets and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+      "note": "Spanish terminology (TERMINOLOGY_PROPOSAL.md, I-37): \"esquema de exposición\" for the speaking outline and \"público\" for the audience (learning objective copies w06d5), with gender agreement. No English change."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-26",
+      "by": "Claude (directed by Mr. Bennett, Nov 26, 2026)",
+      "note": "C9.1 visual integration: a draft AI-assisted editorial illustration (fictional people and settings; never historical evidence) on c01 from C9.1 Unit 3 editorial artwork, with bilingual alt text and caption where it shows fictional historical material. Placed as a draft for instructor review (Mr. Bennett chose to see this style in context, Nov 26, 2026). No text, objective or check changed."
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.7 artwork package (instructor-requested)",
+      "note": "C10.7 cinematic artwork on c01 (fictional people and settings; generated portraits, photographs and exhibits are not historical sources), with bilingual alt text and caption. No lesson text, objective, check, diagram or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "True Stories That Teach",
+    "es": "Historias verdaderas que enseñan"
+  },
+  "summary": {
+    "en": "A short true story can make a historical point concrete.",
+    "es": "Una historia breve y verdadera puede concretar un punto histórico."
+  },
+  "essentialQuestion": {
+    "en": "How can a brief story make evidence memorable?",
+    "es": "¿Cómo puede una historia breve hacer memorable la evidencia?"
+  },
+  "minutes": {
+    "hs": 7,
+    "col": 9
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 3,
+    "module": "informative",
+    "topic": "true-stories",
+    "textbook": [
+      {
+        "chapter": 12
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can add a short true story to each main point so the audience connects with my person.",
+      "es": "Puedo agregar una historia corta y real a cada punto principal para que el público conecte con mi persona."
+    },
+    "lang": {
+      "en": "I can retell an event in order using past-tense verbs.",
+      "es": "Puedo volver a contar un hecho en orden usando verbos en pasado."
+    },
+    "college": {
+      "en": "I can evaluate competing accounts of an event.",
+      "es": "Puedo evaluar relatos distintos de un hecho."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "anecdote",
+      "term": {
+        "en": "anecdote",
+        "es": "anécdota"
+      },
+      "def": {
+        "en": "A brief story about an event.",
+        "es": "Relato breve de un hecho."
+      },
+      "pronounce": {
+        "en": "AN-ik-doht"
+      },
+      "cognate": true
+    },
+    {
+      "id": "sequence",
+      "term": {
+        "en": "sequence",
+        "es": "secuencia"
+      },
+      "def": {
+        "en": "The order in which things occur.",
+        "es": "Orden en que ocurren las cosas."
+      },
+      "pronounce": {
+        "en": "SEE-kwens"
+      },
+      "cognate": true
+    },
+    {
+      "id": "attribution",
+      "term": {
+        "en": "attribution",
+        "es": "atribución"
+      },
+      "def": {
+        "en": "Naming the source of information.",
+        "es": "Identificar la fuente de información."
+      },
+      "pronounce": {
+        "en": "at-rih-BYOO-shun"
+      },
+      "cognate": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 12: Informative Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/12:_Informative_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 12: Informative Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f7799e5d-8193-4fd2-b1f5-76344844d646",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 12,
+      "title": {
+        "en": "Informative Speaking",
+        "es": "Informative Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/12:_Informative_Speaking",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 12,
+      "title": {
+        "en": "Informative Speaking",
+        "es": "Informative Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f7799e5d-8193-4fd2-b1f5-76344844d646",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "True Stories That Teach",
+        "es": "Historias verdaderas que enseñan"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A short true story can make a historical point concrete. Use an event supported by a credible source. Describe what happened, keep the sequence clear, and connect the story to your main point. Do not invent dialogue, private thoughts or dramatic details."
+        ],
+        "es": [
+          "Una historia breve y verdadera puede concretar un punto histórico. Usa un hecho respaldado por una fuente confiable. Describe qué ocurrió, mantén clara la secuencia y conecta la historia con el punto principal. No inventes diálogos, pensamientos privados ni detalles dramáticos."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u3-true-stories/u3-true-stories-c01-c107-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student gestures as she speaks to a small group of classmates.",
+          "es": "Una estudiante hace gestos mientras habla con un pequeño grupo de compañeros."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration of storytelling. A true story must be supported by a credible source.",
+          "es": "Ilustración de una narración. Una historia verdadera debe estar respaldada por una fuente confiable."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "anecdote",
+        "sequence",
+        "attribution"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "First ___ happened. Then ___. This matters because ___."
+          ],
+          "es": [
+            "Primero ocurrió ___. Luego ___. Esto importa porque ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Give the story a point",
+        "es": "Dale un propósito a la historia"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A useful story has a setting, an action and a result. It should clarify a main point, not replace it. Use past-tense verbs and sequence words. The diagram is a planning scaffold; use real events from your research for your speech."
+        ],
+        "es": [
+          "Una historia útil tiene un contexto, una acción y un resultado. Debe aclarar un punto principal, no sustituirlo. Usa verbos en pasado e indicadores de secuencia. El diagrama es una guía de planificación; usa hechos reales de tu investigación para tu discurso."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u3-true-stories/concept-1.en.svg",
+          "es": "media/learn/u3-true-stories/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Plan a short true story: Setting — Who, where, when? Verify details.; Action — What did the person do?; Meaning — What does the outcome illustrate?. Three illustrated panels follow the sequence from left to right.",
+          "es": "Planifica una historia breve y verdadera: Contexto — ¿Quién, dónde, cuándo? Verifica los datos.; Acción — ¿Qué hizo la persona?; Sentido — ¿Qué ilustra el resultado?. Tres paneles ilustrados siguen la secuencia de izquierda a derecha."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Separate evidence and imagination",
+        "es": "Separa evidencia e imaginación"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "You may paraphrase documented events and use an exact quotation with attribution if your source supports it. If details are unknown, say so or omit them. A vivid but invented sentence presented as fact damages trust. Illustrations must not be passed off as historical photographs."
+        ],
+        "es": [
+          "Puedes parafrasear hechos documentados y usar una cita textual con atribución si la fuente la respalda. Si faltan datos, dilo u omítelos. Una frase vívida inventada y presentada como hecho daña la confianza. Las ilustraciones no deben presentarse como fotografías históricas."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u3-true-stories/concept-2.en.svg",
+          "es": "media/learn/u3-true-stories/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Two ways to tell an event: Documented — Source supports the action; cite it.; Invented — Imagined dialogue or feelings stated as fact..",
+          "es": "Dos maneras de contar un hecho: Documentado — La fuente respalda la acción; cítala.; Inventado — Diálogo o sentimientos imaginados como hechos.."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Honest uncertainty",
+            "es": "Incertidumbre honesta"
+          },
+          "text": {
+            "en": "The records describe the event but do not tell us what the person said.",
+            "es": "Los registros describen el hecho, pero no indican qué dijo la persona."
+          },
+          "why": {
+            "en": "The speaker acknowledges the limits of evidence.",
+            "es": "El orador reconoce los límites de la evidencia."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Invented scene",
+            "es": "Escena inventada"
+          },
+          "text": {
+            "en": "I know exactly what the person was thinking because it makes my story better.",
+            "es": "Sé exactamente qué pensaba la persona porque mejora mi historia."
+          },
+          "why": {
+            "en": "This is speculation, not documented fact.",
+            "es": "Esto es especulación, no un hecho documentado."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "A source describes an event but gives no dialogue. What should you do?",
+          "es": "Una fuente describe un hecho sin diálogo. ¿Qué debes hacer?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Invent dialogue to make the audience interested.",
+              "es": "Inventar diálogo para interesar al público."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Do not present invented words as fact.",
+              "es": "No presentes palabras inventadas como hechos."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Drop the source and tell any story you remember.",
+              "es": "Omitir la fuente y contar cualquier historia que recuerdes."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The story must remain traceable to evidence.",
+              "es": "La historia debe seguir vinculada a evidencia."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Retell the verified event and explain its significance.",
+              "es": "Relatar el hecho verificado y explicar su importancia."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. Use what the evidence supports.",
+              "es": "Sí. Usa lo que respalda la evidencia."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Use true, traceable events. Keep the story short and relevant.",
+          "es": "Usa hechos verdaderos y verificables. Mantén el relato breve y pertinente."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Retell one verified event in three sentences to a partner. Ask what main point the story helps them understand.",
+        "es": "Relata un hecho verificado en tres oraciones a tu pareja de trabajo. Pregunta qué punto principal ayuda a comprender."
+      },
+      "frames": {
+        "en": [
+          "First ___ happened. Then ___. This matters because ___."
+        ],
+        "es": [
+          "Primero ocurrió ___. Luego ___. Esto importa porque ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas and follow classroom expectations."
+        ],
+        "es": [
+          "Usa tus propias ideas y sigue las expectativas de la clase."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Compare how two sources frame the same event. Identify differences in emphasis, evaluate their proximity to the event, and choose a retelling that acknowledges uncertainty and preserves context."
+        ],
+        "es": [
+          "Compara cómo dos fuentes enmarcan el mismo hecho. Identifica diferencias de énfasis, evalúa su cercanía al hecho y elige un relato que reconozca la incertidumbre y conserve el contexto."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Use true, traceable events.",
+          "Keep the story short and relevant.",
+          "Never invent historical dialogue."
+        ],
+        "es": [
+          "Usa hechos verdaderos y verificables.",
+          "Mantén el relato breve y pertinente.",
+          "Nunca inventes diálogos históricos."
+        ]
+      }
+    }
+  ]
+}

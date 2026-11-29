@@ -15,6 +15,15 @@ Adapted from *Exploring Public Speaking: The Open Educational Resource College P
 
 **Changes made:** Concepts were summarized and paraphrased; reorganized into learning modules, labs, speech pages, and a guided speech builder; and combined with original examples, activities, assessment items, feedback, and rubrics. No substantial passages of the textbook are reproduced. Section and page references refer to Version 4.1.
 
+## Textbook editions students read (reading destinations)
+
+The attribution above names the edition the existing content was **adapted from** (Version 4.1). The links that send students to the textbook point to the current editions for each pathway. Linking is not adaptation; these editions are named here so readers know where the readings come from:
+
+- **High School Speech:** *Exploring Public Speaking* 4e (Barton and Tucker), **LibreTexts**. <https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)>. Licensed CC BY-NC-SA 4.0.
+- **College Public Speaking:** *Exploring Public Speaking*, Version 4.2, **OpenALG Manifold** (University System of Georgia, Affordable Learning Georgia, 2023). <https://alg.manifoldapp.org/projects/exploring-public-speaking>. Licensed CC BY-NC-SA 4.0.
+
+Some section references in reading checks and practice tests still link to LibreTexts sections for both pathways, until the Manifold sections are verified.
+
 ## What this license does not cover
 
 - **The textbook's photographs.** They are copyrighted by the Dalton State College Office of Marketing and Communication and are not included in this project.

@@ -1,0 +1,75 @@
+{
+  "$comment": "Proposed revisions to lessons.json, for Mr. Bennett's review in the Lesson Manager (teacher view only; students never load this file). Nothing here is applied: the lesson editor shows each proposal beside the current text, and only a teacher who copies it into the form, saves the draft and exports the file changes the lesson. Left out of production deploys (tests/tools/learn-prod-filter.mjs). Spanish is a draft translation.",
+  "schema": 1,
+  "proposals": [
+    {
+      "id": "w01d1-orientation",
+      "key": "w01d1",
+      "status": "applied",
+      "date": "2026-11-25",
+      "from": "Mr. Bennett's L6.1 brief (English); Spanish draft by Claude",
+      "why": {
+        "en": "Makes the first class an orientation: navigating the site, classroom expectations and respectful communication, so the Respectful Classroom Communication lesson (C2.1) aligns with the day's objectives.",
+        "es": "Convierte la primera clase en una orientación: navegar por el sitio, las expectativas de la clase y la comunicación respetuosa, para que la lección Comunicación respetuosa en el aula (C2.1) coincida con los objetivos del día."
+      },
+      "fields": {
+        "learn": {
+          "en": "I can navigate The Speaking Lab, explain classroom expectations and identify how respectful communication supports a positive learning environment.",
+          "es": "Puedo navegar por el Speaking Lab, explicar las expectativas de la clase e identificar cómo la comunicación respetuosa contribuye a un ambiente de aprendizaje positivo."
+        },
+        "lang": {
+          "en": "I can introduce myself and a classmate using complete sentences and explain one way I can support a respectful classroom environment.",
+          "es": "Puedo presentarme y presentar a un compañero o compañera de clase con oraciones completas, y explicar una manera en que puedo apoyar un ambiente de clase respetuoso."
+        }
+      },
+      "successSuggestion": {
+        "note": "The two current success criteria cover finding the lesson and introductions. Nothing checks the new parts (classroom expectations, respectful communication). Optional criteria to add, for review:",
+        "en": [
+          "I explained one classroom expectation and why it helps everyone learn.",
+          "I named one way I will support a respectful classroom."
+        ],
+        "es": [
+          "Expliqué una expectativa de la clase y por qué ayuda a todos a aprender.",
+          "Nombré una manera en que apoyaré un ambiente de clase respetuoso."
+        ]
+      },
+      "affects": {
+        "objectivesRev": {
+          "current": "c8946979",
+          "proposed": "b0845800",
+          "note": "No objective-check day is written for w01d1, so no check is hidden by the change."
+        },
+        "narration": {
+          "day:w01d1:learn": {
+            "en": [
+              "60d21042",
+              "1bee8e57"
+            ],
+            "es": [
+              "cf0c5f72",
+              "b7039251"
+            ]
+          },
+          "day:w01d1:lang": {
+            "en": [
+              "d1774af4",
+              "8e0e2210"
+            ],
+            "es": [
+              "5e9693d6",
+              "effb0742"
+            ]
+          },
+          "note": "Script revisions change; no recordings exist, so nothing becomes stale."
+        },
+        "review": "Editing the English or Spanish objective sets that language's review back to draft (Lesson Manager rule).",
+        "meetings": "Shown on the week-0 \"Getting started\" class (fall) and the first week-1 class, which both use w01d1.",
+        "lessons": "u1-respectful-audience (C2.1): its learning objective then sits within the day's objectives (review issue I-09)."
+      },
+      "applied": {
+        "date": "2026-11-25",
+        "by": "Claude, authorized by Mr. Bennett (objectives and both success criteria)"
+      }
+    }
+  ]
+}

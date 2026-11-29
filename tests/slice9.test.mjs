@@ -10,8 +10,9 @@ const json = p => JSON.parse(read(p));
 const student = read("../site/js/student.js"), page = read("../site/index.html");
 const hash = (kind, code) => { let x = 0x811c9dc5; for (const b of new TextEncoder().encode(`speakup-${kind}:` + String(code).trim())) { x ^= b; x = Math.imul(x, 0x01000193) >>> 0; } return x.toString(16).padStart(8, "0"); };
 
-test("language support: three preferences, not proficiency levels; same goals; earlier choices carry over", () => {
-  assert.match(student, /const SUPPORT_LEVELS = \["guided", "supported", "independent"\];/);
+test("language support: preferences, not proficiency levels; same goals; earlier choices carry over", () => {
+  // Updated (C12 Phase D, Nov 27): four levels; the three earlier stored values keep their meaning (tests/phase-d.test.mjs).
+  assert.match(student, /const SUPPORT_LEVELS = \["guided", "supported", "growing", "independent"\];/);
   assert.match(student, /level: "speakup-support-level"/, "a new key; the old translation key is kept");
   assert.match(student, /support: "speakup-support"/);
   assert.match(student, /path\(\) === "eld" \? "guided" : "supported"/, "the learning-English pathway starts on Guided; others on Supported");

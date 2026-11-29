@@ -1,0 +1,540 @@
+{
+  "schema": 1,
+  "id": "u2-audience-analysis",
+  "version": "0.1.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C3 original bilingual draft, with localized instructional diagrams and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.6 artwork package (instructor-requested)",
+      "note": "C10.6 cinematic opening photograph on c01 (fictional people and settings; any printed or on-screen text is illustrative only), with bilingual alt text and caption. No lesson text, objective, check, journal or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Audience Analysis and Adaptation",
+    "es": "Análisis y adaptación al público"
+  },
+  "summary": {
+    "en": "A message about a community garden could sound different for beginners and experienced gardeners.",
+    "es": "Un mensaje sobre un huerto comunitario puede ser distinto para principiantes y para personas con experiencia."
+  },
+  "essentialQuestion": {
+    "en": "How does knowing your audience change a speech?",
+    "es": "¿Cómo cambia un discurso al conocer al público?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 2,
+    "module": "research",
+    "topic": "audience-analysis",
+    "textbook": [
+      {
+        "chapter": 2
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can analyze who is in my audience and explain how that changes what I say.",
+      "es": "Puedo analizar quiénes componen mi público y explicar cómo eso cambia lo que digo."
+    },
+    "lang": {
+      "en": "I can describe an audience using the words demographic and psychographic.",
+      "es": "Puedo describir al público usando las palabras demográfico y psicográfico."
+    },
+    "college": {
+      "en": "I can evaluate an audience adaptation without relying on stereotypes.",
+      "es": "Puedo evaluar una adaptación al público sin depender de estereotipos."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "demographic",
+      "term": {
+        "en": "demographic",
+        "es": "demográfico"
+      },
+      "pronounce": {
+        "en": "dem-uh-GRAF-ik"
+      },
+      "cognate": true,
+      "def": {
+        "en": "Characteristics of a population, such as age range or educational background.",
+        "es": "Características de una población, como el rango de edad o la formación educativa."
+      }
+    },
+    {
+      "id": "psychographic",
+      "term": {
+        "en": "psychographic",
+        "es": "psicográfico"
+      },
+      "pronounce": {
+        "en": "sy-koh-GRAF-ik"
+      },
+      "cognate": true,
+      "def": {
+        "en": "Characteristics related to attitudes, interests, beliefs and values.",
+        "es": "Características relacionadas con actitudes, intereses, creencias y valores."
+      }
+    },
+    {
+      "id": "adaptation",
+      "term": {
+        "en": "adaptation",
+        "es": "adaptación"
+      },
+      "pronounce": {
+        "en": "ad-ap-TAY-shun"
+      },
+      "cognate": true,
+      "def": {
+        "en": "Adjusting a message to suit listeners and the situation.",
+        "es": "Ajuste de un mensaje al público y a la situación."
+      }
+    },
+    {
+      "id": "context",
+      "term": {
+        "en": "context",
+        "es": "contexto"
+      },
+      "pronounce": {
+        "en": "KON-tekst"
+      },
+      "cognate": true,
+      "def": {
+        "en": "The circumstances in which communication takes place.",
+        "es": "Las circunstancias en las que ocurre la comunicación."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original examples and diagrams; aligned with existing pacing. No legacy text or imagery reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 2: Audience Analysis and Listening",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/02:_Audience_Analysis_and_Listening",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 2: Audience Analysis and Listening",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/927fb18f-265e-4677-8ea5-794bd68f3338",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 2,
+      "title": {
+        "en": "Audience Analysis and Listening",
+        "es": "Audience Analysis and Listening (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/02:_Audience_Analysis_and_Listening",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 2,
+      "title": {
+        "en": "Audience Analysis and Listening",
+        "es": "Audience Analysis and Listening (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/927fb18f-265e-4677-8ea5-794bd68f3338",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Audience Analysis and Adaptation",
+        "es": "Análisis y adaptación al público"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A message about a community garden could sound different for beginners and experienced gardeners. The facts stay accurate, but the examples, vocabulary and detail can change. **Audience-centered speaking** begins with finding out what people need, not guessing who they are."
+        ],
+        "es": [
+          "Un mensaje sobre un huerto comunitario puede ser distinto para principiantes y para personas con experiencia. Los datos siguen siendo precisos, pero pueden cambiar los ejemplos, el vocabulario y los detalles. La **oratoria centrada en el público** comienza por averiguar qué necesita la gente, no por hacer suposiciones."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u2-audience-analysis/u2-audience-analysis-c01-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student speaks to classmates beside raised garden beds while explaining an idea about a community garden.",
+          "es": "Una estudiante habla con sus compañeros junto a bancales elevados mientras explica una idea sobre un huerto comunitario."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration: different audiences may need different information about the same topic.",
+          "es": "Ilustración: distintos públicos pueden necesitar información diferente sobre el mismo tema."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "demographic",
+        "psychographic",
+        "adaptation",
+        "context"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "My audience ___, so I will ___."
+          ],
+          "es": [
+            "Mi público ___, así que voy a ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Three lenses",
+        "es": "Tres perspectivas"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Demographic information describes a group. Psychographic information helps you understand its perspectives. Context tells you what the occasion, time and setting permit. These are clues, not guarantees about individuals. Ask, observe or use information the audience willingly shares."
+        ],
+        "es": [
+          "La información demográfica describe a un grupo. La psicográfica ayuda a entender sus perspectivas. El contexto indica qué permite la ocasión, el tiempo y el entorno. Son pistas, no certezas sobre cada persona. Pregunta, observa o usa información que el público comparte voluntariamente."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-audience-analysis/concept-1.en.svg",
+          "es": "media/learn/u2-audience-analysis/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Audience: Demographic — What group characteristics matter?; Psychographic — What do listeners know or value?; Context — What is the situation?.",
+          "es": "Público: Demográfica — ¿Qué características importan?; Psicográfica — ¿Qué saben o valoran?; Contexto — ¿Cuál es la situación?."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Same idea, different audience",
+        "es": "Misma idea, distinto público"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Imagine explaining a seed library to someone who has never grown plants, then to a gardening club. For beginners, define unfamiliar words and show a simple example. For experienced listeners, discuss how varieties are chosen. Both explanations should remain truthful and respectful."
+        ],
+        "es": [
+          "Imagina que explicas un banco de semillas a alguien que nunca ha cultivado plantas y luego a un club de jardinería. Para principiantes, define palabras desconocidas y muestra un ejemplo sencillo. Para quienes tienen experiencia, explica cómo se eligen las variedades. Ambas explicaciones deben ser veraces y respetuosas."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-audience-analysis/concept-2.en.svg",
+          "es": "media/learn/u2-audience-analysis/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Same topic: seed library: New gardeners — Define terms; show a first step.; Garden club — Compare varieties; add detail.. A speaker shows one plant to beginners and compares three plants with experienced listeners.",
+          "es": "Mismo tema: banco de semillas: Principiantes — Define términos; muestra un primer paso.; Club de jardinería — Compara variedades; añade detalles.. Una persona muestra una planta a principiantes y compara tres plantas con un público experimentado."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Effective adaptation",
+            "es": "Adaptación eficaz"
+          },
+          "text": {
+            "en": "Ask what listeners already know before choosing examples.",
+            "es": "Pregunta qué sabe el público antes de elegir ejemplos."
+          },
+          "why": {
+            "en": "This uses evidence instead of assumptions.",
+            "es": "Esto usa información en vez de suposiciones."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Stereotyping",
+            "es": "Estereotipo"
+          },
+          "text": {
+            "en": "Assume everyone of the same age shares the same interests.",
+            "es": "Supón que todas las personas de una misma edad tienen los mismos intereses."
+          },
+          "why": {
+            "en": "A demographic category does not determine individual beliefs.",
+            "es": "Una categoría demográfica no determina las creencias individuales."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Your audience knows little about your topic. What should you do first?",
+          "es": "Tu público sabe poco de tu tema. ¿Qué conviene hacer primero?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Use technical terms to demonstrate expertise.",
+              "es": "Usar términos técnicos para demostrar experiencia."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Expertise does not require confusing listeners.",
+              "es": "La experiencia no exige confundir al público."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Define essential terms and choose a familiar example.",
+              "es": "Definir términos esenciales y elegir un ejemplo conocido."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Correct: adaptation makes accurate information accessible.",
+              "es": "Correcto: la adaptación facilita el acceso a información precisa."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Change your evidence to fit what listeners prefer.",
+              "es": "Cambiar la evidencia según las preferencias del público."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Adapt the explanation, not the evidence.",
+              "es": "Adapta la explicación, no la evidencia."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Investigate rather than assume. Adapt examples and language, not facts.",
+          "es": "Investiga en vez de suponer. Adapta ejemplos y lenguaje, no los hechos."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Explain a school club to a new student and then to someone already in the club. Tell a partner what you changed and why.",
+        "es": "Explica un club escolar a un estudiante nuevo y luego a alguien que ya pertenece al club. Dile a tu pareja de trabajo qué cambiaste y por qué."
+      },
+      "frames": {
+        "en": [
+          "My audience ___, so I will ___."
+        ],
+        "es": [
+          "Mi público ___, así que voy a ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas. Ask for clarification if needed."
+        ],
+        "es": [
+          "Usa tus propias ideas. Pide aclaraciones si las necesitas."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Treat audience analysis as a hypothesis. What evidence supports your expectation about listeners? What evidence might contradict it? Explain one adaptation that improves comprehension without reinforcing a stereotype or weakening the argument."
+        ],
+        "es": [
+          "Trata el análisis del público como una hipótesis. ¿Qué evidencia respalda tu expectativa sobre quienes escuchan? ¿Qué evidencia podría contradecirla? Explica una adaptación que mejore la comprensión sin reforzar un estereotipo ni debilitar el argumento."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Investigate rather than assume.",
+          "Adapt examples and language, not facts.",
+          "Respect individual differences."
+        ],
+        "es": [
+          "Investiga en vez de suponer.",
+          "Adapta ejemplos y lenguaje, no los hechos.",
+          "Respeta las diferencias individuales."
+        ]
+      }
+    }
+  ]
+}

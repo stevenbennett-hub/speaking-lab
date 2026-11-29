@@ -1,0 +1,538 @@
+{
+  "schema": 1,
+  "id": "u4-delivery-methods",
+  "version": "0.1.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C5 original bilingual draft with localized visual assets and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-27",
+      "by": "Claude, integrating ChatGPT's C10.8 artwork package (instructor-requested)",
+      "note": "C10.8 draft visual additions on c01 (AI-generated, fictional people and settings; materials shown are not teacher approval and timer markings are illustrative); instructional content unchanged."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-27",
+      "by": "Claude, integrating ChatGPT's C10.8R representation correction (instructor-requested)",
+      "note": "C10.8R: draft representation correction and full-resolution practice artwork (c01); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Four Methods of Delivery",
+    "es": "Cuatro métodos de exposición"
+  },
+  "summary": {
+    "en": "Speakers can read a manuscript, memorize a script, speak impromptu or deliver a rehearsed speech from a flexible outline.",
+    "es": "Los oradores pueden leer un manuscrito, memorizar un guion, improvisar o exponer un discurso ensayado a partir de un esquema flexible."
+  },
+  "essentialQuestion": {
+    "en": "Why does extemporaneous speaking fit a live demonstration?",
+    "es": "¿Por qué la exposición extemporánea se adapta a una demostración en vivo?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 4,
+    "module": "demonstration",
+    "topic": "delivery-methods",
+    "textbook": [
+      {
+        "chapter": 11
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can compare the four methods of delivery and explain why we speak extemporaneously.",
+      "es": "Puedo comparar los cuatro métodos de presentación y explicar por qué hablamos de forma extemporánea."
+    },
+    "lang": {
+      "en": "I can compare methods using more ___ than and less ___ than.",
+      "es": "Puedo comparar métodos usando más ___ que y menos ___ que."
+    },
+    "college": {
+      "en": "I can justify a delivery method for a specific context.",
+      "es": "Puedo justificar un método de exposición para un contexto específico."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "manuscript",
+      "term": {
+        "en": "manuscript",
+        "es": "manuscrito"
+      },
+      "def": {
+        "en": "A speech read from a written script.",
+        "es": "Discurso leído de un guion escrito."
+      },
+      "pronounce": {
+        "en": "MAN-yuh-skript"
+      },
+      "cognate": true
+    },
+    {
+      "id": "memorized",
+      "term": {
+        "en": "memorized",
+        "es": "memorizado"
+      },
+      "def": {
+        "en": "A speech learned word for word.",
+        "es": "Discurso aprendido palabra por palabra."
+      },
+      "pronounce": {
+        "en": "MEM-uh-ryzd"
+      },
+      "cognate": true
+    },
+    {
+      "id": "impromptu",
+      "term": {
+        "en": "impromptu",
+        "es": "improvisado"
+      },
+      "def": {
+        "en": "Speaking with little or no advance preparation.",
+        "es": "Hablar con poca o ninguna preparación previa."
+      },
+      "pronounce": {
+        "en": "im-PROMP-too"
+      }
+    },
+    {
+      "id": "extemporaneous",
+      "term": {
+        "en": "extemporaneous",
+        "es": "extemporáneo"
+      },
+      "def": {
+        "en": "Prepared speaking using flexible notes rather than a fixed script.",
+        "es": "Exposición preparada con notas flexibles en vez de un guion fijo."
+      },
+      "pronounce": {
+        "en": "ik-stem-puh-RAY-nee-us"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 11: Delivery",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 11: Delivery",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 11,
+      "title": {
+        "en": "Delivery",
+        "es": "Delivery (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 11,
+      "title": {
+        "en": "Delivery",
+        "es": "Delivery (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Four Methods of Delivery",
+        "es": "Cuatro métodos de exposición"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Speakers can read a manuscript, memorize a script, speak impromptu or deliver a rehearsed speech from a flexible outline. For a demonstration, you need enough preparation to handle real props while explaining each action. Extemporaneous speaking is prepared and practiced, not unprepared."
+        ],
+        "es": [
+          "Los oradores pueden leer un manuscrito, memorizar un guion, improvisar o exponer un discurso ensayado a partir de un esquema flexible. Para una demostración, necesitas suficiente preparación para manejar objetos mientras explicas cada acción. La exposición extemporánea se prepara y ensaya; no es hablar sin preparación."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u4-delivery-methods/u4-delivery-methods-c01-c108r.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student with long braids and a burgundy sweater speaks to seated classmates using note cards.",
+          "es": "Una estudiante con trenzas largas y un suéter burdeos habla ante sus compañeros sentados con tarjetas de notas."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941,
+        "caption": {
+          "en": "Illustration: prepared, flexible delivery using cue notes.",
+          "es": "Ilustración: exposición preparada y flexible con tarjetas de apoyo."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "manuscript",
+        "memorized",
+        "impromptu",
+        "extemporaneous"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "Using cues is more ___ than reading because ___."
+          ],
+          "es": [
+            "Usar pistas es más ___ que leer porque ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Four ways to speak",
+        "es": "Cuatro maneras de hablar"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A manuscript is useful when exact wording matters. Memorization reproduces a fixed text. Impromptu speaking responds to an unexpected situation. Extemporaneous delivery uses a planned structure and cue words, leaving room to adapt your wording. Each method can serve a purpose."
+        ],
+        "es": [
+          "Un manuscrito sirve cuando importa la redacción exacta. La memorización reproduce un texto fijo. La improvisación responde a una situación inesperada. La exposición extemporánea usa una estructura planificada y palabras clave, con libertad para adaptar las frases. Cada método puede servir para un propósito."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u4-delivery-methods/concept-1.en.svg",
+          "es": "media/learn/u4-delivery-methods/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Compare the four methods: Manuscript — Read exact words.; Memorized — Recall a fixed script.; Impromptu — Respond without advance planning.; Extemporaneous — Rehearsed structure, flexible words.. Four illustrated speakers are paired with a full page, speech bubble, question mark and short note card respectively.",
+          "es": "Compara los cuatro métodos: Manuscrito — Lee palabras exactas.; Memorizado — Recuerda un guion fijo.; Improvisado — Responde sin planificación previa.; Extemporáneo — Estructura ensayada, palabras flexibles.. Cuatro oradores ilustrados se acompañan de una página, un globo de diálogo, un signo de interrogación y una tarjeta breve, respectivamente."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Prepare, then adapt",
+        "es": "Prepara y luego adapta"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A demonstration combines spoken directions with action. Cue words such as “materials,” “fold,” and “check” can remind you where you are while your hands work. Practice the actual actions. If something takes longer than expected, pause and explain rather than racing through a memorized line."
+        ],
+        "es": [
+          "Una demostración combina instrucciones orales con acción. Palabras clave como «materiales», «doblar» y «comprobar» pueden recordarte dónde estás mientras trabajan tus manos. Practica las acciones reales. Si algo tarda más de lo previsto, haz una pausa y explica en vez de apresurar una frase memorizada."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u4-delivery-methods/concept-2.en.svg",
+          "es": "media/learn/u4-delivery-methods/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Speaking while demonstrating: Fixed script — Harder to adapt to a change.; Flexible cues — Prepared steps plus room to respond.. Two illustrated classroom scenes contrast speaker purposes or speaking notes.",
+          "es": "Hablar mientras demuestras: Guion fijo — Más difícil adaptarse a un cambio.; Pistas flexibles — Pasos preparados con margen para responder.. Dos escenas ilustradas contrastan propósitos o notas de exposición."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Extemporaneous",
+            "es": "Extemporáneo"
+          },
+          "text": {
+            "en": "A speaker rehearses folding paper and uses a card with four short cues.",
+            "es": "Un orador ensaya cómo doblar papel y usa una tarjeta con cuatro pistas breves."
+          },
+          "why": {
+            "en": "The process is prepared but the words remain flexible.",
+            "es": "El proceso está preparado, pero las palabras son flexibles."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Impromptu",
+            "es": "Improvisado"
+          },
+          "text": {
+            "en": "A listener is unexpectedly asked to explain a favorite hobby.",
+            "es": "Se pide inesperadamente a un oyente que explique su pasatiempo favorito."
+          },
+          "why": {
+            "en": "There was no advance rehearsal.",
+            "es": "No hubo ensayo previo."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which method best fits a prepared live how-to speech?",
+          "es": "¿Qué método se adapta mejor a un discurso práctico preparado en vivo?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Read a long script while handling the props.",
+              "es": "Leer un guion largo mientras manejas los objetos."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "This can split your attention.",
+              "es": "Esto puede dividir tu atención."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Arrive without rehearsing the process.",
+              "es": "Llegar sin ensayar el proceso."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The demonstration requires preparation.",
+              "es": "La demostración requiere preparación."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Rehearse the steps and speak from short cue notes.",
+              "es": "Ensayar los pasos y hablar con notas breves."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. This is extemporaneous delivery.",
+              "es": "Sí. Esta es una exposición extemporánea."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Know the four delivery methods. Prepare and rehearse before speaking.",
+          "es": "Conoce los cuatro métodos de exposición. Prepara y ensaya antes de hablar."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Explain a simple paper-folding step twice: first from a written sentence, then from a keyword. Discuss which allows you to focus on your listener.",
+        "es": "Explica un paso sencillo para doblar papel dos veces: primero con una oración escrita, luego con una palabra clave. Comenta cuál permite centrarte en quien escucha."
+      },
+      "frames": {
+        "en": [
+          "Using cues is more ___ than reading because ___."
+        ],
+        "es": [
+          "Usar pistas es más ___ que leer porque ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas and follow classroom expectations."
+        ],
+        "es": [
+          "Usa tus propias ideas y sigue las expectativas de la clase."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Analyze tradeoffs between precision and adaptability. Identify a situation where a manuscript is preferable and another where an extemporaneous approach improves interaction. Explain how you would preserve accuracy while adapting wording."
+        ],
+        "es": [
+          "Analiza el equilibrio entre precisión y adaptabilidad. Identifica una situación donde conviene un manuscrito y otra donde la exposición extemporánea mejora la interacción. Explica cómo conservarías la precisión al adaptar las palabras."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Know the four delivery methods.",
+          "Prepare and rehearse before speaking.",
+          "Use flexible cues for the live process."
+        ],
+        "es": [
+          "Conoce los cuatro métodos de exposición.",
+          "Prepara y ensaya antes de hablar.",
+          "Usa pistas flexibles para el proceso en vivo."
+        ]
+      }
+    }
+  ]
+}

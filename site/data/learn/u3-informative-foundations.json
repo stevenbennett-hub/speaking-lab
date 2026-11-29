@@ -1,0 +1,529 @@
+{
+  "schema": 1,
+  "id": "u3-informative-foundations",
+  "version": "0.1.3",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C4 original bilingual draft with localized visual assets and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-26",
+      "by": "Claude (directed by Mr. Bennett, Nov 26, 2026)",
+      "note": "C9.1 visual integration: a draft AI-assisted editorial illustration (fictional people and settings; never historical evidence) on c01 from C9.1 Unit 3 editorial artwork, with bilingual alt text and caption where it shows fictional historical material. Placed as a draft for instructor review (Mr. Bennett chose to see this style in context, Nov 26, 2026). No text, objective or check changed."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.7 artwork package (instructor-requested)",
+      "note": "C10.7 cinematic artwork on c01 (fictional people and settings; generated portraits, photographs and exhibits are not historical sources), with bilingual alt text and caption. No lesson text, objective, check, diagram or narration changed."
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-11-27",
+      "by": "ChatGPT / Claude integration",
+      "note": "C10.7R: updated draft illustrations (c01); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Informative Speaking",
+    "es": "Discurso informativo"
+  },
+  "summary": {
+    "en": "Your Heritage Month speech helps classmates understand a person’s life and impact.",
+    "es": "Tu discurso del Mes de la Herencia ayuda a tus compañeros de clase a comprender la vida y el impacto de una persona."
+  },
+  "essentialQuestion": {
+    "en": "How can you teach without campaigning for a position?",
+    "es": "¿Cómo puedes enseñar sin hacer campaña a favor de una postura?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 3,
+    "module": "informative",
+    "topic": "informative-foundations",
+    "textbook": [
+      {
+        "chapter": 12
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can explain the purpose of an informative speech and how it differs from persuasion.",
+      "es": "Puedo explicar el propósito de un discurso informativo y en qué se diferencia de la persuasión."
+    },
+    "lang": {
+      "en": "I can describe a speaker's purpose using inform, explain, describe and teach.",
+      "es": "Puedo describir el propósito de un orador usando informar, explicar, describir y enseñar."
+    },
+    "college": {
+      "en": "I can evaluate how framing shapes understanding.",
+      "es": "Puedo evaluar cómo el enfoque moldea la comprensión."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "inform",
+      "term": {
+        "en": "inform",
+        "es": "informar"
+      },
+      "def": {
+        "en": "Help people understand something.",
+        "es": "Ayudar a comprender algo."
+      },
+      "pronounce": {
+        "en": "in-FORM"
+      },
+      "cognate": true
+    },
+    {
+      "id": "persuade",
+      "term": {
+        "en": "persuade",
+        "es": "persuadir"
+      },
+      "def": {
+        "en": "Seek to influence a belief, attitude or action.",
+        "es": "Buscar influir en una creencia, actitud o acción."
+      },
+      "pronounce": {
+        "en": "per-SWAYD"
+      },
+      "cognate": true
+    },
+    {
+      "id": "explain",
+      "term": {
+        "en": "explain",
+        "es": "explicar"
+      },
+      "def": {
+        "en": "Make an idea or relationship clear.",
+        "es": "Aclarar una idea o relación."
+      },
+      "pronounce": {
+        "en": "ik-SPLAYN"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 12: Informative Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/12:_Informative_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 12: Informative Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f7799e5d-8193-4fd2-b1f5-76344844d646",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 12,
+      "title": {
+        "en": "Informative Speaking",
+        "es": "Informative Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/12:_Informative_Speaking",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 12,
+      "title": {
+        "en": "Informative Speaking",
+        "es": "Informative Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f7799e5d-8193-4fd2-b1f5-76344844d646",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Informative Speaking",
+        "es": "Discurso informativo"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Your Heritage Month speech helps classmates understand a person’s life and impact. In fall, the focus is Hispanic heritage; in spring, Black history. Informing builds understanding; persuading seeks to influence a belief or action. Both require accurate evidence. Follow the assignment for your pathway."
+        ],
+        "es": [
+          "Tu discurso del Mes de la Herencia ayuda a tus compañeros de clase a comprender la vida y el impacto de una persona. En otoño se centra en la herencia hispana; en primavera, en la historia afroamericana. Informar desarrolla la comprensión; persuadir busca influir en una creencia o acción. Ambos requieren evidencia precisa. Sigue la tarea de tu modalidad."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u3-informative-foundations/u3-informative-foundations-c01-c107r.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student with short natural curls holds a note card and addresses seated classmates in front of a blank whiteboard.",
+          "es": "Una estudiante de cabello rizado corto sostiene una tarjeta de notas y habla ante sus compañeros sentados frente a una pizarra en blanco."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941,
+        "caption": {
+          "en": "Illustration: an informative speaker helps listeners understand a topic with clear, accurate explanations.",
+          "es": "Ilustración: una oradora informativa ayuda al público a comprender un tema mediante explicaciones claras y precisas."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "inform",
+        "persuade",
+        "explain"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "My audience should understand ___ because ___."
+          ],
+          "es": [
+            "Mi público debe comprender ___ porque ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Same topic, different purpose",
+        "es": "Mismo tema, distinto propósito"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Imagine a speech about a neighborhood mural. An informative speaker explains its creation and meaning using evidence. A persuasive speaker urges the city to fund more murals. A moving informative speech can affect feelings without making advocacy its primary goal."
+        ],
+        "es": [
+          "Imagina un discurso sobre un mural del vecindario. Un orador informativo explica su creación y significado con evidencia. Un orador persuasivo pide a la ciudad que financie más murales. Un discurso informativo conmovedor puede influir en los sentimientos sin que la defensa de una postura sea su objetivo principal."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u3-informative-foundations/concept-1.en.svg",
+          "es": "media/learn/u3-informative-foundations/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "What should listeners leave with?: Inform — Understand how the mural was created.; Persuade — Support a new mural program.. Two illustrated classroom scenes contrast speaker purposes or speaking notes.",
+          "es": "¿Qué se lleva el público?: Informar — Comprender cómo se creó el mural.; Persuadir — Apoyar un nuevo programa de murales.. Dos escenas ilustradas contrastan propósitos o notas de exposición."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Build a route for listeners",
+        "es": "Traza una ruta para el público"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Begin with a clear central idea, develop the assigned main points, and close by explaining why the legacy matters. Use accurate dates, credible sources and short explanations of unfamiliar terms. Your audience should be able to retell the key idea, not simply remember a list of facts."
+        ],
+        "es": [
+          "Comienza con una idea central clara, desarrolla los puntos principales asignados y termina explicando por qué importa el legado. Usa fechas precisas, fuentes confiables y explicaciones breves de términos desconocidos. El público debe poder contar la idea clave, no solo recordar una lista de datos."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u3-informative-foundations/concept-2.en.svg",
+          "es": "media/learn/u3-informative-foundations/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "A speech that teaches: Orient — Introduce the person and focus.; Explain — Develop life, work and challenges.; Connect — Explain the legacy today..",
+          "es": "Un discurso que enseña: Orienta — Presenta a la persona y el enfoque.; Explica — Desarrolla vida, obra y desafíos.; Conecta — Explica el legado actual.."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Informative",
+            "es": "Informativo"
+          },
+          "text": {
+            "en": "I will explain how a community library expanded access to reading. (Fictional example.)",
+            "es": "Explicaré cómo una biblioteca comunitaria amplió el acceso a la lectura. (Ejemplo ficticio.)"
+          },
+          "why": {
+            "en": "The purpose is understanding.",
+            "es": "El propósito es comprender."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Persuasive",
+            "es": "Persuasivo"
+          },
+          "text": {
+            "en": "I want every listener to volunteer at the library.",
+            "es": "Quiero que cada oyente sea voluntario en la biblioteca."
+          },
+          "why": {
+            "en": "The purpose is action.",
+            "es": "El propósito es la acción."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which purpose fits this Heritage Month speech?",
+          "es": "¿Qué propósito corresponde a este discurso del Mes de la Herencia?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Convince the audience to agree with every decision the person made.",
+              "es": "Convencer al público de que apruebe cada decisión de la persona."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "That makes agreement the goal.",
+              "es": "Eso convierte el acuerdo en el objetivo."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Explain the person’s contributions with credible evidence.",
+              "es": "Explicar las contribuciones de la persona con evidencia confiable."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. The goal is informed understanding.",
+              "es": "Sí. El objetivo es comprender con información."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "List dates without explaining their significance.",
+              "es": "Enumerar fechas sin explicar su importancia."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Dates alone do not teach their meaning.",
+              "es": "Las fechas solas no enseñan su significado."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Teach an idea, not a list of facts. Distinguish understanding from advocacy.",
+          "es": "Enseña una idea, no una lista de datos. Distingue comprensión de defensa de una postura."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Tell a partner one thing your audience should understand about your person and one fact you still need to verify.",
+        "es": "Dile a tu pareja de trabajo qué debería comprender el público sobre tu persona y qué dato necesitas verificar."
+      },
+      "frames": {
+        "en": [
+          "My audience should understand ___ because ___."
+        ],
+        "es": [
+          "Mi público debe comprender ___ porque ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas and follow classroom expectations."
+        ],
+        "es": [
+          "Usa tus propias ideas y sigue las expectativas de la clase."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Informative choices still frame a topic. Compare two possible focuses for the same person. Identify what each includes and omits; justify the focus that best supports understanding without hiding relevant evidence."
+        ],
+        "es": [
+          "Las decisiones informativas también enmarcan un tema. Compara dos enfoques posibles sobre la misma persona. Identifica qué incluye y omite cada uno; justifica el enfoque que mejor apoya la comprensión sin ocultar evidencia pertinente."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Teach an idea, not a list of facts.",
+          "Distinguish understanding from advocacy.",
+          "Follow your pathway’s assignment."
+        ],
+        "es": [
+          "Enseña una idea, no una lista de datos.",
+          "Distingue comprensión de defensa de una postura.",
+          "Sigue la tarea de tu modalidad."
+        ]
+      }
+    }
+  ]
+}

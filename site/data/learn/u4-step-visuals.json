@@ -1,0 +1,541 @@
+{
+  "schema": 1,
+  "id": "u4-step-visuals",
+  "version": "0.1.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C5 original bilingual draft with localized visual assets and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text and caption. No text, objective or check changed."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-27",
+      "by": "Claude, integrating ChatGPT's C10.8R representation correction (instructor-requested)",
+      "note": "C10.8R: draft representation correction and full-resolution practice artwork (c07); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Visuals for Step-by-Step Instruction",
+    "es": "Imágenes para instrucciones paso a paso"
+  },
+  "summary": {
+    "en": "A demonstration visual should reveal something the audience may not see from their seats.",
+    "es": "Una imagen de demostración debe mostrar algo que el público quizá no vea desde sus asientos."
+  },
+  "essentialQuestion": {
+    "en": "How can a step photo help someone repeat an action?",
+    "es": "¿Cómo puede una foto de un paso ayudar a repetir una acción?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 4,
+    "module": "demonstration",
+    "topic": "step-visuals",
+    "textbook": [
+      {
+        "chapter": 9
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can build slides and step photos that make each step easy to follow.",
+      "es": "Puedo crear diapositivas y fotos de los pasos que hagan fácil seguir cada paso."
+    },
+    "lang": {
+      "en": "I can label each step with a short command phrase.",
+      "es": "Puedo nombrar cada paso con una frase corta de instrucción."
+    },
+    "college": {
+      "en": "I can evaluate the complementary roles of visual and spoken information.",
+      "es": "Puedo evaluar los papeles complementarios de la información visual y oral."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "close-up",
+      "term": {
+        "en": "close up",
+        "es": "primer plano"
+      },
+      "def": {
+        "en": "A view that shows a small detail clearly.",
+        "es": "Vista que muestra claramente un detalle pequeño."
+      },
+      "pronounce": {
+        "en": "KLOHS-up"
+      }
+    },
+    {
+      "id": "caption",
+      "term": {
+        "en": "caption",
+        "es": "pie de imagen"
+      },
+      "def": {
+        "en": "A short explanation attached to a visual.",
+        "es": "Explicación breve junto a una imagen."
+      },
+      "pronounce": {
+        "en": "KAP-shun"
+      }
+    },
+    {
+      "id": "orientation",
+      "term": {
+        "en": "orientation",
+        "es": "orientación"
+      },
+      "def": {
+        "en": "The position or direction of an object.",
+        "es": "La posición o dirección de un objeto."
+      },
+      "pronounce": {
+        "en": "or-ee-en-TAY-shun"
+      },
+      "cognate": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 9: Presentation Aids in Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/09:_Presentation_Aids_in_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 9: Presentation Aids in Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f797f761-6fe2-459c-9954-4446c5d47ad7",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 9,
+      "title": {
+        "en": "Presentation Aids in Speaking",
+        "es": "Presentation Aids in Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/09:_Presentation_Aids_in_Speaking",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 9,
+      "title": {
+        "en": "Presentation Aids in Speaking",
+        "es": "Presentation Aids in Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f797f761-6fe2-459c-9954-4446c5d47ad7",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Visuals for Step-by-Step Instruction",
+        "es": "Imágenes para instrucciones paso a paso"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A demonstration visual should reveal something the audience may not see from their seats. Use step photographs or clear diagrams that match the actual approved process. Each image should show an action or a visible result, with a short command label. Make your own images with approved classroom tools; phones are not available during school."
+        ],
+        "es": [
+          "Una imagen de demostración debe mostrar algo que el público quizá no vea desde sus asientos. Usa fotos de pasos o diagramas claros que coincidan con el proceso autorizado. Cada imagen debe mostrar una acción o resultado visible, con una instrucción breve. Crea imágenes con herramientas autorizadas del aula; los teléfonos no están disponibles durante la jornada escolar."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u4-step-visuals/scene-process-on-screen.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student demonstrates a pour-over process with an enlarged image of the equipment on the screen behind her.",
+          "es": "Una estudiante demuestra un proceso de vertido con una imagen ampliada del equipo en la pantalla detrás de ella."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941,
+        "caption": {
+          "en": "Illustration only, not permission for hot-water demonstrations. Follow your teacher's safety rules.",
+          "es": "Solo es una ilustración; no autoriza demostraciones con agua caliente. Sigue las normas de seguridad de tu profesor."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "close-up",
+        "caption",
+        "orientation"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "This close-up shows ___ so you can ___."
+          ],
+          "es": [
+            "Este primer plano muestra ___ para que puedas ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Show the change, not just the object",
+        "es": "Muestra el cambio, no solo el objeto"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "For a paper fold, show the starting orientation, the movement and the finished alignment. Use arrows or simple marks where they clarify direction. Keep the same viewpoint across steps when possible. A label such as “Fold top edge down” should match the action you perform."
+        ],
+        "es": [
+          "Para doblar papel, muestra la orientación inicial, el movimiento y la alineación final. Usa flechas o marcas sencillas cuando aclaren la dirección. Mantén el mismo punto de vista entre pasos cuando sea posible. Una etiqueta como «Dobla el borde superior hacia abajo» debe coincidir con la acción real."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u4-step-visuals/concept-1.en.svg",
+          "es": "media/learn/u4-step-visuals/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Four views of a simple fold: Start — Paper lies flat.; Move — Top edge travels down.; Press — Make the fold visible.; Result — Show aligned edges.. Four drawings show a flat sheet, the upper edge moving down, a folded sheet and aligned edges.",
+          "es": "Cuatro vistas de un doblez sencillo: Inicio — El papel está plano.; Mueve — El borde superior baja.; Presiona — Haz visible el pliegue.; Resultado — Muestra bordes alineados.. Cuatro dibujos muestran una hoja plana, el borde superior bajando, una hoja doblada y los bordes alineados."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Design for the farthest seat",
+        "es": "Diseña para el asiento más lejano"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Compare a distant view of a paper fold with a close view of the two edges. The close view reveals the detail a beginner needs. Keep text large and use high contrast. If an image is borrowed, verify and credit its source. Do not display identifiable classmates without appropriate permission."
+        ],
+        "es": [
+          "Compara una vista lejana de un doblez con una vista cercana de los dos bordes. El primer plano revela el detalle que necesita una persona principiante. Mantén el texto grande y usa alto contraste. Si la imagen es ajena, verifica y acredita la fuente. No muestres compañeros de clase identificables sin el permiso correspondiente."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u4-step-visuals/concept-2.en.svg",
+          "es": "media/learn/u4-step-visuals/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Show the important detail: Too distant — The fold is hard to see.; Close view — The aligned edges are clear.. The distant view makes the fold tiny; the close view highlights the aligned edges.",
+          "es": "Muestra el detalle importante: Demasiado lejos — El pliegue cuesta ver.; Primer plano — Los bordes alineados son claros.. La vista lejana hace diminuto el doblez; el primer plano destaca los bordes alineados."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Useful label",
+            "es": "Etiqueta útil"
+          },
+          "text": {
+            "en": "Step 2: bring top edge to bottom edge.",
+            "es": "Paso 2: lleva el borde superior al inferior."
+          },
+          "why": {
+            "en": "It tells the audience what changes.",
+            "es": "Indica qué cambia."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Unclear label",
+            "es": "Etiqueta confusa"
+          },
+          "text": {
+            "en": "Look at this thing.",
+            "es": "Mira esta cosa."
+          },
+          "why": {
+            "en": "It does not identify the action.",
+            "es": "No identifica la acción."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "What makes a photo of a demonstration step useful?",
+          "es": "¿Qué hace útil una foto de un paso?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "The background is visually busy.",
+              "es": "El fondo está recargado."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "That may hide the important detail.",
+              "es": "Eso puede ocultar el detalle importante."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "It shows a different action from the live demo.",
+              "es": "Muestra una acción distinta a la demostración en vivo."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The visual must match your actual process.",
+              "es": "La imagen debe coincidir con tu proceso real."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "The action and its result are visible, with a clear label.",
+              "es": "La acción y su resultado son visibles, con una etiqueta clara."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. It supports repeatable directions.",
+              "es": "Sí. Apoya instrucciones que se pueden repetir."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Show one action or result clearly. Keep labels brief and legible.",
+          "es": "Muestra claramente una acción o resultado. Mantén etiquetas breves y legibles."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Sketch two views of one step: what a distant listener sees and a close-up of the important action. Ask a partner which view supports the instruction.",
+        "es": "Dibuja dos vistas de un paso: lo que ve alguien desde lejos y un primer plano de la acción importante. Pregunta a tu pareja de trabajo cuál apoya la instrucción."
+      },
+      "frames": {
+        "en": [
+          "This close-up shows ___ so you can ___."
+        ],
+        "es": [
+          "Este primer plano muestra ___ para que puedas ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas and follow classroom expectations."
+        ],
+        "es": [
+          "Usa tus propias ideas y sigue las expectativas de la clase."
+        ]
+      },
+      "image": {
+        "src": "media/learn/u4-step-visuals/u4-step-visuals-c07-c108r.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "Close-up of hands pressing a fold in blue paper on a wooden desk.",
+          "es": "Primer plano de unas manos marcando un doblez en papel azul sobre un escritorio de madera."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "inline",
+        "width": 1672,
+        "height": 941,
+        "caption": {
+          "en": "Illustration: a close-up makes a detail visible; this is not a complete origami tutorial.",
+          "es": "Ilustración: un primer plano permite ver un detalle; no es un tutorial completo de origami."
+        }
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Evaluate the relationship between spoken instructions and visual information. Identify a visual that reduces the need for extra explanation, and revise an image that duplicates text without helping listeners see the process."
+        ],
+        "es": [
+          "Evalúa la relación entre instrucciones orales e información visual. Identifica una imagen que reduzca la necesidad de explicaciones adicionales y revisa una imagen que duplique texto sin ayudar a ver el proceso."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Show one action or result clearly.",
+          "Keep labels brief and legible.",
+          "Match the visual to your live process."
+        ],
+        "es": [
+          "Muestra claramente una acción o resultado.",
+          "Mantén etiquetas breves y legibles.",
+          "Haz coincidir la imagen con el proceso en vivo."
+        ]
+      }
+    }
+  ]
+}

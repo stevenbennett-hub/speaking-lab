@@ -1,0 +1,542 @@
+{
+  "schema": 1,
+  "id": "u4-concrete-directions",
+  "version": "0.1.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C5 original bilingual draft with localized visual assets and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text and caption. No text, objective or check changed."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-27",
+      "by": "Claude, integrating ChatGPT's C10.8 artwork package (instructor-requested)",
+      "note": "C10.8 draft visual additions on c07 (AI-generated, fictional people and settings; materials shown are not teacher approval and timer markings are illustrative); instructional content unchanged."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Clear Language and Signposts",
+    "es": "Lenguaje claro e indicadores verbales"
+  },
+  "summary": {
+    "en": "Effective directions use concrete actions, familiar words and precise details when they matter.",
+    "es": "Las instrucciones eficaces usan acciones concretas, palabras familiares y detalles precisos cuando importan."
+  },
+  "essentialQuestion": {
+    "en": "Can someone follow your directions without guessing?",
+    "es": "¿Puede alguien seguir tus instrucciones sin adivinar?"
+  },
+  "minutes": {
+    "hs": 7,
+    "col": 9
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 4,
+    "module": "demonstration",
+    "topic": "concrete-directions",
+    "textbook": [
+      {
+        "chapter": 10
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can make directions clear with concrete language and signposts.",
+      "es": "Puedo hacer que las instrucciones sean claras con lenguaje concreto y señalizadores."
+    },
+    "lang": {
+      "en": "I can replace vague words with exact amounts, actions and names.",
+      "es": "Puedo reemplazar palabras vagas con cantidades, acciones y nombres exactos."
+    },
+    "college": {
+      "en": "I can evaluate and revise ambiguous procedural language.",
+      "es": "Puedo evaluar y revisar lenguaje procedimental ambiguo."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "concrete",
+      "term": {
+        "en": "concrete",
+        "es": "concreto"
+      },
+      "def": {
+        "en": "Specific enough to picture or carry out.",
+        "es": "Lo bastante específico para imaginarlo o realizarlo."
+      },
+      "pronounce": {
+        "en": "KON-kreet"
+      },
+      "cognate": true
+    },
+    {
+      "id": "sequence",
+      "term": {
+        "en": "sequence",
+        "es": "secuencia"
+      },
+      "def": {
+        "en": "A meaningful order of actions.",
+        "es": "Orden significativo de acciones."
+      },
+      "pronounce": {
+        "en": "SEE-kwens"
+      },
+      "cognate": true
+    },
+    {
+      "id": "command",
+      "term": {
+        "en": "command",
+        "es": "instrucción imperativa"
+      },
+      "def": {
+        "en": "A direction that tells someone what to do.",
+        "es": "Indicación que dice qué hacer."
+      },
+      "pronounce": {
+        "en": "kuh-MAND"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 10: Language",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/10:_Language",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 10: Language",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/d4f15931-4da1-4a61-82ad-ecbd4ce97b21",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 10,
+      "title": {
+        "en": "Language",
+        "es": "Language (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/10:_Language",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 10,
+      "title": {
+        "en": "Language",
+        "es": "Language (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/d4f15931-4da1-4a61-82ad-ecbd4ce97b21",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Clear Language and Signposts",
+        "es": "Lenguaje claro e indicadores verbales"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Effective directions use concrete actions, familiar words and precise details when they matter. Instead of “put it there,” name the object and location. Use sequence words such as first, next and finally to keep listeners oriented. Do not add measurements that the process does not need."
+        ],
+        "es": [
+          "Las instrucciones eficaces usan acciones concretas, palabras familiares y detalles precisos cuando importan. En vez de «ponlo ahí», nombra el objeto y el lugar. Usa indicadores de secuencia como primero, luego y por último para orientar al público. No añadas medidas innecesarias."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u4-concrete-directions/scene-measuring-and-mixing.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student pours liquid from a measuring cup into a mixing bowl while explaining the process.",
+          "es": "Una estudiante vierte líquido de una taza medidora en un tazón mientras explica el proceso."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941,
+        "caption": {
+          "en": "Illustration only. Food demonstrations need Mr. Bennett's approval and allergy and hygiene precautions.",
+          "es": "Solo es una ilustración. Las demostraciones con alimentos necesitan la aprobación del Sr. Bennett y precauciones de alergias e higiene."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "concrete",
+        "sequence",
+        "command"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "First, place ___ next to ___."
+          ],
+          "es": [
+            "Primero, coloca ___ junto a ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Name the action and target",
+        "es": "Nombra la acción y el objetivo"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Compare “fold it over there” with “fold the top edge of the paper down until it meets the bottom edge.” The second direction identifies an object, action and visible endpoint. Test your wording by imagining someone who cannot see what you are thinking."
+        ],
+        "es": [
+          "Compara «dóblalo por ahí» con «dobla el borde superior del papel hacia abajo hasta que toque el borde inferior». La segunda instrucción identifica objeto, acción y punto final visible. Comprueba las palabras imaginando a alguien que no puede ver lo que estás pensando."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u4-concrete-directions/concept-1.en.svg",
+          "es": "media/learn/u4-concrete-directions/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Same paper, different directions: Vague — Fold it over there.; Concrete — Bring the top edge to the bottom edge.. The left paper has no clear movement direction; on the right an arrow shows the top edge moving down.",
+          "es": "Mismo papel, distintas instrucciones: Imprecisa — Dóblalo por ahí.; Concreta — Lleva el borde superior al inferior.. El papel de la izquierda no indica dirección de movimiento; a la derecha una flecha muestra el borde superior bajando."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Say the next step before showing it",
+        "es": "Anuncia el paso antes de mostrarlo"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Signal the order and then demonstrate one action at a time. When a check matters, say what a completed step should look like. Define unfamiliar terms using ordinary language and show the meaning. Avoid language that assumes everyone has the same experience."
+        ],
+        "es": [
+          "Señala el orden y demuestra una acción a la vez. Cuando sea importante comprobar algo, explica cómo debe quedar el paso. Define términos desconocidos con lenguaje cotidiano y muestra su significado. Evita lenguaje que suponga que todos tienen la misma experiencia."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u4-concrete-directions/concept-2.en.svg",
+          "es": "media/learn/u4-concrete-directions/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Guide the listener through an action: First — Place the paper flat.; Next — Bring the top edge down.; Check — The edges should meet..",
+          "es": "Guía al público en una acción: Primero — Coloca el papel sobre una superficie plana.; Luego — Baja el borde superior.; Comprueba — Los bordes deben coincidir.."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Precise",
+            "es": "Precisa"
+          },
+          "text": {
+            "en": "Place the ruler along the left edge of the paper.",
+            "es": "Coloca la regla junto al borde izquierdo del papel."
+          },
+          "why": {
+            "en": "It names an object and a location.",
+            "es": "Nombra un objeto y un lugar."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Vague",
+            "es": "Imprecisa"
+          },
+          "text": {
+            "en": "Put the thing by that other thing.",
+            "es": "Pon eso junto a lo otro."
+          },
+          "why": {
+            "en": "Listeners must guess what you mean.",
+            "es": "El público debe adivinar qué quieres decir."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which direction is easiest for a beginner to follow?",
+          "es": "¿Qué instrucción es más fácil de seguir para principiantes?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Place the paper flat with the short edge facing you.",
+              "es": "Coloca el papel plano con el borde corto hacia ti."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. The object and position are clear.",
+              "es": "Sí. El objeto y la posición son claros."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Set it up the normal way.",
+              "es": "Prepáralo de la manera normal."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "“Normal” assumes prior knowledge.",
+              "es": "«Normal» supone conocimientos previos."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Make it look good.",
+              "es": "Haz que quede bien."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "This does not describe an action.",
+              "es": "Esto no describe una acción."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Name specific actions and objects. Use clear sequence words.",
+          "es": "Nombra acciones y objetos específicos. Usa indicadores claros de secuencia."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Tell a partner how to arrange three pencils or paper strips. Ask them to repeat the directions. Replace one vague word with a concrete action or location.",
+        "es": "Dile a tu pareja de trabajo cómo colocar tres lápices o tiras de papel. Pídele que repita las instrucciones. Sustituye una palabra imprecisa por una acción o ubicación concreta."
+      },
+      "frames": {
+        "en": [
+          "First, place ___ next to ___."
+        ],
+        "es": [
+          "Primero, coloca ___ junto a ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas and follow classroom expectations."
+        ],
+        "es": [
+          "Usa tus propias ideas y sigue las expectativas de la clase."
+        ]
+      },
+      "image": {
+        "src": "media/learn/u4-concrete-directions/u4-concrete-directions-c07-c108.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "Two students discuss the positions of three pencils arranged on a desk.",
+          "es": "Dos estudiantes comentan las posiciones de tres lápices colocados sobre un escritorio."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "inline",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration: practice naming objects, positions and actions precisely.",
+          "es": "Ilustración: practica cómo nombrar objetos, posiciones y acciones con precisión."
+        }
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Evaluate instructional language for ambiguity and audience knowledge. Explain how too much technical detail can obscure a step while too little creates uncertainty. Revise one instruction using a visible completion criterion."
+        ],
+        "es": [
+          "Evalúa el lenguaje instructivo según ambigüedad y conocimientos del público. Explica cómo demasiados detalles técnicos pueden ocultar un paso y muy pocos crear incertidumbre. Revisa una instrucción usando un criterio visible de finalización."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Name specific actions and objects.",
+          "Use clear sequence words.",
+          "Describe what success looks like."
+        ],
+        "es": [
+          "Nombra acciones y objetos específicos.",
+          "Usa indicadores claros de secuencia.",
+          "Describe cómo se ve un paso bien realizado."
+        ]
+      }
+    }
+  ]
+}

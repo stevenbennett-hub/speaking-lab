@@ -1,0 +1,10 @@
+.env
+.env.*
+profile.local.json
+work/
+private-work/
+*.sqlite*
+*.mp3
+__pycache__/
+estimate-*/
+*-plan/

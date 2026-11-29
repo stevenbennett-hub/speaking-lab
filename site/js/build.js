@@ -18,7 +18,15 @@
   var PREFIX = "slpreview:";
   function previewPlace(loc) {
     if (!loc) return false;
-    return /^\/speaking-lab-preview(\/|$)/.test(loc.pathname || "") || loc.hostname === "localhost" || loc.hostname === "127.0.0.1";
+    if (/^\/speaking-lab(\/|$)/.test(loc.pathname || "") && loc.hostname !== "localhost" && loc.hostname !== "127.0.0.1") return false; // the live site, never
+    return /^\/speaking-lab-preview(\/|$)/.test(loc.pathname || "") || loc.hostname === "localhost" || loc.hostname === "127.0.0.1" || reviewBuild();
+  }
+  /** C10.4: an instructor review build (tests/tools/review-build.mjs, a private copy for Mr. Bennett, never deployed) marks
+      its own index.html with <html data-sl-review="1"> and adds data/preview.json. The repository's index.html never has
+      the mark (tested), and the production filter refuses an artifact that has it, so production cannot become a preview. */
+  function reviewBuild() {
+    var d = root.document && root.document.documentElement;
+    return !!(d && d.getAttribute && d.getAttribute("data-sl-review") === "1");
   }
   function decide(loc, file) {
     return !!(previewPlace(loc) && file && typeof file === "object" && file.channel === "preview");
@@ -41,15 +49,36 @@
   var AD_LIVE = "https://stevenbennett-hub.github.io/ad-detective/", AD_PREVIEW = "https://stevenbennett-hub.github.io/ad-detective-preview/";
   /** Preview only: the Ad Detective address → its preview address (anything else unchanged). */
   function adHref(href) { return typeof href === "string" && href.indexOf(AD_LIVE) === 0 ? AD_PREVIEW + href.slice(AD_LIVE.length) : href; }
-  var B = { PREFIX: PREFIX, previewPlace: previewPlace, decide: decide, namespaceStorage: namespaceStorage, adHref: adHref, AD_LIVE: AD_LIVE, AD_PREVIEW: AD_PREVIEW, preview: false };
-  B.activate = function () {
+  /** Nov 28 (D4): which build is this preview? The preview workflow writes data/preview.json build = { tag, commit, date }
+      from the version-pinned release tag. Only safe short values are shown; anything else is ignored. */
+  function buildInfo(file) {
+    var b = file && typeof file === "object" ? file.build : null; if (!b || typeof b !== "object") return null;
+    var tag = /^[A-Za-z0-9._-]{1,60}$/.test(b.tag || "") ? b.tag : null, commit = /^[0-9a-f]{7,40}$/.test(b.commit || "") ? b.commit.slice(0, 7) : null;
+    var date = /^\d{4}-\d{2}-\d{2}$/.test(b.date || "") ? b.date : null;
+    return tag || commit ? { tag: tag, commit: commit, date: date } : null;
+  }
+  /** Nov 28 (D4): Canvas safeguard. In the preview, a link to Canvas (any *.instructure.com address or a canvas.* host) is
+      never followed, so testing can't open or submit a real graded assignment. Production is unchanged. */
+  var CANVAS = /^https?:\/\/([a-z0-9-]+\.)*(instructure\.com|canvas\.[a-z0-9.-]+)(:\d+)?(\/|$)/i;
+  function isCanvas(href) { return typeof href === "string" && CANVAS.test(href); }
+  var B = { PREFIX: PREFIX, previewPlace: previewPlace, decide: decide, namespaceStorage: namespaceStorage, adHref: adHref, AD_LIVE: AD_LIVE, AD_PREVIEW: AD_PREVIEW, buildInfo: buildInfo, isCanvas: isCanvas, preview: false, build: null };
+  B.activate = function (file) {
     try { namespaceStorage(root.localStorage, root.Storage && root.Storage.prototype); } catch (e) {}
-    B.preview = true;
+    B.preview = true; B.build = buildInfo(file);
     if (root.document) {
       root.document.documentElement.setAttribute("data-build", "preview");
       // Rewrite an Ad Detective link just before it is followed (click, middle-click, keyboard or "open in new tab").
       ["click", "auxclick", "contextmenu"].forEach(function (ev) {
         root.document.addEventListener(ev, function (e) { var a = e.target && e.target.closest && e.target.closest("a[href]"); if (a && adHref(a.href) !== a.href) a.href = adHref(a.href); }, true);
+      });
+      // Canvas safeguard: stop the link and say why (in the preview bar's live region; never a dialog).
+      ["click", "auxclick"].forEach(function (ev) {
+        root.document.addEventListener(ev, function (e) {
+          var a = e.target && e.target.closest && e.target.closest("a[href]"); if (!a || !isCanvas(a.href)) return;
+          e.preventDefault(); e.stopPropagation();
+          var m = root.document.getElementById("slPreviewMsg");
+          if (m) m.textContent = "Canvas links are turned off in the preview, so testing never opens a real graded assignment.";
+        }, true);
       });
     }
   };

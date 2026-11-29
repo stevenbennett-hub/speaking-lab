@@ -1,0 +1,572 @@
+{
+  "schema": 1,
+  "id": "x-occasion-introduce",
+  "version": "0.1.1",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C8 optional enrichment draft; original bilingual instruction, editorial scenario art and worked speech models. No planned-day placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-28",
+      "by": "ChatGPT",
+      "note": "Add approved fictional practice illustration to c07; preserve all existing instruction and visuals."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "visual design",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Introduce a speaker",
+    "es": "Presenta a un orador"
+  },
+  "summary": {
+    "en": "Build interest and credibility, then give the stage to the person you introduce.",
+    "es": "Despierta el interés, establece la credibilidad y cede el escenario a la persona que presentas."
+  },
+  "essentialQuestion": {
+    "en": "How do I help the audience listen before the main speaker begins?",
+    "es": "¿Cómo ayudo al público a escuchar antes de que comience el orador principal?"
+  },
+  "minutes": {
+    "hs": 12,
+    "col": 15
+  },
+  "path": "all",
+  "alignment": {
+    "area": "special-occasion",
+    "module": "extended-learning",
+    "topic": "introduce",
+    "textbook": [
+      {
+        "chapter": 15
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can introduce a speaker with an accurate name, relevant qualification and clear handoff.",
+      "es": "Puedo presentar a un orador con su nombre correcto, una credencial pertinente y una transición clara."
+    },
+    "lang": {
+      "en": "I can use concise linking phrases to connect a speaker’s experience to the topic.",
+      "es": "Puedo usar frases de enlace concisas para relacionar la experiencia de un orador con el tema."
+    },
+    "college": {
+      "en": "I can construct an ethical introduction that establishes relevant ethos without exaggerating credentials.",
+      "es": "Puedo elaborar una presentación ética que establezca el ethos pertinente sin exagerar las credenciales."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "credibility",
+      "term": {
+        "en": "credibility",
+        "es": "credibilidad"
+      },
+      "def": {
+        "en": "Reasons listeners can trust a speaker on this topic.",
+        "es": "Razones por las que el público puede confiar en un orador sobre este tema."
+      },
+      "cognate": true
+    },
+    {
+      "id": "qualification",
+      "term": {
+        "en": "qualification",
+        "es": "credencial"
+      },
+      "def": {
+        "en": "Relevant experience, training or achievement.",
+        "es": "Experiencia, formación o logro pertinente."
+      },
+      "cognate": false
+    },
+    {
+      "id": "handoff",
+      "term": {
+        "en": "handoff",
+        "es": "cesión de la palabra"
+      },
+      "def": {
+        "en": "A clear signal that the next speaker now has the floor.",
+        "es": "Una señal clara de que la siguiente persona tiene la palabra."
+      },
+      "cognate": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original bilingual lessons, fictional models, vector artwork and practice scenarios for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original instructional synthesis and vector artwork. All people and examples are fictional; no photograph, legacy slide, third-party illustration or copied textbook passage used."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 15: Special Occasion Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/15:_Special_Occasion_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment using current site textbook registry; no reproduced passage. Section-specific alignment and live links not independently verified in this handoff."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 15: Special Occasion Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/33e60bc4-09f0-4419-8e99-9c76b1bc959b",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment using current site textbook registry; no reproduced passage. Section-specific alignment and live links not independently verified in this handoff."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 15,
+      "title": {
+        "en": "Special Occasion Speaking",
+        "es": "Special Occasion Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/15:_Special_Occasion_Speaking",
+      "why": {
+        "en": "Explore ceremonial speaking in the related chapter. This is optional.",
+        "es": "Explora los discursos ceremoniales en el capítulo relacionado. Es opcional."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 15,
+      "title": {
+        "en": "Special Occasion Speaking",
+        "es": "Special Occasion Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/33e60bc4-09f0-4419-8e99-9c76b1bc959b",
+      "why": {
+        "en": "Explore ceremonial speaking in the related chapter. This is optional.",
+        "es": "Explora los discursos ceremoniales en el capítulo relacionado. Es opcional."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "type": "intro",
+      "heading": {
+        "en": "Make the stage welcoming",
+        "es": "Prepara una bienvenida al escenario"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "An introduction opens the door for someone else. Your job is to help listeners understand why the topic matters and why this guest is worth hearing. Confirm the guest’s preferred name, pronunciation, title and relevant experience. Do not invent credentials or turn the introduction into a speech about yourself.",
+          "A student host introduces a guest who repairs bicycles at a community workshop. The audience wants to learn basic maintenance. The host confirms the guest’s name and relevant experience, explains the connection to the topic, and then steps aside."
+        ],
+        "es": [
+          "Una presentación abre la puerta a otra persona. Tu tarea es ayudar al público a entender por qué importa el tema y por qué merece la pena escuchar al invitado. Confirma su nombre preferido, su pronunciación, su cargo y su experiencia pertinente. No inventes credenciales ni conviertas la presentación en un discurso sobre ti.",
+          "Un estudiante anfitrión presenta a una invitada que repara bicicletas en un taller comunitario. El público quiere aprender mantenimiento básico. El anfitrión confirma el nombre y la experiencia pertinente de la invitada, explica la relación con el tema y luego se aparta."
+        ]
+      },
+      "image": {
+        "src": "media/learn/x-occasion-introduce/occasion-scene.svg",
+        "present": true,
+        "kind": "illustration",
+        "alt": {
+          "en": "Fictional workshop stage: a young host at a lectern gestures toward a guest waiting beside a bicycle, with an attentive audience in front.",
+          "es": "Escenario ficticio de un taller: un joven anfitrión junto a un atril señala a una invitada que espera al lado de una bicicleta, frente a un público atento."
+        },
+        "credit": "Original AI-assisted vector illustration by ChatGPT for The Speaking Lab",
+        "license": "original",
+        "sourceId": "s1",
+        "ai": true,
+        "caption": {
+          "en": "Original illustration · Fictional practice scenario",
+          "es": "Ilustración original · Situación ficticia de práctica"
+        }
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "id": "c01"
+    },
+    {
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words to use",
+        "es": "Palabras para usar"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "credibility",
+        "qualification",
+        "handoff"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "Today we will learn about ___.",
+            "Our guest has experience in ___.",
+            "Please welcome ___."
+          ],
+          "es": [
+            "Hoy aprenderemos sobre ___.",
+            "Nuestra persona invitada tiene experiencia en ___.",
+            "Demos la bienvenida a ___."
+          ]
+        },
+        "tip": {
+          "en": "Read the example aloud before trying your own words.",
+          "es": "Lee el ejemplo en voz alta antes de probar tus propias palabras."
+        }
+      },
+      "id": "c02"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "A complete introduction",
+        "es": "Una presentación completa"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "**Connect to the topic.** Have you ever wondered how to keep your bike running smoothly?",
+          "**Relevant credibility.** Our guest, Alex Rivera, teaches basic repairs at a community bicycle workshop.",
+          "**Name and handoff.** Today Alex will show us how to check our brakes safely. Please welcome Alex Rivera.",
+          "This fictional example assumes the speaker approved the details. Look toward the guest, step away from the microphone and let the audience respond. Avoid commenting on appearance or making unverified claims."
+        ],
+        "es": [
+          "**Conecta con el tema.** ¿Alguna vez se han preguntado cómo mantener su bicicleta en buen estado?",
+          "**Credibilidad pertinente.** Nuestra invitada, Alex Rivera, enseña reparaciones básicas en un taller comunitario de bicicletas.",
+          "**Nombre y cesión.** Hoy Alex nos enseñará a revisar los frenos de forma segura. Demos la bienvenida a Alex Rivera.",
+          "Este ejemplo ficticio supone que la oradora aprobó los datos. Mira hacia la invitada, aléjate del micrófono y deja que el público responda. Evita comentarios sobre su apariencia o afirmaciones sin verificar."
+        ]
+      },
+      "list": {
+        "en": [
+          "Give listeners a reason to care.",
+          "Use confirmed, topic-related facts.",
+          "Invite attention to the main speaker."
+        ],
+        "es": [
+          "Da al público una razón para escuchar.",
+          "Usa datos confirmados y relacionados con el tema.",
+          "Dirige la atención a la oradora principal."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/x-occasion-introduce/model-speech.en.svg",
+          "es": "media/learn/x-occasion-introduce/model-speech.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Annotated fictional model speech, organized into Connect to the topic, Relevant credibility, Name and handoff. Full speech and annotations are in the text of this card.",
+          "es": "Discurso modelo ficticio anotado, organizado en Conecta con el tema, Credibilidad pertinente, Nombre y cesión. El discurso completo y las anotaciones aparecen en el texto de esta tarjeta."
+        },
+        "credit": "Original AI-assisted vector illustration by ChatGPT for The Speaking Lab",
+        "license": "original",
+        "sourceId": "s1",
+        "ai": true
+      },
+      "id": "c03"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Build credibility, not hype",
+        "es": "Construye credibilidad, no exageración"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Credibility comes from accurate, relevant information, not superlatives. If the guest is a beginner sharing an experience, introduce that honestly. Keep the spotlight on what the audience will learn.",
+          "**Specific and relevant.** “Alex teaches bike repairs at our local workshop.” Connects a confirmed role to the topic.",
+          "**Unverified praise.** “Alex is definitely the best mechanic in the world.” Sounds impressive but offers no reliable basis."
+        ],
+        "es": [
+          "La credibilidad surge de información precisa y pertinente, no de superlativos. Si la invitada es principiante y comparte una experiencia, preséntala con honestidad. Centra la atención en lo que aprenderá el público.",
+          "**Específico y pertinente.** «Alex enseña a reparar bicicletas en nuestro taller local». Relaciona un cargo confirmado con el tema.",
+          "**Elogio sin verificar.** «Sin duda, Alex es la mejor mecánica del mundo». Suena impresionante, pero no ofrece una base confiable."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/x-occasion-introduce/communication-choices.en.svg",
+          "es": "media/learn/x-occasion-introduce/communication-choices.es.svg"
+        },
+        "present": true,
+        "kind": "comparison",
+        "alt": {
+          "en": "Build credibility, not hype: Specific and relevant — “Alex teaches bike repairs at our local workshop.” Connects a confirmed role to the topic.; Unverified praise — “Alex is definitely the best mechanic in the world.” Sounds impressive but offers no reliable basis.",
+          "es": "Construye credibilidad, no exageración: Específico y pertinente — «Alex enseña a reparar bicicletas en nuestro taller local». Relaciona un cargo confirmado con el tema.; Elogio sin verificar — «Sin duda, Alex es la mejor mecánica del mundo». Suena impresionante, pero no ofrece una base confiable."
+        },
+        "credit": "Original AI-assisted vector illustration by ChatGPT for The Speaking Lab",
+        "license": "original",
+        "sourceId": "s1",
+        "ai": true
+      },
+      "id": "c04"
+    },
+    {
+      "type": "example",
+      "heading": {
+        "en": "Notice what changes",
+        "es": "Observa lo que cambia"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Clear handoff",
+            "es": "Cesión clara"
+          },
+          "text": {
+            "en": "“Please welcome Alex Rivera.”",
+            "es": "«Demos la bienvenida a Alex Rivera»."
+          },
+          "why": {
+            "en": "The audience and guest know the introduction is over.",
+            "es": "El público y la invitada saben que ha terminado la presentación."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Unclear handoff",
+            "es": "Cesión confusa"
+          },
+          "text": {
+            "en": "“Well, I have a few more things I could say… maybe you can start now.”",
+            "es": "«Bueno, podría decir unas cosas más… quizá ya puedas comenzar»."
+          },
+          "why": {
+            "en": "The speaker is left unsure when to take the floor.",
+            "es": "La oradora no sabe con certeza cuándo tomar la palabra."
+          }
+        }
+      ],
+      "id": "c05"
+    },
+    {
+      "type": "check",
+      "heading": {
+        "en": "What would you choose?",
+        "es": "¿Qué elegirías?"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "decision",
+        "kind": "single",
+        "prompt": {
+          "en": "Your guest sends a short bio, but you find a dramatic credential online that is not in it. What should you do?",
+          "es": "Tu invitada envía una biografía breve, pero encuentras en internet una credencial llamativa que no aparece allí. ¿Qué deberías hacer?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Use the credential; an exciting introduction matters most.",
+              "es": "Usa la credencial; lo más importante es una presentación emocionante."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Excitement is not a reason to risk misleading the audience.",
+              "es": "El entusiasmo no justifica arriesgarse a engañar al público."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Read the entire bio so no fact is left out.",
+              "es": "Lee toda la biografía para no omitir ningún dato."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A full biography can distract from the topic; select the relevant facts.",
+              "es": "Una biografía completa puede distraer del tema; selecciona los datos pertinentes."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Confirm the credential with the guest or omit it, and choose relevant details.",
+              "es": "Confirma la credencial con la invitada u omítela, y elige datos pertinentes."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. Accuracy and relevance protect the guest’s credibility.",
+              "es": "Sí. La exactitud y la pertinencia protegen la credibilidad de la invitada."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "An introduction borrows trust from the host and transfers attention to the guest. Be accurate, concise and relevant.",
+          "es": "Una presentación parte de la confianza en el anfitrión y dirige la atención hacia la invitada. Sé preciso, conciso y pertinente."
+        }
+      },
+      "id": "c06"
+    },
+    {
+      "type": "practice",
+      "heading": {
+        "en": "Try your own version",
+        "es": "Prueba tu propia versión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "solo",
+      "minutes": 3,
+      "prompt": {
+        "en": "Imagine a guest who teaches a skill you know. Invent a clearly fictional name and one relevant qualification, or use a consenting partner’s verified details. Deliver a 30–45 second introduction and finish with a clear handoff.",
+        "es": "Imagina a una persona invitada que enseña una habilidad que conoces. Inventa un nombre claramente ficticio y una credencial pertinente, o usa datos verificados de un compañero que dé su permiso. Presenta a esa persona en 30 a 45 segundos y termina cediéndole la palabra con claridad."
+      },
+      "frames": {
+        "en": [
+          "Today we will learn about ___.",
+          "Our guest has experience in ___.",
+          "Please welcome ___."
+        ],
+        "es": [
+          "Hoy aprenderemos sobre ___.",
+          "Nuestra persona invitada tiene experiencia en ___.",
+          "Demos la bienvenida a ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Practice aloud in an appropriate place.",
+          "Use fictional details if you prefer. No recording or submission is needed."
+        ],
+        "es": [
+          "Practica en voz alta en un lugar apropiado.",
+          "Usa detalles ficticios si lo prefieres. No hace falta grabar ni entregar nada."
+        ]
+      },
+      "id": "c07",
+      "image": {
+        "src": "media/learn/x-occasion-introduce/practice-introduction.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student gestures toward a smiling guest as classmates listen.",
+          "es": "Un estudiante hace un gesto hacia una invitada sonriente mientras sus compañeros escuchan."
+        },
+        "caption": {
+          "en": "Make the guest the focus and provide a clear handoff.",
+          "es": "Centra la atención en la invitada y cede la palabra con claridad."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+        "license": "original",
+        "layout": "inline",
+        "width": 1280,
+        "height": 960
+      }
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "College: examine the choices",
+        "es": "Universidad: analiza las decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Introductions create situated ethos: the speaker’s credibility depends partly on what the audience values in this situation. Compare credentials appropriate to a bicycle safety workshop with those appropriate to a research symposium. Which claims would require verification? Avoid confusing social status with expertise."
+        ],
+        "es": [
+          "Las presentaciones crean un ethos situado: la credibilidad del orador depende en parte de lo que el público valora en esa situación. Compara las credenciales adecuadas para un taller de seguridad en bicicleta con las de un simposio de investigación. ¿Qué afirmaciones requerirían verificación? Evita confundir el estatus social con la experiencia especializada."
+        ]
+      },
+      "path": "col",
+      "id": "c08"
+    },
+    {
+      "type": "takeaways",
+      "heading": {
+        "en": "Take this into your next event",
+        "es": "Lleva esto a tu próximo acto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Confirm name, pronunciation and relevant experience.",
+          "Explain why this topic matters.",
+          "Give a clear handoff."
+        ],
+        "es": [
+          "Confirma el nombre, la pronunciación y la experiencia pertinente.",
+          "Explica por qué importa este tema.",
+          "Cede la palabra con claridad."
+        ]
+      },
+      "id": "c09"
+    }
+  ]
+}

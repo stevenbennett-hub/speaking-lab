@@ -36,10 +36,15 @@ test("the preview file is never committed, and the production workflow refuses i
   const wf = read("../.github/workflows/deploy.yml");
   assert.match(wf, /test ! -e site\/data\/preview\.json/);
   assert.match(wf, /if: github\.ref == 'refs\/heads\/main'/);
-  const prev = read("../docs/preview/deploy-preview.yml");
-  assert.match(prev, /repository: stevenbennett-hub\/speaking-lab/); assert.match(prev, /ref: dev/);
-  assert.ok(prev.indexOf("run: node --test") < prev.indexOf("echo"), "tests run before the preview file is added");
-  assert.match(prev, /echo '\{ "channel": "preview" \}' > site\/data\/preview\.json/);
+  // Updated (Nov 28, D0-D5): the preview workflow publishes only a typed, version-pinned release tag, started by hand; it
+  // never follows the moving dev branch, never runs on a schedule or on push, and runs the tests and the pre-publication
+  // check (tools/preview/prepare-preview.mjs) before uploading.
+  const prev = read("../docs/preview/preview.yml");
+  assert.match(prev, /repository: stevenbennett-hub\/speaking-lab/); assert.match(prev, /ref: refs\/tags\/\$\{\{ inputs\.release \}\}/);
+  assert.doesNotMatch(prev, /ref: dev|schedule:|cron:|\n  push:/, "no moving branch, timer or push trigger");
+  assert.match(prev, /on:\n  workflow_dispatch:\n    inputs:\n      release:/);
+  assert.ok(prev.indexOf("run: node --test") < prev.indexOf("prepare-preview.mjs") && prev.indexOf("prepare-preview.mjs") < prev.indexOf("upload-pages-artifact"), "tests, then preparation and the check, then upload");
+  assert.match(prev, /grep -Eq '\^preview-/, "the typed release name is checked before use");
   assert.doesNotMatch(prev, /secrets\./, "no tokens needed");
 });
 
@@ -49,7 +54,8 @@ test("boot asks for the preview file only at the preview address, and switches s
   const place = boot.indexOf("B.previewPlace(location)"), fetchP = boot.indexOf('fetch("data/preview.json"');
   assert.ok(place > 0 && fetchP > place && boot.slice(place, fetchP).includes("?"), "the fetch is inside the preview-address branch");
   assert.equal((boot.match(/fetch\("data\/preview\.json"/g) || []).length, 1);
-  const act = boot.indexOf("B.activate()"), cfg = boot.indexOf('fetch("data/config.json"'), teacher = boot.indexOf('localStorage.getItem("speakup-teacher-ok")');
+  const act = boot.indexOf("B.activate(pf)"),   // Updated (Nov 28): activate receives the preview file (build version)
+    cfg = boot.indexOf('fetch("data/config.json"'), teacher = boot.indexOf('localStorage.getItem("speakup-teacher-ok")');
   assert.ok(act > 0 && act < cfg && act < teacher, "storage is separated before anything reads saved progress");
   // ?date= : teacher code on the student site, or the preview build.
   assert.match(boot, /if \(\(teacher \|\| dev\) && window\.SLSchedule\) preview = SLSchedule\.setPreviewDate/);
@@ -96,4 +102,19 @@ test("preview progress is kept apart: students' real progress is never read, cha
   assert.deepEqual(raw, [["speakup-quiz-v1", '{"u":{"1":{"best":90}}}'], ["addetective-v1", "real"]]);
   // Other Storage objects (sessionStorage) are unaffected.
   session.setItem("a", "1"); assert.equal(session.getItem("a"), "1"); assert.equal(session.length, 1); assert.equal(session.key(0), "a");
+});
+
+// Nov 28 (D4): build version in the banner and the Canvas safeguard (preview only).
+test("preview: the banner shows the pinned build; Canvas links are stopped in the preview only", async () => {
+  const vm = await import("node:vm"), c = {}; vm.runInNewContext(read("../site/js/build.js"), c); const B = c.SLBuild;
+  assert.deepEqual(JSON.parse(JSON.stringify(B.buildInfo({ channel: "preview", build: { tag: "preview-u1-rc1", commit: "264c25cca75374b2fca1298352953eeafbb06af0", date: "2026-11-30" } }))), { tag: "preview-u1-rc1", commit: "264c25c", date: "2026-11-30" });
+  assert.equal(B.buildInfo({ channel: "preview" }), null);
+  assert.equal(B.buildInfo({ build: { tag: "<script>", commit: "x" } }), null, "only safe short values are shown");
+  for (const u of ["https://kckps.instructure.com/courses/1/assignments/2", "https://canvas.example.edu/courses/1", "http://instructure.com/x"]) assert.equal(B.isCanvas(u), true, u);
+  for (const u of ["https://socialsci.libretexts.org/x", "https://stevenbennett-hub.github.io/ad-detective/", "https://example.com/canvas", "#/today"]) assert.equal(B.isCanvas(u), false, u);
+  const build = read("../site/js/build.js"), boot = read("../site/js/boot.js");
+  assert.ok(build.indexOf("isCanvas(a.href)") > build.indexOf("B.activate = function"), "the safeguard is attached in activate (preview only)");
+  assert.match(build, /e\.preventDefault\(\); e\.stopPropagation\(\);/);
+  assert.match(boot, /ver\.textContent = bi \? "Build " \+ \[bi\.tag, bi\.commit, bi\.date\]/);
+  assert.match(boot, /msg\.setAttribute\("role", "status"\)/);
 });

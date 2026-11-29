@@ -125,7 +125,7 @@ test("classic course guide follows the same release dates; teacher view opens fu
   assert.match(s, /const unitOpen = id => released\(id\) \|\| teacherOn\(\);/);
   assert.match(s, /window\.renderUnit = function \(\) \{[\s\S]*?if \(!unitOpen\(unitId\)\) \{ const el = \$id\("unitPanel"\); if \(el\) el\.innerHTML = lockedNotice\(unitId\);/);
   assert.match(s, /window\.renderTabs = function/);
-  assert.match(s, /Released units stay open for review/);
+  assert.match(s, /Released modules stay open for review/); // Updated Nov 28, 2026: student-facing "Unit" labels read "Module" (Canvas alignment); ids unchanged
   assert.match(s, /not a secure sign-in/, "the teacher code is described as a pacing control");
 });
 

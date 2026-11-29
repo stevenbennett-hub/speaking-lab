@@ -1,0 +1,564 @@
+{
+  "schema": 1,
+  "id": "u1-transactional-communication",
+  "version": "0.1.3",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "Original bilingual C2.2 draft; proposed placement only."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+      "note": "Spanish terminology T-6 (c01: \"compañero de clase\"); T-5 reviewed and kept (\"Quien habla\" reads naturally in a sentence). Cognate marker for message/mensaje. Diagram (c04, both languages): each arrow labelled \"Message + feedback\" with its direction, and \"(both directions at once)\" under Channel, so the two arrows read as one simultaneous exchange. Still draft."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-25",
+      "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+      "note": "Spanish terminology (TERMINOLOGY_PROPOSAL.md, I-37): \"esquema de exposición\" for the speaking outline and \"público\" for the audience (c05 example), with gender agreement. No English change."
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-11-26",
+      "by": "Claude (directed by Mr. Bennett, Nov 26, 2026)",
+      "note": "C9.1 visual integration: a corrected bilingual infographic (English and Spanish files, AI-assisted, fictional people) on c05, replacing a held C9 asset that never reached the site, with a short alt text, the full text version and a caption. Draft: human Spanish review and VoiceOver review outstanding. No lesson text, objective, check or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Transactional Communication",
+    "es": "Comunicación transaccional"
+  },
+  "summary": {
+    "en": "Trace how people create meaning together.",
+    "es": "Explora cómo las personas construyen significado juntas."
+  },
+  "essentialQuestion": {
+    "en": "How can two people send and receive messages at the same time?",
+    "es": "¿Cómo pueden dos personas enviar y recibir mensajes al mismo tiempo?"
+  },
+  "minutes": {
+    "hs": 9,
+    "col": 11
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 1,
+    "module": "communication",
+    "topic": "transactional-communication",
+    "textbook": [
+      {
+        "chapter": 1,
+        "section": "1.3"
+      }
+    ]
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can label the parts of the transactional model and explain how both people send and receive at the same time.",
+      "es": "Puedo identificar las partes del modelo transaccional y explicar cómo ambas personas envían y reciben al mismo tiempo."
+    },
+    "lang": {
+      "en": "I can define sender, receiver, message, channel, noise, feedback and context in my own words.",
+      "es": "Puedo definir emisor, receptor, mensaje, canal, ruido, retroalimentación y contexto con mis propias palabras."
+    },
+    "college": {
+      "en": "I can distinguish a transactional model from a one-way model and explain the role of context.",
+      "es": "Puedo distinguir un modelo transaccional de uno unidireccional y explicar el papel del contexto."
+    }
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional synthesis for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Aligned to current pacing and objectives. Fictional examples; no legacy text or images reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 1",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/01:_The_Basics_of_Public_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from the existing registry; section-level comparison pending."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 1",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/68cc432b-1be1-4172-8dd0-0e1c8a03acb8",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from the existing registry; section-level comparison pending."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 1,
+      "title": {
+        "en": "The Basics of Public Speaking",
+        "es": "The Basics of Public Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/01:_The_Basics_of_Public_Speaking",
+      "why": {
+        "en": "Review the communication model in Chapter 1.",
+        "es": "Repasa el modelo de comunicación en el capítulo 1."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 1,
+      "title": {
+        "en": "The Basics of Public Speaking",
+        "es": "The Basics of Public Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/68cc432b-1be1-4172-8dd0-0e1c8a03acb8",
+      "why": {
+        "en": "Review the communication model in Chapter 1.",
+        "es": "Repasa el modelo de comunicación en el capítulo 1."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Communication is shared",
+        "es": "La comunicación es compartida"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "Imagine explaining an assignment to a classmate. While you speak, they raise an eyebrow or ask a question. You notice and adjust your explanation. Both people contribute to meaning. This is **transactional communication**, not simply sending information in one direction."
+        ],
+        "es": [
+          "Imagina que explicas una tarea a un compañero de clase. Mientras hablas, levanta una ceja o hace una pregunta. Lo notas y ajustas tu explicación. Ambas personas contribuyen al significado. Esto es **comunicación transaccional**, no solo enviar información en una dirección."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ]
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "People, messages and channels",
+        "es": "Personas, mensajes y canales"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "sender",
+        "receiver",
+        "message",
+        "channel"
+      ]
+    },
+    {
+      "id": "c03",
+      "type": "vocabulary",
+      "heading": {
+        "en": "What shapes meaning?",
+        "es": "¿Qué influye en el significado?"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "noise",
+        "feedback",
+        "context"
+      ]
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Both people communicate",
+        "es": "Ambas personas se comunican"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "A speaker sends words and receives feedback at the same time. A listener receives words and sends signals, such as a question or a gesture. The roles are not fixed. **Context** surrounds the exchange, and **noise** can affect either person. Feedback provides clues, not proof of understanding."
+        ],
+        "es": [
+          "Quien habla envía palabras y recibe retroalimentación al mismo tiempo. Quien escucha recibe palabras y envía señales, como una pregunta o un gesto. Los papeles no son fijos. El **contexto** rodea el intercambio y el **ruido** puede afectar a cualquiera de las dos personas. La retroalimentación ofrece pistas, no pruebas de comprensión."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u1-transactional-communication/model.en.svg",
+          "es": "media/learn/u1-transactional-communication/model.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Two communicators exchange messages and feedback in both directions through channels, within a shared context; noise may interfere in either direction.",
+          "es": "Dos interlocutores intercambian mensajes y retroalimentación en ambas direcciones mediante canales, dentro de un contexto compartido; el ruido puede interferir en ambas direcciones."
+        },
+        "credit": "Original diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Trace a classroom exchange",
+        "es": "Analiza un intercambio en clase"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Shared meaning",
+            "es": "Significado compartido"
+          },
+          "text": {
+            "en": "“Open the outline.” A classmate asks, “The speaking outline?” You clarify which one.",
+            "es": "«Abre el esquema». Un compañero pregunta: «¿El esquema de exposición?». Aclaras cuál."
+          },
+          "why": {
+            "en": "The spoken words travel through sound; the question is feedback and a new message.",
+            "es": "Las palabras se transmiten mediante el sonido; la pregunta es retroalimentación y un mensaje nuevo."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Incomplete model",
+            "es": "Modelo incompleto"
+          },
+          "text": {
+            "en": "The listener is only a receiver and never sends anything.",
+            "es": "Quien escucha solo es receptor y nunca envía nada."
+          },
+          "why": {
+            "en": "Listeners can send verbal and nonverbal signals even while listening.",
+            "es": "Quienes escuchan pueden enviar señales verbales y no verbales incluso mientras escuchan."
+          }
+        }
+      ],
+      "image": {
+        "src": {
+          "en": "media/learn/u1-transactional-communication/c91-06-feedback-in-action.en.svg",
+          "es": "media/learn/u1-transactional-communication/c91-06-feedback-in-action.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "ai": true,
+        "alt": {
+          "en": "Infographic: Feedback in one classroom exchange. An example of clarification—not the complete transactional model.",
+          "es": "Infografía: Retroalimentación en un intercambio en clase. Un ejemplo de aclaración, no el modelo transaccional completo."
+        },
+        "text": {
+          "en": "An example of clarification—not the complete transactional model. A shares an instruction: “Open the outline.” B asks a question: “The speaking outline?” A clarifies: “Yes, the outline you will use while speaking.” Both keep interpreting: Words, expressions and gestures can be sent and received throughout the exchange. Feedback offers clues. Check meaning instead of assuming understanding.",
+          "es": "Un ejemplo de aclaración, no el modelo transaccional completo. A comparte una instrucción: «Abre el esquema».  B hace una pregunta: «¿El esquema de exposición?».  A aclara: «Sí, el esquema que usarás mientras hablas».  Ambas personas siguen interpretando: Las palabras, expresiones y gestos pueden enviarse y recibirse durante todo el intercambio. La retroalimentación ofrece pistas. Comprueba el significado en vez de suponer que se entendió."
+        },
+        "credit": "Original bilingual infographic composed by ChatGPT for The Speaking Lab; AI-assisted illustration, fictional people and settings where depicted.",
+        "license": "original",
+        "caption": {
+          "en": "Read the graphic as an example; the lesson text remains authoritative.",
+          "es": "Lee el gráfico como un ejemplo; el texto de la lección sigue siendo la referencia principal."
+        }
+      }
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Identify the feedback",
+        "es": "Identifica la retroalimentación"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "A listener asks for clarification while a partner explains an assignment. What is the question?",
+          "es": "Una persona pide una aclaración mientras su compañero explica una tarea. ¿Qué es la pregunta?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "The physical channel",
+              "es": "El canal físico"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The channel carries the message; it is not the response.",
+              "es": "El canal transmite el mensaje; no es la respuesta."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Feedback and a new message",
+              "es": "Retroalimentación y un mensaje nuevo"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. The question helps the partner adjust the explanation.",
+              "es": "Sí. La pregunta ayuda al compañero a ajustar la explicación."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Always a source of noise",
+              "es": "Siempre una fuente de ruido"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A clarifying question can reduce confusion rather than create it.",
+              "es": "Una pregunta aclaratoria puede reducir la confusión en vez de causarla."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "The same person can receive and send messages during an exchange.",
+          "es": "Una misma persona puede recibir y enviar mensajes durante un intercambio."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Explain it to a partner",
+        "es": "Explícaselo a un compañero"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Choose one of the seven terms. Explain it in your own words, give a fictional example and invite your partner to clarify or add an idea. Switch roles.",
+        "es": "Elige uno de los siete términos. Explícalo con tus propias palabras, da un ejemplo ficticio e invita a tu compañero a aclarar o añadir una idea. Cambien de papel."
+      },
+      "frames": {
+        "en": [
+          "___ means ___.",
+          "An example is ___."
+        ],
+        "es": [
+          "___ significa ___.",
+          "Un ejemplo es ___."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: compare models",
+        "es": "Universidad: compara modelos"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "A one-way model is useful for tracing a message from a source to a destination, but it does not show how communicators influence each other in real time. A transactional model emphasizes mutual influence and context. Even a formal speech includes audience feedback, though the speaker may not receive a spoken response."
+        ],
+        "es": [
+          "Un modelo unidireccional sirve para seguir un mensaje desde una fuente hasta un destino, pero no muestra cómo los interlocutores se influyen en tiempo real. Un modelo transaccional destaca la influencia mutua y el contexto. Incluso un discurso formal incluye retroalimentación del público, aunque no haya una respuesta oral."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "lab",
+      "heading": {
+        "en": "Apply the model",
+        "es": "Aplica el modelo"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "links": [
+        {
+          "lab": "mlab",
+          "why": {
+            "en": "Practice identifying the communication model before labeling your diagram.",
+            "es": "Practica la identificación del modelo antes de etiquetar tu diagrama."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "type": "takeaways",
+      "heading": {
+        "en": "Remember these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Both people can send and receive.",
+          "Messages travel through channels.",
+          "Noise, feedback and context shape understanding."
+        ],
+        "es": [
+          "Ambas personas pueden enviar y recibir mensajes.",
+          "Los mensajes se transmiten mediante canales.",
+          "El ruido, la retroalimentación y el contexto influyen en la comprensión."
+        ]
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "sender",
+      "term": {
+        "en": "sender",
+        "es": "emisor"
+      },
+      "pronounce": {
+        "en": "SEN-der"
+      },
+      "def": {
+        "en": "A person producing a message.",
+        "es": "Persona que produce un mensaje."
+      }
+    },
+    {
+      "id": "receiver",
+      "term": {
+        "en": "receiver",
+        "es": "receptor"
+      },
+      "pronounce": {
+        "en": "ri-SEE-ver"
+      },
+      "def": {
+        "en": "A person interpreting a message.",
+        "es": "Persona que interpreta un mensaje."
+      }
+    },
+    {
+      "id": "message",
+      "term": {
+        "en": "message",
+        "es": "mensaje"
+      },
+      "pronounce": {
+        "en": "MES-ij"
+      },
+      "def": {
+        "en": "The meaning communicated through words or other signals.",
+        "es": "Significado que se comunica mediante palabras u otras señales."
+      },
+      "cognate": true
+    },
+    {
+      "id": "channel",
+      "term": {
+        "en": "channel",
+        "es": "canal"
+      },
+      "pronounce": {
+        "en": "CHAN-uhl"
+      },
+      "def": {
+        "en": "The means by which a message travels.",
+        "es": "Medio por el que se transmite un mensaje."
+      }
+    },
+    {
+      "id": "noise",
+      "term": {
+        "en": "noise",
+        "es": "ruido"
+      },
+      "pronounce": {
+        "en": "NOYZ"
+      },
+      "def": {
+        "en": "Anything that interferes with communication.",
+        "es": "Todo lo que interfiere en la comunicación."
+      }
+    },
+    {
+      "id": "feedback",
+      "term": {
+        "en": "feedback",
+        "es": "retroalimentación"
+      },
+      "pronounce": {
+        "en": "FEED-bak"
+      },
+      "def": {
+        "en": "A response that provides information about how a message is received.",
+        "es": "Respuesta que ofrece información sobre cómo se recibe un mensaje."
+      }
+    },
+    {
+      "id": "context",
+      "term": {
+        "en": "context",
+        "es": "contexto"
+      },
+      "pronounce": {
+        "en": "KON-tekst"
+      },
+      "cognate": true,
+      "def": {
+        "en": "The circumstances surrounding communication.",
+        "es": "Circunstancias que rodean la comunicación."
+      }
+    }
+  ]
+}

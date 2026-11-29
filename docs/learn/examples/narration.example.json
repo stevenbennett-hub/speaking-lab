@@ -1,0 +1,54 @@
+{
+  "$comment": "Example of data/narration.json: the recordings that exist or are planned. A recording plays only when present is true, its rev matches the current script, and (for students) reviewed is true. Kept in docs/ (never deployed).",
+  "schema": 1,
+  "items": {
+    "concept:u6-understanding-persuasion:c01": {
+      "en": {
+        "present": false,
+        "reviewed": false,
+        "rev": "2ce2c661"
+      },
+      "es": {
+        "present": false,
+        "reviewed": false,
+        "rev": "7bea1af5"
+      }
+    },
+    "concept:u6-understanding-persuasion:c04": {
+      "en": {
+        "present": false,
+        "reviewed": false,
+        "rev": "86a3571c"
+      },
+      "es": {
+        "present": false,
+        "reviewed": false,
+        "rev": "60de1b8b"
+      }
+    },
+    "pron:u6-understanding-persuasion:persuasion": {
+      "en": {
+        "present": false,
+        "reviewed": false,
+        "rev": "c8e931a6"
+      },
+      "es": {
+        "present": false,
+        "reviewed": false,
+        "rev": "d6f65f4d"
+      }
+    },
+    "day:w13d1:learn": {
+      "en": {
+        "present": false,
+        "reviewed": false,
+        "rev": "bd691bda"
+      },
+      "es": {
+        "present": false,
+        "reviewed": false,
+        "rev": "c2a5c43b"
+      }
+    }
+  }
+}

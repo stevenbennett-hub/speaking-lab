@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "speaking-lab/insights/revision-history.schema.json",
+  "title": "Speaking Lab curriculum revision history (proposal, Nov 28, 2026)",
+  "description": "One entry per identified instructional problem. The instructor makes every decision; analytics and AI never change the curriculum. No student names, ids, grades or individual records.",
+  "type": "object",
+  "required": ["entries"],
+  "properties": {
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "opened", "problem", "evidence", "proposal", "decision"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^CI-[0-9]{3}$" },
+          "opened": { "type": "string", "description": "ISO date" },
+          "scope": { "type": "object", "properties": { "unit": { "type": "integer" }, "lessons": { "type": "array", "items": { "type": "string" } }, "objectives": { "type": "array", "items": { "type": "string" } }, "questions": { "type": "array", "items": { "type": "string", "description": "question id @ version, e.g. u1-ethical-communication:q06@0.1.0" } } } },
+          "problem": { "type": "string", "description": "In instructional terms, never a judgment of students" },
+          "evidence": { "type": "array", "items": { "type": "object", "required": ["kind", "summary"], "properties": { "kind": { "enum": ["assessment", "perception", "comment-theme", "observation"] }, "summary": { "type": "string" }, "n": { "type": "integer", "minimum": 5 }, "days": { "type": "array", "items": { "type": "string" } }, "periods": { "type": "array", "items": { "type": "string" } } } } },
+          "proposal": { "type": "object", "required": ["change", "unchanged"], "properties": { "change": { "type": "string" }, "unchanged": { "type": "string", "description": "What stays the same (objectives, expectations)" }, "author": { "type": "string" } } },
+          "decision": { "type": "object", "required": ["status", "by"], "properties": { "status": { "enum": ["approved", "declined", "deferred", "pending"] }, "by": { "const": "Mr. Bennett" }, "date": { "type": "string" }, "reason": { "type": "string" } } },
+          "implemented": { "type": "object", "properties": { "date": { "type": "string" }, "classDay": { "type": "string" }, "lessonVersion": { "type": "object", "properties": { "from": { "type": "string" }, "to": { "type": "string" } } }, "questionVersions": { "type": "array", "items": { "type": "string" } } } },
+          "followUp": { "type": "array", "items": { "type": "object", "required": ["summary", "causationNote"], "properties": { "date": { "type": "string" }, "summary": { "type": "string" }, "n": { "type": "integer", "minimum": 5 }, "causationNote": { "type": "string", "description": "Association, not proof of cause" } } } }
+        }
+      }
+    }
+  }
+}

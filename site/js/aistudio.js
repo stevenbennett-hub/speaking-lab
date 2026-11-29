@@ -142,7 +142,7 @@
     ${cur ? `<nav class="ai-nav sl2-noprint" aria-label="${L("Studio sections", "Secciones del estudio")}"><ul>${PAGES.slice(1).map(([id, n]) => `<li><a href="#/ai/${id}"${id === cur ? ' aria-current="page"' : ""}>${h(pick(n))}</a></li>`).join("")}</ul></nav>` : ""}
     ${es() && C.status.es !== "approved" ? `<p class="btp-draft">Traducción en borrador: el Sr. Bennett todavía la está revisando.</p>` : ""}
     ${inner}</div>`;
-  const backToUnit = () => { const u = SL2.currentUnitId && SL2.currentUnitId(); return u && SL2.unitOpen(u) ? `<a href="#/unit/${u}/labs">← ${L(`Unit ${u}: labs and studios`, `Unidad ${u}: laboratorios y estudios`)}</a> · <a href="#/">${L("My course", "Mi curso")}</a>` : `<a href="#/">← ${L("My course", "Mi curso")}</a>`; };
+  const backToUnit = () => { const u = SL2.currentUnitId && SL2.currentUnitId(); return u && SL2.unitOpen(u) ? `<a href="#/unit/${u}/labs">← ${L(`Module ${u}: labs and studios`, `Módulo ${u}: laboratorios y estudios`)}</a> · <a href="#/">${L("My course", "Mi curso")}</a>` : `<a href="#/">← ${L("My course", "Mi curso")}</a>`; };
   const statusLine = (txt, ok) => `<p class="btp-status" role="status">${ok ? `${ICON.check} ` : ""}${txt}</p>`;
   const privacy = () => `<p class="sl2-small">${L("Saved only in this browser on this computer; never sent anywhere. Don't include personal details about yourself or others.", "Se guarda solo en este navegador y en esta computadora; nunca se envía. No incluyas datos personales tuyos ni de otras personas.")}</p>`;
 

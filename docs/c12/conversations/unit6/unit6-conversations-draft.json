@@ -1,0 +1,1672 @@
+{
+  "schema": 1,
+  "unit": 6,
+  "theme": {
+    "en": "Your Voice Can Change the World",
+    "es": "Tu voz puede cambiar el mundo"
+  },
+  "baseline": "speaking-lab-dev-C12-PhaseD-complete.zip",
+  "status": "draft",
+  "episodes": [
+    {
+      "id": "u6-conversation-01",
+      "lesson": "u6-understanding-persuasion",
+      "schedule_key": "w13d1",
+      "lesson_title": {
+        "en": "Understanding Persuasion",
+        "es": "Entender la persuasión"
+      },
+      "title": {
+        "en": "Something Worth Saying",
+        "es": "Algo que vale la pena decir"
+      },
+      "objectives": {
+        "learn": {
+          "en": "I can identify the intended response in a persuasive message.",
+          "es": "Puedo identificar la respuesta que busca un mensaje persuasivo."
+        },
+        "lang": {
+          "en": "I can explain a speaker’s purpose using “The speaker wants the audience to ___.”",
+          "es": "Puedo explicar el propósito con «El orador quiere que el público ___». "
+        },
+        "college": {
+          "en": "I can adapt a persuasive goal to the audience’s existing position.",
+          "es": "Puedo adaptar una meta persuasiva a la postura inicial del público."
+        }
+      },
+      "cards": [
+        {
+          "id": "c01",
+          "heading": {
+            "en": "What is persuasion?",
+            "es": "¿Qué es la persuasión?"
+          }
+        },
+        {
+          "id": "c03",
+          "heading": {
+            "en": "Inform or persuade?",
+            "es": "¿Informar o persuadir?"
+          }
+        },
+        {
+          "id": "c04",
+          "heading": {
+            "en": "Three persuasive goals",
+            "es": "Tres metas persuasivas"
+          }
+        },
+        {
+          "id": "c06",
+          "heading": {
+            "en": "Adapt the goal",
+            "es": "Adapta la meta"
+          }
+        },
+        {
+          "id": "c09",
+          "heading": {
+            "en": "Choose a persuasive goal",
+            "es": "Elige una meta persuasiva"
+          }
+        }
+      ],
+      "continuity": "Jordan remembers his first-day anxiety and proposes an optional peer-practice opportunity. The group identifies the intended response, not guaranteed agreement.",
+      "status": "draft",
+      "transcript": {
+        "en": [
+          {
+            "speaker": "Jordan",
+            "text": "Remember when I wanted to switch out of Speech? I wonder how many other people feel like that before their first presentation."
+          },
+          {
+            "speaker": "Maya",
+            "text": "What if students could practice with a partner before speaking to the whole class?"
+          },
+          {
+            "speaker": "Mateo",
+            "text": "We could tell people how nervous speakers feel. That would be our speech, right?"
+          },
+          {
+            "speaker": "Imani",
+            "text": "That's information. If we ask someone to consider an optional practice opportunity, that's persuasion. What response do we want?"
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Not to force everybody to practice. Maybe ask the teacher to consider a small trial, if there's time and a space."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Someone who's unsure might just agree to hear the idea. That's a start, too."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "So we're not trying to win every conversation. We're giving people reasons to decide."
+          },
+          {
+            "speaker": "Imani",
+            "text": "Exactly. What do you want your audience to think, feel or do after your speech?"
+          }
+        ],
+        "es": [
+          {
+            "speaker": "Jordan",
+            "text": "¿Recuerdan cuando quería cambiarme de la clase de expresión oral? Me pregunto cuántas personas se sienten así antes de su primera presentación."
+          },
+          {
+            "speaker": "Maya",
+            "text": "¿Y si los estudiantes pudieran ensayar con un compañero antes de hablar frente a toda la clase?"
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Podríamos contarles cómo se sienten quienes tienen nervios al hablar. Ese sería nuestro discurso, ¿no?"
+          },
+          {
+            "speaker": "Imani",
+            "text": "Eso es informar. Si pedimos que alguien considere una oportunidad de práctica voluntaria, eso es persuadir. ¿Qué respuesta buscamos?"
+          },
+          {
+            "speaker": "Jordan",
+            "text": "No obligar a todos a practicar. Tal vez pedirle al profesor que considere una prueba pequeña, si hay tiempo y espacio."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Alguien que tenga dudas quizá solo acepte escuchar la idea. Eso también es un comienzo."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Entonces no se trata de ganar todas las conversaciones. Damos razones para que la gente decida."
+          },
+          {
+            "speaker": "Imani",
+            "text": "Exacto. ¿Qué quieres que tu público piense, sienta o haga después de tu discurso?"
+          }
+        ]
+      },
+      "word_counts": {
+        "en": 133,
+        "es": 139
+      },
+      "text_characters": {
+        "en": 769,
+        "es": 853
+      },
+      "target_seconds": [
+        60,
+        90
+      ],
+      "reflection": {
+        "en": "Exactly. What do you want your audience to think, feel or do after your speech?",
+        "es": "Exacto. ¿Qué quieres que tu público piense, sienta o haga después de tu discurso?"
+      }
+    },
+    {
+      "id": "u6-conversation-02",
+      "lesson": "u6-ethos-pathos-logos",
+      "schedule_key": "w13d1",
+      "lesson_title": {
+        "en": "Ethos, Pathos and Logos",
+        "es": "Ethos, pathos y logos"
+      },
+      "title": {
+        "en": "More Than a Sad Story",
+        "es": "Más que una historia triste"
+      },
+      "objectives": {
+        "learn": {
+          "en": "I can identify and evaluate the three persuasive appeals.",
+          "es": "Puedo identificar y evaluar los tres recursos persuasivos."
+        },
+        "lang": {
+          "en": "I can explain an appeal using “The ad uses ___ when it ___.”",
+          "es": "Puedo explicar un recurso con «El anuncio usa ___ cuando ___». "
+        },
+        "college": {
+          "en": "I can evaluate the interaction of appeals in an argument.",
+          "es": "Puedo evaluar la interacción de los recursos en un argumento."
+        }
+      },
+      "cards": [
+        {
+          "id": "c01",
+          "heading": {
+            "en": "Three ways to persuade",
+            "es": "Tres formas de persuadir"
+          }
+        },
+        {
+          "id": "c03",
+          "heading": {
+            "en": "Ethos: credibility",
+            "es": "Ethos: credibilidad"
+          }
+        },
+        {
+          "id": "c04",
+          "heading": {
+            "en": "Pathos: emotion",
+            "es": "Pathos: emoción"
+          }
+        },
+        {
+          "id": "c05",
+          "heading": {
+            "en": "Logos: reasoning",
+            "es": "Logos: razonamiento"
+          }
+        },
+        {
+          "id": "c08",
+          "heading": {
+            "en": "Evaluate appeals together",
+            "es": "Evalúa los recursos juntos"
+          }
+        }
+      ],
+      "continuity": "Maya checks Jordan’s emotional appeal; Imani and Mateo distinguish credibility, emotion and evidence without suggesting anecdotes establish effects.",
+      "status": "draft",
+      "transcript": {
+        "en": [
+          {
+            "speaker": "Jordan",
+            "text": "I could open with how I felt on the first day. I honestly thought I would embarrass myself."
+          },
+          {
+            "speaker": "Maya",
+            "text": "That connects to emotion: pathos. It helps people understand why practice might matter."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "And you've actually taken the class, so that gives you credibility. Ethos, right?"
+          },
+          {
+            "speaker": "Imani",
+            "text": "Yes, but experience doesn't prove the plan would work for everyone. We also need logos: reasons supported by evidence."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "I almost wrote that anyone who cares about students would support our idea."
+          },
+          {
+            "speaker": "Maya",
+            "text": "That puts pressure on people instead of answering their concerns. Your story is enough to show why you care."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "We can check whether students want practice, whether it fits the schedule and what resources we'd need."
+          },
+          {
+            "speaker": "Imani",
+            "text": "Which appeal could you use honestly in your own speech, and what evidence would still be needed?"
+          }
+        ],
+        "es": [
+          {
+            "speaker": "Jordan",
+            "text": "Podría empezar contando cómo me sentía el primer día. De verdad creía que iba a hacer el ridículo."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Eso conecta con las emociones: pathos. Ayuda a entender por qué podría importar la práctica."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Y tú sí has tomado la clase, así que tienes cierta credibilidad. Ethos, ¿verdad?"
+          },
+          {
+            "speaker": "Imani",
+            "text": "Sí, pero tu experiencia no demuestra que el plan funcionaría para todos. También necesitamos logos: razones apoyadas por evidencia."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Casi escribí que cualquiera que se preocupe por los estudiantes apoyaría nuestra idea."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Eso presiona a la gente en lugar de responder a sus inquietudes. Tu historia basta para mostrar por qué te importa."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Podemos averiguar si los estudiantes quieren practicar, si cabe en el horario y qué recursos necesitaríamos."
+          },
+          {
+            "speaker": "Imani",
+            "text": "¿Qué recurso persuasivo podrías usar con honestidad en tu discurso y qué evidencia seguirías necesitando?"
+          }
+        ]
+      },
+      "word_counts": {
+        "en": 129,
+        "es": 131
+      },
+      "text_characters": {
+        "en": 759,
+        "es": 815
+      },
+      "target_seconds": [
+        60,
+        90
+      ],
+      "reflection": {
+        "en": "Which appeal could you use honestly in your own speech, and what evidence would still be needed?",
+        "es": "¿Qué recurso persuasivo podrías usar con honestidad en tu discurso y qué evidencia seguirías necesitando?"
+      }
+    },
+    {
+      "id": "u6-conversation-03",
+      "lesson": "u6-debatable-question",
+      "schedule_key": "w13d2",
+      "lesson_title": {
+        "en": "From a question to a position",
+        "es": "De una pregunta a una postura"
+      },
+      "title": {
+        "en": "We Need a Real Question",
+        "es": "Necesitamos una pregunta debatible"
+      },
+      "objectives": {
+        "learn": {
+          "en": "I can choose a debatable ProCon question I can argue with evidence.",
+          "es": "Puedo elegir una pregunta debatible de ProCon que pueda defender con evidencia."
+        },
+        "lang": {
+          "en": "I can state a position with \"I believe ___ because ___.\"",
+          "es": "Puedo expresar una postura con \"Creo que ___ porque ___\"."
+        },
+        "college": {
+          "en": "I can explain the five steps of Monroe's Motivated Sequence from an annotated example.",
+          "es": "Puedo explicar los cinco pasos de la secuencia motivada de Monroe a partir de un ejemplo anotado."
+        }
+      },
+      "cards": [
+        {
+          "id": "c01",
+          "heading": {
+            "en": "From a question to a position",
+            "es": "De una pregunta a una postura"
+          }
+        },
+        {
+          "id": "c03",
+          "heading": {
+            "en": "Choose a question with real alternatives",
+            "es": "Elige una pregunta con alternativas reales"
+          }
+        },
+        {
+          "id": "c04",
+          "heading": {
+            "en": "Frame a manageable question",
+            "es": "Formula una pregunta manejable"
+          }
+        },
+        {
+          "id": "c07",
+          "heading": {
+            "en": "Try it with a partner",
+            "es": "Pruébalo con un compañero"
+          }
+        },
+        {
+          "id": "c08",
+          "heading": {
+            "en": "College: analyze your choices",
+            "es": "Universidad: analiza tus decisiones"
+          }
+        }
+      ],
+      "continuity": "The group distinguishes a shared fictional practice proposal from the assigned high school ProCon topic and college community-action pathway.",
+      "status": "draft",
+      "transcript": {
+        "en": [
+          {
+            "speaker": "Mateo",
+            "text": "My first question was, “Why doesn't everybody support students?” That's pretty hard to argue against."
+          },
+          {
+            "speaker": "Maya",
+            "text": "It also assumes people who disagree don't care. Try a question with two reasonable answers."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "For our practice example: should the school offer a short, voluntary peer-practice opportunity before speeches?"
+          },
+          {
+            "speaker": "Imani",
+            "text": "Better. We need evidence and a real person who could decide. But don't confuse our example with your assigned speech."
+          },
+          {
+            "speaker": "Maya",
+            "text": "High school: choose a debatable Britannica ProCon question with credible evidence for different positions."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "College: define a local problem and identify who can act. Monroe's sequence helps plan attention, need, satisfaction, visualization and action."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "So I don't have to solve everything at once. Just narrow the question enough to investigate it."
+          },
+          {
+            "speaker": "Maya",
+            "text": "What specific question could you investigate without assuming the other side is wrong?"
+          }
+        ],
+        "es": [
+          {
+            "speaker": "Mateo",
+            "text": "Mi primera pregunta fue: «¿Por qué no todos apoyan a los estudiantes?». Es bastante difícil argumentar en contra."
+          },
+          {
+            "speaker": "Maya",
+            "text": "También supone que a quienes no están de acuerdo no les importa. Prueba una pregunta con dos respuestas razonables."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Para nuestro ejemplo de práctica: ¿debería la escuela ofrecer una oportunidad breve y voluntaria de ensayo entre compañeros antes de los discursos?"
+          },
+          {
+            "speaker": "Imani",
+            "text": "Mejor. Necesitamos evidencia y una persona que de verdad pueda decidir. Pero no confundas nuestro ejemplo con el discurso asignado."
+          },
+          {
+            "speaker": "Maya",
+            "text": "En preparatoria: elige una pregunta debatible de Britannica ProCon con evidencia confiable para distintas posturas."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "En el nivel universitario: define un problema local e identifica quién puede actuar. La secuencia de Monroe ayuda a planear la atención, necesidad, satisfacción, visualización y acción."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Entonces no tengo que resolver todo de golpe. Solo delimitar la pregunta lo suficiente para investigarla."
+          },
+          {
+            "speaker": "Maya",
+            "text": "¿Qué pregunta específica podrías investigar sin suponer que la otra postura está equivocada?"
+          }
+        ]
+      },
+      "word_counts": {
+        "en": 129,
+        "es": 150
+      },
+      "text_characters": {
+        "en": 850,
+        "es": 1003
+      },
+      "target_seconds": [
+        60,
+        90
+      ],
+      "reflection": {
+        "en": "What specific question could you investigate without assuming the other side is wrong?",
+        "es": "¿Qué pregunta específica podrías investigar sin suponer que la otra postura está equivocada?"
+      }
+    },
+    {
+      "id": "u6-conversation-04",
+      "lesson": "u6-claim-arguments",
+      "schedule_key": "w13d3",
+      "lesson_title": {
+        "en": "Building a thesis and arguments",
+        "es": "Construir una tesis y argumentos"
+      },
+      "title": {
+        "en": "Three Reasons, Not Three Copies",
+        "es": "Tres razones, no tres copias"
+      },
+      "objectives": {
+        "learn": {
+          "en": "I can write a clear thesis and plan three arguments that support it.",
+          "es": "Puedo escribir una tesis clara y planear tres argumentos que la apoyen."
+        },
+        "lang": {
+          "en": "I can connect reasons to a claim with because, since and therefore.",
+          "es": "Puedo conectar razones con una afirmación usando porque, ya que y por lo tanto."
+        },
+        "college": {
+          "en": "I can define a local problem and name the decision-maker with the power to fix it.",
+          "es": "Puedo definir un problema local y nombrar a la persona con poder para resolverlo."
+        }
+      },
+      "cards": [
+        {
+          "id": "c01",
+          "heading": {
+            "en": "Building a thesis and arguments",
+            "es": "Construir una tesis y argumentos"
+          }
+        },
+        {
+          "id": "c03",
+          "heading": {
+            "en": "One position, several reasons",
+            "es": "Una postura, varias razones"
+          }
+        },
+        {
+          "id": "c04",
+          "heading": {
+            "en": "Connect claim to evidence",
+            "es": "Conecta la afirmación con la evidencia"
+          }
+        },
+        {
+          "id": "c07",
+          "heading": {
+            "en": "Try it with a partner",
+            "es": "Pruébalo con un compañero"
+          }
+        },
+        {
+          "id": "c08",
+          "heading": {
+            "en": "College: analyze your choices",
+            "es": "Universidad: analiza tus decisiones"
+          }
+        }
+      ],
+      "continuity": "Jordan proposes a clear thesis; Imani resists taking over and asks others for distinct reasons. The proposal remains a hypothesis requiring evidence and approval.",
+      "status": "draft",
+      "transcript": {
+        "en": [
+          {
+            "speaker": "Jordan",
+            "text": "Here's my thesis: we should consider a small voluntary practice trial. My three reasons are confidence, feeling more confident and being less nervous."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "That's kind of one reason wearing three different shirts."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Okay, fair. What else could we investigate?"
+          },
+          {
+            "speaker": "Imani",
+            "text": "I was about to write the whole thing for you. Let's hear everyone's ideas first."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Maybe confidence, opportunities for useful feedback, and whether a flexible format makes practice accessible. We can't claim those benefits yet."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Right. Each reason needs a claim, credible cited evidence and an explanation of how it supports our position."
+          },
+          {
+            "speaker": "Imani",
+            "text": "For the college pathway, verify the local need and which decision-maker actually controls scheduling and resources."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "What three distinct reasons could you investigate to support your own thesis?"
+          }
+        ],
+        "es": [
+          {
+            "speaker": "Jordan",
+            "text": "Esta es mi tesis: deberíamos considerar una pequeña prueba de práctica voluntaria. Mis tres razones son la confianza, sentir más confianza y tener menos nervios."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Eso parece una sola razón con tres camisetas distintas."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Está bien, tienes razón. ¿Qué más podríamos investigar?"
+          },
+          {
+            "speaker": "Imani",
+            "text": "Estaba a punto de escribirlo todo por ti. Mejor escuchemos primero las ideas de todos."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Tal vez la confianza, las oportunidades de recibir retroalimentación útil y si un formato flexible facilita el acceso a la práctica. Todavía no podemos afirmar esos beneficios."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Claro. Cada razón necesita una afirmación, evidencia confiable citada y una explicación de cómo apoya nuestra postura."
+          },
+          {
+            "speaker": "Imani",
+            "text": "Para el nivel universitario, comprueben la necesidad local y quién tiene autoridad sobre el horario y los recursos."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "¿Qué tres razones distintas podrías investigar para apoyar tu propia tesis?"
+          }
+        ]
+      },
+      "word_counts": {
+        "en": 120,
+        "es": 130
+      },
+      "text_characters": {
+        "en": 775,
+        "es": 841
+      },
+      "target_seconds": [
+        60,
+        90
+      ],
+      "reflection": {
+        "en": "What three distinct reasons could you investigate to support your own thesis?",
+        "es": "¿Qué tres razones distintas podrías investigar para apoyar tu propia tesis?"
+      }
+    },
+    {
+      "id": "u6-conversation-05",
+      "lesson": "u6-evidence-map",
+      "schedule_key": "w13d5",
+      "lesson_title": {
+        "en": "Organizing evidence for persuasion",
+        "es": "Organizar evidencia para persuadir"
+      },
+      "title": {
+        "en": "Leave the Blank Blank",
+        "es": "Deja el espacio en blanco"
+      },
+      "objectives": {
+        "learn": {
+          "en": "I can organize my research so each argument has evidence and a citation.",
+          "es": "Puedo organizar mi investigación para que cada argumento tenga evidencia y una cita."
+        },
+        "lang": {
+          "en": "I can write interview or research questions that are open-ended.",
+          "es": "Puedo escribir preguntas de investigación o de entrevista abiertas."
+        },
+        "college": {
+          "en": "I can plan a local source or interview that adds evidence about my community problem.",
+          "es": "Puedo planear una fuente local o una entrevista que agregue evidencia sobre el problema de mi comunidad."
+        }
+      },
+      "cards": [
+        {
+          "id": "c01",
+          "heading": {
+            "en": "Organizing evidence for persuasion",
+            "es": "Organizar evidencia para persuadir"
+          }
+        },
+        {
+          "id": "c03",
+          "heading": {
+            "en": "Assign evidence to a purpose",
+            "es": "Asigna una función a la evidencia"
+          }
+        },
+        {
+          "id": "c04",
+          "heading": {
+            "en": "Research a local problem responsibly",
+            "es": "Investiga un problema local con responsabilidad"
+          }
+        },
+        {
+          "id": "c07",
+          "heading": {
+            "en": "Try it with a partner",
+            "es": "Pruébalo con un compañero"
+          }
+        },
+        {
+          "id": "c08",
+          "heading": {
+            "en": "College: analyze your choices",
+            "es": "Universidad: analiza tus decisiones"
+          }
+        }
+      ],
+      "continuity": "Mateo catches a missing source before it becomes a claim. Group plans teacher-approved research with no invented statistics or unnecessary personal data.",
+      "status": "draft",
+      "transcript": {
+        "en": [
+          {
+            "speaker": "Mateo",
+            "text": "I've got a blank spot on our evidence map. Can I just put that most students want extra practice?"
+          },
+          {
+            "speaker": "Maya",
+            "text": "Do we know that?"
+          },
+          {
+            "speaker": "Mateo",
+            "text": "No. And after that source mistake in Unit 2, I'm not doing that again. I'll mark it as missing."
+          },
+          {
+            "speaker": "Imani",
+            "text": "Make a row for each claim: evidence, source and explanation. Save the author, date, title and publication while you research."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Could we ask, with permission, what would make practice easier for students? No names or private information needed."
+          },
+          {
+            "speaker": "Maya",
+            "text": "That's an open-ended question. One answer wouldn't represent everyone, though."
+          },
+          {
+            "speaker": "Imani",
+            "text": "High school needs three credible sources in APA. College needs five to seven, including two peer-reviewed Gale sources and one local source; ProCon is background only."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Which claim in your evidence map still needs a reliable source?"
+          }
+        ],
+        "es": [
+          {
+            "speaker": "Mateo",
+            "text": "Tengo un espacio en blanco en nuestro mapa de evidencia. ¿Puedo poner que la mayoría de los estudiantes quiere practicar más?"
+          },
+          {
+            "speaker": "Maya",
+            "text": "¿Sabemos eso?"
+          },
+          {
+            "speaker": "Mateo",
+            "text": "No. Y después de mi error con las fuentes en la Unidad 2, no voy a repetirlo. Lo marcaré como pendiente."
+          },
+          {
+            "speaker": "Imani",
+            "text": "Haz una fila por cada afirmación: evidencia, fuente y explicación. Guarda autor, fecha, título y publicación mientras investigas."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "¿Podríamos preguntar, con permiso, qué facilitaría la práctica a los estudiantes? No necesitamos nombres ni información privada."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Esa es una pregunta abierta. Pero una sola respuesta no representaría a todos."
+          },
+          {
+            "speaker": "Imani",
+            "text": "En preparatoria se requieren tres fuentes confiables en APA. En el nivel universitario, de cinco a siete, incluidas dos de Gale revisadas por pares y una local; ProCon solo da contexto."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "¿Qué afirmación de tu mapa de evidencia todavía necesita una fuente confiable?"
+          }
+        ]
+      },
+      "word_counts": {
+        "en": 127,
+        "es": 135
+      },
+      "text_characters": {
+        "en": 757,
+        "es": 840
+      },
+      "target_seconds": [
+        60,
+        90
+      ],
+      "reflection": {
+        "en": "Which claim in your evidence map still needs a reliable source?",
+        "es": "¿Qué afirmación de tu mapa de evidencia todavía necesita una fuente confiable?"
+      }
+    },
+    {
+      "id": "u6-conversation-06",
+      "lesson": "u6-sound-reasoning",
+      "schedule_key": "w14d1",
+      "lesson_title": {
+        "en": "Sound reasoning and common fallacies",
+        "es": "Razonamiento sólido y falacias comunes"
+      },
+      "title": {
+        "en": "That Doesn’t Prove It",
+        "es": "Eso no lo demuestra"
+      },
+      "objectives": {
+        "learn": {
+          "en": "I can explain sound reasoning and identify common logical fallacies.",
+          "es": "Puedo explicar un razonamiento sólido e identificar falacias lógicas comunes."
+        },
+        "lang": {
+          "en": "I can define fallacy names such as bandwagon, ad hominem and false choice.",
+          "es": "Puedo definir nombres de falacias como efecto de arrastre, ad hominem y falso dilema."
+        }
+      },
+      "cards": [
+        {
+          "id": "c01",
+          "heading": {
+            "en": "Sound reasoning and common fallacies",
+            "es": "Razonamiento sólido y falacias comunes"
+          }
+        },
+        {
+          "id": "c03",
+          "heading": {
+            "en": "Test the connection",
+            "es": "Pon a prueba la conexión"
+          }
+        },
+        {
+          "id": "c04",
+          "heading": {
+            "en": "Recognize a faulty shortcut",
+            "es": "Reconoce un atajo defectuoso"
+          }
+        },
+        {
+          "id": "c07",
+          "heading": {
+            "en": "Try it with a partner",
+            "es": "Pruébalo con un compañero"
+          }
+        },
+        {
+          "id": "c08",
+          "heading": {
+            "en": "College: analyze your choices",
+            "es": "Universidad: analiza tus decisiones"
+          }
+        }
+      ],
+      "continuity": "The friends distinguish personal experience from sufficient evidence, reject a false dilemma, and consider alternate explanations.",
+      "status": "draft",
+      "transcript": {
+        "en": [
+          {
+            "speaker": "Jordan",
+            "text": "I practiced with Maya, then my next speech went better. So partner practice caused the improvement."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Maybe. You also rehearsed more at home, right? We can't tell from one example."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "True. I just really want this idea to work."
+          },
+          {
+            "speaker": "Imani",
+            "text": "That makes sense. But a conclusion shouldn't be stronger than its evidence. One person's experience isn't enough to generalize."
+          },
+          {
+            "speaker": "Maya",
+            "text": "And saying either we start this program or nobody will improve is a false dilemma. There are other ways to practice."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Calling someone lazy because they don't support the plan would be ad hominem. It doesn't address their reason."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "I'll change my claim. I found partner practice helpful; we need to investigate whether a trial would help others."
+          },
+          {
+            "speaker": "Imani",
+            "text": "What other explanation should you consider before claiming that one thing caused another?"
+          }
+        ],
+        "es": [
+          {
+            "speaker": "Jordan",
+            "text": "Ensayé con Maya y luego me fue mejor en el siguiente discurso. Así que practicar con un compañero causó la mejora."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Tal vez. También ensayaste más en casa, ¿no? No podemos saberlo con un solo ejemplo."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Es cierto. Es que de verdad quiero que funcione esta idea."
+          },
+          {
+            "speaker": "Imani",
+            "text": "Se entiende. Pero una conclusión no debe ser más fuerte que su evidencia. La experiencia de una persona no basta para generalizar."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Y decir que o empezamos el programa o nadie mejorará es un falso dilema. Hay otras maneras de practicar."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Llamar flojo a alguien porque no apoya el plan sería ad hominem. No responde a su razón."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Voy a cambiar mi afirmación. A mí me pareció útil practicar con un compañero; necesitamos investigar si una prueba ayudaría a otros."
+          },
+          {
+            "speaker": "Imani",
+            "text": "¿Qué otra explicación deberías considerar antes de afirmar que una cosa causó otra?"
+          }
+        ]
+      },
+      "word_counts": {
+        "en": 129,
+        "es": 140
+      },
+      "text_characters": {
+        "en": 775,
+        "es": 793
+      },
+      "target_seconds": [
+        60,
+        90
+      ],
+      "reflection": {
+        "en": "What other explanation should you consider before claiming that one thing caused another?",
+        "es": "¿Qué otra explicación deberías considerar antes de afirmar que una cosa causó otra?"
+      }
+    },
+    {
+      "id": "u6-conversation-07",
+      "lesson": "u6-fallacies-ads",
+      "schedule_key": "w14d2",
+      "lesson_title": {
+        "en": "Spot and repair weak arguments",
+        "es": "Detectar y corregir argumentos débiles"
+      },
+      "title": {
+        "en": "Would You Believe This Ad?",
+        "es": "¿Creerías este anuncio?"
+      },
+      "objectives": {
+        "learn": {
+          "en": "I can find weak reasoning in real ads and posts and rewrite it as a fair argument.",
+          "es": "Puedo encontrar razonamientos débiles en anuncios y publicaciones reales y reescribirlos como argumentos justos."
+        },
+        "lang": {
+          "en": "I can explain a flaw with \"This is weak because ___.\"",
+          "es": "Puedo explicar una falla con \"Esto es débil porque ___\"."
+        }
+      },
+      "cards": [
+        {
+          "id": "c01",
+          "heading": {
+            "en": "Spot and repair weak arguments",
+            "es": "Detectar y corregir argumentos débiles"
+          }
+        },
+        {
+          "id": "c03",
+          "heading": {
+            "en": "Analyze an appeal fairly",
+            "es": "Analiza una apelación con justicia"
+          }
+        },
+        {
+          "id": "c04",
+          "heading": {
+            "en": "Repair the reasoning",
+            "es": "Corrige el razonamiento"
+          }
+        },
+        {
+          "id": "c07",
+          "heading": {
+            "en": "Try it with a partner",
+            "es": "Pruébalo con un compañero"
+          }
+        },
+        {
+          "id": "c10",
+          "heading": {
+            "en": "Optional lab connection",
+            "es": "Conexión opcional con el laboratorio"
+          }
+        }
+      ],
+      "continuity": "Mateo and Maya critique an invented slogan for practice, then direct learners to actual ad analysis. No fictional popularity or testimonial presented as evidence.",
+      "status": "draft",
+      "transcript": {
+        "en": [
+          {
+            "speaker": "Mateo",
+            "text": "I made up a slogan for our practice example: “Everyone's doing it, so it must work!” Sounds like an ad, doesn't it?"
+          },
+          {
+            "speaker": "Maya",
+            "text": "That's a bandwagon argument. Popularity doesn't establish effectiveness."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "What if I say a student enjoyed practicing? That's pathos, so it's a fallacy?"
+          },
+          {
+            "speaker": "Imani",
+            "text": "Not automatically. A real testimonial can illustrate an experience. It can't prove that everybody benefits."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Try a fairer claim: some students may find peer rehearsal useful. Investigate how it works before promising results."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Unit 2 me would've probably shared the original slogan without checking it."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "You're catching it now. We can use Ad Detective or an assigned real ad to look for the claim, evidence and missing connection."
+          },
+          {
+            "speaker": "Maya",
+            "text": "How would you repair a misleading claim without making a different unsupported promise?"
+          }
+        ],
+        "es": [
+          {
+            "speaker": "Mateo",
+            "text": "Inventé un eslogan para nuestro ejemplo de práctica: «¡Todos lo hacen, así que debe funcionar!». Suena a anuncio, ¿no?"
+          },
+          {
+            "speaker": "Maya",
+            "text": "Es un argumento de arrastre. La popularidad no demuestra la eficacia."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "¿Y si digo que a un estudiante le gustó practicar? Eso es pathos, ¿entonces es una falacia?"
+          },
+          {
+            "speaker": "Imani",
+            "text": "No necesariamente. Un testimonio real puede ilustrar una experiencia. No demuestra que todos se beneficien."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Prueba una afirmación más justa: a algunos estudiantes podría servirles ensayar con compañeros. Investiga cómo funciona antes de prometer resultados."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "El Mateo de la Unidad 2 probablemente habría compartido el eslogan original sin comprobarlo."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Ahora sí lo detectas. Podemos usar Ad Detective o un anuncio real asignado para identificar la afirmación, la evidencia y la conexión que falta."
+          },
+          {
+            "speaker": "Maya",
+            "text": "¿Cómo corregirías una afirmación engañosa sin hacer otra promesa sin fundamento?"
+          }
+        ]
+      },
+      "word_counts": {
+        "en": 125,
+        "es": 131
+      },
+      "text_characters": {
+        "en": 775,
+        "es": 850
+      },
+      "target_seconds": [
+        60,
+        90
+      ],
+      "reflection": {
+        "en": "How would you repair a misleading claim without making a different unsupported promise?",
+        "es": "¿Cómo corregirías una afirmación engañosa sin hacer otra promesa sin fundamento?"
+      }
+    },
+    {
+      "id": "u6-conversation-08",
+      "lesson": "u6-persuasive-slides",
+      "schedule_key": "w14d3",
+      "lesson_title": {
+        "en": "Slides that support an argument",
+        "es": "Diapositivas que apoyan un argumento"
+      },
+      "title": {
+        "en": "That Slide Is Doing Too Much",
+        "es": "Esa diapositiva tiene demasiado"
+      },
+      "objectives": {
+        "learn": {
+          "en": "I can build slides for my introduction and three arguments.",
+          "es": "Puedo crear diapositivas para mi introducción y mis tres argumentos."
+        },
+        "lang": {
+          "en": "I can write each argument as a short claim with key evidence.",
+          "es": "Puedo escribir cada argumento como una afirmación corta con su evidencia clave."
+        },
+        "college": {
+          "en": "I can build slides for the attention, need and satisfaction steps.",
+          "es": "Puedo crear diapositivas para los pasos de atención, necesidad y satisfacción."
+        }
+      },
+      "cards": [
+        {
+          "id": "c01",
+          "heading": {
+            "en": "Slides that support an argument",
+            "es": "Diapositivas que apoyan un argumento"
+          }
+        },
+        {
+          "id": "c03",
+          "heading": {
+            "en": "Give each slide a job",
+            "es": "Da una función a cada diapositiva"
+          }
+        },
+        {
+          "id": "c04",
+          "heading": {
+            "en": "Show evidence honestly",
+            "es": "Muestra la evidencia con honestidad"
+          }
+        },
+        {
+          "id": "c07",
+          "heading": {
+            "en": "Try it with a partner",
+            "es": "Pruébalo con un compañero"
+          }
+        },
+        {
+          "id": "c08",
+          "heading": {
+            "en": "College: analyze your choices",
+            "es": "Universidad: analiza tus decisiones"
+          }
+        }
+      ],
+      "continuity": "Maya returns to her Unit 3 revision habit, chooses readable slides, and refuses to graph nonexistent results.",
+      "status": "draft",
+      "transcript": {
+        "en": [
+          {
+            "speaker": "Maya",
+            "text": "I spent way too long decorating this slide. And somehow the actual claim is the smallest thing on it."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Remember our informative speeches? I couldn't read the slide from the back."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Right. I'll use a clear heading, concise evidence and a source credit, then explain the reasoning aloud."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Should we make a graph showing confidence going up after the trial?"
+          },
+          {
+            "speaker": "Imani",
+            "text": "Only if we have real data. We don't. We could use a simple diagram of the proposed process, clearly labeled as a proposal."
+          },
+          {
+            "speaker": "Maya",
+            "text": "High school: use the assigned introduction and three argument slides. College: build attention, need and satisfaction, with the later steps as assigned."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "And keep the References slide. No shrinking citations until they're unreadable."
+          },
+          {
+            "speaker": "Maya",
+            "text": "What's one change that would make your slide clearer without overstating the evidence?"
+          }
+        ],
+        "es": [
+          {
+            "speaker": "Maya",
+            "text": "Pasé demasiado tiempo decorando esta diapositiva. Y resulta que la afirmación es lo más pequeño que tiene."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "¿Recuerdas nuestros discursos informativos? Desde atrás no podía leer la diapositiva."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Cierto. Pondré un encabezado claro, evidencia breve y el crédito de la fuente; luego explicaré el razonamiento en voz alta."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "¿Hacemos una gráfica que muestre que la confianza aumenta después de la prueba?"
+          },
+          {
+            "speaker": "Imani",
+            "text": "Solo si tenemos datos reales. No los tenemos. Podríamos usar un diagrama sencillo del proceso propuesto, identificado claramente como propuesta."
+          },
+          {
+            "speaker": "Maya",
+            "text": "En preparatoria: usen la introducción y las tres diapositivas de argumentos asignadas. En el nivel universitario: preparen atención, necesidad y satisfacción, con los pasos posteriores según la tarea."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Y conservemos la diapositiva de referencias. Nada de reducir las citas hasta que sean ilegibles."
+          },
+          {
+            "speaker": "Maya",
+            "text": "¿Qué cambio haría tu diapositiva más clara sin exagerar lo que demuestra la evidencia?"
+          }
+        ]
+      },
+      "word_counts": {
+        "en": 129,
+        "es": 138
+      },
+      "text_characters": {
+        "en": 786,
+        "es": 919
+      },
+      "target_seconds": [
+        60,
+        90
+      ],
+      "reflection": {
+        "en": "What's one change that would make your slide clearer without overstating the evidence?",
+        "es": "¿Qué cambio haría tu diapositiva más clara sin exagerar lo que demuestra la evidencia?"
+      }
+    },
+    {
+      "id": "u6-conversation-09",
+      "lesson": "u6-counterargument",
+      "schedule_key": "w14d4",
+      "lesson_title": {
+        "en": "Counterarguments and respectful rebuttals",
+        "es": "Contraargumentos y refutaciones respetuosas"
+      },
+      "title": {
+        "en": "What If They Say No?",
+        "es": "¿Y si dicen que no?"
+      },
+      "objectives": {
+        "learn": {
+          "en": "I can state the strongest counterargument and answer it with a respectful rebuttal.",
+          "es": "Puedo plantear el contraargumento más fuerte y responderlo con una refutación respetuosa."
+        },
+        "lang": {
+          "en": "I can use \"Some people argue ___. However, ___.\"",
+          "es": "Puedo usar \"Algunas personas sostienen que ___. Sin embargo, ___\"."
+        },
+        "college": {
+          "en": "I can anticipate the strongest objection from my decision-maker and answer it with evidence.",
+          "es": "Puedo anticipar la objeción más fuerte de la persona que decide y responderla con evidencia."
+        }
+      },
+      "cards": [
+        {
+          "id": "c01",
+          "heading": {
+            "en": "Counterarguments and respectful rebuttals",
+            "es": "Contraargumentos y refutaciones respetuosas"
+          }
+        },
+        {
+          "id": "c03",
+          "heading": {
+            "en": "Present the strongest objection",
+            "es": "Presenta la objeción más sólida"
+          }
+        },
+        {
+          "id": "c04",
+          "heading": {
+            "en": "Respond with reasons and evidence",
+            "es": "Responde con razones y evidencia"
+          }
+        },
+        {
+          "id": "c07",
+          "heading": {
+            "en": "Try it with a partner",
+            "es": "Pruébalo con un compañero"
+          }
+        },
+        {
+          "id": "c08",
+          "heading": {
+            "en": "College: analyze your choices",
+            "es": "Universidad: analiza tus decisiones"
+          }
+        }
+      ],
+      "continuity": "Imani takes a serious scheduling objection seriously; Jordan recalls asking before judging and revises rather than attacking the decision-maker.",
+      "status": "draft",
+      "transcript": {
+        "en": [
+          {
+            "speaker": "Jordan",
+            "text": "What if the teacher says there's no time for a practice group? I'd be disappointed."
+          },
+          {
+            "speaker": "Imani",
+            "text": "That's a real concern. Staff have other responsibilities, and students have different schedules."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "We shouldn't say they just don't care about nervous speakers."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Yeah. Remember when I decided why Maya was late without asking? Same mistake."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Try stating the objection fairly: a new activity could require supervision and time that aren't available."
+          },
+          {
+            "speaker": "Imani",
+            "text": "Then respond with evidence if we have it. Or accept the limitation and ask whether a smaller, supervised option within existing time is feasible."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "And if it isn't, we can still respect the decision. We haven't earned a yes just by giving a speech."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "What is the strongest objection to your position, and how could you respond without misrepresenting it?"
+          }
+        ],
+        "es": [
+          {
+            "speaker": "Jordan",
+            "text": "¿Y si el profesor dice que no hay tiempo para un grupo de práctica? Me decepcionaría."
+          },
+          {
+            "speaker": "Imani",
+            "text": "Es una preocupación real. El personal tiene otras responsabilidades y los estudiantes tienen horarios distintos."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "No deberíamos decir que simplemente no les importan quienes se ponen nerviosos al hablar."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Sí. ¿Recuerdan cuando decidí por qué Maya llegó tarde sin preguntarle? Es el mismo error."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Plantea la objeción con justicia: una actividad nueva podría requerir supervisión y tiempo que no están disponibles."
+          },
+          {
+            "speaker": "Imani",
+            "text": "Luego responde con evidencia si la tenemos. O acepta la limitación y pregunta si sería viable una opción más pequeña, supervisada y dentro del tiempo existente."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Y si no lo es, podemos respetar la decisión. Dar un discurso no nos garantiza un sí."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "¿Cuál es la objeción más fuerte a tu postura y cómo responderías sin tergiversarla?"
+          }
+        ]
+      },
+      "word_counts": {
+        "en": 127,
+        "es": 134
+      },
+      "text_characters": {
+        "en": 771,
+        "es": 818
+      },
+      "target_seconds": [
+        60,
+        90
+      ],
+      "reflection": {
+        "en": "What is the strongest objection to your position, and how could you respond without misrepresenting it?",
+        "es": "¿Cuál es la objeción más fuerte a tu postura y cómo responderías sin tergiversarla?"
+      }
+    },
+    {
+      "id": "u6-conversation-10",
+      "lesson": "u6-persuasive-closing",
+      "schedule_key": "w15d2",
+      "lesson_title": {
+        "en": "Conclusions and calls to action",
+        "es": "Conclusiones y llamados a la acción"
+      },
+      "title": {
+        "en": "A Small Step, Not a Promise",
+        "es": "Un pequeño paso, no una promesa"
+      },
+      "objectives": {
+        "learn": {
+          "en": "I can write a conclusion that restates my thesis and ends with a strong clincher.",
+          "es": "Puedo escribir una conclusión que repita mi tesis y termine con un cierre fuerte."
+        },
+        "lang": {
+          "en": "I can write a call to action with a strong verb.",
+          "es": "Puedo escribir un llamado a la acción con un verbo fuerte."
+        },
+        "college": {
+          "en": "I can write the visualization and action steps, ending with a specific ask: who, what and by when.",
+          "es": "Puedo escribir los pasos de visualización y acción, y terminar con una petición específica: quién, qué y para cuándo."
+        }
+      },
+      "cards": [
+        {
+          "id": "c01",
+          "heading": {
+            "en": "Conclusions and calls to action",
+            "es": "Conclusiones y llamados a la acción"
+          }
+        },
+        {
+          "id": "c03",
+          "heading": {
+            "en": "Return to the main position",
+            "es": "Retoma la postura principal"
+          }
+        },
+        {
+          "id": "c04",
+          "heading": {
+            "en": "Make the action specific",
+            "es": "Haz concreta la acción"
+          }
+        },
+        {
+          "id": "c07",
+          "heading": {
+            "en": "Try it with a partner",
+            "es": "Pruébalo con un compañero"
+          }
+        },
+        {
+          "id": "c08",
+          "heading": {
+            "en": "College: analyze your choices",
+            "es": "Universidad: analiza tus decisiones"
+          }
+        }
+      ],
+      "continuity": "The group drafts a feasible conditional ask; callback to first day without guaranteeing approval or outcomes.",
+      "status": "draft",
+      "transcript": {
+        "en": [
+          {
+            "speaker": "Maya",
+            "text": "Your conclusion says we'll make every student confident by the end of the semester. That's a big promise."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Yeah. I can't even promise I won't be nervous tomorrow."
+          },
+          {
+            "speaker": "Imani",
+            "text": "Restate the thesis in fresh words and briefly review the reasons you've supported. Don't introduce a new argument at the end."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "For the college example, visualization means showing a realistic possible outcome, not a guaranteed one."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Our ask could be: would the teacher consider whether a short, voluntary practice trial is feasible before the next presentation cycle?"
+          },
+          {
+            "speaker": "Maya",
+            "text": "That's a specific person, action and timeframe. Verify the authority and timing first."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "For my clincher, I'll return to the opening. Nobody should have to figure out their first speech alone."
+          },
+          {
+            "speaker": "Imani",
+            "text": "What realistic action or memorable final idea could your audience take away?"
+          }
+        ],
+        "es": [
+          {
+            "speaker": "Maya",
+            "text": "Tu conclusión dice que lograremos que todos los estudiantes tengan confianza antes de terminar el semestre. Es una promesa enorme."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Sí. Ni siquiera puedo prometer que mañana no me pondré nervioso."
+          },
+          {
+            "speaker": "Imani",
+            "text": "Reformula la tesis con otras palabras y repasa brevemente las razones que apoyaste. No introduzcas un argumento nuevo al final."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Para el ejemplo universitario, la visualización muestra un resultado posible y realista, no uno garantizado."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Nuestra petición podría ser: ¿consideraría el profesor si es viable una prueba breve y voluntaria antes del próximo ciclo de presentaciones?"
+          },
+          {
+            "speaker": "Maya",
+            "text": "Ahí hay una persona, una acción y un plazo concretos. Primero comprueba la autoridad y el tiempo."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Para mi frase final, volveré al inicio. Nadie debería tener que resolver su primer discurso sin apoyo."
+          },
+          {
+            "speaker": "Imani",
+            "text": "¿Qué acción realista o idea final memorable podría llevarse tu público?"
+          }
+        ]
+      },
+      "word_counts": {
+        "en": 128,
+        "es": 132
+      },
+      "text_characters": {
+        "en": 788,
+        "es": 839
+      },
+      "target_seconds": [
+        60,
+        90
+      ],
+      "reflection": {
+        "en": "What realistic action or memorable final idea could your audience take away?",
+        "es": "¿Qué acción realista o idea final memorable podría llevarse tu público?"
+      }
+    },
+    {
+      "id": "u6-conversation-11",
+      "lesson": "u6-persuasive-rehearsal",
+      "schedule_key": "w15d3",
+      "lesson_title": {
+        "en": "Rehearsing with evidence and feedback",
+        "es": "Ensayar con evidencia y retroalimentación"
+      },
+      "title": {
+        "en": "Look Who’s Listening Now",
+        "es": "Mira quién escucha ahora"
+      },
+      "objectives": {
+        "learn": {
+          "en": "I can rehearse my full persuasive speech with a timer and collect peer feedback.",
+          "es": "Puedo ensayar mi discurso persuasivo completo con cronómetro y recibir retroalimentación de mis compañeros."
+        },
+        "lang": {
+          "en": "I can ask for feedback on my strongest and weakest argument.",
+          "es": "Puedo pedir retroalimentación sobre mi argumento más fuerte y el más débil."
+        }
+      },
+      "cards": [
+        {
+          "id": "c01",
+          "heading": {
+            "en": "Rehearsing with evidence and feedback",
+            "es": "Ensayar con evidencia y retroalimentación"
+          }
+        },
+        {
+          "id": "c03",
+          "heading": {
+            "en": "Rehearse the whole speech",
+            "es": "Ensaya todo el discurso"
+          }
+        },
+        {
+          "id": "c04",
+          "heading": {
+            "en": "Use feedback to make a change",
+            "es": "Usa la retroalimentación para hacer un cambio"
+          }
+        },
+        {
+          "id": "c07",
+          "heading": {
+            "en": "Try it with a partner",
+            "es": "Pruébalo con un compañero"
+          }
+        },
+        {
+          "id": "c08",
+          "heading": {
+            "en": "College: analyze your choices",
+            "es": "Universidad: analiza tus decisiones"
+          }
+        }
+      ],
+      "continuity": "All four use learned skills during a timed rehearsal. The hallway callback is reserved for the optional finale; no fictional proposal approval is asserted.",
+      "status": "draft",
+      "transcript": {
+        "en": [
+          {
+            "speaker": "Jordan",
+            "text": "I lost my place again. At least I know to pause and check my keywords instead of starting over."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Your position was clear. I missed the source for your second reason, though. Try that part again."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "And don't rush the objection. Someone might have a good reason to disagree."
+          },
+          {
+            "speaker": "Imani",
+            "text": "Let's time the full rehearsal with slides and oral citations. High school, three to five minutes; college, five to seven."
+          },
+          {
+            "speaker": "Maya",
+            "text": "I almost wanted to rewrite everything for you. One change at a time is better."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Remember the first day? I wanted out. I still get nervous, but now I know how to prepare. And I want to hear other people, too."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Can I go next? I need feedback on my weakest argument."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Of course. What one specific change will you make after your own rehearsal?"
+          }
+        ],
+        "es": [
+          {
+            "speaker": "Jordan",
+            "text": "Volví a perder el hilo. Al menos sé que puedo hacer una pausa y mirar mis palabras clave en vez de empezar desde cero."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Tu postura quedó clara. Pero no escuché la fuente de tu segunda razón. Prueba esa parte otra vez."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "Y no te apresures con la objeción. Alguien puede tener una buena razón para no estar de acuerdo."
+          },
+          {
+            "speaker": "Imani",
+            "text": "Midamos el ensayo completo con diapositivas y citas orales. En preparatoria, de tres a cinco minutos; en el nivel universitario, de cinco a siete."
+          },
+          {
+            "speaker": "Maya",
+            "text": "Casi quise reescribirte todo. Es mejor hacer un cambio a la vez."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "¿Recuerdan el primer día? Me quería salir. Todavía me pongo nervioso, pero ya sé cómo prepararme. Y también quiero escuchar a los demás."
+          },
+          {
+            "speaker": "Mateo",
+            "text": "¿Puedo seguir yo? Necesito retroalimentación sobre mi argumento más débil."
+          },
+          {
+            "speaker": "Jordan",
+            "text": "Claro. ¿Qué cambio concreto harás después de tu propio ensayo?"
+          }
+        ]
+      },
+      "word_counts": {
+        "en": 134,
+        "es": 139
+      },
+      "text_characters": {
+        "en": 722,
+        "es": 793
+      },
+      "target_seconds": [
+        60,
+        90
+      ],
+      "reflection": {
+        "en": "Of course. What one specific change will you make after your own rehearsal?",
+        "es": "Claro. ¿Qué cambio concreto harás después de tu propio ensayo?"
+      }
+    }
+  ]
+}

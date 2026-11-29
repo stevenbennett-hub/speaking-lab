@@ -1,0 +1,12 @@
+{
+  "model_id": "eleven_multilingual_v2",
+  "output_format": "mp3_44100_128",
+  "voices": {"en": "s3TPKV1kjDlVtZbl4Ksh", "es": "ojGau167OE7nUATM1xDa"},
+  "voice_names": {"en": "Adam - Engaging, Friendly and Bright", "es": "Marto - Español (México) Conversacional"},
+  "settings_id": {"en": "en-2026-11-26", "es": "es-2026-11-26"},
+  "voice_settings": {
+    "en": {"stability": 0.55, "similarity_boost": 0.78, "style": 0.0, "use_speaker_boost": true, "speed": 0.95},
+    "es": {"stability": 0.55, "similarity_boost": 0.78, "style": 0.0, "use_speaker_boost": true, "speed": 0.93}
+  },
+  "estimated_credits_per_character": {"en": "1", "es": "1"}
+}

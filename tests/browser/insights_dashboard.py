@@ -1,0 +1,88 @@
+# Teacher Studio Learning Insights prototype (Nov 28, 2026): instructor-only, FICTIONAL data, opened straight from disk.
+#   python3 tests/browser/insights_dashboard.py [SHOTS_DIR]
+# Checks: fictional banner; seven views; tab keyboard navigation (arrows, Home/End); filters by period, lesson, objective,
+# question and language change the view; planted demonstration patterns appear in Questions; small-cell suppression; no
+# network requests and nothing stored; phone width without horizontal scroll; dark theme; no page errors.
+import sys, os, tempfile
+from playwright.sync_api import sync_playwright
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SH = sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp(prefix="li-"); os.makedirs(SH, exist_ok=True)
+URL = "file://" + os.path.join(ROOT, "tools/insights/learning-insights.html"); R = []
+def ok(name, cond, info=""): R.append(("PASS " if cond else "FAIL ") + name + ("" if cond else f"  [{info}]"))
+with sync_playwright() as p:
+    b = p.chromium.launch(); errs = []; reqs = []
+    pg = b.new_page(viewport={"width": 1280, "height": 900})
+    pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.on("request", lambda r: reqs.append(r.url) if not r.url.startswith("file://") else None)
+    pg.goto(URL); pg.wait_for_selector("#view")
+    body = pg.inner_text("body")
+    ok("fictional banner", "FICTIONAL" in body)
+    tabs = pg.eval_on_selector_all("[role=tab]", "els => els.map(e => e.dataset.tab)")
+    # Updated (Nov 28, corrections): an eighth view, "Understanding vs. application" (real-world transfer), was added.
+    ok("eight views", tabs == ["overview", "objectives", "questions", "transfer", "voice", "recs", "growth", "improve"], tabs)
+    for t in tabs:
+        pg.click(f"#t-{t}"); txt = pg.inner_text("#view")
+        ok(f"view {t} draws", len(txt.strip()) > 40 and pg.get_attribute(f"#t-{t}", "aria-selected") == "true", txt[:80])
+    pg.click("#t-overview"); pg.focus("#t-overview"); pg.keyboard.press("ArrowRight")
+    ok("ArrowRight moves to the next view", pg.evaluate("document.activeElement.id") == "t-objectives" and pg.get_attribute("#t-objectives", "aria-selected") == "true")
+    pg.keyboard.press("End"); ok("End goes to the last view", pg.evaluate("document.activeElement.id") == "t-improve")
+    pg.keyboard.press("Home"); ok("Home goes to the first view", pg.evaluate("document.activeElement.id") == "t-overview")
+    pg.click("#t-questions"); allq = pg.inner_text("#view")
+    ok("planted key issue shown in Questions", "Check the key" in allq or "key" in allq.lower(), allq[:200])
+    ok("planted patterns labelled as planted", "lanted" in allq)
+    ok("difficult is not defective wording", "defective" not in allq.lower() or "not defective" in allq.lower())
+    pg.select_option("[data-f=period]", "P2"); p2 = pg.inner_text("#view")
+    ok("period filter changes the view", p2 != allq)
+    pg.select_option("[data-f=period]", "all"); pg.select_option("[data-f=lesson]", "u1-speech-anxiety")
+    les = pg.inner_text("#view"); ok("lesson filter narrows questions", "speech-anxiety" in les and "respectful-audience" not in les, les[:200])
+    objs = pg.eval_on_selector_all("[data-f=objective] option", "els => els.map(e => e.value)")
+    ok("objective filter lists only that lesson's objectives", len(objs) > 1 and all(o == "all" or o.startswith("u1-speech-anxiety:") for o in objs), objs)
+    pg.select_option("[data-f=objective]", objs[1]); ok("objective filter applies", pg.input_value("[data-f=objective]") == objs[1])
+    pg.select_option("[data-f=objective]", "all")
+    qopts = pg.eval_on_selector_all("[data-f=q] option", "els => els.map(e => e.value)")
+    pg.select_option("[data-f=q]", qopts[1]); one = pg.inner_text("#view")
+    ok("question filter shows one question with its version", "v0.1.0" in one or "0.1.0" in one, one[:200])
+    pg.select_option("[data-f=lang]", "es"); ok("question language filter applies", pg.inner_text("#view") != one)
+    # small cells: one period, one day, Spanish version only -> counts below 5 are shown as <5, never as exact numbers
+    pg.select_option("[data-f=q]", "all"); pg.select_option("[data-f=lesson]", "all"); pg.select_option("[data-f=period]", "P1")
+    pg.select_option("[data-f=lang]", "es"); pg.click("#t-questions")
+    ok("small groups suppressed", "<5" in pg.inner_text("#view") or "fewer than 5" in pg.inner_text("#view").lower())
+    # Corrections (Nov 28): versions apart, discrimination unavailable without evidence, threshold setting, transfer view,
+    # complementary suppression, attempted vs completed, matched growth, dismissible flags (page memory only).
+    pg.select_option("[data-f=lang]", "all"); pg.select_option("[data-f=period]", "all"); pg.select_option("[data-f=lesson]", "u1-keyword-rehearsal")
+    vopts = pg.eval_on_selector_all("[data-f=q] option", "els => els.map(e => e.value)")
+    ok("question filter lists each version separately", "u1-keyword-rehearsal:q01@0.1.0" in vopts and "u1-keyword-rehearsal:q01@0.2.0" in vopts, vopts)
+    pg.select_option("[data-f=q]", "u1-keyword-rehearsal:q01@0.2.0"); v2 = pg.inner_text("#view")
+    ok("a revised version is analysed on its own", "v0.2.0" in v2 and "never pooled" in v2, v2[:300])
+    pg.select_option("[data-f=q]", "all"); pg.select_option("[data-f=lesson]", "all"); pg.select_option("[data-f=period]", "P1")
+    ok("discrimination shows as unavailable (with the reason) when the evidence is too thin", "unavailable:" in pg.inner_text("#view"))
+    pg.select_option("[data-f=period]", "all"); pg.click("#t-transfer"); tv = pg.inner_text("#view")
+    ok("transfer view: the planted gap is flagged and hypothetical answers are not behavior", "Understands, harder to apply" in tv and "never evidence of what a student does outside class" in tv)
+    pg.click("#t-overview"); ov = pg.inner_text("#view")
+    ok("overview: attempted and completed are separate; matched first → latest", "Attempted" in ov and "Completed" in ov and "Same students: first → latest" in ov and "Real-world transfer" in ov)
+    pg.select_option("[data-f=min]", "10"); pg.select_option("[data-f=lang]", "es"); pg.select_option("[data-f=period]", "P1"); pg.click("#t-questions")
+    ok("stricter threshold applies everywhere (<10)", "<10" in pg.inner_text("#view") or "Fewer than 10" in pg.inner_text("#view"))
+    pg.select_option("[data-f=min]", "5"); pg.select_option("[data-f=lang]", "all"); pg.select_option("[data-f=period]", "all")
+    pg.click("#t-questions"); n0 = pg.locator("[data-dismiss]").count(); pg.locator("[data-dismiss]").first.click()
+    ok("a flag can be dismissed for the session", pg.locator("[data-dismiss]").count() == n0 - 1 and pg.locator("[data-undismiss]").count() == 1)
+    pg.click("#t-objectives"); hm = pg.inner_text("#view")
+    ok("objectives heatmap by period with complementary suppression explained", "P1" in hm and "P6" in hm and "can't be worked out" in hm)
+    pg.select_option("[data-f=path]", "col"); pg.select_option("[data-f=period]", "P1")
+    ok("a cohort below the threshold hides the whole view", "everything is hidden" in pg.inner_text("#view"), pg.inner_text("#view")[:200])
+    pg.select_option("[data-f=path]", "all"); pg.select_option("[data-f=period]", "all")
+    ok("no ranking language", not any(w in pg.inner_text("body").lower() for w in ["leaderboard", "lowest student", "top students", "rank "]))
+    ok("nothing stored", pg.evaluate("localStorage.length + sessionStorage.length") == 0)
+    pg.screenshot(path=f"{SH}/insights-desktop.png", full_page=False)
+    ph = b.new_page(viewport={"width": 390, "height": 844}, color_scheme="dark"); ph.on("pageerror", lambda e: errs.append(str(e)))
+    ph.goto(URL); ph.wait_for_selector("#view")
+    for t in tabs:
+        ph.click(f"#t-{t}")
+        ok(f"phone width fits ({t})", ph.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), ph.evaluate("document.documentElement.scrollWidth"))
+    bg = ph.evaluate("getComputedStyle(document.body).backgroundColor")
+    ok("dark theme applies", bg != "rgb(255, 255, 255)", bg)
+    ph.screenshot(path=f"{SH}/insights-phone-dark.png")
+    ok("no network requests", not reqs, reqs[:3])
+    ok("no page errors", not errs, errs[:2])
+    b.close()
+print("\n".join(R)); f = sum(r.startswith("FAIL") for r in R)
+print(f"{len(R) - f}/{len(R)} passed. Screenshots: {SH}"); sys.exit(1 if f else 0)

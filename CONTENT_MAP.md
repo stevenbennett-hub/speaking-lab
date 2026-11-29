@@ -4,6 +4,12 @@ How each chapter of *Exploring Public Speaking* (Version 4.1) connects to The Sp
 
 Section numbers and pages refer to Version 4.1. The textbook website lists Version 4.2 (July 2023) as current; check section numbers if your students use 4.2.
 
+**Textbook platforms (Nov 25, 2026 decision):**
+- High School Speech uses the **LibreTexts 4e** edition (https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)).
+- College Public Speaking uses the **OpenALG Manifold Version 4.2** (https://alg.manifoldapp.org/projects/exploring-public-speaking).
+- Both are CC BY-NC-SA 4.0.
+- **This map still uses Version 4.1 numbering.** ChatGPT's crosswalk (`CURRICULUM_MAP.md`) will reconcile chapters and sections across the editions; numbers may differ. See `docs/learn/INSTRUCTIONAL_DESIGN.md`.
+
 ## Chapter 1: The Basics of Public Speaking (p. 1)
 
 **Focus:** What public speaking is, how communication works, and where speaking anxiety comes from.

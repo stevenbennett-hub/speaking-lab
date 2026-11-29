@@ -1,4 +1,4 @@
-// Slice 12 refinements: dark default for first-time visitors (saved choices kept), lab feedback and unit-unlock sounds
+// Slice 12 refinements: theme default for first-time visitors (light since Nov 28; saved choices kept), lab feedback and unit-unlock sounds
 // through the central audio manager, revised AI notes, substitute extensions limited to what has been taught, the
 // spring exit reflection, the chosen sound files, and documentation that matches the new navigation.
 import { test } from "node:test";
@@ -23,13 +23,17 @@ function env(stored) {
 }
 const tick = () => new Promise(r => setTimeout(r, 0));
 
-test("dark mode is the default for first-time visitors; saved choices and earlier visitors keep their look", () => {
-  const script = page.slice(page.indexOf("/* Slice 12 refinement: dark is the default"), page.indexOf("</script>", page.indexOf("/* Slice 12 refinement: dark is the default")));
+// Nov 28, 2026 (Mr. Bennett, visual design decision): LIGHT is now the default for first-time visitors (was dark since the
+// Slice 12 refinement). A saved choice is still always kept, and nothing is written until the student chooses.
+test("light mode is the default for first-time visitors; a saved light or dark choice is always kept", () => {
+  const mark = "/* Appearance: light or dark, remembered on this computer. Nov 28, 2026";
+  const script = page.slice(page.indexOf(mark), page.indexOf("</script>", page.indexOf(mark)));
+  assert.ok(page.includes(mark));
   const run = stored => { const ls = new Map(Object.entries(stored)); const d = { dataset: {} }; vm.runInNewContext(script, { localStorage: { getItem: k => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, v) }, document: { documentElement: d } }); return [d.dataset.theme, ls.get("speakup-theme")]; };
-  assert.deepEqual(run({}), ["dark", undefined], "first visit: dark");
+  assert.deepEqual(run({}), ["light", undefined], "first visit: light, nothing written");
   assert.deepEqual(run({ "speakup-theme": "light" }), ["light", "light"], "a saved light choice is kept");
-  assert.deepEqual(run({ "speakup-theme": "dark" }), ["dark", "dark"]);
-  assert.deepEqual(run({ "speakup-path": "hs" }), ["light", "light"], "a student who used the site before keeps the light look they had");
+  assert.deepEqual(run({ "speakup-theme": "dark" }), ["dark", "dark"], "a saved dark choice is kept");
+  assert.deepEqual(run({ "speakup-path": "hs" }), ["light", undefined], "an earlier visitor without a saved choice also gets light");
   assert.match(read("../site/js/app.js"), /localStorage\.setItem\("speakup-theme", t\.value\)/, "Preferences still saves the choice");
 });
 

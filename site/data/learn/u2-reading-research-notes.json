@@ -1,0 +1,564 @@
+{
+  "schema": 1,
+  "id": "u2-reading-research-notes",
+  "version": "0.1.3",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C3 original bilingual draft, with localized instructional diagrams and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+      "note": "English \"professor\" → \"teacher\" (issue I-31); Spanish \"profesor\" unchanged. No other change."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.6 artwork package (instructor-requested)",
+      "note": "C10.6 cinematic opening photograph on c01 (fictional people and settings; any printed or on-screen text is illustrative only), with bilingual alt text and caption. No lesson text, objective, check, journal or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Reading Research and Taking Notes",
+    "es": "Lectura de investigación y toma de notas"
+  },
+  "summary": {
+    "en": "A reference entry can provide background and vocabulary; an article may explain a more focused issue.",
+    "es": "Una entrada de referencia puede ofrecer contexto y vocabulario; un artículo puede explicar un asunto más delimitado."
+  },
+  "essentialQuestion": {
+    "en": "How do you keep useful information connected to its source?",
+    "es": "¿Cómo mantienes la información útil vinculada con su fuente?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 11
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 2,
+    "module": "research",
+    "topic": "reading-research-notes",
+    "textbook": [
+      {
+        "chapter": 5
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can use Gale reference entries and articles, and the Cite tool, to gather credible information.",
+      "es": "Puedo usar entradas de referencia y artículos de Gale, y la herramienta Cite, para reunir información confiable."
+    },
+    "lang": {
+      "en": "I can summarize a short passage in one or two sentences of my own words.",
+      "es": "Puedo resumir un pasaje corto en una o dos oraciones con mis propias palabras."
+    },
+    "college": {
+      "en": "I can use Gale's Peer-Reviewed filter, read a scholarly article for its main claim, and use the Cite tool.",
+      "es": "Puedo usar el filtro Peer-Reviewed de Gale, leer un artículo académico para encontrar su afirmación principal y usar la herramienta Cite."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "reference-entry",
+      "term": {
+        "en": "reference entry",
+        "es": "entrada de referencia"
+      },
+      "pronounce": {
+        "en": "REF-er-ens EN-tree"
+      },
+      "def": {
+        "en": "An overview that often introduces a person, topic or concept.",
+        "es": "Un panorama que suele presentar a una persona, tema o concepto."
+      }
+    },
+    {
+      "id": "paraphrase",
+      "term": {
+        "en": "paraphrase",
+        "es": "paráfrasis"
+      },
+      "pronounce": {
+        "en": "PAR-uh-frayz"
+      },
+      "cognate": true,
+      "def": {
+        "en": "A restatement of meaning using your own words and structure.",
+        "es": "Una reformulación del significado con tus propias palabras y estructura."
+      }
+    },
+    {
+      "id": "peer-review",
+      "term": {
+        "en": "peer review",
+        "es": "revisión por pares"
+      },
+      "pronounce": {
+        "en": "PEER ree-VYOO"
+      },
+      "def": {
+        "en": "Evaluation of scholarly work by other specialists before publication.",
+        "es": "Evaluación de un trabajo académico por otros especialistas antes de publicarse."
+      }
+    },
+    {
+      "id": "annotation",
+      "term": {
+        "en": "annotation",
+        "es": "anotación"
+      },
+      "pronounce": {
+        "en": "an-uh-TAY-shun"
+      },
+      "cognate": true,
+      "def": {
+        "en": "A note summarizing or evaluating a source and its intended use.",
+        "es": "Una nota que resume o evalúa una fuente y su uso previsto."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original examples and diagrams; aligned with existing pacing. No legacy text or imagery reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 5: Researching Your Speech Topic",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/05:_Researching_Your_Speech_Topic",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 5: Researching Your Speeches",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/54c3fe7f-4867-494a-8c2f-61747d101c7d",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 5,
+      "title": {
+        "en": "Researching Your Speech Topic",
+        "es": "Researching Your Speech Topic (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/05:_Researching_Your_Speech_Topic",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 5,
+      "title": {
+        "en": "Researching Your Speeches",
+        "es": "Researching Your Speeches (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/54c3fe7f-4867-494a-8c2f-61747d101c7d",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Reading Research and Taking Notes",
+        "es": "Lectura de investigación y toma de notas"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A reference entry can provide background and vocabulary; an article may explain a more focused issue. Neither format is automatically better for every question. Read to find the information your speech needs, then create notes you can trace back to the original source."
+        ],
+        "es": [
+          "Una entrada de referencia puede ofrecer contexto y vocabulario; un artículo puede explicar un asunto más delimitado. Ningún formato es automáticamente mejor para todas las preguntas. Lee para encontrar lo que necesita tu discurso y toma notas que puedas vincular con la fuente original."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u2-reading-research-notes/u2-active-reading-c01-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student highlights and annotates a printed article while keeping notes and sticky tabs nearby.",
+          "es": "Una estudiante subraya y anota un artículo impreso mientras mantiene notas y pestañas adhesivas cerca."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration of active reading with highlighting, notes, and questions.",
+          "es": "Ilustración de una lectura activa con subrayado, notas y preguntas."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "reference-entry",
+        "paraphrase",
+        "peer-review",
+        "annotation"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "The author explains ___. This supports ___."
+          ],
+          "es": [
+            "El autor explica ___. Esto respalda ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Read for an answer",
+        "es": "Lee para encontrar una respuesta"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Read the opening or summary for the main idea. Then examine the relevant passage and its context. Identify what the author actually says, not what you hope the source says. Use Gale’s Cite tool where available to save the citation details, but check the generated reference against the original record."
+        ],
+        "es": [
+          "Lee la introducción o el resumen para identificar la idea principal. Después examina el pasaje pertinente y su contexto. Identifica lo que realmente afirma el autor, no lo que esperas que diga. Usa la herramienta Cite de Gale cuando esté disponible, pero comprueba la referencia generada con el registro original."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-reading-research-notes/concept-1.en.svg",
+          "es": "media/learn/u2-reading-research-notes/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "From article to evidence: Read — Find the main idea.; Select — Choose a relevant detail.; Verify — Check context and source..",
+          "es": "Del artículo a la evidencia: Lee — Encuentra la idea principal.; Selecciona — Elige un detalle pertinente.; Verifica — Comprueba contexto y fuente.."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Keep the source with the note",
+        "es": "Vincula la nota a la fuente"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Record the source’s author, date, title and location, plus the page or section if available. Mark direct quotations clearly; paraphrase by understanding the idea, setting the passage aside and restating it accurately. Keep your own interpretation separate. A paraphrase still needs attribution. AI output is not a verified research source. Follow the class policy: grammar and spelling feedback on your own writing only unless the teacher gives explicit permission for another use."
+        ],
+        "es": [
+          "Registra el autor, la fecha, el título y la ubicación de la fuente, además de la página o sección si está disponible. Marca claramente las citas textuales; parafrasea comprendiendo la idea, apartando el pasaje y reformulándolo con precisión. Separa tu interpretación. Una paráfrasis también requiere atribución. La respuesta de la IA no es una fuente de investigación verificada. Sigue la política de la clase: solo retroalimentación sobre gramática y ortografía de tu propio texto, salvo otro permiso explícito del profesor."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-reading-research-notes/concept-2.en.svg",
+          "es": "media/learn/u2-reading-research-notes/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "One traceable research note: Source — Author • date • title • location; Note — Accurate paraphrase or marked quote; Use — Which main point does it support?.",
+          "es": "Una nota de investigación rastreable: Fuente — Autor • fecha • título • ubicación; Nota — Paráfrasis precisa o cita marcada; Uso — ¿Qué punto principal respalda?."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Traceable note",
+            "es": "Nota rastreable"
+          },
+          "text": {
+            "en": "Fictional note: The club began with volunteers. Source: author, title, year, section. Use: origins.",
+            "es": "Nota ficticia: El club comenzó con voluntarios. Fuente: autor, título, año, sección. Uso: orígenes."
+          },
+          "why": {
+            "en": "The information is attached to a retrievable source record.",
+            "es": "La información está vinculada a un registro recuperable."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Lost context",
+            "es": "Contexto perdido"
+          },
+          "text": {
+            "en": "Copy a sentence into notes with no source or quotation marks.",
+            "es": "Copia una oración en las notas sin fuente ni comillas."
+          },
+          "why": {
+            "en": "Later you cannot distinguish copied words or verify them.",
+            "es": "Después no podrás distinguir las palabras copiadas ni verificarlas."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "You rewrite a source’s idea in your own words. What must you keep?",
+          "es": "Reformulas la idea de una fuente con tus propias palabras. ¿Qué debes conservar?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "The original wording only, without identifying information.",
+              "es": "Solo las palabras originales, sin datos de identificación."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "That is not a traceable paraphrase.",
+              "es": "Eso no es una paráfrasis rastreable."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "The source details and enough context to check accuracy.",
+              "es": "Los datos de la fuente y contexto suficiente para comprobar la precisión."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Correct: paraphrases still need attribution.",
+              "es": "Correcto: las paráfrasis también requieren atribución."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Only the database name.",
+              "es": "Solo el nombre de la base de datos."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The database alone does not identify the article.",
+              "es": "La base de datos por sí sola no identifica el artículo."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Read in context. Keep each note with its source.",
+          "es": "Lee en contexto. Mantén cada nota con su fuente."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Choose one short passage from an assigned source. Read it, look away, explain its main idea aloud and compare your explanation with the original. Keep the source details in your own research notes.",
+        "es": "Elige un pasaje breve de una fuente asignada. Léelo, aparta la vista, explica en voz alta su idea principal y compara tu explicación con el original. Conserva los datos de la fuente en tus notas."
+      },
+      "frames": {
+        "en": [
+          "The author explains ___. This supports ___."
+        ],
+        "es": [
+          "El autor explica ___. Esto respalda ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas. Ask for clarification if needed."
+        ],
+        "es": [
+          "Usa tus propias ideas. Pide aclaraciones si las necesitas."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Use the Peer-Reviewed filter when available in the assigned Gale database, then verify the article type. Read the abstract, identify the central claim and check the methods or evidence and limitations. Peer review is a quality-control step, not proof that every claim is true. For the existing annotated bibliography, summarize and evaluate the source and explain how it will support your speech."
+        ],
+        "es": [
+          "Usa el filtro Peer-Reviewed cuando esté disponible en la base de datos Gale asignada y verifica el tipo de artículo. Lee el resumen, identifica la afirmación central y examina métodos o evidencia y limitaciones. La revisión por pares es un control de calidad, no una garantía de verdad. Para la bibliografía anotada, resume y evalúa la fuente y explica cómo respaldará tu discurso."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "lab",
+      "heading": {
+        "en": "Apply your learning",
+        "es": "Aplica lo aprendido"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "links": [
+        {
+          "lab": "rlab",
+          "why": {
+            "en": "Apply these ideas using the existing course activity.",
+            "es": "Aplica estas ideas usando la actividad existente del curso."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Read in context.",
+          "Keep each note with its source.",
+          "Check generated citations."
+        ],
+        "es": [
+          "Lee en contexto.",
+          "Mantén cada nota con su fuente.",
+          "Revisa las citas generadas."
+        ]
+      }
+    }
+  ]
+}

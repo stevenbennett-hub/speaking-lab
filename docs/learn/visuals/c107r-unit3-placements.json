@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "package": "C10.7R Unit 3 corrective handoff v3",
+  "baseline": "C12 Phase B complete archive (includes C10.8R)",
+  "date": "2026-11-27",
+  "by": "ChatGPT / Claude integration",
+  "note": "C10.7R: updated draft illustrations ({cards}); no instructional content changed.",
+  "placements": [
+    {
+      "lesson": "u3-speech-openings-closings",
+      "card": "c07",
+      "title": {
+        "en": "Introductions, Transitions and Conclusions",
+        "es": "Introducciones, transiciones y conclusiones"
+      },
+      "action": "add",
+      "status": "draft",
+      "asset": "webp/u3-speech-openings-closings-c07-c107r.webp",
+      "master": "masters/u3-speech-openings-closings-c07-c107r.png",
+      "previous_image": null,
+      "new_image": {
+        "src": "media/learn/u3-speech-openings-closings/u3-speech-openings-closings-c07-c107r.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student holding a note card rehearses aloud with a partner at a library table.",
+          "es": "Un estudiante con una tarjeta de notas ensaya en voz alta con una compañera en una mesa de la biblioteca."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "inline",
+        "width": 1672,
+        "height": 941,
+        "caption": {
+          "en": "Illustration: rehearse your opening and a transition with a partner, then ask whether the main idea and next point are clear.",
+          "es": "Ilustración: ensaya tu inicio y una transición con una pareja de trabajo; después pregunta si la idea principal y el siguiente punto quedan claros."
+        }
+      }
+    },
+    {
+      "lesson": "u3-informative-foundations",
+      "card": "c01",
+      "title": {
+        "en": "Informative Speaking",
+        "es": "Discurso informativo"
+      },
+      "action": "replace",
+      "status": "draft",
+      "asset": "webp/u3-informative-foundations-c01-c107r.webp",
+      "master": "masters/u3-informative-foundations-c01-c107r.png",
+      "previous_image": {
+        "src": "media/learn/u3-informative-foundations/u3-informative-foundations-c01-c107-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student presents to classmates with a historical-style portrait projected behind her.",
+          "es": "Una estudiante expone ante sus compañeros con un retrato de estilo histórico proyectado detrás."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration of a biographical speech. The generated portrait is not a historical source.",
+          "es": "Ilustración de un discurso biográfico. El retrato generado no es una fuente histórica."
+        }
+      },
+      "new_image": {
+        "src": "media/learn/u3-informative-foundations/u3-informative-foundations-c01-c107r.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student with short natural curls holds a note card and addresses seated classmates in front of a blank whiteboard.",
+          "es": "Una estudiante de cabello rizado corto sostiene una tarjeta de notas y habla ante sus compañeros sentados frente a una pizarra en blanco."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941,
+        "caption": {
+          "en": "Illustration: an informative speaker helps listeners understand a topic with clear, accurate explanations.",
+          "es": "Ilustración: una oradora informativa ayuda al público a comprender un tema mediante explicaciones claras y precisas."
+        }
+      }
+    },
+    {
+      "lesson": "u3-presentation-aids",
+      "card": "c01",
+      "title": {
+        "en": "Presentation Aids That Teach",
+        "es": "Apoyos visuales que enseñan"
+      },
+      "action": "replace",
+      "status": "draft",
+      "asset": "webp/u3-presentation-aids-c01-c107r.webp",
+      "master": "masters/u3-presentation-aids-c01-c107r.png",
+      "previous_image": {
+        "src": "media/learn/u3-presentation-aids/u3-presentation-aids-c01-c107-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student gestures toward a large, historical-style railroad image displayed on an easel.",
+          "es": "Una estudiante señala una imagen grande de estilo histórico de un ferrocarril colocada en un caballete."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration of using a large visual aid. The generated railroad picture is not historical evidence.",
+          "es": "Ilustración del uso de un apoyo visual grande. La imagen generada del ferrocarril no es evidencia histórica."
+        }
+      },
+      "new_image": {
+        "src": "media/learn/u3-presentation-aids/u3-presentation-aids-c01-c107r.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student in glasses and a mustard sweater gestures beside a tabletop globe while three classmates listen.",
+          "es": "Un estudiante con gafas y suéter color mostaza hace gestos junto a un globo terráqueo de mesa mientras tres compañeros escuchan."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941,
+        "caption": {
+          "en": "Illustration: choose a visual aid that clarifies your point. This generated globe is illustrative, not a geographic source; use verified maps and visuals in your speech.",
+          "es": "Ilustración: elige un apoyo visual que aclare tu punto. Este globo generado es ilustrativo, no una fuente geográfica; usa mapas e imágenes verificados en tu discurso."
+        }
+      }
+    },
+    {
+      "lesson": "u3-true-stories",
+      "card": "c01",
+      "title": {
+        "en": "True Stories That Teach",
+        "es": "Historias verdaderas que enseñan"
+      },
+      "action": "replace",
+      "status": "draft",
+      "asset": "webp/u3-true-stories-c01-c107r.webp",
+      "master": "masters/u3-true-stories-c01-c107r.png",
+      "previous_image": {
+        "src": "media/learn/u3-true-stories/u3-true-stories-c01-c107-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student gestures as she speaks to a small group of classmates.",
+          "es": "Una estudiante hace gestos mientras habla con un pequeño grupo de compañeros."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration of storytelling. A true story must be supported by a credible source.",
+          "es": "Ilustración de una narración. Una historia verdadera debe estar respaldada por una fuente confiable."
+        }
+      },
+      "new_image": {
+        "src": "media/learn/u3-true-stories/u3-true-stories-c01-c107r.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student with long braids holds note cards and speaks to a small group in a library classroom. English presentation tips appear in the background.",
+          "es": "Una estudiante con trenzas largas sostiene tarjetas de notas y habla ante un pequeño grupo en un aula de biblioteca. Al fondo aparecen consejos de presentación en inglés."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941,
+        "caption": {
+          "en": "Fictional speaking scene, not historical evidence. Tell a short true story supported by a credible source and connect it to your main point. The background English signs are decorative, not lesson content.",
+          "es": "Escena ficticia de exposición, no evidencia histórica. Cuenta una historia breve y verdadera respaldada por una fuente confiable y conéctala con tu punto principal. Los carteles en inglés del fondo son decorativos, no contenido de la lección."
+        }
+      },
+      "review_gate": "Instructor approval required: English background signage and recurring braided character; keep existing image unless approved."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+archived: media/learn/u4-delivery-methods/u4-delivery-methods-c01-c108.webp
+archived: media/learn/u4-props-and-speaking/u4-props-and-speaking-c01-c108.webp
+archived: media/learn/u4-props-and-speaking/u4-props-and-speaking-c07-c108.webp
+5 placed (dry run); 0 already in place; 0 held; 0 conflict(s); 5 rows.
+
+archived: media/learn/u4-delivery-methods/u4-delivery-methods-c01-c108.webp
+archived: media/learn/u4-props-and-speaking/u4-props-and-speaking-c01-c108.webp
+archived: media/learn/u4-props-and-speaking/u4-props-and-speaking-c07-c108.webp
+5 placed; 0 already in place; 0 held; 0 conflict(s); 5 rows.
+
+0 placed (dry run); 5 already in place; 0 held; 0 conflict(s); 5 rows.
+
+Exact new image bytes, archived old files, and unchanged lesson contents except image objects, version and change notes verified. Full site regression not run.

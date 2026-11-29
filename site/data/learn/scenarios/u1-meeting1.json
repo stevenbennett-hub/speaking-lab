@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-28",
+  "$comment": "Scenario questions for class meeting 1 (Module 1 acceptance finding 003, directed by Mr. Bennett, Nov 28, 2026). Claude draft, written for review: four plausible options, one best answer, individual feedback for every option, retry without penalty. Shown on the named example card before its examples; practice only: nothing is stored, scored or counted as a lesson check. Never narrated until approved and recorded. Draft files never deploy (learn-prod-filter). Issue I-72.",
+  "scenarios": {
+    "u1-respectful-audience:c05": {
+      "id": "sc-c05",
+      "kind": "single",
+      "prompt": {
+        "en": "Imagine this: Jordan is presenting and loses his place. A few people start to whisper. What is the most respectful thing you could do?",
+        "es": "Imagina esto: Jordan está presentando y pierde el hilo. Algunas personas empiezan a susurrar. ¿Qué es lo más respetuoso que podrías hacer?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Wait quietly, keep facing Jordan and give him some time.",
+            "es": "Esperar en silencio, seguir mirando a Jordan y darle tiempo."
+          },
+          "correct": true,
+          "feedback": {
+            "en": "Yes. Quiet, patient attention takes pressure off and tells Jordan the room is still with him.",
+            "es": "Sí. La atención tranquila y paciente quita presión y le dice a Jordan que el grupo sigue con él."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Whisper the next line to him so that he can finish faster.",
+            "es": "Susurrarle la siguiente línea para que pueda terminar más rápido."
+          },
+          "correct": false,
+          "feedback": {
+            "en": "Your intent is kind, but a whisper during a speech can distract him and the audience. A pause is his to use.",
+            "es": "Tu intención es buena, pero un susurro durante un discurso puede distraerlo a él y al público. La pausa le pertenece a él."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Look down at your laptop so he does not feel watched.",
+            "es": "Mirar tu computadora para que no se sienta observado."
+          },
+          "correct": false,
+          "feedback": {
+            "en": "Looking away can feel like you stopped listening. During speeches your laptop stays closed, and steady attention helps more.",
+            "es": "Apartar la mirada puede parecer que dejaste de escuchar. Durante los discursos la computadora se cierra, y la atención constante ayuda más."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Clap to encourage him before he starts speaking again.",
+            "es": "Aplaudir para animarlo antes de que vuelva a hablar."
+          },
+          "correct": false,
+          "feedback": {
+            "en": "Encouragement matters, but clapping in the middle interrupts. Save applause for the end, and wait quietly for now.",
+            "es": "El ánimo importa, pero aplaudir a la mitad interrumpe. Guarda el aplauso para el final y espera en silencio por ahora."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "Respectful listeners give a speaker time and attention without adding pressure.",
+        "es": "El público respetuoso le da tiempo y atención a quien habla sin aumentar la presión."
+      }
+    },
+    "u1-transactional-communication:c05": {
+      "id": "sc-c05",
+      "kind": "single",
+      "prompt": {
+        "en": "Imagine this: Maya tells her group, \"Open the outline.\" A classmate frowns and asks, \"Which one?\" In the transactional model, what is happening?",
+        "es": "Imagina esto: Maya le dice a su grupo: «Abran el esquema». Un compañero frunce el ceño y pregunta: «¿Cuál?». Según el modelo transaccional, ¿qué está pasando?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Maya sent a message, and the classmate is only receiving it.",
+            "es": "Maya envió un mensaje y el compañero solo lo está recibiendo."
+          },
+          "correct": false,
+          "feedback": {
+            "en": "In the transactional model nobody is only a receiver. The frown and the question are messages too.",
+            "es": "En el modelo transaccional nadie es solo receptor. El ceño fruncido y la pregunta también son mensajes."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Both are sending and receiving, and the question is feedback.",
+            "es": "Ambos envían y reciben, y la pregunta es retroalimentación."
+          },
+          "correct": true,
+          "feedback": {
+            "en": "Yes. Both people communicate at the same time, and the feedback lets Maya clarify and build shared meaning.",
+            "es": "Sí. Ambas personas se comunican al mismo tiempo, y la retroalimentación le permite a Maya aclarar y construir un significado compartido."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The classmate interrupted, so the communication has broken down.",
+            "es": "El compañero interrumpió, así que la comunicación falló."
+          },
+          "correct": false,
+          "feedback": {
+            "en": "A question is not a breakdown. It is feedback that helps the two of them reach the same meaning.",
+            "es": "Una pregunta no es un fallo. Es retroalimentación que los ayuda a llegar al mismo significado."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Maya chose the wrong channel, so she should send a written note.",
+            "es": "Maya eligió el canal equivocado, así que debe enviar una nota escrita."
+          },
+          "correct": false,
+          "feedback": {
+            "en": "Speaking was a fine channel here. The feedback shows what to clarify, not that the channel failed.",
+            "es": "Hablar era un buen canal aquí. La retroalimentación muestra qué aclarar, no que el canal fallara."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "In the transactional model, people send and receive at the same time, and feedback helps them build shared meaning.",
+        "es": "En el modelo transaccional, las personas envían y reciben al mismo tiempo, y la retroalimentación las ayuda a construir un significado compartido."
+      }
+    },
+    "u1-communication-barriers:c04": {
+      "id": "sc-c04",
+      "kind": "single",
+      "prompt": {
+        "en": "Imagine this: your partner is drawing from your directions, and their circle ends up in the wrong place. Which direction would repair the message best?",
+        "es": "Imagina esto: tu pareja dibuja siguiendo tus instrucciones y su círculo queda en el lugar equivocado. ¿Qué instrucción repararía mejor el mensaje?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "\"No, not there. Put it somewhere over there on the left side.\"",
+            "es": "«No, ahí no. Ponlo por allá, en algún lugar del lado izquierdo»."
+          },
+          "correct": false,
+          "feedback": {
+            "en": "\"Somewhere on the left\" still leaves your partner guessing. A precise direction names the position and the size.",
+            "es": "«En algún lugar del lado izquierdo» todavía deja a tu pareja adivinando. Una instrucción precisa nombra la posición y el tamaño."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Move the small circle above the square, leaving a gap.\"",
+            "es": "«Mueve el círculo pequeño arriba del cuadrado, con un espacio»."
+          },
+          "correct": true,
+          "feedback": {
+            "en": "Yes. Naming the size, the position and the gap removes the guesswork.",
+            "es": "Sí. Nombrar el tamaño, la posición y el espacio elimina las suposiciones."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "\"Just erase it and draw whatever looks right.\"",
+            "es": "«Bórralo y dibuja lo que te parezca bien»."
+          },
+          "correct": false,
+          "feedback": {
+            "en": "That gives up on the message. The goal is to repair it so you both reach the same picture.",
+            "es": "Eso abandona el mensaje. La meta es repararlo para que ambos lleguen a la misma imagen."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "\"Listen more carefully this time, and then try drawing it again.\"",
+            "es": "«Escucha con más atención esta vez y luego intenta dibujarlo otra vez»."
+          },
+          "correct": false,
+          "feedback": {
+            "en": "The listener may have listened well. The repair comes from making the direction more precise.",
+            "es": "Puede que tu pareja sí haya escuchado bien. La reparación viene de hacer la instrucción más precisa."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "Precise directions name size, position and relationships, which reduces semantic noise.",
+        "es": "Las instrucciones precisas nombran tamaño, posición y relaciones, lo que reduce el ruido semántico."
+      }
+    }
+  }
+}

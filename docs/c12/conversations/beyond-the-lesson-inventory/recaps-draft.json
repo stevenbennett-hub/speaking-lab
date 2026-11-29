@@ -1,0 +1,4255 @@
+{
+  "schema": "speaking-lab-closing-conversations-proposal-v1",
+  "baseline": "speaking-lab-dev-2026-11-28.zip",
+  "status": "draft",
+  "scope": "Units 2–6 and optional Extended Learning; Unit 1 unchanged",
+  "episodes": [
+    {
+      "id": "u2-recap-01",
+      "opening_id": "u2-conversation-01",
+      "opening_title": {
+        "en": "Not Everybody Knows What You Know",
+        "es": "No todos saben lo que tú sabes"
+      },
+      "opening_source": "docs/c12/conversations/unit2/unit2-conversations-draft.json",
+      "opening_source_sha256": "9eba0ea146512805a6b2a0244fcb9e97f84c3d1c9e735596a6ef62dfa428d915",
+      "opening_transcript_sha256": {
+        "en": "63753fce403adc9c5aa9e51167c9e559912c07d7882ffc7a2265562997fa6eec",
+        "es": "5f81b655ca7ecabc1272d1278a19912e748a2e106639d092c75027e8ec83d49f"
+      },
+      "lesson": "u2-audience-analysis",
+      "lesson_title": {
+        "en": "Audience Analysis and Adaptation",
+        "es": "Análisis y adaptación al público"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 2,
+      "planned_day": "w03d1",
+      "catalog_order": 8,
+      "kind": "closing",
+      "title": {
+        "en": "He Asked a Different Question",
+        "es": "Me hizo otra pregunta"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "jordan",
+        "imani"
+      ],
+      "opening_cards_for_context": [
+        "c03",
+        "c04",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can analyze who is in my audience and explain how that changes what I say.",
+          "es": "Puedo analizar quiénes componen mi público y explicar cómo eso cambia lo que digo."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Jordan",
+          "en": "I tried explaining the club to my cousin again. This time I asked what he wanted to know first.",
+          "es": "Volví a explicarle el club a mi primo. Esta vez le pregunté primero qué quería saber."
+        },
+        {
+          "speaker": "Imani",
+          "en": "What did he ask?",
+          "es": "¿Qué te preguntó?"
+        },
+        {
+          "speaker": "Jordan",
+          "en": "How new members get involved. I dropped the abbreviations and gave him an example. He had more questions afterward.",
+          "es": "Cómo participan los nuevos miembros. Dejé las siglas y le di un ejemplo. Después hizo más preguntas."
+        },
+        {
+          "speaker": "Imani",
+          "en": "You changed the explanation, not the facts.",
+          "es": "Cambiaste la explicación, no los hechos."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "And I didn't need to guess what he knew just because he's younger than me.",
+          "es": "Y no tuve que adivinar qué sabía solo porque es menor que yo."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "How would you explain a familiar workplace task to a new employee without assuming what they already know?",
+        "es": "¿Cómo explicarías una tarea conocida del trabajo a alguien recién contratado sin suponer lo que ya sabe?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 64,
+        "es": 55
+      },
+      "spoken_characters": {
+        "en": 343,
+        "es": 303
+      }
+    },
+    {
+      "id": "u2-recap-02",
+      "opening_id": "u2-conversation-02",
+      "opening_title": {
+        "en": "That Was Not Helpful",
+        "es": "Eso no ayudó"
+      },
+      "opening_source": "docs/c12/conversations/unit2/unit2-conversations-draft.json",
+      "opening_source_sha256": "9eba0ea146512805a6b2a0244fcb9e97f84c3d1c9e735596a6ef62dfa428d915",
+      "opening_transcript_sha256": {
+        "en": "590c9f2bc2cc775f662890fb2d8d3215bfbbf9bded3941f81216754b4f28d4a5",
+        "es": "7fc9ad2896709d793e81686b18318b64643eaccfb9f1af3083b5d6519c37835e"
+      },
+      "lesson": "u2-listening-peer-feedback",
+      "lesson_title": {
+        "en": "Listening and Useful Peer Feedback",
+        "es": "Escucha y retroalimentación útil"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 2,
+      "planned_day": "w03d2",
+      "catalog_order": 9,
+      "kind": "closing",
+      "title": {
+        "en": "That Actually Helped",
+        "es": "Eso sí me ayudó"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "imani"
+      ],
+      "opening_cards_for_context": [
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can give respectful, specific peer feedback on a speech.",
+          "es": "Puedo dar retroalimentación respetuosa y específica sobre un discurso."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "Listen to the sentence I added between my two points. Does that make the change clearer?",
+          "es": "Escucha la oración que agregué entre mis dos puntos. ¿Se entiende mejor el cambio?"
+        },
+        {
+          "speaker": "Imani",
+          "en": "Yes. I heard how the first idea connects to the second. The last part was a little fast, though.",
+          "es": "Sí. Entendí cómo se conecta la primera idea con la segunda. Aunque la última parte fue un poco rápida."
+        },
+        {
+          "speaker": "Maya",
+          "en": "I'll practice that part again. It's easier when I know exactly what to work on.",
+          "es": "Voy a ensayar esa parte otra vez. Es más fácil cuando sé exactamente qué mejorar."
+        },
+        {
+          "speaker": "Imani",
+          "en": "And thanks for telling me my first comment wasn't useful. I needed feedback too.",
+          "es": "Y gracias por decirme que mi primer comentario no sirvió. Yo también necesitaba retroalimentación."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "A teammate asks how to improve a presentation. Give one specific observation and one achievable next step.",
+        "es": "Un compañero de equipo pregunta cómo mejorar una presentación. Da una observación específica y un siguiente paso alcanzable.",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 64,
+        "es": 62
+      },
+      "spoken_characters": {
+        "en": 343,
+        "es": 363
+      }
+    },
+    {
+      "id": "u2-recap-03",
+      "opening_id": "u2-conversation-03",
+      "opening_title": {
+        "en": "An Entire Life in One Speech?",
+        "es": "¿Toda una vida en un discurso?"
+      },
+      "opening_source": "docs/c12/conversations/unit2/unit2-conversations-draft.json",
+      "opening_source_sha256": "9eba0ea146512805a6b2a0244fcb9e97f84c3d1c9e735596a6ef62dfa428d915",
+      "opening_transcript_sha256": {
+        "en": "b99320b2cc21eaab13174cfa29720a08ba2b83ac9eb9bec0a8251ba34805ffc3",
+        "es": "6232a84f384c1fdfaf0ad0d4b1c4e98d10a9694c08c05415fa29695d0de22a86"
+      },
+      "lesson": "u2-topic-and-purpose",
+      "lesson_title": {
+        "en": "Choosing a Topic and Purpose",
+        "es": "Elección del tema y propósito"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 2,
+      "planned_day": "w03d3",
+      "catalog_order": 10,
+      "kind": "closing",
+      "title": {
+        "en": "Room to Breathe",
+        "es": "Un poco de espacio"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can choose a Heritage Month person and narrow my topic to fit the audience and time.",
+          "es": "Puedo elegir a una persona para el Mes de la Herencia y enfocar mi tema según el público y el tiempo."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "I narrowed my Heritage Month topic to one contribution and its impact. I still have a page of notes that won't fit.",
+          "es": "Reduje mi tema del Mes de la Herencia a una contribución y su impacto. Todavía tengo una página de apuntes que no cabe."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "Keep those notes. They might help you later. What's your purpose for this speech?",
+          "es": "Guarda esos apuntes. Tal vez te sirvan después. ¿Cuál es el propósito de este discurso?"
+        },
+        {
+          "speaker": "Maya",
+          "en": "To help listeners understand that contribution. I'll check my sources and the time limit before I settle on the focus.",
+          "es": "Ayudar al público a comprender esa contribución. Revisaré mis fuentes y el límite de tiempo antes de decidir el enfoque."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "Sounds like you can actually start now.",
+          "es": "Parece que ya puedes empezar."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "You have two minutes to explain a community project at a meeting. How would you narrow your topic and decide what listeners need to know?",
+        "es": "Tienes dos minutos para explicar un proyecto comunitario en una reunión. ¿Cómo delimitarías el tema y decidirías qué necesita saber el público?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 63,
+        "es": 63
+      },
+      "spoken_characters": {
+        "en": 353,
+        "es": 355
+      }
+    },
+    {
+      "id": "u2-recap-04",
+      "opening_id": "u2-conversation-04",
+      "opening_title": {
+        "en": "Everybody Shared It",
+        "es": "Todo el mundo lo compartió"
+      },
+      "opening_source": "docs/c12/conversations/unit2/unit2-conversations-draft.json",
+      "opening_source_sha256": "9eba0ea146512805a6b2a0244fcb9e97f84c3d1c9e735596a6ef62dfa428d915",
+      "opening_transcript_sha256": {
+        "en": "c2794126faf8fc4fab6371002a420196b1ed7277c1b704c5a33cfa4a4211cf2d",
+        "es": "03dce450021a67f938fc7e57c931b160db00c63e7091bff32f78f7d40b538ffc"
+      },
+      "lesson": "u2-credible-sources",
+      "lesson_title": {
+        "en": "Evaluating Credible Sources",
+        "es": "Evaluar fuentes confiables"
+      },
+      "lesson_version": "0.3.2",
+      "unit": 2,
+      "planned_day": "w03d4",
+      "catalog_order": 11,
+      "kind": "closing",
+      "title": {
+        "en": "Still Not Verified",
+        "es": "Todavía sin verificar"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "mateo",
+        "maya"
+      ],
+      "opening_cards_for_context": [
+        "c03",
+        "c04",
+        "c05",
+        "c10"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can evaluate a source for credibility and relevance to a claim.",
+          "es": "Puedo evaluar la credibilidad y pertinencia de una fuente para una afirmación."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Mateo",
+          "en": "I checked those three pages. They all point back to the same post. None explains where the claim came from.",
+          "es": "Revisé esas tres páginas. Todas remiten a la misma publicación. Ninguna explica de dónde salió la afirmación."
+        },
+        {
+          "speaker": "Maya",
+          "en": "So three copies aren't three independent sources.",
+          "es": "Entonces tres copias no son tres fuentes independientes."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "I put a question mark beside the claim. I'll check the original author's qualifications and look for independent evidence.",
+          "es": "Puse un signo de interrogación junto a la afirmación. Revisaré las credenciales del autor original y buscaré evidencia independiente."
+        },
+        {
+          "speaker": "Maya",
+          "en": "Good. You don't have to decide it's false just because you haven't verified it.",
+          "es": "Bien. No tienes que decidir que es falsa solo porque aún no la has verificado."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "But I'm not ready to repeat it as a fact.",
+          "es": "Pero todavía no puedo repetirla como un hecho."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "A friend sends a widely shared claim about a product. What would you check before passing it on?",
+        "es": "Un amigo te envía una afirmación muy compartida sobre un producto. ¿Qué comprobarías antes de difundirla?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 70,
+        "es": 67
+      },
+      "spoken_characters": {
+        "en": 398,
+        "es": 422
+      }
+    },
+    {
+      "id": "u2-recap-05",
+      "opening_id": "u2-conversation-05",
+      "opening_title": {
+        "en": "The Search That Went Nowhere",
+        "es": "La búsqueda que no dio resultados"
+      },
+      "opening_source": "docs/c12/conversations/unit2/unit2-conversations-draft.json",
+      "opening_source_sha256": "9eba0ea146512805a6b2a0244fcb9e97f84c3d1c9e735596a6ef62dfa428d915",
+      "opening_transcript_sha256": {
+        "en": "21b554832bd3dfb665ae3ff1b2fb41dc11d4aed6a622b5cc1580fb323f6da84a",
+        "es": "4579e87b59eac2bce3aa82dcfeb45fa312cbb0405a429f4601347a8cacf193fa"
+      },
+      "lesson": "u2-gale-search-strategies",
+      "lesson_title": {
+        "en": "Finding Sources in Gale",
+        "es": "Búsqueda de fuentes en Gale"
+      },
+      "lesson_version": "0.1.3",
+      "unit": 2,
+      "planned_day": "w03d5",
+      "catalog_order": 12,
+      "kind": "closing",
+      "title": {
+        "en": "One Better Search",
+        "es": "Una búsqueda mejor"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "mateo",
+        "jordan"
+      ],
+      "opening_cards_for_context": [
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can log in to Gale and find at least one credible source about my person.",
+          "es": "Puedo entrar a Gale y encontrar al menos una fuente confiable sobre mi persona."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Mateo",
+          "en": "Changing one search term helped. I found a reference entry and an article that actually discuss my person's work.",
+          "es": "Cambiar un término de búsqueda ayudó. Encontré una entrada de referencia y un artículo que sí hablan del trabajo de mi personaje histórico."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "Did either support that claim from the post?",
+          "es": "¿Alguno respaldaba la afirmación de la publicación?"
+        },
+        {
+          "speaker": "Mateo",
+          "en": "Not yet. But I checked the author, date and summary. I saved the useful results with their source details.",
+          "es": "Todavía no. Pero revisé el autor, la fecha y el resumen. Guardé los resultados útiles con los datos de sus fuentes."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "That's better than opening twenty tabs and hoping one has the answer.",
+          "es": "Eso es mejor que abrir veinte pestañas y esperar que una tenga la respuesta."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "How would you adjust a database search about a career if the first results are too broad?",
+        "es": "¿Cómo ajustarías una búsqueda en una base de datos sobre una profesión si los primeros resultados son demasiado generales?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 58,
+        "es": 65
+      },
+      "spoken_characters": {
+        "en": 332,
+        "es": 381
+      }
+    },
+    {
+      "id": "u2-recap-06",
+      "opening_id": "u2-conversation-06",
+      "opening_title": {
+        "en": "Wait, Whose Words Are Those?",
+        "es": "Espera, ¿de quién son esas palabras?"
+      },
+      "opening_source": "docs/c12/conversations/unit2/unit2-conversations-draft.json",
+      "opening_source_sha256": "9eba0ea146512805a6b2a0244fcb9e97f84c3d1c9e735596a6ef62dfa428d915",
+      "opening_transcript_sha256": {
+        "en": "e8877ade983942c4b899af5fe60ec4bd89d8e81cfb086a0268f418df6d92e028",
+        "es": "293eaa780f60380a0c2feb2988ae15591987be6aea762f2cf1380b84de46a67a"
+      },
+      "lesson": "u2-reading-research-notes",
+      "lesson_title": {
+        "en": "Reading Research and Taking Notes",
+        "es": "Lectura de investigación y toma de notas"
+      },
+      "lesson_version": "0.1.3",
+      "unit": 2,
+      "planned_day": "w04d1",
+      "catalog_order": 13,
+      "kind": "closing",
+      "title": {
+        "en": "Notes I Can Explain",
+        "es": "Apuntes que puedo explicar"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can use Gale reference entries and articles, and the Cite tool, to gather credible information.",
+          "es": "Puedo usar entradas de referencia y artículos de Gale, y la herramienta Cite, para reunir información confiable."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "I read that section again. Now my note explains the idea in words I actually understand. I checked it against the source.",
+          "es": "Volví a leer esa sección. Ahora mi apunte explica la idea con palabras que sí entiendo. Lo comparé con la fuente."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "Did you keep the source information?",
+          "es": "¿Conservaste los datos de la fuente?"
+        },
+        {
+          "speaker": "Maya",
+          "en": "Yes, and I marked the one sentence I quoted exactly. Even my paraphrase needs credit.",
+          "es": "Sí, y marqué la única oración que cité textualmente. Hasta mi paráfrasis necesita atribución."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "I took that unverified claim out of my notes. It felt like losing work, but at least I know what I can defend.",
+          "es": "Eliminé aquella afirmación sin verificar de mis apuntes. Sentí que perdía trabajo, pero al menos sé qué puedo respaldar."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "If you summarize a how-to article for your coworkers, how can you preserve its meaning and give credit?",
+        "es": "Si resumes un artículo de instrucciones para tus compañeros de trabajo, ¿cómo puedes conservar su significado y dar crédito?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 66,
+        "es": 60
+      },
+      "spoken_characters": {
+        "en": 352,
+        "es": 362
+      }
+    },
+    {
+      "id": "u2-recap-07",
+      "opening_id": "u2-conversation-07",
+      "opening_title": {
+        "en": "The Citation Button Is Not Magic",
+        "es": "El botón de citas no hace magia"
+      },
+      "opening_source": "docs/c12/conversations/unit2/unit2-conversations-draft.json",
+      "opening_source_sha256": "9eba0ea146512805a6b2a0244fcb9e97f84c3d1c9e735596a6ef62dfa428d915",
+      "opening_transcript_sha256": {
+        "en": "cbaac516d2d8ffb757e2b001e65299e31054e18c5dd63e8d17e5fdd4aca7981d",
+        "es": "04ff5f0be708c1831a8ccbeee2351328151dad142c50cb4691bc9624358a8887"
+      },
+      "lesson": "u2-apa-references",
+      "lesson_title": {
+        "en": "Building APA 7 References",
+        "es": "Elaboración de referencias APA 7"
+      },
+      "lesson_version": "0.1.1",
+      "unit": 2,
+      "planned_day": "w04d2",
+      "catalog_order": 14,
+      "kind": "closing",
+      "title": {
+        "en": "One Reference at a Time",
+        "es": "Una referencia a la vez"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "imani"
+      ],
+      "opening_cards_for_context": [
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can write APA 7 references using MyBib and Gale's Cite tool, and check them for errors.",
+          "es": "Puedo escribir referencias APA 7 usando MyBib y la herramienta Cite de Gale, y revisarlas para encontrar errores."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "The citation tool missed a detail. I checked the article and an APA example for that source type before fixing it.",
+          "es": "La herramienta de citas omitió un dato. Revisé el artículo y un ejemplo de APA para ese tipo de fuente antes de corregirlo."
+        },
+        {
+          "speaker": "Imani",
+          "en": "And the missing publication date?",
+          "es": "¿Y la fecha de publicación que faltaba?"
+        },
+        {
+          "speaker": "Maya",
+          "en": "I'm checking the rule for missing dates, not making one up. I saved the reference with my research notes.",
+          "es": "Estoy revisando la regla para las fechas desconocidas, no inventando una. Guardé la referencia con mis apuntes."
+        },
+        {
+          "speaker": "Imani",
+          "en": "That's a lot more useful than a perfect-looking reference nobody can trace.",
+          "es": "Eso es mucho más útil que una referencia de aspecto perfecto que nadie puede localizar."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "A citation generator fills in a detail you cannot find in the original source. What would you do before sharing the reference?",
+        "es": "Un generador de citas incluye un dato que no encuentras en la fuente original. ¿Qué harías antes de compartir la referencia?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 57,
+        "es": 62
+      },
+      "spoken_characters": {
+        "en": 327,
+        "es": 360
+      }
+    },
+    {
+      "id": "u2-recap-08",
+      "opening_id": "u2-conversation-08",
+      "opening_title": {
+        "en": "According to… Who?",
+        "es": "Según… ¿quién?"
+      },
+      "opening_source": "docs/c12/conversations/unit2/unit2-conversations-draft.json",
+      "opening_source_sha256": "9eba0ea146512805a6b2a0244fcb9e97f84c3d1c9e735596a6ef62dfa428d915",
+      "opening_transcript_sha256": {
+        "en": "5085e505ab2c2f6a10700587f3ea774ed370cfab92794b41b52651b20c64c9e0",
+        "es": "0b99592dd34dc1b358f47e027030c7dda4fbc80719765bdf8dc57930d4990a3c"
+      },
+      "lesson": "u2-oral-citations",
+      "lesson_title": {
+        "en": "Citing Sources Out Loud",
+        "es": "Citas orales de fuentes"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 2,
+      "planned_day": "w04d3",
+      "catalog_order": 15,
+      "kind": "closing",
+      "title": {
+        "en": "Now I Know Who",
+        "es": "Ahora sé de quién hablas"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "jordan",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can deliver an oral citation that names who, their credentials, where and when.",
+          "es": "Puedo decir una cita oral que nombra quién, sus credenciales, dónde y cuándo."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Jordan",
+          "en": "I tried my oral citation again. I put the verified author, relevant expertise, publication and date right before the information.",
+          "es": "Volví a ensayar mi cita oral. Mencioné el autor verificado, su experiencia relevante, la publicación y la fecha justo antes de la información."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "This time I could tell where the claim came from. You didn't have to read the whole reference aloud.",
+          "es": "Esta vez pude saber de dónde venía la afirmación. No tuviste que leer toda la referencia en voz alta."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "I still stumble over the name. I'll check its pronunciation and practice that line.",
+          "es": "Todavía me trabo con el nombre. Revisaré su pronunciación y ensayaré esa frase."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "That's worth the extra minute.",
+          "es": "Vale la pena dedicarle ese minuto extra."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "How would you introduce a reliable source during a community discussion so listeners can evaluate it?",
+        "es": "¿Cómo presentarías una fuente confiable durante una conversación comunitaria para que el público pueda evaluarla?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 58,
+        "es": 62
+      },
+      "spoken_characters": {
+        "en": 342,
+        "es": 362
+      }
+    },
+    {
+      "id": "u2-recap-09",
+      "opening_id": "u2-conversation-09",
+      "opening_title": {
+        "en": "I Have Notes, Not a Speech",
+        "es": "Tengo apuntes, no un discurso"
+      },
+      "opening_source": "docs/c12/conversations/unit2/unit2-conversations-draft.json",
+      "opening_source_sha256": "9eba0ea146512805a6b2a0244fcb9e97f84c3d1c9e735596a6ef62dfa428d915",
+      "opening_transcript_sha256": {
+        "en": "f6561181378e46befb73b6cadfba1be8e6ef2b25aba856510b301315a1a4fe6c",
+        "es": "c4598aa27794ca3996081c26a9e6930cbfd8c8cbbd40774da197eb1607b5ec2a"
+      },
+      "lesson": "u2-thesis-organization",
+      "lesson_title": {
+        "en": "Thesis and Speech Organization",
+        "es": "Tesis y organización del discurso"
+      },
+      "lesson_version": "0.1.1",
+      "unit": 2,
+      "planned_day": "w05d1",
+      "catalog_order": 16,
+      "kind": "closing",
+      "title": {
+        "en": "The Facts Have a Place",
+        "es": "Cada dato tiene su lugar"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "jordan"
+      ],
+      "opening_cards_for_context": [
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can write a thesis that previews three main points and choose an organizational pattern.",
+          "es": "Puedo escribir una tesis que anticipe tres puntos principales y elegir un patrón de organización."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "I moved my notes into three groups: early life, contributions and lasting impact. My thesis previews them in that order.",
+          "es": "Organicé mis apuntes en tres grupos: primeros años, contribuciones e impacto duradero. Mi tesis los anticipa en ese orden."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "Where did that interesting extra fact go?",
+          "es": "¿Dónde quedó aquel dato extra tan interesante?"
+        },
+        {
+          "speaker": "Maya",
+          "en": "In my research file. It doesn't support my central idea. I chose the order that helps explain the person's work, not the order I found the articles.",
+          "es": "En mi archivo de investigación. No respalda mi idea central. Elegí el orden que ayuda a explicar la obra de la persona, no el orden en que encontré los artículos."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "Now I can follow where you're going.",
+          "es": "Ahora entiendo hacia dónde vas."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "How would you organize three points in a short explanation to a supervisor so the central idea is clear?",
+        "es": "¿Cómo organizarías tres puntos en una explicación breve a un supervisor para que la idea central quede clara?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 61,
+        "es": 61
+      },
+      "spoken_characters": {
+        "en": 345,
+        "es": 361
+      }
+    },
+    {
+      "id": "u2-recap-10",
+      "opening_id": "u2-conversation-10",
+      "opening_title": {
+        "en": "My Card Is a Whole Essay",
+        "es": "Mi tarjeta parece un ensayo"
+      },
+      "opening_source": "docs/c12/conversations/unit2/unit2-conversations-draft.json",
+      "opening_source_sha256": "9eba0ea146512805a6b2a0244fcb9e97f84c3d1c9e735596a6ef62dfa428d915",
+      "opening_transcript_sha256": {
+        "en": "9ade1bf2c1728c13a9c00a8ceddac3e4d936cb9cba3682bf84867bb83e945756",
+        "es": "885adfba83043ffab27c513457f90a17ff43628eee0aeebb345a54883447259a"
+      },
+      "lesson": "u2-speech-outlines",
+      "lesson_title": {
+        "en": "Preparation and Speaking Outlines",
+        "es": "Esquemas de preparación y de exposición"
+      },
+      "lesson_version": "0.1.4",
+      "unit": 2,
+      "planned_day": "w05d2",
+      "catalog_order": 17,
+      "kind": "closing",
+      "title": {
+        "en": "A Card That Works",
+        "es": "Una tarjeta que funciona"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "jordan",
+        "imani"
+      ],
+      "opening_cards_for_context": [
+        "c03",
+        "c04",
+        "c05"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can tell the difference between a preparation outline and a speaking outline and start mine.",
+          "es": "Puedo distinguir entre un esquema de preparación y un esquema de exposición, y empezar el mío."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Jordan",
+          "en": "My preparation outline still has the details. But I turned the speaking card into cues, including transitions and enough information to cite my sources.",
+          "es": "Mi esquema de preparación conserva los detalles. Pero convertí la tarjeta de exposición en pistas, con transiciones y datos suficientes para citar mis fuentes."
+        },
+        {
+          "speaker": "Imani",
+          "en": "How did it feel when you tried it?",
+          "es": "¿Cómo te sentiste al probarla?"
+        },
+        {
+          "speaker": "Jordan",
+          "en": "I got stuck at one cue. I changed it to a word that reminds me what comes next.",
+          "es": "Me quedé trabado en una pista. La cambié por una palabra que me recuerda qué sigue."
+        },
+        {
+          "speaker": "Imani",
+          "en": "You tested your own solution. Want another run?",
+          "es": "Probaste tu propia solución. ¿Quieres ensayar otra vez?"
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "For a short team meeting, what details would you plan in advance and what cues would you actually bring?",
+        "es": "Para una reunión breve de equipo, ¿qué detalles prepararías de antemano y qué pistas llevarías contigo?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 58,
+        "es": 53
+      },
+      "spoken_characters": {
+        "en": 312,
+        "es": 327
+      }
+    },
+    {
+      "id": "u2-recap-11",
+      "opening_id": "u2-conversation-11",
+      "opening_title": {
+        "en": "A Good Story Still Needs Proof",
+        "es": "Una buena historia también necesita pruebas"
+      },
+      "opening_source": "docs/c12/conversations/unit2/unit2-conversations-draft.json",
+      "opening_source_sha256": "9eba0ea146512805a6b2a0244fcb9e97f84c3d1c9e735596a6ef62dfa428d915",
+      "opening_transcript_sha256": {
+        "en": "669841c38d5d53a01910585a3e3e72f892ea6d8b76564116ebd8296d0e75350d",
+        "es": "ea7df4b0ec89e8f76823e0a8eff96e76273141783ca570aa08b8e43f130f7784"
+      },
+      "lesson": "u2-supporting-evidence",
+      "lesson_title": {
+        "en": "Supporting Main Points with Evidence",
+        "es": "Respaldo de puntos principales con evidencia"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 2,
+      "planned_day": "w05d3",
+      "catalog_order": 18,
+      "kind": "closing",
+      "title": {
+        "en": "Better Than the Big Claim",
+        "es": "Mejor que la gran afirmación"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "mateo",
+        "maya"
+      ],
+      "opening_cards_for_context": [
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can support each main point with facts, examples or testimony.",
+          "es": "Puedo apoyar cada punto principal con datos, ejemplos o testimonios."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Mateo",
+          "en": "I tried telling the documented example out loud. It explains one contribution better than that dramatic claim ever did.",
+          "es": "Probé contar el ejemplo documentado en voz alta. Explica una contribución mejor que aquella afirmación tan llamativa."
+        },
+        {
+          "speaker": "Maya",
+          "en": "Did you connect it to your main point?",
+          "es": "¿Lo conectaste con tu punto principal?"
+        },
+        {
+          "speaker": "Mateo",
+          "en": "Yes. I explained what the evidence shows and what it doesn't. I kept the citation beside it.",
+          "es": "Sí. Expliqué lo que demuestra la evidencia y lo que no. Dejé la cita junto a ella."
+        },
+        {
+          "speaker": "Maya",
+          "en": "Now we have something worth building a speech around.",
+          "es": "Ahora tenemos algo que vale la pena convertir en un discurso."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "I'm glad I didn't settle for the first thing I found.",
+          "es": "Me alegra no haberme conformado con lo primero que encontré."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "A coworker recommends a change based on one success story. What additional evidence would help you evaluate the recommendation?",
+        "es": "Un compañero de trabajo recomienda un cambio basándose en un solo caso de éxito. ¿Qué evidencia adicional te ayudaría a evaluar la recomendación?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 64,
+        "es": 61
+      },
+      "spoken_characters": {
+        "en": 355,
+        "es": 358
+      }
+    },
+    {
+      "id": "u3-recap-01",
+      "opening_id": "u3-conversation-01",
+      "opening_title": {
+        "en": "More Than a List of Facts",
+        "es": "Más que una lista de datos"
+      },
+      "opening_source": "docs/c12/conversations/unit3/unit3-conversations-draft.json",
+      "opening_source_sha256": "1589a7ae7b9398c52c55b54f579dacbe25daf0687df66c0d891f4db4063c28d2",
+      "opening_transcript_sha256": {
+        "en": "2517ec14a012086947d4b335ac9494174d78074e282e72d9b05efdbe037bcdc0",
+        "es": "290e86ec8968b52f30bd1e84345c704180912ada566b130d1999b89a4c1dd6f1"
+      },
+      "lesson": "u3-informative-foundations",
+      "lesson_title": {
+        "en": "Informative Speaking",
+        "es": "Discurso informativo"
+      },
+      "lesson_version": "0.1.3",
+      "unit": 3,
+      "planned_day": "w06d1",
+      "catalog_order": 19,
+      "kind": "closing",
+      "title": {
+        "en": "What They'll Remember",
+        "es": "Lo que recordarán"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can explain the purpose of an informative speech and how it differs from persuasion.",
+          "es": "Puedo explicar el propósito de un discurso informativo y en qué se diferencia de la persuasión."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "I tried explaining my research without the dates in front of me. I finally had a central idea instead of a list.",
+          "es": "Intenté explicar mi investigación sin tener las fechas delante. Por fin tenía una idea central en vez de una lista."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "What do you want me to understand?",
+          "es": "¿Qué quieres que comprenda?"
+        },
+        {
+          "speaker": "Maya",
+          "en": "How this person's work developed and why a contribution mattered. I'm not asking listeners to support a cause; I'm helping them understand it.",
+          "es": "Cómo se desarrolló la obra de esta persona y por qué importó una contribución. No les pido que apoyen una causa; les ayudo a comprenderla."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "Keep the dates that help me see that connection.",
+          "es": "Conserva las fechas que me ayuden a ver esa conexión."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "You are explaining a new community service to someone unfamiliar with it. How could you inform them without pressuring them to use it?",
+        "es": "Le explicas un nuevo servicio comunitario a alguien que no lo conoce. ¿Cómo podrías informar sin presionarle para que lo use?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 61,
+        "es": 59
+      },
+      "spoken_characters": {
+        "en": 336,
+        "es": 333
+      }
+    },
+    {
+      "id": "u3-recap-02",
+      "opening_id": "u3-conversation-02",
+      "opening_title": {
+        "en": "Where Are We Going?",
+        "es": "¿Hacia dónde vamos?"
+      },
+      "opening_source": "docs/c12/conversations/unit3/unit3-conversations-draft.json",
+      "opening_source_sha256": "1589a7ae7b9398c52c55b54f579dacbe25daf0687df66c0d891f4db4063c28d2",
+      "opening_transcript_sha256": {
+        "en": "fe273a82e705396542d66ef91c718d025735998a6a168aa9be529e34fc3ff55b",
+        "es": "3bc4753ef23de36c79ef52142b1798abffe62bf3e245be2395b5fd3504413e7d"
+      },
+      "lesson": "u3-speech-openings-closings",
+      "lesson_title": {
+        "en": "Introductions, Transitions and Conclusions",
+        "es": "Introducciones, transiciones y conclusiones"
+      },
+      "lesson_version": "0.1.4",
+      "unit": 3,
+      "planned_day": "w06d2",
+      "catalog_order": 20,
+      "kind": "closing",
+      "title": {
+        "en": "I Knew Where We Were",
+        "es": "Supe dónde estábamos"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "jordan",
+        "maya"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can draft an introduction with a hook, a thesis and a preview, and plan transitions and a conclusion.",
+          "es": "Puedo escribir un borrador de introducción con un gancho, una tesis y un adelanto, y planear transiciones y una conclusión."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Jordan",
+          "en": "I tried the opening question, then my thesis and preview. When I moved to the next point, I actually told you how it connected.",
+          "es": "Probé la pregunta inicial, luego mi tesis y el adelanto de mis puntos. Al pasar al siguiente, expliqué cómo se conectaba."
+        },
+        {
+          "speaker": "Maya",
+          "en": "I didn't get lost this time. Your ending reminded me of the opening question.",
+          "es": "Esta vez no me perdí. Tu final me recordó la pregunta inicial."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "I almost added another fact at the end. I left it out and returned to the central idea instead.",
+          "es": "Casi agregué otro dato al final. Lo dejé fuera y retomé la idea central."
+        },
+        {
+          "speaker": "Maya",
+          "en": "That gave the speech a real ending.",
+          "es": "Eso le dio al discurso un verdadero cierre."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "How could you open and close a short explanation at a club meeting so people remember its central message?",
+        "es": "¿Cómo podrías iniciar y cerrar una explicación breve en una reunión de un club para que recuerden su mensaje central?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 64,
+        "es": 55
+      },
+      "spoken_characters": {
+        "en": 334,
+        "es": 298
+      }
+    },
+    {
+      "id": "u3-recap-03",
+      "opening_id": "u3-conversation-03",
+      "opening_title": {
+        "en": "I Thought I Already Knew",
+        "es": "Creí que ya sabía"
+      },
+      "opening_source": "docs/c12/conversations/unit3/unit3-conversations-draft.json",
+      "opening_source_sha256": "1589a7ae7b9398c52c55b54f579dacbe25daf0687df66c0d891f4db4063c28d2",
+      "opening_transcript_sha256": {
+        "en": "575eef6139d6a0d071d28760223a9302684a49c40a8a903552df63629e4f8a86",
+        "es": "2c7198f5ec25b31fc9238565024c38c92db0546ab2be156bb19e1571edb653d7"
+      },
+      "lesson": "u3-roots-achievements",
+      "lesson_title": {
+        "en": "Early Life, Roots and Achievements",
+        "es": "Primeros años, raíces y logros"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 3,
+      "planned_day": "w06d3",
+      "catalog_order": 21,
+      "kind": "closing",
+      "title": {
+        "en": "Her Story, Not Mine",
+        "es": "Su historia, no la mía"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "imani"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can build slides that present my person's early life, roots and achievements accurately.",
+          "es": "Puedo crear diapositivas que presenten con precisión la infancia, las raíces y los logros de mi persona."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "I took out the sentence where I assumed I knew what her childhood was like. I used the details my sources actually supported.",
+          "es": "Quité la oración donde suponía que sabía cómo había sido su infancia. Usé los detalles que mis fuentes sí respaldaban."
+        },
+        {
+          "speaker": "Imani",
+          "en": "Did you find a connection to her later work?",
+          "es": "¿Encontraste una conexión con su obra posterior?"
+        },
+        {
+          "speaker": "Maya",
+          "en": "One documented connection. I'll explain that and credit the source. The slide only needs a few phrases.",
+          "es": "Una conexión documentada. La explicaré y daré crédito a la fuente. La diapositiva solo necesita unas frases."
+        },
+        {
+          "speaker": "Imani",
+          "en": "You can share a background and still be curious about somebody's individual experience.",
+          "es": "Puedes compartir un origen y aun así sentir curiosidad por la experiencia particular de otra persona."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "When telling someone about a person from a familiar community, how can you avoid assuming their experiences were the same as yours?",
+        "es": "Al hablar de alguien de una comunidad que conoces, ¿cómo puedes evitar suponer que sus experiencias fueron iguales a las tuyas?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 62,
+        "es": 60
+      },
+      "spoken_characters": {
+        "en": 359,
+        "es": 375
+      }
+    },
+    {
+      "id": "u3-recap-04",
+      "opening_id": "u3-conversation-04",
+      "opening_title": {
+        "en": "Nobody Does It Alone",
+        "es": "Nadie lo hace todo solo"
+      },
+      "opening_source": "docs/c12/conversations/unit3/unit3-conversations-draft.json",
+      "opening_source_sha256": "1589a7ae7b9398c52c55b54f579dacbe25daf0687df66c0d891f4db4063c28d2",
+      "opening_transcript_sha256": {
+        "en": "06733fb252ca802d8539333917e7d73ae0d2edd03ee47679c4a52db1304ead80",
+        "es": "7b7cfa880b04a80a16cc980952d4f109880006ced4d8a629b4f4d24315b28478"
+      },
+      "lesson": "u3-challenges-legacy",
+      "lesson_title": {
+        "en": "Challenges, Contributions and Legacy",
+        "es": "Desafíos, contribuciones y legado"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 3,
+      "planned_day": "w06d4",
+      "catalog_order": 22,
+      "kind": "closing",
+      "title": {
+        "en": "More Than One Person",
+        "es": "Más de una persona"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "imani"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can build slides that explain the challenges my person overcame and their legacy.",
+          "es": "Puedo crear diapositivas que expliquen los desafíos que superó mi persona y su legado."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "My new legacy slide names the challenge, her response and a documented contribution. I included the people who worked alongside her.",
+          "es": "Mi nueva diapositiva sobre el legado identifica el desafío, su respuesta y una contribución documentada. Incluí a quienes trabajaron junto a ella."
+        },
+        {
+          "speaker": "Imani",
+          "en": "What about that later change you thought she caused?",
+          "es": "¿Y aquel cambio posterior que pensabas que ella había causado?"
+        },
+        {
+          "speaker": "Maya",
+          "en": "The timing isn't enough to prove it. I found a connection I can explain, but I won't say she did everything herself.",
+          "es": "La coincidencia en el tiempo no basta para demostrarlo. Encontré una conexión que puedo explicar, pero no diré que ella hizo todo sola."
+        },
+        {
+          "speaker": "Imani",
+          "en": "That makes the story richer, not smaller.",
+          "es": "Eso enriquece la historia, no le resta importancia."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "A club credits one leader for a group success. How could you recognize that leader while fairly describing others' contributions?",
+        "es": "Un club atribuye el éxito del grupo a una sola persona. ¿Cómo podrías reconocer su liderazgo y describir con justicia las contribuciones de los demás?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 59,
+        "es": 63
+      },
+      "spoken_characters": {
+        "en": 341,
+        "es": 394
+      }
+    },
+    {
+      "id": "u3-recap-05",
+      "opening_id": "u3-conversation-05",
+      "opening_title": {
+        "en": "But Did That Actually Happen?",
+        "es": "Pero ¿eso pasó de verdad?"
+      },
+      "opening_source": "docs/c12/conversations/unit3/unit3-conversations-draft.json",
+      "opening_source_sha256": "1589a7ae7b9398c52c55b54f579dacbe25daf0687df66c0d891f4db4063c28d2",
+      "opening_transcript_sha256": {
+        "en": "2fa780dd4e681bd9b5c39a78734c3a505ad2aee24be86c813ee84204867fe8ba",
+        "es": "5c5f0536a92326d5a3a934caec042d7e1f3170080f792038942462814cdf3ef7"
+      },
+      "lesson": "u3-true-stories",
+      "lesson_title": {
+        "en": "True Stories That Teach",
+        "es": "Historias verdaderas que enseñan"
+      },
+      "lesson_version": "0.1.3",
+      "unit": 3,
+      "planned_day": "w06d5",
+      "catalog_order": 23,
+      "kind": "closing",
+      "title": {
+        "en": "The True Part Is Enough",
+        "es": "La verdad es suficiente"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can add a short true story to each main point so the audience connects with my person.",
+          "es": "Puedo agregar una historia corta y real a cada punto principal para que el público conecte con mi persona."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "I told the story without inventing what she was thinking. I used the documented setting, action and result.",
+          "es": "Conté la historia sin inventar lo que ella pensaba. Usé el lugar, la acción y el resultado documentados."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "And the connection to your point was clear. I didn't need imaginary dialogue to understand it.",
+          "es": "Y quedó clara la conexión con tu punto. No necesité un diálogo imaginario para entenderla."
+        },
+        {
+          "speaker": "Maya",
+          "en": "I still wanted a more dramatic ending. But I'd rather say what I know and cite the account.",
+          "es": "Todavía quería un final más dramático. Pero prefiero decir lo que sé y citar el relato."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "That's the story you can stand behind.",
+          "es": "Esa es una historia que puedes respaldar."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "Before retelling a story you heard online, how would you separate documented details from imagined ones?",
+        "es": "Antes de volver a contar una historia que escuchaste en internet, ¿cómo separarías los detalles documentados de los imaginados?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 59,
+        "es": 56
+      },
+      "spoken_characters": {
+        "en": 330,
+        "es": 322
+      }
+    },
+    {
+      "id": "u3-recap-06",
+      "opening_id": "u3-conversation-06",
+      "opening_title": {
+        "en": "A Picture Isn’t Proof",
+        "es": "Una imagen no es una prueba"
+      },
+      "opening_source": "docs/c12/conversations/unit3/unit3-conversations-draft.json",
+      "opening_source_sha256": "1589a7ae7b9398c52c55b54f579dacbe25daf0687df66c0d891f4db4063c28d2",
+      "opening_transcript_sha256": {
+        "en": "6d51bc899c0fba9e1f709a5d251ec333a31cce20ea587f902e0a7faadb34bdf3",
+        "es": "8ce93d9cfc0973da4101dc35a84ebc07a4ae7adb88d598036d380d3bbc464fb5"
+      },
+      "lesson": "u3-presentation-aids",
+      "lesson_title": {
+        "en": "Presentation Aids That Teach",
+        "es": "Apoyos visuales que enseñan"
+      },
+      "lesson_version": "0.1.3",
+      "unit": 3,
+      "planned_day": "w07d1",
+      "catalog_order": 24,
+      "kind": "closing",
+      "title": {
+        "en": "Now I Can See the Point",
+        "es": "Ahora veo la idea"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "jordan"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can choose and credit a visual for each main point that helps listeners understand.",
+          "es": "Puedo elegir un apoyo visual para cada punto principal que ayude a entender, y darle crédito."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "I replaced that uncertain photo with a timeline of dates I could verify. I credited the sources and made the labels bigger.",
+          "es": "Reemplacé aquella foto dudosa por una línea del tiempo con fechas que pude verificar. Di crédito a las fuentes y agrandé las etiquetas."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "From back here I can actually see how the events relate.",
+          "es": "Desde aquí atrás sí puedo ver cómo se relacionan los acontecimientos."
+        },
+        {
+          "speaker": "Maya",
+          "en": "I'll explain the timeline aloud too. It doesn't prove that one event caused another.",
+          "es": "También explicaré la línea del tiempo en voz alta. No demuestra que un acontecimiento causara otro."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "That's a visual I can use, not just look at.",
+          "es": "Es un recurso visual que me sirve, no solo algo bonito para mirar."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "When sharing a visual at a meeting, how would you check that it is readable, accurate and properly credited?",
+        "es": "Al compartir un recurso visual en una reunión, ¿cómo comprobarías que sea legible, exacto y tenga el crédito adecuado?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 57,
+        "es": 63
+      },
+      "spoken_characters": {
+        "en": 307,
+        "es": 369
+      }
+    },
+    {
+      "id": "u3-recap-07",
+      "opening_id": "u3-conversation-07",
+      "opening_title": {
+        "en": "Let Me Try That Again",
+        "es": "Déjame intentarlo otra vez"
+      },
+      "opening_source": "docs/c12/conversations/unit3/unit3-conversations-draft.json",
+      "opening_source_sha256": "1589a7ae7b9398c52c55b54f579dacbe25daf0687df66c0d891f4db4063c28d2",
+      "opening_transcript_sha256": {
+        "en": "90e0c1a8ad5d5adbccb755a5490d91df4269fbddc24c7dd9a85c0a52b9020060",
+        "es": "ea175b53732f417ffdbec131b839a20a6715364650e4062bb3e33fd6b2dc417a"
+      },
+      "lesson": "u3-rehearse-revise",
+      "lesson_title": {
+        "en": "Rehearsal, Feedback and Revision",
+        "es": "Ensayo, retroalimentación y revisión"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 3,
+      "planned_day": "w07d3",
+      "catalog_order": 25,
+      "kind": "closing",
+      "title": {
+        "en": "One More Run",
+        "es": "Un ensayo más"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "jordan"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can rehearse my full speech with a timer and use peer feedback to improve it.",
+          "es": "Puedo ensayar mi discurso completo con cronómetro y usar la retroalimentación de mis compañeros para mejorarlo."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "I cut the award list and kept the details that explain her contribution. My full timed rehearsal was closer to the limit.",
+          "es": "Recorté la lista de premios y conservé los detalles que explican su contribución. Mi ensayo completo y cronometrado quedó más cerca del límite."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "Your transition is clearer. I could hear the oral citation, too.",
+          "es": "Tu transición está más clara. También pude escuchar la cita oral."
+        },
+        {
+          "speaker": "Maya",
+          "en": "I still missed a word, but the idea survived. Next I'll practice that slide without reading it.",
+          "es": "Todavía olvidé una palabra, pero la idea se entendió. Ahora ensayaré esa diapositiva sin leerla."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "Next time we're teaching somebody how to do something. I think this patience thing will come in handy.",
+          "es": "La próxima vez enseñaremos a alguien a hacer algo. Creo que esto de tener paciencia nos va a servir."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "You are preparing a short presentation at work. What would you change after a timed rehearsal rather than simply speaking faster?",
+        "es": "Preparas una presentación breve en el trabajo. ¿Qué cambiarías después de un ensayo cronometrado en vez de hablar más rápido?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 68,
+        "es": 68
+      },
+      "spoken_characters": {
+        "en": 382,
+        "es": 404
+      }
+    },
+    {
+      "id": "u4-recap-01",
+      "opening_id": "u4-conversation-01",
+      "opening_title": {
+        "en": "Wait, Let Me Finish",
+        "es": "Espera, déjame terminar"
+      },
+      "opening_source": "docs/c12/conversations/unit4/unit4-conversations-draft.json",
+      "opening_source_sha256": "429b668183912c87d9d4a591d3d1e39164f2d93a3515508b7d07f708791c7b32",
+      "opening_transcript_sha256": {
+        "en": "615f5327fc1025631b913ecf21455f615d83199a7bd5cbd3b112fbd71161b114",
+        "es": "ef0815d53eacc999e1c4208eb1794886883fa4efa07e7a1af1e8ff57b7fe55ad"
+      },
+      "lesson": "u4-delivery-methods",
+      "lesson_title": {
+        "en": "Four Methods of Delivery",
+        "es": "Cuatro métodos de exposición"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 4,
+      "planned_day": "w09d1",
+      "catalog_order": 26,
+      "kind": "closing",
+      "title": {
+        "en": "I Can Change the Words",
+        "es": "Puedo cambiar las palabras"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "imani",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can compare the four methods of delivery and explain why we speak extemporaneously.",
+          "es": "Puedo comparar los cuatro métodos de presentación y explicar por qué hablamos de forma extemporánea."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Imani",
+          "en": "I kept my sequence on a cue card and practiced the fold again. When you asked about the edge, I could actually stop and explain it.",
+          "es": "Conservé la secuencia en una tarjeta y volví a ensayar el doblez. Cuando preguntaste por el borde, pude detenerme y explicarlo."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "You didn't have to restart the memorized speech.",
+          "es": "No tuviste que volver a empezar el discurso memorizado."
+        },
+        {
+          "speaker": "Imani",
+          "en": "Extemporaneous delivery still takes preparation. I know the steps, but I can choose the words as I go.",
+          "es": "La exposición extemporánea también requiere preparación. Conozco los pasos, pero puedo elegir las palabras mientras hablo."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "And I finally got to ask my question.",
+          "es": "Y por fin pude hacer mi pregunta."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "Which delivery method would suit explaining a familiar task to a new coworker who may ask questions, and why?",
+        "es": "¿Qué método de exposición serviría para explicar una tarea conocida a un compañero nuevo que quizá haga preguntas, y por qué?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 60,
+        "es": 53
+      },
+      "spoken_characters": {
+        "en": 318,
+        "es": 337
+      }
+    },
+    {
+      "id": "u4-recap-02",
+      "opening_id": "u4-conversation-02",
+      "opening_title": {
+        "en": "Over There Where?",
+        "es": "¿Allá dónde?"
+      },
+      "opening_source": "docs/c12/conversations/unit4/unit4-conversations-draft.json",
+      "opening_source_sha256": "429b668183912c87d9d4a591d3d1e39164f2d93a3515508b7d07f708791c7b32",
+      "opening_transcript_sha256": {
+        "en": "d36a6ab74f549d3df4dc70fd11448c109faee1482a2def31e9ba1154bb37efd9",
+        "es": "6275afdfb72560e66be024411aecc189c537de103e602b35c75fb104914eb7c2"
+      },
+      "lesson": "u4-concrete-directions",
+      "lesson_title": {
+        "en": "Clear Language and Signposts",
+        "es": "Lenguaje claro e indicadores verbales"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 4,
+      "planned_day": "w09d2",
+      "catalog_order": 27,
+      "kind": "closing",
+      "title": {
+        "en": "Not Over There",
+        "es": "No allá"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "mateo",
+        "imani"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can make directions clear with concrete language and signposts.",
+          "es": "Puedo hacer que las instrucciones sean claras con lenguaje concreto y señalizadores."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Mateo",
+          "en": "Look, I placed the pencils without you touching them.",
+          "es": "Mira, coloqué los lápices sin que tú los tocaras."
+        },
+        {
+          "speaker": "Imani",
+          "en": "Nice. I used first, next and finally, and named the position and direction. I checked what you meant when you asked about the last one.",
+          "es": "Bien. Usé primero, después y por último, y nombré la posición y la dirección. Aclaré lo que querías decir cuando preguntaste por el último."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "I didn't have to guess what “over there” meant.",
+          "es": "No tuve que adivinar qué significaba «allá»."
+        },
+        {
+          "speaker": "Imani",
+          "en": "I'm still tempted to just do it. But then you wouldn't get to learn.",
+          "es": "Todavía tengo ganas de hacerlo yo. Pero entonces tú no podrías aprender."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "Rewrite a vague instruction such as “put it over there” for someone helping set up a community event.",
+        "es": "Reformula una instrucción vaga como «ponlo allá» para alguien que ayuda a preparar un evento comunitario.",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 57,
+        "es": 52
+      },
+      "spoken_characters": {
+        "en": 303,
+        "es": 304
+      }
+    },
+    {
+      "id": "u4-recap-03",
+      "opening_id": "u4-conversation-03",
+      "opening_title": {
+        "en": "That Might Be Too Much",
+        "es": "Tal vez sea demasiado"
+      },
+      "opening_source": "docs/c12/conversations/unit4/unit4-conversations-draft.json",
+      "opening_source_sha256": "429b668183912c87d9d4a591d3d1e39164f2d93a3515508b7d07f708791c7b32",
+      "opening_transcript_sha256": {
+        "en": "73099b4078bc90fbbdfb0c2f8bdd244eb7c9f52cb13873ce7c4d896688f75146",
+        "es": "803f6a3df4779cf719b6218bc0da8af7f3f49c7303890b0902b00ebe325cd109"
+      },
+      "lesson": "u4-plan-process",
+      "lesson_title": {
+        "en": "Choose and Plan a Demonstration",
+        "es": "Elige y planifica una demostración"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 4,
+      "planned_day": "w09d3",
+      "catalog_order": 28,
+      "kind": "closing",
+      "title": {
+        "en": "Simple Is Enough",
+        "es": "Algo sencillo basta"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "imani",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can choose a process to demonstrate and plan its steps within the prop rules.",
+          "es": "Puedo elegir un proceso para demostrar y planear sus pasos siguiendo las reglas de utilería."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Imani",
+          "en": "I tried the paper fold using only approved materials. I planned the steps before opening my slides. It actually fits the assignment better.",
+          "es": "Probé el doblez de papel usando solo materiales autorizados. Planeé los pasos antes de abrir las diapositivas. Se ajusta mejor a la tarea."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "And you can show each step without needing a kitchen.",
+          "es": "Y puedes mostrar cada paso sin necesitar una cocina."
+        },
+        {
+          "speaker": "Imani",
+          "en": "I'll verify my source, rehearse with a timer and check the current prop rules with our teacher.",
+          "es": "Verificaré mi fuente, ensayaré con un cronómetro y revisaré las reglas de materiales con nuestro maestro."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "I'd rather learn a simple thing clearly than watch something complicated I can't repeat.",
+          "es": "Prefiero aprender algo sencillo con claridad que ver algo complicado que no pueda repetir."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "You are asked to demonstrate a skill at a community event. How would you choose a safe, teachable process that fits the time and available materials?",
+        "es": "Te piden demostrar una habilidad en un evento comunitario. ¿Cómo elegirías un proceso seguro que puedas enseñar con el tiempo y los materiales disponibles?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 64,
+        "es": 62
+      },
+      "spoken_characters": {
+        "en": 375,
+        "es": 385
+      }
+    },
+    {
+      "id": "u4-recap-04",
+      "opening_id": "u4-conversation-04",
+      "opening_title": {
+        "en": "Can You See It From Back Here?",
+        "es": "¿Se ve desde acá atrás?"
+      },
+      "opening_source": "docs/c12/conversations/unit4/unit4-conversations-draft.json",
+      "opening_source_sha256": "429b668183912c87d9d4a591d3d1e39164f2d93a3515508b7d07f708791c7b32",
+      "opening_transcript_sha256": {
+        "en": "4d4276fc813e516311ab8ba3fea1711211ad5a91d2f9449a171d8088aab20ed1",
+        "es": "2b94658db55823e3d6d6ff4dc41a776907dae06ad9d930c6cad401a0e9bb23c0"
+      },
+      "lesson": "u4-step-visuals",
+      "lesson_title": {
+        "en": "Visuals for Step-by-Step Instruction",
+        "es": "Imágenes para instrucciones paso a paso"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 4,
+      "planned_day": "w09d4",
+      "catalog_order": 29,
+      "kind": "closing",
+      "title": {
+        "en": "From the Back Row",
+        "es": "Desde la última fila"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "imani"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can build slides and step photos that make each step easy to follow.",
+          "es": "Puedo crear diapositivas y fotos de los pasos que hagan fácil seguir cada paso."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "Now I can see exactly where those edges meet.",
+          "es": "Ahora sí puedo ver exactamente dónde se juntan esos bordes."
+        },
+        {
+          "speaker": "Imani",
+          "en": "I used a close-up, kept the camera angle consistent and made the step label readable. I'll describe the action aloud, too.",
+          "es": "Usé un primer plano, mantuve el mismo ángulo y puse una etiqueta legible. También describiré la acción en voz alta."
+        },
+        {
+          "speaker": "Maya",
+          "en": "It matches what your hands are doing. That helps more than the decoration.",
+          "es": "Coincide con lo que hacen tus manos. Eso ayuda más que la decoración."
+        },
+        {
+          "speaker": "Imani",
+          "en": "I'm glad I asked you to check it from back there. I couldn't tell from my seat.",
+          "es": "Me alegra haberte pedido que lo revisaras desde allá atrás. Desde mi asiento no podía notarlo."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "How would you design and test a visual instruction for someone learning a new task from a distance?",
+        "es": "¿Cómo diseñarías y probarías una instrucción visual para alguien que aprende una tarea nueva desde lejos?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 60,
+        "es": 59
+      },
+      "spoken_characters": {
+        "en": 320,
+        "es": 337
+      }
+    },
+    {
+      "id": "u4-recap-05",
+      "opening_id": "u4-conversation-05",
+      "opening_title": {
+        "en": "Give Me a Second",
+        "es": "Dame un segundo"
+      },
+      "opening_source": "docs/c12/conversations/unit4/unit4-conversations-draft.json",
+      "opening_source_sha256": "429b668183912c87d9d4a591d3d1e39164f2d93a3515508b7d07f708791c7b32",
+      "opening_transcript_sha256": {
+        "en": "58d6d95ec462af686904747733ad97e94ad363c8c48ac729666e3988e11c2281",
+        "es": "2faab174d37e521b62449cea59cd37e6f1e7e159da947b52d38de3667a6d0ae4"
+      },
+      "lesson": "u4-props-and-speaking",
+      "lesson_title": {
+        "en": "Speak While Using Props",
+        "es": "Habla mientras usas objetos"
+      },
+      "lesson_version": "0.1.3",
+      "unit": 4,
+      "planned_day": "w09d5",
+      "catalog_order": 30,
+      "kind": "closing",
+      "title": {
+        "en": "My Turn to Try",
+        "es": "Me toca intentarlo"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "imani",
+        "jordan"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can practice my demonstration with props while speaking to the audience.",
+          "es": "Puedo practicar mi demostración con utilería mientras le hablo al público."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Imani",
+          "en": "I organized the materials, said each step, showed the fold and paused so you could see the result.",
+          "es": "Organicé los materiales, expliqué cada paso, mostré el doblez e hice una pausa para que pudieras ver el resultado."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "I could follow it even when you had to look down at the paper.",
+          "es": "Pude seguirlo incluso cuando tuviste que mirar el papel."
+        },
+        {
+          "speaker": "Imani",
+          "en": "Mateo tried it himself afterward. I almost grabbed the paper, but I asked which step he wanted help with instead.",
+          "es": "Mateo lo intentó solo después. Casi agarré el papel, pero le pregunté en qué paso necesitaba ayuda."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "Sounds like you taught it instead of doing it for him.",
+          "es": "Parece que se lo enseñaste en vez de hacerlo por él."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "When helping someone learn a hands-on task, how can you demonstrate clearly while allowing them to practice independently?",
+        "es": "Al ayudar a alguien a aprender una tarea práctica, ¿cómo puedes demostrarla con claridad y permitir que la practique por su cuenta?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 63,
+        "es": 56
+      },
+      "spoken_characters": {
+        "en": 327,
+        "es": 321
+      }
+    },
+    {
+      "id": "u4-recap-06",
+      "opening_id": "u4-conversation-06",
+      "opening_title": {
+        "en": "It Did Not Go According to Plan",
+        "es": "No salió según el plan"
+      },
+      "opening_source": "docs/c12/conversations/unit4/unit4-conversations-draft.json",
+      "opening_source_sha256": "429b668183912c87d9d4a591d3d1e39164f2d93a3515508b7d07f708791c7b32",
+      "opening_transcript_sha256": {
+        "en": "3254186d7370a1774a914c3e53218a24885684976a5d053f781fe5ae2ee9fa10",
+        "es": "0fa7ce52a287a3ac681dcb1a875df802ef2506ecc64e47da456094e93fb27255"
+      },
+      "lesson": "u4-demo-rehearsal",
+      "lesson_title": {
+        "en": "Timed Rehearsal and Backup Plans",
+        "es": "Ensayo cronometrado y planes alternativos"
+      },
+      "lesson_version": "0.1.1",
+      "unit": 4,
+      "planned_day": "w10d1",
+      "catalog_order": 31,
+      "kind": "closing",
+      "title": {
+        "en": "The Backup Worked",
+        "es": "Funcionó el plan alternativo"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "imani",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can run a full timed rehearsal with props and fix what slows me down.",
+          "es": "Puedo hacer un ensayo completo y cronometrado con utilería y corregir lo que me hace más lento."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Imani",
+          "en": "The second rehearsal went better. I had the backup paper ready, kept the source citation on my card and timed the whole demonstration.",
+          "es": "El segundo ensayo salió mejor. Tenía listo el papel de repuesto, conservé la cita de la fuente en mi tarjeta y cronometré toda la demostración."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "You didn't skip a step when the fold went wrong.",
+          "es": "No saltaste ningún paso cuando salió mal el doblez."
+        },
+        {
+          "speaker": "Imani",
+          "en": "I still got frustrated. But I paused instead of rushing, and your feedback helped me choose what to fix.",
+          "es": "Todavía me frustré. Pero hice una pausa en vez de apresurarme, y tus comentarios me ayudaron a elegir qué corregir."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "Next time, can I teach you a fold?",
+          "es": "La próxima vez, ¿puedo enseñarte yo un doblez?"
+        },
+        {
+          "speaker": "Imani",
+          "en": "Deal.",
+          "es": "Trato hecho."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "What safe backup would you prepare for a live demonstration if a slide or material failed?",
+        "es": "¿Qué alternativa segura prepararías para una demostración en vivo si fallara una diapositiva o un material?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 61,
+        "es": 64
+      },
+      "spoken_characters": {
+        "en": 325,
+        "es": 367
+      }
+    },
+    {
+      "id": "u5-recap-01",
+      "opening_id": "u5-conversation-01",
+      "opening_title": {
+        "en": "You Don’t Know the Whole Story",
+        "es": "No conoces toda la historia"
+      },
+      "opening_source": "docs/c12/conversations/unit5/unit5-conversations-draft.json",
+      "opening_source_sha256": "bc77b1a7a6e577f2b2a45c80fe3530783f227b94f09c56681787aaea55b758f2",
+      "opening_transcript_sha256": {
+        "en": "510637dca5e69d05b39ed48ebcc524cdef8d1174663d1877f7efc4e4e86f5ba3",
+        "es": "c7f87e451f18b770077906c60ef7342ef99132e5939fefb8143771ee92df701f"
+      },
+      "lesson": "u5-stories-attention",
+      "lesson_title": {
+        "en": "Why stories hold attention",
+        "es": "Por qué las historias captan la atención"
+      },
+      "lesson_version": "0.1.3",
+      "unit": 5,
+      "planned_day": "w11d1",
+      "catalog_order": 32,
+      "kind": "closing",
+      "title": {
+        "en": "I Heard It Differently",
+        "es": "Lo escuché de otra manera"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "jordan",
+        "maya",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can explain why stories hold attention and how narratives and anecdotes work in speeches.",
+          "es": "Puedo explicar por qué las historias mantienen la atención y cómo funcionan las narrativas y las anécdotas en los discursos."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Jordan",
+          "en": "I tried telling Mateo what happened at rehearsal. At first it sounded like I was just complaining about somebody being late.",
+          "es": "Intenté contarle a Mateo lo que pasó en el ensayo. Al principio parecía que solo me quejaba de que alguien había llegado tarde."
+        },
+        {
+          "speaker": "Maya",
+          "en": "What changed when you told it again?",
+          "es": "¿Qué cambió cuando lo contaste otra vez?"
+        },
+        {
+          "speaker": "Jordan",
+          "en": "I focused on the moment I decided to ask instead of accuse. The listener could hear how my thinking changed.",
+          "es": "Me enfoqué en el momento en que decidí preguntar en vez de acusar. Quien escuchaba pudo notar cómo cambió mi forma de pensar."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "That's why the story works. It's not just an example of somebody making a mistake; it's about learning from one.",
+          "es": "Por eso funciona la historia. No es solo un ejemplo de alguien que comete un error; trata de aprender de él."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "In a team discussion, how could a brief true story help someone understand a point more clearly than a general rule?",
+        "es": "En una conversación de equipo, ¿cómo podría una historia verdadera y breve ayudar a comprender una idea mejor que una regla general?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 68,
+        "es": 74
+      },
+      "spoken_characters": {
+        "en": 380,
+        "es": 400
+      }
+    },
+    {
+      "id": "u5-recap-02",
+      "opening_id": "u5-conversation-02",
+      "opening_title": {
+        "en": "Does It Have to Be Deep?",
+        "es": "¿Tiene que ser algo profundo?"
+      },
+      "opening_source": "docs/c12/conversations/unit5/unit5-conversations-draft.json",
+      "opening_source_sha256": "bc77b1a7a6e577f2b2a45c80fe3530783f227b94f09c56681787aaea55b758f2",
+      "opening_transcript_sha256": {
+        "en": "7d82398ac3930153b5db370106b0dcbafb4b8d71670514c5d2f4b5f09d42862f",
+        "es": "2c22f399e45db3924d346721ca429ee993f7d920fcf2961ac618073bf719617a"
+      },
+      "lesson": "u5-choose-story",
+      "lesson_title": {
+        "en": "Choosing a true story",
+        "es": "Elegir una historia verdadera"
+      },
+      "lesson_version": "0.1.1",
+      "unit": 5,
+      "planned_day": "w11d2",
+      "catalog_order": 33,
+      "kind": "closing",
+      "title": {
+        "en": "A Story I Can Share",
+        "es": "Una historia que puedo compartir"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "jordan",
+        "maya",
+        "imani"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can choose a true story I am comfortable sharing that has a clear lesson.",
+          "es": "Puedo elegir una historia real que me siento cómodo compartiendo y que tiene una lección clara."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Jordan",
+          "en": "I kept the rehearsal story, but I took out the name and the reasons someone was late. Those details aren't mine to share.",
+          "es": "Conservé la historia del ensayo, pero quité el nombre y las razones por las que alguien llegó tarde. Esos detalles no me corresponde compartirlos."
+        },
+        {
+          "speaker": "Maya",
+          "en": "Thanks for checking with me.",
+          "es": "Gracias por consultarme."
+        },
+        {
+          "speaker": "Imani",
+          "en": "What's the lesson you're focusing on?",
+          "es": "¿En qué enseñanza te estás enfocando?"
+        },
+        {
+          "speaker": "Jordan",
+          "en": "I assumed something without asking. I can tell that truth without explaining somebody else's private life. And I have another topic if I change my mind.",
+          "es": "Supuse algo sin preguntar. Puedo contar esa verdad sin explicar la vida privada de otra persona. Y tengo otro tema si cambio de opinión."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "A friend asks you to tell a funny story involving someone else at a gathering. How would you decide which details are appropriate to share?",
+        "es": "Un amigo te pide contar una historia graciosa sobre otra persona en una reunión. ¿Cómo decidirías qué detalles es apropiado compartir?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 60,
+        "es": 57
+      },
+      "spoken_characters": {
+        "en": 338,
+        "es": 343
+      }
+    },
+    {
+      "id": "u5-recap-03",
+      "opening_id": "u5-conversation-03",
+      "opening_title": {
+        "en": "The Part Where Everything Changes",
+        "es": "La parte donde todo cambia"
+      },
+      "opening_source": "docs/c12/conversations/unit5/unit5-conversations-draft.json",
+      "opening_source_sha256": "bc77b1a7a6e577f2b2a45c80fe3530783f227b94f09c56681787aaea55b758f2",
+      "opening_transcript_sha256": {
+        "en": "2cc8f0c528b2899b3d97689ea5e0bcb8428ec8bad623f8de74b317c5762cad32",
+        "es": "3a0e9a2b532f833796ae43c7e41cca626b7d51ba802bc730e1a2a861f9394f2e"
+      },
+      "lesson": "u5-narrative-arc",
+      "lesson_title": {
+        "en": "Building a narrative arc",
+        "es": "Construir el arco narrativo"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 5,
+      "planned_day": "w11d3",
+      "catalog_order": 34,
+      "kind": "closing",
+      "title": {
+        "en": "The Moment It Changed",
+        "es": "El momento en que cambió todo"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "jordan",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can map my story's arc: hook, setting, build-up, turning point, after and lesson.",
+          "es": "Puedo trazar el arco de mi historia: gancho, ambiente, desarrollo, punto de giro, después y lección."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Jordan",
+          "en": "I sketched six boxes. The first three set up my frustration, and the fourth is where I asked a question instead of making an accusation.",
+          "es": "Dibujé seis recuadros. Los primeros tres presentan mi frustración, y el cuarto es donde hice una pregunta en vez de acusar."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "What happened in the last two?",
+          "es": "¿Qué pasó en los dos últimos?"
+        },
+        {
+          "speaker": "Jordan",
+          "en": "We talked about rehearsal, and I realized I shouldn't assume I know someone's intentions. The ending actually connects to the hook now.",
+          "es": "Hablamos del ensayo y comprendí que no debo suponer que conozco las intenciones de alguien. Ahora el final sí se conecta con el gancho inicial."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "That turning point gives the story a reason to be told.",
+          "es": "Ese punto de giro le da una razón de ser a la historia."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "Think of a fictional moment when a team changes its approach. How would you show the turning point and what changed afterward?",
+        "es": "Piensa en un momento ficticio en que un equipo cambia su enfoque. ¿Cómo mostrarías el punto de giro y lo que cambió después?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 64,
+        "es": 65
+      },
+      "spoken_characters": {
+        "en": 356,
+        "es": 350
+      }
+    },
+    {
+      "id": "u5-recap-04",
+      "opening_id": "u5-conversation-04",
+      "opening_title": {
+        "en": "I Can Almost Hear It",
+        "es": "Casi puedo escucharlo"
+      },
+      "opening_source": "docs/c12/conversations/unit5/unit5-conversations-draft.json",
+      "opening_source_sha256": "bc77b1a7a6e577f2b2a45c80fe3530783f227b94f09c56681787aaea55b758f2",
+      "opening_transcript_sha256": {
+        "en": "044f100754a552c05ecf18486112116ed4f23e126ba42174379cd4a2c11bb733",
+        "es": "b36cee654e23658ed1f5ab24e039ab62f5dc986d4419f85501f574bf184f15ab"
+      },
+      "lesson": "u5-vivid-details",
+      "lesson_title": {
+        "en": "Bringing stories to life",
+        "es": "Dar vida a las historias"
+      },
+      "lesson_version": "0.1.3",
+      "unit": 5,
+      "planned_day": "w11d4",
+      "catalog_order": 35,
+      "kind": "closing",
+      "title": {
+        "en": "The Folded Corner",
+        "es": "La esquina doblada"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "jordan",
+        "maya"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can bring my story to life with vivid details and tell it to a partner.",
+          "es": "Puedo darle vida a mi historia con detalles vívidos y contársela a un compañero."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Jordan",
+          "en": "I tried the story with the scraping chair and the folded corner of my card. I didn't add anything I couldn't remember.",
+          "es": "Probé contar la historia con el ruido de la silla y la esquina doblada de mi tarjeta. No agregué nada que no pudiera recordar."
+        },
+        {
+          "speaker": "Maya",
+          "en": "That small detail made the waiting feel real. And bringing the card back at the end helped me understand the change.",
+          "es": "Ese pequeño detalle hizo que la espera pareciera real. Y retomar la tarjeta al final me ayudó a comprender el cambio."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "I described the question I asked instead of pretending I remembered every word.",
+          "es": "Describí la pregunta que hice en vez de fingir que recordaba cada palabra."
+        },
+        {
+          "speaker": "Maya",
+          "en": "The story doesn't need to be louder to be meaningful.",
+          "es": "La historia no necesita ser más exagerada para tener significado."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "When describing a real event to someone who was not there, what two accurate details could help them picture it without exaggerating?",
+        "es": "Al describir un hecho real a alguien que no estuvo allí, ¿qué dos detalles exactos podrían ayudarle a imaginarlo sin exagerar?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 66,
+        "es": 68
+      },
+      "spoken_characters": {
+        "en": 366,
+        "es": 382
+      }
+    },
+    {
+      "id": "u5-recap-05",
+      "opening_id": "u5-conversation-05",
+      "opening_title": {
+        "en": "Not Every Word Has to Be Perfect",
+        "es": "No todas las palabras tienen que ser perfectas"
+      },
+      "opening_source": "docs/c12/conversations/unit5/unit5-conversations-draft.json",
+      "opening_source_sha256": "bc77b1a7a6e577f2b2a45c80fe3530783f227b94f09c56681787aaea55b758f2",
+      "opening_transcript_sha256": {
+        "en": "37a2d68720f7383cff2b9f18b27b5a10c2c36fa5084c8b67cb5a49799f7b1a5a",
+        "es": "64444f939c0e99eb03a7279ded2504e7395bea8e4f81fc39c6cc723a48e0f2c1"
+      },
+      "lesson": "u5-narrative-rehearsal",
+      "lesson_title": {
+        "en": "Rehearsing your narrative",
+        "es": "Ensayar tu narración"
+      },
+      "lesson_version": "0.1.3",
+      "unit": 5,
+      "planned_day": "w11d5",
+      "catalog_order": 36,
+      "kind": "closing",
+      "title": {
+        "en": "It Doesn't Have to Sound Perfect",
+        "es": "No tiene que sonar perfecto"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "jordan",
+        "maya",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can make a key-word card and rehearse my story within 3–5 minutes.",
+          "es": "Puedo hacer una tarjeta de palabras clave y ensayar mi historia en 3 a 5 minutos."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Jordan",
+          "en": "My full timed rehearsal fit the assigned time. I missed one phrase, but my keywords helped me find the turning point again.",
+          "es": "Mi ensayo completo y cronometrado quedó dentro del tiempo asignado. Olvidé una frase, pero mis palabras clave me ayudaron a encontrar de nuevo el punto de giro."
+        },
+        {
+          "speaker": "Maya",
+          "en": "The pause before the question helped. I didn't notice the missing phrase.",
+          "es": "La pausa antes de la pregunta ayudó. No noté la frase que faltaba."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "Can you listen to the ending of mine? I think I'm explaining the lesson twice.",
+          "es": "¿Pueden escuchar el final del mío? Creo que estoy explicando la enseñanza dos veces."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "Sure. Finish it first, and then we'll talk about one change.",
+          "es": "Claro. Termina primero y después hablaremos de un cambio."
+        },
+        {
+          "speaker": "Maya",
+          "en": "One story at a time.",
+          "es": "Una historia a la vez."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "Before telling a story in an interview, how could you practice its main beats without memorizing every word?",
+        "es": "Antes de contar una historia en una entrevista, ¿cómo podrías ensayar sus momentos principales sin memorizar cada palabra?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 65,
+        "es": 68
+      },
+      "spoken_characters": {
+        "en": 354,
+        "es": 389
+      }
+    },
+    {
+      "id": "u6-recap-01",
+      "opening_id": "u6-conversation-01",
+      "opening_title": {
+        "en": "Something Worth Saying",
+        "es": "Algo que vale la pena decir"
+      },
+      "opening_source": "docs/c12/conversations/unit6/unit6-conversations-draft.json",
+      "opening_source_sha256": "ea236d8351a6d23db157e4c216d81f2cae2dcd530248e92c5860a685b12ee53c",
+      "opening_transcript_sha256": {
+        "en": "090700f2793015d37fe15678ac807f36f5f5a5cc1416f58dad7232ce6d402cc9",
+        "es": "03769977d985487d23156bd197d6b4d21f272beca41a6be146763e2df1223ae4"
+      },
+      "lesson": "u6-understanding-persuasion",
+      "lesson_title": {
+        "en": "Understanding Persuasion",
+        "es": "Entender la persuasión"
+      },
+      "lesson_version": "0.3.2",
+      "unit": 6,
+      "planned_day": "w13d1",
+      "catalog_order": 37,
+      "kind": "closing",
+      "title": {
+        "en": "What Are We Asking For?",
+        "es": "¿Qué estamos pidiendo?"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "jordan",
+        "imani",
+        "mateo",
+        "maya"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c06",
+        "c09"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can identify the intended response in a persuasive message.",
+          "es": "Puedo identificar la respuesta que busca un mensaje persuasivo."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Jordan",
+          "en": "I revised our practice example. Instead of just describing speech anxiety, I'm asking whether a small voluntary rehearsal trial could be considered.",
+          "es": "Revisé nuestro ejemplo de práctica. En vez de solo describir la ansiedad al hablar, pregunto si se podría considerar una pequeña prueba de ensayos voluntarios."
+        },
+        {
+          "speaker": "Imani",
+          "en": "So the audience has a specific decision to make.",
+          "es": "Entonces el público tiene una decisión concreta que tomar."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "And they can still say no. We'd need reasons and evidence, not just a good intention.",
+          "es": "Y todavía pueden decir que no. Necesitaríamos razones y evidencia, no solo una buena intención."
+        },
+        {
+          "speaker": "Maya",
+          "en": "Let's keep that difference clear when we choose our assigned topics, too.",
+          "es": "Mantengamos clara esa diferencia al elegir los temas de nuestras tareas también."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "At a community meeting, how would you distinguish explaining a problem from persuading someone to consider a specific response?",
+        "es": "En una reunión comunitaria, ¿cómo distinguirías entre explicar un problema y persuadir a alguien para que considere una respuesta concreta?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 59,
+        "es": 61
+      },
+      "spoken_characters": {
+        "en": 354,
+        "es": 392
+      }
+    },
+    {
+      "id": "u6-recap-02",
+      "opening_id": "u6-conversation-02",
+      "opening_title": {
+        "en": "More Than a Sad Story",
+        "es": "Más que una historia triste"
+      },
+      "opening_source": "docs/c12/conversations/unit6/unit6-conversations-draft.json",
+      "opening_source_sha256": "ea236d8351a6d23db157e4c216d81f2cae2dcd530248e92c5860a685b12ee53c",
+      "opening_transcript_sha256": {
+        "en": "c1946637894db7ccee0008b592d7a468129b3bd626da126beacf373dd95c4256",
+        "es": "eb3abb864a1d1923f075723853d6c3fa10b76567fced9a03fb13ad290c4a48a0"
+      },
+      "lesson": "u6-ethos-pathos-logos",
+      "lesson_title": {
+        "en": "Ethos, Pathos and Logos",
+        "es": "Ethos, pathos y logos"
+      },
+      "lesson_version": "0.3.0",
+      "unit": 6,
+      "planned_day": "w13d1",
+      "catalog_order": 38,
+      "kind": "closing",
+      "title": {
+        "en": "A Story and a Reason",
+        "es": "Una historia y una razón"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "jordan",
+        "maya",
+        "mateo",
+        "imani"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c05",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can identify and evaluate the three persuasive appeals.",
+          "es": "Puedo identificar y evaluar los tres recursos persuasivos."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Jordan",
+          "en": "I kept my first-day story, but I removed the line about people not caring if they disagree.",
+          "es": "Conservé mi historia del primer día, pero eliminé la frase que decía que a quienes no estaban de acuerdo no les importaba."
+        },
+        {
+          "speaker": "Maya",
+          "en": "Your experience builds credibility and helps us understand the feeling. It doesn't settle the question.",
+          "es": "Tu experiencia aporta credibilidad y nos ayuda a comprender lo que sentiste. No resuelve la cuestión."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "Our reasoning still needs evidence about the proposal's feasibility.",
+          "es": "Nuestro razonamiento todavía necesita evidencia sobre la viabilidad de la propuesta."
+        },
+        {
+          "speaker": "Imani",
+          "en": "Ethos, pathos and logos can work together without pressuring anybody.",
+          "es": "El ethos, el pathos y el logos pueden funcionar juntos sin presionar a nadie."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "I want people to consider it, not feel guilty for asking questions.",
+          "es": "Quiero que lo consideren, no que sientan culpa por hacer preguntas."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "A fundraiser uses an emotional story. How could you appreciate the story while evaluating the evidence and credibility of the request?",
+        "es": "Una campaña de recaudación usa una historia emotiva. ¿Cómo podrías valorar la historia y a la vez evaluar la evidencia y la credibilidad de la petición?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 63,
+        "es": 74
+      },
+      "spoken_characters": {
+        "en": 398,
+        "es": 451
+      }
+    },
+    {
+      "id": "u6-recap-03",
+      "opening_id": "u6-conversation-03",
+      "opening_title": {
+        "en": "We Need a Real Question",
+        "es": "Necesitamos una pregunta debatible"
+      },
+      "opening_source": "docs/c12/conversations/unit6/unit6-conversations-draft.json",
+      "opening_source_sha256": "ea236d8351a6d23db157e4c216d81f2cae2dcd530248e92c5860a685b12ee53c",
+      "opening_transcript_sha256": {
+        "en": "5d9e69b1221f52c5218169c5e29717b6b5c0dc2ee7d64e736ed1548447df8efe",
+        "es": "b9066a29a1c7f0701e7992065dbcf819df71e12a58533f9421e6b2991f1aed87"
+      },
+      "lesson": "u6-debatable-question",
+      "lesson_title": {
+        "en": "From a question to a position",
+        "es": "De una pregunta a una postura"
+      },
+      "lesson_version": "0.1.1",
+      "unit": 6,
+      "planned_day": "w13d2",
+      "catalog_order": 39,
+      "kind": "closing",
+      "title": {
+        "en": "A Question Worth Researching",
+        "es": "Una pregunta que vale la pena investigar"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "mateo",
+        "maya",
+        "imani",
+        "jordan"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can choose a debatable ProCon question I can argue with evidence.",
+          "es": "Puedo elegir una pregunta debatible de ProCon que pueda defender con evidencia."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Mateo",
+          "en": "I changed my loaded question into one with reasonable arguments on both sides. Now I can search for evidence instead of just finding people who agree.",
+          "es": "Cambié mi pregunta tendenciosa por una con argumentos razonables de ambos lados. Ahora puedo buscar evidencia en vez de solo encontrar gente que esté de acuerdo."
+        },
+        {
+          "speaker": "Maya",
+          "en": "And check that it fits the assigned pathway: a debatable ProCon question for high school, or a defined local problem for college.",
+          "es": "Y comprueba que se ajuste a la modalidad asignada: una pregunta debatible de ProCon para secundaria o un problema local definido para universidad."
+        },
+        {
+          "speaker": "Imani",
+          "en": "Our practice example is still only an example. We haven't chosen or approved a real program.",
+          "es": "Nuestro ejemplo de práctica sigue siendo solo un ejemplo. No hemos elegido ni autorizado un programa real."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "At least the question gives us somewhere to start.",
+          "es": "Al menos la pregunta nos da un punto de partida."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "Turn a loaded question about a community issue into a fair, focused question that can be investigated from more than one perspective.",
+        "es": "Convierte una pregunta tendenciosa sobre un asunto comunitario en una pregunta justa y delimitada que pueda investigarse desde más de una perspectiva.",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 73,
+        "es": 76
+      },
+      "spoken_characters": {
+        "en": 421,
+        "es": 461
+      }
+    },
+    {
+      "id": "u6-recap-04",
+      "opening_id": "u6-conversation-04",
+      "opening_title": {
+        "en": "Three Reasons, Not Three Copies",
+        "es": "Tres razones, no tres copias"
+      },
+      "opening_source": "docs/c12/conversations/unit6/unit6-conversations-draft.json",
+      "opening_source_sha256": "ea236d8351a6d23db157e4c216d81f2cae2dcd530248e92c5860a685b12ee53c",
+      "opening_transcript_sha256": {
+        "en": "18862f0f2fc25d7297715c3b5f70eb6fbd377b5e9ab5d30fc556df93e4a2fc3a",
+        "es": "b7ad87d7939649ad6d1299344222e647b06f33ef60dce615953a28f8366905f3"
+      },
+      "lesson": "u6-claim-arguments",
+      "lesson_title": {
+        "en": "Building a thesis and arguments",
+        "es": "Construir una tesis y argumentos"
+      },
+      "lesson_version": "0.1.1",
+      "unit": 6,
+      "planned_day": "w13d3",
+      "catalog_order": 40,
+      "kind": "closing",
+      "title": {
+        "en": "Three Different Reasons",
+        "es": "Tres razones diferentes"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "jordan",
+        "mateo",
+        "maya",
+        "imani"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can write a clear thesis and plan three arguments that support it.",
+          "es": "Puedo escribir una tesis clara y planear tres argumentos que la apoyen."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Jordan",
+          "en": "I changed the three confidence arguments into three different questions to investigate: preparation, feedback and access to practice.",
+          "es": "Convertí los tres argumentos sobre la confianza en tres preguntas distintas para investigar: preparación, retroalimentación y acceso a la práctica."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "They're not three copies anymore. But they're still questions, not established benefits.",
+          "es": "Ya no son tres copias. Pero siguen siendo preguntas, no beneficios demostrados."
+        },
+        {
+          "speaker": "Maya",
+          "en": "Each would need a claim, credible evidence and reasoning that connects it to the thesis.",
+          "es": "Cada una necesitaría una afirmación, evidencia confiable y razonamiento que la conecte con la tesis."
+        },
+        {
+          "speaker": "Imani",
+          "en": "Let's see what the research supports before we settle on the final arguments.",
+          "es": "Veamos qué respalda la investigación antes de decidir los argumentos finales."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "If you propose a change to a club's schedule, what three distinct reasons could you investigate rather than repeating the same benefit?",
+        "es": "Si propones cambiar el horario de un club, ¿qué tres razones distintas podrías investigar en vez de repetir el mismo beneficio?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 58,
+        "es": 58
+      },
+      "spoken_characters": {
+        "en": 386,
+        "es": 403
+      }
+    },
+    {
+      "id": "u6-recap-05",
+      "opening_id": "u6-conversation-05",
+      "opening_title": {
+        "en": "Leave the Blank Blank",
+        "es": "Deja el espacio en blanco"
+      },
+      "opening_source": "docs/c12/conversations/unit6/unit6-conversations-draft.json",
+      "opening_source_sha256": "ea236d8351a6d23db157e4c216d81f2cae2dcd530248e92c5860a685b12ee53c",
+      "opening_transcript_sha256": {
+        "en": "beb727f105b79a4aed0e2dd604e68ac4fd9c7522ac7985da4079f885c5c67f2b",
+        "es": "7c9aa78c8545ebed0da25aa3efc79e4392b53461b52288a62f0a4c391a88de6f"
+      },
+      "lesson": "u6-evidence-map",
+      "lesson_title": {
+        "en": "Organizing evidence for persuasion",
+        "es": "Organizar evidencia para persuadir"
+      },
+      "lesson_version": "0.1.1",
+      "unit": 6,
+      "planned_day": "w13d5",
+      "catalog_order": 41,
+      "kind": "closing",
+      "title": {
+        "en": "The Blank Stays Blank",
+        "es": "El espacio sigue en blanco"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "mateo",
+        "maya",
+        "imani",
+        "jordan"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can organize my research so each argument has evidence and a citation.",
+          "es": "Puedo organizar mi investigación para que cada argumento tenga evidencia y una cita."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Mateo",
+          "en": "I filled one row of the evidence map with a source and an explanation. The row about student demand is still empty.",
+          "es": "Llené una fila del mapa de evidencias con una fuente y una explicación. La fila sobre el interés de los estudiantes sigue vacía."
+        },
+        {
+          "speaker": "Maya",
+          "en": "Did you find a source that supports that claim?",
+          "es": "¿Encontraste una fuente que respalde esa afirmación?"
+        },
+        {
+          "speaker": "Mateo",
+          "en": "No. I marked it as missing. If we can't find support, we'll revise or remove that reason.",
+          "es": "No. Marqué que falta evidencia. Si no encontramos respaldo, revisaremos o eliminaremos esa razón."
+        },
+        {
+          "speaker": "Imani",
+          "en": "Save the source details and check the requirements for your own assignment before finalizing the map.",
+          "es": "Guarda los datos de las fuentes y revisa los requisitos de tu propia tarea antes de terminar el mapa."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "I'd rather have an honest gap than a made-up answer.",
+          "es": "Prefiero tener un vacío honesto que una respuesta inventada."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "You are preparing a recommendation for a supervisor and one claim lacks evidence. How would you handle it before presenting?",
+        "es": "Preparas una recomendación para un supervisor y una afirmación carece de evidencia. ¿Cómo la manejarías antes de presentarla?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 74,
+        "es": 72
+      },
+      "spoken_characters": {
+        "en": 404,
+        "es": 438
+      }
+    },
+    {
+      "id": "u6-recap-06",
+      "opening_id": "u6-conversation-06",
+      "opening_title": {
+        "en": "That Doesn’t Prove It",
+        "es": "Eso no lo demuestra"
+      },
+      "opening_source": "docs/c12/conversations/unit6/unit6-conversations-draft.json",
+      "opening_source_sha256": "ea236d8351a6d23db157e4c216d81f2cae2dcd530248e92c5860a685b12ee53c",
+      "opening_transcript_sha256": {
+        "en": "a79e68987a9efd73c4bc061d11b3e0b2e735d4da04d3c2d28fcc76b39bfd6fb7",
+        "es": "4eea9721f15dd36cd5fd0d3a4c10e6d6072bcaea539b309c293b48e842b1f939"
+      },
+      "lesson": "u6-sound-reasoning",
+      "lesson_title": {
+        "en": "Sound reasoning and common fallacies",
+        "es": "Razonamiento sólido y falacias comunes"
+      },
+      "lesson_version": "0.1.1",
+      "unit": 6,
+      "planned_day": "w14d1",
+      "catalog_order": 42,
+      "kind": "closing",
+      "title": {
+        "en": "Maybe There Was More to It",
+        "es": "Tal vez hubo otros factores"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "jordan",
+        "mateo",
+        "imani",
+        "maya"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can explain sound reasoning and identify common logical fallacies.",
+          "es": "Puedo explicar un razonamiento sólido e identificar falacias lógicas comunes."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Jordan",
+          "en": "I changed the claim about my speech improving. Partner practice helped me feel prepared, but I also rehearsed more on my own.",
+          "es": "Cambié la afirmación sobre la mejora de mi discurso. Ensayar con alguien me ayudó a sentirme preparado, pero también ensayé más por mi cuenta."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "That's more accurate. One experience doesn't prove what caused the improvement or what will work for everyone.",
+          "es": "Eso es más exacto. Una experiencia no demuestra qué causó la mejora ni qué funcionará para todos."
+        },
+        {
+          "speaker": "Imani",
+          "en": "And there are more options than starting a trial or doing nothing.",
+          "es": "Y hay más opciones que iniciar una prueba o no hacer nada."
+        },
+        {
+          "speaker": "Maya",
+          "en": "A reasonable argument can admit that.",
+          "es": "Un argumento razonable puede reconocerlo."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "Okay. I'll stop treating every question like an attack on the idea.",
+          "es": "De acuerdo. Dejaré de tratar cada pregunta como un ataque a la idea."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "A friend says a new routine caused their grades to improve. What other explanations or evidence would you consider before accepting that conclusion?",
+        "es": "Un amigo dice que una nueva rutina hizo que mejoraran sus calificaciones. ¿Qué otras explicaciones o evidencias considerarías antes de aceptar esa conclusión?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 69,
+        "es": 71
+      },
+      "spoken_characters": {
+        "en": 405,
+        "es": 406
+      }
+    },
+    {
+      "id": "u6-recap-07",
+      "opening_id": "u6-conversation-07",
+      "opening_title": {
+        "en": "Would You Believe This Ad?",
+        "es": "¿Creerías este anuncio?"
+      },
+      "opening_source": "docs/c12/conversations/unit6/unit6-conversations-draft.json",
+      "opening_source_sha256": "ea236d8351a6d23db157e4c216d81f2cae2dcd530248e92c5860a685b12ee53c",
+      "opening_transcript_sha256": {
+        "en": "3bac29fc6419a2e6621a475df1030212964f5b094ec993992d77a8afe8edfd3d",
+        "es": "33195e1122ff25fc72b7d4a109a183bb691c255ce4b0468f5ff3202717a11cf6"
+      },
+      "lesson": "u6-fallacies-ads",
+      "lesson_title": {
+        "en": "Spot and repair weak arguments",
+        "es": "Detectar y corregir argumentos débiles"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 6,
+      "planned_day": "w14d2",
+      "catalog_order": 43,
+      "kind": "closing",
+      "title": {
+        "en": "Popular Isn't Proof",
+        "es": "La popularidad no es prueba"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "mateo",
+        "maya",
+        "imani"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c10"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can find weak reasoning in real ads and posts and rewrite it as a fair argument.",
+          "es": "Puedo encontrar razonamientos débiles en anuncios y publicaciones reales y reescribirlos como argumentos justos."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Mateo",
+          "en": "I rewrote my pretend ad. I removed “everyone's doing it” and made a narrower claim that would need evidence.",
+          "es": "Reescribí mi anuncio ficticio. Quité «todo el mundo lo hace» e hice una afirmación más limitada que necesitaría evidencia."
+        },
+        {
+          "speaker": "Maya",
+          "en": "That gets rid of the bandwagon reasoning. You can still use a genuine example if you don't claim it proves more than it does.",
+          "es": "Eso elimina el razonamiento de seguir a la mayoría. Todavía puedes usar un ejemplo auténtico si no afirmas que demuestra más de lo que realmente demuestra."
+        },
+        {
+          "speaker": "Imani",
+          "en": "And an emotional appeal isn't automatically a fallacy. Check the reasoning, not just the feeling.",
+          "es": "Y una apelación emocional no es automáticamente una falacia. Revisa el razonamiento, no solo el sentimiento."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "Now I want to look at a real ad in the lab and see what it's actually claiming.",
+          "es": "Ahora quiero analizar un anuncio real en el laboratorio y ver qué afirma de verdad."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "A product ad says everyone at school is buying it, so it must be the best. How would you evaluate and rewrite the reasoning fairly?",
+        "es": "Un anuncio dice que todo el mundo en la escuela compra un producto, así que debe ser el mejor. ¿Cómo evaluarías y reformularías ese razonamiento de manera justa?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 76,
+        "es": 76
+      },
+      "spoken_characters": {
+        "en": 409,
+        "es": 468
+      }
+    },
+    {
+      "id": "u6-recap-08",
+      "opening_id": "u6-conversation-08",
+      "opening_title": {
+        "en": "That Slide Is Doing Too Much",
+        "es": "Esa diapositiva tiene demasiado"
+      },
+      "opening_source": "docs/c12/conversations/unit6/unit6-conversations-draft.json",
+      "opening_source_sha256": "ea236d8351a6d23db157e4c216d81f2cae2dcd530248e92c5860a685b12ee53c",
+      "opening_transcript_sha256": {
+        "en": "b6b1e76175d9a01a7b575b7754376cdb28ef89e6027c9d0462f2aa4208f6b146",
+        "es": "89d2ecbf38fcca9a77f635986a3b4c1489e3f74898873c588b875b17ed959500"
+      },
+      "lesson": "u6-persuasive-slides",
+      "lesson_title": {
+        "en": "Slides that support an argument",
+        "es": "Diapositivas que apoyan un argumento"
+      },
+      "lesson_version": "0.1.1",
+      "unit": 6,
+      "planned_day": "w14d3",
+      "catalog_order": 44,
+      "kind": "closing",
+      "title": {
+        "en": "Less Decoration, More Meaning",
+        "es": "Menos decoración, más significado"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "jordan",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can build slides for my introduction and three arguments.",
+          "es": "Puedo crear diapositivas para mi introducción y mis tres argumentos."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "I made the claim easier to read, kept the source credit and replaced the imaginary graph with a diagram labeled as a proposed process.",
+          "es": "Hice más legible la afirmación, conservé el crédito de la fuente y reemplacé la gráfica imaginaria por un diagrama identificado como proceso propuesto."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "From the back, I can see the idea. You'll explain the reasoning aloud, right?",
+          "es": "Desde atrás puedo ver la idea. Explicarás el razonamiento en voz alta, ¿verdad?"
+        },
+        {
+          "speaker": "Maya",
+          "en": "Yes. I'll check that my slides match the requirements for my pathway and keep the References slide readable.",
+          "es": "Sí. Comprobaré que mis diapositivas cumplan los requisitos de mi modalidad y que la diapositiva de referencias sea legible."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "No pretending a proposal has results we haven't measured.",
+          "es": "Sin fingir que una propuesta tiene resultados que no hemos medido."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "How would you revise a slide for a neighborhood meeting if its chart suggests results that have not actually been measured?",
+        "es": "¿Cómo revisarías una diapositiva para una reunión vecinal si su gráfica sugiere resultados que en realidad no se han medido?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 65,
+        "es": 66
+      },
+      "spoken_characters": {
+        "en": 376,
+        "es": 419
+      }
+    },
+    {
+      "id": "u6-recap-09",
+      "opening_id": "u6-conversation-09",
+      "opening_title": {
+        "en": "What If They Say No?",
+        "es": "¿Y si dicen que no?"
+      },
+      "opening_source": "docs/c12/conversations/unit6/unit6-conversations-draft.json",
+      "opening_source_sha256": "ea236d8351a6d23db157e4c216d81f2cae2dcd530248e92c5860a685b12ee53c",
+      "opening_transcript_sha256": {
+        "en": "45d41c7af6f808affb9daa5e63e5ef203ee1d9885ac7c8c2cc214f6647f56e78",
+        "es": "702c0f4d0a7a43cbd72c7fab18ea1e262ca08bf69cf5f1492ab24e975a13f864"
+      },
+      "lesson": "u6-counterargument",
+      "lesson_title": {
+        "en": "Counterarguments and respectful rebuttals",
+        "es": "Contraargumentos y refutaciones respetuosas"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 6,
+      "planned_day": "w14d4",
+      "catalog_order": 45,
+      "kind": "closing",
+      "title": {
+        "en": "That's a Fair Concern",
+        "es": "Es una preocupación válida"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "jordan",
+        "imani",
+        "maya",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can state the strongest counterargument and answer it with a respectful rebuttal.",
+          "es": "Puedo plantear el contraargumento más fuerte y responderlo con una refutación respetuosa."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Jordan",
+          "en": "I practiced the scheduling objection without saying the teacher doesn't care. It's a real concern about time and supervision.",
+          "es": "Ensayé la objeción sobre los horarios sin decir que al maestro no le importa. Es una preocupación real sobre el tiempo y la supervisión."
+        },
+        {
+          "speaker": "Imani",
+          "en": "What response could we honestly offer?",
+          "es": "¿Qué respuesta podríamos ofrecer con honestidad?"
+        },
+        {
+          "speaker": "Jordan",
+          "en": "We could ask whether a smaller option fits existing supervised time. We don't know if it does yet.",
+          "es": "Podríamos preguntar si una opción más pequeña cabe en el tiempo supervisado que ya existe. Todavía no sabemos si es posible."
+        },
+        {
+          "speaker": "Maya",
+          "en": "That's a respectful rebuttal with a limit, not a guarantee.",
+          "es": "Esa es una refutación respetuosa con un límite, no una garantía."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "And if the objection still stands, we can rethink the proposal.",
+          "es": "Y si la objeción sigue siendo válida, podemos replantear la propuesta."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "Someone opposes an idea you support because of cost or time. How would you state their concern fairly and respond without attacking them?",
+        "es": "Alguien se opone a una idea que apoyas por el costo o el tiempo. ¿Cómo expresarías su preocupación con justicia y responderías sin atacar a esa persona?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 64,
+        "es": 73
+      },
+      "spoken_characters": {
+        "en": 383,
+        "es": 442
+      }
+    },
+    {
+      "id": "u6-recap-10",
+      "opening_id": "u6-conversation-10",
+      "opening_title": {
+        "en": "A Small Step, Not a Promise",
+        "es": "Un pequeño paso, no una promesa"
+      },
+      "opening_source": "docs/c12/conversations/unit6/unit6-conversations-draft.json",
+      "opening_source_sha256": "ea236d8351a6d23db157e4c216d81f2cae2dcd530248e92c5860a685b12ee53c",
+      "opening_transcript_sha256": {
+        "en": "0060b7251c34489cd63a5d76663344b20bbe2a0b9c065b85077e639359789dc0",
+        "es": "f72e30cf16d01b16e3b380b634b6bf9aff4505f33c90b572a44703c08efd427e"
+      },
+      "lesson": "u6-persuasive-closing",
+      "lesson_title": {
+        "en": "Conclusions and calls to action",
+        "es": "Conclusiones y llamados a la acción"
+      },
+      "lesson_version": "0.1.1",
+      "unit": 6,
+      "planned_day": "w15d2",
+      "catalog_order": 46,
+      "kind": "closing",
+      "title": {
+        "en": "One Possible Next Step",
+        "es": "Un posible siguiente paso"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "jordan",
+        "imani",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can write a conclusion that restates my thesis and ends with a strong clincher.",
+          "es": "Puedo escribir una conclusión que repita mi tesis y termine con un cierre fuerte."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "Your revised ending returns to the opening and reviews the supported reasons. It doesn't promise that everyone will become confident.",
+          "es": "Tu final revisado retoma el inicio y repasa las razones respaldadas. No promete que todos tendrán confianza."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "I ask the teacher to consider whether a voluntary trial could fit before the next presentation cycle, if the authority and timing are confirmed.",
+          "es": "Pido al maestro que considere si una prueba voluntaria podría realizarse antes del próximo ciclo de presentaciones, si se confirman la autoridad y el plazo."
+        },
+        {
+          "speaker": "Imani",
+          "en": "That gives the audience something specific to consider.",
+          "es": "Eso le da al público algo concreto que considerar."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "And the closing line makes sense after the story you started with.",
+          "es": "Y la frase final tiene sentido después de la historia con la que empezaste."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "For a proposal to improve a community space, how would you end with a realistic request rather than a promise you cannot guarantee?",
+        "es": "Para una propuesta de mejorar un espacio comunitario, ¿cómo terminarías con una petición realista en vez de una promesa que no puedes garantizar?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 64,
+        "es": 65
+      },
+      "spoken_characters": {
+        "en": 398,
+        "es": 389
+      }
+    },
+    {
+      "id": "u6-recap-11",
+      "opening_id": "u6-conversation-11",
+      "opening_title": {
+        "en": "Look Who’s Listening Now",
+        "es": "Mira quién escucha ahora"
+      },
+      "opening_source": "docs/c12/conversations/unit6/unit6-conversations-draft.json",
+      "opening_source_sha256": "ea236d8351a6d23db157e4c216d81f2cae2dcd530248e92c5860a685b12ee53c",
+      "opening_transcript_sha256": {
+        "en": "39be343231bd8c3923f32b549f044e5a4c8de32bcf23c6549b0e3fa78c855791",
+        "es": "54f629812598da539e97224122cb764c3a1163bf311f0796540b69cd678c20be"
+      },
+      "lesson": "u6-persuasive-rehearsal",
+      "lesson_title": {
+        "en": "Rehearsing with evidence and feedback",
+        "es": "Ensayar con evidencia y retroalimentación"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 6,
+      "planned_day": "w15d3",
+      "catalog_order": 47,
+      "kind": "closing",
+      "title": {
+        "en": "Now It's Your Turn",
+        "es": "Ahora te toca a ti"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "jordan",
+        "maya",
+        "imani",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can rehearse my full persuasive speech with a timer and collect peer feedback.",
+          "es": "Puedo ensayar mi discurso persuasivo completo con cronómetro y recibir retroalimentación de mis compañeros."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Jordan",
+          "en": "I ran the whole persuasive rehearsal with the slides and timer. I fixed the missing citation and paused before the objection. Still nervous, though.",
+          "es": "Hice todo el ensayo persuasivo con las diapositivas y el cronómetro. Corregí la cita que faltaba e hice una pausa antes de la objeción. Aunque todavía siento nervios."
+        },
+        {
+          "speaker": "Maya",
+          "en": "Your reasons were easier to follow. Keep practicing that last transition.",
+          "es": "Tus razones fueron más fáciles de seguir. Sigue ensayando esa última transición."
+        },
+        {
+          "speaker": "Imani",
+          "en": "We'll check the required timing for each pathway before the final presentation.",
+          "es": "Revisaremos el tiempo requerido de cada modalidad antes de la presentación final."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "Ready to hear my argument now?",
+          "es": "¿Listos para escuchar mi argumento ahora?"
+        },
+        {
+          "speaker": "Jordan",
+          "en": "Yeah. I'll let you finish, then give you one thing that worked and one thing to try.",
+          "es": "Sí. Te dejaré terminar y luego te diré algo que funcionó y algo que puedes probar."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "Before making an important request in everyday life, how could you rehearse, seek useful feedback and revise your argument?",
+        "es": "Antes de hacer una petición importante en la vida diaria, ¿cómo podrías ensayar, pedir retroalimentación útil y revisar tu argumento?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 70,
+        "es": 74
+      },
+      "spoken_characters": {
+        "en": 414,
+        "es": 450
+      }
+    },
+    {
+      "id": "x-recap-01",
+      "opening_id": "x-conversation-01",
+      "opening_title": {
+        "en": "More Than Just a Goodbye",
+        "es": "Más que una despedida"
+      },
+      "opening_source": "docs/c12/conversations/extended/extended-conversations-draft.json",
+      "opening_source_sha256": "d605f7f516ad8603d8978bc7257ef1d3d1b341bcefd5ab2472a54d91fcc95ee2",
+      "opening_transcript_sha256": {
+        "en": "5003120880d3254bc50df7b58a5a759fd52b33f332d6c37105117213662726e6",
+        "es": "3b692e666d71fda6ee4890d652d2bd27875a311d613fba916cfc9e730ea411dd"
+      },
+      "lesson": "x-occasion-match",
+      "lesson_title": {
+        "en": "Match the moment",
+        "es": "Adapta tu mensaje al momento"
+      },
+      "lesson_version": "0.1.0",
+      "unit": "x",
+      "planned_day": null,
+      "catalog_order": 48,
+      "kind": "closing",
+      "title": {
+        "en": "Same Celebration, Different Words",
+        "es": "La misma celebración, distintas palabras"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "mateo",
+        "maya",
+        "jordan",
+        "imani"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can adapt a short ceremonial message to the occasion, audience and purpose.",
+          "es": "Puedo adaptar un mensaje ceremonial breve a la ocasión, al público y al propósito."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Mateo",
+          "en": "I practiced two welcomes for our pretend gathering. One for friends and one for guests who haven't been in class.",
+          "es": "Ensayé dos bienvenidas para nuestra reunión ficticia. Una para amigos y otra para invitados que no han estado en clase."
+        },
+        {
+          "speaker": "Maya",
+          "en": "The second one explains what we're celebrating instead of assuming people know our jokes.",
+          "es": "La segunda explica qué celebramos en vez de suponer que la gente conoce nuestros chistes."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "And it still sounds like you.",
+          "es": "Y todavía suena a ti."
+        },
+        {
+          "speaker": "Imani",
+          "en": "The occasion, audience and purpose shape the message. Both can show the same gratitude.",
+          "es": "La ocasión, el público y el propósito dan forma al mensaje. Las dos pueden mostrar la misma gratitud."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "I think I'll leave the survival joke for another day.",
+          "es": "Creo que dejaré el chiste de sobrevivir para otro día."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "How would you adapt a welcome for a formal community event compared with a casual gathering of friends?",
+        "es": "¿Cómo adaptarías una bienvenida para un evento comunitario formal en comparación con una reunión informal de amigos?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 64,
+        "es": 68
+      },
+      "spoken_characters": {
+        "en": 371,
+        "es": 384
+      }
+    },
+    {
+      "id": "x-recap-02",
+      "opening_id": "x-conversation-02",
+      "opening_title": {
+        "en": "Not My Moment",
+        "es": "No es mi momento"
+      },
+      "opening_source": "docs/c12/conversations/extended/extended-conversations-draft.json",
+      "opening_source_sha256": "d605f7f516ad8603d8978bc7257ef1d3d1b341bcefd5ab2472a54d91fcc95ee2",
+      "opening_transcript_sha256": {
+        "en": "541f499a6c0f2dc01b401147561df176fb403f5609c191d8b902f036c814866f",
+        "es": "78c50550390b5f4be95c5ac9da3de544ca48347da4e4e4bd44e3cad5fc0529e2"
+      },
+      "lesson": "x-occasion-introduce",
+      "lesson_title": {
+        "en": "Introduce a speaker",
+        "es": "Presenta a un orador"
+      },
+      "lesson_version": "0.1.0",
+      "unit": "x",
+      "planned_day": null,
+      "catalog_order": 49,
+      "kind": "closing",
+      "title": {
+        "en": "The Floor Is Yours",
+        "es": "La palabra es tuya"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "mateo",
+        "imani",
+        "jordan"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can introduce a speaker with an accurate name, relevant qualification and clear handoff.",
+          "es": "Puedo presentar a un orador con su nombre correcto, una credencial pertinente y una transición clara."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Mateo",
+          "en": "I checked Imani's name pronunciation and the relevant experience she wanted me to mention. No “greatest speaker” this time.",
+          "es": "Comprobé la pronunciación del nombre de Imani y la experiencia pertinente que quería que mencionara. Esta vez nada de «la mejor oradora»."
+        },
+        {
+          "speaker": "Imani",
+          "en": "And you told the audience what the demonstration would cover.",
+          "es": "Y le dijiste al público de qué trataría la demostración."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "I ended with your name and stepped aside. It felt strange not adding another joke.",
+          "es": "Terminé con tu nombre y me hice a un lado. Se sintió raro no agregar otro chiste."
+        },
+        {
+          "speaker": "Imani",
+          "en": "That gave me a clear place to start.",
+          "es": "Eso me dio un momento claro para empezar."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "A good introduction makes the next voice easier to hear.",
+          "es": "Una buena presentación facilita escuchar la siguiente voz."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "Before introducing a guest at a work or community event, what would you verify and how would you hand over the floor?",
+        "es": "Antes de presentar a un invitado en un evento laboral o comunitario, ¿qué verificarías y cómo le cederías la palabra?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 62,
+        "es": 65
+      },
+      "spoken_characters": {
+        "en": 358,
+        "es": 373
+      }
+    },
+    {
+      "id": "x-recap-04",
+      "opening_id": "x-conversation-04",
+      "opening_title": {
+        "en": "Leave That Story Out",
+        "es": "Esa historia mejor no"
+      },
+      "opening_source": "docs/c12/conversations/extended/extended-conversations-draft.json",
+      "opening_source_sha256": "d605f7f516ad8603d8978bc7257ef1d3d1b341bcefd5ab2472a54d91fcc95ee2",
+      "opening_transcript_sha256": {
+        "en": "b7e74db0cd39c1acaca11206877cc244e2f444da13f7d980b5b9891d3a3dde5e",
+        "es": "e451e371bc97688385d18561518c83ba8c2ad5d9196f399d84df8427f6337596"
+      },
+      "lesson": "x-occasion-toast",
+      "lesson_title": {
+        "en": "Give a memorable toast",
+        "es": "Ofrece un brindis memorable"
+      },
+      "lesson_version": "0.1.0",
+      "unit": "x",
+      "planned_day": null,
+      "catalog_order": 50,
+      "kind": "closing",
+      "title": {
+        "en": "A Memory We Can Share",
+        "es": "Un recuerdo que podemos compartir"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "jordan",
+        "imani",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can deliver a short toast that honors someone through a specific memory and a shared wish.",
+          "es": "Puedo ofrecer un brindis breve que honre a alguien mediante un recuerdo específico y un buen deseo compartido."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "I practiced the toast with the rehearsal memory Imani said was okay to share. I kept it short and ended with a wish for her future.",
+          "es": "Ensayé el brindis con el recuerdo del ensayo que Imani dijo que podía compartir. Lo mantuve breve y terminé con un deseo para su futuro."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "Thanks for leaving my embarrassing moment out.",
+          "es": "Gracias por dejar fuera mi momento vergonzoso."
+        },
+        {
+          "speaker": "Imani",
+          "en": "The memory you chose meant something to me. Guests could understand it, too.",
+          "es": "El recuerdo que elegiste significaba algo para mí. Los invitados también podían entenderlo."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "And we didn't need a glass or a long speech to celebrate somebody.",
+          "es": "Y no necesitamos una copa ni un discurso largo para celebrar a alguien."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "How could you choose a kind, appropriate memory for a toast without revealing private or embarrassing details?",
+        "es": "¿Cómo podrías elegir un recuerdo amable y apropiado para un brindis sin revelar detalles privados o vergonzosos?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 59,
+        "es": 58
+      },
+      "spoken_characters": {
+        "en": 319,
+        "es": 344
+      }
+    },
+    {
+      "id": "x-recap-03",
+      "opening_id": "x-conversation-03",
+      "opening_title": {
+        "en": "Who Helped You Get Here?",
+        "es": "¿Quién te ayudó a llegar hasta aquí?"
+      },
+      "opening_source": "docs/c12/conversations/extended/extended-conversations-draft.json",
+      "opening_source_sha256": "d605f7f516ad8603d8978bc7257ef1d3d1b341bcefd5ab2472a54d91fcc95ee2",
+      "opening_transcript_sha256": {
+        "en": "59db1a631c43f2d0c00b8f90f5e8dad72d90ea4ae2882de7e4335260911fd88a",
+        "es": "7d2af705b215b9cde33df52de625d698bf3ed068378c02c89390057729d8bc8e"
+      },
+      "lesson": "x-occasion-awards",
+      "lesson_title": {
+        "en": "Present and accept an award",
+        "es": "Entrega y recibe un premio"
+      },
+      "lesson_version": "0.1.0",
+      "unit": "x",
+      "planned_day": null,
+      "catalog_order": 51,
+      "kind": "closing",
+      "title": {
+        "en": "Thank You, Really",
+        "es": "Gracias, de verdad"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "jordan",
+        "imani",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c05",
+        "c08",
+        "c09"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can distinguish an award presentation from an acceptance speech and deliver each appropriately.",
+          "es": "Puedo distinguir un discurso de entrega de premio de uno de agradecimiento y ofrecer cada uno de forma adecuada."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "For our practice award, I explained what it recognized and named one specific contribution. Then I handed it to Jordan.",
+          "es": "Para nuestro premio de práctica, expliqué qué reconocía y mencioné una contribución concreta. Luego se lo entregué a Jordan."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "I tried the acceptance again. I thanked the group and recognized the people who helped me without saying I didn't deserve it.",
+          "es": "Volví a ensayar la aceptación. Agradecí al grupo y reconocí a quienes me ayudaron sin decir que no lo merecía."
+        },
+        {
+          "speaker": "Imani",
+          "en": "Those are different jobs. The presenter explains the recognition; the recipient responds with gratitude.",
+          "es": "Son funciones distintas. Quien entrega el premio explica el reconocimiento; quien lo recibe responde con gratitud."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "And we can appreciate someone's work even when there isn't a trophy.",
+          "es": "Y podemos valorar el trabajo de alguien incluso cuando no hay un trofeo."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "If you receive recognition at work or in a club, how could you accept it graciously while acknowledging other people's support?",
+        "es": "Si recibes un reconocimiento en el trabajo o en un club, ¿cómo podrías aceptarlo con gratitud y reconocer el apoyo de otras personas?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 68,
+        "es": 68
+      },
+      "spoken_characters": {
+        "en": 416,
+        "es": 420
+      }
+    },
+    {
+      "id": "x-recap-05",
+      "opening_id": "x-conversation-05",
+      "opening_title": {
+        "en": "What We Take With Us",
+        "es": "Lo que nos llevamos"
+      },
+      "opening_source": "docs/c12/conversations/extended/extended-conversations-draft.json",
+      "opening_source_sha256": "d605f7f516ad8603d8978bc7257ef1d3d1b341bcefd5ab2472a54d91fcc95ee2",
+      "opening_transcript_sha256": {
+        "en": "7bb2cb289662be8756bae0c342de90afc594c79948d5d99df93fe32a3e773c79",
+        "es": "74023a8253ccfa67e447755dbad47056f458d503c90153e10a99e3971cea5952"
+      },
+      "lesson": "x-occasion-farewell",
+      "lesson_title": {
+        "en": "Graduation and farewell speeches",
+        "es": "Discursos de graduación y despedida"
+      },
+      "lesson_version": "0.1.0",
+      "unit": "x",
+      "planned_day": null,
+      "catalog_order": 52,
+      "kind": "closing",
+      "title": {
+        "en": "Keep Making Room",
+        "es": "Sigamos haciendo espacio"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "imani",
+        "mateo",
+        "maya",
+        "jordan"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07",
+        "c08"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can create a brief graduation or farewell message with a shared memory, meaning and forward-looking close.",
+          "es": "Puedo crear un mensaje breve de graduación o despedida con un recuerdo compartido, su significado y un cierre orientado al futuro."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Imani",
+          "en": "I revised my practice farewell. I kept our shared memory, explained what it meant to me and ended with a hope, not a prediction about everybody's future.",
+          "es": "Revisé mi despedida de práctica. Conservé nuestro recuerdo compartido, expliqué lo que significó para mí y terminé con una esperanza, no con una predicción sobre el futuro de todos."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "You'll graduate soon. We'll still be here next year.",
+          "es": "Pronto te graduarás. Nosotros seguiremos aquí el próximo año."
+        },
+        {
+          "speaker": "Maya",
+          "en": "And we'll have more stories to learn from.",
+          "es": "Y tendremos más historias de las que aprender."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "If someone walks into Speech feeling the way I did, I hope I remember to listen first.",
+          "es": "Si alguien entra a la clase de Oratoria sintiéndose como yo me sentía, espero recordar escuchar primero."
+        },
+        {
+          "speaker": "Imani",
+          "en": "That's something we can take with us. Thanks for listening.",
+          "es": "Eso es algo que podemos llevarnos. Gracias por escuchar."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "Imagine leaving a team, school or workplace. What shared memory, meaning and forward-looking hope could you express without assuming everyone had the same experience?",
+        "es": "Imagina que dejas un equipo, una escuela o un trabajo. ¿Qué recuerdo compartido, significado y esperanza para el futuro podrías expresar sin suponer que todos tuvieron la misma experiencia?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 71,
+        "es": 72
+      },
+      "spoken_characters": {
+        "en": 392,
+        "es": 448
+      }
+    }
+  ]
+}

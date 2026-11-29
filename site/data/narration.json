@@ -1,0 +1,46 @@
+{
+  "$comment": "Prerecorded narration (CONTENT_SCHEMA.md, Narration). production = the approved narrators, model and voice settings (Mr. Bennett, Nov 26, 2026); every instructional recording uses them. Each item is a narration id with, per language, present / reviewed / rev (the script revision recorded) and, for a recording, voice, model, settings, chars, credits and recorded (date). No recordings yet; bulk generation needs Mr. Bennett's separate authorization.",
+  "schema": 1,
+  "production": {
+    "approved": {
+      "by": "Mr. Bennett",
+      "date": "2026-11-26"
+    },
+    "model": "eleven_multilingual_v2",
+    "narrators": {
+      "en": {
+        "voice": "s3TPKV1kjDlVtZbl4Ksh",
+        "name": "Adam - Engaging, Friendly and Bright",
+        "settings": "en-2026-11-26"
+      },
+      "es": {
+        "voice": "ojGau167OE7nUATM1xDa",
+        "name": "Marto - Español (México) Conversacional",
+        "settings": "es-2026-11-26"
+      }
+    },
+    "settings": {
+      "en-2026-11-26": {
+        "stability": 0.55,
+        "similarity_boost": 0.78,
+        "style": 0.0,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "es-2026-11-26": {
+        "stability": 0.55,
+        "similarity_boost": 0.78,
+        "style": 0.0,
+        "use_speaker_boost": true,
+        "speed": 0.93
+      }
+    },
+    "reserved": [
+      "character dialogue",
+      "fictional scenarios",
+      "model speeches",
+      "Beyond the Podium"
+    ]
+  },
+  "items": {}
+}

@@ -1,0 +1,542 @@
+{
+  "schema": 1,
+  "id": "u3-roots-achievements",
+  "version": "0.1.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C4 original bilingual draft with localized visual assets and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-26",
+      "by": "Claude (directed by Mr. Bennett, Nov 26, 2026)",
+      "note": "C9.1 visual integration: a draft AI-assisted editorial illustration (fictional people and settings; never historical evidence) on c01 from C9.1 Unit 3 editorial artwork, with bilingual alt text and caption where it shows fictional historical material. Placed as a draft for instructor review (Mr. Bennett chose to see this style in context, Nov 26, 2026). No text, objective or check changed."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.7 artwork package (instructor-requested)",
+      "note": "C10.7 cinematic artwork on c01, c08 (fictional people and settings; generated portraits, photographs and exhibits are not historical sources), with bilingual alt text and caption. No lesson text, objective, check, diagram or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Early Life, Roots and Achievements",
+    "es": "Primeros años, raíces y logros"
+  },
+  "summary": {
+    "en": "Your slides on early life, roots and achievements should help listeners understand the person in context.",
+    "es": "Tus diapositivas sobre los primeros años, las raíces y los logros deben ayudar al público a comprender a la persona en su contexto."
+  },
+  "essentialQuestion": {
+    "en": "How can you explain a life without reducing it to a list?",
+    "es": "¿Cómo explicas una vida sin reducirla a una lista?"
+  },
+  "minutes": {
+    "hs": 7,
+    "col": 9
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 3,
+    "module": "informative",
+    "topic": "roots-achievements",
+    "textbook": [
+      {
+        "chapter": 12
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can build slides that present my person's early life, roots and achievements accurately.",
+      "es": "Puedo crear diapositivas que presenten con precisión la infancia, las raíces y los logros de mi persona."
+    },
+    "lang": {
+      "en": "I can write slide text as short phrases, not paragraphs.",
+      "es": "Puedo escribir el texto de las diapositivas en frases cortas, no en párrafos."
+    },
+    "college": {
+      "en": "I can distinguish historical evidence and interpretation.",
+      "es": "Puedo distinguir evidencia histórica e interpretación."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "context",
+      "term": {
+        "en": "context",
+        "es": "contexto"
+      },
+      "def": {
+        "en": "Circumstances that help explain an event.",
+        "es": "Circunstancias que ayudan a explicar un hecho."
+      },
+      "pronounce": {
+        "en": "KON-tekst"
+      },
+      "cognate": true
+    },
+    {
+      "id": "achievement",
+      "term": {
+        "en": "achievement",
+        "es": "logro"
+      },
+      "def": {
+        "en": "Something accomplished through effort or action.",
+        "es": "Algo conseguido mediante esfuerzo o acción."
+      },
+      "pronounce": {
+        "en": "uh-CHEEV-munt"
+      }
+    },
+    {
+      "id": "chronology",
+      "term": {
+        "en": "chronology",
+        "es": "cronología"
+      },
+      "def": {
+        "en": "Arrangement of events in time order.",
+        "es": "Organización de hechos en orden temporal."
+      },
+      "pronounce": {
+        "en": "kruh-NOL-uh-jee"
+      },
+      "cognate": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 12: Informative Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/12:_Informative_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 12: Informative Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f7799e5d-8193-4fd2-b1f5-76344844d646",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 12,
+      "title": {
+        "en": "Informative Speaking",
+        "es": "Informative Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/12:_Informative_Speaking",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 12,
+      "title": {
+        "en": "Informative Speaking",
+        "es": "Informative Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f7799e5d-8193-4fd2-b1f5-76344844d646",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Early Life, Roots and Achievements",
+        "es": "Primeros años, raíces y logros"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Your slides on early life, roots and achievements should help listeners understand the person in context. Choose relevant verified details, show how events relate, and avoid claiming that everyone from a community has the same experience. Use short slide phrases and explain them aloud."
+        ],
+        "es": [
+          "Tus diapositivas sobre los primeros años, las raíces y los logros deben ayudar al público a comprender a la persona en su contexto. Elige detalles pertinentes y verificados, muestra cómo se relacionan los hechos y evita afirmar que todas las personas de una comunidad viven lo mismo. Usa frases breves en las diapositivas y explícalas oralmente."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u3-roots-achievements/u3-roots-achievements-c01-c107-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student examines a vintage-style photograph beside an album and archival boxes.",
+          "es": "Una estudiante examina una fotografía de estilo antiguo junto a un álbum y cajas de archivo."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Fictional archival scene. Follow archive handling rules and verify real historical sources for your speech.",
+          "es": "Escena de archivo ficticia. Sigue las reglas de manejo del archivo y verifica las fuentes históricas reales para tu discurso."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "context",
+        "achievement",
+        "chronology"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "This detail matters because ___."
+          ],
+          "es": [
+            "Este detalle importa porque ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Choose meaningful details",
+        "es": "Elige detalles significativos"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Research where and when the person lived, what opportunities or obstacles mattered, and what the person actually did. Mention cultural identity only where relevant and supported. Distinguish the person’s own description of their identity from your assumptions."
+        ],
+        "es": [
+          "Investiga dónde y cuándo vivió la persona, qué oportunidades u obstáculos importaron y qué hizo realmente. Menciona la identidad cultural solo cuando sea pertinente y tenga respaldo. Distingue cómo la persona describe su identidad de tus suposiciones."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u3-roots-achievements/concept-1.en.svg",
+          "es": "media/learn/u3-roots-achievements/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "From context to contribution: Roots — Verified place and context.; Turning point — Relevant experience or opportunity.; Achievement — Specific action or result..",
+          "es": "Del contexto a la contribución: Raíces — Lugar y contexto verificados.; Punto de inflexión — Experiencia u oportunidad pertinente.; Logro — Acción o resultado específico.."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Slides are cues, not a script",
+        "es": "Las diapositivas son pistas, no un guion"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A slide can show a short phrase and a relevant original or credited image. Your spoken explanation adds the evidence and meaning. The fictional example below has no real historical claims; replace it with verified information from your sources."
+        ],
+        "es": [
+          "Una diapositiva puede mostrar una frase breve y una imagen original o acreditada pertinente. Tu explicación oral añade evidencia y significado. El ejemplo ficticio no hace afirmaciones históricas reales; sustitúyelo por información verificada de tus fuentes."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u3-roots-achievements/concept-2.en.svg",
+          "es": "media/learn/u3-roots-achievements/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Example slide: early life: Dense slide — Long sentences compete with speech.; Focused slide — Roots • learning • turning point.. The first mock slide has many small lines and a tiny image; the second has a large central visual and short labels.",
+          "es": "Ejemplo de diapositiva: primeros años: Diapositiva saturada — Las oraciones largas compiten con el discurso.; Diapositiva enfocada — Raíces • aprendizaje • punto clave.. La primera diapositiva simulada tiene muchas líneas pequeñas y una imagen diminuta; la segunda tiene una imagen central grande y etiquetas breves."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Specific",
+            "es": "Específico"
+          },
+          "text": {
+            "en": "A verified source describes one important educational opportunity and its date.",
+            "es": "Una fuente verificada describe una oportunidad educativa importante y su fecha."
+          },
+          "why": {
+            "en": "It gives context that can be explained.",
+            "es": "Ofrece contexto que se puede explicar."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Assumed",
+            "es": "Supuesto"
+          },
+          "text": {
+            "en": "Everyone from this community had the same childhood.",
+            "es": "Todas las personas de esta comunidad tuvieron la misma infancia."
+          },
+          "why": {
+            "en": "This treats identity as destiny and needs evidence.",
+            "es": "Esto trata la identidad como destino y requiere evidencia."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "What belongs on an effective achievements slide?",
+          "es": "¿Qué corresponde a una diapositiva eficaz de logros?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "A short phrase naming a verified achievement and an appropriate visual.",
+              "es": "Una frase breve que nombra un logro verificado y una imagen apropiada."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. Explain details and sources aloud.",
+              "es": "Sí. Explica los detalles y las fuentes en voz alta."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "The entire biography copied into one paragraph.",
+              "es": "Toda la biografía copiada en un párrafo."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Long copied text obscures your main point.",
+              "es": "El texto largo copiado oculta tu punto principal."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "An impressive date you have not verified.",
+              "es": "Una fecha impresionante que no has verificado."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Verify dates before sharing them.",
+              "es": "Verifica las fechas antes de compartirlas."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Use relevant facts, not stereotypes. Keep slide phrases short.",
+          "es": "Usa datos pertinentes, no estereotipos. Mantén breves las frases en las diapositivas."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Show a partner one draft slide. Ask which detail helps them understand the person and which needs explanation.",
+        "es": "Muestra una diapositiva preliminar a tu pareja de trabajo. Pregunta qué detalle ayuda a comprender a la persona y cuál requiere explicación."
+      },
+      "frames": {
+        "en": [
+          "This detail matters because ___."
+        ],
+        "es": [
+          "Este detalle importa porque ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas and follow classroom expectations."
+        ],
+        "es": [
+          "Usa tus propias ideas y sigue las expectativas de la clase."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Analyze how historical context shapes the meaning of an achievement. Compare two credible sources, distinguish documented facts from interpretation, and explain what uncertainty remains."
+        ],
+        "es": [
+          "Analiza cómo el contexto histórico influye en el significado de un logro. Compara dos fuentes confiables, distingue datos documentados de interpretaciones y explica qué incertidumbre queda."
+        ]
+      },
+      "path": "col",
+      "image": {
+        "src": "media/learn/u3-roots-achievements/u3-roots-achievements-c08-c107-historical-evidence.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "Vintage-style photographs, a magnifying glass, and a blank notebook on a research desk.",
+          "es": "Fotografías de estilo antiguo, una lupa y un cuaderno en blanco sobre una mesa de investigación."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "inline",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "AI-generated illustrative photographs and portrait, not historical evidence. Compare verified sources instead.",
+          "es": "Fotografías y retrato ilustrativos generados por IA, no evidencia histórica. Compara fuentes verificadas."
+        }
+      }
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Use relevant facts, not stereotypes.",
+          "Keep slide phrases short.",
+          "Explain why an achievement matters."
+        ],
+        "es": [
+          "Usa datos pertinentes, no estereotipos.",
+          "Mantén breves las frases en las diapositivas.",
+          "Explica por qué importa un logro."
+        ]
+      }
+    }
+  ]
+}

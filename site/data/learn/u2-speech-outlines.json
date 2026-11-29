@@ -1,0 +1,588 @@
+{
+  "schema": 1,
+  "id": "u2-speech-outlines",
+  "version": "0.1.4",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C3 original bilingual draft, with localized instructional diagrams and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+      "note": "c03 diagram (concept-1, EN and ES) clarified as directed (issue I-32): title \"From thesis to main points\"; the top box reads \"Thesis\" with \"your central idea in one sentence\"; \"A. Evidence\" and \"B. Explanation\" on separate lines; sub-labels 23 → 25 px; alt text and description updated to match. Layout, colors and connectors unchanged. c04 diagram (concept-2): cue-card labels 21 → 24 px; the bottom labels break between meaningful phrases (\"Full idea + evidence / + explanation\", \"Keywords + citation / + pause cue\")."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-25",
+      "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+      "note": "Spanish terminology (TERMINOLOGY_PROPOSAL.md, I-37): \"esquema de exposición\" for the speaking outline and \"público\" for the audience (learning objective copies w05d2), with gender agreement. No English change."
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
+    },
+    {
+      "version": "0.1.4",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.6 artwork package (instructor-requested)",
+      "note": "C10.6 cinematic opening photograph on c01 (fictional people and settings; any printed or on-screen text is illustrative only), with bilingual alt text and caption. No lesson text, objective, check, journal or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Preparation and Speaking Outlines",
+    "es": "Esquemas de preparación y de exposición"
+  },
+  "summary": {
+    "en": "A preparation outline helps you test the structure and support of your speech.",
+    "es": "Un esquema de preparación ayuda a comprobar la estructura y el respaldo del discurso."
+  },
+  "essentialQuestion": {
+    "en": "Why do you need different notes for planning and speaking?",
+    "es": "¿Por qué necesitas notas distintas para preparar y exponer?"
+  },
+  "minutes": {
+    "hs": 10,
+    "col": 12
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 2,
+    "module": "research",
+    "topic": "speech-outlines",
+    "textbook": [
+      {
+        "chapter": 6
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can tell the difference between a preparation outline and a speaking outline and start mine.",
+      "es": "Puedo distinguir entre un esquema de preparación y un esquema de exposición, y empezar el mío."
+    },
+    "lang": {
+      "en": "I can compare two things using \"Both ___, but ___.\"",
+      "es": "Puedo comparar dos cosas usando \"Ambos ___, pero ___\"."
+    },
+    "college": {
+      "en": "I can evaluate coordination and subordination in a preparation outline.",
+      "es": "Puedo evaluar coordinación y subordinación en un esquema de preparación."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "preparation-outline",
+      "term": {
+        "en": "preparation outline",
+        "es": "esquema de preparación"
+      },
+      "pronounce": {
+        "en": "prep-uh-RAY-shun OUT-lyn"
+      },
+      "def": {
+        "en": "A detailed plan of the speech’s ideas and support.",
+        "es": "Un plan detallado de las ideas y el respaldo del discurso."
+      }
+    },
+    {
+      "id": "speaking-outline",
+      "term": {
+        "en": "speaking outline",
+        "es": "esquema de exposición"
+      },
+      "pronounce": {
+        "en": "SPEE-king OUT-lyn"
+      },
+      "def": {
+        "en": "Brief speaking cues arranged in the planned order.",
+        "es": "Pistas breves de exposición en el orden previsto."
+      }
+    },
+    {
+      "id": "subpoint",
+      "term": {
+        "en": "subpoint",
+        "es": "subpunto"
+      },
+      "pronounce": {
+        "en": "SUB-poynt"
+      },
+      "def": {
+        "en": "A smaller idea supporting a main point.",
+        "es": "Una idea menor que respalda un punto principal."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original examples and diagrams; aligned with existing pacing. No legacy text or imagery reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 6: Organizing and Outlining Your Speech",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/06:_Organizing_and_Outlining_Your_Speech",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 6: Organizing and Outlining Your Speech",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/676312be-93fa-4b49-b7d1-08280319fc26",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 6,
+      "title": {
+        "en": "Organizing and Outlining Your Speech",
+        "es": "Organizing and Outlining Your Speech (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/06:_Organizing_and_Outlining_Your_Speech",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 6,
+      "title": {
+        "en": "Organizing and Outlining Your Speech",
+        "es": "Organizing and Outlining Your Speech (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/676312be-93fa-4b49-b7d1-08280319fc26",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Preparation and Speaking Outlines",
+        "es": "Esquemas de preparación y de exposición"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A preparation outline helps you test the structure and support of your speech. A speaking outline helps you remember the structure while communicating naturally. They share the same ideas, but the amount of detail changes. Neither should become a script that replaces speaking to the audience."
+        ],
+        "es": [
+          "Un esquema de preparación ayuda a comprobar la estructura y el respaldo del discurso. Un esquema de exposición ayuda a recordar la estructura mientras comunicas con naturalidad. Comparten las mismas ideas, pero cambia el nivel de detalle. Ninguno debe convertirse en un guion que sustituya hablar al público."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u2-speech-outlines/u2-speaking-outline-c01-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student compares a full outline sheet with a smaller speaking note card.",
+          "es": "Una estudiante compara una hoja con un esquema completo y una tarjeta más pequeña para hablar."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration of turning a full outline into brief speaking notes.",
+          "es": "Ilustración de la transformación de un esquema completo en notas breves para hablar."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "preparation-outline",
+        "speaking-outline",
+        "subpoint"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "My key words are ___. My source cue is ___."
+          ],
+          "es": [
+            "Mis palabras clave son ___. Mi pista de fuente es ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Build a hierarchy",
+        "es": "Construye una jerarquía"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Start with the introduction and thesis, then organize three main points and their support, and end with a conclusion. In an outline, indentation and labels show which details support which ideas. Keep ideas at the same level parallel; a supporting fact should not appear as an unrelated main point."
+        ],
+        "es": [
+          "Empieza con la introducción y la tesis; luego organiza tres puntos principales y su respaldo, y termina con una conclusión. En un esquema, la sangría y las etiquetas muestran qué detalles respaldan qué ideas. Mantén paralelas las ideas del mismo nivel; un dato de apoyo no debe aparecer como punto principal ajeno."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-speech-outlines/concept-1.en.svg",
+          "es": "media/learn/u2-speech-outlines/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "From thesis to main points: the thesis states your central idea in one sentence and leads to three main points. I. Main point: A. Evidence, B. Explanation. II. Main point: A. Evidence, B. Explanation. III. Main point: A. Evidence, B. Explanation.",
+          "es": "De la tesis a los puntos principales: la tesis expresa tu idea central en una oración y lleva a tres puntos principales. I. Punto principal: A. Evidencia, B. Explicación. II. Punto principal: A. Evidencia, B. Explicación. III. Punto principal: A. Evidencia, B. Explicación."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Convert sentences to cues",
+        "es": "Convierte oraciones en pistas"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A preparation outline may use complete sentences, detailed supporting material, citations and transitions. Your speaking outline keeps the same order but uses short prompts, source cues and delivery reminders. Retain enough information to cite accurately. Rehearse with the cues, then add or remove words until you can speak naturally."
+        ],
+        "es": [
+          "Un esquema de preparación puede usar oraciones completas, material de apoyo detallado, citas y transiciones. El esquema de exposición conserva el orden, pero usa pistas breves, indicaciones de fuentes y recordatorios de expresión. Conserva información suficiente para citar con precisión. Ensaya y ajusta las palabras hasta hablar con naturalidad."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-speech-outlines/concept-2.en.svg",
+          "es": "media/learn/u2-speech-outlines/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Same ideas, different detail: Preparation — Full idea + evidence + explanation; Speaking — Keywords + citation + pause cue. A full page of detailed notes is compared with a brief cue card.",
+          "es": "Mismas ideas, distinto detalle: Preparación — Idea completa + evidencia + explicación; Exposición — Palabras clave + cita + pausa. Se compara una página de notas detalladas con una tarjeta de pistas breves."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "concept",
+      "heading": {
+        "en": "Build bridges between points",
+        "es": "Construye puentes entre puntos"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Listeners cannot see the outline in your head. A transition briefly connects the previous idea to the next. A signpost such as “next” signals order, but a meaningful transition also shows the relationship. Keep your introduction, body and conclusion distinct; rehearse how you will move between them."
+        ],
+        "es": [
+          "El público no puede ver el esquema que tienes en mente. Una transición conecta brevemente la idea anterior con la siguiente. Un indicador como «a continuación» señala el orden, pero una transición significativa también muestra la relación. Distingue introducción, desarrollo y conclusión; ensaya cómo pasarás de una parte a otra."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-speech-outlines/concept-3.en.svg",
+          "es": "media/learn/u2-speech-outlines/concept-3.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Help listeners follow: Point 1 — Origins; Bridge — From beginnings to action…; Point 2 — Work and contributions.",
+          "es": "Ayuda al público a seguir: Punto 1 — Orígenes; Puente — De los orígenes a la acción…; Punto 2 — Trabajo y contribuciones."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c06",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Useful speaking cue",
+            "es": "Pista útil"
+          },
+          "text": {
+            "en": "Origins — first volunteers — cite author/year — pause.",
+            "es": "Orígenes — primeros voluntarios — citar autor/año — pausa."
+          },
+          "why": {
+            "en": "It preserves the idea and prompts delivery.",
+            "es": "Conserva la idea y orienta la expresión."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Unhelpful cue",
+            "es": "Pista poco útil"
+          },
+          "text": {
+            "en": "Stuff.",
+            "es": "Cosas."
+          },
+          "why": {
+            "en": "It is too vague to recover a specific idea or evidence.",
+            "es": "Es demasiado vaga para recuperar una idea o evidencia específica."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c07",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which detail should remain in a speaking outline?",
+          "es": "¿Qué detalle debe permanecer en un esquema de exposición?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Source cues needed to cite evidence accurately.",
+              "es": "Pistas de la fuente necesarias para citar con precisión."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Correct: brief does not mean losing attribution.",
+              "es": "Correcto: la brevedad no significa perder la atribución."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Every sentence of the preparation outline.",
+              "es": "Cada oración del esquema de preparación."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "That may encourage reading instead of speaking.",
+              "es": "Eso puede fomentar leer en vez de hablar."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Only the title of the speech.",
+              "es": "Solo el título del discurso."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A title alone cannot guide the sequence.",
+              "es": "Un título por sí solo no orienta la secuencia."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Plan the complete structure. Use hierarchy to connect ideas.",
+          "es": "Planifica la estructura completa. Usa la jerarquía para conectar ideas."
+        }
+      }
+    },
+    {
+      "id": "c08",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Take one planned main point and turn it into three to five keywords plus an accurate citation cue. Speak from the cues to a partner without reading a full sentence.",
+        "es": "Toma un punto principal previsto y conviértelo en tres a cinco palabras clave más una pista de cita precisa. Habla a tu pareja de trabajo usando las pistas sin leer una oración completa."
+      },
+      "frames": {
+        "en": [
+          "My key words are ___. My source cue is ___."
+        ],
+        "es": [
+          "Mis palabras clave son ___. Mi pista de fuente es ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas. Ask for clarification if needed."
+        ],
+        "es": [
+          "Usa tus propias ideas. Pide aclaraciones si las necesitas."
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Use complete sentences and consistent hierarchy in the assigned preparation outline. Test coordination: points at one level should have comparable importance. Test subordination: each lower-level detail should support the idea above it. Retain full references separately and use the speaking outline during rehearsal."
+        ],
+        "es": [
+          "Usa oraciones completas y una jerarquía coherente en el esquema de preparación asignado. Comprueba la coordinación: los puntos de un nivel deben tener importancia comparable. Comprueba la subordinación: cada detalle inferior debe respaldar la idea superior. Conserva las referencias completas por separado y usa el esquema de exposición al ensayar."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c10",
+      "type": "lab",
+      "heading": {
+        "en": "Apply your learning",
+        "es": "Aplica lo aprendido"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "links": [
+        {
+          "lab": "obuild",
+          "why": {
+            "en": "Apply these ideas using the existing course activity.",
+            "es": "Aplica estas ideas usando la actividad existente del curso."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c11",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Plan the complete structure.",
+          "Use hierarchy to connect ideas.",
+          "Rehearse from brief cues."
+        ],
+        "es": [
+          "Planifica la estructura completa.",
+          "Usa la jerarquía para conectar ideas.",
+          "Ensaya con pistas breves."
+        ]
+      }
+    }
+  ]
+}

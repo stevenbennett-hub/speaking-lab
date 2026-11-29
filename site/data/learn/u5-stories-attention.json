@@ -1,0 +1,503 @@
+{
+  "schema": 1,
+  "id": "u5-stories-attention",
+  "version": "0.1.3",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C6 original bilingual draft; proposed placement w11d1; localized instructional graphics."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C6/C7 review (directed by Mr. Bennett): diagram files carry lang, an SVG title id and a description (the card's alt text); distinct titles replace the repeated \"Compare storytelling choices\" (visible heading, SVG title, alt text); doubled final periods in alt text corrected. No other content change."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-11-27",
+      "by": "ChatGPT / Claude integration",
+      "note": "C10.9: added draft narrative-speaking illustration(s) (c07); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Why stories hold attention",
+    "es": "Por qué las historias captan la atención"
+  },
+  "summary": {
+    "en": "How can a small event help listeners understand an idea?",
+    "es": "¿Cómo puede un pequeño suceso ayudar al público a comprender una idea?"
+  },
+  "essentialQuestion": {
+    "en": "How can a small event help listeners understand an idea?",
+    "es": "¿Cómo puede un pequeño suceso ayudar al público a comprender una idea?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 5,
+    "module": "narrative",
+    "topic": "stories-attention",
+    "textbook": [
+      {
+        "chapter": 7
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can explain why stories hold attention and how narratives and anecdotes work in speeches.",
+      "es": "Puedo explicar por qué las historias mantienen la atención y cómo funcionan las narrativas y las anécdotas en los discursos."
+    },
+    "lang": {
+      "en": "I can use narrative and anecdote correctly in a sentence.",
+      "es": "Puedo usar narrativa y anécdota correctamente en una oración."
+    },
+    "college": {
+      "en": "I can analyze how a narrative's structure, conflict and turning point create meaning, using the textbook's account of narratives and anecdotes.",
+      "es": "Puedo analizar cómo la estructura, el conflicto y el punto de giro de una narración crean significado, usando lo que explica el libro sobre narraciones y anécdotas."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "term": {
+        "en": "Narrative",
+        "es": "Narración"
+      },
+      "def": {
+        "en": "A sequence of connected events with meaning.",
+        "es": "Una secuencia de sucesos relacionados que tiene sentido."
+      }
+    },
+    {
+      "id": "term-2",
+      "term": {
+        "en": "Anecdote",
+        "es": "Anécdota"
+      },
+      "def": {
+        "en": "A brief story illustrating a point.",
+        "es": "Historia breve que ilustra una idea."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts) — Chapter 7: Incorporating Evidence into Your Speech",
+      "author": "Kris Barton and Barbara G. Tucker, via GALILEO Open Learning Materials",
+      "publisher": "Open textbook registry",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/07:_Incorporating_Evidence_into_Your_Speech",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Edition 4.2 (OpenALG Manifold) — Chapter 7: Supporting Your Speech Ideas",
+      "author": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
+      "publisher": "Open textbook registry",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/13ca710d-a99b-458e-befa-e9fc52bb2d20",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 7,
+      "title": {
+        "en": "Incorporating Evidence into Your Speech",
+        "es": "Incorporating Evidence into Your Speech (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/07:_Incorporating_Evidence_into_Your_Speech",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 7,
+      "title": {
+        "en": "Supporting Your Speech Ideas",
+        "es": "Supporting Your Speech Ideas (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/13ca710d-a99b-458e-befa-e9fc52bb2d20",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Why stories hold attention",
+        "es": "Por qué las historias captan la atención"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "How can a small event help listeners understand an idea?",
+          "A narrative brings listeners into a situation, develops a change and shows what the experience meant."
+        ],
+        "es": [
+          "¿Cómo puede un pequeño suceso ayudar al público a comprender una idea?",
+          "Una narración sitúa al público en una experiencia, desarrolla un cambio y muestra su significado."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u5-stories-attention/scene-telling-a-story.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student tells a story with expressive hands as classmates listen.",
+          "es": "Una estudiante cuenta una historia con gestos expresivos mientras sus compañeros escuchan."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "term-1",
+        "term-2"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "The moment that mattered was ___ because ___."
+          ],
+          "es": [
+            "El momento que importó fue ___ porque ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Event and meaning",
+        "es": "Suceso y significado"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A narrative brings listeners into a situation, develops a change and shows what the experience meant. An anecdote is shorter and often supports a larger speech point. Both need a clear connection to the audience; a list of events without meaning is not enough."
+        ],
+        "es": [
+          "Una narración sitúa al público en una experiencia, desarrolla un cambio y muestra su significado. Una anécdota es más breve y suele apoyar una idea de otro discurso. Ambas necesitan una conexión clara con el público; una lista de sucesos sin significado no basta."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u5-stories-attention/concept-1.en.svg",
+          "es": "media/learn/u5-stories-attention/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "From events to insight: Goal; Obstacle; Change; Insight.",
+          "es": "De sucesos a una enseñanza: Meta; Obstáculo; Cambio; Aprendizaje."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "What keeps us listening?",
+        "es": "¿Qué nos mantiene atentos?"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A listener wonders what will happen when a speaker describes a goal and an obstacle. The turning point answers that question. End by showing what changed in your understanding, not by simply announcing that the story is over."
+        ],
+        "es": [
+          "El público se pregunta qué pasará cuando el orador describe una meta y un obstáculo. El punto de giro responde a esa pregunta. Termina mostrando qué cambió en tu comprensión, no solo anunciando que la historia terminó."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u5-stories-attention/concept-2.en.svg",
+          "es": "media/learn/u5-stories-attention/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Events or a story with meaning: List of events; Story with meaning; Bus. Class. Lunch.; I missed the bus and learned to plan.",
+          "es": "Sucesos o una historia con significado: Lista de sucesos; Historia con significado; Autobús. Clase. Almuerzo.; Perdí el autobús y aprendí a planificar."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the examples",
+        "es": "Compara los ejemplos"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "text": {
+            "en": "Late bus → ask for help → arrive → learn to plan.",
+            "es": "Autobús retrasado → pedir ayuda → llegar → aprender a planificar."
+          },
+          "why": {
+            "en": "The events support a lesson about preparation.",
+            "es": "Los sucesos apoyan una enseñanza sobre la preparación."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "text": {
+            "en": "I woke up. I ate. I went out.",
+            "es": "Me levanté. Comí. Salí."
+          },
+          "why": {
+            "en": "Events alone do not explain what mattered.",
+            "es": "Los sucesos por sí solos no explican qué importó."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which feature gives a narrative meaning?",
+          "es": "¿Qué da significado a una narración?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "A list of every event.",
+              "es": "Una lista de cada suceso."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A complete list can hide the important moments.",
+              "es": "Una lista completa puede ocultar los momentos importantes."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "A change and its significance.",
+              "es": "Un cambio y su significado."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "A change helps listeners understand why the event matters.",
+              "es": "Un cambio ayuda al público a comprender por qué importa el suceso."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "A story with no connection to the point.",
+              "es": "Una historia sin conexión con la idea."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A story should help the audience understand the point.",
+              "es": "Una historia debe ayudar al público a comprender la idea."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "A change helps listeners understand why the event matters.",
+          "es": "Un cambio ayuda al público a comprender por qué importa el suceso."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it with a partner",
+        "es": "Pruébalo con un compañero"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Tell a partner a 20-second ordinary event and one thing it taught you.",
+        "es": "Cuenta a un compañero un suceso cotidiano en 20 segundos y algo que te enseñó."
+      },
+      "frames": {
+        "en": [
+          "The moment that mattered was ___ because ___."
+        ],
+        "es": [
+          "El momento que importó fue ___ porque ___."
+        ]
+      },
+      "image": {
+        "src": "media/learn/u5-stories-attention/u5-stories-attention-c07-c109.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student with long braids speaks expressively to a small group of smiling peers.",
+          "es": "Una estudiante con trenzas largas habla con expresividad a un pequeño grupo de compañeros que sonríen."
+        },
+        "caption": {
+          "en": "Share an ordinary event and what you learned from it.",
+          "es": "Comparte un suceso cotidiano y lo que aprendiste."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "inline",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze your choices",
+        "es": "Universidad: analiza tus decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "path": "col",
+      "body": {
+        "en": [
+          "Compare the effect of telling events in order versus beginning at the turning point. Explain how each choice changes suspense and the audience’s interpretation."
+        ],
+        "es": [
+          "Compara el efecto de contar los sucesos en orden con comenzar en el punto de giro. Explica cómo cada decisión cambia el suspenso y la interpretación del público."
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "A change helps listeners understand why the event matters.",
+          "The goal is understanding how stories work."
+        ],
+        "es": [
+          "Un cambio ayuda al público a comprender por qué importa el suceso.",
+          "La meta es comprender cómo funcionan las historias."
+        ]
+      }
+    }
+  ]
+}

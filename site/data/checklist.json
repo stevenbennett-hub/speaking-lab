@@ -12,7 +12,7 @@
     "w01d1": [
       { "id": "w01d1-tour", "kinds": ["learn"], "req": true, "min": 10, "report": "self", "href": "#/today",
         "title": { "en": "Find Today's Lesson and My Course", "es": "Encuentra la Lección de hoy y Mi curso" },
-        "how": { "en": "Follow the class tour. Find today's journal, your unit and My Achievements.", "es": "Sigue el recorrido de la clase. Encuentra el diario de hoy, tu unidad y Mis logros." } },
+        "how": { "en": "Follow the class tour. Find today's journal, your module and My Achievements.", "es": "Sigue el recorrido de la clase. Encuentra el diario de hoy, tu módulo y Mis logros." } },
       { "id": "w01d1-intro", "kinds": ["practice"], "req": true, "min": 20, "report": "self",
         "title": { "en": "Partner introductions (name game)", "es": "Presentaciones en pareja (juego de nombres)" },
         "how": { "en": "Introduce yourself and a classmate to the group in complete sentences.", "es": "Preséntate y presenta a un compañero al grupo con oraciones completas." } }
@@ -48,12 +48,12 @@
         "how": { "en": "Choose an artifact that can carry a clear thesis about you.", "es": "Elige un artefacto que pueda sostener una tesis clara sobre ti." } },
       { "id": "w01d4-rubric", "kinds": ["learn"], "req": true, "min": 10, "report": "self", "href": "#/unit/1/guide",
         "title": { "en": "Read the speech assignment and rubric", "es": "Lee la tarea del discurso y la rúbrica" },
-        "how": { "en": "Open the Unit guide and read the requirements and the rubric.", "es": "Abre la guía de la unidad y lee los requisitos y la rúbrica." } }
+        "how": { "en": "Open the Module guide and read the requirements and the rubric.", "es": "Abre la guía del módulo y lee los requisitos y la rúbrica." } }
     ],
     "w01d5": [
       { "id": "w01d5-quiz", "kinds": ["practice", "graded", "achievement"], "assess": "u1-reading-check", "badge": "communication-explorer", "req": true, "min": 15, "report": "auto", "auto": "quiz:1", "href": "#/unit/1/guide",
-        "title": { "en": "Unit 1 reading check (80% or higher)", "es": "Comprobación de lectura de la Unidad 1 (80% o más)" },
-        "how": { "en": "Take the reading check in the Unit guide. Retakes are allowed; your best score is saved in this browser.", "es": "Haz la comprobación de lectura en la guía de la unidad. Se permite repetirla; tu mejor puntuación se guarda en este navegador." } },
+        "title": { "en": "Module 1 reading check (80% or higher)", "es": "Comprobación de lectura del Módulo 1 (80% o más)" },
+        "how": { "en": "Take the reading check in the Module guide. Retakes are allowed; your best score is saved in this browser.", "es": "Haz la comprobación de lectura en la guía del módulo. Se permite repetirla; tu mejor puntuación se guarda en este navegador." } },
       { "id": "w01d5-delivery", "kinds": ["practice"], "req": true, "min": 20, "report": "self",
         "title": { "en": "Delivery basics: partner practice", "es": "Bases de la expresión: práctica en pareja" },
         "how": { "en": "Practice your opening with eye contact, a clear voice and steady posture.", "es": "Practica tu inicio con contacto visual, voz clara y postura firme." } }
@@ -100,8 +100,8 @@
       "evidence": { "en": "All seven parts placed correctly; feedback drawn as two-way.", "es": "Las siete partes bien colocadas; la retroalimentación en dos direcciones." },
       "canvas": { "en": "If Mr. Bennett collects it, upload a photo of your diagram to the Canvas assignment.", "es": "Si el Sr. Bennett lo recoge, sube una foto de tu diagrama a la tarea de Canvas." } },
     { "id": "u1-reading-check", "unit": 1, "key": "w01d5", "status": "proposed", "points": null, "rubric": "#/unit/1/guide",
-      "title": { "en": "Unit 1 reading check", "es": "Comprobación de lectura de la Unidad 1" },
-      "what": { "en": "The Unit 1 reading check on the communication process and speech anxiety. Retakes allowed.", "es": "La comprobación de lectura de la Unidad 1 sobre el proceso de comunicación y la ansiedad al hablar. Se permite repetirla." },
+      "title": { "en": "Module 1 reading check", "es": "Comprobación de lectura del Módulo 1" },
+      "what": { "en": "The Module 1 reading check on the communication process and speech anxiety. Retakes allowed.", "es": "La comprobación de lectura del Módulo 1 sobre el proceso de comunicación y la ansiedad al hablar. Se permite repetirla." },
       "evidence": { "en": "Best score of 80% or higher (Speaking Lab records the score in this browser).", "es": "Mejor puntuación de 80% o más (Speaking Lab guarda la puntuación en este navegador)." },
       "canvas": { "en": "If the reading check is recorded in Canvas, paste your score or a screenshot into the Canvas assignment.", "es": "Si la comprobación se registra en Canvas, pega tu puntuación o una captura de pantalla en la tarea de Canvas." } },
     { "id": "u1-outline-col", "unit": 1, "key": "w02d2", "path": "col", "status": "proposed", "points": null, "rubric": "#/unit/1/guide",

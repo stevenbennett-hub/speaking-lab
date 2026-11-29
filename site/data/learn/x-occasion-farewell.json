@@ -1,0 +1,572 @@
+{
+  "schema": 1,
+  "id": "x-occasion-farewell",
+  "version": "0.1.1",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C8 optional enrichment draft; original bilingual instruction, editorial scenario art and worked speech models. No planned-day placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-28",
+      "by": "ChatGPT",
+      "note": "Add approved fictional practice illustration to c07; preserve all existing instruction and visuals."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "visual design",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Graduation and farewell speeches",
+    "es": "Discursos de graduación y despedida"
+  },
+  "summary": {
+    "en": "Reflect on a shared journey, recognize others and send listeners forward with hope.",
+    "es": "Reflexiona sobre un recorrido compartido, reconoce a los demás y despide al público con esperanza."
+  },
+  "essentialQuestion": {
+    "en": "How can I honor the past while speaking to what comes next?",
+    "es": "¿Cómo puedo honrar el pasado y hablar de lo que viene después?"
+  },
+  "minutes": {
+    "hs": 12,
+    "col": 15
+  },
+  "path": "all",
+  "alignment": {
+    "area": "special-occasion",
+    "module": "extended-learning",
+    "topic": "farewell",
+    "textbook": [
+      {
+        "chapter": 15
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can create a brief graduation or farewell message with a shared memory, meaning and forward-looking close.",
+      "es": "Puedo crear un mensaje breve de graduación o despedida con un recuerdo compartido, su significado y un cierre orientado al futuro."
+    },
+    "lang": {
+      "en": "I can connect past, present and future using clear transitions.",
+      "es": "Puedo conectar pasado, presente y futuro mediante transiciones claras."
+    },
+    "college": {
+      "en": "I can evaluate whether a farewell message includes people with different experiences and futures.",
+      "es": "Puedo evaluar si un mensaje de despedida incluye a personas con experiencias y futuros distintos."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "milestone",
+      "term": {
+        "en": "milestone",
+        "es": "hito"
+      },
+      "def": {
+        "en": "An important moment in a longer journey.",
+        "es": "Un momento importante de un recorrido más largo."
+      },
+      "cognate": false
+    },
+    {
+      "id": "reflection",
+      "term": {
+        "en": "reflection",
+        "es": "reflexión"
+      },
+      "def": {
+        "en": "Thinking about what an experience means.",
+        "es": "Pensar en lo que significa una experiencia."
+      },
+      "cognate": true
+    },
+    {
+      "id": "sendoff",
+      "term": {
+        "en": "send-off",
+        "es": "despedida"
+      },
+      "def": {
+        "en": "A message or gathering marking someone’s departure.",
+        "es": "Mensaje o reunión que marca la partida de alguien."
+      },
+      "cognate": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original bilingual lessons, fictional models, vector artwork and practice scenarios for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original instructional synthesis and vector artwork. All people and examples are fictional; no photograph, legacy slide, third-party illustration or copied textbook passage used."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 15: Special Occasion Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/15:_Special_Occasion_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment using current site textbook registry; no reproduced passage. Section-specific alignment and live links not independently verified in this handoff."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 15: Special Occasion Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/33e60bc4-09f0-4419-8e99-9c76b1bc959b",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment using current site textbook registry; no reproduced passage. Section-specific alignment and live links not independently verified in this handoff."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 15,
+      "title": {
+        "en": "Special Occasion Speaking",
+        "es": "Special Occasion Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/15:_Special_Occasion_Speaking",
+      "why": {
+        "en": "Explore ceremonial speaking in the related chapter. This is optional.",
+        "es": "Explora los discursos ceremoniales en el capítulo relacionado. Es opcional."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 15,
+      "title": {
+        "en": "Special Occasion Speaking",
+        "es": "Special Occasion Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/33e60bc4-09f0-4419-8e99-9c76b1bc959b",
+      "why": {
+        "en": "Explore ceremonial speaking in the related chapter. This is optional.",
+        "es": "Explora los discursos ceremoniales en el capítulo relacionado. Es opcional."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "type": "intro",
+      "heading": {
+        "en": "A moment of transition",
+        "es": "Un momento de transición"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A graduation or farewell speech marks a transition. You can honor what people have experienced, recognize the present moment and offer a thoughtful message for the future. Avoid assuming everyone had the same journey or is headed toward the same destination. A simple shared detail can connect listeners more effectively than a long list of achievements.",
+          "A fictional graduating class gathers for its final ceremony. Some graduates will pursue education, others work, service, family responsibilities or an uncertain next step. A speaker can celebrate shared growth without pretending everyone followed the same path or needs the same future."
+        ],
+        "es": [
+          "Un discurso de graduación o despedida marca una transición. Puedes honrar lo que han vivido las personas, reconocer el momento presente y ofrecer un mensaje reflexivo para el futuro. Evita suponer que todos tuvieron el mismo recorrido o van hacia el mismo destino. Un detalle compartido sencillo puede conectar al público mejor que una larga lista de logros.",
+          "Una promoción ficticia se reúne para su ceremonia final. Algunas personas seguirán estudiando; otras trabajarán, prestarán servicio, atenderán responsabilidades familiares o aún no sabrán qué hacer después. Un orador puede celebrar el crecimiento compartido sin fingir que todos siguieron el mismo camino o necesitan el mismo futuro."
+        ]
+      },
+      "image": {
+        "src": "media/learn/x-occasion-farewell/occasion-scene.svg",
+        "present": true,
+        "kind": "illustration",
+        "alt": {
+          "en": "Fictional graduation in a sunlit auditorium: a graduate speaks at a lectern while classmates in caps sit together, with warm light through the windows and open doors suggesting a new beginning.",
+          "es": "Graduación ficticia en un auditorio iluminado por el sol: una estudiante habla desde un atril mientras sus compañeros con birretes están sentados juntos; la luz de las ventanas y las puertas abiertas sugieren un nuevo comienzo."
+        },
+        "credit": "Original AI-assisted vector illustration by ChatGPT for The Speaking Lab",
+        "license": "original",
+        "sourceId": "s1",
+        "ai": true,
+        "caption": {
+          "en": "Original illustration · Fictional practice scenario",
+          "es": "Ilustración original · Situación ficticia de práctica"
+        }
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "id": "c01"
+    },
+    {
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words to use",
+        "es": "Palabras para usar"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "milestone",
+        "reflection",
+        "sendoff"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "At the beginning, ___.",
+            "Today, we recognize ___.",
+            "As we move forward, may we ___."
+          ],
+          "es": [
+            "Al principio, ___.",
+            "Hoy reconocemos ___.",
+            "Al avanzar, que podamos ___."
+          ]
+        },
+        "tip": {
+          "en": "Read the example aloud before trying your own words.",
+          "es": "Lee el ejemplo en voz alta antes de probar tus propias palabras."
+        }
+      },
+      "id": "c02"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "A graduation message with direction",
+        "es": "Un mensaje de graduación con rumbo"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "**Remember.** On our first day, many of us looked around for a familiar face. Over time, we learned to ask for help and offer it.",
+          "**Honor the present.** Today, we celebrate the work it took to reach this moment. Thank you to everyone who supported us along the way.",
+          "**Look ahead.** Whatever comes next, may we keep making room for others, just as others made room for us. Congratulations.",
+          "Fictional graduation model. For a real farewell, choose a memory appropriate to the group, confirm details and respect people who had different experiences. The close connects the opening image of belonging with a future action."
+        ],
+        "es": [
+          "**Recuerda.** Nuestro primer día, muchos buscamos un rostro conocido. Con el tiempo, aprendimos a pedir ayuda y ofrecerla.",
+          "**Honra el presente.** Hoy celebramos el esfuerzo que nos trajo hasta este momento. Gracias a todas las personas que nos apoyaron en el camino.",
+          "**Mira hacia adelante.** Sea lo que sea que venga después, que sigamos haciendo sitio para otros, así como otros lo hicieron para nosotros. Felicidades.",
+          "Modelo ficticio de graduación. Para una despedida real, elige un recuerdo adecuado para el grupo, confirma los detalles y respeta a quienes vivieron experiencias distintas. El cierre conecta la imagen inicial de pertenencia con una acción futura."
+        ]
+      },
+      "list": {
+        "en": [
+          "Start from a relatable shared experience.",
+          "Recognize varied journeys and support.",
+          "End with a value listeners can carry."
+        ],
+        "es": [
+          "Parte de una experiencia compartida y reconocible.",
+          "Reconoce recorridos diversos y el apoyo recibido.",
+          "Termina con un valor que el público pueda llevar consigo."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/x-occasion-farewell/model-speech.en.svg",
+          "es": "media/learn/x-occasion-farewell/model-speech.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Annotated fictional model speech, organized into Remember, Honor the present, Look ahead. Full speech and annotations are in the text of this card.",
+          "es": "Discurso modelo ficticio anotado, organizado en Recuerda, Honra el presente, Mira hacia adelante. El discurso completo y las anotaciones aparecen en el texto de esta tarjeta."
+        },
+        "credit": "Original AI-assisted vector illustration by ChatGPT for The Speaking Lab",
+        "license": "original",
+        "sourceId": "s1",
+        "ai": true
+      },
+      "id": "c03"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Make room for different futures",
+        "es": "Haz sitio para futuros diferentes"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A ceremonial speech can offer hope without promising everyone the same success. Avoid clichés by connecting a real detail to a specific value. If you are speaking at a smaller farewell, name the group and the transition rather than using generic graduation language.",
+          "**Inclusive hope.** “Whatever your next step, keep learning and helping others.” Honors different paths and shared values.",
+          "**One assumed path.** “We will all go to the same kind of university.” Assumes a future that may exclude many listeners."
+        ],
+        "es": [
+          "Un discurso ceremonial puede ofrecer esperanza sin prometer a todos el mismo éxito. Evita los lugares comunes relacionando un detalle real con un valor específico. Si hablas en una despedida más pequeña, nombra al grupo y la transición en lugar de usar frases genéricas de graduación.",
+          "**Esperanza inclusiva.** «Sea cual sea tu próximo paso, sigue aprendiendo y ayudando a otros». Honra distintos caminos y valores compartidos.",
+          "**Un único camino supuesto.** «Todos iremos al mismo tipo de universidad». Supone un futuro que podría excluir a muchas personas."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/x-occasion-farewell/communication-choices.en.svg",
+          "es": "media/learn/x-occasion-farewell/communication-choices.es.svg"
+        },
+        "present": true,
+        "kind": "comparison",
+        "alt": {
+          "en": "Make room for different futures: Inclusive hope — “Whatever your next step, keep learning and helping others.” Honors different paths and shared values.; One assumed path — “We will all go to the same kind of university.” Assumes a future that may exclude many listeners.",
+          "es": "Haz sitio para futuros diferentes: Esperanza inclusiva — «Sea cual sea tu próximo paso, sigue aprendiendo y ayudando a otros». Honra distintos caminos y valores compartidos.; Un único camino supuesto — «Todos iremos al mismo tipo de universidad». Supone un futuro que podría excluir a muchas personas."
+        },
+        "credit": "Original AI-assisted vector illustration by ChatGPT for The Speaking Lab",
+        "license": "original",
+        "sourceId": "s1",
+        "ai": true
+      },
+      "id": "c04"
+    },
+    {
+      "type": "example",
+      "heading": {
+        "en": "Notice what changes",
+        "es": "Observa lo que cambia"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Callback",
+            "es": "Retomar el inicio"
+          },
+          "text": {
+            "en": "Opening: “We once looked for a familiar face.” Closing: “Now be that familiar face for someone else.”",
+            "es": "Inicio: «Antes buscábamos un rostro conocido». Cierre: «Ahora sean ese rostro conocido para alguien más»."
+          },
+          "why": {
+            "en": "The ending returns to an earlier image and adds meaning.",
+            "es": "El cierre retoma una imagen anterior y le añade significado."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Unrelated ending",
+            "es": "Cierre sin relación"
+          },
+          "text": {
+            "en": "“Well, that is everything I wrote. Goodbye.”",
+            "es": "«Bueno, eso es todo lo que escribí. Adiós»."
+          },
+          "why": {
+            "en": "The message ends without a clear takeaway.",
+            "es": "El mensaje termina sin una idea clara para recordar."
+          }
+        }
+      ],
+      "id": "c05"
+    },
+    {
+      "type": "check",
+      "heading": {
+        "en": "What would you choose?",
+        "es": "¿Qué elegirías?"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "decision",
+        "kind": "single",
+        "prompt": {
+          "en": "Your farewell opening describes a group helping a newcomer. Which ending best completes that theme?",
+          "es": "El inicio de tu despedida describe cómo un grupo ayuda a una persona recién llegada. ¿Qué cierre completa mejor ese tema?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "List each future career that members of the group might choose.",
+              "es": "Enumera cada profesión futura que podrían elegir los miembros del grupo."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A list of careers does not return to the theme of welcoming others.",
+              "es": "Una lista de profesiones no retoma el tema de recibir a otros."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Introduce a new story about an unrelated competition.",
+              "es": "Introduce una historia nueva sobre una competencia que no tiene relación."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A new topic at the end weakens the unity of the message.",
+              "es": "Un tema nuevo al final debilita la unidad del mensaje."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Invite listeners to become the person who welcomes someone else.",
+              "es": "Invita al público a convertirse en quien da la bienvenida a otra persona."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. This callback carries the shared experience into a future action.",
+              "es": "Sí. Retomar esa imagen lleva la experiencia compartida a una acción futura."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "The best close grows from the central theme rather than adding an unrelated idea. A callback can make that connection memorable.",
+          "es": "El mejor cierre nace del tema central, en lugar de añadir una idea sin relación. Retomar una imagen del inicio puede hacer memorable esa conexión."
+        }
+      },
+      "id": "c06"
+    },
+    {
+      "type": "practice",
+      "heading": {
+        "en": "Try your own version",
+        "es": "Prueba tu propia versión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "solo",
+      "minutes": 3,
+      "prompt": {
+        "en": "Imagine a team’s final meeting or a graduation. Choose a fictional or comfortable shared memory, name what it meant, and end with one hope. Speak for 45–60 seconds. You do not need to discuss loss, trauma or private family matters.",
+        "es": "Imagina la última reunión de un equipo o una graduación. Elige un recuerdo compartido ficticio o que te resulte cómodo, explica qué significó y termina con una esperanza. Habla de 45 a 60 segundos. No necesitas hablar de pérdidas, traumas ni asuntos familiares privados."
+      },
+      "frames": {
+        "en": [
+          "At the beginning, ___.",
+          "Today, we recognize ___.",
+          "As we move forward, may we ___."
+        ],
+        "es": [
+          "Al principio, ___.",
+          "Hoy reconocemos ___.",
+          "Al avanzar, que podamos ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Practice aloud in an appropriate place.",
+          "Use fictional details if you prefer. No recording or submission is needed."
+        ],
+        "es": [
+          "Practica en voz alta en un lugar apropiado.",
+          "Usa detalles ficticios si lo prefieres. No hace falta grabar ni entregar nada."
+        ]
+      },
+      "id": "c07",
+      "image": {
+        "src": "media/learn/x-occasion-farewell/practice-farewell.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student speaks with open hands to classmates gathered around a table with flowers and cookies.",
+          "es": "Una estudiante habla con las manos abiertas a sus compañeros reunidos alrededor de una mesa con flores y galletas."
+        },
+        "caption": {
+          "en": "Reflect on a shared memory, its meaning and a hope for the future.",
+          "es": "Reflexiona sobre un recuerdo compartido, su significado y una esperanza para el futuro."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+        "license": "original",
+        "layout": "inline",
+        "width": 1280,
+        "height": 960
+      }
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "College: examine the choices",
+        "es": "Universidad: analiza las decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Analyze the model’s temporal structure: past experience, present recognition, future commitment. How does this pattern construct collective identity? Identify a phrase that could exclude listeners whose journey was difficult, and revise it without erasing the accomplishment being celebrated."
+        ],
+        "es": [
+          "Analiza la estructura temporal del modelo: experiencia pasada, reconocimiento presente y compromiso futuro. ¿Cómo construye este patrón una identidad colectiva? Identifica una frase que podría excluir a quienes tuvieron un recorrido difícil y revísala sin borrar el logro que se celebra."
+        ]
+      },
+      "path": "col",
+      "id": "c08"
+    },
+    {
+      "type": "takeaways",
+      "heading": {
+        "en": "Take this into your next event",
+        "es": "Lleva esto a tu próximo acto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Connect past, present and future.",
+          "Honor different experiences and paths.",
+          "Close with a memorable shared value."
+        ],
+        "es": [
+          "Conecta pasado, presente y futuro.",
+          "Honra distintas experiencias y caminos.",
+          "Cierra con un valor compartido memorable."
+        ]
+      },
+      "id": "c09"
+    }
+  ]
+}

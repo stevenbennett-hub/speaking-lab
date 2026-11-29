@@ -1,0 +1,350 @@
+{
+  "$comment": "TEMPORARY PLACEHOLDER. L3.1 schema example: shows every field added in L3.1 (refinements A–D and example labels) in one lesson: optional textbook readings with card readingIds, a practice card, pronunciation respellings, cognate markers, a per-language image and descriptive example labels. The text is minimal placeholder text, not curriculum. Kept in docs/ (never deployed). Assigned readings are shown in u6-understanding-persuasion.example.json, because only a lesson placed on a day can refer to that day's pacing.",
+  "schema": 1,
+  "id": "u6-schema-features",
+  "version": "0.1.0",
+  "status": "placeholder",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "Claude (template)",
+      "note": "L3.1 schema example: readings, practice, pronounce, cognate, per-language image, example labels."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT (to be written)"
+    },
+    {
+      "role": "review",
+      "name": "Steven Bennett"
+    }
+  ],
+  "title": {
+    "en": "Schema Features (L3.1)",
+    "es": "Funciones del esquema (L3.1)"
+  },
+  "summary": {
+    "en": "TEMPORARY PLACEHOLDER. Every L3.1 field in one short lesson.",
+    "es": "MARCADOR TEMPORAL. Todos los campos de L3.1 en una lección corta."
+  },
+  "minutes": {
+    "hs": 10,
+    "col": 12
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 6,
+    "module": "persuasive",
+    "topic": "schema-features",
+    "textbook": [
+      {
+        "chapter": 13,
+        "section": "13.2"
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "TEMPORARY PLACEHOLDER. I can name a speaker's persuasive goal.",
+      "es": "MARCADOR TEMPORAL. Puedo nombrar la meta persuasiva de un orador."
+    },
+    "lang": {
+      "en": "TEMPORARY PLACEHOLDER. I can state a goal using \"My goal is to ___.\"",
+      "es": "MARCADOR TEMPORAL. Puedo decir una meta con \"Mi meta es ___.\""
+    }
+  },
+  "essentialQuestion": {
+    "en": "TEMPORARY PLACEHOLDER. How do speakers choose a goal?",
+    "es": "MARCADOR TEMPORAL. ¿Cómo eligen los oradores una meta?"
+  },
+  "vocabulary": [
+    {
+      "id": "persuasion",
+      "term": {
+        "en": "persuasion",
+        "es": "persuasión"
+      },
+      "def": {
+        "en": "TEMPORARY PLACEHOLDER. A message meant to influence an audience.",
+        "es": "MARCADOR TEMPORAL. Un mensaje que busca influir en el público."
+      },
+      "pronounce": {
+        "en": "per-SWAY-zhun",
+        "es": "per-sua-SIÓN"
+      },
+      "cognate": true
+    },
+    {
+      "id": "attitude",
+      "term": {
+        "en": "attitude",
+        "es": "actitud"
+      },
+      "def": {
+        "en": "TEMPORARY PLACEHOLDER. How a person feels about an idea.",
+        "es": "MARCADOR TEMPORAL. Cómo se siente una persona ante una idea."
+      },
+      "pronounce": {
+        "en": "AT-ih-tood"
+      },
+      "cognate": true
+    },
+    {
+      "id": "claim",
+      "term": {
+        "en": "claim",
+        "es": "afirmación"
+      },
+      "def": {
+        "en": "TEMPORARY PLACEHOLDER. A statement the speaker wants you to accept.",
+        "es": "MARCADOR TEMPORAL. Una idea que el orador quiere que aceptes."
+      },
+      "pronounce": {
+        "en": "KLAYM",
+        "es": "a-fir-ma-SIÓN"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts) and Version 4.2 (OpenALG Manifold), Chapter 13",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/projects/exploring-public-speaking",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license": "CC BY-NC-SA 4.0",
+      "use": "aligned",
+      "notes": "Explanations are written in original words; no text is copied."
+    },
+    {
+      "id": "s2",
+      "type": "original",
+      "title": "Original placeholder text for The Speaking Lab",
+      "author": "Claude",
+      "license": "original",
+      "use": "written"
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 13,
+      "section": "13.2",
+      "title": {
+        "en": "A Definition of Persuasion",
+        "es": "A Definition of Persuasion (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/13:_Persuasive_Speaking/13.02:_A_Definition_of_Persuasion",
+      "why": {
+        "en": "TEMPORARY PLACEHOLDER. More examples of persuasive goals.",
+        "es": "MARCADOR TEMPORAL. Más ejemplos de metas persuasivas."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 13,
+      "title": {
+        "en": "Persuasive Speaking (chapter text)",
+        "es": "Persuasive Speaking (texto del capítulo, en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/854ab4c2-e2c0-4c50-8a85-ef9d3d4bcab8",
+      "why": {
+        "en": "TEMPORARY PLACEHOLDER. Read the definition of persuasion in the chapter text.",
+        "es": "MARCADOR TEMPORAL. Lee la definición de persuasión en el texto del capítulo."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "TEMPORARY PLACEHOLDER. Why goals matter",
+        "es": "MARCADOR TEMPORAL. Por qué importan las metas"
+      },
+      "body": {
+        "en": [
+          "TEMPORARY PLACEHOLDER. A speaker starts by deciding what the audience should believe or do."
+        ],
+        "es": [
+          "MARCADOR TEMPORAL. Un orador empieza por decidir qué debe creer o hacer el público."
+        ]
+      },
+      "sourceIds": [
+        "s2"
+      ],
+      "readingIds": [
+        "r1",
+        "r2"
+      ]
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "TEMPORARY PLACEHOLDER. Words for today",
+        "es": "MARCADOR TEMPORAL. Palabras de hoy"
+      },
+      "terms": [
+        "persuasion",
+        "attitude",
+        "claim"
+      ],
+      "sourceIds": [
+        "s2"
+      ]
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "TEMPORARY PLACEHOLDER. Three possible goals",
+        "es": "MARCADOR TEMPORAL. Tres metas posibles"
+      },
+      "body": {
+        "en": [
+          "TEMPORARY PLACEHOLDER. A speaker may reinforce a belief, change a belief or encourage action."
+        ],
+        "es": [
+          "MARCADOR TEMPORAL. Un orador puede reforzar una creencia, cambiarla o motivar una acción."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-schema-features/goals.en.svg",
+          "es": "media/learn/u6-schema-features/goals.es.svg"
+        },
+        "present": false,
+        "kind": "diagram",
+        "alt": {
+          "en": "TEMPORARY PLACEHOLDER. Three side-by-side goals.",
+          "es": "MARCADOR TEMPORAL. Tres metas lado a lado."
+        },
+        "credit": "Example only (no file): a per-language diagram",
+        "license": "original"
+      },
+      "sourceIds": [
+        "s2"
+      ]
+    },
+    {
+      "id": "c04",
+      "type": "example",
+      "heading": {
+        "en": "TEMPORARY PLACEHOLDER. Effective or not?",
+        "es": "MARCADOR TEMPORAL. ¿Eficaz o no?"
+      },
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Effective use",
+            "es": "Uso eficaz"
+          },
+          "text": {
+            "en": "TEMPORARY PLACEHOLDER. \"Join us Friday: one hour helps twenty families.\"",
+            "es": "MARCADOR TEMPORAL. \"Únete el viernes: una hora ayuda a veinte familias.\""
+          },
+          "why": {
+            "en": "TEMPORARY PLACEHOLDER. It asks for one clear action and gives a reason.",
+            "es": "MARCADOR TEMPORAL. Pide una acción clara y da una razón."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Misuse",
+            "es": "Mal uso"
+          },
+          "text": {
+            "en": "TEMPORARY PLACEHOLDER. \"Everyone cool is going, so you have to.\"",
+            "es": "MARCADOR TEMPORAL. \"Todos los populares van, así que tienes que ir.\""
+          },
+          "why": {
+            "en": "TEMPORARY PLACEHOLDER. It pressures instead of giving a reason.",
+            "es": "MARCADOR TEMPORAL. Presiona en lugar de dar una razón."
+          }
+        }
+      ],
+      "sourceIds": [
+        "s2"
+      ]
+    },
+    {
+      "id": "c05",
+      "type": "practice",
+      "heading": {
+        "en": "TEMPORARY PLACEHOLDER. Try it out loud",
+        "es": "MARCADOR TEMPORAL. Pruébalo en voz alta"
+      },
+      "mode": "partner",
+      "minutes": 3,
+      "prompt": {
+        "en": "TEMPORARY PLACEHOLDER. Tell a partner one goal you could have for a speech about the school garden.",
+        "es": "MARCADOR TEMPORAL. Dile a un compañero una meta que podrías tener para un discurso sobre el huerto escolar."
+      },
+      "frames": {
+        "en": [
+          "My goal is to ___ .",
+          "I chose it because my audience ___ ."
+        ],
+        "es": [
+          "Mi meta es ___ .",
+          "La elegí porque mi público ___ ."
+        ]
+      },
+      "tips": {
+        "en": [
+          "TEMPORARY PLACEHOLDER. Speak in one or two sentences.",
+          "TEMPORARY PLACEHOLDER. Switch roles and listen."
+        ],
+        "es": [
+          "MARCADOR TEMPORAL. Habla en una o dos oraciones.",
+          "MARCADOR TEMPORAL. Cambien de papel y escucha."
+        ]
+      },
+      "sourceIds": [
+        "s2"
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "takeaways",
+      "heading": {
+        "en": "TEMPORARY PLACEHOLDER. Key takeaways",
+        "es": "MARCADOR TEMPORAL. Ideas clave"
+      },
+      "points": {
+        "en": [
+          "Choose a goal before you write.",
+          "Match the goal to your audience."
+        ],
+        "es": [
+          "Elige una meta antes de escribir.",
+          "Adapta la meta a tu público."
+        ]
+      },
+      "sourceIds": [
+        "s2"
+      ]
+    }
+  ]
+}

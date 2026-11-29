@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "package": "C10.8 Unit 4 cinematic artwork — seven assets, two review-gated",
+  "baseline": "C10.7 complete archive",
+  "placements": [
+    {
+      "lesson": "u4-delivery-methods",
+      "title": {
+        "en": "Four Methods of Delivery",
+        "es": "Cuatro métodos de exposición"
+      },
+      "card": "c01",
+      "action": "add",
+      "status": "draft",
+      "asset": "webp/u4-delivery-methods-c01-c108.webp",
+      "master": "masters/u4-delivery-methods-c01-c108.png",
+      "bytes": 80316,
+      "previous_image": null,
+      "new_image": {
+        "src": "media/learn/u4-delivery-methods/u4-delivery-methods-c01-c108.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student addresses classmates using a small note card, with a paper crane on the table.",
+          "es": "Un estudiante habla ante sus compañeros con una tarjeta de notas y una grulla de papel sobre la mesa."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration of prepared, flexible delivery during a demonstration.",
+          "es": "Ilustración de una exposición preparada y flexible durante una demostración."
+        }
+      },
+      "superseded": {
+        "by": "C10.8R",
+        "date": "2026-11-27",
+        "archive": "docs/learn/visuals/archive/media/learn/u4-delivery-methods/u4-delivery-methods-c01-c108.webp",
+        "now": "media/learn/u4-delivery-methods/u4-delivery-methods-c01-c108r.webp"
+      }
+    },
+    {
+      "lesson": "u4-props-and-speaking",
+      "title": {
+        "en": "Speak While Using Props",
+        "es": "Habla mientras usas objetos"
+      },
+      "card": "c01",
+      "action": "add",
+      "status": "draft",
+      "asset": "webp/u4-props-and-speaking-c01-c108.webp",
+      "master": "masters/u4-props-and-speaking-c01-c108.png",
+      "bytes": 101978,
+      "previous_image": null,
+      "new_image": {
+        "src": "media/learn/u4-props-and-speaking/u4-props-and-speaking-c01-c108.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student holds up a paper crane while speaking to seated classmates and holding a note card.",
+          "es": "Un estudiante sostiene una grulla de papel mientras habla ante sus compañeros sentados y utiliza una tarjeta de notas."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration: show an approved prop where listeners can see it and explain its purpose.",
+          "es": "Ilustración: muestra un objeto autorizado donde el público pueda verlo y explica su propósito."
+        }
+      },
+      "superseded": {
+        "by": "C10.8R",
+        "date": "2026-11-27",
+        "archive": "docs/learn/visuals/archive/media/learn/u4-props-and-speaking/u4-props-and-speaking-c01-c108.webp",
+        "now": "media/learn/u4-props-and-speaking/u4-props-and-speaking-c01-c108r.webp"
+      }
+    },
+    {
+      "lesson": "u4-concrete-directions",
+      "title": {
+        "en": "Clear Language and Signposts",
+        "es": "Lenguaje claro e indicadores verbales"
+      },
+      "card": "c07",
+      "action": "add",
+      "status": "draft",
+      "asset": "webp/u4-concrete-directions-c07-c108.webp",
+      "master": "masters/u4-concrete-directions-c07-c108.png",
+      "bytes": 157452,
+      "previous_image": null,
+      "new_image": {
+        "src": "media/learn/u4-concrete-directions/u4-concrete-directions-c07-c108.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "Two students discuss the positions of three pencils arranged on a desk.",
+          "es": "Dos estudiantes comentan las posiciones de tres lápices colocados sobre un escritorio."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "inline",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration: practice naming objects, positions and actions precisely.",
+          "es": "Ilustración: practica cómo nombrar objetos, posiciones y acciones con precisión."
+        }
+      }
+    },
+    {
+      "lesson": "u4-demo-rehearsal",
+      "title": {
+        "en": "Timed Rehearsal and Backup Plans",
+        "es": "Ensayo cronometrado y planes alternativos"
+      },
+      "card": "c01",
+      "action": "add",
+      "status": "draft",
+      "asset": "webp/u4-demo-rehearsal-c01-c108.webp",
+      "master": "masters/u4-demo-rehearsal-c01-c108.png",
+      "bytes": 118252,
+      "previous_image": null,
+      "new_image": {
+        "src": "media/learn/u4-demo-rehearsal/u4-demo-rehearsal-c01-c108.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student holds a blue paper fold while a partner takes notes beside a tabletop timer.",
+          "es": "Un estudiante sostiene una figura de papel azul mientras su compañera toma notas junto a un temporizador de mesa."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration: rehearse with approved materials and a timer. The timer markings are illustrative.",
+          "es": "Ilustración: ensaya con materiales autorizados y un temporizador. Las marcas del temporizador son ilustrativas."
+        }
+      }
+    },
+    {
+      "lesson": "u4-plan-process",
+      "title": {
+        "en": "Choose and Plan a Demonstration",
+        "es": "Elige y planifica una demostración"
+      },
+      "card": "c07",
+      "action": "add",
+      "status": "draft",
+      "asset": "webp/u4-plan-process-c07-c108.webp",
+      "master": "masters/u4-plan-process-c07-c108.png",
+      "bytes": 35670,
+      "previous_image": null,
+      "new_image": {
+        "src": "media/learn/u4-plan-process/u4-plan-process-c07-c108.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "Two students arrange colored paper, blank cards and pencils on a table.",
+          "es": "Dos estudiantes organizan papel de colores, tarjetas en blanco y lápices sobre una mesa."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "inline",
+        "width": 816,
+        "height": 459,
+        "caption": {
+          "en": "Illustration: prepare approved materials before explaining a safe process.",
+          "es": "Ilustración: prepara los materiales autorizados antes de explicar un proceso seguro."
+        }
+      },
+      "review_gate": "Instructor approval required: native-resolution crop from an unlabeled generated montage; inline use only, no upscaling.",
+      "source_crop": {
+        "file": "source/unlabeled-montage-original.png",
+        "box": [
+          840,
+          4,
+          1668,
+          466
+        ]
+      },
+      "declined": "Mr. Bennett, Nov 27, 2026: do not approve or integrate this montage crop; ChatGPT is to produce a full-resolution replacement (I-58).",
+      "declined_superseded_by": {
+        "by": "C10.8R",
+        "now": "media/learn/u4-plan-process/u4-plan-process-c07-c108r.webp"
+      }
+    },
+    {
+      "lesson": "u4-step-visuals",
+      "title": {
+        "en": "Visuals for Step-by-Step Instruction",
+        "es": "Imágenes para instrucciones paso a paso"
+      },
+      "card": "c07",
+      "action": "add",
+      "status": "draft",
+      "asset": "webp/u4-step-visuals-c07-c108.webp",
+      "master": "masters/u4-step-visuals-c07-c108.png",
+      "bytes": 27074,
+      "previous_image": null,
+      "new_image": {
+        "src": "media/learn/u4-step-visuals/u4-step-visuals-c07-c108.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A close-up shows hands pressing a crease into blue paper.",
+          "es": "Un primer plano muestra unas manos marcando un doblez en papel azul."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "inline",
+        "width": 816,
+        "height": 459,
+        "caption": {
+          "en": "Illustration: a close-up can make an action easier to see. This is not a complete folding tutorial.",
+          "es": "Ilustración: un primer plano puede facilitar la observación de una acción. No es un tutorial completo de origami."
+        }
+      },
+      "review_gate": "Instructor approval required: native-resolution crop from an unlabeled generated montage; inline use only, no upscaling.",
+      "source_crop": {
+        "file": "source/unlabeled-montage-original.png",
+        "box": [
+          4,
+          476,
+          830,
+          937
+        ]
+      },
+      "declined": "Mr. Bennett, Nov 27, 2026: do not approve or integrate this montage crop; ChatGPT is to produce a full-resolution replacement (I-58).",
+      "declined_superseded_by": {
+        "by": "C10.8R",
+        "now": "media/learn/u4-step-visuals/u4-step-visuals-c07-c108r.webp"
+      }
+    },
+    {
+      "lesson": "u4-props-and-speaking",
+      "title": {
+        "en": "Speak While Using Props",
+        "es": "Habla mientras usas objetos"
+      },
+      "card": "c07",
+      "action": "add",
+      "status": "draft",
+      "asset": "webp/u4-props-and-speaking-c07-c108.webp",
+      "master": "masters/u4-props-and-speaking-c07-c108.png",
+      "bytes": 131176,
+      "previous_image": null,
+      "new_image": {
+        "src": "media/learn/u4-props-and-speaking/u4-props-and-speaking-c07-c108.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student holds up a purple paper crane while two classmates watch.",
+          "es": "Una estudiante muestra una grulla de papel morada mientras dos compañeros observan."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "inline",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration: ask a partner whether an approved prop is visible and the explanation is clear.",
+          "es": "Ilustración: pregunta a tu pareja si puede ver el objeto autorizado y si la explicación es clara."
+        }
+      },
+      "superseded": {
+        "by": "C10.8R",
+        "date": "2026-11-27",
+        "archive": "docs/learn/visuals/archive/media/learn/u4-props-and-speaking/u4-props-and-speaking-c07-c108.webp",
+        "now": "media/learn/u4-props-and-speaking/u4-props-and-speaking-c07-c108r.webp"
+      }
+    }
+  ],
+  "date": "2026-11-27",
+  "by": "Claude, integrating ChatGPT's C10.8 artwork package (instructor-requested)",
+  "note": "C10.8 draft visual additions on {cards} (AI-generated, fictional people and settings; materials shown are not teacher approval and timer markings are illustrative); instructional content unchanged.",
+  "source": "Speaking-Lab-C10.8-Unit4-Cinematic-Artwork-Package.zip (placements.json as delivered, plus date/by/note)"
+}

@@ -136,7 +136,7 @@ test("Learning Labs: every listed activity exists; unavailable ones never link; 
 
 test("Today's Lesson shows readings, videos, AI permission, reminders and progress from the existing data", () => {
   const day = student.slice(student.indexOf("function viewDay("), student.indexOf("/* ---------- archive"));
-  for (const k of ["CH[c]", "VIDEOS[u.id]", "SPEECHES", "aiCard(M.ai)", "Assignment reminder", "My progress in this unit", "Success criteria", "sl2-journal", "Stand and share"]) assert.ok(day.includes(k), k);
+  for (const k of ["CH[c]", "VIDEOS[u.id]", "SPEECHES", "aiCard(M.ai)", "Assignment reminder", "My progress in this module" /* Updated Nov 28, 2026: Module labels */, "Success criteria", "sl2-journal", "Stand and share"]) assert.ok(day.includes(k), k);
   assert.match(student, /Opening a page never counts as mastery/);
 });
 

@@ -1,0 +1,3650 @@
+{
+  "$comment": "Objective comprehension checks: one or two quick questions per lesson day, written against that day's objectives in lessons.json (CONTENT_SCHEMA.md). C3 (Nov 25, 2026): the w01d4, w01d5, w02d1 and w02d2 checks were rewritten by Claude from the question directions Mr. Bennett gave (distinct prompts; correct answers B, C, A, B); still draft for his review (issue I-23). C3 review (Nov 25, 2026): the ten Unit 2 checks were rewritten by Claude from Mr. Bennett's question directions (correct answers c, a, b, b, a, c, a, c, b, a), and proposed college checks (id \"col\", aligns \"col\") were added for w01d4, w02d2 and w04d1 from their college objectives; all draft for his review (issues I-28, I-33). C4/C5 review (Nov 25, 2026): the thirteen Unit 3 and Unit 4 checks were rewritten by Claude to the Unit 2 standard (correct answers a, c, c, b, a, b, c, b, a, c, a, b, a), as Mr. Bennett directed; the college checks for w01d4, w02d2 and w04d1 were revised and one added for w10d1; all draft (issues I-33, I-35). Nov 28, 2026 (Module 1 acceptance finding 007A, Mr. Bennett): a w01d1 check (four options, correct answer b) was drafted by Claude from that day's objectives so every lesson of class meeting 1 has its own Check the Goal; draft for his review (issue I-71).",
+  "schema": 1,
+  "days": {
+    "w01d1": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "b0845800",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What is today's learning goal about?",
+            "es": "¿De qué trata el objetivo de aprendizaje de hoy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Giving a speech to the whole class on the first day.",
+                "es": "Dar un discurso a toda la clase el primer día."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Not today. You will introduce yourself and a classmate, but the goal is about the Speaking Lab and respectful communication.",
+                "es": "Hoy no. Te presentarás a ti y a un compañero, pero la meta trata del Speaking Lab y de la comunicación respetuosa."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Finding your way around the Speaking Lab and how respect helps everyone learn.",
+                "es": "Orientarte en el Speaking Lab y ver cómo el respeto ayuda a todos a aprender."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. That matches the learning objective: navigate the Speaking Lab, explain expectations and see how respect supports learning.",
+                "es": "Sí. Eso coincide con el objetivo de aprendizaje: navegar por el Speaking Lab, explicar las expectativas y ver cómo el respeto apoya el aprendizaje."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Memorizing the rules so you can repeat them word for word.",
+                "es": "Memorizar las reglas para repetirlas palabra por palabra."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The goal asks you to explain an expectation and why it helps, not to recite rules.",
+                "es": "La meta te pide explicar una expectativa y por qué ayuda, no recitar reglas."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Choosing the classmates you will work with for the whole course.",
+                "es": "Elegir a los compañeros con quienes trabajarás todo el curso."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "You will meet classmates today, but the goal is about the Speaking Lab and respectful communication.",
+                "es": "Hoy conocerás a compañeros, pero la meta trata del Speaking Lab y de la comunicación respetuosa."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Today you learn your way around the Speaking Lab and explain how respectful communication helps everyone learn.",
+            "es": "Hoy aprendes a orientarte en el Speaking Lab y explicas cómo la comunicación respetuosa ayuda a todos a aprender."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w03d4": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "ce343aa9",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What will you practice today?",
+            "es": "¿Qué vas a practicar hoy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Sorting sources and explaining why they are credible or weak.",
+                "es": "Clasificar fuentes y explicar por qué son confiables o débiles."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "That is the learning goal.",
+                "es": "Ese es el objetivo de aprendizaje."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Collect sources that mention the same topic.",
+                "es": "Reunir fuentes que mencionen el mismo tema."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Sharing a topic is not enough; explain why a source is credible or weak.",
+                "es": "Compartir un tema no basta; explica por qué una fuente es confiable o débil."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Sort sources by their publication date only.",
+                "es": "Clasificar fuentes solo por fecha de publicación."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Dates matter, but the goal asks you to evaluate source quality.",
+                "es": "Las fechas importan, pero la meta pide evaluar la calidad de las fuentes."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Today you will explain your source choices using reasons.",
+            "es": "Hoy explicarás tus elecciones de fuentes usando razones."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w13d1": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "e5509a11",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should you identify and evaluate in today’s commercial?",
+            "es": "¿Qué debes identificar y evaluar en el comercial de hoy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Name the three appeals without evaluating their use.",
+                "es": "Nombrar los tres recursos sin evaluar su uso."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Naming them is only part of the goal. Evaluate how the message uses them.",
+                "es": "Nombrarlos es solo parte de la meta. Evalúa cómo los usa el mensaje."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Ethos, pathos and logos, and whether each is used fairly.",
+                "es": "Ethos, pathos y logos, y si cada recurso se usa de manera honesta."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "That matches today’s goal.",
+                "es": "Eso coincide con el objetivo de hoy."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Decide whether you personally agree with the commercial.",
+                "es": "Decidir si estás de acuerdo con el comercial."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Personal agreement is different from evaluating the appeals.",
+                "es": "Estar de acuerdo es distinto de evaluar los recursos."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Identify the appeals and evaluate their use, not merely their names.",
+            "es": "Identifica los recursos y evalúa su uso, no solo sus nombres."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w13d4": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "dd3588b9",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What is the purpose of today’s Gale research?",
+            "es": "¿Cuál es el propósito de la investigación en Gale de hoy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Find credible evidence for each argument.",
+                "es": "Encontrar evidencia confiable para cada argumento."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Match evidence to the claim it supports.",
+                "es": "Sí. Relaciona la evidencia con la afirmación que respalda."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Find articles about your general topic without matching them to arguments.",
+                "es": "Encontrar artículos sobre el tema general sin relacionarlos con los argumentos."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Match evidence to each specific argument, not just the general topic.",
+                "es": "Relaciona la evidencia con cada argumento específico, no solo con el tema general."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Find one credible source and assume it supports every argument.",
+                "es": "Encontrar una fuente confiable y suponer que respalda todos los argumentos."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Check relevance separately for each argument.",
+                "es": "Comprueba la pertinencia para cada argumento por separado."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Research should produce relevant, credible evidence for each argument.",
+            "es": "La investigación debe aportar evidencia pertinente y confiable para cada argumento."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w01d2": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "e90bc951",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should you be able to explain by the end of this lesson?",
+            "es": "¿Qué debes poder explicar al terminar esta lección?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Only how a speaker sends a message.",
+                "es": "Solo cómo un orador envía un mensaje."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The goal includes both communicators.",
+                "es": "La meta incluye a ambos interlocutores."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "The seven parts and how both people send and receive.",
+                "es": "Las siete partes y cómo ambas personas envían y reciben mensajes."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "That matches the learning objective.",
+                "es": "Eso coincide con el objetivo de aprendizaje."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Only how to memorize a speech.",
+                "es": "Solo cómo memorizar un discurso."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Today focuses on the communication model.",
+                "es": "Hoy nos centramos en el modelo de comunicación."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Label the model and explain simultaneous sending and receiving.",
+            "es": "Identifica las partes del modelo y explica el envío y la recepción simultáneos."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w01d3": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "0bfabbe4",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What is the purpose of today’s drawing activity?",
+            "es": "¿Cuál es el propósito de la actividad de dibujo de hoy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "To make the most artistic drawing.",
+                "es": "Hacer el dibujo más artístico."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Artistic skill is not today’s goal.",
+                "es": "La habilidad artística no es el objetivo de hoy."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "To compare how feedback and noise affect understanding.",
+                "es": "Comparar cómo la retroalimentación y el ruido afectan la comprensión."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "That matches the learning objective.",
+                "es": "Eso coincide con el objetivo de aprendizaje."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "To finish without communicating.",
+                "es": "Terminar sin comunicarse."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The activity examines communication.",
+                "es": "La actividad examina la comunicación."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Focus on how directions and clarifying questions affect understanding.",
+            "es": "Concéntrate en cómo las instrucciones y las preguntas aclaratorias afectan la comprensión."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w01d4": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "6a25b1d8",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What are you working toward when preparing to speak despite feeling nervous?",
+            "es": "¿Qué buscas lograr al prepararte para hablar aunque sientas nervios?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Making every nervous feeling disappear before you speak.",
+                "es": "Hacer que todos los nervios desaparezcan antes de hablar."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Nerves are normal and rarely disappear completely. Today you explain why and choose ways to manage them.",
+                "es": "Los nervios son normales y casi nunca desaparecen por completo. Hoy explicas por qué y eliges formas de manejarlos."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Explaining why nerves are normal and choosing two strategies to manage them.",
+                "es": "Explicar por qué los nervios son normales y elegir dos estrategias para manejarlos."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Understanding your nerves and choosing two strategies is today’s learning objective.",
+                "es": "Sí. Entender tus nervios y elegir dos estrategias es el objetivo de aprendizaje de hoy."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Choosing your object and leaving the plan for nerves until later.",
+                "es": "Elegir tu objeto y dejar para después el plan para los nervios."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Choosing your object is part of today’s work, but the objective also asks you to choose two strategies now.",
+                "es": "Elegir tu objeto es parte del trabajo de hoy, pero el objetivo también te pide elegir dos estrategias ahora."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Feeling nervous is a normal part of speaking. Today you explain why and pick two strategies you will actually use.",
+            "es": "Sentir nervios es una parte normal de hablar en público. Hoy explicas por qué y eliges dos estrategias que de verdad vas a usar."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "col",
+          "kind": "single",
+          "prompt": {
+            "en": "What are you preparing to do in today’s college work on speech anxiety?",
+            "es": "¿Qué te preparas para hacer hoy en el trabajo universitario sobre la ansiedad al hablar?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Explain speech anxiety using the textbook and choose an artifact that can carry a clear thesis.",
+                "es": "Explicar la ansiedad al hablar usando el libro de texto y elegir un objeto significativo que pueda sostener una tesis clara."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Both parts make up today’s college objective: a textbook-based explanation and an artifact that supports a thesis.",
+                "es": "Sí. Las dos partes forman el objetivo universitario de hoy: una explicación basada en el libro de texto y un objeto significativo que apoye una tesis."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Choose any object you like, since the artifact doesn’t need to connect to a thesis.",
+                "es": "Elegir cualquier objeto que te guste, ya que no necesita conectarse con una tesis."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "In the college pathway, your artifact must be able to carry a clear thesis about you.",
+                "es": "En la ruta universitaria, tu objeto significativo debe poder sostener una tesis clara sobre ti."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Describe your nerves from personal experience only, without the textbook.",
+                "es": "Describir tus nervios solo con tu experiencia personal, sin el libro de texto."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Your experience matters, but the college objective asks you to explain anxiety using the textbook.",
+                "es": "Tu experiencia importa, pero el objetivo universitario te pide explicar la ansiedad usando el libro de texto."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "In the college pathway you ground your explanation of speech anxiety in the textbook and choose an artifact, a meaningful object, that supports a clear thesis.",
+            "es": "En la ruta universitaria explicas la ansiedad al hablar con base en el libro de texto y eliges un objeto significativo que apoye una tesis clara."
+          },
+          "aligns": "col"
+        }
+      ]
+    },
+    "w01d5": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "407f8b7b",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should you focus on when practicing your delivery today?",
+            "es": "¿En qué debes concentrarte hoy al practicar cómo presentas tu mensaje?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Memorizing delivery terms without practicing out loud.",
+                "es": "Memorizar términos sobre la presentación oral sin practicar en voz alta."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Knowing the terms helps, but today you put them to use by practicing a message with a partner.",
+                "es": "Conocer los términos ayuda, pero hoy los pones en práctica presentando un mensaje a un compañero."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Reading your message from the paper so you don’t miss a word.",
+                "es": "Leer tu mensaje del papel para no olvidar ninguna palabra."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Reading keeps your eyes and voice on the paper. Today you practice connecting with your partner while you speak.",
+                "es": "Leer mantiene tus ojos y tu voz en el papel. Hoy practicas cómo conectar con tu compañero mientras hablas."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Using eye contact, voice and posture to deliver a short message to a partner.",
+                "es": "Usar el contacto visual, la voz y la postura para presentar un mensaje corto a un compañero."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Eye contact, voice and posture working together are today’s focus.",
+                "es": "Sí. El contacto visual, la voz y la postura, usados juntos, son el enfoque de hoy."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Delivery is how you share a message: where you look, how you sound and how you stand. If an approved accommodation changes how you connect with listeners, follow that plan.",
+            "es": "La presentación oral es cómo compartes un mensaje: hacia dónde miras, cómo suena tu voz y cómo te paras. Si una adaptación autorizada cambia cómo conectas con tu público, sigue ese plan."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w02d1": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "f4e18967",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "How will you demonstrate responsible communication today?",
+            "es": "¿Cómo demostrarás hoy una comunicación responsable?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "By explaining plagiarism, how to give credit out loud and what our class AI policy allows.",
+                "es": "Explicando qué es el plagio, cómo dar crédito en voz alta y lo que permite la política de IA de la clase."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Those three ideas make up today’s learning objective.",
+                "es": "Sí. Esas tres ideas forman el objetivo de aprendizaje de hoy."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "By listing sources on a final slide without mentioning them while you speak.",
+                "es": "Poniendo las fuentes en una diapositiva final sin mencionarlas al hablar."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "A written list helps, but listeners also need to hear who your sources are while you speak.",
+                "es": "Una lista escrita ayuda, pero tu público también necesita escuchar quiénes son tus fuentes mientras hablas."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "By asking AI to write your speech and then changing a few words.",
+                "es": "Pidiéndole a la IA que escriba tu discurso y luego cambiando algunas palabras."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The class default allows AI feedback on grammar and spelling in work you wrote yourself, and you disclose permitted use. AI does not write your speech.",
+                "es": "La regla general de la clase permite retroalimentación de IA sobre gramática y ortografía en textos que tú escribiste, y declaras el uso permitido. La IA no escribe tu discurso."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "A responsible speaker gives honest credit and follows the class rules for tools like AI.",
+            "es": "Un orador responsable da crédito con honestidad y sigue las reglas de la clase para herramientas como la IA."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w02d2": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "5040e20c",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should your speaking notes help you accomplish today?",
+            "es": "¿Qué deben ayudarte a lograr hoy tus notas para hablar?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Read every sentence of your speech word for word.",
+                "es": "Leer cada oración de tu discurso palabra por palabra."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Full sentences pull your eyes to the card. Key words remind you of each idea so you can speak naturally.",
+                "es": "Las oraciones completas llevan tus ojos a la tarjeta. Las palabras clave te recuerdan cada idea para que hables con naturalidad."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Rehearse your speech with a partner, guided by key words instead of full sentences.",
+                "es": "Ensayar tu discurso con un compañero, guiándote con palabras clave en lugar de oraciones completas."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. A key-word note card guides your rehearsal with a partner.",
+                "es": "Sí. Una tarjeta con palabras clave guía tu ensayo con un compañero."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Hold so much detail that you don’t need to rehearse.",
+                "es": "Tener tantos detalles que no necesites ensayar."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Notes support rehearsal; they don’t replace it. Today you rehearse with a partner using key words.",
+                "es": "Las notas apoyan el ensayo; no lo reemplazan. Hoy ensayas con un compañero usando palabras clave."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Key-word notes keep you on track while you speak to your listeners, not to your card.",
+            "es": "Las notas con palabras clave te ayudan a no perderte mientras le hablas a tu público, no a tu tarjeta."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "col",
+          "kind": "single",
+          "prompt": {
+            "en": "What should your speaking outline make possible today?",
+            "es": "¿Qué debe hacer posible hoy tu esquema de exposición?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Reading your full speech aloud word for word.",
+                "es": "Leer todo tu discurso en voz alta palabra por palabra."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Reading word for word is manuscript delivery. Today you complete a key-word outline and rehearse from it.",
+                "es": "Leer palabra por palabra es presentar con manuscrito. Hoy completas un esquema con palabras clave y ensayas con él."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Memorizing every sentence so you never look at your notes.",
+                "es": "Memorizar cada oración para no mirar nunca tus notas."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Memorized delivery is a different method. Extemporaneous speaking uses a brief key-word outline.",
+                "es": "Presentar de memoria es otro método. Hablar de forma extemporánea usa un esquema breve con palabras clave."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Completing your key-word speaking outline and rehearsing extemporaneously from it.",
+                "es": "Completar tu esquema de exposición con palabras clave y ensayar de forma extemporánea con él."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Both parts are today’s college objective: a finished key-word outline, then extemporaneous rehearsal.",
+                "es": "Sí. Las dos partes son el objetivo universitario de hoy: un esquema terminado con palabras clave y luego un ensayo extemporáneo."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "An extemporaneous speech is prepared and rehearsed, then delivered from key words so it sounds natural; the complete outline is what makes that possible.",
+            "es": "Un discurso extemporáneo se prepara y se ensaya, y luego se presenta con palabras clave para que suene natural; el esquema completo es lo que lo hace posible."
+          },
+          "aligns": "col"
+        }
+      ]
+    },
+    "w03d1": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "df1be9b4",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "Why are we analyzing our audience before preparing a speech?",
+            "es": "¿Por qué analizamos a nuestro público antes de preparar un discurso?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "To find out which classmates will judge the speech most harshly.",
+                "es": "Para saber qué compañeros de clase juzgarán el discurso con más dureza."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Audience analysis isn’t about judging. It helps you choose what to say so this audience can understand and care.",
+                "es": "El análisis del público no se trata de juzgar. Te ayuda a elegir qué decir para que este público entienda y se interese."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "So we can give the same speech the same way to any group.",
+                "es": "Para poder dar el mismo discurso de la misma manera a cualquier grupo."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "It’s the opposite: what you learn about your listeners changes your examples, words and details.",
+                "es": "Es lo contrario: lo que aprendes de tu público cambia tus ejemplos, palabras y detalles."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "So what we know about our listeners can shape what we say and how we say it.",
+                "es": "Para que lo que sabemos de nuestro público guíe lo que decimos y cómo lo decimos."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Knowing who is in the room, their demographics and psychographics, lets you adapt your message to them.",
+                "es": "Sí. Saber quién está en el salón, sus datos demográficos y psicográficos, te permite adaptar tu mensaje."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Audience analysis comes first because it guides the choices that follow: your angle, your examples and your words.",
+            "es": "El análisis del público va primero porque guía las decisiones que siguen: tu enfoque, tus ejemplos y tus palabras."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w03d2": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "8892f78d",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should your peer feedback help another speaker accomplish?",
+            "es": "¿Qué debe ayudar a lograr tu retroalimentación a otro orador?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Keep one specific strength and try one clear next step.",
+                "es": "Mantener una fortaleza específica y probar un siguiente paso claro."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Respectful feedback names something that works and one specific change to try.",
+                "es": "Sí. La retroalimentación respetuosa nombra algo que funciona y un cambio específico para probar."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Feel good about the speech, so the feedback should be praise only.",
+                "es": "Sentirse bien con el discurso, así que la retroalimentación debe ser solo elogios."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Praise alone gives the speaker nothing to work on. Add one specific next step.",
+                "es": "Los elogios solos no le dan al orador nada que mejorar. Agrega un siguiente paso específico."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Understand what kind of person you think they are.",
+                "es": "Entender qué tipo de persona crees que es."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Useful feedback describes the speech, not the person.",
+                "es": "La retroalimentación útil describe el discurso, no a la persona."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Feedback is a tool for the speaker’s next try: one strength to keep and one step to try, always about the speech.",
+            "es": "La retroalimentación es una herramienta para el siguiente intento del orador: una fortaleza que mantener y un paso que probar, siempre sobre el discurso."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w03d3": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "0dfcb40c",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What makes your Heritage Month topic ready for development?",
+            "es": "¿Qué hace que tu tema del Mes de la Herencia esté listo para desarrollarse?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "It covers the person’s whole life and every event you can find.",
+                "es": "Cubre toda la vida de la persona y cada evento que puedas encontrar."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "A topic that covers everything won’t fit your time. Narrow it to what this audience needs.",
+                "es": "Un tema que lo cubre todo no cabe en tu tiempo. Limítalo a lo que este público necesita."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "You chose your person, narrowed the focus to fit the audience and time, and wrote research questions.",
+                "es": "Elegiste a tu persona, limitaste el enfoque al público y al tiempo, y escribiste preguntas de investigación."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. A narrow focus and clear research questions tell you what to look for next.",
+                "es": "Sí. Un enfoque limitado y preguntas de investigación claras te dicen qué buscar después."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A classmate chose the same person, so you can share sources.",
+                "es": "Un compañero de clase eligió a la misma persona, así que pueden compartir fuentes."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Each person can be chosen only once in a class, so your topic is your own.",
+                "es": "Cada persona se puede elegir solo una vez por clase, así que tu tema es solo tuyo."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "A ready topic is specific: one person, a focus that fits your listeners and your time, and who, what, when, where, why or how questions to research.",
+            "es": "Un tema listo es específico: una persona, un enfoque que se ajusta a tu público y a tu tiempo, y preguntas de quién, qué, cuándo, dónde, por qué o cómo para investigar."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w03d5": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "c3928b7e",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should you have accomplished after today’s Gale search?",
+            "es": "¿Qué deberías haber logrado después de la búsqueda de hoy en Gale?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Copied the first paragraph of every result into your notes.",
+                "es": "Copiar el primer párrafo de cada resultado en tus notas."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Copying many results isn’t the goal. Read titles and summaries to choose a source that answers a question.",
+                "es": "Copiar muchos resultados no es el objetivo. Lee títulos y resúmenes para elegir una fuente que responda una pregunta."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Logged in, searched for your person and saved at least one credible source that answers a research question.",
+                "es": "Iniciar sesión, buscar a tu persona y guardar al menos una fuente confiable que responda una pregunta de investigación."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. One credible source that answers one of your questions is today’s target.",
+                "es": "Sí. Una fuente confiable que responda una de tus preguntas es el objetivo de hoy."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Found a website through a general web search instead.",
+                "es": "Encontrar un sitio web con una búsqueda general en internet."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Today’s work happens in Gale, which helps you find credible sources about your person.",
+                "es": "El trabajo de hoy se hace en Gale, que te ayuda a encontrar fuentes confiables sobre tu persona."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Success today is small and specific: you can get into Gale and leave with one credible source that answers a research question.",
+            "es": "El éxito de hoy es pequeño y concreto: puedes entrar a Gale y salir con una fuente confiable que responda una pregunta de investigación."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w04d1": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "6ada726a",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What is the purpose of using Gale’s articles and Cite tool today?",
+            "es": "¿Cuál es el propósito de usar hoy los artículos de Gale y la herramienta Cite?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "To gather credible information about your person and keep each source’s citation details with it.",
+                "es": "Reunir información confiable sobre tu persona y guardar con ella los datos de cita de cada fuente."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Reference entries and articles give you credible information; the Cite tool keeps track of where it came from.",
+                "es": "Sí. Las entradas de referencia y los artículos te dan información confiable; la herramienta Cite registra de dónde viene."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "To let the Cite tool write your summary for you.",
+                "es": "Dejar que la herramienta Cite escriba tu resumen."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The Cite tool formats a source’s details. The summary is yours, in your own words.",
+                "es": "La herramienta Cite da formato a los datos de la fuente. El resumen es tuyo, con tus propias palabras."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "To collect as many articles as possible, whether or not they are about your person.",
+                "es": "Reunir tantos artículos como sea posible, sean o no sobre tu persona."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "More isn’t better. Gather credible information that answers your research questions.",
+                "es": "Más no es mejor. Reúne información confiable que responda tus preguntas de investigación."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Gale’s reference entries and articles are where your credible information comes from, and the Cite tool keeps each source’s details ready for your references.",
+            "es": "Las entradas de referencia y los artículos de Gale son de donde viene tu información confiable, y la herramienta Cite guarda los datos de cada fuente para tus referencias."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "col",
+          "kind": "single",
+          "prompt": {
+            "en": "What are you reading for in a peer-reviewed article today?",
+            "es": "¿Qué buscas hoy al leer un artículo académico revisado por pares?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Every statistic in it, so you can quote them all.",
+                "es": "Todas sus estadísticas, para poder citarlas todas."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Read for the article’s main claim first; then decide what supports your speech.",
+                "es": "Primero lee para encontrar la afirmación principal del artículo; después decide qué apoya tu discurso."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Its main claim, after finding it with Gale’s Peer-Reviewed filter, with its citation saved from the Cite tool.",
+                "es": "Su afirmación principal, después de encontrarlo con el filtro Peer-Reviewed de Gale, con su cita guardada desde la herramienta Cite."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Filter, read for the main claim and keep the citation: that is today’s college objective.",
+                "es": "Sí. Filtrar, leer para encontrar la afirmación principal y guardar la cita: ese es el objetivo universitario de hoy."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Whether it has a long reference list, which proves it is credible.",
+                "es": "Si tiene una lista larga de referencias, lo que prueba que es confiable."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "A long reference list doesn’t prove credibility. Peer review, the claim and its evidence matter.",
+                "es": "Una lista larga de referencias no prueba que sea confiable. Importan la revisión por pares, la afirmación y su evidencia."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Scholarly articles are dense. Reading for the main claim first tells you whether the article helps your speech.",
+            "es": "Los artículos académicos son densos. Leer primero para encontrar la afirmación principal te dice si el artículo ayuda a tu discurso."
+          },
+          "aligns": "col"
+        }
+      ]
+    },
+    "w04d2": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "8d806854",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "When is an APA reference ready to use?",
+            "es": "¿Cuándo está lista para usarse una referencia APA?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "As soon as MyBib or Gale’s Cite tool generates it.",
+                "es": "En cuanto MyBib o la herramienta Cite de Gale la genera."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Generators make mistakes. Check the reference against the original source first.",
+                "es": "Los generadores cometen errores. Primero compara la referencia con la fuente original."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "When it has the website link and nothing else.",
+                "es": "Cuando tiene el enlace del sitio web y nada más."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "A link alone isn’t an APA reference. It needs the author, date, title and source.",
+                "es": "Un enlace solo no es una referencia APA. Necesita autor, fecha, título y fuente."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "After you check its author, date, title and source against the original and fix any errors.",
+                "es": "Después de comparar su autor, fecha, título y fuente con el original y corregir los errores."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. A checked reference, with all four parts correct, is ready.",
+                "es": "Sí. Una referencia revisada, con las cuatro partes correctas, está lista."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Tools give you a draft reference. It is ready when you have checked each part against the source and corrected what was wrong.",
+            "es": "Las herramientas te dan un borrador de referencia. Está lista cuando revisaste cada parte con la fuente y corregiste lo que estaba mal."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w04d3": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "a448f827",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should listeners learn when you cite a source aloud?",
+            "es": "¿Qué debe saber tu público cuando citas una fuente en voz alta?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Who said it, why they are credible, where it was published and when.",
+                "es": "Quién lo dijo, por qué es confiable, dónde se publicó y cuándo."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Who, credentials, where and when let listeners judge the source for themselves.",
+                "es": "Sí. Quién, sus credenciales, dónde y cuándo permiten que el público juzgue la fuente por sí mismo."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "The full web address, so they can type it in later.",
+                "es": "La dirección web completa, para que la escriban después."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Oral citations never include web addresses. Listeners need who, credentials, where and when.",
+                "es": "Las citas orales nunca incluyen direcciones web. El público necesita quién, credenciales, dónde y cuándo."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Only the title of the article.",
+                "es": "Solo el título del artículo."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "A title alone doesn’t tell listeners whether to trust the source. Add who, their credentials, where and when.",
+                "es": "Un título solo no le dice al público si puede confiar en la fuente. Agrega quién, sus credenciales, dónde y cuándo."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "An oral citation earns listeners’ trust by naming who, their credentials, where and when.",
+            "es": "Una cita oral gana la confianza del público al nombrar quién, sus credenciales, dónde y cuándo."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w05d1": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "d3f8d468",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should your thesis and organizational pattern accomplish together?",
+            "es": "¿Qué deben lograr juntos tu tesis y tu patrón de organización?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "The thesis lists every fact you found, and any pattern will do.",
+                "es": "La tesis enumera cada dato que encontraste, y cualquier patrón sirve."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "A thesis previews three main points, and the pattern should fit your topic.",
+                "es": "Una tesis anticipa tres puntos principales, y el patrón debe ajustarse a tu tema."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "They make main points in the body unnecessary.",
+                "es": "Hacen que no se necesiten puntos principales en el cuerpo."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "They do the opposite: the thesis previews the main points, and the pattern puts them in order.",
+                "es": "Hacen lo contrario: la tesis anticipa los puntos principales y el patrón los pone en orden."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Preview three main points about your person and put them in an order that fits the topic.",
+                "es": "Anticipar tres puntos principales sobre tu persona y ponerlos en un orden que se ajuste al tema."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. The thesis says where the speech is going; the pattern, such as chronological or topical, organizes the way there.",
+                "es": "Sí. La tesis dice hacia dónde va el discurso; el patrón, como el cronológico o el temático, organiza el camino."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Your thesis previews three main points, and a chronological or topical pattern gives them an order your listeners can follow.",
+            "es": "Tu tesis anticipa tres puntos principales, y un patrón cronológico o temático les da un orden que tu público puede seguir."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w05d2": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "082e543e",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "Why are we working with two different types of outlines?",
+            "es": "¿Por qué trabajamos con dos tipos diferentes de esquemas?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "One outline is extra practice and the other is the real one.",
+                "es": "Un esquema es práctica adicional y el otro es el verdadero."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Both outlines matter. They do different jobs: one for planning, one for speaking.",
+                "es": "Los dos esquemas importan. Cumplen funciones diferentes: uno para planear y otro para hablar."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "The preparation outline builds the full speech; the speaking outline holds brief notes to deliver it.",
+                "es": "El esquema de preparación construye el discurso completo; el esquema de exposición tiene notas breves para presentarlo."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Both organize your speech, but one is for planning and the other is for speaking.",
+                "es": "Sí. Ambos organizan tu discurso, pero uno es para planear y el otro es para hablar."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "The speaking outline is the full script you read word for word.",
+                "es": "El esquema de exposición es el guion completo que lees palabra por palabra."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "A speaking outline uses key words and short phrases, not a script. The detail lives in the preparation outline.",
+                "es": "Un esquema de exposición usa palabras clave y frases cortas, no un guion. El detalle está en el esquema de preparación."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Both outlines organize the same speech: the preparation outline holds the full plan, and the speaking outline holds just enough to speak from.",
+            "es": "Ambos esquemas organizan el mismo discurso: el esquema de preparación contiene el plan completo y el esquema de exposición, solo lo necesario para presentarlo."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w05d3": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "2644edc8",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should the evidence in your speech accomplish?",
+            "es": "¿Qué debe lograr la evidencia en tu discurso?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Support each main point with a fact, an example or testimony.",
+                "es": "Apoyar cada punto principal con un dato, un ejemplo o un testimonio."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Each main point needs at least one piece of evidence you can name by type.",
+                "es": "Sí. Cada punto principal necesita al menos una evidencia que puedas nombrar por su tipo."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Fill time, so more quotations are always better.",
+                "es": "Llenar tiempo, así que más citas siempre es mejor."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Evidence is there to support a point, not to fill time. Choose what best supports each main point.",
+                "es": "La evidencia está para apoyar un punto, no para llenar tiempo. Elige lo que mejor apoye cada punto principal."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Replace your own explanation of each main point.",
+                "es": "Reemplazar tu propia explicación de cada punto principal."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Evidence supports your point; you still explain how it connects.",
+                "es": "La evidencia apoya tu punto; tú todavía explicas cómo se conecta."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Facts, examples and testimony give listeners reasons to believe each main point.",
+            "es": "Los datos, los ejemplos y los testimonios le dan al público razones para creer cada punto principal."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w06d1": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "4c5e5b9d",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What is the main purpose of today’s informative speech work?",
+            "es": "¿Cuál es el propósito principal del trabajo informativo de hoy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "To understand how informing an audience differs from persuading it.",
+                "es": "Entender en qué se diferencia informar al público de persuadirlo."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. An informative speaker teaches and explains; a persuasive speaker asks listeners to believe or do something.",
+                "es": "Sí. Un orador informativo enseña y explica; un orador persuasivo le pide al público que crea o haga algo."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "To convince listeners that your person is the most important figure in history.",
+                "es": "Convencer al público de que tu persona es la figura más importante de la historia."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "That would be persuading. Your Heritage Month speech teaches listeners about your person.",
+                "es": "Eso sería persuadir. Tu discurso del Mes de la Herencia le enseña al público sobre tu persona."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "To finish all of your slides before you know the speech requirements.",
+                "es": "Terminar todas tus diapositivas antes de conocer los requisitos del discurso."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Slides come later. Today you learn what an informative speech does and what this assignment asks for.",
+                "es": "Las diapositivas vienen después. Hoy aprendes qué hace un discurso informativo y qué pide esta tarea."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Knowing your purpose shapes every choice: an informative speech gives listeners clear, accurate understanding rather than asking them to change their minds.",
+            "es": "Conocer tu propósito guía cada decisión: un discurso informativo le da al público una comprensión clara y precisa, en lugar de pedirle que cambie de opinión."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w06d2": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "09c7f1d6",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What are you drafting and planning in today’s speech work?",
+            "es": "¿Qué redactas y planificas hoy para tu discurso?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A list of every source you found, with nothing else yet.",
+                "es": "Una lista de todas las fuentes que encontraste, sin nada más por ahora."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Your sources matter, but today you draft how the speech opens, connects and ends.",
+                "es": "Tus fuentes importan, pero hoy redactas cómo empieza, cómo se conecta y cómo termina el discurso."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A brand-new topic, since your research is already finished.",
+                "es": "Un tema completamente nuevo, ya que tu investigación ya terminó."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "You keep your person and topic. Today you build the opening, transitions and conclusion around them.",
+                "es": "Mantienes a tu persona y tu tema. Hoy construyes la introducción, las transiciones y la conclusión alrededor de ellos."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "An introduction with a hook, thesis and preview, plus your transitions and conclusion.",
+                "es": "Una introducción con gancho, tesis y adelanto, además de tus transiciones y tu conclusión."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Those parts guide listeners into, through and out of your speech.",
+                "es": "Sí. Esas partes guían al público al entrar, al avanzar y al salir de tu discurso."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "A strong opening, clear transitions and a memorable ending help listeners follow and remember what you teach.",
+            "es": "Una buena introducción, transiciones claras y un final memorable ayudan al público a seguir y recordar lo que enseñas."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w06d3": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "063f8351",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should your Early Life & Roots and Achievements slides do?",
+            "es": "¿Qué deben hacer tus diapositivas de primeros años, raíces y logros?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Hold full paragraphs so you can read them aloud.",
+                "es": "Tener párrafos completos para que puedas leerlos en voz alta."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Paragraphs pull listeners’ eyes away from you. Use short phrases and speak the details.",
+                "es": "Los párrafos alejan la mirada del público de ti. Usa frases cortas y di los detalles en voz alta."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Show as many dates and facts as will fit on each slide.",
+                "es": "Mostrar tantas fechas y datos como quepan en cada diapositiva."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Crowded slides are hard to read. Choose the accurate details that matter most.",
+                "es": "Las diapositivas saturadas son difíciles de leer. Elige los detalles precisos que más importan."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Present your person’s early life, roots and achievements accurately, in short phrases with a credited image.",
+                "es": "Presentar con precisión los primeros años, las raíces y los logros de tu persona, con frases cortas y una imagen con crédito."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Accurate, brief slides support what you say instead of replacing it.",
+                "es": "Sí. Las diapositivas precisas y breves apoyan lo que dices en lugar de reemplazarlo."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Your slides support your voice: a few accurate words and a credited image help listeners see your person while you do the explaining.",
+            "es": "Tus diapositivas apoyan tu voz: unas pocas palabras precisas y una imagen con crédito ayudan al público a ver a tu persona mientras tú explicas."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w06d4": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "fd758386",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should your Challenges Overcome and Legacy slides explain?",
+            "es": "¿Qué deben explicar tus diapositivas de desafíos superados y legado?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Only the problems your person faced, without what came after.",
+                "es": "Solo los problemas que enfrentó tu persona, sin lo que vino después."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Challenges are half the story. Connect them to what your person did and the legacy that followed.",
+                "es": "Los desafíos son solo la mitad de la historia. Conéctalos con lo que hizo tu persona y el legado que dejó."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "What your person overcame and how it connects to their lasting legacy.",
+                "es": "Lo que superó tu persona y cómo eso se conecta con su legado duradero."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Linking a challenge to the legacy shows cause and effect: because they did this, this still matters.",
+                "es": "Sí. Conectar un desafío con el legado muestra causa y efecto: porque hizo esto, esto sigue importando."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Your own opinion of whether their legacy deserves more attention.",
+                "es": "Tu propia opinión sobre si su legado merece más atención."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "That would move toward persuasion. Explain the documented challenges and legacy instead.",
+                "es": "Eso se acercaría a la persuasión. En cambio, explica los desafíos y el legado documentados."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Explaining how a challenge led to a legacy helps listeners understand why your person still matters today.",
+            "es": "Explicar cómo un desafío llevó a un legado ayuda al público a entender por qué tu persona sigue importando hoy."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w06d5": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "fde62f9e",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What will you add to your main points today?",
+            "es": "¿Qué añadirás hoy a tus puntos principales?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A short true story or specific moment that helps listeners connect with your person.",
+                "es": "Una historia real breve o un momento específico que ayude al público a conectar con tu persona."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. A true moment, told in order, makes a main point memorable.",
+                "es": "Sí. Un momento real, contado en orden, hace que un punto principal sea memorable."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "An imagined conversation that makes the story more dramatic.",
+                "es": "Una conversación imaginada que haga la historia más dramática."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Invented details aren’t accurate. Use a true story your sources support.",
+                "es": "Los detalles inventados no son precisos. Usa una historia real que tus fuentes respalden."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Extra decorative images in place of a story.",
+                "es": "Imágenes decorativas adicionales en lugar de una historia."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Images can help, but today’s goal is a short true story for each main point.",
+                "es": "Las imágenes pueden ayudar, pero el objetivo de hoy es una historia real breve para cada punto principal."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Stories make information human. A short, true, well-sourced moment helps listeners care about and remember your person.",
+            "es": "Las historias hacen humana la información. Un momento breve, real y con fuentes ayuda al público a interesarse por tu persona y a recordarla."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w07d1": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "8e9ae4d4",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should each main-point visual accomplish today?",
+            "es": "¿Qué debe lograr hoy cada apoyo visual de un punto principal?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Fill empty space on the slide so it looks finished.",
+                "es": "Llenar el espacio vacío de la diapositiva para que se vea terminada."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Decoration doesn’t teach. Choose a visual that helps listeners understand the point.",
+                "es": "La decoración no enseña. Elige un apoyo visual que ayude al público a entender el punto."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Help listeners understand the point, with a source credit.",
+                "es": "Ayudar al público a entender el punto, con el crédito de la fuente."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. A useful visual explains something, and crediting it is part of honest research.",
+                "es": "Sí. Un apoyo visual útil explica algo, y darle crédito es parte de una investigación honesta."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Replace what you would otherwise say about the point.",
+                "es": "Reemplazar lo que dirías sobre el punto."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "A visual supports your words; you still explain what it shows and why it matters.",
+                "es": "Un apoyo visual acompaña tus palabras; aun así explicas qué muestra y por qué importa."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "A good presentation aid makes a point clearer, and a credit tells listeners where it came from.",
+            "es": "Un buen apoyo visual hace más claro un punto, y el crédito le dice al público de dónde viene."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w07d3": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "8199592c",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What will you accomplish in today’s timed rehearsal?",
+            "es": "¿Qué lograrás en el ensayo cronometrado de hoy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Rehearse only the introduction until it is perfect.",
+                "es": "Ensayar solo la introducción hasta que quede perfecta."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Rehearse the whole speech so your time and flow are real.",
+                "es": "Ensaya todo el discurso para que tu tiempo y tu fluidez sean reales."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Listen to a partner without asking for any feedback.",
+                "es": "Escuchar a un compañero sin pedir ninguna retroalimentación."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Today you also ask your partner a clear question and use the answer to improve.",
+                "es": "Hoy también le haces a tu compañero una pregunta clara y usas la respuesta para mejorar."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Rehearse the full speech with a timer and choose one piece of peer feedback to use.",
+                "es": "Ensayar todo el discurso con cronómetro y elegir una retroalimentación de tu compañero para usarla."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. A timed full run shows where you stand, and one clear piece of feedback gives you a next step.",
+                "es": "Sí. Un ensayo completo cronometrado muestra dónde estás, y una retroalimentación clara te da un siguiente paso."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Timed rehearsal shows your real length, and focused feedback turns practice into improvement.",
+            "es": "El ensayo cronometrado muestra la duración real, y la retroalimentación concreta convierte la práctica en mejora."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w09d1": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "668392e0",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "Why do we speak extemporaneously in this course?",
+            "es": "¿Por qué hablamos de forma extemporánea en este curso?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "It needs no preparation, so it saves time.",
+                "es": "No necesita preparación, así que ahorra tiempo."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "That describes impromptu speaking. Extemporaneous speaking is prepared and rehearsed.",
+                "es": "Eso describe hablar improvisado. Hablar de forma extemporánea se prepara y se ensaya."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "It is prepared and rehearsed but uses brief notes, so you can connect with the audience.",
+                "es": "Se prepara y se ensaya, pero usa notas breves, para que puedas conectar con el público."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Of the four methods, extemporaneous delivery keeps you organized and responsive to listeners.",
+                "es": "Sí. De los cuatro métodos, la presentación extemporánea te mantiene organizado y atento al público."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "It means reading your full script so you never forget a word.",
+                "es": "Significa leer tu guion completo para no olvidar ninguna palabra."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "That is manuscript delivery. Reading word for word makes it harder to connect with listeners.",
+                "es": "Eso es presentar con manuscrito. Leer palabra por palabra hace más difícil conectar con el público."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Comparing manuscript, memorized, impromptu and extemporaneous delivery shows why prepared, flexible speaking serves a demonstration best.",
+            "es": "Comparar la presentación con manuscrito, de memoria, improvisada y extemporánea muestra por qué hablar con preparación y flexibilidad funciona mejor en una demostración."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w09d2": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "18bc53ab",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What makes a direction easy for listeners to follow?",
+            "es": "¿Qué hace que una instrucción sea fácil de seguir para el público?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Concrete words for exact actions and amounts, with signposts like first, next and finally.",
+                "es": "Palabras concretas para acciones y cantidades exactas, con señalizadores como primero, luego y finalmente."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Concrete language says exactly what to do; signposts tell listeners where they are.",
+                "es": "Sí. El lenguaje concreto dice exactamente qué hacer; los señalizadores le dicen al público en qué paso está."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Speaking faster so the steps fit in less time.",
+                "es": "Hablar más rápido para que los pasos quepan en menos tiempo."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Speed makes steps harder to follow. Exact words and signposts make them clear.",
+                "es": "La rapidez hace que los pasos sean más difíciles de seguir. Las palabras exactas y los señalizadores los hacen claros."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "General words like “some” and “do it like that.”",
+                "es": "Palabras generales como «un poco» y «hazlo así»."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Vague words leave listeners guessing. Replace them with exact amounts, actions and names.",
+                "es": "Las palabras vagas dejan al público adivinando. Cámbialas por cantidades, acciones y nombres exactos."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Clear directions use concrete language and signposts, so listeners can picture and follow each step.",
+            "es": "Las instrucciones claras usan lenguaje concreto y señalizadores, para que el público pueda imaginar y seguir cada paso."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w09d3": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "4d56baa7",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What must you plan before creating demonstration slides?",
+            "es": "¿Qué debes planificar antes de crear las diapositivas de demostración?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A process that needs flames or cooking, as long as it looks impressive.",
+                "es": "Un proceso que necesite fuego o cocinar, siempre que se vea impresionante."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The prop rules don’t allow flames or cooking in class. Choose a process that is safe and allowed.",
+                "es": "Las reglas de utilería no permiten fuego ni cocinar en clase. Elige un proceso seguro y permitido."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Only the final result, since the steps can be worked out while you speak.",
+                "es": "Solo el resultado final, ya que los pasos se pueden resolver mientras hablas."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Listeners need every step in order. Plan them before you build slides.",
+                "es": "El público necesita cada paso en orden. Planifícalos antes de crear las diapositivas."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A process that follows the prop rules, with every step listed in order as a clear command.",
+                "es": "Un proceso que cumpla las reglas de utilería, con cada paso en orden como una instrucción clara."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. A safe, allowed process and an ordered list of steps are the plan your slides will follow.",
+                "es": "Sí. Un proceso seguro y permitido, y una lista ordenada de pasos, son el plan que seguirán tus diapositivas."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Planning first keeps your demonstration safe, within the rules, and in an order listeners can follow.",
+            "es": "Planificar primero mantiene tu demostración segura, dentro de las reglas y en un orden que el público puede seguir."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w09d4": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "41fdbce3",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should your step visuals help the audience do?",
+            "es": "¿Qué deben ayudar a hacer al público tus imágenes de los pasos?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "See and follow each step, labeled with a short command.",
+                "es": "Ver y seguir cada paso, con una instrucción corta como etiqueta."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. A clear photo or slide with a short command lets listeners follow even from the back of the room.",
+                "es": "Sí. Una foto o diapositiva clara con una instrucción corta permite seguir el paso incluso desde el fondo del salón."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Read every sentence of your speech on the slides.",
+                "es": "Leer cada oración de tu discurso en las diapositivas."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Full sentences compete with your voice. Use short command labels.",
+                "es": "Las oraciones completas compiten con tu voz. Usa etiquetas cortas con instrucciones."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Admire the final product before you show any steps.",
+                "es": "Admirar el producto final antes de mostrar los pasos."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The final product matters, but listeners need to see each step to follow along.",
+                "es": "El producto final importa, pero el público necesita ver cada paso para seguirte."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Step visuals turn a process into something listeners can see: one step, one clear image, one short command.",
+            "es": "Las imágenes de los pasos convierten un proceso en algo que el público puede ver: un paso, una imagen clara, una instrucción corta."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w09d5": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "356b40d7",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What are you practicing with your props today?",
+            "es": "¿Qué practicas hoy con tu utilería?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Doing the steps silently, then explaining them all at the end.",
+                "es": "Hacer los pasos en silencio y luego explicarlos todos al final."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Listeners need to hear each step as they see it. Talk while you work.",
+                "es": "El público necesita escuchar cada paso mientras lo ve. Habla mientras trabajas."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Explaining each step to the audience while you show it with your props.",
+                "es": "Explicar cada paso al público mientras lo muestras con tu utilería."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Speaking and showing together keeps listeners with you.",
+                "es": "Sí. Hablar y mostrar al mismo tiempo mantiene al público contigo."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Facing your props so you can see them clearly the whole time.",
+                "es": "Mirar hacia tu utilería para verla claramente todo el tiempo."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Keep turning back to your audience as you work, so they stay with you.",
+                "es": "Vuelve a dirigirte a tu público mientras trabajas, para que siga contigo."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Handling props while speaking takes practice; rehearsing both together makes your demonstration smooth and easy to follow.",
+            "es": "Manejar la utilería mientras hablas requiere práctica; ensayar ambas cosas juntas hace que tu demostración sea fluida y fácil de seguir."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w10d1": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "10028436",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What will you accomplish during today’s final timed run?",
+            "es": "¿Qué lograrás en el ensayo cronometrado final de hoy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A full timed rehearsal with your props, and one fix for whatever slows you down.",
+                "es": "Un ensayo completo y cronometrado con tu utilería, y un arreglo para lo que te haga más lento."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Running everything with a timer shows where time goes, and one fix makes the real speech smoother.",
+                "es": "Sí. Hacer todo con cronómetro muestra en qué se va el tiempo, y un arreglo hace más fluido el discurso real."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A run of the introduction only, to save time for the speech day.",
+                "es": "Un ensayo solo de la introducción, para ahorrar tiempo para el día del discurso."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The slow parts are usually in the middle steps. Rehearse the whole demonstration.",
+                "es": "Las partes lentas suelen estar en los pasos del medio. Ensaya toda la demostración."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A rehearsal without props, describing what you would do.",
+                "es": "Un ensayo sin utilería, describiendo lo que harías."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Props change your timing. Practice with the real props you will use.",
+                "es": "La utilería cambia tu tiempo. Practica con la utilería real que vas a usar."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "A full timed rehearsal with real props reveals problems while there is still time to fix them.",
+            "es": "Un ensayo completo y cronometrado con utilería real revela los problemas cuando todavía hay tiempo para arreglarlos."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "col",
+          "kind": "single",
+          "prompt": {
+            "en": "What two things does today’s college work require?",
+            "es": "¿Qué dos cosas requiere hoy el trabajo universitario?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A rehearsal of only the hardest step, with the outline left for next week.",
+                "es": "Un ensayo solo del paso más difícil, dejando el esquema para la próxima semana."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Rehearse the whole demonstration today, and submit your preparation outline today too.",
+                "es": "Hoy ensayas toda la demostración y también entregas hoy tu esquema de preparación."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A full timed rehearsal with your props, and your preparation outline submitted today.",
+                "es": "Un ensayo completo y cronometrado con tu utilería, y tu esquema de preparación entregado hoy."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes. Both parts make up today’s college objective.",
+                "es": "Sí. Las dos partes forman el objetivo universitario de hoy."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Submitting your preparation outline, with rehearsal left for speech day.",
+                "es": "Entregar tu esquema de preparación, dejando el ensayo para el día del discurso."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The outline is one part. A full timed rehearsal with props today is the other.",
+                "es": "El esquema es una parte. La otra es un ensayo completo y cronometrado con utilería hoy."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Rehearsing with real props and a timer, and finishing the preparation outline, both get your demonstration ready before speech day.",
+            "es": "Ensayar con utilería real y cronómetro, y terminar el esquema de preparación, preparan tu demostración antes del día del discurso."
+          },
+          "aligns": "col"
+        }
+      ]
+    },
+    "w11d1": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "3e742293",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What are we learning to explain about stories today?",
+            "es": "¿Qué aprenderemos a explicar hoy sobre las historias?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "How to make a story longer by including every event.",
+                "es": "Cómo alargar una historia incluyendo cada suceso."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Length is not the goal; selection matters.",
+                "es": "La duración no es la meta; importa la selección."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "How to choose an impressive experience without explaining its meaning.",
+                "es": "Cómo elegir una experiencia impresionante sin explicar su significado."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Meaning matters more than impressing the audience.",
+                "es": "El significado importa más que impresionar al público."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "How narratives and anecdotes hold attention and communicate meaning.",
+                "es": "Cómo las narraciones y anécdotas captan la atención y comunican significado."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The goal is understanding how stories work.",
+                "es": "La meta es comprender cómo funcionan las historias."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Listeners remember a story because it makes an idea concrete: a person, a moment of change and what it meant. A good speaker chooses a story for the point it makes, not for how much happens in it.",
+            "es": "El público recuerda una historia porque hace concreta una idea: una persona, un momento de cambio y lo que significó. Un buen orador elige una historia por la idea que transmite, no por la cantidad de cosas que suceden."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "college-goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What will your college narrative analysis explain?",
+            "es": "¿Qué explicará tu análisis narrativo universitario?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "How structure, conflict and a turning point create meaning.",
+                "es": "Cómo la estructura, el conflicto y el punto de giro crean significado."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Analyze how narrative choices shape meaning.",
+                "es": "Analiza cómo las decisiones narrativas forman el significado."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Which story is longest, regardless of its structure.",
+                "es": "Qué historia es más larga, sin importar su estructura."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Length does not establish meaning.",
+                "es": "La duración no establece el significado."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Only the sequence of events without interpreting their effect.",
+                "es": "Solo la secuencia de sucesos sin interpretar su efecto."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Explain the effect of the structure, not just its order.",
+                "es": "Explica el efecto de la estructura, no solo su orden."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Analyzing a narrative means explaining why its choices work: structure, conflict and a turning point guide listeners toward the meaning. Describing what happens is only the first step.",
+            "es": "Analizar una narración significa explicar por qué funcionan sus decisiones: la estructura, el conflicto y el punto de giro llevan al público hacia el significado. Describir lo que sucede es solo el primer paso."
+          },
+          "aligns": "col"
+        }
+      ]
+    },
+    "w11d2": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "c5a3897f",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What makes your story choice ready for today’s planning?",
+            "es": "¿Qué hace que tu elección esté lista para planificar hoy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "It is true but covers many unrelated years.",
+                "es": "Es verdadera pero abarca muchos años sin conexión."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Narrow the time span to one experience.",
+                "es": "Reduce el periodo a una experiencia."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "It is true, comfortable to share and has a clear lesson.",
+                "es": "Es verdadera, te sientes cómodo compartiéndola y tiene una enseñanza clara."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "A focused true event respects your boundaries.",
+                "es": "Un suceso verdadero y concreto respeta tus límites."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "It is meaningful but requires sharing details you want private.",
+                "es": "Es significativa pero exige revelar datos que prefieres mantener privados."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Choose a different event if needed.",
+                "es": "Elige otro suceso si hace falta."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "You decide what to share. A true event you are comfortable telling, with a clear lesson, lets you speak honestly and keep your privacy. A speaker never owes the audience a painful or private story.",
+            "es": "Tú decides qué compartir. Un hecho real que te sientas cómodo contando, con una lección clara, te permite hablar con sinceridad y proteger tu privacidad. Un orador nunca le debe al público una historia dolorosa o privada."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "college-goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should a college story topic develop for listeners?",
+            "es": "¿Qué debe desarrollar para el público un tema narrativo universitario?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Several unrelated lessons from different experiences.",
+                "es": "Varias enseñanzas sin relación de distintas experiencias."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Choose one insight instead of multiple competing ones.",
+                "es": "Elige una enseñanza en vez de varias que compitan."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A powerful theme that requires disclosing something private.",
+                "es": "Un tema poderoso que exige revelar algo privado."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Keep your personal boundaries when choosing a story.",
+                "es": "Mantén tus límites personales al elegir una historia."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "One clear theme from a personal story you choose to share.",
+                "es": "Un tema claro de una historia personal que elijas compartir."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "A single theme gives your story focus.",
+                "es": "Un solo tema da enfoque a tu historia."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "A theme is the idea the audience should carry away. When every detail of a personal story serves one theme, listeners can follow it and see why it matters beyond your own experience.",
+            "es": "El tema es la idea que el público debe llevarse. Cuando cada detalle de una historia personal sirve a un solo tema, el público puede seguirla y ver por qué importa más allá de tu propia experiencia."
+          },
+          "aligns": "col"
+        }
+      ]
+    },
+    "w11d3": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "03f218c4",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should your story map show by the end of class?",
+            "es": "¿Qué debe mostrar tu mapa narrativo al terminar la clase?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Hook, setting, build-up, turning point, aftermath and lesson.",
+                "es": "Inicio, ambiente, desarrollo, punto de giro, consecuencias y enseñanza."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The six parts help the audience follow the change.",
+                "es": "Las seis partes ayudan al público a seguir el cambio."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A beginning and ending with no planned change.",
+                "es": "Un inicio y un final sin un cambio previsto."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Plan what changes between the beginning and ending.",
+                "es": "Planifica qué cambia entre el inicio y el final."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A list of vivid details without a sequence.",
+                "es": "Una lista de detalles vívidos sin secuencia."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Details need a meaningful order.",
+                "es": "Los detalles necesitan un orden significativo."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Stories follow a pattern listeners expect: a hook, a setting, rising action, a turning point, what happened after and the lesson. A map with every part shows you where your story needs work before you speak.",
+            "es": "Las historias siguen un patrón que el público espera: un gancho, un contexto, la acción que aumenta, un punto de giro, lo que pasó después y la lección. Un mapa con todas las partes te muestra qué necesita tu historia antes de hablar."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "college-goal",
+          "kind": "single",
+          "prompt": {
+            "en": "How should the college story arc be designed?",
+            "es": "¿Cómo debe diseñarse el arco narrativo universitario?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Around the most dramatic moment, even if unrelated to the theme.",
+                "es": "En torno al momento más dramático, aunque no se relacione con el tema."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Choose a turning point that advances the theme.",
+                "es": "Elige un punto de giro que desarrolle el tema."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Around one theme and turning point, with a reason for the structure’s audience fit.",
+                "es": "En torno a un tema y un punto de giro, justificando cómo la estructura se adapta al público."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The structure should support a theme and audience comprehension.",
+                "es": "La estructura debe apoyar un tema y la comprensión del público."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Around a chronological list without considering the audience.",
+                "es": "En torno a una lista cronológica sin considerar al público."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Explain why the chosen order works for listeners.",
+                "es": "Explica por qué el orden elegido funciona para el público."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Structure is a choice made for an audience. Building the arc around one theme and turning point, and knowing why that order fits your listeners, is what turns a sequence of events into a speech.",
+            "es": "La estructura es una decisión que se toma pensando en el público. Construir el arco alrededor de un tema y un punto de giro, y saber por qué ese orden se adapta a tu público, convierte una serie de sucesos en un discurso."
+          },
+          "aligns": "col"
+        }
+      ]
+    },
+    "w11d4": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "73cc37fa",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What will you practice with a partner today?",
+            "es": "¿Qué practicarás hoy con un compañero?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Adding as many descriptive words as possible.",
+                "es": "Añadir la mayor cantidad posible de palabras descriptivas."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Choose details for meaning, not quantity.",
+                "es": "Elige detalles por su significado, no por cantidad."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Retelling only the lesson without the scene.",
+                "es": "Contar solo la enseñanza sin la escena."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The scene lets listeners experience the lesson.",
+                "es": "La escena permite al público experimentar la enseñanza."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Telling a scene with vivid, relevant details.",
+                "es": "Contar una escena con detalles vívidos y relevantes."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "A few relevant details bring the experience to life.",
+                "es": "Unos detalles relevantes dan vida a la experiencia."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Vivid details let listeners picture the moment, but only details that support the story's point help. Practicing a scene aloud with a partner shows you which details people remember and which ones get in the way.",
+            "es": "Los detalles vívidos permiten que el público imagine el momento, pero solo ayudan los que apoyan la idea de la historia. Practicar una escena en voz alta con un compañero de clase te muestra qué detalles se recuerdan y cuáles estorban."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "college-goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should you evaluate with a partner in today’s college work?",
+            "es": "¿Qué debes evaluar con un compañero en el trabajo universitario de hoy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Whether every scene has the same amount of description.",
+                "es": "Si cada escena tiene la misma cantidad de descripción."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Different scenes may need different levels of detail.",
+                "es": "Distintas escenas pueden necesitar distintos niveles de detalle."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "How sensory language and storytelling devices affect the audience.",
+                "es": "Cómo el lenguaje sensorial y los recursos narrativos afectan al público."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Select devices for their intended communication effect.",
+                "es": "Elige recursos por su efecto comunicativo previsto."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Whether adding dialogue makes the story longer regardless of its effect.",
+                "es": "Si añadir diálogo alarga la historia sin importar su efecto."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Evaluate what the dialogue contributes, not its length.",
+                "es": "Evalúa qué aporta el diálogo, no su duración."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Every storytelling device (sensory language, dialogue, repetition, pacing) has an effect on listeners. Evaluating that effect with a partner helps you keep the devices that serve your purpose and drop the ones that only decorate.",
+            "es": "Cada recurso narrativo (lenguaje sensorial, diálogo, repetición, ritmo) produce un efecto en el público. Evaluar ese efecto con un compañero de clase te ayuda a conservar los recursos que sirven a tu propósito y eliminar los que solo adornan."
+          },
+          "aligns": "col"
+        }
+      ]
+    },
+    "w11d5": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "b5045bc7",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should you prepare and do during today’s rehearsal?",
+            "es": "¿Qué debes preparar y hacer durante el ensayo de hoy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Write a full script and read it once silently.",
+                "es": "Escribir un guion completo y leerlo una vez en silencio."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Silent reading cannot test spoken delivery.",
+                "es": "La lectura silenciosa no permite probar la exposición oral."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Make a keyword card and rehearse within the assigned time.",
+                "es": "Preparar una tarjeta de palabras clave y ensayar dentro del tiempo asignado."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The card and timed speaking practice work together.",
+                "es": "La tarjeta y el ensayo oral cronometrado funcionan juntos."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Make a keyword card but wait until speech day to time it.",
+                "es": "Preparar una tarjeta pero esperar hasta el día del discurso para medir el tiempo."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Time the actual delivery before speech day.",
+                "es": "Mide el tiempo de la exposición real antes del día del discurso."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "A keyword card reminds you of the order without giving you sentences to read, so you keep eye contact with your audience. Timing each rehearsal tells you whether the story fits before you present it.",
+            "es": "Una tarjeta de palabras clave te recuerda el orden sin darte oraciones para leer, así mantienes el contacto visual con el público. Medir el tiempo de cada ensayo te indica si la historia cabe antes de presentarla."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "college-goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What is the purpose of today’s college narrative rehearsal?",
+            "es": "¿Cuál es el propósito del ensayo narrativo universitario de hoy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Rehearse extemporaneously from keywords and revise delivery to meet the confirmed time.",
+                "es": "Ensayar de forma extemporánea con palabras clave y revisar la exposición para cumplir el tiempo confirmado."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Rehearsal helps you adjust your prepared but flexible delivery.",
+                "es": "El ensayo ayuda a ajustar una exposición preparada pero flexible."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Memorize the exact wording and keep it unchanged.",
+                "es": "Memorizar las palabras exactas y mantenerlas sin cambios."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Keywords support flexible speech rather than exact memorization.",
+                "es": "Las palabras clave apoyan una exposición flexible en vez de la memorización exacta."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Time the outline silently rather than practicing aloud.",
+                "es": "Cronometrar el esquema en silencio en vez de practicar en voz alta."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Only spoken rehearsal measures delivery time.",
+                "es": "Solo el ensayo oral mide el tiempo de exposición."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Extemporaneous delivery is prepared but not memorized. Rehearsing from keywords and adjusting after each timed run keeps the speech natural, flexible and within the time you were given.",
+            "es": "La exposición improvisada con preparación está preparada, pero no memorizada. Ensayar con palabras clave y hacer ajustes después de cada ensayo cronometrado mantiene el discurso natural, flexible y dentro del tiempo asignado."
+          },
+          "aligns": "col"
+        }
+      ]
+    },
+    "w13d2": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "87c40e7e",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What makes today’s ProCon topic ready for research?",
+            "es": "¿Qué hace que el tema de ProCon esté listo para investigar hoy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A topic that interests you but has no specific question.",
+                "es": "Un tema que te interesa pero no tiene una pregunta concreta."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Turn the interest into a specific question.",
+                "es": "Convierte el interés en una pregunta concreta."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A debatable question with a position you can support using evidence.",
+                "es": "Una pregunta debatible con una postura que puedas apoyar con evidencia."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "A manageable issue gives research a purpose.",
+                "es": "Un asunto manejable da propósito a la investigación."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A question with a clear answer that needs only a factual lookup.",
+                "es": "Una pregunta con una respuesta clara que solo requiere consultar un dato."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Choose an issue with reasonable disagreement.",
+                "es": "Elige un asunto con desacuerdos razonables."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Persuasion begins with a question reasonable people disagree about. If no one could argue the other side, there is nothing to persuade; if you cannot find evidence for your side, you cannot support your position.",
+            "es": "La persuasión empieza con una pregunta sobre la que personas razonables no están de acuerdo. Si nadie podría defender la otra postura, no hay nada que persuadir; si no encuentras evidencia para tu postura, no puedes sostenerla."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "college-goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should you be able to explain about Monroe’s sequence today?",
+            "es": "¿Qué debes poder explicar hoy sobre la secuencia de Monroe?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Only the problem and solution, leaving the audience response unplanned.",
+                "es": "Solo el problema y la solución, sin planificar la respuesta del público."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The sequence also plans attention, outcomes and a request.",
+                "es": "La secuencia también planifica atención, resultados y una petición."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "The five names without explaining their function.",
+                "es": "Los cinco nombres sin explicar su función."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Explain what each step does for the audience.",
+                "es": "Explica qué hace cada paso para el público."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "The purpose of each of its five steps in an annotated example.",
+                "es": "El propósito de cada uno de sus cinco pasos en un ejemplo anotado."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Attention, need, satisfaction, visualization and action each have a job.",
+                "es": "Atención, necesidad, satisfacción, visualización y acción cumplen una función."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Monroe's motivated sequence follows how listeners decide to act: first they pay attention, then recognize a need, accept a solution, imagine the result and know what to do. Knowing each step's purpose lets you build every part with intent.",
+            "es": "La secuencia motivadora de Monroe sigue el camino del público para decidir actuar: primero presta atención, luego reconoce una necesidad, acepta una solución, imagina el resultado y sabe qué hacer. Conocer el propósito de cada paso te permite construir cada parte con intención."
+          },
+          "aligns": "col"
+        }
+      ]
+    },
+    "w13d3": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "ffceaeef",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should your persuasive plan contain today?",
+            "es": "¿Qué debe contener hoy tu plan persuasivo?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A clear thesis and three distinct supporting arguments.",
+                "es": "Una tesis clara y tres argumentos de apoyo distintos."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Each argument should give a reason to accept the thesis.",
+                "es": "Cada argumento debe aportar una razón para aceptar la tesis."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A thesis repeated three times with slightly different wording.",
+                "es": "Una tesis repetida tres veces con palabras un poco distintas."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Develop distinct reasons rather than restating the position.",
+                "es": "Desarrolla razones distintas en vez de repetir la postura."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Three interesting facts without a position.",
+                "es": "Tres datos interesantes sin una postura."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Choose a position that the facts can support.",
+                "es": "Elige una postura que los datos puedan apoyar."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "A thesis is a claim the audience can accept or reject. Each supporting argument should give a different reason to accept it, so listeners hear three distinct reasons rather than one reason repeated three times.",
+            "es": "La tesis es una afirmación que el público puede aceptar o rechazar. Cada argumento de apoyo debe ofrecer una razón distinta para aceptarla, para que el público escuche tres razones diferentes y no la misma razón repetida tres veces."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "college-goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What makes a college community problem ready for investigation?",
+            "es": "¿Qué hace que un problema comunitario universitario esté listo para investigar?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A specific local problem and a real decision-maker with authority to address it.",
+                "es": "Un problema local concreto y una persona u organismo con autoridad para abordarlo."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Define the local need and verify who can act.",
+                "es": "Define la necesidad local y verifica quién puede actuar."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A broad global concern and anyone who agrees with you.",
+                "es": "Una preocupación global amplia y cualquier persona que concuerde contigo."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Narrow the scope and identify a responsible decision-maker.",
+                "es": "Reduce el alcance e identifica a quien puede decidir."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A solution chosen before identifying the problem or authority.",
+                "es": "Una solución elegida antes de identificar el problema o la autoridad."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Investigate the problem and authority before settling on a solution.",
+                "es": "Investiga el problema y la autoridad antes de elegir una solución."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "A persuasive proposal is addressed to someone who can act. Defining a specific local problem and confirming who has the authority to fix it keeps the speech realistic and the request reachable.",
+            "es": "Una propuesta persuasiva se dirige a alguien que puede actuar. Definir un problema local específico y confirmar quién tiene la autoridad para resolverlo mantiene el discurso realista y la petición alcanzable."
+          },
+          "aligns": "col"
+        }
+      ]
+    },
+    "w13d5": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "ab60fa84",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What is the purpose of organizing your research today?",
+            "es": "¿Cuál es el propósito de organizar tu investigación hoy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Collect many quotations without sorting them by argument.",
+                "es": "Reunir muchas citas sin ordenarlas por argumento."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Sort quotations by the claims they support.",
+                "es": "Ordena las citas según las afirmaciones que apoyan."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Finish all slides before checking the evidence gaps.",
+                "es": "Terminar todas las diapositivas antes de comprobar qué evidencia falta."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Check gaps before finalizing the slides.",
+                "es": "Comprueba las carencias antes de finalizar las diapositivas."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Make sure each argument has relevant evidence and a citation.",
+                "es": "Asegurar que cada argumento tenga evidencia pertinente y una cita."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Link each source to its specific argumentative job.",
+                "es": "Vincula cada fuente con su función argumentativa concreta."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Research supports persuasion only when it is connected to a claim. Matching each source to the argument it supports, with its citation, shows where your evidence is strong and where you still need to look.",
+            "es": "La investigación apoya la persuasión solo cuando está conectada con una afirmación. Relacionar cada fuente con el argumento que apoya, junto con su cita, muestra dónde tu evidencia es sólida y dónde todavía debes buscar."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "college-goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should a college local-evidence plan establish?",
+            "es": "¿Qué debe establecer un plan universitario de evidencia local?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "An interview with a friend regardless of knowledge of the issue.",
+                "es": "Una entrevista con un amigo sin importar su conocimiento del asunto."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Choose an interviewee or source with relevant knowledge and follow permissions.",
+                "es": "Elige una persona o fuente con conocimiento pertinente y sigue los permisos."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "An appropriate local source or interview that adds evidence about the community problem.",
+                "es": "Una fuente local o entrevista apropiada que aporte evidencia del problema comunitario."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Local evidence helps test whether the problem occurs here.",
+                "es": "La evidencia local ayuda a comprobar si el problema ocurre aquí."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Only a general national article with no local evidence plan.",
+                "es": "Solo un artículo nacional general sin plan de evidencia local."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "National evidence can help but does not replace the local-source plan.",
+                "es": "La evidencia nacional puede ayudar pero no sustituye el plan de fuente local."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "General statistics show that a problem exists somewhere; local evidence shows that it exists here. A local source or interview makes your audience's own community part of the argument.",
+            "es": "Las estadísticas generales muestran que un problema existe en algún lugar; la evidencia local muestra que existe aquí. Una fuente local o una entrevista hace que la propia comunidad del público forme parte del argumento."
+          },
+          "aligns": "col"
+        }
+      ]
+    },
+    "w14d1": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "3684594a",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What will you learn to evaluate today?",
+            "es": "¿Qué aprenderás a evaluar hoy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Whether the reasoning supports the conclusion and where common fallacies occur.",
+                "es": "Si el razonamiento apoya la conclusión y dónde aparecen falacias comunes."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Evaluate the link between evidence and conclusion.",
+                "es": "Evalúa la conexión entre evidencia y conclusión."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Whether an argument uses impressive vocabulary, regardless of its evidence.",
+                "es": "Si un argumento usa vocabulario impresionante, sin importar su evidencia."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Word choice is not a substitute for reasoning.",
+                "es": "La elección de palabras no sustituye el razonamiento."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Whether an argument is true simply because I agree with it.",
+                "es": "Si un argumento es verdadero solo porque estoy de acuerdo."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Apply the same test to arguments you agree and disagree with.",
+                "es": "Aplica la misma prueba a argumentos con los que concuerdas y discrepas."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Good evidence can still lead to a weak conclusion. Sound reasoning means the conclusion actually follows from the evidence; a fallacy is a shortcut that only looks like it does.",
+            "es": "Una buena evidencia todavía puede llevar a una conclusión débil. Un razonamiento sólido significa que la conclusión realmente se desprende de la evidencia; una falacia es un atajo que solo lo aparenta."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w14d2": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "f175dcca",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What is your task when you find a misleading ad today?",
+            "es": "¿Cuál es tu tarea al encontrar hoy un anuncio engañoso?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Name a fallacy without explaining or repairing it.",
+                "es": "Nombrar una falacia sin explicarla ni corregirla."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The name is only a starting point for analysis.",
+                "es": "El nombre es solo el comienzo del análisis."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Explain the weak reasoning and rewrite it as a fair argument.",
+                "es": "Explicar el razonamiento débil y reescribirlo como argumento justo."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Diagnose the reasoning and improve the claim.",
+                "es": "Diagnostica el razonamiento y mejora la afirmación."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Reject every emotional appeal even if it has sound evidence.",
+                "es": "Rechazar toda apelación emocional aunque tenga evidencia sólida."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Emotion can coexist with sound reasoning.",
+                "es": "La emoción puede coexistir con razonamiento sólido."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Recognizing a fallacy is half the skill. Rewriting the claim as a fair argument shows you understand what honest support would need, which is what you will do in your own speech.",
+            "es": "Reconocer una falacia es solo la mitad de la habilidad. Reescribir la afirmación como un argumento justo demuestra que entiendes lo que necesitaría un apoyo honesto, y eso es lo que harás en tu propio discurso."
+          },
+          "aligns": "learn"
+        }
+      ]
+    },
+    "w14d3": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "4650007e",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should your high school slide work accomplish today?",
+            "es": "¿Qué deben lograr hoy tus diapositivas de preparatoria?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Finish the introduction and leave all arguments for later.",
+                "es": "Terminar la introducción y dejar todos los argumentos para después."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Begin developing each argument as well as the introduction.",
+                "es": "Empieza a desarrollar cada argumento además de la introducción."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Create three decorative slides without a clear argument.",
+                "es": "Crear tres diapositivas decorativas sin argumento claro."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Design serves the reasoning, not the reverse.",
+                "es": "El diseño sirve al razonamiento, no al revés."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Build the introduction and slides for three distinct arguments.",
+                "es": "Construir la introducción y las diapositivas de tres argumentos distintos."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The slides should make your planned argument structure visible.",
+                "es": "Las diapositivas deben hacer visible la estructura argumentativa prevista."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Slides support the speaker; they do not replace the speech. When the slides follow the same structure as your arguments, listeners can see where you are and how each reason connects to your thesis.",
+            "es": "Las diapositivas apoyan al orador; no reemplazan el discurso. Cuando las diapositivas siguen la misma estructura que tus argumentos, el público puede ver en qué parte estás y cómo cada razón se conecta con tu tesis."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "college-goal",
+          "kind": "single",
+          "prompt": {
+            "en": "Which three Monroe steps should your college slides develop today?",
+            "es": "¿Qué tres pasos de Monroe deben desarrollar hoy tus diapositivas universitarias?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Attention, need and satisfaction.",
+                "es": "Atención, necesidad y satisfacción."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Start by establishing relevance, documenting the problem and explaining a remedy.",
+                "es": "Comienza estableciendo relevancia, documentando el problema y explicando una solución."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Need, visualization and action only.",
+                "es": "Solo necesidad, visualización y acción."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Visualization and action are developed later in the plan.",
+                "es": "Visualización y acción se desarrollan más adelante en el plan."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Attention, visualization and action without documenting need or solution.",
+                "es": "Atención, visualización y acción sin documentar necesidad ni solución."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The audience needs evidence of the problem and a feasible solution.",
+                "es": "El público necesita evidencia del problema y una solución viable."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "The first three steps build the case: attention makes the issue relevant, need proves the problem with evidence and satisfaction explains a workable remedy. Visualization and action depend on them.",
+            "es": "Los tres primeros pasos construyen el caso: la atención hace relevante el tema, la necesidad demuestra el problema con evidencia y la satisfacción explica una solución viable. La visualización y la acción dependen de ellos."
+          },
+          "aligns": "col"
+        }
+      ]
+    },
+    "w14d4": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "aa679228",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What is the goal of today’s counterargument work?",
+            "es": "¿Cuál es la meta del trabajo de hoy con contraargumentos?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Find the weakest opposing reason so it is easy to defeat.",
+                "es": "Buscar la razón contraria más débil para derrotarla fácilmente."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Choose an objection a reasonable opponent would actually make.",
+                "es": "Elige una objeción que una persona razonable realmente plantearía."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "State the strongest opposing reason fairly and answer it respectfully.",
+                "es": "Expresar con justicia la razón contraria más sólida y responderla con respeto."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "A strong response addresses a serious objection.",
+                "es": "Una respuesta sólida aborda una objeción seria."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Mention the opposing view without developing a response.",
+                "es": "Mencionar la postura contraria sin desarrollar una respuesta."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Develop a reasoned answer rather than just mentioning it.",
+                "es": "Desarrolla una respuesta razonada en vez de solo mencionarla."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Listeners who disagree will think of the other side anyway. Stating the strongest objection fairly, then answering it with respect and evidence, makes you more credible than ignoring it.",
+            "es": "El público que no está de acuerdo pensará en la otra postura de todos modos. Presentar la objeción más fuerte de forma justa y responderla con respeto y evidencia te hace más creíble que ignorarla."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "college-goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What is the goal of anticipating a decision-maker’s strongest objection?",
+            "es": "¿Cuál es la meta de anticipar la objeción más sólida de quien decide?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Avoid the objection by repeating the proposed benefit.",
+                "es": "Evitar la objeción repitiendo el beneficio propuesto."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The benefit alone may not answer the concern.",
+                "es": "El beneficio por sí solo quizá no responda a la preocupación."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Assume the decision-maker opposes the idea for personal reasons.",
+                "es": "Suponer que quien decide se opone por motivos personales."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Investigate the objection rather than guessing motives.",
+                "es": "Investiga la objeción en vez de adivinar motivos."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Address a serious objection to the proposed action with evidence.",
+                "es": "Abordar con evidencia una objeción seria a la acción propuesta."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "A credible proposal addresses real constraints.",
+                "es": "Una propuesta creíble aborda limitaciones reales."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "Decision-makers weigh cost, rules and practicality. Anticipating their most serious objection, and answering it with evidence, shows that your proposal has been tested against real constraints.",
+            "es": "Quienes toman decisiones consideran el costo, las normas y la viabilidad. Anticipar su objeción más seria y responderla con evidencia demuestra que tu propuesta se ha puesto a prueba frente a limitaciones reales."
+          },
+          "aligns": "col"
+        }
+      ]
+    },
+    "w15d2": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "4a619d65",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should your high school conclusion accomplish today?",
+            "es": "¿Qué debe lograr hoy tu conclusión de preparatoria?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Restate the thesis and end with a strong, relevant clincher.",
+                "es": "Reformular la tesis y terminar con un cierre sólido y pertinente."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The conclusion reinforces the position and leaves a memorable idea.",
+                "es": "La conclusión refuerza la postura y deja una idea memorable."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Introduce a new argument instead of reinforcing the position.",
+                "es": "Introducir un argumento nuevo en vez de reforzar la postura."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Save new major arguments for the body.",
+                "es": "Reserva los argumentos nuevos importantes para el desarrollo."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Repeat every slide word for word before ending.",
+                "es": "Repetir cada diapositiva palabra por palabra antes de terminar."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Summarize selectively rather than repeating every detail.",
+                "es": "Resume selectivamente en vez de repetir cada detalle."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "The conclusion is what listeners hear last and remember best. Restating the thesis reminds them of your position, and a clincher connected to your topic gives them a reason to keep thinking about it.",
+            "es": "La conclusión es lo último que escucha el público y lo que mejor recuerda. Repetir la tesis le recuerda tu postura, y un cierre conectado con tu tema le da una razón para seguir pensando en él."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "college-goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should the college visualization and action steps accomplish?",
+            "es": "¿Qué deben lograr los pasos universitarios de visualización y acción?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Guarantee the best outcome and leave the request general.",
+                "es": "Garantizar el mejor resultado y dejar la petición general."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Evidence supports projections, not guarantees.",
+                "es": "La evidencia apoya proyecciones, no garantías."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Ask for action without specifying who or when.",
+                "es": "Pedir una acción sin especificar quién ni cuándo."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "A usable request identifies who, what and by when.",
+                "es": "Una petición útil identifica quién, qué y para cuándo."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Show realistic outcomes and ask a specific decision-maker for an action by a stated time.",
+                "es": "Mostrar resultados realistas y pedir una acción a quien decide en un plazo indicado."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Connect realistic outcomes to a feasible, specific request.",
+                "es": "Conecta resultados realistas con una petición viable y concreta."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "People act when they can picture a realistic result and know exactly what is being asked. A specific request to a specific person, with a time frame, turns agreement into action.",
+            "es": "Las personas actúan cuando pueden imaginar un resultado realista y saben exactamente qué se les pide. Una petición específica a una persona específica, con un plazo, convierte el acuerdo en acción."
+          },
+          "aligns": "col"
+        }
+      ]
+    },
+    "w15d3": {
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "objectivesRev": "b7e31695",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "What should you leave today’s rehearsal with?",
+            "es": "¿Con qué debes terminar el ensayo de hoy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Only a polished slide deck without speaking aloud.",
+                "es": "Solo diapositivas pulidas sin hablar en voz alta."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Test how the speech sounds, not only how slides look.",
+                "es": "Prueba cómo suena el discurso, no solo cómo se ven las diapositivas."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A timed rehearsal but no information about what to improve.",
+                "es": "Un ensayo cronometrado pero sin información sobre qué mejorar."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Ask for a specific next step in addition to the time.",
+                "es": "Pide un siguiente paso concreto además del tiempo."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A timed full rehearsal and specific peer feedback to guide revision.",
+                "es": "Un ensayo completo cronometrado y retroalimentación concreta para orientar la revisión."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Timing and feedback reveal different improvements.",
+                "es": "El tiempo y la retroalimentación revelan mejoras distintas."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "A timed run shows whether the speech fits; a listener shows whether it works. Together they tell you what to revise before you present, while there is still time to change it.",
+            "es": "Un ensayo cronometrado muestra si el discurso cabe en el tiempo; un oyente muestra si funciona. Juntos te indican qué revisar antes de presentar, mientras todavía hay tiempo para cambiarlo."
+          },
+          "aligns": "learn"
+        }
+      ]
+    }
+  }
+}

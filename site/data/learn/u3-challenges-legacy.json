@@ -1,0 +1,523 @@
+{
+  "schema": 1,
+  "id": "u3-challenges-legacy",
+  "version": "0.1.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C4 original bilingual draft with localized visual assets and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-26",
+      "by": "Claude (directed by Mr. Bennett, Nov 26, 2026)",
+      "note": "C9.1 visual integration: a draft AI-assisted editorial illustration (fictional people and settings; never historical evidence) on c01 from C9.1 Unit 3 editorial artwork, with bilingual alt text and caption where it shows fictional historical material. Placed as a draft for instructor review (Mr. Bennett chose to see this style in context, Nov 26, 2026). No text, objective or check changed."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.7 artwork package (instructor-requested)",
+      "note": "C10.7 cinematic artwork on c01 (fictional people and settings; generated portraits, photographs and exhibits are not historical sources), with bilingual alt text and caption. No lesson text, objective, check, diagram or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Challenges, Contributions and Legacy",
+    "es": "Desafíos, contribuciones y legado"
+  },
+  "summary": {
+    "en": "Challenges and legacy are not just emotional endings.",
+    "es": "Los desafíos y el legado no son solo finales emotivos."
+  },
+  "essentialQuestion": {
+    "en": "How can you explain why a contribution matters today?",
+    "es": "¿Cómo explicas por qué importa hoy una contribución?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 3,
+    "module": "informative",
+    "topic": "challenges-legacy",
+    "textbook": [
+      {
+        "chapter": 12
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can build slides that explain the challenges my person overcame and their legacy.",
+      "es": "Puedo crear diapositivas que expliquen los desafíos que superó mi persona y su legado."
+    },
+    "lang": {
+      "en": "I can explain cause and effect with because, so and as a result.",
+      "es": "Puedo explicar causa y efecto con porque, así que y como resultado."
+    },
+    "college": {
+      "en": "I can evaluate causation and the limits of a legacy claim.",
+      "es": "Puedo evaluar la causalidad y los límites de una afirmación de legado."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "legacy",
+      "term": {
+        "en": "legacy",
+        "es": "legado"
+      },
+      "def": {
+        "en": "An enduring influence or result.",
+        "es": "Una influencia o resultado duradero."
+      },
+      "pronounce": {
+        "en": "LEG-uh-see"
+      }
+    },
+    {
+      "id": "contribution",
+      "term": {
+        "en": "contribution",
+        "es": "contribución"
+      },
+      "def": {
+        "en": "An action or work that helps create an outcome.",
+        "es": "Acción u obra que ayuda a producir un resultado."
+      },
+      "pronounce": {
+        "en": "kon-trih-BYOO-shun"
+      },
+      "cognate": true
+    },
+    {
+      "id": "cause",
+      "term": {
+        "en": "cause",
+        "es": "causa"
+      },
+      "def": {
+        "en": "A factor that helps bring about an effect.",
+        "es": "Factor que ayuda a producir un efecto."
+      },
+      "pronounce": {
+        "en": "kawz"
+      },
+      "cognate": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 12: Informative Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/12:_Informative_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 12: Informative Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f7799e5d-8193-4fd2-b1f5-76344844d646",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 12,
+      "title": {
+        "en": "Informative Speaking",
+        "es": "Informative Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/12:_Informative_Speaking",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 12,
+      "title": {
+        "en": "Informative Speaking",
+        "es": "Informative Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f7799e5d-8193-4fd2-b1f5-76344844d646",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Challenges, Contributions and Legacy",
+        "es": "Desafíos, contribuciones y legado"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Challenges and legacy are not just emotional endings. Explain the specific obstacles a person faced, what they did, and what outcomes credible sources document. Your Legacy slide explains why the contribution still matters. Avoid making one person responsible for every change."
+        ],
+        "es": [
+          "Los desafíos y el legado no son solo finales emotivos. Explica los obstáculos específicos que enfrentó la persona, lo que hizo y qué resultados documentan fuentes confiables. Tu diapositiva de legado explica por qué la contribución sigue importando. Evita atribuir todos los cambios a una sola persona."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u3-challenges-legacy/u3-challenges-legacy-c01-c107-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "Four students examine objects in a glass museum display; one carries a notebook.",
+          "es": "Cuatro estudiantes observan objetos en una vitrina de museo; una lleva un cuaderno."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Fictional exhibit and artifacts; use documented evidence to explain a person’s contributions and legacy.",
+          "es": "Exposición y objetos ficticios; usa evidencia documentada para explicar las contribuciones y el legado de una persona."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "legacy",
+        "contribution",
+        "cause"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "Because ___, the person ___. As a result, ___."
+          ],
+          "es": [
+            "Debido a ___, la persona ___. Como resultado, ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Explain the connection",
+        "es": "Explica la conexión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Use evidence to connect a challenge, an action and a result. A result occurring after an action does not by itself prove that the action caused it. Name other factors when sources support them. The fictional example illustrates reasoning, not a historical event."
+        ],
+        "es": [
+          "Usa evidencia para conectar un desafío, una acción y un resultado. Que un resultado ocurra después de una acción no demuestra por sí solo que esta lo causó. Nombra otros factores cuando las fuentes los respalden. El ejemplo ficticio ilustra el razonamiento, no un hecho histórico."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u3-challenges-legacy/concept-1.en.svg",
+          "es": "media/learn/u3-challenges-legacy/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Challenge → action → documented outcome: Challenge — Limited access to books.; Action — Volunteers organize a program.; Outcome — Records show more lending locations..",
+          "es": "Desafío → acción → resultado documentado: Desafío — Acceso limitado a libros.; Acción — Voluntarios organizan un programa.; Resultado — Registros muestran más puntos de préstamo.."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Connect past and present",
+        "es": "Conecta pasado y presente"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A legacy claim needs a bridge between past evidence and present significance. Find a source documenting a later effect or continued influence. College speakers connect the legacy to today in Kansas City or nationally, as the assignment requires. A connection can be nuanced or contested."
+        ],
+        "es": [
+          "Una afirmación de legado necesita un puente entre evidencia del pasado e importancia actual. Busca una fuente que documente un efecto posterior o una influencia continua. En la modalidad universitaria, conecta el legado con el presente en Kansas City o a nivel nacional, según la tarea. Una conexión puede tener matices o ser debatida."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u3-challenges-legacy/concept-2.en.svg",
+          "es": "media/learn/u3-challenges-legacy/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "A supported legacy claim: Past — Documented contribution.; Bridge — Evidence of later influence.; Today — Explain what still matters..",
+          "es": "Una afirmación de legado respaldada: Pasado — Contribución documentada.; Puente — Evidencia de influencia posterior.; Hoy — Explica qué sigue importando.."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Measured claim",
+            "es": "Afirmación medida"
+          },
+          "text": {
+            "en": "The source documents the person’s role in one specific change.",
+            "es": "La fuente documenta el papel de la persona en un cambio específico."
+          },
+          "why": {
+            "en": "The claim stays within the evidence.",
+            "es": "La afirmación se mantiene dentro de la evidencia."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Overclaim",
+            "es": "Exageración"
+          },
+          "text": {
+            "en": "Without this person, nothing would ever have improved.",
+            "es": "Sin esta persona, nada habría mejorado jamás."
+          },
+          "why": {
+            "en": "This counterfactual needs more support than a sequence of events.",
+            "es": "Este supuesto requiere más respaldo que una secuencia de hechos."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which statement is the strongest legacy explanation?",
+          "es": "¿Cuál es la explicación de legado más sólida?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "They were amazing, so everything changed.",
+              "es": "Fue una persona increíble, así que todo cambió."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Praise does not explain a documented effect.",
+              "es": "El elogio no explica un efecto documentado."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "A source connects their work to a later change, and I explain the link.",
+              "es": "Una fuente conecta su obra con un cambio posterior y explico el vínculo."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. Evidence supports the connection.",
+              "es": "Sí. La evidencia respalda la conexión."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "A later event happened, so their work must have caused it.",
+              "es": "Ocurrió un hecho posterior, así que su obra debió causarlo."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Sequence alone is not causation.",
+              "es": "La secuencia por sí sola no demuestra causalidad."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Connect challenges to documented actions. Avoid unsupported causal claims.",
+          "es": "Conecta desafíos con acciones documentadas. Evita afirmaciones causales sin respaldo."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Tell a partner one verified challenge and one documented contribution. Explain what your evidence supports and what you still need to find.",
+        "es": "Dile a tu pareja de trabajo un desafío verificado y una contribución documentada. Explica qué respalda tu evidencia y qué falta buscar."
+      },
+      "frames": {
+        "en": [
+          "Because ___, the person ___. As a result, ___."
+        ],
+        "es": [
+          "Debido a ___, la persona ___. Como resultado, ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas and follow classroom expectations."
+        ],
+        "es": [
+          "Usa tus propias ideas y sigue las expectativas de la clase."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Evaluate a legacy claim by distinguishing direct effects, indirect influence and later interpretations. Identify another contributing factor and revise the claim so it is both precise and fair."
+        ],
+        "es": [
+          "Evalúa una afirmación de legado distinguiendo efectos directos, influencia indirecta e interpretaciones posteriores. Identifica otro factor contribuyente y revisa la afirmación para que sea precisa y justa."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Connect challenges to documented actions.",
+          "Avoid unsupported causal claims.",
+          "Explain why the legacy matters today."
+        ],
+        "es": [
+          "Conecta desafíos con acciones documentadas.",
+          "Evita afirmaciones causales sin respaldo.",
+          "Explica por qué importa hoy el legado."
+        ]
+      }
+    }
+  ]
+}

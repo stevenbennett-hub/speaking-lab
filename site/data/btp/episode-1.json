@@ -17,6 +17,10 @@
   "en": "A fictional, AI-generated educational dramatization.",
   "es": "Una dramatización educativa ficticia, generada con IA."
  },
+ "standalone": {
+  "en": "A standalone case study. Its characters, including its Jordan, are separate from the recurring Season One storyline with Jordan, Maya, Imani and Mateo.",
+  "es": "Un caso de estudio independiente. Sus personajes, incluido su Jordan, no forman parte de la historia continua de la primera temporada con Jordan, Maya, Imani y Mateo."
+ },
  "status": {
   "en": "draft",
   "es": "draft"
@@ -528,8 +532,8 @@
       "none"
      ],
      "why": {
-      "en": "The dialogue alone does not establish technoference. Now observe the opening of the film. Alex is holding a phone while Jordan is working on the group assignment.\n\nDoes the presence of a phone automatically mean that technoference is occurring? What additional evidence would help you determine whether technology is interfering with their communication or collaboration?\n\nDiscuss your observations with a partner. Distinguish what you can directly observe from what you are assuming.",
-      "es": "El diálogo por sí solo no demuestra tecnointerferencia. Ahora observa el inicio del cortometraje. Alex tiene un teléfono en la mano mientras Jordan trabaja en la tarea del grupo.\n\n¿La presencia de un teléfono significa automáticamente que hay tecnointerferencia? ¿Qué otra evidencia te ayudaría a determinar si la tecnología está interfiriendo con su comunicación o su colaboración?\n\nComenta tus observaciones con un compañero. Distingue lo que puedes observar directamente de lo que estás suponiendo."
+      "en": "The dialogue alone does not establish technoference. Now observe the opening of the film. Alex is holding a phone while Jordan is working on the group assignment.\n\nDoes the presence of a phone automatically mean that technoference is occurring? What additional evidence would help you determine whether technology is interfering with their communication or collaboration?\n\nDiscuss your observations with a partner. Distinguish what you can directly observe from what you are assuming.\n\nThis fictional scenario takes place in a school with different cell phone rules. At Wyandotte, students do not have access to their phones during the school day. How might unrelated videos, music or other media on a school computer create a similar communication problem?",
+      "es": "El diálogo por sí solo no demuestra tecnointerferencia. Ahora observa el inicio del cortometraje. Alex tiene un teléfono en la mano mientras Jordan trabaja en la tarea del grupo.\n\n¿La presencia de un teléfono significa automáticamente que hay tecnointerferencia? ¿Qué otra evidencia te ayudaría a determinar si la tecnología está interfiriendo con su comunicación o su colaboración?\n\nComenta tus observaciones con un compañero. Distingue lo que puedes observar directamente de lo que estás suponiendo.\n\nEsta situación ficticia ocurre en una escuela con reglas diferentes sobre los teléfonos celulares. En Wyandotte, los estudiantes no tienen acceso a sus teléfonos durante la jornada escolar. ¿Cómo podrían los videos, la música u otros contenidos ajenos a la clase en una computadora escolar causar un problema similar de comunicación?"
      }
     }
    ]

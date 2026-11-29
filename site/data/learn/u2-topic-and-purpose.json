@@ -1,0 +1,536 @@
+{
+  "schema": 1,
+  "id": "u2-topic-and-purpose",
+  "version": "0.1.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C3 original bilingual draft, with localized instructional diagrams and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.6 artwork package (instructor-requested)",
+      "note": "C10.6 cinematic opening photograph on c01 (fictional people and settings; any printed or on-screen text is illustrative only), with bilingual alt text and caption. No lesson text, objective, check, journal or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Choosing a Topic and Purpose",
+    "es": "Elección del tema y propósito"
+  },
+  "summary": {
+    "en": "The Heritage Month project begins with choosing a person and finding a manageable angle.",
+    "es": "El proyecto del Mes de la Herencia comienza al elegir a una persona y un enfoque manejable."
+  },
+  "essentialQuestion": {
+    "en": "How can one person’s life become a focused informative speech?",
+    "es": "¿Cómo convertir la vida de una persona en un discurso informativo enfocado?"
+  },
+  "minutes": {
+    "hs": 9,
+    "col": 11
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 2,
+    "module": "research",
+    "topic": "topic-and-purpose",
+    "textbook": [
+      {
+        "chapter": 4
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can choose a Heritage Month person and narrow my topic to fit the audience and time.",
+      "es": "Puedo elegir a una persona para el Mes de la Herencia y enfocar mi tema según el público y el tiempo."
+    },
+    "lang": {
+      "en": "I can write research questions that begin with who, what, when, where, why or how.",
+      "es": "Puedo escribir preguntas de investigación que empiezan con quién, qué, cuándo, dónde, por qué o cómo."
+    },
+    "college": {
+      "en": "I can evaluate the scope of a research question against the available evidence.",
+      "es": "Puedo evaluar el alcance de una pregunta según la evidencia disponible."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "topic",
+      "term": {
+        "en": "topic",
+        "es": "tema"
+      },
+      "pronounce": {
+        "en": "TOP-ik"
+      },
+      "def": {
+        "en": "The subject a speech addresses.",
+        "es": "El asunto que aborda un discurso."
+      }
+    },
+    {
+      "id": "general-purpose",
+      "term": {
+        "en": "general purpose",
+        "es": "propósito general"
+      },
+      "pronounce": {
+        "en": "JEN-er-ul PUR-pus"
+      },
+      "def": {
+        "en": "The broad aim, such as informing, persuading or entertaining.",
+        "es": "La finalidad amplia, como informar, persuadir o entretener."
+      }
+    },
+    {
+      "id": "specific-purpose",
+      "term": {
+        "en": "specific purpose",
+        "es": "propósito específico"
+      },
+      "pronounce": {
+        "en": "spuh-SIF-ik PUR-pus"
+      },
+      "def": {
+        "en": "A focused statement of what you want listeners to gain or do.",
+        "es": "Una declaración concreta de lo que quieres que el público aprenda o haga."
+      }
+    },
+    {
+      "id": "research-question",
+      "term": {
+        "en": "research question",
+        "es": "pregunta de investigación"
+      },
+      "pronounce": {
+        "en": "REE-surch KWES-chun"
+      },
+      "def": {
+        "en": "A question that guides what information you need to find.",
+        "es": "Una pregunta que orienta la información que necesitas encontrar."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original examples and diagrams; aligned with existing pacing. No legacy text or imagery reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 4: Developing Topics for Your Speech",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/04:_Developing_Topics_for_Your_Speech",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 4: Developing Topics for Your Speech",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/040c1b65-4125-4246-8186-769bf4678a3c",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 4,
+      "title": {
+        "en": "Developing Topics for Your Speech",
+        "es": "Developing Topics for Your Speech (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/04:_Developing_Topics_for_Your_Speech",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 4,
+      "title": {
+        "en": "Developing Topics for Your Speech",
+        "es": "Developing Topics for Your Speech (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/040c1b65-4125-4246-8186-769bf4678a3c",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Choosing a Topic and Purpose",
+        "es": "Elección del tema y propósito"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "The Heritage Month project begins with choosing a person and finding a manageable angle. You cannot tell every detail of a life in a short speech. Select a contribution, a period or an important question that matters to your audience and can be supported with credible research."
+        ],
+        "es": [
+          "El proyecto del Mes de la Herencia comienza al elegir a una persona y un enfoque manejable. No puedes contar cada detalle de una vida en un discurso breve. Elige una contribución, una etapa o una pregunta importante para el público que puedas respaldar con investigación confiable."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u2-topic-and-purpose/u2-heritage-month-topic-selection-c01-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A small group of students looks at cultural images on a bulletin board while discussing topic ideas and taking notes.",
+          "es": "Un pequeño grupo de estudiantes observa imágenes culturales en un tablero mientras conversa sobre ideas de temas y toma notas."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration of brainstorming possible Heritage Month speech topics.",
+          "es": "Ilustración de una lluvia de ideas para posibles temas de discursos del Mes del Patrimonio."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "topic",
+        "general-purpose",
+        "specific-purpose",
+        "research-question"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "I want to explain ___. My question is ___."
+          ],
+          "es": [
+            "Quiero explicar ___. Mi pregunta es ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Narrow with a purpose",
+        "es": "Delimita con un propósito"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A broad topic gives you somewhere to begin, not a final plan. Narrow it by person, contribution, time or question. Check whether enough credible information exists and whether the angle fits the audience and speech time. Follow the class sign-up process; avoid repeating a person already chosen in your class."
+        ],
+        "es": [
+          "Un tema amplio es un punto de partida, no un plan final. Delimítalo por persona, contribución, etapa o pregunta. Comprueba que haya información confiable suficiente y que el enfoque se ajuste al público y al tiempo. Sigue el registro de la clase y evita repetir a una persona ya elegida."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-topic-and-purpose/concept-1.en.svg",
+          "es": "media/learn/u2-topic-and-purpose/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Fit audience and time: Broad subject — A person’s entire life; Focused angle — One contribution; Research question — How did it affect a community?.",
+          "es": "Ajuste al público y al tiempo: Tema amplio — Toda la vida de una persona; Enfoque delimitado — Una contribución; Pregunta de investigación — ¿Cómo afectó a una comunidad?."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Choose the audience outcome",
+        "es": "Elige el resultado para el público"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "The general purpose describes the broad aim. This project is informative. The specific purpose names an achievable outcome for listeners, such as explaining how a contribution developed. The thesis comes later: it states the central idea and previews main points, based on evidence."
+        ],
+        "es": [
+          "El propósito general describe la finalidad amplia. Este proyecto es informativo. El propósito específico nombra un resultado alcanzable para el público, como explicar cómo se desarrolló una contribución. La tesis viene después: expresa la idea central y anticipa los puntos principales a partir de la evidencia."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-topic-and-purpose/concept-2.en.svg",
+          "es": "media/learn/u2-topic-and-purpose/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Plan before writing: Topic — A community leader; General purpose — Inform; Specific purpose — Explain one contribution.",
+          "es": "Planifica antes de redactar: Tema — Una figura comunitaria; Propósito general — Informar; Propósito específico — Explicar una contribución."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Focused question",
+            "es": "Pregunta delimitada"
+          },
+          "text": {
+            "en": "How did this person’s work expand access to education?",
+            "es": "¿Cómo amplió el acceso a la educación el trabajo de esta persona?"
+          },
+          "why": {
+            "en": "It points toward researchable actions and effects.",
+            "es": "Orienta hacia acciones y efectos investigables."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Too broad",
+            "es": "Demasiado amplio"
+          },
+          "text": {
+            "en": "What is everything about this person?",
+            "es": "¿Qué se sabe de toda la vida de esta persona?"
+          },
+          "why": {
+            "en": "It gives no useful limit for a short speech.",
+            "es": "No ofrece un límite útil para un discurso breve."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which specific purpose fits an informative speech?",
+          "es": "¿Qué propósito específico corresponde a un discurso informativo?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "To convince everyone that my person is the best.",
+              "es": "Convencer a todos de que mi persona es la mejor."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "That is persuasive and too absolute for this task.",
+              "es": "Es persuasivo y demasiado absoluto para esta tarea."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "To explain how my person contributed to a community project.",
+              "es": "Explicar cómo la persona contribuyó a un proyecto comunitario."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Correct: focused, informative and researchable.",
+              "es": "Correcto: delimitado, informativo e investigable."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "To tell every fact about my person.",
+              "es": "Contar todos los datos de la persona."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "That is too broad for the available time.",
+              "es": "Es demasiado amplio para el tiempo disponible."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Choose one manageable angle. Make the purpose informative.",
+          "es": "Elige un enfoque manejable. Mantén un propósito informativo."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Write a possible research question beginning with how or why. Explain to a partner why it fits your planned speech and revise it if needed.",
+        "es": "Escribe una posible pregunta de investigación que empiece con cómo o por qué. Explica a tu pareja de trabajo por qué se ajusta al discurso previsto y revísala si hace falta."
+      },
+      "frames": {
+        "en": [
+          "I want to explain ___. My question is ___."
+        ],
+        "es": [
+          "Quiero explicar ___. Mi pregunta es ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas. Ask for clarification if needed."
+        ],
+        "es": [
+          "Usa tus propias ideas. Pide aclaraciones si las necesitas."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Test the scope of your question against available scholarship. A claim about national impact may require different evidence than a claim about one local organization. Revise the scope so the evidence can support your eventual central idea."
+        ],
+        "es": [
+          "Contrasta el alcance de tu pregunta con la investigación disponible. Una afirmación sobre un impacto nacional puede requerir evidencia distinta a una afirmación sobre una organización local. Ajusta el alcance para que la evidencia pueda respaldar tu futura idea central."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Choose one manageable angle.",
+          "Make the purpose informative.",
+          "Use questions to guide research."
+        ],
+        "es": [
+          "Elige un enfoque manejable.",
+          "Mantén un propósito informativo.",
+          "Usa preguntas para orientar la investigación."
+        ]
+      }
+    }
+  ]
+}

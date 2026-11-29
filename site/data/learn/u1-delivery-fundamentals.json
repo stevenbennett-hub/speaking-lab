@@ -1,0 +1,508 @@
+{
+  "schema": 1,
+  "id": "u1-delivery-fundamentals",
+  "version": "0.1.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "Original bilingual Unit 1 completion draft."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-26",
+      "by": "Claude (directed by Mr. Bennett, Nov 26, 2026)",
+      "note": "C9.1 visual integration: a corrected bilingual infographic (English and Spanish files, AI-assisted, fictional people) on c04, replacing a held C9 asset that never reached the site, with a short alt text, the full text version and a caption. Draft: human Spanish review and VoiceOver review outstanding. No lesson text, objective, check or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Vocal and Nonverbal Delivery",
+    "es": "Expresión vocal y no verbal"
+  },
+  "summary": {
+    "en": "Use voice, posture and audience connection to make a message clear.",
+    "es": "Usa la voz, la postura y la conexión con el público para comunicar un mensaje claro."
+  },
+  "essentialQuestion": {
+    "en": "How does delivery help listeners understand a message?",
+    "es": "¿Cómo ayuda la presentación a que el público entienda un mensaje?"
+  },
+  "minutes": {
+    "hs": 9,
+    "col": 11
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 1,
+    "module": "communication",
+    "topic": "delivery-fundamentals",
+    "textbook": [
+      {
+        "chapter": 11
+      }
+    ]
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can use eye contact, voice and posture to deliver a short message to a partner.",
+      "es": "Puedo usar el contacto visual, la voz y la postura para presentar un mensaje corto a un compañero."
+    },
+    "lang": {
+      "en": "I can use the communication-process vocabulary correctly in writing and in conversation.",
+      "es": "Puedo usar correctamente el vocabulario del proceso de comunicación al escribir y al conversar."
+    },
+    "college": {
+      "en": "I can interpret delivery choices in context and use feedback to improve clarity.",
+      "es": "Puedo interpretar decisiones de expresión en su contexto y usar retroalimentación para mejorar la claridad."
+    }
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional synthesis for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Aligned to L6 pacing and instructor playbook; original fictional examples. No legacy text or images reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 11",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curriculum alignment; section-level comparison pending."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 11",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curriculum alignment; section-level comparison pending."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 11,
+      "title": {
+        "en": "Delivery",
+        "es": "Delivery (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+      "why": {
+        "en": "Explore the related chapter for more background.",
+        "es": "Consulta el capítulo relacionado para ampliar el tema."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 11,
+      "title": {
+        "en": "Delivery",
+        "es": "Delivery (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+      "why": {
+        "en": "Explore the related chapter for more background.",
+        "es": "Consulta el capítulo relacionado para ampliar el tema."
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "vocal-delivery",
+      "term": {
+        "en": "vocal delivery",
+        "es": "expresión vocal"
+      },
+      "pronounce": {
+        "en": "VOH-kul di-LIV-er-ee"
+      },
+      "def": {
+        "en": "How you use your voice to communicate meaning.",
+        "es": "Cómo usas la voz para comunicar significado."
+      }
+    },
+    {
+      "id": "posture",
+      "term": {
+        "en": "posture",
+        "es": "postura"
+      },
+      "pronounce": {
+        "en": "POS-chur"
+      },
+      "def": {
+        "en": "The way you position your body.",
+        "es": "La manera de colocar el cuerpo."
+      },
+      "cognate": true
+    },
+    {
+      "id": "eye-contact",
+      "term": {
+        "en": "eye contact",
+        "es": "contacto visual"
+      },
+      "pronounce": {
+        "en": "EYE KON-takt"
+      },
+      "def": {
+        "en": "Directing your gaze toward listeners when appropriate.",
+        "es": "Dirigir la mirada hacia el público cuando sea apropiado."
+      }
+    },
+    {
+      "id": "pace",
+      "term": {
+        "en": "pace",
+        "es": "ritmo"
+      },
+      "pronounce": {
+        "en": "PAYS"
+      },
+      "def": {
+        "en": "The speed of your speech.",
+        "es": "La velocidad con que hablas."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "type": "intro",
+      "heading": {
+        "en": "Meaning goes beyond words",
+        "es": "El significado va más allá de las palabras"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "Your message includes words and the way you deliver them. Voice, pauses, posture and gestures can help listeners follow your ideas. The goal is clear communication, not copying one person’s speaking style."
+        ],
+        "es": [
+          "Tu mensaje incluye las palabras y la manera de expresarlas. La voz, las pausas, la postura y los gestos pueden ayudar al público a seguir tus ideas. La meta es comunicar con claridad, no copiar el estilo de otra persona."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "id": "c01",
+      "image": {
+        "src": "media/learn/u1-delivery-fundamentals/scene-classroom-presentation.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "Classmates listen to a student presenting at a podium.",
+          "es": "Los compañeros escuchan a una estudiante que presenta desde un atril."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "vocal-delivery",
+        "posture",
+        "eye-contact",
+        "pace"
+      ],
+      "id": "c02"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Use your voice intentionally",
+        "es": "Usa la voz con intención"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "Speak at a volume your audience can hear. Slow down for important ideas and use short pauses between them. Vary emphasis to highlight meaning. Do not strain your voice; use available supports when needed."
+        ],
+        "es": [
+          "Habla con un volumen que el público pueda escuchar. Reduce la velocidad en las ideas importantes y haz pausas breves entre ellas. Varía el énfasis para destacar el significado. No fuerces la voz; utiliza los apoyos disponibles cuando los necesites."
+        ]
+      },
+      "id": "c03"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Connect with your audience",
+        "es": "Conecta con el público"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "When comfortable and appropriate, look toward different listeners rather than reading continuously. Choose a stable posture and natural gestures that support your message. Eye contact, movement and posture vary across cultures and individuals; approved accommodations are respected."
+        ],
+        "es": [
+          "Cuando sea cómodo y apropiado, dirige la mirada hacia distintas personas en lugar de leer continuamente. Elige una postura estable y gestos naturales que apoyen tu mensaje. El contacto visual, el movimiento y la postura varían entre culturas y personas; se respetan las adaptaciones autorizadas."
+        ]
+      },
+      "id": "c04",
+      "image": {
+        "src": {
+          "en": "media/learn/u1-delivery-fundamentals/c91-04-strong-delivery.en.svg",
+          "es": "media/learn/u1-delivery-fundamentals/c91-04-strong-delivery.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "ai": true,
+        "alt": {
+          "en": "Infographic: Delivery that supports meaning. Choose communication strategies that make your message easier to follow.",
+          "es": "Infografía: Una exposición que facilita la comprensión. Elige estrategias de comunicación que ayuden al público a seguir tu mensaje."
+        },
+        "text": {
+          "en": "Choose communication strategies that make your message easier to follow. Voice: Use an audible volume and a comfortable pace. Pause and vary emphasis; do not strain. Gestures: Use purposeful movement when it supports your ideas. Posture: Choose a stable, comfortable position; sitting or standing can work. Audience connection: Look toward listeners when comfortable and appropriate. Respect cultural differences and approved accommodations. Eye contact and posture alone do not prove attention, confidence or respect.",
+          "es": "Elige estrategias de comunicación que ayuden al público a seguir tu mensaje. Voz: Usa un volumen audible y un ritmo cómodo. Haz pausas y varía el énfasis sin forzar la voz. Gestos: Usa movimientos intencionales cuando apoyen tus ideas. Postura: Elige una posición estable y cómoda; puedes estar sentado o de pie. Conexión con el público: Mira hacia el público cuando sea cómodo y apropiado. Respeta las diferencias culturales y las adaptaciones autorizadas. El contacto visual y la postura por sí solos no demuestran atención, confianza ni respeto."
+        },
+        "credit": "Original bilingual infographic composed by ChatGPT for The Speaking Lab; AI-assisted illustration, fictional people and settings where depicted.",
+        "license": "original",
+        "caption": {
+          "en": "Read the graphic as an example; the lesson text remains authoritative.",
+          "es": "Lee el gráfico como un ejemplo; el texto de la lección sigue siendo la referencia principal."
+        }
+      }
+    },
+    {
+      "type": "example",
+      "heading": {
+        "en": "Make the key idea audible",
+        "es": "Haz audible la idea clave"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Clear delivery",
+            "es": "Expresión clara"
+          },
+          "text": {
+            "en": "Pause, then emphasize the word “practice” in a short message.",
+            "es": "Haz una pausa y luego enfatiza la palabra «práctica» en un mensaje breve."
+          },
+          "why": {
+            "en": "The listener can identify the key idea.",
+            "es": "El público puede identificar la idea clave."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Hard to follow",
+            "es": "Difícil de seguir"
+          },
+          "text": {
+            "en": "Rush through every sentence at the same pace without pauses.",
+            "es": "Decir todas las oraciones con prisa y sin pausas."
+          },
+          "why": {
+            "en": "Listeners have less time to process meaning.",
+            "es": "El público tiene menos tiempo para procesar el significado."
+          }
+        }
+      ],
+      "id": "c05"
+    },
+    {
+      "type": "check",
+      "heading": {
+        "en": "Choose effective delivery",
+        "es": "Elige una expresión eficaz"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Your partner says your main idea was difficult to follow. What could you try?",
+          "es": "Tu compañero dice que fue difícil seguir tu idea principal. ¿Qué podrías intentar?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Add a pause and emphasize the main idea.",
+              "es": "Añadir una pausa y enfatizar la idea principal."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "This gives the listener a clear signal.",
+              "es": "Esto ofrece una señal clara."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Speak faster to fit more information.",
+              "es": "Hablar más rápido para incluir más información."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "More information may not clarify the message.",
+              "es": "Más información no necesariamente aclara el mensaje."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Keep every sentence at the same emphasis.",
+              "es": "Mantener el mismo énfasis en todas las oraciones."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Listeners may miss the key idea.",
+              "es": "El público podría perder la idea clave."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Choose delivery techniques that help the audience understand.",
+          "es": "Elige técnicas de expresión que ayuden al público a comprender."
+        }
+      },
+      "id": "c06"
+    },
+    {
+      "type": "practice",
+      "heading": {
+        "en": "Practice your opening",
+        "es": "Ensaya tu inicio"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Say your opening to a partner. Ask what idea they heard and try one adjustment to voice, gaze or posture. Switch roles.",
+        "es": "Di tu inicio a un compañero. Pregunta qué idea escuchó y prueba un ajuste en la voz, la mirada o la postura. Cambien de papel."
+      },
+      "frames": {
+        "en": [
+          "My message is ___.",
+          "Your feedback helped me ___."
+        ],
+        "es": [
+          "Mi mensaje es ___.",
+          "Tu retroalimentación me ayudó a ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use the communication vocabulary from the previous lesson.",
+          "Respect approved alternatives."
+        ],
+        "es": [
+          "Usa el vocabulario de comunicación de la lección anterior.",
+          "Respeta las alternativas autorizadas."
+        ]
+      },
+      "id": "c07"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "College: interpret with caution",
+        "es": "Universidad: interpreta con cautela"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "Nonverbal cues are evidence to consider, not proof of a person’s attitude. A pause can reflect planning, emphasis or uncertainty. Ask for feedback and consider context before interpreting a listener’s or speaker’s behavior."
+        ],
+        "es": [
+          "Las señales no verbales son indicios que conviene considerar, no pruebas de la actitud de una persona. Una pausa puede reflejar planificación, énfasis o incertidumbre. Pide retroalimentación y considera el contexto antes de interpretar la conducta del público o del orador."
+        ]
+      },
+      "path": "col",
+      "id": "c08"
+    },
+    {
+      "type": "takeaways",
+      "heading": {
+        "en": "Remember these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Voice and pauses can clarify meaning.",
+          "Use natural posture and audience connection.",
+          "Adjust delivery using feedback."
+        ],
+        "es": [
+          "La voz y las pausas pueden aclarar el significado.",
+          "Usa una postura natural y conecta con el público.",
+          "Ajusta tu expresión con la retroalimentación."
+        ]
+      },
+      "id": "c09"
+    }
+  ]
+}

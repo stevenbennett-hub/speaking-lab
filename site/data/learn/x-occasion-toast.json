@@ -1,0 +1,572 @@
+{
+  "schema": 1,
+  "id": "x-occasion-toast",
+  "version": "0.1.1",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C8 optional enrichment draft; original bilingual instruction, editorial scenario art and worked speech models. No planned-day placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-28",
+      "by": "ChatGPT",
+      "note": "Add approved fictional practice illustration to c07; preserve all existing instruction and visuals."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "visual design",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Give a memorable toast",
+    "es": "Ofrece un brindis memorable"
+  },
+  "summary": {
+    "en": "Celebrate someone with a brief, sincere and audience-appropriate message.",
+    "es": "Celebra a alguien con un mensaje breve, sincero y adecuado para el público."
+  },
+  "essentialQuestion": {
+    "en": "How can one small memory make a celebration meaningful?",
+    "es": "¿Cómo puede un pequeño recuerdo dar sentido a una celebración?"
+  },
+  "minutes": {
+    "hs": 12,
+    "col": 15
+  },
+  "path": "all",
+  "alignment": {
+    "area": "special-occasion",
+    "module": "extended-learning",
+    "topic": "toast",
+    "textbook": [
+      {
+        "chapter": 15
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can deliver a short toast that honors someone through a specific memory and a shared wish.",
+      "es": "Puedo ofrecer un brindis breve que honre a alguien mediante un recuerdo específico y un buen deseo compartido."
+    },
+    "lang": {
+      "en": "I can use a concrete detail and a closing wish in a respectful message.",
+      "es": "Puedo usar un detalle concreto y un deseo final en un mensaje respetuoso."
+    },
+    "college": {
+      "en": "I can analyze how an anecdote expresses a shared value without excluding listeners.",
+      "es": "Puedo analizar cómo una anécdota expresa un valor compartido sin excluir al público."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "toast",
+      "term": {
+        "en": "toast",
+        "es": "brindis"
+      },
+      "def": {
+        "en": "A short message honoring someone or marking an event.",
+        "es": "Mensaje breve que honra a alguien o conmemora un acontecimiento."
+      },
+      "cognate": false
+    },
+    {
+      "id": "anecdote",
+      "term": {
+        "en": "anecdote",
+        "es": "anécdota"
+      },
+      "def": {
+        "en": "A brief story that illustrates a point.",
+        "es": "Historia breve que ilustra una idea."
+      },
+      "cognate": true
+    },
+    {
+      "id": "tribute",
+      "term": {
+        "en": "tribute",
+        "es": "homenaje"
+      },
+      "def": {
+        "en": "An expression of appreciation or respect.",
+        "es": "Expresión de aprecio o respeto."
+      },
+      "cognate": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original bilingual lessons, fictional models, vector artwork and practice scenarios for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original instructional synthesis and vector artwork. All people and examples are fictional; no photograph, legacy slide, third-party illustration or copied textbook passage used."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 15: Special Occasion Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/15:_Special_Occasion_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment using current site textbook registry; no reproduced passage. Section-specific alignment and live links not independently verified in this handoff."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 15: Special Occasion Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/33e60bc4-09f0-4419-8e99-9c76b1bc959b",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment using current site textbook registry; no reproduced passage. Section-specific alignment and live links not independently verified in this handoff."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 15,
+      "title": {
+        "en": "Special Occasion Speaking",
+        "es": "Special Occasion Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/15:_Special_Occasion_Speaking",
+      "why": {
+        "en": "Explore ceremonial speaking in the related chapter. This is optional.",
+        "es": "Explora los discursos ceremoniales en el capítulo relacionado. Es opcional."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 15,
+      "title": {
+        "en": "Special Occasion Speaking",
+        "es": "Special Occasion Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/33e60bc4-09f0-4419-8e99-9c76b1bc959b",
+      "why": {
+        "en": "Explore ceremonial speaking in the related chapter. This is optional.",
+        "es": "Explora los discursos ceremoniales en el capítulo relacionado. Es opcional."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "type": "intro",
+      "heading": {
+        "en": "Make the celebration about them",
+        "es": "Centra la celebración en esas personas"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A toast turns attention toward the people being celebrated. It is usually short: greet the group, share one appropriate detail, explain what it reveals, and finish with a wish. A drink is not required. Choose a gesture that fits the gathering, such as raising a glass of water or simply inviting applause.",
+          "At a fictional wedding reception, a friend stands to honor Sam and Jordan. The audience includes relatives, friends and guests who may not know every private story. One kind, accessible memory is more meaningful than several inside jokes. Keep the focus on the couple."
+        ],
+        "es": [
+          "Un brindis dirige la atención hacia las personas que se celebran. Suele ser breve: saluda al grupo, comparte un detalle apropiado, explica lo que revela y termina con un buen deseo. No hace falta una bebida. Elige un gesto adecuado para la reunión, como levantar un vaso de agua o invitar al aplauso.",
+          "En una recepción de boda ficticia, una amiga se levanta para honrar a Sam y Jordan. El público incluye familiares, amistades y personas que quizá no conozcan todas las historias privadas. Un recuerdo amable y comprensible resulta más significativo que varias bromas internas. Mantén la atención en la pareja."
+        ]
+      },
+      "image": {
+        "src": "media/learn/x-occasion-toast/occasion-scene.svg",
+        "present": true,
+        "kind": "illustration",
+        "alt": {
+          "en": "Fictional wedding reception in warm evening light: a guest stands holding a small glass of water. The couple is seated nearby with other guests at a decorated table.",
+          "es": "Recepción de boda ficticia iluminada por luz cálida al atardecer: una invitada sostiene un vaso pequeño de agua. La pareja está sentada cerca con otros invitados en una mesa decorada."
+        },
+        "credit": "Original AI-assisted vector illustration by ChatGPT for The Speaking Lab",
+        "license": "original",
+        "sourceId": "s1",
+        "ai": true,
+        "caption": {
+          "en": "Original illustration · Fictional practice scenario",
+          "es": "Ilustración original · Situación ficticia de práctica"
+        }
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "id": "c01"
+    },
+    {
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words to use",
+        "es": "Palabras para usar"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "toast",
+        "anecdote",
+        "tribute"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "Today we celebrate ___.",
+            "One thing I appreciate is ___.",
+            "May you ___."
+          ],
+          "es": [
+            "Hoy celebramos ___.",
+            "Algo que aprecio es ___.",
+            "Que puedas ___."
+          ]
+        },
+        "tip": {
+          "en": "Read the example aloud before trying your own words.",
+          "es": "Lee el ejemplo en voz alta antes de probar tus propias palabras."
+        }
+      },
+      "id": "c02"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "A complete toast in three moves",
+        "es": "Un brindis completo en tres pasos"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "**Name the people.** Sam and Jordan, we are so happy to celebrate with you today.",
+          "**Memory and meaning.** I remember how you both stayed to help clean up after our neighborhood picnic. That small kindness showed how much you care for others.",
+          "**Shared wish.** May you keep finding joy in caring for each other. To Sam and Jordan!",
+          "Fictional model: the story is invented for practice, not presented as a real event. For an actual toast, use a true, appropriate memory and confirm that it is comfortable to share. Check the host’s requested length."
+        ],
+        "es": [
+          "**Nombra a las personas.** Sam y Jordan, nos alegra mucho celebrar con ustedes hoy.",
+          "**Recuerdo y significado.** Recuerdo cómo los dos se quedaron a ayudar a limpiar después de nuestro picnic vecinal. Ese pequeño gesto mostró cuánto les importan los demás.",
+          "**Buen deseo compartido.** Que sigan encontrando alegría al cuidarse mutuamente. ¡Por Sam y Jordan!",
+          "Modelo ficticio: el relato se inventó para practicar, no se presenta como un hecho real. En un brindis auténtico, usa un recuerdo verdadero y apropiado, y confirma que se pueda compartir con comodidad. Consulta la duración que pide la organización."
+        ]
+      },
+      "list": {
+        "en": [
+          "Focus attention on the couple.",
+          "Choose one detail that reveals a quality.",
+          "End together, then sit down."
+        ],
+        "es": [
+          "Centra la atención en la pareja.",
+          "Elige un detalle que revele una cualidad.",
+          "Termina con el grupo y luego siéntate."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/x-occasion-toast/model-speech.en.svg",
+          "es": "media/learn/x-occasion-toast/model-speech.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Annotated fictional model speech, organized into Name the people, Memory and meaning, Shared wish. Full speech and annotations are in the text of this card.",
+          "es": "Discurso modelo ficticio anotado, organizado en Nombra a las personas, Recuerdo y significado, Buen deseo compartido. El discurso completo y las anotaciones aparecen en el texto de esta tarjeta."
+        },
+        "credit": "Original AI-assisted vector illustration by ChatGPT for The Speaking Lab",
+        "license": "original",
+        "sourceId": "s1",
+        "ai": true
+      },
+      "id": "c03"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Kind humor versus embarrassment",
+        "es": "Humor amable frente a vergüenza"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A laugh is not the only measure of success. If a story would make the honored person uncomfortable, choose a different one. Avoid sensitive or discriminatory jokes, private conflict and pressure to drink alcohol.",
+          "**Inclusive and kind.** “They always made room for one more guest.” The audience can appreciate their generosity.",
+          "**Too private.** “Let me tell you their most embarrassing secret.” Public attention is not consent to share a private story."
+        ],
+        "es": [
+          "Una risa no es la única medida del éxito. Si una historia incomodaría a la persona homenajeada, elige otra. Evita bromas delicadas o discriminatorias, conflictos privados y presiones para beber alcohol.",
+          "**Inclusivo y amable.** «Siempre hacían sitio para una persona más». El público puede apreciar su generosidad.",
+          "**Demasiado privado.** «Déjenme contarles su secreto más vergonzoso». La atención pública no equivale al permiso para contar una historia privada."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/x-occasion-toast/communication-choices.en.svg",
+          "es": "media/learn/x-occasion-toast/communication-choices.es.svg"
+        },
+        "present": true,
+        "kind": "comparison",
+        "alt": {
+          "en": "Kind humor versus embarrassment: Inclusive and kind — “They always made room for one more guest.” The audience can appreciate their generosity.; Too private — “Let me tell you their most embarrassing secret.” Public attention is not consent to share a private story.",
+          "es": "Humor amable frente a vergüenza: Inclusivo y amable — «Siempre hacían sitio para una persona más». El público puede apreciar su generosidad.; Demasiado privado — «Déjenme contarles su secreto más vergonzoso». La atención pública no equivale al permiso para contar una historia privada."
+        },
+        "credit": "Original AI-assisted vector illustration by ChatGPT for The Speaking Lab",
+        "license": "original",
+        "sourceId": "s1",
+        "ai": true
+      },
+      "id": "c04"
+    },
+    {
+      "type": "example",
+      "heading": {
+        "en": "Notice what changes",
+        "es": "Observa lo que cambia"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Specific appreciation",
+            "es": "Aprecio específico"
+          },
+          "text": {
+            "en": "“You make newcomers feel like they belong.”",
+            "es": "«Haces que quienes llegan por primera vez sientan que pertenecen»."
+          },
+          "why": {
+            "en": "A specific quality makes the message personal without exposing private details.",
+            "es": "Una cualidad específica vuelve personal el mensaje sin revelar detalles privados."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Generic praise",
+            "es": "Elogio genérico"
+          },
+          "text": {
+            "en": "“You are amazing, great, wonderful, incredible.”",
+            "es": "«Eres increíble, genial, maravilloso, extraordinario»."
+          },
+          "why": {
+            "en": "The audience learns little about what is being celebrated.",
+            "es": "El público aprende poco sobre lo que se celebra."
+          }
+        }
+      ],
+      "id": "c05"
+    },
+    {
+      "type": "check",
+      "heading": {
+        "en": "What would you choose?",
+        "es": "¿Qué elegirías?"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "decision",
+        "kind": "single",
+        "prompt": {
+          "en": "You have two possible stories for a toast: a funny private mishap and a short public example of kindness. Which is the safer, more meaningful choice if you have not asked permission?",
+          "es": "Tienes dos historias posibles para un brindis: un incidente privado gracioso y un breve ejemplo público de amabilidad. ¿Cuál es la opción más segura y significativa si no has pedido permiso?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Use the public example of kindness and connect it to a wish.",
+              "es": "Usa el ejemplo público de amabilidad y relaciónalo con un buen deseo."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. It honors the person with a detail listeners can appreciate.",
+              "es": "Sí. Honra a la persona con un detalle que el público puede apreciar."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Use the private mishap but leave out the person’s name.",
+              "es": "Usa el incidente privado, pero omite el nombre de la persona."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Guests may still recognize who it is about; anonymity may not protect privacy.",
+              "es": "Las personas invitadas quizá reconozcan de quién se trata; el anonimato podría no proteger la privacidad."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Tell both stories so the audience can decide which is best.",
+              "es": "Cuenta ambas historias para que el público decida cuál es mejor."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The speaker is responsible for selecting material before speaking.",
+              "es": "El orador es responsable de seleccionar el contenido antes de hablar."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "A strong toast protects the honored person while revealing a genuine quality. Brevity and a shared wish help everyone participate.",
+          "es": "Un buen brindis protege a la persona homenajeada y revela una cualidad auténtica. La brevedad y un deseo compartido ayudan a que todos participen."
+        }
+      },
+      "id": "c06"
+    },
+    {
+      "type": "practice",
+      "heading": {
+        "en": "Try your own version",
+        "es": "Prueba tu propia versión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "solo",
+      "minutes": 3,
+      "prompt": {
+        "en": "Choose a fictional graduation party, team celebration or family anniversary. Plan a greeting, a kind detail and a wish. Say a 30–60 second toast aloud. Use a pretend glass or no prop at all. You need not share a real personal story.",
+        "es": "Elige una fiesta de graduación, una celebración de equipo o un aniversario familiar ficticios. Planea un saludo, un detalle amable y un deseo. Di en voz alta un brindis de 30 a 60 segundos. Usa un vaso imaginario o ningún accesorio. No tienes que compartir una historia personal real."
+      },
+      "frames": {
+        "en": [
+          "Today we celebrate ___.",
+          "One thing I appreciate is ___.",
+          "May you ___."
+        ],
+        "es": [
+          "Hoy celebramos ___.",
+          "Algo que aprecio es ___.",
+          "Que puedas ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Practice aloud in an appropriate place.",
+          "Use fictional details if you prefer. No recording or submission is needed."
+        ],
+        "es": [
+          "Practica en voz alta en un lugar apropiado.",
+          "Usa detalles ficticios si lo prefieres. No hace falta grabar ni entregar nada."
+        ]
+      },
+      "id": "c07",
+      "image": {
+        "src": "media/learn/x-occasion-toast/practice-toast.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student in a graduation gown speaks while holding a clear cup of water. Other graduates listen.",
+          "es": "Una estudiante con toga de graduación habla mientras sostiene un vaso transparente con agua. Otros graduados escuchan."
+        },
+        "caption": {
+          "en": "Celebrate the occasion with a kind detail and a wish. A prop is optional.",
+          "es": "Celebra la ocasión con un detalle amable y un buen deseo. Usar un objeto es opcional."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+        "license": "original",
+        "layout": "inline",
+        "width": 1280,
+        "height": 960
+      }
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "College: examine the choices",
+        "es": "Universidad: analiza las decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A short anecdote can express a communal value without explicitly arguing for it. Analyze the picnic story: which specific action illustrates generosity? How might an insider-only joke change who feels included? Revise the anecdote for listeners who do not know the couple personally while preserving sincerity."
+        ],
+        "es": [
+          "Una anécdota breve puede expresar un valor comunitario sin defenderlo explícitamente. Analiza la historia del picnic: ¿qué acción específica ilustra la generosidad? ¿Cómo podría una broma interna cambiar quién se siente incluido? Adapta la anécdota para quienes no conocen personalmente a la pareja, sin perder sinceridad."
+        ]
+      },
+      "path": "col",
+      "id": "c08"
+    },
+    {
+      "type": "takeaways",
+      "heading": {
+        "en": "Take this into your next event",
+        "es": "Lleva esto a tu próximo acto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Celebrate the person, not your performance.",
+          "Use a respectful, specific memory.",
+          "Finish with a clear wish."
+        ],
+        "es": [
+          "Celebra a la persona, no tu actuación.",
+          "Usa un recuerdo específico y respetuoso.",
+          "Termina con un buen deseo claro."
+        ]
+      },
+      "id": "c09"
+    }
+  ]
+}

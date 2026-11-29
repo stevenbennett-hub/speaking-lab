@@ -20,10 +20,11 @@
     achievements: "data/achievements.json",
     aiperm: "data/ai-permissions.json",
     activities: "data/activities.json",
-    checklist: "data/checklist.json"
+    checklist: "data/checklist.json",
+    textbooks: "data/textbooks.json"
   };
   // Loaded in order after the page's own scripts (they use the page's functions).
-  var AFTER = ["js/progress.js", "js/achievements.js", "js/sound.js", "js/celebrate.js", "js/manage.js", "js/student.js", "js/teacher.js", "js/btp.js", "js/aistudio.js", "js/research.js", "js/playbook.js", "js/app.js", "js/certificates.js", "js/checklist.js", "js/course.js", "js/calendar.js"];
+  var AFTER = ["js/progress.js", "js/achievements.js", "js/sound.js", "js/celebrate.js", "js/manage.js", "js/student.js", "js/teacher.js", "js/btp.js", "js/aistudio.js", "js/research.js", "js/playbook.js", "js/app.js", "js/certificates.js", "js/checklist.js", "js/course.js", "js/narration.js", "js/conversations.js", "js/calendar.js", "js/learn.js", "js/health.js", "js/skillscore.js", "js/unitreview.js"];
 
   var params = new URLSearchParams(location.search);
   var preview = null;
@@ -62,7 +63,7 @@
     ? fetch("data/preview.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     : Promise.resolve(null);
   previewFile.then(function (pf) {
-  if (B && B.decide(location, pf)) B.activate(); // before anything reads saved progress
+  if (B && B.decide(location, pf)) B.activate(pf); // before anything reads saved progress
   // The academic-year calendar file is named in data/config.json (reusable lessons stay year-independent).
   fetch("data/config.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (cfg) {
   if (cfg && /^data\/calendar-[0-9-]+\.json$/.test(cfg.calendar || "")) FILES.calendar = cfg.calendar;
@@ -120,7 +121,11 @@
     var reset = document.createElement("button"); reset.type = "button"; reset.textContent = "Clear preview progress";
     reset.style.cssText = "font:inherit;padding:4px 10px;border-radius:6px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer";
     reset.addEventListener("click", function () { try { localStorage.clear(); } catch (e) {} location.reload(); }); // preview keys only (js/build.js)
-    bar.appendChild(label); bar.appendChild(note); bar.appendChild(form); bar.appendChild(reset);
+    // Nov 28 (D4): the build version from the pinned release tag, and a live region for preview notices (Canvas safeguard).
+    var bi = window.SLBuild && window.SLBuild.build, ver = document.createElement("span"); ver.id = "slPreviewBuild"; ver.style.fontWeight = "400";
+    ver.textContent = bi ? "Build " + [bi.tag, bi.commit, bi.date].filter(Boolean).join(" · ") : "Build: local copy";
+    var msg = document.createElement("span"); msg.id = "slPreviewMsg"; msg.setAttribute("role", "status"); msg.setAttribute("aria-live", "polite"); msg.style.fontWeight = "700";
+    bar.appendChild(label); bar.appendChild(ver); bar.appendChild(note); bar.appendChild(form); bar.appendChild(reset); bar.appendChild(msg);
     document.body.insertBefore(bar, document.body.firstChild);
     // A small label that stays on screen while scrolling (the bar itself scrolls away with the page header).
     var tag = document.createElement("div"); tag.setAttribute("aria-hidden", "true"); tag.textContent = "DEV PREVIEW";

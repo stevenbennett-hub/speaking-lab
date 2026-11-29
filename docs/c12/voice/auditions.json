@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "status": "authorized Nov 27 up to 3,000 credits; NOT yet generated (the paid request was blocked by this session's safety check)",
+  "model": "eleven_v4",
+  "takes": 1,
+  "lines": [
+    {
+      "id": "jordan-en-1",
+      "character": "Jordan",
+      "voice": "Marcos",
+      "voice_id": "MjDkeH2x9hCiWKXZtUPc",
+      "lang": "en",
+      "text": "I thought I had it figured out. Turns out I missed the most important part.",
+      "chars": 75,
+      "file": "jordan-en-1.mp3"
+    },
+    {
+      "id": "jordan-en-2",
+      "character": "Jordan",
+      "voice": "Marcos",
+      "voice_id": "MjDkeH2x9hCiWKXZtUPc",
+      "lang": "en",
+      "text": "Okay, that makes sense. What if we try it one more time?",
+      "chars": 56,
+      "file": "jordan-en-2.mp3"
+    },
+    {
+      "id": "jordan-en-3",
+      "character": "Jordan",
+      "voice": "Marcos",
+      "voice_id": "MjDkeH2x9hCiWKXZtUPc",
+      "lang": "en",
+      "text": "Wait, you mean that pause was on purpose?",
+      "chars": 41,
+      "file": "jordan-en-3.mp3"
+    },
+    {
+      "id": "jordan-es-1",
+      "character": "Jordan",
+      "voice": "Marcos",
+      "voice_id": "MjDkeH2x9hCiWKXZtUPc",
+      "lang": "es",
+      "text": "Creí que ya lo tenía claro. Resulta que me perdí lo más importante.",
+      "chars": 67,
+      "file": "jordan-es-1.mp3"
+    },
+    {
+      "id": "jordan-es-2",
+      "character": "Jordan",
+      "voice": "Marcos",
+      "voice_id": "MjDkeH2x9hCiWKXZtUPc",
+      "lang": "es",
+      "text": "Ah, tiene sentido. ¿Y si lo intentamos una vez más?",
+      "chars": 51,
+      "file": "jordan-es-2.mp3"
+    },
+    {
+      "id": "jordan-es-3",
+      "character": "Jordan",
+      "voice": "Marcos",
+      "voice_id": "MjDkeH2x9hCiWKXZtUPc",
+      "lang": "es",
+      "text": "Espera, ¿quieres decir que esa pausa fue a propósito?",
+      "chars": 53,
+      "file": "jordan-es-3.mp3"
+    },
+    {
+      "id": "maya-en-1",
+      "character": "Maya",
+      "voice": "Veronica",
+      "voice_id": "86U1Fs5aPKKkDKi9PRxz",
+      "lang": "en",
+      "text": "I practiced the introduction, but I still felt nervous when it was my turn.",
+      "chars": 75,
+      "file": "maya-en-1.mp3"
+    },
+    {
+      "id": "maya-en-2",
+      "character": "Maya",
+      "voice": "Veronica",
+      "voice_id": "86U1Fs5aPKKkDKi9PRxz",
+      "lang": "en",
+      "text": "What did you notice when I stopped talking?",
+      "chars": 43,
+      "file": "maya-en-2.mp3"
+    },
+    {
+      "id": "maya-en-3",
+      "character": "Maya",
+      "voice": "Veronica",
+      "voice_id": "86U1Fs5aPKKkDKi9PRxz",
+      "lang": "en",
+      "text": "Exactly. Sometimes a good question makes all the difference.",
+      "chars": 60,
+      "file": "maya-en-3.mp3"
+    },
+    {
+      "id": "maya-es-1",
+      "character": "Maya",
+      "voice": "Veronica",
+      "voice_id": "86U1Fs5aPKKkDKi9PRxz",
+      "lang": "es",
+      "text": "Ensayé la introducción, pero todavía sentí nervios cuando me tocó hablar.",
+      "chars": 73,
+      "file": "maya-es-1.mp3"
+    },
+    {
+      "id": "maya-es-2",
+      "character": "Maya",
+      "voice": "Veronica",
+      "voice_id": "86U1Fs5aPKKkDKi9PRxz",
+      "lang": "es",
+      "text": "¿Qué notaste cuando dejé de hablar?",
+      "chars": 35,
+      "file": "maya-es-2.mp3"
+    },
+    {
+      "id": "maya-es-3",
+      "character": "Maya",
+      "voice": "Veronica",
+      "voice_id": "86U1Fs5aPKKkDKi9PRxz",
+      "lang": "es",
+      "text": "Exacto. A veces una buena pregunta hace toda la diferencia.",
+      "chars": 59,
+      "file": "maya-es-3.mp3"
+    },
+    {
+      "id": "imani-en-1",
+      "character": "Imani",
+      "voice": "River",
+      "voice_id": "wkqe33083YLBV35we7yB",
+      "lang": "en",
+      "text": "Before we start, let’s make sure everyone gets a chance to contribute.",
+      "chars": 70,
+      "file": "imani-en-1.mp3"
+    },
+    {
+      "id": "imani-en-2",
+      "character": "Imani",
+      "voice": "River",
+      "voice_id": "wkqe33083YLBV35we7yB",
+      "lang": "en",
+      "text": "I rushed that part. Could you tell me where I lost you?",
+      "chars": 55,
+      "file": "imani-en-2.mp3"
+    },
+    {
+      "id": "imani-en-3",
+      "character": "Imani",
+      "voice": "River",
+      "voice_id": "wkqe33083YLBV35we7yB",
+      "lang": "en",
+      "text": "That helps. I’ll try it again with a little more space between ideas.",
+      "chars": 69,
+      "file": "imani-en-3.mp3"
+    },
+    {
+      "id": "imani-es-1",
+      "character": "Imani",
+      "voice": "River",
+      "voice_id": "wkqe33083YLBV35we7yB",
+      "lang": "es",
+      "text": "Antes de empezar, asegurémonos de que todos tengan la oportunidad de participar.",
+      "chars": 80,
+      "file": "imani-es-1.mp3"
+    },
+    {
+      "id": "imani-es-2",
+      "character": "Imani",
+      "voice": "River",
+      "voice_id": "wkqe33083YLBV35we7yB",
+      "lang": "es",
+      "text": "Me apresuré en esa parte. ¿Me dices en qué momento dejaste de entenderme?",
+      "chars": 73,
+      "file": "imani-es-2.mp3"
+    },
+    {
+      "id": "imani-es-3",
+      "character": "Imani",
+      "voice": "River",
+      "voice_id": "wkqe33083YLBV35we7yB",
+      "lang": "es",
+      "text": "Eso ayuda. Lo intentaré de nuevo con un poco más de espacio entre las ideas.",
+      "chars": 76,
+      "file": "imani-es-3.mp3"
+    },
+    {
+      "id": "mateo-en-1",
+      "character": "Mateo",
+      "voice": "Carlos",
+      "voice_id": "AsHHje51j2aYdrvLDHfG",
+      "lang": "en",
+      "text": "I tried following the directions, but I ended up with something completely different.",
+      "chars": 85,
+      "file": "mateo-en-1.mp3"
+    },
+    {
+      "id": "mateo-en-2",
+      "character": "Mateo",
+      "voice": "Carlos",
+      "voice_id": "AsHHje51j2aYdrvLDHfG",
+      "lang": "en",
+      "text": "Can you show me that step again? I think I missed something.",
+      "chars": 60,
+      "file": "mateo-en-2.mp3"
+    },
+    {
+      "id": "mateo-en-3",
+      "character": "Mateo",
+      "voice": "Carlos",
+      "voice_id": "AsHHje51j2aYdrvLDHfG",
+      "lang": "en",
+      "text": "Oh, now I get it. Let me explain it back to you.",
+      "chars": 48,
+      "file": "mateo-en-3.mp3"
+    },
+    {
+      "id": "mateo-es-1",
+      "character": "Mateo",
+      "voice": "Carlos",
+      "voice_id": "AsHHje51j2aYdrvLDHfG",
+      "lang": "es",
+      "text": "Intenté seguir las instrucciones, pero terminé con algo completamente distinto.",
+      "chars": 79,
+      "file": "mateo-es-1.mp3"
+    },
+    {
+      "id": "mateo-es-2",
+      "character": "Mateo",
+      "voice": "Carlos",
+      "voice_id": "AsHHje51j2aYdrvLDHfG",
+      "lang": "es",
+      "text": "¿Me muestras ese paso otra vez? Creo que me perdí algo.",
+      "chars": 55,
+      "file": "mateo-es-2.mp3"
+    },
+    {
+      "id": "mateo-es-3",
+      "character": "Mateo",
+      "voice": "Carlos",
+      "voice_id": "AsHHje51j2aYdrvLDHfG",
+      "lang": "es",
+      "text": "Ah, ya entendí. Déjame explicártelo con mis propias palabras.",
+      "chars": 61,
+      "file": "mateo-es-3.mp3"
+    }
+  ],
+  "total_chars": 1499
+}

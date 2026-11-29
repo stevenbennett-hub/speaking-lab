@@ -1,0 +1,565 @@
+{
+  "schema": "speaking-lab-closing-conversations-proposal-v1",
+  "baseline": "speaking-lab-dev-2026-11-28.zip",
+  "status": "draft",
+  "scope": "Units 2–6 and optional Extended Learning; Unit 1 unchanged",
+  "episodes": [
+    {
+      "id": "u4-recap-01",
+      "opening_id": "u4-conversation-01",
+      "opening_title": {
+        "en": "Wait, Let Me Finish",
+        "es": "Espera, déjame terminar"
+      },
+      "opening_source": "docs/c12/conversations/unit4/unit4-conversations-draft.json",
+      "opening_source_sha256": "429b668183912c87d9d4a591d3d1e39164f2d93a3515508b7d07f708791c7b32",
+      "opening_transcript_sha256": {
+        "en": "615f5327fc1025631b913ecf21455f615d83199a7bd5cbd3b112fbd71161b114",
+        "es": "ef0815d53eacc999e1c4208eb1794886883fa4efa07e7a1af1e8ff57b7fe55ad"
+      },
+      "lesson": "u4-delivery-methods",
+      "lesson_title": {
+        "en": "Four Methods of Delivery",
+        "es": "Cuatro métodos de exposición"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 4,
+      "planned_day": "w09d1",
+      "catalog_order": 26,
+      "kind": "closing",
+      "title": {
+        "en": "I Can Change the Words",
+        "es": "Puedo cambiar las palabras"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "imani",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can compare the four methods of delivery and explain why we speak extemporaneously.",
+          "es": "Puedo comparar los cuatro métodos de presentación y explicar por qué hablamos de forma extemporánea."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Imani",
+          "en": "I kept my sequence on a cue card and practiced the fold again. When you asked about the edge, I could actually stop and explain it.",
+          "es": "Conservé la secuencia en una tarjeta y volví a ensayar el doblez. Cuando preguntaste por el borde, pude detenerme y explicarlo."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "You didn't have to restart the memorized speech.",
+          "es": "No tuviste que volver a empezar el discurso memorizado."
+        },
+        {
+          "speaker": "Imani",
+          "en": "Extemporaneous delivery still takes preparation. I know the steps, but I can choose the words as I go.",
+          "es": "La exposición extemporánea también requiere preparación. Conozco los pasos, pero puedo elegir las palabras mientras hablo."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "And I finally got to ask my question.",
+          "es": "Y por fin pude hacer mi pregunta."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "Which delivery method would suit explaining a familiar task to a new coworker who may ask questions, and why?",
+        "es": "¿Qué método de exposición serviría para explicar una tarea conocida a un compañero nuevo que quizá haga preguntas, y por qué?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 60,
+        "es": 53
+      },
+      "spoken_characters": {
+        "en": 318,
+        "es": 337
+      }
+    },
+    {
+      "id": "u4-recap-02",
+      "opening_id": "u4-conversation-02",
+      "opening_title": {
+        "en": "Over There Where?",
+        "es": "¿Allá dónde?"
+      },
+      "opening_source": "docs/c12/conversations/unit4/unit4-conversations-draft.json",
+      "opening_source_sha256": "429b668183912c87d9d4a591d3d1e39164f2d93a3515508b7d07f708791c7b32",
+      "opening_transcript_sha256": {
+        "en": "d36a6ab74f549d3df4dc70fd11448c109faee1482a2def31e9ba1154bb37efd9",
+        "es": "6275afdfb72560e66be024411aecc189c537de103e602b35c75fb104914eb7c2"
+      },
+      "lesson": "u4-concrete-directions",
+      "lesson_title": {
+        "en": "Clear Language and Signposts",
+        "es": "Lenguaje claro e indicadores verbales"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 4,
+      "planned_day": "w09d2",
+      "catalog_order": 27,
+      "kind": "closing",
+      "title": {
+        "en": "Not Over There",
+        "es": "No allá"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "mateo",
+        "imani"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can make directions clear with concrete language and signposts.",
+          "es": "Puedo hacer que las instrucciones sean claras con lenguaje concreto y señalizadores."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Mateo",
+          "en": "Look, I placed the pencils without you touching them.",
+          "es": "Mira, coloqué los lápices sin que tú los tocaras."
+        },
+        {
+          "speaker": "Imani",
+          "en": "Nice. I used first, next and finally, and named the position and direction. I checked what you meant when you asked about the last one.",
+          "es": "Bien. Usé primero, después y por último, y nombré la posición y la dirección. Aclaré lo que querías decir cuando preguntaste por el último."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "I didn't have to guess what “over there” meant.",
+          "es": "No tuve que adivinar qué significaba «allá»."
+        },
+        {
+          "speaker": "Imani",
+          "en": "I'm still tempted to just do it. But then you wouldn't get to learn.",
+          "es": "Todavía tengo ganas de hacerlo yo. Pero entonces tú no podrías aprender."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "Rewrite a vague instruction such as “put it over there” for someone helping set up a community event.",
+        "es": "Reformula una instrucción vaga como «ponlo allá» para alguien que ayuda a preparar un evento comunitario.",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 57,
+        "es": 52
+      },
+      "spoken_characters": {
+        "en": 303,
+        "es": 304
+      }
+    },
+    {
+      "id": "u4-recap-03",
+      "opening_id": "u4-conversation-03",
+      "opening_title": {
+        "en": "That Might Be Too Much",
+        "es": "Tal vez sea demasiado"
+      },
+      "opening_source": "docs/c12/conversations/unit4/unit4-conversations-draft.json",
+      "opening_source_sha256": "429b668183912c87d9d4a591d3d1e39164f2d93a3515508b7d07f708791c7b32",
+      "opening_transcript_sha256": {
+        "en": "73099b4078bc90fbbdfb0c2f8bdd244eb7c9f52cb13873ce7c4d896688f75146",
+        "es": "803f6a3df4779cf719b6218bc0da8af7f3f49c7303890b0902b00ebe325cd109"
+      },
+      "lesson": "u4-plan-process",
+      "lesson_title": {
+        "en": "Choose and Plan a Demonstration",
+        "es": "Elige y planifica una demostración"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 4,
+      "planned_day": "w09d3",
+      "catalog_order": 28,
+      "kind": "closing",
+      "title": {
+        "en": "Simple Is Enough",
+        "es": "Algo sencillo basta"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "imani",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can choose a process to demonstrate and plan its steps within the prop rules.",
+          "es": "Puedo elegir un proceso para demostrar y planear sus pasos siguiendo las reglas de utilería."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Imani",
+          "en": "I tried the paper fold using only approved materials. I planned the steps before opening my slides. It actually fits the assignment better.",
+          "es": "Probé el doblez de papel usando solo materiales autorizados. Planeé los pasos antes de abrir las diapositivas. Se ajusta mejor a la tarea."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "And you can show each step without needing a kitchen.",
+          "es": "Y puedes mostrar cada paso sin necesitar una cocina."
+        },
+        {
+          "speaker": "Imani",
+          "en": "I'll verify my source, rehearse with a timer and check the current prop rules with our teacher.",
+          "es": "Verificaré mi fuente, ensayaré con un cronómetro y revisaré las reglas de materiales con nuestro maestro."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "I'd rather learn a simple thing clearly than watch something complicated I can't repeat.",
+          "es": "Prefiero aprender algo sencillo con claridad que ver algo complicado que no pueda repetir."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "You are asked to demonstrate a skill at a community event. How would you choose a safe, teachable process that fits the time and available materials?",
+        "es": "Te piden demostrar una habilidad en un evento comunitario. ¿Cómo elegirías un proceso seguro que puedas enseñar con el tiempo y los materiales disponibles?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 64,
+        "es": 62
+      },
+      "spoken_characters": {
+        "en": 375,
+        "es": 385
+      }
+    },
+    {
+      "id": "u4-recap-04",
+      "opening_id": "u4-conversation-04",
+      "opening_title": {
+        "en": "Can You See It From Back Here?",
+        "es": "¿Se ve desde acá atrás?"
+      },
+      "opening_source": "docs/c12/conversations/unit4/unit4-conversations-draft.json",
+      "opening_source_sha256": "429b668183912c87d9d4a591d3d1e39164f2d93a3515508b7d07f708791c7b32",
+      "opening_transcript_sha256": {
+        "en": "4d4276fc813e516311ab8ba3fea1711211ad5a91d2f9449a171d8088aab20ed1",
+        "es": "2b94658db55823e3d6d6ff4dc41a776907dae06ad9d930c6cad401a0e9bb23c0"
+      },
+      "lesson": "u4-step-visuals",
+      "lesson_title": {
+        "en": "Visuals for Step-by-Step Instruction",
+        "es": "Imágenes para instrucciones paso a paso"
+      },
+      "lesson_version": "0.1.2",
+      "unit": 4,
+      "planned_day": "w09d4",
+      "catalog_order": 29,
+      "kind": "closing",
+      "title": {
+        "en": "From the Back Row",
+        "es": "Desde la última fila"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "maya",
+        "imani"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can build slides and step photos that make each step easy to follow.",
+          "es": "Puedo crear diapositivas y fotos de los pasos que hagan fácil seguir cada paso."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Maya",
+          "en": "Now I can see exactly where those edges meet.",
+          "es": "Ahora sí puedo ver exactamente dónde se juntan esos bordes."
+        },
+        {
+          "speaker": "Imani",
+          "en": "I used a close-up, kept the camera angle consistent and made the step label readable. I'll describe the action aloud, too.",
+          "es": "Usé un primer plano, mantuve el mismo ángulo y puse una etiqueta legible. También describiré la acción en voz alta."
+        },
+        {
+          "speaker": "Maya",
+          "en": "It matches what your hands are doing. That helps more than the decoration.",
+          "es": "Coincide con lo que hacen tus manos. Eso ayuda más que la decoración."
+        },
+        {
+          "speaker": "Imani",
+          "en": "I'm glad I asked you to check it from back there. I couldn't tell from my seat.",
+          "es": "Me alegra haberte pedido que lo revisaras desde allá atrás. Desde mi asiento no podía notarlo."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "How would you design and test a visual instruction for someone learning a new task from a distance?",
+        "es": "¿Cómo diseñarías y probarías una instrucción visual para alguien que aprende una tarea nueva desde lejos?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 60,
+        "es": 59
+      },
+      "spoken_characters": {
+        "en": 320,
+        "es": 337
+      }
+    },
+    {
+      "id": "u4-recap-05",
+      "opening_id": "u4-conversation-05",
+      "opening_title": {
+        "en": "Give Me a Second",
+        "es": "Dame un segundo"
+      },
+      "opening_source": "docs/c12/conversations/unit4/unit4-conversations-draft.json",
+      "opening_source_sha256": "429b668183912c87d9d4a591d3d1e39164f2d93a3515508b7d07f708791c7b32",
+      "opening_transcript_sha256": {
+        "en": "58d6d95ec462af686904747733ad97e94ad363c8c48ac729666e3988e11c2281",
+        "es": "2faab174d37e521b62449cea59cd37e6f1e7e159da947b52d38de3667a6d0ae4"
+      },
+      "lesson": "u4-props-and-speaking",
+      "lesson_title": {
+        "en": "Speak While Using Props",
+        "es": "Habla mientras usas objetos"
+      },
+      "lesson_version": "0.1.3",
+      "unit": 4,
+      "planned_day": "w09d5",
+      "catalog_order": 30,
+      "kind": "closing",
+      "title": {
+        "en": "My Turn to Try",
+        "es": "Me toca intentarlo"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "imani",
+        "jordan"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can practice my demonstration with props while speaking to the audience.",
+          "es": "Puedo practicar mi demostración con utilería mientras le hablo al público."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Imani",
+          "en": "I organized the materials, said each step, showed the fold and paused so you could see the result.",
+          "es": "Organicé los materiales, expliqué cada paso, mostré el doblez e hice una pausa para que pudieras ver el resultado."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "I could follow it even when you had to look down at the paper.",
+          "es": "Pude seguirlo incluso cuando tuviste que mirar el papel."
+        },
+        {
+          "speaker": "Imani",
+          "en": "Mateo tried it himself afterward. I almost grabbed the paper, but I asked which step he wanted help with instead.",
+          "es": "Mateo lo intentó solo después. Casi agarré el papel, pero le pregunté en qué paso necesitaba ayuda."
+        },
+        {
+          "speaker": "Jordan",
+          "en": "Sounds like you taught it instead of doing it for him.",
+          "es": "Parece que se lo enseñaste en vez de hacerlo por él."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "When helping someone learn a hands-on task, how can you demonstrate clearly while allowing them to practice independently?",
+        "es": "Al ayudar a alguien a aprender una tarea práctica, ¿cómo puedes demostrarla con claridad y permitir que la practique por su cuenta?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 63,
+        "es": 56
+      },
+      "spoken_characters": {
+        "en": 327,
+        "es": 321
+      }
+    },
+    {
+      "id": "u4-recap-06",
+      "opening_id": "u4-conversation-06",
+      "opening_title": {
+        "en": "It Did Not Go According to Plan",
+        "es": "No salió según el plan"
+      },
+      "opening_source": "docs/c12/conversations/unit4/unit4-conversations-draft.json",
+      "opening_source_sha256": "429b668183912c87d9d4a591d3d1e39164f2d93a3515508b7d07f708791c7b32",
+      "opening_transcript_sha256": {
+        "en": "3254186d7370a1774a914c3e53218a24885684976a5d053f781fe5ae2ee9fa10",
+        "es": "0fa7ce52a287a3ac681dcb1a875df802ef2506ecc64e47da456094e93fb27255"
+      },
+      "lesson": "u4-demo-rehearsal",
+      "lesson_title": {
+        "en": "Timed Rehearsal and Backup Plans",
+        "es": "Ensayo cronometrado y planes alternativos"
+      },
+      "lesson_version": "0.1.1",
+      "unit": 4,
+      "planned_day": "w10d1",
+      "catalog_order": 31,
+      "kind": "closing",
+      "title": {
+        "en": "The Backup Worked",
+        "es": "Funcionó el plan alternativo"
+      },
+      "status": "draft",
+      "review": {
+        "en": "draft",
+        "es": "draft"
+      },
+      "cast": [
+        "imani",
+        "mateo"
+      ],
+      "opening_cards_for_context": [
+        "c01",
+        "c03",
+        "c04",
+        "c07"
+      ],
+      "objective_refs": [
+        "learn"
+      ],
+      "objectives": {
+        "learn": {
+          "en": "I can run a full timed rehearsal with props and fix what slows me down.",
+          "es": "Puedo hacer un ensayo completo y cronometrado con utilería y corregir lo que me hace más lento."
+        }
+      },
+      "turns": [
+        {
+          "speaker": "Imani",
+          "en": "The second rehearsal went better. I had the backup paper ready, kept the source citation on my card and timed the whole demonstration.",
+          "es": "El segundo ensayo salió mejor. Tenía listo el papel de repuesto, conservé la cita de la fuente en mi tarjeta y cronometré toda la demostración."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "You didn't skip a step when the fold went wrong.",
+          "es": "No saltaste ningún paso cuando salió mal el doblez."
+        },
+        {
+          "speaker": "Imani",
+          "en": "I still got frustrated. But I paused instead of rushing, and your feedback helped me choose what to fix.",
+          "es": "Todavía me frustré. Pero hice una pausa en vez de apresurarme, y tus comentarios me ayudaron a elegir qué corregir."
+        },
+        {
+          "speaker": "Mateo",
+          "en": "Next time, can I teach you a fold?",
+          "es": "La próxima vez, ¿puedo enseñarte yo un doblez?"
+        },
+        {
+          "speaker": "Imani",
+          "en": "Deal.",
+          "es": "Trato hecho."
+        }
+      ],
+      "audio": {},
+      "optional": true,
+      "teacher_transfer_prompt": {
+        "en": "What safe backup would you prepare for a live demonstration if a slide or material failed?",
+        "es": "¿Qué alternativa segura prepararías para una demostración en vivo si fallara una diapositiva o un material?",
+        "classification": "real-world-transfer",
+        "status": "draft",
+        "hypothetical_allowed": true
+      },
+      "notes": "New fictional continuation of opening; optional reflection, not a graded item or answer key. Recheck alignment after Unit 1 review.",
+      "word_counts": {
+        "en": 61,
+        "es": 64
+      },
+      "spoken_characters": {
+        "en": 325,
+        "es": 367
+      }
+    }
+  ]
+}

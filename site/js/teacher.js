@@ -58,7 +58,7 @@
   const say = msg => { flash = msg; };
 
   /* ---------- manager shell ---------- */
-  const TABS = [["calendar", L("Calendar", "Calendario")], ["week", L("Week planner", "Plan semanal")], ["schedule", L("Schedule and releases", "Horario y aperturas")], ["journals", L("Journal library", "Biblioteca de diarios")], ["review", L("Review", "Revisión")], ["publish", L("Publish", "Publicar")], ["year", L("New semester or year", "Nuevo semestre o año")], ["playbook", L("Playbook", "Guía docente")]];
+  const TABS = [["calendar", L("Calendar", "Calendario")], ["week", L("Week planner", "Plan semanal")], ["schedule", L("Schedule and releases", "Horario y aperturas")], ["journals", L("Journal library", "Biblioteca de diarios")], ["review", L("Review", "Revisión")], ["publish", L("Publish", "Publicar")], ["year", L("New semester or year", "Nuevo semestre o año")], ["playbook", L("Playbook", "Guía docente")], ["concepts", L("Concept lessons", "Lecciones de concepto")], ["health", L("Schedule health", "Salud del horario")]];
   function shell(tab, body) {
     const ch = changedFiles();
     return `<div class="wrap sl2 tm" id="sl2-main" data-notr>
@@ -82,7 +82,7 @@
     let body = "";
     try {
       body = tab === "week" ? tabWeek(Number(a1) || currentWeek()) : tab === "day" ? tabLesson(a1) : tab === "date" ? tabDate(a1) : tab === "schedule" ? tabSchedule()
-        : tab === "journals" ? tabJournals(a1) : tab === "review" ? tabReview(a1) : tab === "publish" ? tabPublish() : tab === "year" ? tabYear() : tab === "playbook" ? (window.SLPlaybook ? SLPlaybook.tab(a1, a2, pbCtx(), r.args[3], r.args[4]) : "") : tab === "print" ? null : tabCalendar();
+        : tab === "journals" ? tabJournals(a1) : tab === "review" ? tabReview(a1) : tab === "publish" ? tabPublish() : tab === "year" ? tabYear() : tab === "concepts" ? tabConcepts() : tab === "health" ? tabHealth() : tab === "playbook" ? (window.SLPlaybook ? SLPlaybook.tab(a1, a2, pbCtx(), r.args[3], r.args[4]) : "") : tab === "print" ? null : tabCalendar();
     } catch (e) { console.error(e); body = `<p class="tm-err">${h(String(e.message || e))}</p>`; }
     if (tab === "print") return ["plan", "quick", "sub", "playbook"].includes(a1) && window.SLPlaybook ? SLPlaybook.print(a1, a2, pbCtx()) : printWeek(Number(a2) || currentWeek());
     const out = shell(tab === "day" ? "week" : tab === "date" ? "calendar" : tab, body); flash = ""; return out;
@@ -96,6 +96,24 @@
   }
   function currentWeek() { const v = weeksFor(), w = S.courseWeekOf(X.today(), v); if (w) return w; const next = [].concat(...v.weeks).find(d => d > X.today()); return next ? S.courseWeekOf(next, v) : 1; }
 
+  /* ---------- L5: concept lessons (read only): placements, dates for this semester and group, status, estimates ---------- */
+  function tabConcepts() {
+    const rows = withStart(() => S.meetings({ ...X.opts(grp), start: startOf(sem), overrides: W.overrides, journals: W.journals.journals })
+      .map(m => { const dp = X.dayParts(null, m.extendOf || m.date, grp) || { keys: [], items: [] }; return { date: m.date, journal: !!m.journal, extendOf: m.extendOf || null, keys: dp.keys, agenda: dp.keys.reduce((n, k) => n + M.agendaCount(W.lessons.days[k]), 0) }; }));
+    setTimeout(() => { if (window.SLLearn && SLLearn.conceptManager) SLLearn.conceptManager(document.getElementById("tm-concepts"), rows); }, 0);
+    return `<section class="sl2-card"><h2 class="sl2-h2">${L("Concept lessons", "Lecciones de concepto")}</h2>
+      <p>${L("Guided note-card lessons placed on planned days (data/learn/index.json). Read only: lessons arrive as files from the curriculum team, and only approved lessons reach students. Dates follow the schedule for the semester and group chosen above.", "Lecciones guiadas en tarjetas asignadas a días planeados (data/learn/index.json). Solo lectura: las lecciones llegan como archivos del equipo de currículo y solo las aprobadas llegan a los estudiantes. Las fechas siguen el horario del semestre y grupo elegidos arriba.")}</p>
+      <div id="tm-concepts"><p class="sl2-small">${L("Loading…", "Cargando…")}</p></div>
+      <p class="sl2-btns"><a class="btn" href="#/concept">${L("All concept lessons (preview)", "Todas las lecciones de concepto (vista previa)")}</a></p></section>`;
+  }
+  /* ---------- C8: Instructional Schedule Health report (read only; js/health.js) ---------- */
+  function tabHealth() {
+    setTimeout(() => { if (window.SLHealth && SLHealth.render) SLHealth.render(document.getElementById("tm-health")); }, 0);
+    return `<section class="sl2-card"><h2 class="sl2-h2">${L("Schedule health", "Salud del horario")}</h2>
+      <p>${L("Short weeks, checkpoints, speech time and heavy classes for both semesters, both period groups and both pathways, from the same planner as Today's Lesson. It recommends; it never changes the pacing guide, assignments or due dates.", "Semanas cortas, puntos de control, tiempo de discursos y clases cargadas para ambos semestres, grupos y trayectorias, con el mismo planificador que la Lección de hoy. Recomienda; nunca cambia la guía de ritmo, las tareas ni las fechas de entrega.")}</p>
+      <p class="sl2-btns sl2-noprint"><button type="button" class="btn" data-sl2-print>${L("Print", "Imprimir")}</button></p>
+      <div id="tm-health"><p class="sl2-small">${L("Loading…", "Cargando…")}</p></div></section>`;
+  }
   /* ---------- calendar: every class day, preview, archive ---------- */
   function tabCalendar() {
     const t = X.today(), list = withStart(() => S.meetings({ ...X.opts(grp), start: startOf(sem), overrides: W.overrides, journals: W.journals.journals }));
@@ -154,6 +172,7 @@
       <p class="sl2-small">${L(`This semester: ${groupLabel("odd", false)} ${pd.odd ? X.fmtShort(pd.odd) : "—"} · ${groupLabel("even", false)} ${pd.even ? X.fmtShort(pd.even) : "—"}.`, `Este semestre: ${groupLabel("odd", true)} ${pd.odd ? X.fmtShort(pd.odd) : "—"} · ${groupLabel("even", true)} ${pd.even ? X.fmtShort(pd.even) : "—"}.`)}
         ${taught.length ? `<b>${L(`Already taught this semester: ${taught.join(", ")}. The archive shows the current wording of a lesson, so these edits will also appear when students look back at those days. Dates, journal numbers and which journal each class wrote do not change.`, `Ya se enseñó este semestre: ${taught.join(", ")}. El archivo muestra el texto actual de la lección, así que estos cambios también aparecerán cuando los estudiantes revisen esos días. Las fechas, los números de diario y el diario de cada clase no cambian.`)}</b>` : ""}</p>
       ${mine.length ? `<ul class="tm-issues">${mine.map(e => `<li>${h(e.msg)}</li>`).join("")}</ul>` : ""}
+      ${proposalBox(k, ls)}
       <form class="tm-form" data-tm-lesson="${k}" novalidate>
         ${fieldPair("f-title", L("Lesson title (optional; otherwise the week's topic)", "Título de la lección (opcional; si no, el tema de la semana)"), ls.title)}
         ${fieldPair("f-learn", L("Learning objective", "Objetivo de aprendizaje"), ls.learn)}
@@ -161,6 +180,8 @@
         ${fieldPair("f-lang", L("Language objective", "Objetivo de lenguaje"), ls.lang)}
         ${listPair("f-success", L("Success criteria", "Criterios de éxito"), ls.success)}
         ${listPair("f-agenda", L("Daily agenda (leave empty to use the pacing guide)", "Agenda del día (déjala vacía para usar el calendario)"), ls.agenda, L("The journal and exit check are added automatically.", "El diario y la revisión final se agregan solos."))}
+        ${agendaTypeFields(ls, p)}
+        ${workKindFields(k, ls)}
         ${fieldPair("f-exit", L("Exit reflection (optional)", "Reflexión final (opcional)"), ls.exit)}
         <fieldset class="tm-checks"><legend>${L("Instructional activities and featured labs for this day", "Actividades y laboratorios destacados de este día")}</legend>
           ${labs.map(id => `<label><input type="checkbox" name="act" value="${id}"${(ls.activities || []).includes(id) ? " checked" : ""}> ${h(es() ? D.units.labNames[id][1] : D.units.labNames[id][0])}</label>`).join("")}
@@ -182,6 +203,55 @@
         <p class="sl2-btns"><button type="submit" class="btn primary">${L("Save draft", "Guardar borrador")}</button> <button type="button" class="btn" data-tm-revert="${k}">${L("Undo my changes to this lesson", "Deshacer mis cambios en esta lección")}</button></p>
         <p class="sl2-small">${L("Saving keeps the draft in this browser only. Use Publish to export it.", "Guardar mantiene el borrador solo en este navegador. Usa Publicar para exportarlo.")}</p>
       </form>`;
+  }
+  /* L6.1: proposed revisions to a lesson (data/lesson-proposals.json, teacher view only, never applied automatically).
+     The box shows the proposal beside the current text; "Copy into this form" only fills the form, and the teacher still
+     saves the draft and exports the file. Students never load the file; production deploys leave it out. */
+  let PROPOSALS = null;
+  function proposalsFor(k) {
+    if (PROPOSALS === null) { PROPOSALS = { proposals: [] }; fetch("data/lesson-proposals.json").then(r => r.ok ? r.json() : null).then(j => { if (j && Array.isArray(j.proposals)) { PROPOSALS = j; rerender(); } }).catch(() => {}); }
+    return PROPOSALS.proposals.filter(p => p.key === k && p.status === "proposed");
+  }
+  function proposalBox(k, ls) {
+    return proposalsFor(k).map(p => {
+      const row = f => `<tr><th scope="row">${f === "learn" ? L("Learning objective", "Objetivo de aprendizaje") : L("Language objective", "Objetivo de lenguaje")}</th><td>${h((ls[f] && ls[f].en) || "")}<br><span lang="es" class="sl2-small">${h((ls[f] && ls[f].es) || "")}</span></td><td><b>${h(p.fields[f].en)}</b><br><span lang="es" class="sl2-small">${h(p.fields[f].es)}</span></td></tr>`;
+      const sg = p.successSuggestion;
+      return `<section class="tm-proposal" aria-labelledby="tmp-${h(p.id)}"><h3 class="sl2-h3" id="tmp-${h(p.id)}">${L("Proposed revision for your review (not applied)", "Revisión propuesta para tu revisión (no aplicada)")}</h3>
+        <p class="sl2-small">${h(pick(p.why))} ${L("Spanish is a draft translation.", "El español es una traducción en borrador.")}</p>
+        <div class="sl2-tablewrap"><table class="sl2-table"><thead><tr><th scope="col"></th><th scope="col">${L("Now", "Ahora")}</th><th scope="col">${L("Proposed", "Propuesta")}</th></tr></thead><tbody>${Object.keys(p.fields).map(row).join("")}</tbody></table></div>
+        ${sg ? `<p class="sl2-small"><b>${L("Success criteria:", "Criterios de éxito:")}</b> ${h(sg.note)}</p><ul class="sl2-small">${sg.en.map((x, i) => `<li>${h(x)} <span lang="es">/ ${h(sg.es[i] || "")}</span></li>`).join("")}</ul>` : ""}
+        <p class="sl2-small"><b>${L("What it affects:", "Qué afecta:")}</b> ${L(`objective revision ${p.affects.objectivesRev.current} → ${p.affects.objectivesRev.proposed}`, `revisión de objetivos ${p.affects.objectivesRev.current} → ${p.affects.objectivesRev.proposed}`)} (${h(p.affects.objectivesRev.note)}) ${h(p.affects.narration.note)} ${h(p.affects.review)} ${h(p.affects.meetings)}</p>
+        <p class="sl2-btns"><button type="button" class="btn" data-tm-proposal="${h(p.id)}">${L("Copy the proposed objectives into this form", "Copiar los objetivos propuestos en este formulario")}</button>${sg ? ` <button type="button" class="btn" data-tm-proposal="${h(p.id)}" data-tm-proposal-success="1">${L("Also add the suggested success criteria", "Agregar también los criterios sugeridos")}</button>` : ""}</p>
+        <p class="sl2-small">${L("Copying only fills the form below. Nothing changes until you save the draft, and students see nothing until you export and commit lessons.json.", "Copiar solo llena el formulario de abajo. Nada cambia hasta que guardes el borrador, y los estudiantes no ven nada hasta que exportes y subas lessons.json.")}</p><p class="sl2-small" role="status" id="tmp-msg"></p></section>`;
+    }).join("");
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-tm-proposal]"); if (!b || !PROPOSALS) return;
+    const p = PROPOSALS.proposals.find(x => x.id === b.dataset.tmProposal); if (!p) return;
+    if (b.dataset.tmProposalSuccess) {
+      const add = (lg, list) => { const ta = document.getElementById(`f-success-${lg}`); if (ta) { const have = ta.value.split("\n").map(x => x.trim()).filter(Boolean); ta.value = have.concat(list.filter(x => !have.includes(x))).join("\n"); } };
+      add("en", p.successSuggestion.en); add("es", p.successSuggestion.es);
+    } else for (const [f, v] of Object.entries(p.fields)) for (const lg of ["en", "es"]) { const ta = document.getElementById(`f-${f}-${lg}`); if (ta) ta.value = v[lg]; }
+    const m = document.getElementById("tmp-msg"); if (m) m.textContent = L("Copied into the form below. Review it, then Save draft (this browser only).", "Copiado en el formulario de abajo. Revísalo y luego Guardar borrador (solo en este navegador).");
+  });
+  /* L6: optional activity type for each agenda item (shown to students in Guided Learning). Never inferred. */
+  function agendaTypeFields(ls, p) {
+    const items = ls.agenda && ls.agenda.en && ls.agenda.en.length ? ls.agenda.en : [Array.isArray(p) ? p[0] : String(p || "")];
+    const cur = Array.isArray(ls.agendaTypes) ? ls.agendaTypes : [];
+    return `<fieldset class="tm-pair tm-agtypes"><legend>${L("Activity type for each agenda item (optional)", "Tipo de actividad de cada punto de la agenda (opcional)")}</legend>
+      <p class="sl2-small">${L("Students see the type and a short description in Guided Learning. Leave \"Not specified\" when you'd rather not say; nothing is classified automatically. If you add or remove agenda items, save first, then set their types.", "Los estudiantes ven el tipo y una breve descripción en el Aprendizaje guiado. Deja \"Sin especificar\" si prefieres no indicarlo; nada se clasifica automáticamente. Si agregas o quitas puntos de la agenda, guarda primero y luego elige sus tipos.")}</p>
+      ${items.map((t, i) => `<label>${i + 1}. ${h(t)} <select name="agtype" data-i="${i}">${opt("", L("Not specified", "Sin especificar"), !cur[i])}${M.AGENDA_TYPES.map(x => opt(x.id, pick(x.label), cur[i] === x.id)).join("")}</select></label>`).join("")}</fieldset>`;
+  }
+  /* C8 (authorized short-week protection): the kind of planned work and, for an essential activity or checkpoint, the
+     planned day of a recovery class per semester and group when this day folds. Set only here, by Mr. Bennett; the Schedule
+     Health report suggests kinds and dates but never applies them. Lesson keys, never dates; pacing never changes. */
+  function workKindFields(k, ls) {
+    const rec = ls.ifFolded || {};
+    return `<fieldset class="tm-pair tm-kind"><legend>${L("Short weeks: kind of planned work and recovery (optional)", "Semanas cortas: tipo de trabajo planeado y recuperación (opcional)")}</legend>
+      <label>${L("Kind", "Tipo")} <select id="f-kind">${opt("", L("Not specified", "Sin especificar"), !ls.kind)}${M.WORK_KINDS.map(x => opt(x.id, pick(x.label), ls.kind === x.id)).join("")}</select></label>
+      <p class="sl2-small">${L("If this day folds in a short week, show it as \"Also today (short week)\" in the class below, for that group only. Requirements and due dates stay the same. Leave blank for none.", "Si este día se pliega en una semana corta, muéstralo como \"También hoy (semana corta)\" en la clase indicada, solo para ese grupo. Los requisitos y las fechas de entrega no cambian. Déjalo en blanco si no aplica.")}</p>
+      ${M.GROUP_KEYS.map(g => `<label>${h(g)} → ${L("planned day", "día planeado")} <input class="tm-key" data-tm-rec="${h(g)}" placeholder="w05d4" pattern="w(0[1-9]|1[0-6])d[1-5]" value="${h(rec[g] || "")}"></label>`).join("")}
+      <p class="sl2-small"><a href="#/teacher/health">${L("Schedule health: which days fold, and suggested recovery classes", "Salud del horario: qué días se pliegan y clases sugeridas para recuperar")}</a></p></fieldset>`;
   }
   /* Research assignment settings (only for speeches that need outside sources; Research Portfolio reads them). */
   function researchFields(r) {
@@ -209,6 +279,12 @@
     setPair("title", "f-title"); setPair("learn", "f-learn"); setPair("col", "f-col"); setPair("lang", "f-lang"); setPair("exit", "f-exit");
     const sc = listVal("f-success"); ls.success = sc;
     const ag = listVal("f-agenda"); if (ag.en.length) ls.agenda = ag; else delete ls.agenda;
+    const types = [...document.querySelectorAll('.tm-form select[name="agtype"]')].map(x => x.value || null).slice(0, M.agendaCount(ls));
+    while (types.length && types[types.length - 1] === null) types.pop();
+    if (types.length) ls.agendaTypes = types; else delete ls.agendaTypes;
+    const kind = val("f-kind"); if (kind) ls.kind = kind; else delete ls.kind;
+    const rec = {}; document.querySelectorAll(".tm-form [data-tm-rec]").forEach(x => { const v = x.value.trim().toLowerCase(); if (v) rec[x.dataset.tmRec] = v; });
+    if (Object.keys(rec).length) ls.ifFolded = rec; else delete ls.ifFolded;
     const acts = [...document.querySelectorAll('.tm-form input[name="act"]:checked')].map(x => x.value), feat = [...document.querySelectorAll('.tm-form input[name="feat"]:checked')].map(x => x.value);
     if (acts.length) ls.activities = acts; else delete ls.activities;
     if (feat.length) ls.featured = feat; else delete ls.featured;

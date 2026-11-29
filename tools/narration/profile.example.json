@@ -1,0 +1,7 @@
+{
+  "model_id": "eleven_multilingual_v2",
+  "output_format": "mp3_44100_128",
+  "voices": {"en": "", "es": ""},
+  "voice_settings": {"stability": 0.55, "similarity_boost": 0.75},
+  "estimated_credits_per_character": {"en": "1", "es": "1"}
+}

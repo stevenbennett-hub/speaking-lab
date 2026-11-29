@@ -1,0 +1,535 @@
+{
+  "schema": 1,
+  "id": "u2-oral-citations",
+  "version": "0.1.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C3 original bilingual draft, with localized instructional diagrams and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.6 artwork package (instructor-requested)",
+      "note": "C10.6 cinematic opening photograph on c01 (fictional people and settings; any printed or on-screen text is illustrative only), with bilingual alt text and caption. No lesson text, objective, check, journal or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Citing Sources Out Loud",
+    "es": "Citas orales de fuentes"
+  },
+  "summary": {
+    "en": "A listener cannot click a bibliography while you speak.",
+    "es": "Quien escucha no puede consultar una bibliografía mientras hablas."
+  },
+  "essentialQuestion": {
+    "en": "What does a listener need to know about your evidence?",
+    "es": "¿Qué necesita saber quien escucha sobre tu evidencia?"
+  },
+  "minutes": {
+    "hs": 7,
+    "col": 9
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 2,
+    "module": "research",
+    "topic": "oral-citations",
+    "textbook": [
+      {
+        "chapter": 3
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can deliver an oral citation that names who, their credentials, where and when.",
+      "es": "Puedo decir una cita oral que nombra quién, sus credenciales, dónde y cuándo."
+    },
+    "lang": {
+      "en": "I can say a citation aloud with \"According to ___, a ___, in ___ (___), …\"",
+      "es": "Puedo decir una cita en voz alta con \"Según ___, ___, en ___ (___), …\""
+    },
+    "college": {
+      "en": "I can evaluate whether a source’s credentials fit a specific claim.",
+      "es": "Puedo evaluar si las credenciales de una fuente se ajustan a una afirmación específica."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "attribution",
+      "term": {
+        "en": "attribution",
+        "es": "atribución"
+      },
+      "pronounce": {
+        "en": "at-ri-BYOO-shun"
+      },
+      "cognate": true,
+      "def": {
+        "en": "Giving credit to the source of words, ideas or evidence.",
+        "es": "Reconocer la fuente de palabras, ideas o evidencia."
+      }
+    },
+    {
+      "id": "credentials",
+      "term": {
+        "en": "credentials",
+        "es": "credenciales"
+      },
+      "pronounce": {
+        "en": "kruh-DEN-shulz"
+      },
+      "cognate": true,
+      "def": {
+        "en": "Relevant qualifications or experience of a source.",
+        "es": "Cualificaciones o experiencia pertinentes de una fuente."
+      }
+    },
+    {
+      "id": "oral-citation",
+      "term": {
+        "en": "oral citation",
+        "es": "cita oral"
+      },
+      "pronounce": {
+        "en": "OR-ul sy-TAY-shun"
+      },
+      "def": {
+        "en": "Spoken identification of a source during a speech.",
+        "es": "Identificación hablada de una fuente durante un discurso."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original examples and diagrams; aligned with existing pacing. No legacy text or imagery reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 3: Ethics in Public Speaking",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/03:_Ethics_in_Public_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 3: Ethics in Public Speaking",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/1cfb2bec-33d3-4d42-938d-68464225f7e3",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    },
+    {
+      "id": "s4",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4.2 (2023), Chapter 6",
+      "author": "Barbara G. Tucker, editor and primary author",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/676312be-93fa-4b49-b7d1-08280319fc26",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Original spoken paraphrase of the chapter learning objective; no quotation."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 3,
+      "title": {
+        "en": "Ethics in Public Speaking",
+        "es": "Ethics in Public Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/03:_Ethics_in_Public_Speaking",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 3,
+      "title": {
+        "en": "Ethics in Public Speaking",
+        "es": "Ethics in Public Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/1cfb2bec-33d3-4d42-938d-68464225f7e3",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Citing Sources Out Loud",
+        "es": "Citas orales de fuentes"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A listener cannot click a bibliography while you speak. An oral citation helps the audience recognize where information comes from and why the source deserves attention. Name the source near the borrowed information rather than waiting until the final slide."
+        ],
+        "es": [
+          "Quien escucha no puede consultar una bibliografía mientras hablas. Una cita oral ayuda al público a reconocer de dónde viene la información y por qué merece atención la fuente. Nombra la fuente cerca de la información prestada en vez de esperar a la última diapositiva."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u2-oral-citations/u2-oral-citations-c01-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student speaks to the class while holding a small note card and making an open-hand gesture.",
+          "es": "Una estudiante habla ante la clase mientras sostiene una pequeña tarjeta y usa un gesto de mano abierta."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration of citing information aloud during a speech.",
+          "es": "Ilustración de la mención oral de una fuente durante un discurso."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "attribution",
+        "credentials",
+        "oral-citation"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "According to ___, a ___, in ___ (___), …"
+          ],
+          "es": [
+            "Según ___, ___, en ___ (___), …"
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Four cues for listeners",
+        "es": "Cuatro pistas para el público"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Use the class frame: who, relevant credentials, where and when. The source may be an organization, not a named individual. Explain the organization’s relevance instead of inventing an expert title. A publication date matters especially when facts change over time."
+        ],
+        "es": [
+          "Usa el marco de la clase: quién, credenciales pertinentes, dónde y cuándo. La fuente puede ser una organización, no una persona identificada. Explica la pertinencia de la organización en vez de inventar un título de experto. La fecha importa especialmente cuando los datos cambian con el tiempo."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-oral-citations/concept-1.en.svg",
+          "es": "media/learn/u2-oral-citations/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Oral source cues: Who — Author or organization; Credentials — Relevant expertise; Where — Publication or venue; When — Date or year.",
+          "es": "Pistas de la cita oral: Quién — Autor u organización; Credenciales — Experiencia pertinente; Dónde — Publicación o medio; Cuándo — Fecha o año."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Attach the source to the claim",
+        "es": "Vincula la fuente con la afirmación"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Introduce the source just before or near the detail it supports. A short spoken citation should be clear enough to follow without reciting a URL. Keep the complete written reference for retrieval. If you quote exact words, make clear that the words are not yours."
+        ],
+        "es": [
+          "Presenta la fuente justo antes o cerca del detalle que respalda. Una cita oral breve debe ser clara sin recitar una URL. Conserva la referencia escrita completa para localizarla. Si citas palabras exactas, aclara que no son tuyas."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-oral-citations/concept-2.en.svg",
+          "es": "media/learn/u2-oral-citations/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Evidence in a speech: Source — Who, credentials, where, when; Evidence — The fact or quoted idea; Meaning — Explain why it matters..",
+          "es": "Evidencia en un discurso: Fuente — Quién, credenciales, dónde, cuándo; Evidencia — El dato o la idea citada; Significado — Explica por qué importa.."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1",
+        "s4"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Clear attribution",
+            "es": "Atribución clara"
+          },
+          "text": {
+            "en": "In the 2023 edition of Exploring Public Speaking, its editor and primary author Barbara Tucker explains that speech organization helps listeners follow the message.",
+            "es": "En la edición de 2023 de Exploring Public Speaking, su editora y autora principal Barbara Tucker explica que la organización del discurso ayuda al público a seguir el mensaje."
+          },
+          "why": {
+            "en": "The source, relevant role and edition year are named. This is an original paraphrase of Chapter 6’s learning objectives, not a quotation.",
+            "es": "Se nombran la fuente, el papel pertinente y el año de edición. Es una paráfrasis original de los objetivos del capítulo 6, no una cita textual."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Too vague",
+            "es": "Demasiado vago"
+          },
+          "text": {
+            "en": "A textbook says organization matters.",
+            "es": "Un libro de texto dice que la organización importa."
+          },
+          "why": {
+            "en": "The audience cannot identify the author, book or date.",
+            "es": "El público no puede identificar al autor, el libro ni la fecha."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which oral citation best lets listeners evaluate evidence?",
+          "es": "¿Qué cita oral permite evaluar mejor la evidencia?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "My research proves it.",
+              "es": "Mi investigación lo demuestra."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "That does not identify the source.",
+              "es": "Eso no identifica la fuente."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "According to an article somewhere on the internet…",
+              "es": "Según un artículo en alguna parte de internet…"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The author, publication and timing are missing.",
+              "es": "Faltan el autor, la publicación y la fecha."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "According to the named author, whose relevant role I explain, in the named publication and year…",
+              "es": "Según el autor identificado, cuyo cargo pertinente explico, en la publicación y el año indicados…"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Correct: this provides the four class cues.",
+              "es": "Correcto: ofrece las cuatro pistas de la clase."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Cite near the evidence. Provide relevant source cues.",
+          "es": "Cita cerca de la evidencia. Ofrece pistas pertinentes sobre la fuente."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Use one verified source from your research. Say its oral citation to a partner, then state the evidence. Your partner identifies which of the four cues they heard.",
+        "es": "Usa una fuente verificada de tu investigación. Di su cita oral a tu pareja de trabajo y luego expresa la evidencia. Tu pareja identifica cuáles de las cuatro pistas escuchó."
+      },
+      "frames": {
+        "en": [
+          "According to ___, a ___, in ___ (___), …"
+        ],
+        "es": [
+          "Según ___, ___, en ___ (___), …"
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas. Ask for clarification if needed."
+        ],
+        "es": [
+          "Usa tus propias ideas. Pide aclaraciones si las necesitas."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Consider relevance of credentials, not prestige alone. A historian may be well qualified to interpret an archive but not to evaluate a clinical study. Explain how the source’s expertise fits the specific claim and where the source’s authority ends."
+        ],
+        "es": [
+          "Considera la pertinencia de las credenciales, no solo el prestigio. Un historiador puede estar capacitado para interpretar un archivo, pero no para evaluar un estudio clínico. Explica cómo encaja la experiencia de la fuente con la afirmación específica y dónde termina su autoridad."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Cite near the evidence.",
+          "Provide relevant source cues.",
+          "Keep the full written reference."
+        ],
+        "es": [
+          "Cita cerca de la evidencia.",
+          "Ofrece pistas pertinentes sobre la fuente.",
+          "Conserva la referencia escrita completa."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,610 @@
+{
+  "schema": 1,
+  "id": "u2-credible-sources",
+  "version": "0.3.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "Original bilingual C1 draft based on C0 manuscript and current curriculum map."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C1.1: textbook alignment, clearer examples and summaries, bilingual scaffolds and highlighted concepts. Draft review only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "L3.1 optional readings, vocabulary cues, speaking practice and aligned examples; draft review."
+    },
+    {
+      "version": "0.3.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
+    },
+    {
+      "version": "0.3.2",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.6 artwork package (instructor-requested)",
+      "note": "C10.6 cinematic opening photograph on c01 (fictional people and settings; any printed or on-screen text is illustrative only), with bilingual alt text and caption. No lesson text, objective, check, journal or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Evaluating Credible Sources",
+    "es": "Evaluar fuentes confiables"
+  },
+  "summary": {
+    "en": "Learn to investigate information before using it to support a speech.",
+    "es": "Aprende a investigar la información antes de usarla para respaldar un discurso."
+  },
+  "minutes": {
+    "hs": 12,
+    "col": 15
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 2,
+    "module": "research",
+    "topic": "credible-sources",
+    "textbook": [
+      {
+        "chapter": 5,
+        "section": "5.3"
+      }
+    ],
+    "related": [
+      "u6-understanding-persuasion",
+      "u6-ethos-pathos-logos"
+    ],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can evaluate a source for credibility and relevance to a claim.",
+      "es": "Puedo evaluar la credibilidad y pertinencia de una fuente para una afirmación."
+    },
+    "lang": {
+      "en": "I can justify a choice using “This source is credible because ___.”",
+      "es": "Puedo justificar una elección con «Esta fuente es confiable porque ___». "
+    },
+    "college": {
+      "en": "I can evaluate different source types for a specific claim.",
+      "es": "Puedo evaluar distintos tipos de fuentes para una afirmación concreta."
+    }
+  },
+  "essentialQuestion": {
+    "en": "How can you tell whether a source supports your claim?",
+    "es": "¿Cómo puedes saber si una fuente respalda tu afirmación?"
+  },
+  "vocabulary": [
+    {
+      "id": "credibility",
+      "term": {
+        "en": "credibility",
+        "es": "credibilidad"
+      },
+      "def": {
+        "en": "How trustworthy a source is for a particular claim.",
+        "es": "Qué tan confiable es una fuente para una afirmación concreta."
+      },
+      "pronounce": {
+        "en": "kreh-duh-BIL-uh-tee"
+      },
+      "cognate": true
+    },
+    {
+      "id": "relevance",
+      "term": {
+        "en": "relevance",
+        "es": "pertinencia"
+      },
+      "def": {
+        "en": "How directly information relates to the claim.",
+        "es": "Qué tan directamente se relaciona la información con la afirmación."
+      },
+      "pronounce": {
+        "en": "REL-uh-vuns"
+      }
+    },
+    {
+      "id": "lateral-reading",
+      "term": {
+        "en": "lateral reading",
+        "es": "lectura lateral"
+      },
+      "def": {
+        "en": "Checking other sources to investigate a source or claim.",
+        "es": "Consultar otras fuentes para investigar una fuente o afirmación."
+      },
+      "pronounce": {
+        "en": "LAT-er-ul REE-ding"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts), 5.3 — Research on the Internet",
+      "author": "Kris Barton and Barbara G. Tucker (textbook contributors)",
+      "publisher": "LibreTexts",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/05:_Researching_Your_Speech_Topic/5.03:_Research_on_the_Internet",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Original instructional synthesis aligned with the identified section; see C1.1 crosswalk. No textbook wording or images reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "original",
+      "title": "Original instructional writing for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Fictional examples; C0 legacy topic inventory used for planning only, not adapted expression."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Version 4.2 (OpenALG Manifold), Chapter 5",
+      "author": "Barbara G. Tucker and Matthew LeHew (editors)",
+      "publisher": "Affordable Learning Georgia / Dalton State College",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0fe02630-d093-446b-bdb5-9ce803c8df64",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter reading page includes section 5.3. Original synthesis; no copied wording or images."
+    }
+  ],
+  "cards": [
+    {
+      "type": "intro",
+      "heading": {
+        "en": "A source is not automatically evidence",
+        "es": "Una fuente no es automáticamente una prueba"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A source provides information. Evidence is information that actually helps support a claim. A source may be trustworthy but irrelevant to your speech. A relevant source may be unreliable. Before using a source, ask whether it is credible for this particular claim and whether it provides enough context to represent the issue fairly."
+        ],
+        "es": [
+          "Una fuente proporciona información. Una prueba es información que realmente ayuda a respaldar una afirmación. Una fuente puede ser confiable pero no pertinente para tu discurso. Una fuente pertinente puede ser poco confiable. Antes de usarla, pregunta si es creíble para esa afirmación y si ofrece suficiente contexto para representar el tema de manera justa."
+        ]
+      },
+      "id": "c01",
+      "image": {
+        "src": "media/learn/u2-credible-sources/u2-credible-sources-c01-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student examines a printed page with another article and books nearby in a library.",
+          "es": "Un estudiante examina una página impresa, con otro artículo y varios libros cerca en una biblioteca."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration: examine a source carefully before deciding whether it is credible.",
+          "es": "Ilustración: examina una fuente con cuidado antes de decidir si es confiable."
+        }
+      }
+    },
+    {
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words to know",
+        "es": "Palabras clave"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "terms": [
+        "credibility",
+        "relevance",
+        "lateral-reading"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "This source is credible because ___."
+          ],
+          "es": [
+            "Esta fuente es confiable porque ___."
+          ]
+        }
+      },
+      "id": "c02"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Investigate the source",
+        "es": "Investiga la fuente"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "**Identify who created the information, what experience they have, when it was published and why it was produced.** Check whether the author provides evidence and links to original information. A professional-looking website is not proof of credibility. A publication date matters differently for historical information than for a claim about current school enrollment."
+        ],
+        "es": [
+          "**Identifica quién creó la información, qué experiencia tiene, cuándo se publicó y con qué propósito.** Comprueba si el autor ofrece pruebas y enlaces a la información original. Un sitio web de aspecto profesional no demuestra credibilidad. La fecha de publicación importa de manera distinta para la información histórica que para una afirmación sobre la matrícula escolar actual."
+        ]
+      },
+      "id": "c03"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Look beyond the page",
+        "es": "Busca más allá de la página"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "**Open another trusted source to investigate the author or organization.** Follow a statistic or quotation to its original context when possible. Compare independent sources rather than websites that simply repeat each other. AI-generated answers can contain invented references, so locate and read the actual source before citing it in your speech."
+        ],
+        "es": [
+          "**Abre otra fuente confiable para investigar al autor o la organización.** Cuando sea posible, busca el contexto original de una estadística o cita. Compara fuentes independientes, no sitios que simplemente se repiten entre sí. Las respuestas generadas por IA pueden contener referencias inventadas; localiza y lee la fuente real antes de citarla en tu discurso."
+        ]
+      },
+      "id": "c04",
+      "image": {
+        "src": {
+          "en": "media/learn/u2-credible-sources/source-verification.en.svg",
+          "es": "media/learn/u2-credible-sources/source-verification.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Source verification: identify, investigate elsewhere, trace evidence, match claim.",
+          "es": "Verificación: identifica, investiga en otras fuentes, rastrea evidencia, relaciona con la afirmación."
+        },
+        "credit": "Original diagram for The Speaking Lab (Claude), draft for review",
+        "license": "original"
+      },
+      "mll": {
+        "frames": {
+          "en": [
+            "I verified this claim by checking ___."
+          ],
+          "es": [
+            "Verifiqué esta afirmación consultando ___."
+          ]
+        }
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ]
+    },
+    {
+      "type": "example",
+      "heading": {
+        "en": "Match source to claim",
+        "es": "Relaciona fuente y afirmación"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "text": {
+            "en": "Fictional claim: the school offers an after-school club. The current school club directory lists it.",
+            "es": "Afirmación ficticia: la escuela ofrece un club después de clases. El directorio actual de clubes lo incluye."
+          },
+          "why": {
+            "en": "The directory directly supports the claim that the club is offered.",
+            "es": "El directorio respalda directamente la afirmación de que se ofrece el club."
+          },
+          "label": {
+            "en": "Relevant evidence",
+            "es": "Evidencia pertinente"
+          }
+        },
+        {
+          "kind": "nonExample",
+          "text": {
+            "en": "The same directory proves the club improves grades.",
+            "es": "El mismo directorio demuestra que el club mejora las calificaciones."
+          },
+          "why": {
+            "en": "The directory does not provide evidence about academic outcomes.",
+            "es": "El directorio no ofrece evidencia sobre resultados académicos."
+          },
+          "label": {
+            "en": "Unsupported claim",
+            "es": "Afirmación sin respaldo"
+          }
+        }
+      ],
+      "id": "c05"
+    },
+    {
+      "type": "check",
+      "heading": {
+        "en": "Try it",
+        "es": "Practica"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "You are researching current school bus routes. Which source is the strongest starting point?",
+          "es": "Estás investigando las rutas actuales de los autobuses escolares. ¿Cuál es la mejor fuente para empezar?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "An anonymous undated screenshot.",
+              "es": "Una captura anónima sin fecha."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "You cannot establish its origin or currency.",
+              "es": "No puedes determinar su origen ni si está actualizada."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "An AI answer without links.",
+              "es": "Una respuesta de IA sin enlaces."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Locate the original source.",
+              "es": "Localiza la fuente original."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "The district’s current transportation schedule.",
+              "es": "El horario actual de transporte del distrito."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "It is a relevant primary source; check for updates.",
+              "es": "Es una fuente primaria pertinente; verifica si hay cambios."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Choose a source with relevant, traceable information for the claim.",
+          "es": "Elige una fuente con información pertinente y verificable para la afirmación."
+        }
+      },
+      "id": "c06",
+      "mll": {
+        "frames": {
+          "en": [
+            "This source is relevant because ___."
+          ],
+          "es": [
+            "Esta fuente es pertinente porque ___."
+          ]
+        }
+      }
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Compare source types",
+        "es": "Compara tipos de fuentes"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A primary source documents an event or original information. A secondary source interprets it. An advocacy source argues for a position and may include useful evidence. Evaluate each against your claim and investigate its methods and purpose before relying on it."
+        ],
+        "es": [
+          "Una fuente primaria documenta un evento o información original. Una fuente secundaria lo interpreta. Una fuente de promoción de una causa defiende una postura y puede incluir evidencia útil. Evalúa cada fuente según tu afirmación e investiga sus métodos y propósito antes de usarla."
+        ]
+      },
+      "path": "col",
+      "id": "c07"
+    },
+    {
+      "type": "takeaways",
+      "heading": {
+        "en": "Key ideas",
+        "es": "Ideas clave"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "points": {
+        "en": [
+          "Check author, purpose, date and evidence.",
+          "Verify claims outside the original page.",
+          "Use evidence that directly supports your claim."
+        ],
+        "es": [
+          "Revisa autor, propósito, fecha y evidencia.",
+          "Verifica las afirmaciones fuera de la página original.",
+          "Usa evidencia que respalde directamente tu afirmación."
+        ]
+      },
+      "id": "c08"
+    },
+    {
+      "id": "c10",
+      "type": "practice",
+      "heading": {
+        "en": "Explain a source choice",
+        "es": "Explica tu elección de fuente"
+      },
+      "sourceIds": [
+        "s2"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Imagine you want to prove that a club is offered at school. Compare a current school club directory with an anonymous social media post. Tell a partner which source you would investigate first and why. Switch roles.",
+        "es": "Imagina que quieres demostrar que la escuela ofrece un club. Compara un directorio escolar actualizado de clubes con una publicación anónima en redes sociales. Dile a un compañero qué fuente investigarías primero y por qué. Cambien de papel."
+      },
+      "frames": {
+        "en": [
+          "I would investigate ___ because ___."
+        ],
+        "es": [
+          "Investigaría ___ porque ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Listen to your partner without interrupting."
+        ],
+        "es": [
+          "Escucha a tu compañero sin interrumpir."
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "heading": {
+        "en": "Apply your learning",
+        "es": "Aplica lo aprendido"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "links": [
+        {
+          "lab": "rlab",
+          "why": {
+            "en": "Practice sorting sources and explaining your reasons.",
+            "es": "Practica cómo clasificar fuentes y explicar tus razones."
+          }
+        },
+        {
+          "route": "#/research/sources",
+          "why": {
+            "en": "Evaluate a new source related to your speech.",
+            "es": "Evalúa una fuente nueva relacionada con tu discurso."
+          }
+        }
+      ],
+      "id": "c09"
+    }
+  ],
+  "apply": [
+    {
+      "lab": "rlab",
+      "why": {
+        "en": "Practice sorting sources and explaining your reasons.",
+        "es": "Practica cómo clasificar fuentes y explicar tus razones."
+      }
+    },
+    {
+      "route": "#/research/sources",
+      "why": {
+        "en": "Evaluate a new source related to your speech.",
+        "es": "Evalúa una fuente nueva relacionada con tu discurso."
+      }
+    }
+  ],
+  "reviewPlan": {
+    "cards": [
+      "c05",
+      "c06",
+      "c08",
+      "c09"
+    ],
+    "intro": {
+      "en": "Review how to match evidence to a claim, then evaluate a new source in Gale for your persuasive speech.",
+      "es": "Repasa cómo relacionar evidencia con una afirmación y después evalúa una fuente nueva en Gale para tu discurso persuasivo."
+    },
+    "minutes": {
+      "hs": 5,
+      "col": 5
+    }
+  },
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 5,
+      "section": "5.3",
+      "title": {
+        "en": "Research on the Internet",
+        "es": "Research on the Internet (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/05:_Researching_Your_Speech_Topic/5.03:_Research_on_the_Internet"
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 5,
+      "title": {
+        "en": "Chapter 5: Research on the Internet (chapter text)",
+        "es": "Capítulo 5: Research on the Internet (texto del capítulo, en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0fe02630-d093-446b-bdb5-9ce803c8df64",
+      "why": {
+        "en": "Find the relevant topic within the chapter.",
+        "es": "Busca el tema correspondiente dentro del capítulo."
+      }
+    }
+  ]
+}

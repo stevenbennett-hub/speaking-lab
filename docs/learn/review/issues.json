@@ -1,0 +1,895 @@
+{
+  "$comment": "Open review issues for the draft concept lessons (L6). Source for the instructor review packet (tests/tools/review-packet.mjs) and OPEN_ISSUES.md. Claude records issues; it never resolves curriculum issues or approves content. Mr. Bennett decides; ChatGPT revises lesson files. status: open | decided | resolved.",
+  "updated": "2026-11-28",
+  "issues": [
+    {
+      "id": "I-01",
+      "lesson": "all",
+      "area": "approval",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "All {{lessons}} lessons, the {{checkDays}} objective-check days ({{checks}} checks) and the {{designs}} visual designs ({{svgs}} files) are drafts. Nothing reaches students or production until each is approved (status \"approved\", English and Spanish reviews \"approved\"). The counts are generated from the repository each time the packet is built."
+    },
+    {
+      "id": "I-02",
+      "lesson": "all",
+      "area": "spanish",
+      "owner": "Mr. Bennett",
+      "status": "decided",
+      "issue": "Spanish terminology. Decided Nov 25: \"profesor\" for the teacher in student-facing instruction, with the shared guide docs/learn/TERMINOLOGY.md. Spanish itself is still unreviewed."
+    },
+    {
+      "id": "I-03",
+      "lesson": "all",
+      "area": "narration",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "{{scripts}} narration scripts ({{scriptsEn}} English, {{scriptsEs}} Spanish) are inventoried; none is reviewed and no voices are chosen. No audio exists. See docs/learn/narration/REVIEW_WORKFLOW.md. (The count is generated from the authoritative inventory each time the packet is built.)"
+    },
+    {
+      "id": "I-04",
+      "lesson": "all",
+      "area": "accessibility",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "The manual VoiceOver test on a district MacBook has not been done. It is a classroom release requirement (docs/learn/review/VOICEOVER_CHECKLIST.md)."
+    },
+    {
+      "id": "I-05",
+      "lesson": "all",
+      "area": "narration",
+      "owner": "ChatGPT",
+      "status": "resolved",
+      "issue": "The narration inventory delivered with C1.2 (and ChatGPT's C2.2 snapshot, made with the same tool) had 50 wrong rows: the tool also read the placeholder example lessons, replacing the real Understanding Persuasion scripts with placeholder text and adding a schema example. The tool is fixed and the repository inventory regenerated (240 rows). ChatGPT should use docs/learn/narration/narration-inventory.csv, not its snapshot, for any script or voice work. Resolved (L6.1): the repository inventory is authoritative; earlier snapshots are retired."
+    },
+    {
+      "id": "I-06",
+      "lesson": "all",
+      "area": "textbook",
+      "owner": "Mr. Bennett / ChatGPT",
+      "status": "open",
+      "issue": "College optional readings link Manifold 4.2 chapter text because Manifold section numbers are not verified. Reading-check and practice-test section references still use LibreTexts numbering for both pathways (decision pending since L3.1)."
+    },
+    {
+      "id": "I-07",
+      "lesson": "all",
+      "area": "visuals",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Image credits are English only (the schema's credit is one string), so Spanish readers see the credit line in English. Low priority."
+    },
+    {
+      "id": "I-08",
+      "lesson": "all",
+      "area": "timing",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "No agenda item has an activity type yet. Set types in the Lesson Manager (lesson editor) where they help students know what to expect; leave the rest unspecified."
+    },
+    {
+      "id": "I-09",
+      "lesson": "u1-respectful-audience",
+      "area": "objectives",
+      "owner": "Mr. Bennett",
+      "status": "resolved",
+      "issue": "w01d1's objectives now describe the orientation (applied, I-21), so C2.1 aligns with the day."
+    },
+    {
+      "id": "I-10",
+      "lesson": "u1-respectful-audience",
+      "area": "timing",
+      "owner": "Mr. Bennett",
+      "status": "decided",
+      "issue": "The w01d1 placement also appears on the course's first \"Getting started\" class (week 0 uses w01d1's lesson; fall: Aug 13) as well as the w01d1 meeting (the student resumes the same record). Confirm which first-week class should teach it. Built (L6.1), for Mr. Bennett to check: a placement met again in a later class shows as an optional review for students who finished it, with no second checklist task; unfinished students continue where they left off."
+    },
+    {
+      "id": "I-11",
+      "lesson": "u1-respectful-audience",
+      "area": "textbook",
+      "owner": "ChatGPT",
+      "status": "open",
+      "issue": "No textbook alignment or optional reading (alignment.textbook is empty). Consider whether a verified listening section should be linked."
+    },
+    {
+      "id": "I-12",
+      "lesson": "u1-transactional-communication",
+      "area": "timing",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Unit 1 timing (measured, weeks 0–2, all four combinations): see docs/learn/review/FIRST_WEEK_TIMING.md. Known estimates reach 35 / 41 of 90 on spring's first class and fall even Aug 18, and 27–28 / 31–33 on most other Unit 1 classes. Nothing is flagged; no pacing changed."
+    },
+    {
+      "id": "I-13",
+      "lesson": "u1-transactional-communication",
+      "area": "visuals",
+      "owner": "Mr. Bennett",
+      "status": "decided",
+      "issue": "Diagram revised (authorized): each arrow is labelled \"Message + feedback\" with its direction, and \"(both directions at once)\" sits under Channel, in English and Spanish. Still draft: check it on screen, in dark mode and in print."
+    },
+    {
+      "id": "I-14",
+      "lesson": "u1-transactional-communication",
+      "area": "spanish",
+      "owner": "Mr. Bennett",
+      "status": "resolved",
+      "issue": "Cognate markers added (authorized): message/mensaje (Transactional Communication), semantic/semántico and physical/físico (Communication Barriers)."
+    },
+    {
+      "id": "I-15",
+      "lesson": "u1-communication-barriers",
+      "area": "objectives",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Where w01d3 shares a meeting with w01d1 and w01d2 (most groups), its objective check (\"What is the purpose of today's drawing activity?\") is asked at the start of a class that also covers orientation and the model. Confirm the order of checks reads naturally."
+    },
+    {
+      "id": "I-16",
+      "lesson": "u6-understanding-persuasion",
+      "area": "timing",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "w13d1: two concepts total 21 / 26 minutes (including 4 minutes of optional practice); with the check and journal, 32 / 37 known of 90. Kept provisionally as estimates (Nov 25)."
+    },
+    {
+      "id": "I-17",
+      "lesson": "u6-understanding-persuasion",
+      "area": "accuracy",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Card c04 (persuasive goals) was revised in C1.2 so each example names reinforce, change or action. Confirm the examples now match the goals and the diagram."
+    },
+    {
+      "id": "I-18",
+      "lesson": "all",
+      "area": "checks",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Objective checks are single questions with one clearly wrong distractor in several cases (\"Only how to memorize a speech\", \"To finish without communicating\"). Fine for a two-minute warm-up; ask ChatGPT for more plausible distractors if more challenge is wanted.",
+      "note": "C3 review: the Unit 1 (w01d4–w02d2) and Unit 2 checks have been rewritten with day-specific questions; the earlier checks named here (w01d2, w01d3, w03d4, w13d1, w13d4) are unchanged and still open."
+    },
+    {
+      "id": "I-19",
+      "lesson": "u1-communication-barriers",
+      "area": "policy",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Card c03 adds \"Watching unrelated media on a school computer divides attention.\" This matches the classroom technology policy; confirm the wording for students."
+    },
+    {
+      "id": "I-20",
+      "lesson": "all",
+      "area": "spanish",
+      "owner": "ChatGPT",
+      "status": "resolved",
+      "issue": "Terminology corrections applied by hand with Mr. Bennett's authorization (T-1 to T-4, T-6, T-7). T-5 (\"Quien habla\" in a Transactional Communication sentence) reviewed and kept: it is natural and inclusive in a sentence. Partner-work \"compañero\" kept. Each lesson's change log records the edits."
+    },
+    {
+      "id": "I-21",
+      "lesson": "u1-respectful-audience",
+      "area": "objectives",
+      "owner": "Mr. Bennett",
+      "status": "resolved",
+      "issue": "Applied with Mr. Bennett's authorization: the w01d1 orientation objectives (English and Spanish) and both success criteria are in lessons.json (review draft). Objective revision c8946979 → b0845800; no objective check affected."
+    },
+    {
+      "id": "I-22",
+      "lesson": "u1-speech-anxiety",
+      "area": "clarity",
+      "owner": "ChatGPT",
+      "status": "resolved",
+      "issue": "Card c04 (English) has a typo: \"talk privately with your teacherto plan support\" (missing space).",
+      "note": "Corrected with Mr. Bennett's authorization (C3, Nov 25, 2026): \"teacher to\"; u1-speech-anxiety 0.1.2."
+    },
+    {
+      "id": "I-23",
+      "lesson": "all",
+      "area": "checks",
+      "owner": "ChatGPT",
+      "status": "resolved",
+      "issue": "The four new objective checks (w01d4, w01d5, w02d1, w02d2) share one prompt, \"What is your learning goal today?\", and the correct answer is always option A. Where two of these days share a class (w01d4 + w01d5 for fall even and spring; w02d1 + w02d2 for every group), the site's rule never to ask the same question twice shows only the first day's check. Vary the prompts (name the day's topic) and the answer positions.",
+      "note": "C3: the four checks were rewritten from Mr. Bennett's question directions (distinct prompts; correct answers B, C, A, B), still draft for his review. The site now treats a shared stem with different answer choices as a different question, so each planned day keeps its check in a shared class."
+    },
+    {
+      "id": "I-24",
+      "lesson": "u1-speech-anxiety",
+      "area": "spanish",
+      "owner": "ChatGPT",
+      "status": "resolved",
+      "issue": "T-7 applied: \"compañeros de clase\" in Speech Anxiety c03."
+    },
+    {
+      "id": "I-25",
+      "lesson": "u1-delivery-fundamentals",
+      "area": "accuracy",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Card c04 says to look toward listeners \"when comfortable and appropriate\" and that eye contact varies across cultures and individuals. Confirm this matches how the speech rubrics score eye contact and how accommodations are handled.",
+      "note": "C3 check: the rubrics' \"Eye Contact & Gestures\" row scores \"Good eye contact; looks at the card at times\" (and \"little eye contact\" lower), while the rubric page's fair-scoring note says cultural differences in eye contact are never penalized and connection can look different. The lesson matches the fair-scoring note; the row wording itself names eye contact. No rubric was changed. The rewritten w01d5 check names eye contact (the day's objective) and adds that an approved accommodation's plan comes first. The Unit 2 lessons do not mention eye contact."
+    },
+    {
+      "id": "I-26",
+      "lesson": "u1-ethical-communication",
+      "area": "policy",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Card c05 states the class AI default (grammar and spelling feedback on your own written work) and asks students to disclose permitted AI use, matching data/ai-permissions.json. The Academic Integrity gate stays authoritative; confirm no new grading policy is implied.",
+      "note": "C3 check: Unit 2 (Reading Research, c-card on notes) repeats the same default (grammar and spelling feedback on your own writing unless explicitly permitted otherwise) and says AI output is not a verified research source. Disclosure is stated in the Unit 1 ethics lesson and the AI permission levels; Unit 2 does not restate it. The rewritten w02d1 check names the default and disclosure."
+    },
+    {
+      "id": "I-27",
+      "lesson": "all",
+      "area": "timing",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Replace or add: each Unit 1 concept lesson covers the same idea as a pacing item (for example Speech Anxiety and \"Section 1.2: why nerves are normal\"; Ethics and \"Ethics, plagiarism, citing sources out loud, and the AI policy\"). Decide for each whether its cards replace that explanation (no extra class time) or add to it. The pairing is in FIRST_WEEK_TIMING.md; nothing is changed automatically."
+    },
+    {
+      "id": "I-28",
+      "lesson": "all",
+      "area": "checks",
+      "owner": "ChatGPT",
+      "status": "resolved",
+      "issue": "The ten Unit 2 objective checks (w03d1–w05d3) repeat the issue fixed in Unit 1: one stem for every day (\"Which outcome matches today’s learning objective?\"); the correct answer rotates a, b, c, a, b, c… (predictable); distractors are other days' tasks (easy to rule out without understanding today's objective); every wrong answer has the same feedback (\"That is a different classroom task…\") and the explanation repeats the right answer. w04d1's correct option adds \"summarize\" and leaves out the Cite tool named in the objective. They are integrated unchanged (draft). Both checks still appear when two days share a class (C3 refinement), but two identical stems in a row read repetitively. Suggested: a day-specific question, varied positions, distractors that are plausible misreadings of the objective, feedback that teaches.",
+      "note": "C3 review (Nov 25, 2026): rewritten by Claude from Mr. Bennett's ten question directions, with Spanish, plausible distractors and feedback for each choice; correct answers c, a, b, b, a, c, a, c, b, a. Still draft for his review."
+    },
+    {
+      "id": "I-29",
+      "lesson": "all",
+      "area": "timing",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Units 2–4 replace or add (as I-27 for Unit 1): each Unit 2 lesson overlaps a pacing item (UNIT2_TIMING.md). Three concept lessons share one class for most groups (w03d1–w03d3; w04d1–w04d3; w05d1–w05d3): 23–27 HS / 30–35 college concept minutes. On Tue Sep 15 (fall even) and Tue Feb 2 (spring even) the college known estimate is 47 of 90, above the advisory line (45). Nothing was shortened or moved.",
+      "note": "Units 3 and 4 (C4/C5): highest 36 HS / 43 college of 90, below the advisory line; table in SCHEDULING_REVIEW.md."
+    },
+    {
+      "id": "I-30",
+      "lesson": "all",
+      "area": "timing",
+      "owner": "Mr. Bennett",
+      "status": "resolved",
+      "issue": "Observation, existing schedule (not changed by C3): for fall odd, the schedule engine places w04d1–w04d3 in one class (Thu Sep 10) and has no class for w04d4 and w04d5 (both research work days; w04d5 includes the teacher source or annotated-bibliography check). Every other group keeps both research days and the outline work day. No Unit 2 concept lesson is placed on a work day.",
+      "note": "Superseded by I-34, which covers every folded day (Units 2–4 and week 12) with options; docs/learn/review/SCHEDULING_REVIEW.md."
+    },
+    {
+      "id": "I-31",
+      "lesson": "all",
+      "area": "clarity",
+      "owner": "ChatGPT",
+      "status": "resolved",
+      "issue": "English text says \"professor\" for the teacher (\"Ask your professor if the school access page is unavailable\"; \"unless the professor gives explicit permission\"). The English term is \"teacher\" (Spanish \"profesor\" is correct). Spanish in the ten lessons follows the terminology guide (0 places reported).",
+      "note": "Corrected with Mr. Bennett's authorization (C3 review): \"teacher\" in both lessons (0.1.1 each); Spanish \"profesor\" unchanged."
+    },
+    {
+      "id": "I-32",
+      "lesson": "all",
+      "area": "visuals",
+      "owner": "ChatGPT",
+      "status": "resolved",
+      "issue": "Unit 2 visuals (21 designs, integrated unchanged; hashes verified): readable at the lesson size and in the new Enlarge view, in both languages and both themes. For review: the same three icons (person, speech bubble, document) stand for different ideas across many diagrams (e.g. Correct, Meaning, Respond, Verify all use the document icon); speech-outlines concept-1 is titled \"Thesis\" but its top box says \"Central idea\", and \"A. Evidence • B. Explanation\" breaks mid-label; secondary labels are 19–23 px in a 900 px drawing (about 14–17 px on a MacBook card).",
+      "note": "Outline diagrams corrected with Mr. Bennett's authorization (C3 review, u2-speech-outlines 0.1.1): \"From thesis to main points\", the top box reads \"Thesis\" with \"your central idea in one sentence\"; A. Evidence and B. Explanation on separate lines; sub-labels 23 → 25 px; concept-2 cue-card labels 21 → 24 px and meaningful line breaks; hashes regenerated. Icon consistency across units continues in I-36."
+    },
+    {
+      "id": "I-33",
+      "lesson": "all",
+      "area": "checks",
+      "owner": "Mr. Bennett",
+      "status": "decided",
+      "issue": "Days with a college objective (w01d4, w02d2, w04d1) have only checks written for the high school objective, so the college pathway shows no objective check on those days (existing rule: college uses a college-aligned check). Decide whether ChatGPT should add college checks.",
+      "note": "Proposed college checks (draft): w01d4, w02d2 and w04d1 (revised in the C4/C5 review: w01d4 keeps the textbook explanation and the artifact, called \"objeto significativo\" in student-facing Spanish; w02d2 names completing the key-word outline and rehearsing extemporaneously; w04d1 keeps the Peer-Reviewed filter, main claim and Cite tool) and w10d1 (new: the full timed rehearsal with props and submitting the preparation outline). Approve or revise. C8: Mr. Bennett authorized keeping the four college-specific checks (w01d4, w02d2, w04d1, w10d1), still draft for review."
+    },
+    {
+      "id": "I-34",
+      "lesson": "all",
+      "area": "timing",
+      "owner": "Mr. Bennett",
+      "status": "decided",
+      "issue": "Folded days (docs/learn/review/SCHEDULING_REVIEW.md). Three draft placements fall on planned days the planner folds for one group: u3-challenges-legacy (w06d4) and u3-true-stories (w06d5) for spring odd, and u4-demo-rehearsal (w10d1) for fall odd high school. Also folded, with no concept lesson: the fall-odd research work days w04d4–w04d5 (with the teacher source check), w10d5 (fall odd HS), the college fall-odd speech days w10d4–w10d5, and spring-even w12d4–w12d5. Options: a teacher-assigned review on the nearest suitable class (Feb 17; Oct 15), or a small, authorized \"short-week review\" fallback per group; for the research days, use the lighter week-5 classes (Sep 16–17). Pacing is unchanged; the test lists the three folds exactly.",
+      "note": "C6/C7: the fourteen Unit 5–6 placements are taught in every group. Proposal for authorization: docs/learn/review/SCHEDULING_PROTECTION_PROPOSAL.md (three kinds of planned work, optional fallbacks Feb 17 and Oct 15, research recovery Sep 16–17, makeup speech time, a read-only Schedule Health report). C8 (authorized and built): optional fallbacks (ifFolded on the placement: spring odd w06d4/w06d5 → Wed Feb 17; fall odd HS w10d1 → Thu Oct 15), never a required task, check or block; recovery for fall odd w04d4/w04d5 on Wed Sep 16 (lessons.json kind essential + ifFolded, shown as \"Also today (short week)\"); the read-only Schedule Health report. No pacing, requirement or due date changed. Fall 2026 dates have passed; the key-based settings apply whenever the same folds recur."
+    },
+    {
+      "id": "I-35",
+      "lesson": "all",
+      "area": "checks",
+      "owner": "ChatGPT",
+      "status": "resolved",
+      "issue": "Units 3 and 4 objective checks (w06d1–w10d1), integrated unchanged: each has its own question (good), but the correct answers rotate b, c, a, b, c, a…; every wrong answer has the same feedback (\"That is a different task. Review today’s objective before you continue.\"); each explanation repeats the right answer; several distractors are implausible (\"Change the speech into a campaign\", \"Evaluating the speaker’s clothing\", \"Submit an unrelated written essay\"). w10d1 has a college objective (preparation outline due) but no college check. Suggested: the same revision as Unit 2 (varied positions, plausible misreadings of the objective, feedback for each choice, an explanation that teaches).",
+      "note": "C4/C5 review: all thirteen rewritten by Claude to the Unit 2 standard, as Mr. Bennett directed (correct answers a, c, c, b, a, b, c, b, a, c, a, b, a; feedback for each choice; explanations that teach; Spanish); a college check for w10d1 was added (I-33). Still draft."
+    },
+    {
+      "id": "I-36",
+      "lesson": "all",
+      "area": "visuals",
+      "owner": "ChatGPT",
+      "status": "resolved",
+      "issue": "Units 3 and 4 visuals (26 designs, 52 files; hashes verified; integrated unchanged): large, readable and enlargeable in both languages and themes, and they print. For a revision, without a redesign: (1) icons: the same person, speech-bubble and document icons stand for different ideas (e.g. Orient/Explain/Connect, Opening/Body/Closing, First/Then/Check, Safe ✓ vs Find ✓, Check uses a magnifier); (2) line breaks in the middle of a phrase, e.g. \"Source supports the action; cite / it.\", \"Long sentences compete with / speech.\", \"Roots • learning • turning / point.\", \"One clear image and key / phrase.\", \"Prepared steps plus room to / respond.\", \"Más difícil adaptarse a un / cambio.\"; (3) 16–17 px labels inside the miniature slides and cards of u3-informative-foundations, u3-presentation-aids, u3-roots-achievements and u4-delivery-methods (about 13–14 px on a MacBook card; readable with Enlarge).",
+      "note": "C4/C5 review (tests/tools/visual-refine.py, one time, as Mr. Bennett directed): interchangeable icons removed from the six numbered step diagrams (numbers keep the order; text centered); Find/Check symbols corrected; Manageable shows a clock; 106 labels re-wrapped between phrases; 116 descriptions raised from 22–23 to 24 px where they fit; 16 mini-slide labels raised from 16–17 to 18–20 px; 76 of 108 files changed; structure, colors and connectors unchanged; hashes regenerated."
+    },
+    {
+      "id": "I-37",
+      "lesson": "all",
+      "area": "spanish",
+      "owner": "Mr. Bennett",
+      "status": "resolved",
+      "issue": "Speaking outline in Spanish: lessons.json and Unit 1 say \"esquema para hablar\"; the Unit 2 outline lesson says \"esquema de exposición\" (5 places) and \"esquema para hablar\" (1). The rewritten w05d2 check uses \"esquema para hablar\" to match the daily objectives. Choose one for the terminology guide; ChatGPT then aligns the lesson. Also (learn-terms report, Units 3–4): \"audiencia\" (3) and \"compañero(s)\" (2) appear in lesson objectives copied word for word from the daily objectives in lessons.json (w06d2, w06d5, w09d5, w07d3), so those change in the Lesson Manager first; \"comentarios\" (2) in u3-rehearse-revise c04 and c08 means rehearsal feedback (\"retroalimentación\").",
+      "note": "ChatGPT recommends \"esquema de exposición\", \"esquema de preparación\" and \"público\". Consolidated proposal listing every affected entry (12 speaking-outline and 19 audience places, including 17 daily-objective entries in lessons.json): docs/learn/review/TERMINOLOGY_PROPOSAL.md. Nothing changed; revision hashes would not change (they use the English objectives). C8 (authorized): all 31 places in TERMINOLOGY_PROPOSAL.md changed by hand (\"esquema de exposición\" 12, \"público\" 19, with gender agreement), plus journal 12; dependent lesson objectives re-synchronized (version bumps); objective-check revisions unchanged (English); narration inventory regenerated. \"Audiencia\" remains in journals.json, achievements.json, units.json and the classic page for the next Spanish review (learn-terms.mjs lists them)."
+    },
+    {
+      "id": "I-38",
+      "lesson": "all",
+      "area": "checks",
+      "owner": "ChatGPT",
+      "status": "resolved",
+      "issue": "Units 5–6 objective checks (C6/C7, 25 checks, integrated unchanged) meet most of the standard: distinct questions, feedback for each choice, no rotating answer order, college checks on every day with a college objective. One pattern remains: each explanation repeats the correct answer's feedback word for word, so a student who answers correctly reads the same sentence twice. Suggested: an explanation that says why the objective matters.",
+      "note": "C8 (directed by Mr. Bennett): all 25 Units 5–6 explanations rewritten to state a transferable communication principle instead of repeating the correct feedback (EN + ES, draft); tested."
+    },
+    {
+      "id": "I-39",
+      "lesson": "all",
+      "area": "timing",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Heaviest classes after Units 5–6: when w13d1, w13d2 and w13d3 share a class (fall even Tue Nov 10; spring odd Mon Apr 5) the known estimate is 49 HS / 58 college of 90 (the two C1.2 lessons on w13d1 plus Debatable Question and Claim and Arguments), above the advisory line for both pathways; 41 / 48 where w13d1–w13d2 share a class. Replace or add (I-29) decides it. SCHEDULING_REVIEW.md.",
+      "note": "C8 investigation: docs/learn/review/W13_TIMING.md (where the time goes, four options). Recommended: let the concept lessons replace the equivalent explanation and use their practice cards as the day's partner work (no data change); if still crowded, open Understanding Persuasion on w12d5. The Schedule Health report flags the class."
+    },
+    {
+      "id": "I-40",
+      "lesson": "all",
+      "area": "visuals",
+      "owner": "ChatGPT",
+      "status": "resolved",
+      "issue": "Units 5–6 visuals (28 designs; refined for line breaks only; hashes regenerated): readable (labels 27–39 px in 1200 px drawings, about 17 px or more on a MacBook card) and enlargeable. For a revision: three different diagrams share the title \"Compare storytelling choices\" (u5-stories-attention concept-2, u5-vivid-details concept-1 and concept-2); many step boxes hold only a label, leaving large empty areas; the SVG files carry no lang attribute or description (the alt text in the lesson file is what screen readers hear, so this is minor).",
+      "note": "C8 (directed by Mr. Bennett): distinct titles in EN and ES (\"Events or a story with meaning\", \"Tell or show: details listeners can picture\", \"A detail that opens and closes the story\"); every Units 5–6 SVG now has lang, a titled <title> and a <desc> equal to the card's alt text (tests/tools/svg-metadata.py, idempotent); doubled final periods in alt text fixed; hashes regenerated. Large empty step boxes are left for the C9 visual phase (I-44)."
+    },
+    {
+      "id": "I-41",
+      "lesson": "all",
+      "area": "accuracy",
+      "owner": "Mr. Bennett",
+      "status": "resolved",
+      "issue": "College narrative speech length: units.json (assignment) says 3–5 minutes for college; lessons.json w11d5 college objective says 4–6. The C6 rehearsal content tells students to confirm the applicable time. Nothing was changed; decide which is right.",
+      "note": "C8 (authorized): college narrative speech 4–6 minutes in units.json, the w11d5 objective (already), u5-narrative-rehearsal c04 (0.1.1, EN + ES), the classic page's college reading check and the Story Builder label (pathway-aware). High school stays 3–5."
+    },
+    {
+      "id": "I-42",
+      "lesson": "all",
+      "area": "timing",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Presentation time lost to folding: fall odd has one demonstration speech class (Oct 19) instead of two (high school loses w10d5; college loses w10d4 and w10d5), and spring even has one narrative speech class (Mar 30) instead of two (w12d4, w12d5). Options in SCHEDULING_PROTECTION_PROPOSAL.md (makeups at the start of Oct 26 and Apr 6, or a calendar change).",
+      "note": "C8: the Schedule Health report shows the lost speech time per group and recommends makeup speeches at the start of the next class (fall odd Mon Oct 26; spring even Tue Apr 6) or a calendar change, with a capacity estimate from the planning settings. Nothing is changed automatically; Mr. Bennett decides."
+    },
+    {
+      "id": "I-43",
+      "lesson": "all",
+      "area": "visuals",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "C8 Extended Learning visuals (27 files as delivered, hashes verified): the five scene illustrations (kind illustration) have no Enlarge button (the renderer enlarges only diagram and comparison, as designed); the six annotated model speeches are text-rich and become small on a normal card (Enlarge and the card's own text are the accessible equivalent). Optional later renderer refinements, only with authorization: an Enlarge button for illustrations and a labelled optional transcript for model speeches. Not changed in C8."
+    },
+    {
+      "id": "I-44",
+      "lesson": "all",
+      "area": "visuals",
+      "owner": "ChatGPT",
+      "status": "open",
+      "issue": "C9 (separate visual and multimedia phase): many Units 3–6 step diagrams hold only a short label in a large box; consider richer contextual illustrations, annotated model speeches and authentic comparisons (the C8 direction) where they teach more. No wholesale redesign in C8.",
+      "note": "C9 (first package): 21 generated scenes placed (docs/learn/C9_INTEGRATION_REVIEW.md, VISUAL_COVERAGE.md); diagrams kept. More artwork to come."
+    },
+    {
+      "id": "I-45",
+      "lesson": "all",
+      "area": "textbook",
+      "owner": "ChatGPT",
+      "status": "open",
+      "issue": "C8 Extended Learning sources: chapter-level alignment to Exploring Public Speaking 4e Ch. 15 (and its Manifold equivalent for college) is from the registry; section-level alignment and live links were not independently verified (C8 SOURCE_REVIEW.md). Spanish needs a human review before approval."
+    },
+    {
+      "id": "I-46",
+      "lesson": "all",
+      "area": "visuals",
+      "owner": "ChatGPT",
+      "status": "resolved",
+      "issue": "C9 Unit 1 infographics held (not in site/): English text baked in; the communication-process image shows turn-taking rather than the transactional model; keyword-rehearsal and strong-delivery callouts need accommodation-aware eye-contact and posture wording; the speech-anxiety image overgeneralizes symptom reassurance; the noise image shows phones in class. Each needs correction and a Spanish version (or text moved into localized HTML).",
+      "note": "C9.1 (Nov 26, 2026): resolved by ChatGPT's corrected English and Spanish SVGs, reviewed and placed by Claude as Mr. Bennett directed: keyword rehearsal (c03), speech anxiety (c03), strong delivery (c04), noise (u1-communication-barriers c03) and the feedback example (u1-transactional-communication c05), each with a short alt, a folded full text version and a caption. The corrected transactional design is held (Mr. Bennett, Nov 26: it repeats the accurate c04 diagram). The eight originals stay out of site/. Remaining points are I-50 and I-51; Spanish and VoiceOver review stay open under I-01."
+    },
+    {
+      "id": "I-47",
+      "lesson": "all",
+      "area": "visuals",
+      "owner": "ChatGPT",
+      "status": "open",
+      "issue": "C9 coverage toward about ten new pictures per unit: Unit 1 has 3, Unit 2 has 9 small crops (551 × 270, not hero resolution), Unit 3 has none, Units 4–6 have 3 each; the same few generated faces recur across units. Recommendations per unit (illustrations and video demonstrations) are in docs/learn/visuals/VISUAL_COVERAGE.md.",
+      "note": "C9.1 (Nov 26, 2026): Unit 1 now has 8 new pictures (3 scenes + 5 infographics) and Unit 3 has 7 draft editorial illustrations (vector style, chosen by Mr. Bennett for review in context; three alternates held; the photographic refresh remains open). Units 4–6 still have 3 each; Unit 2's nine are small crops."
+    },
+    {
+      "id": "I-48",
+      "lesson": "all",
+      "area": "narration",
+      "owner": "Mr. Bennett",
+      "status": "decided",
+      "issue": "C10.2 narration pilot not yet recorded: the approved comparison (5,000-credit cap) could not run in Claude's session (the first paid request was refused by the session's permission controls; 0 credits spent). The connector also priced Flash v2.5 at 1 credit per character, not the published 0.5. Recommended: run it with the local toolkit (probe first, then the two batches) and review on the private comparison page. Steps in docs/learn/narration/C10_2_NARRATION_PILOT.md.",
+      "note": "Mr. Bennett, Nov 26, 2026: the model comparison is cancelled. Narrators approved: Adam (s3TPKV1kjDlVtZbl4Ksh, English) and Marto (ojGau167OE7nUATM1xDa, Spanish), Multilingual v2. Bulk generation needs separate authorization. Plan: docs/learn/narration/C10_3_PRODUCTION_PLAN.md."
+    },
+    {
+      "id": "I-49",
+      "lesson": "all",
+      "area": "narration",
+      "owner": "Mr. Bennett",
+      "status": "resolved",
+      "issue": "Narration wording decisions: (1) the Spanish intro card reads \"Meta de hoy\" (narration word list) while the lesson shows \"Meta de aprendizaje\" and the terminology guide prefers \"objetivo\"; (2) sentence-frame blanks (___) are read as \"blank\" / \"espacio\" (C10.2); confirm the Spanish word before recording daily items. RESOLVED Nov 26 (C10.4, Mr. Bennett): \"Today's goal\" = \"Meta de hoy\" (the intro card now shows it, matching the narration); \"Learning objective(s)\" = \"Objetivo(s) de aprendizaje\"; blanks are read as \"espacio en blanco\"; \"Speaking Lab\" stays the platform's proper name. Recorded in TERMINOLOGY.md."
+    },
+    {
+      "id": "I-50",
+      "lesson": "all",
+      "area": "visuals",
+      "owner": "ChatGPT",
+      "status": "resolved",
+      "issue": "C9.1 layout defects in u1-communication-barriers and u1-transactional-communication (both languages): on the noise infographic (c91-05) the third line of box 4 runs into the box's bottom border; on the feedback example (c91-06) the table legs extend below the picture panel into the footer bar. Minor: several footers sit high in their bar (02, 04, 05, 06). Claude did not redraw them (ChatGPT's files are used as delivered). RESOLVED Nov 26 (C10.5): ChatGPT's corrected SVGs (box 4 overflow, table legs, larger text, centered footers) applied byte for byte after baseline-hash checks; recorded in docs/learn/visuals/c105-svg-replacements.json."
+    },
+    {
+      "id": "I-51",
+      "lesson": "all",
+      "area": "visuals",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "C9.1 review points: (1) the speech-anxiety and strong-delivery infographics embed the same C9 photo that already opens those lessons (c01), so students see each photo twice; (2) the noise infographic says phones are \"turned in at school entry\" where the policy says \"surrendered at the security screening\", and its earbud line names speeches but not discussions; (3) on a normal card the infographics' body text is about 9–10 px (Enlarge and the text version help; larger type would be better); (4) the Unit 3 illustrations reuse the same three seated classmates and three standing figures across scenes; (5) the image credits are English-only in the Spanish view (as for all C9 images). UPDATE Nov 26 (C10.5): point 1 resolved (option A: new photo panels in both infographics, both languages); point 2 resolved by ChatGPT's corrected noise graphic (\"surrender phones during security screening\"; earbuds away during speeches and discussions); point 3 partly addressed (larger text where space permits). Points 4 and 5 remain open; the C10.5 scenes also reuse a recurring fictional cohort by design."
+    },
+    {
+      "id": "I-52",
+      "lesson": "all",
+      "area": "terminology",
+      "owner": "Mr. Bennett",
+      "status": "resolved",
+      "issue": "The Spanish preview banner (existing UI text, teacher/preview only) says \"Vista previa del maestro\" while TERMINOLOGY.md prefers \"profesor\". Not changed by Claude; confirm the wording (students never see this banner). RESOLVED Nov 26 (C10.5, Mr. Bennett): \"Vista previa del profesor\" (all four instances in js/learn.js). Other \"maestro\" interface strings are unchanged (TERMINOLOGY.md)."
+    },
+    {
+      "id": "I-53",
+      "lesson": "u1-speech-anxiety",
+      "area": "narration",
+      "owner": "Mr. Bennett",
+      "status": "resolved",
+      "issue": "C10.4 calibration recorded (12 clips, reconciled with the account; Adam/Marto, Multilingual v2, en-2026-11-26 / es-2026-11-26). Listen and approve or adjust the settings before the remaining Unit 1 batch is generated. Nothing further is generated until then. RESOLVED Nov 26 (C10.5): Mr. Bennett approved the settings; the remaining 394 clips were recorded within the 72,500 authorization. See I-54 for the listening review."
+    },
+    {
+      "id": "I-54",
+      "lesson": "all",
+      "area": "narration",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "C10.5: all 406 Unit 1 recordings exist (Adam/Marto) and are marked reviewed:false, so they play only on a local copy. Listen in the review kit (Open Speaking Lab.command) and approve or list clips to re-record. Approval is recorded per clip in data/narration.json (reviewed:true) together with the MP3s; until then no recording is committed or published. VoiceOver pass and human Spanish approval remain release gates."
+    },
+    {
+      "id": "I-55",
+      "lesson": "all",
+      "area": "terminology",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Spanish review notes from the C10.5 narration script review (recorded as written; not changed by Claude): (1) j04 prompt says \"con la audiencia\" while the lessons use \"público\" (the journal vocabulary lists \"audiencia\"); (2) u1-transactional-communication c01: \"Mientras hablas, levanta una ceja o hace una pregunta\" has no explicit subject (the English says \"they\"); a listener may hear it as the speaker raising an eyebrow. Re-recording either line costs about 520 credits or less."
+    },
+    {
+      "id": "I-56",
+      "lesson": "all",
+      "area": "visuals",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "C10.6: review the eleven Unit 2 opening photographs in the review kit (Review Hub, \"Unit 2 and Unit 3 artwork preview\"). Nine replace C9 small crops (archived in docs/learn/visuals/archive/); two are new (APA references, thesis and organization). Four package ids were matched to the repository's lessons: Heritage Month topic selection = u2-topic-and-purpose, database research = u2-gale-search-strategies, active reading = u2-reading-research-notes, speaking outline = u2-speech-outlines. The package marked heritage-month and speaking-outline as additions and supporting-evidence as an addition, but those lessons already had a C9 crop, so they are replacements. Alt text and captions are ChatGPT's, unchanged. Unit 2 narration is not recorded (needs its own authorization)."
+    },
+    {
+      "id": "I-57",
+      "lesson": "all",
+      "area": "visuals",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "C10.7 (Unit 3 cinematic artwork): (1) review the nine placed images in the review kit (Review Hub, \"Unit 2 and Unit 3 artwork preview\"): seven openings replace the C9.1 editorial illustrations (archived), plus roots-and-achievements c08 (college pathway only) and openings-and-closings c09. (2) HELD, needs your explicit decision: openings-and-closings c07 \"connecting main points\" contains a generated civil-rights-style timeline (portraits, a march, a monument) that could be mistaken for evidence; it is not placed and not in site/. Options: approve with its visible disclaimer caption, or substitute a verified timeline. (3) Roots-and-achievements c08 shows generated 'archival' photos, including a recognizable real landmark (the U.S. Capitol) and a generated portrait; its caption says they are not historical evidence. Human Spanish and accessibility review of the captions is still required. (C10.7R, Nov 27) ChatGPT's consolidated Unit 3 correction is integrated as drafts: new openings for informative foundations c01 (a Black student speaking) and presentation aids c01 (a Black student presenting with a globe; captioned as not a geographic source); the C10.7 files are archived. A partner-rehearsal photograph (a Black student and a Latina student) is added to openings-and-closings c07, the card whose generated timeline is still held: if you later approve the timeline, it would need its own replace specification. HELD, needs your explicit approval: the true-stories c01 alternative (decorative English background signs; the same braided student proposed as the recurring character Imani). The current C10.7 true-stories opening stays until you decide. Spanish captions use \"pareja de trabajo\" (c07); the terminology list prefers \"compañero de clase\", for your Spanish review."
+    },
+    {
+      "id": "I-58",
+      "lesson": "all",
+      "area": "visuals",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "C10.8 (Unit 4 demonstration speaking): (1) review the five placed photographs in the review kit (delivery methods c01, props and speaking c01 and c07, concrete directions c07, demo rehearsal c01). (2) HELD, needs your explicit approval: the two 816 × 459 montage crops for plan-process c07 (materials) and step-visuals c07 (hands close-up); they are not in site/ and are never upscaled. (3) Representation requirement (Mr. Bennett, Nov 27): Hispanic/Latino students appear prominently and in active roles throughout the set (speaking, demonstrating, giving directions, taking notes). African American students are not yet represented in active instructional roles: in the five placed photographs, students who appear to be Black are seen only from behind as listeners, and the one active Black student in ChatGPT's source montage (holding the purple folded paper) was not delivered as a crop. The same young man leads three of the five photographs. Claude cannot change or regenerate images (no image generation is authorized); a revised set from ChatGPT should put African American students in speaking, demonstrating and leading roles (for example the delivery-methods or props opening) and vary the lead students. (4) Earlier sets, checked against the same requirement: Unit 2 (C10.6) includes students who appear to be African American in active roles (reading a source, working in a group), though one Latina student leads most images. In Unit 3 (C10.7), one Latina student is the speaker in five of nine images, and students who appear to be African American are mostly listeners or note-takers. A revised Unit 3 set is worth considering too. (5) C10.8R (Nov 27): ChatGPT's representation correction is integrated as drafts. Three C10.8 photographs were replaced and archived: delivery methods c01, props c01 and props c07. Full-resolution photographs were added for plan-process c07 and step-visuals c07 instead of the declined crops. African American students now lead the delivery, props and planning photographs, and Latino students remain in active roles (concrete directions, rehearsal, partner listening). One student with long braids appears in four of the five new images (counting the hands close-up), which could suit a recurring C12 character but limits variety. I-58 stays open until Mr. Bennett approves the revised unit.",
+      "decision": "Mr. Bennett, Nov 27, 2026: agrees with the assessment. Keep I-58 open. The five placed Unit 4 photographs stay as temporary drafts. Do not approve or integrate the two held montage crops: ChatGPT is to produce full-resolution replacements instead. Selective replacement artwork for Units 3 and 4 will put African American students prominently as speakers, demonstrators, researchers and leaders. Replaced photographs are preserved in docs/learn/visuals/archive/ (visual-apply.py and visual-place.py move, never delete). A permanent character guide and visual representation standard will come with C12."
+    },
+    {
+      "id": "I-59",
+      "lesson": "all",
+      "area": "approval",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "C12 Phase B (Nov 27): review the seven draft Unit 1 SkillScore banks (129 bilingual questions written by Claude from the Guided Learning cards, decision G1). Every question with its answer, objective, tier and lesson card is in docs/c12/QUESTION_BANKS.md. Also: human Spanish review; the two constants added by the exhaustion fix (review credit 1/2 for questions answered correctly in an earlier round, and crossing 80 or 90 needs 4 of the last 5 answers right), open to your tuning under G3. Decisions recorded: G2 names (Ethics in Communication; Story Scholar for Unit 5; Listening in English for ELD; Master Storyteller stays a speaking-performance badge); G3 80/90/100 = Proficient/Advanced/Conceptual Mastery, provisionally approved; G7 classic practice tests stay until the Phase C quiz is approved."
+    },
+    {
+      "id": "I-60",
+      "lesson": "all",
+      "area": "visuals",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "C10.9 (Unit 5, \"Everyone Has a Story\", Nov 27): seven AI-generated draft photographs from ChatGPT, all additions on cards that had no image: openings for choosing a story, narrative arc and narrative rehearsal; practice photographs on c07 of choosing a story, narrative arc, stories that hold attention and vivid details. The three earlier Unit 5 scenes, the diagrams and the text are unchanged. Review them in the review kit (Review Hub, \"Units 2–5 artwork preview\"). Points for your review: (1) ChatGPT's stated creative deviations from its briefs (private journaling instead of a library pair; a turning-point retelling instead of six cards; a small group for the attention practice; a Black student leads the rehearsal photograph). (2) Representation: African American and Latino students lead, in varied everyday and classroom settings; the long-braided student (the proposed recurring character Imani) appears in two images, and one Latina student in a burgundy sweater appears in several, so some resemblance recurs. Character identities stay provisional (G8). (3) Several c07 captions are task instructions without an \"Illustration\" or \"fictional\" label; the credit line says the people are fictional. (4) Spanish captions and alt text need your review."
+    },
+    {
+      "id": "I-61",
+      "lesson": "all",
+      "area": "visuals",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "C10.10 (Unit 6, \"Your Voice Can Change the World\", Nov 27): seven AI-generated draft openings from ChatGPT on c01 of understanding persuasion, counterargument, evidence map, sound reasoning, fallacies and ads, persuasive rehearsal and persuasive closing (all additions; diagrams, text, the Ad Detective lab and earlier artwork unchanged). HELD, needs your explicit approval: the persuasive-slides opening (embedded English slide text \"Community Action Project: Small Changes. Big Impact.\"). Points for your review: (1) Classroom technology policy: in the understanding-persuasion opening a student speaks to the class while a laptop sits open in front of a listener; ChatGPT describes it as incidental to small-group discussion, but the scene reads as a speech, when computers are closed unless an accommodation requires them. Consider a replacement or a crop-free alternative. (2) Representation: African American students lead the persuasion and counterargument scenes and Latino students lead the others; one Latina student in a burgundy sweater appears in two openings and recurs from Units 3 and 5. (3) Generated pages and documents are captioned as not evidence; the fallacies scene is peer analysis, not an actual advertisement. (4) Spanish captions and alt text need your review."
+    },
+    {
+      "id": "I-62",
+      "lesson": "all",
+      "area": "approval",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "C12 Phase C (Nov 27): review the draft Unit 1 Review (#/review/u1): the Remember the Journey narrative and its audio script (not recorded), the four Make the Connections scenarios, the 42-question bilingual practice quiz pool (25 per attempt) and the study-plan wording; Communication Essentials (every lesson badge on the student's pathway + 80% on the practice quiz). Human Spanish review needed. G7: the classic Unit 1 practice test stays until you approve the new review and quiz; then it is replaced in navigation and archived (never deleted); the cumulative practice final stays. G3 option: a below-80 loss of 5 (instead of 3) reduces random guessers reaching 80 from 5-14% to 0.5-3.4% over four rounds (docs/c12/SKILLSCORE.md, Guessing); not applied. The private formal assessment bank was delivered separately and is not in this repository."
+    },
+    {
+      "id": "I-63",
+      "lesson": "all",
+      "area": "approval",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "C12 Phase D (Nov 27): review the four language-support levels (Preferences): names and descriptions in English and Spanish (Understanding Together / Comprendiendo juntos, Building Connections / Construyendo conexiones, Growing Independence / Creciendo en independencia, Independent Application / Aplicación independiente) and what each level shows first (docs/c12/PHASE_D_LANGUAGE_SUPPORT.md). Earlier choices keep their meaning (guided = 1, supported = 2, independent = 4; growing = new 3). Supports stay available at every level; nothing changes the level automatically; SkillScore never reads it. VoiceOver testing still manual. Also from the Phase C review: confirm F04 (phones surrendered at security screening) in the private formal bank against your current classroom policy."
+    },
+    {
+      "id": "I-64",
+      "lesson": "all",
+      "area": "approval",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Unified storytelling (Nov 27): review docs/c12/STORYTELLING_PLAN.md (Season One themes Courage, Integrity, Curiosity, Patience, Empathy, Responsibility, Gratitude; the first-day prologue \"Before the First Word\" with its journal reflection and the Unit 6 callback). Flags: (1) prologue shot 05 says phones are \"checked in\" (your policy: surrendered at security screening); (2) the published Beyond the Podium film has a different character named Jordan (with Alex): keep it as a separate case study with a note, or plan a rename in any future re-edit (never edited without approval); (3) Spanish and timing need human review; (4) prologue audio would be ~1,717 credits plus any video cost, not covered by the audition cap. UPDATE Nov 27 (later): (1) shot 05 wording replaced as directed (REVISIONS.md); (2) The Misunderstanding kept as a standalone case study with a note on its page, the film unchanged; (4) a production estimate is in docs/c12/story/prologue/PRODUCTION_ESTIMATE.md. Still open: Spanish and timing review, and the approval of a pilot cap."
+    },
+    {
+      "id": "I-65",
+      "lesson": "all",
+      "area": "approval",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Phase E Conversations (Nov 27, draft): review the Unit 1 transcript-first experience (episode card on the first card of each Unit 1 lesson; #/conversations registry in teacher view): wording, placement, portraits (G8), Claude's draft reflection questions for Unit 1 (docs/c12/conversations/unit1-reflections.json; Spanish needs a fluent reviewer) and the Spanish transcripts. The registry plans all 52 lessons: all 52 drafted (Unit 2 received Nov 27 evening). Students now see one reflection question per conversation (extras instructor-only). Decide the Extended Learning order: the site catalog lists the toast lesson 3rd and awards 4th; ChatGPT's package numbers awards 03 and toast 04 (the registry follows the catalog; nothing changed). Generate the 24 auditions on the ElevenLabs website with the worksheet (cap 3,000; report the credits used). F04 stays flagged in the private formal banks until Mr. Bennett personally confirms the phone collection procedure. DECIDED Nov 27 (Mr. Bennett): keep the existing Extended Learning catalog order; the awards and toast conversations and their permanent episode ids (x-conversation-03/04) are not changed. The hybrid cinematic approach is supported; the 12,000-credit comparison pilot may be considered after the likeness and voice approvals (not authorized yet). Clean baseline: local tag c12-phaseE-baseline (8b2cb48)."
+    },
+    {
+      "id": "I-66",
+      "lesson": "u1-respectful-audience",
+      "area": "approval",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Read-along pilot (Nov 28, draft): review Unit 1 Episode 1's read-along in the preview: the modes (Follow each word, Follow each speaker, Just listen), the word highlight style, auto-scroll (on by default, off switch), Hear this line again, clickable lesson vocabulary and Words to know (docs/c12/READALONG_LITERACY_PLAN.md). Confirm Forced Alignment of the final track as the word-timing source (about $0.20 per audio hour; Episode 1 well under one cent) and which mode is the default. No recordings exist yet: the pilot needs G8/G9 and the Episode 1 recording authorization. Guided Learning narration highlighting is a later, separate approval. | Nov 28 decisions (Mr. Bennett): Follow each word is the proposed default; keep the gold background, dark text and underline; keep all three modes and optional auto-scroll; Forced Alignment preferred, pending recording and cost authorization; extend to Guided Learning narration after a successful conversation pilot. Remaining: the recording itself (after G8/G9 and a separate authorization)."
+    },
+    {
+      "id": "I-67",
+      "lesson": "u1-respectful-audience",
+      "area": "approval",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Learning Insights (Nov 28, proposal, fictional data): review docs/insights/ and the prototype (Learning-Insights-Prototype in the review kit). Decide: whether Canvas New Quizzes and Surveys are enabled and the district approves the local de-identified import (L1); the exit-ticket design (three practice-bank questions per lesson); the Your Voice Matters wording, rotation and Spanish review; and the thresholds (60/80/90% recommendations, n 30 for discrimination, 20 per language, suppression under 5). This is long term and does not interrupt the audio and read-along pilots. | Nov 28 update: the six analytics corrections are built and tested (versions apart, discrimination only with real rest-score evidence, suppression of percentages, complementary cells and small cohorts, assessment types, matched growth, attempted vs completed), with 95% ranges. Thresholds are retained as provisional. No importer until a safe test export has been examined and the workflow approved; the data stays fictional. Open: confirm the proposed recall/conceptual/application labels on the prototype's practice-bank items. | Nov 28 decision (Mr. Bennett): retain the four question classifications (recall, conceptual, academic application, real-world transfer)."
+    },
+    {
+      "id": "I-68",
+      "lesson": "u1-respectful-audience",
+      "area": "approval",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Beyond the Lesson and Take It With You (Nov 28, draft): review the seven Unit 1 closing conversations (ChatGPT, verbatim; Episode 1 is the student pilot, the others teacher view only) and Claude's Take It With You draft (14 hypothetical situations across 8 life areas, 7 optional challenges; nothing stored or graded) at the end of each lesson. Decide when to enable the other six and whether the Take It With You situations are right. The Spanish needs a fluent reviewer. Recording either conversation needs G8/G9 and a separate authorization. | Nov 28 decision (Mr. Bennett): retain Beyond the Lesson and Take It With You; preserve optional learning supports and authentic classroom speaking time. Remaining: Spanish review and when to enable the other six closings (after the Episode 1 pilot)."
+    },
+    {
+      "id": "I-69",
+      "lesson": "u1-respectful-audience",
+      "area": "approval",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Before You Go (Nov 28, proposal): review the per-meeting coverage plan (docs/insights/before-you-go-u1-plan.json) and the private pilot ticket for the first spring class (three new questions, one real-world; HS and college versions; keys verified), delivered outside the repository. Decide the points (draft 1 each; the brief proposed about 5), the bilingual layout in Canvas and the review of both languages. Canvas stays authoritative; built by hand, with no export or grade sync. F04 stays flagged. | Nov 28 decisions (Mr. Bennett): three questions totaling five points (draft split 2/1/2), English and Spanish presented together in Canvas. Remaining: review of the private pilot ticket in both languages."
+    },
+    {
+      "id": "I-70",
+      "lesson": "x-occasion-toast",
+      "area": "approval",
+      "owner": "Mr. Bennett",
+      "status": "resolved",
+      "issue": "C10.11 (Nov 28, draft): review the five Extended Learning practice illustrations in place (match c07, introduce c07, toast c07, awards c08, farewell c07) in both languages, light and dark, and in print. The Spanish captions need a fluent reviewer. At 200% zoom the photographs follow the site's inline height cap (about 264 px wide); say if they should be larger. | Nov 28 decision (Mr. Bennett): retain the current Extended Learning image sizes."
+    },
+    {
+      "id": "I-71",
+      "lesson": "u1-respectful-audience",
+      "area": "checks",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Nov 28 (finding 007A, Claude draft): w01d1 now has its own Check the Goal question (four options, correct answer B, individual feedback, English and Spanish), written from the applied w01d1 objectives. Review the wording and the Spanish; it stays draft until approved. It has no recording yet (objcheck:w01d1:goal)."
+    },
+    {
+      "id": "I-72",
+      "lesson": "u1-respectful-audience",
+      "area": "checks",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Nov 28 (finding 003, Claude draft): three four-option scenario questions for class meeting 1 (respectful audience c05, transactional communication c05, communication barriers c04), each with feedback for every option, in data/learn/scenarios/u1-meeting1.json. They appear before the card's own examples, which stay folded until the student opens them. Practice only: nothing stored or scored. Review the scenarios and the Spanish; they never deploy and are never narrated until approved."
+    },
+    {
+      "id": "I-73",
+      "lesson": "u1-respectful-audience",
+      "area": "approval",
+      "owner": "Mr. Bennett",
+      "status": "open",
+      "issue": "Nov 28 (visual design handoff): the redesigned class meeting (course map, one Previous/Continue pair, journal timer, lesson goals and Check the Goal per lesson, SkillScore milestones) needs your review on a real laptop in the private review kit before any further staging. rc2 stays preserved as a separate candidate. Four Unit 1 recordings are now stale and listed in docs/learn/narration/RERECORD.json."
+    }
+  ],
+  "decisions": {
+    "u1-respectful-audience": [
+      "Orientation experience for the first class (decided); w01d1 objectives applied (I-21).",
+      "Fall: taught in Getting started; week 1 shows it as an optional review. Confirm (I-10).",
+      "C9 scene on c01: keep?"
+    ],
+    "u1-transactional-communication": [
+      "Keep on w01d2, beside the model video and diagram labeling; replace or add? (I-27)",
+      "Revised diagram: both arrows labelled, simultaneous exchange (I-13)."
+    ],
+    "u1-communication-barriers": [
+      "Keep on w01d3, before the back-to-back drawing exercise.",
+      "Order of the two objective checks on combined first-week days (I-15)."
+    ],
+    "u2-credible-sources": [
+      "Initial lesson on w03d4 and the review on w13d4.",
+      "Optional readings: LibreTexts section for high school, Manifold chapter text for college (I-06).",
+      "C9 scene on c01: keep?"
+    ],
+    "u6-understanding-persuasion": [
+      "w13d1 time: 32 / 37 known of 90 with the second concept (I-16).",
+      "Card c04 goal examples (I-17)."
+    ],
+    "u6-ethos-pathos-logos": [
+      "Second concept in the same w13d1 class (I-16)."
+    ],
+    "u1-speech-anxiety": [
+      "Keep on w01d4 with the Section 1.2 reading and the anxiety video; do the cards replace the explanation? (I-27)",
+      "c04 typo fixed (0.1.2); new objective check (I-22, I-23 resolved).",
+      "C9 scene on c01: keep?"
+    ],
+    "u1-delivery-fundamentals": [
+      "Keep on w01d5 with the vocabulary check and delivery basics; replace or add? (I-27)",
+      "Eye-contact wording against the rubrics (I-25).",
+      "C9 scene on c01: keep?"
+    ],
+    "u1-ethical-communication": [
+      "Keep on w02d1 with Chapter 3 and the Academic Integrity slide; replace or add? (I-27)",
+      "AI default and disclosure wording (I-26)."
+    ],
+    "u1-keyword-rehearsal": [
+      "Keep on w02d2 before the full rehearsal and timing activity; replace or add? (I-27)",
+      "Shares a class with w02d1 for every group: 17 / 22 concept minutes (I-12)."
+    ],
+    "u2-audience-analysis": [
+      "w03d1 with the Ch. 2 reading; replace or add? (I-29)",
+      "New day-specific objective check (I-28 resolved).",
+      "C9 scene on c01: keep?"
+    ],
+    "u2-listening-peer-feedback": [
+      "w03d2 before the example-video feedback practice (I-29)",
+      "Device wording matches the classroom policy.",
+      "C9 scene on c01: keep?"
+    ],
+    "u2-topic-and-purpose": [
+      "w03d3 with Ch. 4 and the Heritage Month sign-up (I-29)",
+      "C9 scene on c01: keep?"
+    ],
+    "u2-gale-search-strategies": [
+      "w03d5 Gale orientation, beside the hands-on login and search (I-29)",
+      "\"teacher\" corrected (I-31 resolved, 0.1.1).",
+      "C9 scene on c01: keep?"
+    ],
+    "u2-reading-research-notes": [
+      "w04d1 Gale deep dive; AI default restated (I-26)",
+      "\"teacher\" corrected (0.1.1); new check and a proposed college check (I-33).",
+      "C9 scene on c01: keep?"
+    ],
+    "u2-apa-references": [
+      "w04d2 before MyBib and Gale Cite practice (I-29)"
+    ],
+    "u2-oral-citations": [
+      "w04d3 before saying citations aloud (I-29)",
+      "C9 scene on c01: keep?"
+    ],
+    "u2-thesis-organization": [
+      "w05d1 with Ch. 6 (I-29)",
+      "College known estimate 47 / 90 when w05d1–w05d3 share a class (I-29)."
+    ],
+    "u2-speech-outlines": [
+      "w05d2; the outline work day w05d4 is unchanged (I-29)",
+      "Diagrams corrected (I-32 resolved, 0.1.1); Spanish term for speaking outline (I-37).",
+      "C9 scene on c01: keep?"
+    ],
+    "u2-supporting-evidence": [
+      "w05d3 with Ch. 7 (I-29)",
+      "C9 scene on c01: keep?"
+    ],
+    "u3-informative-foundations": [
+      "w06d1 with Ch. 12 and the speech launch; replace or add? (I-29)",
+      "Objective check rewritten (I-35 resolved); visuals refined (I-36 resolved)."
+    ],
+    "u3-speech-openings-closings": [
+      "w06d2 with Ch. 8 and drafting the hook; replace or add? (I-29)",
+      "Objective check rewritten (I-35 resolved); visuals refined (I-36 resolved)."
+    ],
+    "u3-roots-achievements": [
+      "w06d3, slide building (early life, achievements); replace or add? (I-29)",
+      "Objective check rewritten (I-35 resolved); visuals refined (I-36 resolved)."
+    ],
+    "u3-challenges-legacy": [
+      "w06d4; folds for spring odd (I-34); replace or add? (I-29)",
+      "Objective check rewritten (I-35 resolved); visuals refined (I-36 resolved)."
+    ],
+    "u3-true-stories": [
+      "w06d5 with the storytelling video; folds for spring odd (I-34); replace or add? (I-29)",
+      "Objective check rewritten (I-35 resolved); visuals refined (I-36 resolved)."
+    ],
+    "u3-presentation-aids": [
+      "w07d1 with Ch. 9; w07d2 references work day keeps no lesson; replace or add? (I-29)",
+      "Objective check rewritten (I-35 resolved); visuals refined (I-36 resolved)."
+    ],
+    "u3-rehearse-revise": [
+      "w07d3, peer rehearsal round 1; applied in the final rehearsals; replace or add? (I-29)",
+      "Objective check rewritten (I-35 resolved); visuals refined (I-36 resolved)."
+    ],
+    "u4-delivery-methods": [
+      "w09d1 with Ch. 11 and the demonstration example; replace or add? (I-29)",
+      "Objective check rewritten (I-35 resolved); visuals refined (I-36 resolved)."
+    ],
+    "u4-concrete-directions": [
+      "w09d2 with Ch. 10; replace or add? (I-29)",
+      "Objective check rewritten (I-35 resolved); visuals refined (I-36 resolved).",
+      "C9 scene on c01: keep?"
+    ],
+    "u4-plan-process": [
+      "w09d3 with the prop rules; replace or add? (I-29)",
+      "Objective check rewritten (I-35 resolved); visuals refined (I-36 resolved).",
+      "C9 scene on c01: keep?"
+    ],
+    "u4-step-visuals": [
+      "w09d4, slides and step photos; replace or add? (I-29)",
+      "Objective check rewritten (I-35 resolved); visuals refined (I-36 resolved).",
+      "C9 scene on c01: keep?"
+    ],
+    "u4-props-and-speaking": [
+      "w09d5, practice with props; replace or add? (I-29)",
+      "Objective check rewritten (I-35 resolved); visuals refined (I-36 resolved)."
+    ],
+    "u4-demo-rehearsal": [
+      "w10d1 full rehearsal; folds for fall odd high school (I-34); replace or add? (I-29)",
+      "Objective check rewritten (I-35 resolved); visuals refined (I-36 resolved)."
+    ],
+    "u5-stories-attention": [
+      "w11d1 with the storytelling video and readings 7.2 and 8.2; replace or add? (I-29)",
+      "Checks (I-38); visuals (I-40).",
+      "C9 scene on c01: keep?"
+    ],
+    "u5-choose-story": [
+      "w11d2 with the Story Builder; replace or add? (I-29)",
+      "Checks (I-38); visuals (I-40)."
+    ],
+    "u5-narrative-arc": [
+      "w11d3 story arc; replace or add? (I-29)",
+      "Checks (I-38); visuals (I-40)."
+    ],
+    "u5-vivid-details": [
+      "w11d4 vivid details and partner telling; replace or add? (I-29)",
+      "Checks (I-38); visuals (I-40).",
+      "C9 scene on c01: keep?"
+    ],
+    "u5-narrative-rehearsal": [
+      "w11d5 key-word card and timed rehearsal; college time 3–5 vs 4–6 (I-41); replace or add? (I-29)",
+      "Checks (I-38); visuals (I-40).",
+      "C9 scene on c07: keep?"
+    ],
+    "u6-debatable-question": [
+      "w13d2 ProCon question (college: Monroe's sequence); w13d1–w13d3 class is heavy (I-39); replace or add? (I-29)",
+      "Checks (I-38); visuals (I-40).",
+      "C9 scene on c01: keep?"
+    ],
+    "u6-claim-arguments": [
+      "w13d3 thesis and three arguments (college: community problem); replace or add? (I-29)",
+      "Checks (I-38); visuals (I-40).",
+      "C9 scene on c01: keep?"
+    ],
+    "u6-evidence-map": [
+      "w13d5 research work day (college: local source plan); replace or add? (I-29)",
+      "Checks (I-38); visuals (I-40)."
+    ],
+    "u6-sound-reasoning": [
+      "w14d1 reasoning; replace or add? (I-29)",
+      "Checks (I-38); visuals (I-40)."
+    ],
+    "u6-fallacies-ads": [
+      "w14d2 misleading ads; Ad Detective stays the featured lab; replace or add? (I-29)",
+      "Checks (I-38); visuals (I-40)."
+    ],
+    "u6-persuasive-slides": [
+      "w14d3 slides (college: first three Monroe steps); replace or add? (I-29)",
+      "Checks (I-38); visuals (I-40).",
+      "C9 scene on c04: keep?"
+    ],
+    "u6-counterargument": [
+      "w14d4 counterargument; replace or add? (I-29)",
+      "Checks (I-38); visuals (I-40)."
+    ],
+    "u6-persuasive-closing": [
+      "w15d2 conclusion (college: visualization and action); replace or add? (I-29)",
+      "Checks (I-38); visuals (I-40)."
+    ],
+    "u6-persuasive-rehearsal": [
+      "w15d3 rehearsal; replace or add? (I-29)",
+      "Checks (I-38); visuals (I-40)."
+    ],
+    "x-occasion-match": [
+      "Extended Learning (optional, independent of the calendar): approve the area and this lesson?",
+      "Visuals (I-43); sources (I-45)."
+    ],
+    "x-occasion-introduce": [
+      "Fictional model introduction; approve?",
+      "Visuals (I-43); sources (I-45)."
+    ],
+    "x-occasion-toast": [
+      "A school-appropriate toast (water glass or applause; no pressure to drink, no sensitive jokes); approve?",
+      "Visuals (I-43); sources (I-45)."
+    ],
+    "x-occasion-awards": [
+      "Two complete models (presentation and acceptance); approve?",
+      "Visuals (I-43); sources (I-45)."
+    ],
+    "x-occasion-farewell": [
+      "Tributes and farewells never ask for personal loss details; approve?",
+      "Visuals (I-43); sources (I-45)."
+    ]
+  },
+  "packages": {
+    "u1-respectful-audience": "C2.1",
+    "u1-transactional-communication": "C2.2",
+    "u1-communication-barriers": "C2.2",
+    "u1-speech-anxiety": "C2.3",
+    "u1-delivery-fundamentals": "C2.4",
+    "u1-ethical-communication": "C2.5",
+    "u1-keyword-rehearsal": "C2.6",
+    "u2-credible-sources": "C1.2",
+    "u6-understanding-persuasion": "C1.2",
+    "u6-ethos-pathos-logos": "C1.2",
+    "u2-audience-analysis": "C3",
+    "u2-listening-peer-feedback": "C3",
+    "u2-topic-and-purpose": "C3",
+    "u2-gale-search-strategies": "C3",
+    "u2-reading-research-notes": "C3",
+    "u2-apa-references": "C3",
+    "u2-oral-citations": "C3",
+    "u2-thesis-organization": "C3",
+    "u2-speech-outlines": "C3",
+    "u2-supporting-evidence": "C3",
+    "u3-informative-foundations": "C4",
+    "u3-speech-openings-closings": "C4",
+    "u3-roots-achievements": "C4",
+    "u3-challenges-legacy": "C4",
+    "u3-true-stories": "C4",
+    "u3-presentation-aids": "C4",
+    "u3-rehearse-revise": "C4",
+    "u4-delivery-methods": "C5",
+    "u4-concrete-directions": "C5",
+    "u4-plan-process": "C5",
+    "u4-step-visuals": "C5",
+    "u4-props-and-speaking": "C5",
+    "u4-demo-rehearsal": "C5",
+    "u5-stories-attention": "C6",
+    "u5-choose-story": "C6",
+    "u5-narrative-arc": "C6",
+    "u5-vivid-details": "C6",
+    "u5-narrative-rehearsal": "C6",
+    "u6-debatable-question": "C7",
+    "u6-claim-arguments": "C7",
+    "u6-evidence-map": "C7",
+    "u6-sound-reasoning": "C7",
+    "u6-fallacies-ads": "C7",
+    "u6-persuasive-slides": "C7",
+    "u6-counterargument": "C7",
+    "u6-persuasive-closing": "C7",
+    "u6-persuasive-rehearsal": "C7",
+    "x-occasion-match": "C8",
+    "x-occasion-introduce": "C8",
+    "x-occasion-toast": "C8",
+    "x-occasion-awards": "C8",
+    "x-occasion-farewell": "C8"
+  }
+}

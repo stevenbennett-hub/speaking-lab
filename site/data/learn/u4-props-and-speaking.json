@@ -1,0 +1,548 @@
+{
+  "schema": 1,
+  "id": "u4-props-and-speaking",
+  "version": "0.1.3",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C5 original bilingual draft with localized visual assets and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+      "note": "Spanish terminology (TERMINOLOGY_PROPOSAL.md, I-37): \"esquema de exposición\" for the speaking outline and \"público\" for the audience (learning objective copies w09d5), with gender agreement. No English change."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-27",
+      "by": "Claude, integrating ChatGPT's C10.8 artwork package (instructor-requested)",
+      "note": "C10.8 draft visual additions on c01, c07 (AI-generated, fictional people and settings; materials shown are not teacher approval and timer markings are illustrative); instructional content unchanged."
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-11-27",
+      "by": "Claude, integrating ChatGPT's C10.8R representation correction (instructor-requested)",
+      "note": "C10.8R: draft representation correction and full-resolution practice artwork (c01, c07); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Speak While Using Props",
+    "es": "Habla mientras usas objetos"
+  },
+  "summary": {
+    "en": "In a demonstration, your voice and actions work together.",
+    "es": "En una demostración, la voz y las acciones trabajan juntas."
+  },
+  "essentialQuestion": {
+    "en": "How do you keep the audience involved while your hands work?",
+    "es": "¿Cómo mantienes al público atento mientras trabajan tus manos?"
+  },
+  "minutes": {
+    "hs": 7,
+    "col": 9
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 4,
+    "module": "demonstration",
+    "topic": "props-and-speaking",
+    "textbook": [
+      {
+        "chapter": 11
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can practice my demonstration with props while speaking to the audience.",
+      "es": "Puedo practicar mi demostración con utilería mientras le hablo al público."
+    },
+    "lang": {
+      "en": "I can explain what I am doing while I do it.",
+      "es": "Puedo explicar lo que hago mientras lo hago."
+    },
+    "college": {
+      "en": "I can evaluate coordination demands in a live demonstration.",
+      "es": "Puedo evaluar las demandas de coordinación en una demostración en vivo."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "visibility",
+      "term": {
+        "en": "visibility",
+        "es": "visibilidad"
+      },
+      "def": {
+        "en": "How easily something can be seen.",
+        "es": "Facilidad con que se puede ver algo."
+      },
+      "pronounce": {
+        "en": "viz-uh-BIL-ih-tee"
+      },
+      "cognate": true
+    },
+    {
+      "id": "gesture",
+      "term": {
+        "en": "gesture",
+        "es": "gesto"
+      },
+      "def": {
+        "en": "A movement that helps communicate meaning.",
+        "es": "Movimiento que ayuda a comunicar significado."
+      },
+      "pronounce": {
+        "en": "JES-chur"
+      },
+      "cognate": true
+    },
+    {
+      "id": "cue",
+      "term": {
+        "en": "cue",
+        "es": "pista"
+      },
+      "def": {
+        "en": "A brief reminder of what to say or do next.",
+        "es": "Recordatorio breve de qué decir o hacer después."
+      },
+      "pronounce": {
+        "en": "kyoo"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 11: Delivery",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 11: Delivery",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 11,
+      "title": {
+        "en": "Delivery",
+        "es": "Delivery (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 11,
+      "title": {
+        "en": "Delivery",
+        "es": "Delivery (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Speak While Using Props",
+        "es": "Habla mientras usas objetos"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "In a demonstration, your voice and actions work together. Set approved materials in order, show the action where listeners can see it and explain what you are doing. Use cue notes, not full paragraphs. Aim for audience connection, with approved accommodations honored."
+        ],
+        "es": [
+          "En una demostración, la voz y las acciones trabajan juntas. Coloca los materiales autorizados en orden, muestra la acción donde el público pueda verla y explica lo que haces. Usa notas de palabras clave, no párrafos completos. Busca conexión con el público, respetando las adaptaciones autorizadas."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u4-props-and-speaking/u4-props-and-speaking-c01-c108r.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student holds up a purple paper crane while explaining it to three classmates.",
+          "es": "Un estudiante muestra una grulla de papel morada mientras se la explica a tres compañeros."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941,
+        "caption": {
+          "en": "Illustration: make the prop visible while explaining its purpose.",
+          "es": "Ilustración: muestra el objeto de manera visible mientras explicas su propósito."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "visibility",
+        "gesture",
+        "cue"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "As I ___, notice ___."
+          ],
+          "es": [
+            "Mientras ___, observa ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Say, show, check",
+        "es": "Di, muestra y comprueba"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Name the next action, demonstrate it at a comfortable pace, and pause to show the result. Avoid turning your back to the audience for long periods. You can look at the task when you need to and reconnect with listeners when explaining. Follow the current rubric and accommodations."
+        ],
+        "es": [
+          "Nombra la próxima acción, demuéstrala a un ritmo cómodo y haz una pausa para mostrar el resultado. Evita dar la espalda al público durante mucho tiempo. Puedes mirar la tarea cuando sea necesario y volver a conectar con el público al explicar. Sigue la rúbrica actual y las adaptaciones."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u4-props-and-speaking/concept-1.en.svg",
+          "es": "media/learn/u4-props-and-speaking/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Coordinate speech and action: Say — Name the next step.; Show — Do it where people can see.; Check — Pause and show the result.. Three illustrated panels follow the sequence from left to right.",
+          "es": "Coordina discurso y acción: Di — Nombra el paso siguiente.; Muestra — Hazlo donde el público pueda ver.; Comprueba — Haz una pausa y muestra el resultado.. Tres paneles ilustrados siguen la secuencia de izquierda a derecha."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Prepare your workspace",
+        "es": "Prepara tu espacio de trabajo"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Arrange materials in the order you will use them. Keep an uncluttered work area and a brief cue card where you can glance at it. Rehearse transitions from one object to another. Do not ask audience members to handle objects unless your teacher has approved the activity."
+        ],
+        "es": [
+          "Organiza los materiales en el orden en que los usarás. Mantén un espacio despejado y una tarjeta breve donde puedas consultarla. Ensaya las transiciones de un objeto a otro. No pidas al público manejar objetos salvo que el profesor haya autorizado la actividad."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u4-props-and-speaking/concept-2.en.svg",
+          "es": "media/learn/u4-props-and-speaking/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Set up for a clear demonstration: Materials — In order, within reach.; Work area — Clear and visible.; Cue card — Short words, easy to glance at.. A top-down illustration shows materials on the left, an open work area in the middle, and cue notes on the right.",
+          "es": "Prepárate para una demostración clara: Materiales — En orden, al alcance.; Zona de trabajo — Despejada y visible.; Tarjeta de pistas — Palabras breves, fáciles de consultar.. Una ilustración desde arriba muestra materiales a la izquierda, espacio de trabajo en el centro y notas a la derecha."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Effective coordination",
+            "es": "Coordinación eficaz"
+          },
+          "text": {
+            "en": "The speaker says “watch the top edge,” folds the paper and shows the result.",
+            "es": "El orador dice «observa el borde superior», dobla el papel y muestra el resultado."
+          },
+          "why": {
+            "en": "The explanation directs attention to the action.",
+            "es": "La explicación dirige la atención a la acción."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Lost connection",
+            "es": "Conexión perdida"
+          },
+          "text": {
+            "en": "The speaker silently works with the object and never explains the action.",
+            "es": "El orador trabaja en silencio con el objeto y nunca explica la acción."
+          },
+          "why": {
+            "en": "Listeners cannot follow the reasoning.",
+            "es": "El público no puede seguir el razonamiento."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "What should you do after showing a key step?",
+          "es": "¿Qué debes hacer después de mostrar un paso clave?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Pause, show the result and explain what it means.",
+              "es": "Haz una pausa, muestra el resultado y explica qué significa."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. The audience sees how the step worked.",
+              "es": "Sí. El público ve cómo funcionó el paso."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Hide the object immediately and read the next paragraph.",
+              "es": "Oculta el objeto de inmediato y lee el siguiente párrafo."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Listeners need a chance to see the result.",
+              "es": "El público necesita ver el resultado."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Keep moving without naming the next action.",
+              "es": "Sigue moviéndote sin nombrar la acción siguiente."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "That makes the sequence difficult to follow.",
+              "es": "Eso dificulta seguir la secuencia."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Name an action before showing it. Make results visible.",
+          "es": "Nombra una acción antes de mostrarla. Haz visibles los resultados."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "With approved paper materials, practice one step while a partner watches. Ask whether they could see and describe the result. Repeat with a clearer explanation.",
+        "es": "Con papel autorizado, practica un paso mientras observa tu pareja de trabajo. Pregunta si pudo ver y describir el resultado. Repite con una explicación más clara."
+      },
+      "frames": {
+        "en": [
+          "As I ___, notice ___."
+        ],
+        "es": [
+          "Mientras ___, observa ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas and follow classroom expectations."
+        ],
+        "es": [
+          "Usa tus propias ideas y sigue las expectativas de la clase."
+        ]
+      },
+      "image": {
+        "src": "media/learn/u4-props-and-speaking/u4-props-and-speaking-c07-c108r.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student with braids explains a purple paper crane to a partner holding a notebook.",
+          "es": "Una estudiante con trenzas explica una grulla de papel morada a una compañera que sostiene un cuaderno."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "inline",
+        "width": 1672,
+        "height": 941,
+        "caption": {
+          "en": "Illustration: practice with a partner and ask whether the prop and explanation are clear.",
+          "es": "Ilustración: practica con una compañera y pregunta si el objeto y la explicación son claros."
+        }
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Analyze attention demands when manipulating a prop and speaking. Identify where to pause, where to simplify wording and where to reposition an object. Explain how these choices help the audience and the speaker."
+        ],
+        "es": [
+          "Analiza las demandas de atención al manejar un objeto y hablar. Identifica dónde hacer una pausa, simplificar palabras y cambiar la posición de un objeto. Explica cómo estas decisiones ayudan al público y al orador."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Name an action before showing it.",
+          "Make results visible.",
+          "Rehearse your workspace and cues."
+        ],
+        "es": [
+          "Nombra una acción antes de mostrarla.",
+          "Haz visibles los resultados.",
+          "Ensaya con tu espacio y tus pistas."
+        ]
+      }
+    }
+  ]
+}

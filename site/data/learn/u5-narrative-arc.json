@@ -1,0 +1,521 @@
+{
+  "schema": 1,
+  "id": "u5-narrative-arc",
+  "version": "0.1.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C6 original bilingual draft; proposed placement w11d3; localized instructional graphics."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C6/C7 review (directed by Mr. Bennett): diagram files carry lang, an SVG title id and a description (the card's alt text); distinct titles replace the repeated \"Compare storytelling choices\" (visible heading, SVG title, alt text); doubled final periods in alt text corrected. No other content change."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-27",
+      "by": "ChatGPT / Claude integration",
+      "note": "C10.9: added draft narrative-speaking illustration(s) (c01, c07); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Building a narrative arc",
+    "es": "Construir el arco narrativo"
+  },
+  "summary": {
+    "en": "How does a turning point give a story shape?",
+    "es": "¿Cómo da forma a una historia el punto de giro?"
+  },
+  "essentialQuestion": {
+    "en": "How does a turning point give a story shape?",
+    "es": "¿Cómo da forma a una historia el punto de giro?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 5,
+    "module": "narrative",
+    "topic": "narrative-arc",
+    "textbook": [
+      {
+        "chapter": 8
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can map my story's arc: hook, setting, build-up, turning point, after and lesson.",
+      "es": "Puedo trazar el arco de mi historia: gancho, ambiente, desarrollo, punto de giro, después y lección."
+    },
+    "lang": {
+      "en": "I can use time words such as at first, suddenly and afterward.",
+      "es": "Puedo usar palabras de tiempo como al principio, de repente y después."
+    },
+    "college": {
+      "en": "I can shape my story's arc around one theme and a clear turning point, and explain why that structure fits my audience.",
+      "es": "Puedo dar forma al arco de mi historia en torno a un tema y un punto de giro claro, y explicar por qué esa estructura se ajusta a mi público."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "term": {
+        "en": "Turning point",
+        "es": "Punto de giro"
+      },
+      "def": {
+        "en": "The moment when the situation or understanding changes.",
+        "es": "Momento en que cambia la situación o la comprensión."
+      }
+    },
+    {
+      "id": "term-2",
+      "term": {
+        "en": "Resolution",
+        "es": "Desenlace"
+      },
+      "def": {
+        "en": "What happens after the change.",
+        "es": "Lo que ocurre después del cambio."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts) — Chapter 8: Introductions and Conclusions and Transitions",
+      "author": "Kris Barton and Barbara G. Tucker, via GALILEO Open Learning Materials",
+      "publisher": "Open textbook registry",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/08:_Introductions_and_Conclusions_and_Transitions",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Edition 4.2 (OpenALG Manifold) — Chapter 8: Introductions and Conclusions",
+      "author": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
+      "publisher": "Open textbook registry",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/35f1f5a8-c9bc-4ee5-b5a3-1b08d361f50f",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 8,
+      "title": {
+        "en": "Introductions and Conclusions and Transitions",
+        "es": "Introductions and Conclusions and Transitions (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/08:_Introductions_and_Conclusions_and_Transitions",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 8,
+      "title": {
+        "en": "Introductions and Conclusions",
+        "es": "Introductions and Conclusions (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/35f1f5a8-c9bc-4ee5-b5a3-1b08d361f50f",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Building a narrative arc",
+        "es": "Construir el arco narrativo"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "How does a turning point give a story shape?",
+          "Start with a hook, introduce the setting, build toward the problem, show the turning point, describe what happened after and end with the lesson."
+        ],
+        "es": [
+          "¿Cómo da forma a una historia el punto de giro?",
+          "Comienza con un inicio que capte la atención, presenta el ambiente, desarrolla el problema, muestra el punto de giro, cuenta lo que sucedió después y termina con la enseñanza."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u5-narrative-arc/u5-narrative-arc-c01-c109.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A smiling boy wearing a bicycle helmet holds the handlebars while an older girl wearing a helmet celebrates beside him.",
+          "es": "Un chico sonriente con casco de bicicleta sostiene el manubrio mientras una chica mayor, también con casco, celebra a su lado."
+        },
+        "caption": {
+          "en": "Illustration: a small breakthrough can be a story’s turning point. This is a fictional scene.",
+          "es": "Ilustración: un pequeño logro puede ser el punto de giro de una historia. Esta escena es ficticia."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "term-1",
+        "term-2"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "At first ___; everything changed when ___; I learned ___."
+          ],
+          "es": [
+            "Al principio ___; todo cambió cuando ___; aprendí ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Six parts of a story",
+        "es": "Seis partes de una historia"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Start with a hook, introduce the setting, build toward the problem, show the turning point, describe what happened after and end with the lesson. A hook creates interest; the setting provides the context needed to follow the action."
+        ],
+        "es": [
+          "Comienza con un inicio que capte la atención, presenta el ambiente, desarrolla el problema, muestra el punto de giro, cuenta lo que sucedió después y termina con la enseñanza. El inicio despierta interés; el ambiente aporta contexto para seguir la acción."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u5-narrative-arc/concept-1.en.svg",
+          "es": "media/learn/u5-narrative-arc/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Six parts of a story: Hook; Setting; Build-up; Turning point; After; Lesson.",
+          "es": "Seis partes de una historia: Inicio; Ambiente; Desarrollo; Punto de giro; Después; Enseñanza."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Build toward a change",
+        "es": "Desarrolla un cambio"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "The build-up creates a question or challenge. The turning point is a decision, discovery or event that changes the direction of the story. The resolution shows its consequences. The lesson connects those consequences to a wider insight. Leave out details that do not help listeners follow this path."
+        ],
+        "es": [
+          "El desarrollo plantea una pregunta o un reto. El punto de giro es una decisión, descubrimiento o suceso que cambia el rumbo. El desenlace muestra sus consecuencias. La enseñanza conecta esas consecuencias con una idea más amplia. Omite los detalles que no ayudan al público a seguir ese recorrido."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u5-narrative-arc/concept-2.en.svg",
+          "es": "media/learn/u5-narrative-arc/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Build toward a change: Before; Change; After; I froze.; A friend counted in.; I started again.",
+          "es": "Desarrolla un cambio: Antes; Cambio; Después; Me quedé inmóvil.; Un amigo marcó el ritmo.; Volví a empezar."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the examples",
+        "es": "Compara los ejemplos"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "text": {
+            "en": "I froze at the piano; my friend counted me in; I began again; I learned to recover.",
+            "es": "Me quedé inmóvil al piano; mi amigo marcó el ritmo; volví a empezar; aprendí a recuperarme."
+          },
+          "why": {
+            "en": "The action moves toward a meaningful change.",
+            "es": "La acción avanza hacia un cambio significativo."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "text": {
+            "en": "I played, ate lunch, went home and finished.",
+            "es": "Toqué, almorcé, volví a casa y terminé."
+          },
+          "why": {
+            "en": "The sequence lacks a clear turning point.",
+            "es": "La secuencia carece de un punto de giro claro."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which moment is the turning point in the piano example?",
+          "es": "¿Cuál es el punto de giro en el ejemplo del piano?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "The speaker arrives at school.",
+              "es": "El orador llega a la escuela."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Arrival establishes setting, not the change.",
+              "es": "La llegada establece el ambiente, no el cambio."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "The speaker summarizes the lesson at the end.",
+              "es": "El orador resume la enseñanza al final."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The lesson interprets the change afterward.",
+              "es": "La enseñanza interpreta el cambio después."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "The friend counts in and the speaker starts again.",
+              "es": "El amigo marca el ritmo y el orador vuelve a empezar."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "That moment changes the direction of the action.",
+              "es": "Ese momento cambia el rumbo de la acción."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "That moment changes the direction of the action.",
+          "es": "Ese momento cambia el rumbo de la acción."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it with a partner",
+        "es": "Pruébalo con un compañero"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Sketch six boxes for your own story or use Story Builder. Tell a partner only the turning point and lesson.",
+        "es": "Dibuja seis cuadros para tu historia o usa el Constructor de historias. Cuenta a un compañero solo el punto de giro y la enseñanza."
+      },
+      "frames": {
+        "en": [
+          "At first ___; everything changed when ___; I learned ___."
+        ],
+        "es": [
+          "Al principio ___; todo cambió cuando ___; aprendí ___."
+        ]
+      },
+      "image": {
+        "src": "media/learn/u5-narrative-arc/u5-narrative-arc-c07-c109.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student in a denim jacket gestures as she speaks to a classmate who listens.",
+          "es": "Una estudiante con chaqueta de mezclilla gesticula mientras habla con un compañero que escucha."
+        },
+        "caption": {
+          "en": "After planning your six-part arc, tell a partner only the turning point and lesson.",
+          "es": "Después de planear tu arco de seis partes, cuenta a un compañero solo el punto de giro y la enseñanza."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "inline",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze your choices",
+        "es": "Universidad: analiza tus decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "path": "col",
+      "body": {
+        "en": [
+          "Analyze whether your hook, conflict and resolution develop the same theme. Consider a nonchronological hook followed by a clear return to the setting, and justify your choice."
+        ],
+        "es": [
+          "Analiza si el inicio, el conflicto y el desenlace desarrollan el mismo tema. Considera un inicio no cronológico seguido de un regreso claro al ambiente y justifica tu decisión."
+        ]
+      }
+    },
+    {
+      "id": "c10",
+      "type": "lab",
+      "heading": {
+        "en": "Optional lab connection",
+        "es": "Conexión opcional con el laboratorio"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "links": [
+        {
+          "lab": "storylab",
+          "why": {
+            "en": "Use the existing Story Builder to plan your six-part narrative.",
+            "es": "Usa el Constructor de historias para planificar tu narración de seis partes."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "That moment changes the direction of the action.",
+          "The six parts help the audience follow the change."
+        ],
+        "es": [
+          "Ese momento cambia el rumbo de la acción.",
+          "Las seis partes ayudan al público a seguir el cambio."
+        ]
+      }
+    }
+  ]
+}

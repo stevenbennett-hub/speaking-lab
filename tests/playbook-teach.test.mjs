@@ -105,8 +105,13 @@ test("substitute plans: configured public address, classroom expectations, accom
   assert.match(teacher, /base = X\.siteBase\(\);/, "the full substitute plan uses it too");
   assert.doesNotMatch(teacher + pbjs, /location\.href\.split\("#"\)/, "no page address copied into printed plans");
   const cr = json("../site/data/playbook/classroom.json");
-  assert.equal(cr.expectations.length, 8);
-  for (const k of [/phones are checked in/i, /earbuds/i, /Close laptops/i, /seated during speeches unless an accommodation/i, /speaker finishes/i, /side conversations/i, /respect/i, /gum/i]) assert.ok(cr.expectations.some(e => k.test(e)), String(k));
+  // Updated assertion (classroom policy correction, Nov 25, 2026): phones are surrendered at the school's security
+  // screening (not checked in at the room); earbuds have a class-wide rule plus a speeches-and-discussions rule; computers
+  // stay closed during speeches unless an approved accommodation requires them. 8 → 9 expectations.
+  assert.equal(cr.expectations.length, 9);
+  assert.ok(!cr.expectations.some(e => /checked in when students enter the room/i.test(e)), "the old phone check-in wording is gone");
+  for (const k of [/surrender their cell phones during the security screening|surrender their cell phones at the security screening/i, /earbuds and headphones stay put away for the whole class.*approved accommodation.*teacher gives permission.*never covers music/i,
+    /During student speeches and classroom discussions, earbuds and headphones are put away unless an approved accommodation/i, /stay closed during student speeches unless an approved accommodation/i, /seated during speeches unless an accommodation/i, /speaker finishes/i, /side conversations/i, /respect/i, /gum/i]) assert.ok(cr.expectations.some(e => k.test(e)), String(k));
   assert.match(cr.accommodations, /individual accommodations/); assert.match(cr.accommodations, /Do not ask students to explain/);
   assert.doesNotMatch(JSON.stringify(cr), /student name|student id|IEP number|diagnos/i);
 });

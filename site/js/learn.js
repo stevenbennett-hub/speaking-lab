@@ -1,0 +1,2291 @@
+/* The Speaking Lab — interactive curriculum: concept lessons ("Learn Today's Concept"), slice L1.
+   Format: CONTENT_SCHEMA.md. Plan: docs/learn/ARCHITECTURE_PROPOSAL.md.
+
+   L1 is data infrastructure only: nothing here draws anything for students yet.
+   - The pure core (SLLearn.core) has no DOM or storage use. It runs in Node for the tests and the command-line
+     validator (tests/tools/learn-validate.mjs) exactly as it runs in the browser.
+   - Concept lessons attach to planned days (lesson keys such as w13d1) only through data/learn/index.json.
+     Dates always come from the existing schedule engine; nothing here schedules anything.
+   - The browser part loads data/learn/index.json, data/learn/objective-checks.json and data/narration.json
+     without blocking the site: if any of them is missing or broken, every existing page works as before.
+   - Nothing is stored, sent or graded in L1. The progress reducers below are pure; storage arrives in L3. */
+(function (root) {
+  "use strict";
+  var SCHEMA = 1;
+  var LANGS = ["en", "es"];
+  var STATUSES = ["placeholder", "draft", "approved"];
+  var REVIEWS = ["draft", "approved"];
+  var CARD_TYPES = ["intro", "concept", "vocabulary", "example", "check", "takeaways", "lab", "practice"];
+  var EDITIONS = ["libretexts-4e", "manifold-4.2"]; // the default registry ids (site/data/textbooks.json)
+  var SOURCE_TYPES = ["original", "textbook", "oer", "licensed", "legacy-adapted"];
+  var SOURCE_USES = ["written", "aligned", "adapted", "quoted"];
+  // Split so this file itself never contains the marker (the production check scans site/ for it).
+  var PLACEHOLDER = new RegExp(["TEMPORARY", "PLACEHOLDER"].join(" ") + "|" + ["MARCADOR", "TEMPORAL"].join(" "));
+  var KEY_RE = /^w(0[1-9]|1[0-6])d[1-5]$/;
+  // Core lessons: u1–u6. C8 Extended Learning (optional enrichment, docs/learn/EXTENDED_LEARNING.md): x-<area>-<topic>.
+  var CORE_ID_RE = /^u[1-6]-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  var EXT_ID_RE = /^x-[a-z0-9]+-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  var ID_RE = /^(?:u[1-6]|x-[a-z0-9]+)-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  var GROUP_KEYS = ["fall odd", "fall even", "spring odd", "spring even"]; // C8 short-week fallbacks: semester + period group
+  var SHORT_ID = /^[a-z][a-z0-9-]{0,39}$/;
+  // Student-facing in-site routes a lab card may link to (every one exists in js/*.js today).
+  var ROUTES = ["#/labs", "#/resources", "#/resources/speeches", "#/resources/videos", "#/resources/rubrics", "#/resources/textbook",
+    "#/resources/research", "#/resources/assignments", "#/research", "#/research/sources", "#/research/evidence", "#/research/integrity",
+    "#/research/paraphrase", "#/research/cite", "#/research/portfolio", "#/research/apa", "#/ai", "#/ai/think", "#/ai/ethics",
+    "#/ai/ownership", "#/ai/factcheck", "#/ai/disclosure", "#/ai/prompts", "#/btp", "#/course"];
+  var CARD_LIMITS = { min: 3, guideLow: 6, guideHigh: 12, max: 20 };
+  var WORD_WARN = 120;
+
+  /* ---------- small helpers ---------- */
+  var isObj = function (x) { return !!x && typeof x === "object" && !Array.isArray(x); };
+  var str = function (x) { return typeof x === "string"; };
+  function norm(s) { return String(s == null ? "" : s).normalize("NFC").replace(/\s+/g, " ").trim(); }
+  /** Script revision: FNV-1a (32-bit) of the normalized text, 8 hex digits. Same in Node and every browser. */
+  function rev(s) {
+    var x = 0x811c9dc5, b = unescape(encodeURIComponent(norm(s)));
+    for (var i = 0; i < b.length; i++) { x ^= b.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; }
+    return ("0000000" + x.toString(16)).slice(-8);
+  }
+  function words(s) { return (norm(s).match(/\S+/g) || []).length; }
+  /** Every text inside a {en, es} pair or an {en: [...], es: [...]} list. */
+  function textsOf(v) { return Array.isArray(v) ? v.map(String) : str(v) ? [v] : []; }
+  function cardsFor(lesson, path) { return (lesson.cards || []).filter(function (c) { var p = c.path || "all"; return p === "all" || p === path; }); }
+
+  /* ---------- validation ---------- */
+  /** A collector: errors block publishing; warnings are for review. Each entry is "where: what". */
+  function report() {
+    var r = { errors: [], warnings: [] };
+    r.err = function (where, what) { r.errors.push(where + ": " + what); };
+    r.warn = function (where, what) { r.warnings.push(where + ": " + what); };
+    return r;
+  }
+  /** A bilingual field. kind "text" = string per language, "list" = array of strings per language.
+      English is always required. Spanish may be empty only while the Spanish review is a draft. */
+  function pair(r, where, v, o) {
+    o = o || {};
+    if (v == null) { if (!o.optional) r.err(where, "required {en, es} field is missing"); return false; }
+    if (!isObj(v)) { r.err(where, "must be an object {en, es}"); return false; }
+    LANGS.forEach(function (lg) {
+      var x = v[lg], list = o.kind === "list";
+      if (x == null) { r.err(where + "." + lg, "missing"); return; }
+      if (list ? !Array.isArray(x) || !x.every(str) : !str(x)) { r.err(where + "." + lg, list ? "must be a list of strings" : "must be a string"); return; }
+      var empty = list ? !x.length || x.every(function (s) { return !norm(s); }) : !norm(x);
+      if (empty && lg === "en") r.err(where + ".en", "English text is required");
+      if (empty && lg === "es") { if (o.esApproved) r.err(where + ".es", "Spanish is empty but the Spanish review is approved"); else o.missingEs && o.missingEs.push(where); }
+      if (list && o.sameLength && lg === "es" && !empty && Array.isArray(v.en) && x.length !== v.en.length) r.err(where, "English and Spanish lists have different lengths");
+      textsOf(x).forEach(function (t) { scanText(r, where + "." + lg, t, o); });
+    });
+    return true;
+  }
+  /** Text rules for anything a student reads. */
+  function scanText(r, where, t, o) {
+    if (/<\/?[a-z][^>]*>/i.test(t)) r.err(where, "HTML is not allowed (use **bold** only)");
+    if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(t)) r.err(where, "contains an email address");
+    if (/(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b/.test(t)) r.err(where, "contains what looks like a phone number");
+    if (/localhost|127\.0\.0\.1/i.test(t)) r.err(where, "contains a local address");
+    if (/https?:\/\//i.test(t)) r.warn(where, "a web address in student text; use a lab or source link instead");
+    if (/\b20\d\d-\d\d-\d\d\b/.test(t)) r.err(where, "contains a date; the schedule decides dates");
+    if (/\b\d+\s*(points?|pts|puntos)\b|\b(due dates?|is due|are due|due on|due by|graded|grading|calificad[oa]s?|fecha de entrega)\b/i.test(t)) r.warn(where, "grading language; content files never set due dates, points or grades (check this is only an explanation)");
+    if (o && o.placeholderSeen && PLACEHOLDER.test(t)) o.placeholderSeen.hit = true;
+    if (o && o.wordLimit && words(t) > o.wordLimit) r.warn(where, words(t) + " words; cards are meant to be short (about 40–90 words)");
+  }
+  function semver(v) { return str(v) && /^\d+\.\d+\.\d+$/.test(v); }
+  function validCheck(r, where, c, o, ids) {
+    if (!isObj(c)) { r.err(where, "must be an object"); return; }
+    if (!str(c.id) || !SHORT_ID.test(c.id)) r.err(where + ".id", "a short lowercase id is required");
+    else if (ids[c.id]) r.err(where + ".id", "duplicate id \"" + c.id + "\" in this file"); else ids[c.id] = 1;
+    if (["single", "multi"].indexOf(c.kind) < 0) r.err(where + ".kind", "must be single or multi");
+    pair(r, where + ".prompt", c.prompt, o);
+    var opts = Array.isArray(c.options) ? c.options : [];
+    if (opts.length < 2 || opts.length > 5) r.err(where + ".options", "2–5 options are required");
+    var oid = {}, right = 0;
+    opts.forEach(function (op, i) {
+      var w = where + ".options[" + i + "]";
+      if (!isObj(op)) { r.err(w, "must be an object"); return; }
+      if (!str(op.id) || !SHORT_ID.test(op.id)) r.err(w + ".id", "a short id is required"); else if (oid[op.id]) r.err(w + ".id", "duplicate option id"); else oid[op.id] = 1;
+      if (typeof op.correct !== "boolean") r.err(w + ".correct", "must be true or false");
+      if (op.correct === true) right++;
+      pair(r, w + ".text", op.text, o);
+      pair(r, w + ".feedback", op.feedback, o);
+    });
+    if (c.kind === "single" && right !== 1) r.err(where, "a single-answer check needs exactly one correct option (found " + right + ")");
+    if (c.kind === "multi" && right < 1) r.err(where, "a multiple-answer check needs at least one correct option");
+    pair(r, where + ".explanation", c.explanation, o);
+    if (c.narration != null) pair(r, where + ".narration", c.narration, Object.assign({}, o, { optional: true }));
+  }
+  function validLink(r, where, l, o, ctx) {
+    if (!isObj(l)) { r.err(where, "must be an object"); return; }
+    var kinds = ["lab", "studio", "route"].filter(function (k) { return l[k] != null; });
+    if (kinds.length !== 1) r.err(where, "exactly one of lab, studio or route is required");
+    if (l.lab != null && ctx.labs && !ctx.labs[l.lab]) r.err(where + ".lab", "\"" + l.lab + "\" is not a lab in units.json");
+    if (l.studio != null && ctx.studios && !ctx.studios[l.studio]) r.err(where + ".studio", "\"" + l.studio + "\" is not an experience in studios.json");
+    if (l.studio != null && ctx.studios && ctx.studios[l.studio] && ctx.studios[l.studio].status !== "available") r.warn(where + ".studio", "\"" + l.studio + "\" is not available yet, so it will not link");
+    if (l.route != null && ROUTES.indexOf(l.route) < 0) r.err(where + ".route", "\"" + l.route + "\" is not a known student route (" + ROUTES.join(", ") + ")");
+    pair(r, where + ".why", l.why, o);
+  }
+  function validNarr(r, where, v, o) { if (v != null) pair(r, where + ".narration", v, Object.assign({}, o, { optional: true })); }
+
+  /** Validate one concept lesson. ctx: { file (name without .json), labs, studios (id → entry), mediaExists (path → bool),
+      glossary (id → true, optional) }. Returns { errors, warnings, missingEs }. */
+  function validateLesson(L, ctx) {
+    ctx = ctx || {};
+    var r = report(), missingEs = [], seen = { hit: false };
+    if (!isObj(L)) { r.err("lesson", "must be a JSON object"); return r; }
+    if (L.schema !== SCHEMA) r.err("schema", "must be " + SCHEMA);
+    if (!str(L.id) || !ID_RE.test(L.id)) r.err("id", "must look like u6-ethos-pathos-logos (unit, then lowercase words joined by hyphens), or x-occasion-toast for Extended Learning");
+    if (ctx.file && L.id !== ctx.file) r.err("id", "\"" + L.id + "\" does not match the file name \"" + ctx.file + ".json\"");
+    if (!semver(L.version)) r.err("version", "must be MAJOR.MINOR.PATCH, e.g. 0.1.0");
+    if (STATUSES.indexOf(L.status) < 0) r.err("status", "must be placeholder, draft or approved");
+    var rv = isObj(L.review) ? L.review : {};
+    LANGS.forEach(function (lg) { if (REVIEWS.indexOf(rv[lg]) < 0) r.err("review." + lg, "must be draft or approved"); });
+    var esOk = rv.es === "approved";
+    var o = { esApproved: esOk, missingEs: missingEs, placeholderSeen: seen };
+    if (!str(L.updated) || !/^\d{4}-\d{2}-\d{2}$/.test(L.updated)) r.err("updated", "must be YYYY-MM-DD");
+    if (!Array.isArray(L.changes) || !L.changes.length) r.err("changes", "at least one change entry is required");
+    else {
+      L.changes.forEach(function (c, i) { if (!isObj(c) || !semver(c.version) || !str(c.date) || !str(c.by) || !str(c.note)) r.err("changes[" + i + "]", "needs version, date, by and note"); });
+      if (L.changes[L.changes.length - 1].version !== L.version) r.warn("changes", "the last entry's version is not the lesson version " + L.version);
+    }
+    if (!Array.isArray(L.authors) || !L.authors.length || !L.authors.every(function (a) { return isObj(a) && str(a.role) && str(a.name); })) r.err("authors", "list each author as { role, name }");
+    pair(r, "title", L.title, o); pair(r, "summary", L.summary, o); pair(r, "essentialQuestion", L.essentialQuestion, o);
+    var path = L.path || "all";
+    if (["all", "hs", "col"].indexOf(path) < 0) r.err("path", "must be all, hs or col");
+    // Objectives: the targets of these cards. The day's objectives stay in lessons.json.
+    if (!isObj(L.objectives)) r.err("objectives", "required: { learn, lang, college? }");
+    else { pair(r, "objectives.learn", L.objectives.learn, o); pair(r, "objectives.lang", L.objectives.lang, o); if (L.objectives.college != null) pair(r, "objectives.college", L.objectives.college, o); }
+    if (L.objectiveCheck != null) r.err("objectiveCheck", "objective checks now live in data/learn/objective-checks.json, keyed by lesson day, so they match that day's objectives");
+    // Alignment
+    var al = L.alignment;
+    if (!isObj(al)) r.err("alignment", "required");
+    else {
+      // C8: exactly one of unit (core, u1–u6) or area (Extended Learning, x- ids). An x- lesson never has a unit (no unit 7).
+      if (str(L.id) && EXT_ID_RE.test(L.id)) {
+        if (al.unit != null) r.err("alignment.unit", "an Extended Learning lesson has an area, never a unit");
+        if (!str(al.area) || !SHORT_ID.test(al.area)) r.err("alignment.area", "required for an Extended Learning lesson (for example special-occasion)");
+        else if (ctx.areas && !ctx.areas[al.area]) r.err("alignment.area", "\"" + al.area + "\" is not an area in data/learn/index.json extended.areas");
+      } else {
+        if (al.area != null) r.err("alignment.area", "a core lesson has a unit, never an area");
+        if (!(al.unit >= 1 && al.unit <= 6)) r.err("alignment.unit", "must be 1–6");
+        else if (str(L.id) && CORE_ID_RE.test(L.id) && Number(L.id[1]) !== al.unit) r.err("alignment.unit", "unit " + al.unit + " does not match the id prefix " + L.id.slice(0, 2));
+      }
+      if (!str(al.module) || !al.module) r.err("alignment.module", "required");
+      if (!str(al.topic) || !al.topic) r.err("alignment.topic", "required");
+      if (!Array.isArray(al.textbook)) r.err("alignment.textbook", "a list (may be empty)");
+      else al.textbook.forEach(function (t, i) { if (!isObj(t) || !(t.chapter >= 1 && t.chapter <= 15)) r.err("alignment.textbook[" + i + "]", "needs a chapter number"); });
+      if (al.related != null && !(Array.isArray(al.related) && al.related.every(function (x) { return ID_RE.test(x); }))) r.err("alignment.related", "a list of lesson ids");
+    }
+    // Minutes per pathway
+    var m = L.minutes, hasCol = cardsFor(L, "col").length > cardsFor(L, "hs").length;
+    if (!isObj(m)) r.err("minutes", "required: { hs, col } estimated minutes for each pathway");
+    else {
+      if (path !== "col" && !(m.hs > 0 && m.hs <= 60)) r.err("minutes.hs", "estimated high school minutes (1–60)");
+      if (path !== "hs" && !(m.col > 0 && m.col <= 60)) r.err("minutes.col", "estimated college minutes (1–60)");
+      if (m.hs > 0 && m.col > 0 && m.col < m.hs) r.err("minutes", "college minutes include the college cards, so they cannot be less than high school minutes");
+      if (hasCol && m.hs > 0 && m.col === m.hs) r.warn("minutes", "there are college-only cards but college and high school minutes are the same");
+    }
+    // Vocabulary
+    var vocab = {};
+    (Array.isArray(L.vocabulary) ? L.vocabulary : L.vocabulary == null ? [] : (r.err("vocabulary", "must be a list"), [])).forEach(function (t, i) {
+      var w = "vocabulary[" + i + "]";
+      if (!isObj(t) || !str(t.id) || !SHORT_ID.test(t.id)) { r.err(w + ".id", "a short lowercase id is required"); return; }
+      if (vocab[t.id]) r.err(w + ".id", "duplicate term id"); vocab[t.id] = 1;
+      pair(r, w + ".term", t.term, o); pair(r, w + ".def", t.def, o);
+      if (t.example != null) pair(r, w + ".example", t.example, o);
+      validNarr(r, w, t.narration, o);
+      if (t.glossary != null && ctx.glossary && !ctx.glossary[t.glossary]) r.warn(w + ".glossary", "\"" + t.glossary + "\" is not in the glossary");
+      // Refinement C: optional pronunciation respellings (one or both languages) and a cognate marker.
+      if (t.pronounce != null) {
+        if (!isObj(t.pronounce) || !LANGS.some(function (lg) { return str(t.pronounce[lg]) && norm(t.pronounce[lg]); })) r.err(w + ".pronounce", "{ en?, es? }: a short respelling such as \"EE-thohs\" in at least one language");
+        else LANGS.forEach(function (lg) { var x = t.pronounce[lg]; if (x == null) return; if (!str(x)) r.err(w + ".pronounce." + lg, "a string"); else { if (words(x) > 6 || x.length > 40) r.err(w + ".pronounce." + lg, "keep it short (a respelling, not a sentence)"); scanText(r, w + ".pronounce." + lg, x, o); } });
+      }
+      if (t.cognate != null && typeof t.cognate !== "boolean") r.err(w + ".cognate", "true when the English and Spanish terms are cognates");
+    });
+    // Sources and rights
+    var src = {}, blocked = [];
+    if (!Array.isArray(L.sources) || !L.sources.length) r.err("sources", "list every source, including { type: \"original\" }");
+    else L.sources.forEach(function (s, i) {
+      var w = "sources[" + i + "]";
+      if (!isObj(s) || !str(s.id) || !SHORT_ID.test(s.id)) { r.err(w + ".id", "a short id is required"); return; }
+      if (src[s.id]) r.err(w + ".id", "duplicate source id"); src[s.id] = s;
+      if (SOURCE_TYPES.indexOf(s.type) < 0) r.err(w + ".type", "must be one of " + SOURCE_TYPES.join(", "));
+      if (SOURCE_USES.indexOf(s.use) < 0) r.err(w + ".use", "must be one of " + SOURCE_USES.join(", "));
+      if (!str(s.title) || !s.title) r.err(w + ".title", "required");
+      if (s.url != null && !/^https:\/\//.test(s.url)) r.err(w + ".url", "must start with https://");
+      var lic = s.license;
+      var licOk = lic === "original" || lic === "public domain" || lic === "permission" || lic === "pending" || /^CC (BY|BY-SA|BY-NC|BY-NC-SA|BY-ND|BY-NC-ND) \d\.\d$/.test(lic || "") || lic === "CC0 1.0";
+      if (!licOk) r.err(w + ".license", "must be original, public domain, permission, pending, CC0 1.0 or a Creative Commons code such as CC BY 4.0");
+      if (/^CC /.test(lic || "") && !/^https:\/\/creativecommons\.org\//.test(s.licenseUrl || "")) r.warn(w + ".licenseUrl", "add the license's creativecommons.org address");
+      if (s.type === "original" && lic !== "original") r.err(w + ".license", "original writing uses license \"original\"");
+      var needsRights = s.type === "legacy-adapted" || s.type === "licensed" || lic === "pending" || lic === "permission";
+      if (needsRights && typeof s.rightsConfirmed !== "boolean") r.err(w + ".rightsConfirmed", "required (true or false) for " + (lic === "pending" ? "a pending license" : s.type + " material"));
+      if (needsRights && s.rightsConfirmed !== true) blocked.push(s.id);
+      if (lic === "pending" && s.rightsConfirmed === true) r.err(w, "a pending license cannot have confirmed rights; record the actual license");
+    });
+    // Refinement A: textbook readings. Lessons add optional "explore" section links; an "assigned" entry may only refer to a
+    // chapter the pacing already assigns on one of this lesson's placement days (assignments come from pacing, never from here).
+    var reads = {}, eds = {};
+    ((ctx.textbooks && ctx.textbooks.editions) || EDITIONS.map(function (id) { return { id: id, pathways: id === "manifold-4.2" ? ["col"] : ["hs"] }; })).forEach(function (e) { eds[e.id] = e; });
+    if (L.readings != null) (Array.isArray(L.readings) ? L.readings : (r.err("readings", "must be a list"), [])).forEach(function (x, i) {
+      var w = "readings[" + i + "]";
+      if (!isObj(x) || !str(x.id) || !SHORT_ID.test(x.id)) { r.err(w + ".id", "a short id such as r1"); return; }
+      if (reads[x.id]) r.err(w + ".id", "duplicate reading id"); reads[x.id] = x;
+      var ed = eds[x.edition];
+      if (!ed) r.err(w + ".edition", "must be one of " + Object.keys(eds).join(", "));
+      if (["hs", "col"].indexOf(x.path) < 0) r.err(w + ".path", "hs or col (each edition serves one pathway)");
+      else if (ed && ed.pathways.indexOf(x.path) < 0) r.err(w + ".path", x.edition + " is the " + ed.pathways.join("/") + " edition, not " + x.path);
+      if (["explore", "assigned"].indexOf(x.role) < 0) r.err(w + ".role", "explore (optional) or assigned");
+      if (!(x.chapter >= 1 && x.chapter <= 15 && Math.floor(x.chapter) === x.chapter)) r.err(w + ".chapter", "1–15");
+      if (x.section != null && !(str(x.section) && /^\d{1,2}\.\d{1,2}$/.test(x.section))) r.err(w + ".section", "like \"13.2\"");
+      if (x.section != null && x.chapter && String(x.section).split(".")[0] !== String(x.chapter)) r.err(w + ".section", "section " + x.section + " is not in chapter " + x.chapter);
+      pair(r, w + ".title", x.title, o);
+      if (!str(x.url) || !/^https:\/\//.test(x.url)) r.err(w + ".url", "an https address");
+      else if (ed && ed.host && x.url.indexOf("https://" + ed.host + "/") !== 0) r.err(w + ".url", "must be on " + ed.host + " (the " + x.edition + " site)");
+      if (x.why != null) pair(r, w + ".why", x.why, o);
+      if (x.role === "assigned" && ctx.assignedChapters) {
+        var a = ctx.assignedChapters(L.id, x.path) || [];
+        if (a.indexOf(x.chapter) < 0) r.err(w + ".role", "the pacing doesn't assign chapter " + x.chapter + " on this lesson's planned days; use role \"explore\" (lessons never create assignments)");
+      }
+    });
+    // Cards
+    var cards = Array.isArray(L.cards) ? L.cards : (r.err("cards", "required list"), []);
+    var cid = {}, checkIds = {};
+    cards.forEach(function (c, i) {
+      var w = "cards[" + i + "]" + (c && str(c.id) ? " (" + c.id + ")" : "");
+      if (!isObj(c)) { r.err(w, "must be an object"); return; }
+      if (!str(c.id) || !/^c\d{2,3}$/.test(c.id)) r.err(w + ".id", "card ids look like c01, c02 …");
+      else if (cid[c.id]) r.err(w + ".id", "duplicate card id"); else cid[c.id] = 1;
+      if (CARD_TYPES.indexOf(c.type) < 0) { r.err(w + ".type", "must be one of " + CARD_TYPES.join(", ")); return; }
+      if (c.path != null && ["all", "hs", "col"].indexOf(c.path) < 0) r.err(w + ".path", "must be all, hs or col");
+      if (path !== "all" && c.path && c.path !== "all" && c.path !== path) r.err(w + ".path", "this lesson is only for the " + path + " pathway");
+      pair(r, w + ".heading", c.heading, o);
+      if (isObj(c.heading) && words(c.heading.en) > 10) r.warn(w + ".heading", "headings are meant to be short (about 8 words)");
+      if (!Array.isArray(c.sourceIds) || !c.sourceIds.length) r.err(w + ".sourceIds", "required: the sources this card uses (e.g. [\"s-original\"])");
+      else c.sourceIds.forEach(function (s) { if (!src[s]) r.err(w + ".sourceIds", "\"" + s + "\" is not in sources"); });
+      var bo = Object.assign({}, o, { kind: "list", wordLimit: WORD_WARN });
+      var needsBody = c.type === "intro" || c.type === "concept";
+      if (needsBody || c.body != null) pair(r, w + ".body", c.body, Object.assign({}, bo, { optional: !needsBody }));
+      if (c.list != null) pair(r, w + ".list", c.list, Object.assign({}, o, { kind: "list", sameLength: true }));
+      if (c.minutes != null && !(c.minutes > 0 && c.minutes <= 30)) r.err(w + ".minutes", "1–30");
+      validNarr(r, w, c.narration, o);
+      if (c.audio != null) r.err(w + ".audio", "recordings are listed in data/narration.json, not in lesson files (see Narration)");
+      if (c.readingIds != null) { if (!Array.isArray(c.readingIds) || !c.readingIds.length) r.err(w + ".readingIds", "a list of reading ids"); else c.readingIds.forEach(function (id) { if (!reads[id]) r.err(w + ".readingIds", "\"" + id + "\" is not in readings"); else if (reads[id].role !== "explore") r.err(w + ".readingIds", "\"" + id + "\" is an assigned reading; cards link only optional (explore) readings"); }); }
+      if (c.image != null) {
+        var im = c.image;
+        var okPath = function (src) { return str(src) && (src.indexOf("media/learn/" + L.id + "/") === 0 || src.indexOf("media/learn/shared/") === 0) && /^media\/learn\/[a-z0-9-]+\/[a-z0-9][a-z0-9._-]*\.(svg|webp|png|jpg)$/.test(src); };
+        // Refinement D: a path, or { en, es } paths when the visual contains words (both languages required).
+        var variants = function (v) { return isObj(v) ? LANGS.map(function (lg) { return v[lg]; }) : [v]; };
+        var okSrc = function (v) { return variants(v).every(okPath) && (!isObj(v) || Object.keys(v).every(function (k) { return LANGS.indexOf(k) >= 0; })); };
+        if (!isObj(im) || !okSrc(im.src)) r.err(w + ".image.src", "must be media/learn/" + L.id + "/<name>.svg|webp|png|jpg (or media/learn/shared/…), or { en, es } with one such path per language");
+        else {
+          if (im.kind != null && ["diagram", "illustration", "photo", "comparison"].indexOf(im.kind) < 0) r.err(w + ".image.kind", "diagram, illustration, photo or comparison");
+          if (im.ai != null && typeof im.ai !== "boolean") r.err(w + ".image.ai", "true when the image is AI-generated");
+          if (im.ai === true && !/\bAI\b|IA\b|generated|generad/i.test(im.credit || "")) r.err(w + ".image.credit", "say it is AI-generated and name the tool");
+          if (im.dark != null) { if (!okSrc(im.dark) || isObj(im.dark) !== isObj(im.src)) r.err(w + ".image.dark", "a dark-mode version in the same folder (per language when src is per language)"); else if (ctx.mediaExists && im.present === true) variants(im.dark).forEach(function (f) { if (!ctx.mediaExists(f)) r.err(w + ".image.dark", f + " is not in site/"); }); }
+          if (typeof im.present !== "boolean") r.err(w + ".image.present", "true or false");
+          if (ctx.mediaExists && im.present === true) variants(im.src).forEach(function (f) { if (!ctx.mediaExists(f)) r.err(w + ".image", "present is true but " + f + " is not in site/"); });
+          if (ctx.mediaExists && im.present === false && variants(im.src).every(function (f) { return ctx.mediaExists(f); })) r.warn(w + ".image", "the file exists; set present to true");
+          pair(r, w + ".image.alt", im.alt, o);
+          if (im.caption != null) pair(r, w + ".image.caption", im.caption, o);
+          // C9.1: a graphic with words may carry its full text version (shown folded under the figure; never narrated).
+          if (im.text != null) pair(r, w + ".image.text", im.text, o);
+          if (!str(im.credit) || !im.credit) r.err(w + ".image.credit", "required");
+          if (!str(im.license) || !im.license) r.err(w + ".image.license", "required");
+          if (im.sourceId != null && !src[im.sourceId]) r.err(w + ".image.sourceId", "not in sources");
+          // C9 (visual refinements): optional presentation hints. layout "hero" = image first, across the card (scenario
+          // openings); size "small" = never wider than its own pixels (low-resolution contextual images). width/height =
+          // the file's pixel size, so the page reserves the right space and never stretches a small picture.
+          if (im.layout != null && ["hero", "inline"].indexOf(im.layout) < 0) r.err(w + ".image.layout", "hero or inline");
+          if (im.size != null && im.size !== "small") r.err(w + ".image.size", "small (or leave it out)");
+          if (im.layout === "hero" && im.size === "small") r.err(w + ".image.layout", "a small image can't be a hero image");
+          ["width", "height"].forEach(function (f) { if (im[f] != null && !(Math.floor(im[f]) === im[f] && im[f] >= 16 && im[f] <= 8000)) r.err(w + ".image." + f, "the file's size in pixels (16–8000)"); });
+          if ((im.width == null) !== (im.height == null)) r.err(w + ".image", "width and height go together");
+          if (im.layout === "hero" && !(im.width >= 1200)) r.err(w + ".image.layout", "a hero image needs at least 1200 px of width (give width and height)");
+          if (variants(im.src).some(function (f) { return /\.(webp|png|jpg)$/.test(f || ""); }) && im.width == null) r.warn(w + ".image", "give width and height for a raster image (no stretching, no layout shift)");
+        }
+      }
+      if (c.mll != null) {
+        if (!isObj(c.mll)) r.err(w + ".mll", "must be an object");
+        else {
+          if (c.mll.frames != null) pair(r, w + ".mll.frames", c.mll.frames, Object.assign({}, o, { kind: "list", sameLength: true }));
+          if (c.mll.tip != null) pair(r, w + ".mll.tip", c.mll.tip, o);
+          if (c.mll.visual != null) pair(r, w + ".mll.visual", c.mll.visual, o);
+          (c.mll.terms || []).forEach(function (t) { if (!vocab[t]) r.err(w + ".mll.terms", "\"" + t + "\" is not in vocabulary"); });
+        }
+      }
+      if (c.type === "vocabulary") {
+        var ts = Array.isArray(c.terms) ? c.terms : [];
+        if (ts.length < 1 || ts.length > 4) r.err(w + ".terms", "1–4 vocabulary ids");
+        ts.forEach(function (t) { if (!vocab[t]) r.err(w + ".terms", "\"" + t + "\" is not in vocabulary"); });
+      }
+      if (c.type === "example") {
+        var ex = Array.isArray(c.examples) ? c.examples : [];
+        if (!ex.length || ex.length > 4) r.err(w + ".examples", "1–4 examples");
+        ex.forEach(function (e, j) {
+          if (!isObj(e) || ["example", "nonExample"].indexOf(e.kind) < 0) { r.err(w + ".examples[" + j + "].kind", "example or nonExample"); return; }
+          pair(r, w + ".examples[" + j + "].text", e.text, o); pair(r, w + ".examples[" + j + "].why", e.why, o);
+          // Optional descriptive label in place of "Example" / "Not an example" (e.g. "Effective use" / "Misuse").
+          if (e.label != null) { pair(r, w + ".examples[" + j + "].label", e.label, o); if (isObj(e.label) && words(e.label.en) > 5) r.warn(w + ".examples[" + j + "].label", "labels are meant to be short (2–4 words)"); }
+        });
+      }
+      if (c.type === "check") validCheck(r, w + ".check", c.check, o, checkIds);
+      if (c.type === "takeaways") {
+        pair(r, w + ".points", c.points, Object.assign({}, o, { kind: "list", sameLength: true }));
+        var n = isObj(c.points) && Array.isArray(c.points.en) ? c.points.en.length : 0;
+        if (n < 2 || n > 5) r.err(w + ".points", "2–5 takeaways");
+      }
+      if (c.type === "practice") {
+        // Refinement B: a short speaking activity with people. Ungraded, skippable; nothing is typed, recorded or timed.
+        pair(r, w + ".prompt", c.prompt, o);
+        if (["partner", "solo", "group"].indexOf(c.mode) < 0) r.err(w + ".mode", "partner, solo or group");
+        if (!(c.minutes >= 1 && c.minutes <= 15)) r.err(w + ".minutes", "an estimate of 1–15 minutes is required for practice");
+        if (c.frames != null) pair(r, w + ".frames", c.frames, Object.assign({}, o, { kind: "list", sameLength: true }));
+        if (c.tips != null) pair(r, w + ".tips", c.tips, Object.assign({}, o, { kind: "list", sameLength: true }));
+        ["record", "timer", "response", "upload", "input"].forEach(function (k) { if (c[k] != null) r.err(w + "." + k, "practice cards never record, time or collect anything"); });
+      }
+      if (c.type === "lab") {
+        var ls = Array.isArray(c.links) ? c.links : [];
+        if (!ls.length || ls.length > 4) r.err(w + ".links", "1–4 links");
+        ls.forEach(function (l, j) { validLink(r, w + ".links[" + j + "]", l, o, ctx); });
+      }
+    });
+    // Card counts per pathway: 3 minimum; 6–12 is a guideline.
+    ["hs", "col"].forEach(function (p) {
+      if (path !== "all" && path !== p) return;
+      var n = cardsFor(L, p).length;
+      if (n < CARD_LIMITS.min) r.err("cards", n + " cards on the " + p + " pathway; at least " + CARD_LIMITS.min + " are needed");
+      else if (n > CARD_LIMITS.max) r.err("cards", n + " cards on the " + p + " pathway; split the lesson (at most " + CARD_LIMITS.max + ")");
+      else if (n > CARD_LIMITS.guideHigh) r.warn("cards", n + " cards on the " + p + " pathway; 6–12 is the guideline");
+    });
+    if (cards.length && cards[0].type !== "intro") r.warn("cards[0]", "the first card is usually an intro card");
+    if (L.apply != null) (Array.isArray(L.apply) ? L.apply : (r.err("apply", "must be a list"), [])).forEach(function (l, i) { validLink(r, "apply[" + i + "]", l, o, ctx); });
+    if (L.review != null && !isObj(L.review)) r.err("review", "must be { en, es }");
+    if (L.reviewPlan != null) {
+      var rp = L.reviewPlan;
+      if (!isObj(rp)) r.err("reviewPlan", "must be an object");
+      else {
+        if (rp.cards != null) { if (!Array.isArray(rp.cards) || !rp.cards.length) r.err("reviewPlan.cards", "a list of card ids"); else rp.cards.forEach(function (c) { if (!cid[c]) r.err("reviewPlan.cards", "\"" + c + "\" is not a card"); }); }
+        if (rp.intro != null) pair(r, "reviewPlan.intro", rp.intro, o);
+        if (rp.minutes != null && !isObj(rp.minutes)) r.err("reviewPlan.minutes", "{ hs, col }");
+      }
+    }
+    // Status gates
+    if (seen.hit && L.status !== "placeholder") r.err("status", "the lesson contains placeholder text, so its status must be placeholder");
+    if (L.status === "placeholder" && !seen.hit) r.warn("status", "status is placeholder but no placeholder text was found");
+    if (L.status === "approved") {
+      if (rv.en !== "approved" || rv.es !== "approved") r.err("status", "approved needs both the English and Spanish reviews approved");
+      if (missingEs.length) r.err("status", "approved, but Spanish is missing in " + missingEs.length + " place(s)");
+      if (blocked.length) r.err("status", "approved, but source(s) " + blocked.join(", ") + " do not have confirmed rights");
+    } else if (blocked.length) r.warn("sources", "source(s) " + blocked.join(", ") + " have unconfirmed rights: fine for draft review, blocked from approval");
+    if (missingEs.length && L.status !== "approved") r.warn("es", "Spanish not written yet in " + missingEs.length + " place(s)");
+    r.missingEs = missingEs;
+    delete r.err; delete r.warn;
+    return r;
+  }
+
+  /** The manifest (data/learn/index.json). ctx: { lessonKeys (key → true), lessonFiles (id → true) }. */
+  function validateManifest(M, ctx) {
+    ctx = ctx || {};
+    var r = report();
+    if (!isObj(M) || M.schema !== SCHEMA) { r.err("index", "must be { schema: 1, placements: [...] }"); delete r.err; delete r.warn; return r; }
+    var seen = {}, initial = {};
+    (Array.isArray(M.placements) ? M.placements : (r.err("placements", "required list"), [])).forEach(function (p, i) {
+      var w = "placements[" + i + "]";
+      if (!isObj(p)) { r.err(w, "must be an object"); return; }
+      if (!str(p.lesson) || !ID_RE.test(p.lesson)) r.err(w + ".lesson", "a lesson id");
+      else if (!CORE_ID_RE.test(p.lesson)) r.err(w + ".lesson", "Extended Learning (x-) lessons are never placed on a planned day; list them in extended.lessons");
+      if (!str(p.key) || !KEY_RE.test(p.key)) r.err(w + ".key", "a lesson key such as w13d1");
+      else if (ctx.lessonKeys && !ctx.lessonKeys[p.key]) r.err(w + ".key", p.key + " is not a planned day in lessons.json");
+      if (["initial", "review"].indexOf(p.kind) < 0) r.err(w + ".kind", "initial or review");
+      if (!(p.order >= 1 && p.order <= 9 && Math.floor(p.order) === p.order)) r.err(w + ".order", "1–9");
+      var id = p.lesson + "@" + p.key;
+      if (seen[id]) r.err(w, "duplicate placement " + id); seen[id] = 1;
+      if (p.kind === "initial") { if (initial[p.lesson]) r.warn(w, p.lesson + " has more than one initial placement; later ones resume nothing and start fresh"); initial[p.lesson] = p.key; }
+      if (p.awaiting != null && typeof p.awaiting !== "boolean") r.err(w + ".awaiting", "true or false");
+      if (ctx.lessonFiles) {
+        if (!p.awaiting && !ctx.lessonFiles[p.lesson]) r.err(w, "data/learn/" + p.lesson + ".json does not exist (mark the placement awaiting: true until it is delivered)");
+        if (p.awaiting && ctx.lessonFiles[p.lesson]) r.warn(w, "data/learn/" + p.lesson + ".json exists; remove awaiting to use it");
+      }
+      if (p.note != null && !str(p.note)) r.err(w + ".note", "a string");
+      // C8 (authorized short-week protection): an optional review offered in another class for one semester and group
+      // when this placement's own planned day folds there. A lesson key, never a date; never a required task or check.
+      if (p.ifFolded != null) {
+        if (!isObj(p.ifFolded) || !Object.keys(p.ifFolded).length) r.err(w + ".ifFolded", "{ \"spring odd\": \"w07d1\", … }");
+        else Object.keys(p.ifFolded).forEach(function (g) {
+          var k = p.ifFolded[g];
+          if (GROUP_KEYS.indexOf(g) < 0) r.err(w + ".ifFolded", "\"" + g + "\" must be one of " + GROUP_KEYS.join(", "));
+          if (!str(k) || !KEY_RE.test(k)) r.err(w + ".ifFolded." + g, "a lesson key such as w07d1");
+          else if (ctx.lessonKeys && !ctx.lessonKeys[k]) r.err(w + ".ifFolded." + g, k + " is not a planned day in lessons.json");
+          else if (k === p.key) r.err(w + ".ifFolded." + g, "must be another planned day");
+          else if (ctx.performanceKeys && ctx.performanceKeys[k]) r.err(w + ".ifFolded." + g, k + " is a speech day (protected performance)");
+        });
+      }
+    });
+    (M.placements || []).forEach(function (p, i) {
+      if (p && p.kind === "review" && initial[p.lesson] && p.key <= initial[p.lesson]) r.warn("placements[" + i + "]", "the review (" + p.key + ") comes before the initial lesson (" + initial[p.lesson] + ")");
+    });
+    // C8: Extended Learning catalog: areas and x- lessons, by order, never by day (no key, no date, no unit).
+    if (M.extended != null) {
+      var X = M.extended, areas = {}, xs = {};
+      if (!isObj(X)) r.err("extended", "{ areas: [...], lessons: [...] }");
+      else {
+        (Array.isArray(X.areas) ? X.areas : (r.err("extended.areas", "required list"), [])).forEach(function (a, i) {
+          var w = "extended.areas[" + i + "]";
+          if (!isObj(a)) { r.err(w, "must be an object"); return; }
+          if (!str(a.id) || !SHORT_ID.test(a.id)) r.err(w + ".id", "a short id such as special-occasion");
+          else if (areas[a.id]) r.err(w + ".id", "duplicate area " + a.id); else areas[a.id] = { order: a.order, n: 0 };
+          if (!(a.order >= 1 && a.order <= 99 && Math.floor(a.order) === a.order)) r.err(w + ".order", "1–99");
+          ["title", "summary"].forEach(function (f) { if (!isObj(a[f]) || !str(a[f].en) || !a[f].en.trim()) r.err(w + "." + f, "English is required"); else if (a[f].es != null && !str(a[f].es)) r.err(w + "." + f + ".es", "a string"); });
+          ["key", "date", "unit", "week"].forEach(function (f) { if (a[f] != null) r.err(w + "." + f, "an area is never tied to the calendar or a unit"); });
+        });
+        var orders = {};
+        (Array.isArray(X.lessons) ? X.lessons : (r.err("extended.lessons", "required list"), [])).forEach(function (e, i) {
+          var w = "extended.lessons[" + i + "]";
+          if (!isObj(e)) { r.err(w, "must be an object"); return; }
+          if (!str(e.lesson) || !EXT_ID_RE.test(e.lesson)) r.err(w + ".lesson", "an Extended Learning id such as x-occasion-toast");
+          else if (xs[e.lesson]) r.err(w, "duplicate entry " + e.lesson); else xs[e.lesson] = true;
+          if (!str(e.area) || !areas[e.area]) r.err(w + ".area", "\"" + e.area + "\" is not one of extended.areas");
+          else areas[e.area].n++;
+          if (!(e.order >= 1 && e.order <= 99 && Math.floor(e.order) === e.order)) r.err(w + ".order", "1–99");
+          else { var ok = (e.area || "") + "#" + e.order; if (orders[ok]) r.err(w + ".order", "two lessons share order " + e.order + " in " + e.area); orders[ok] = true; }
+          ["key", "date", "kind", "unit", "week", "due", "points", "required"].forEach(function (f) { if (e[f] != null) r.err(w + "." + f, "Extended Learning is optional and independent of the calendar: no " + f); });
+          if (e.awaiting != null && typeof e.awaiting !== "boolean") r.err(w + ".awaiting", "true or false");
+          if (ctx.lessonFiles && str(e.lesson)) {
+            if (!e.awaiting && !ctx.lessonFiles[e.lesson]) r.err(w, "data/learn/" + e.lesson + ".json does not exist (mark it awaiting: true until it is delivered)");
+            if (e.awaiting && ctx.lessonFiles[e.lesson]) r.warn(w, "data/learn/" + e.lesson + ".json exists; remove awaiting to use it");
+          }
+        });
+        Object.keys(areas).forEach(function (a) { if (!areas[a].n) r.warn("extended.areas", a + " has no lessons"); });
+      }
+    }
+    delete r.err; delete r.warn;
+    return r;
+  }
+  /** C8: the Extended Learning catalog, areas and lessons in order. keep(id) decides which lessons this viewer sees
+      (approved only for students); an area with no kept lesson is left out. Never dates, keys or required work. */
+  function extendedCatalog(M, keep) {
+    var X = M && isObj(M.extended) ? M.extended : null; if (!X) return [];
+    keep = keep || function () { return true; };
+    var by = function (a, b) { return (a.order || 0) - (b.order || 0); };
+    return (X.areas || []).slice().sort(by).map(function (a) {
+      var ls = (X.lessons || []).filter(function (e) { return e.area === a.id && !e.awaiting && keep(e.lesson); }).sort(by);
+      return { id: a.id, title: a.title, summary: a.summary, lessons: ls.map(function (e) { return { id: e.lesson, order: e.order, placement: e.lesson + "@extended" }; }) };
+    }).filter(function (a) { return a.lessons.length; });
+  }
+
+  /** Objective comprehension checks (data/learn/objective-checks.json), keyed by lesson day so they match lessons.json.
+      ctx: { lessons: lessons.json days }. */
+  function objectivesRev(day) {
+    if (!day) return null;
+    return rev([day.learn && day.learn.en, day.lang && day.lang.en, day.col && day.col.en].filter(Boolean).join("\n"));
+  }
+  function validateObjectiveChecks(F, ctx) {
+    ctx = ctx || {};
+    var r = report();
+    if (!isObj(F) || F.schema !== SCHEMA || !isObj(F.days)) { r.err("objective-checks", "must be { schema: 1, days: { \"wWWdD\": {...} } }"); delete r.err; delete r.warn; return r; }
+    var ids = {};
+    Object.keys(F.days).forEach(function (k) {
+      var e = F.days[k], w = "days." + k, day = ctx.lessons && ctx.lessons[k];
+      if (!KEY_RE.test(k)) { r.err(w, "not a lesson key"); return; }
+      if (ctx.lessons && !day) { r.err(w, "not a planned day in lessons.json"); return; }
+      if (!isObj(e)) { r.err(w, "must be an object"); return; }
+      if (STATUSES.indexOf(e.status) < 0) r.err(w + ".status", "placeholder, draft or approved");
+      var rv = isObj(e.review) ? e.review : {};
+      LANGS.forEach(function (lg) { if (REVIEWS.indexOf(rv[lg]) < 0) r.err(w + ".review." + lg, "draft or approved"); });
+      if (!str(e.objectivesRev) || !/^[0-9a-f]{8}$/.test(e.objectivesRev)) r.err(w + ".objectivesRev", "the revision of the day's objectives these checks were written for (8 hex digits; the validator prints it)");
+      else if (day && e.objectivesRev !== objectivesRev(day)) (e.status === "approved" ? r.err : r.warn)(w + ".objectivesRev", "the day's objectives in lessons.json have changed since these checks were written (now " + objectivesRev(day) + "); re-check the alignment. Until then students don't see these checks.");
+      var o = { esApproved: rv.es === "approved", missingEs: [], placeholderSeen: { hit: false } };
+      var list = Array.isArray(e.checks) ? e.checks : (r.err(w + ".checks", "required list"), []);
+      if (list.length < 1 || list.length > 2) r.err(w + ".checks", "1 or 2 quick checks per day (about a minute each)");
+      list.forEach(function (c, i) {
+        var cw = w + ".checks[" + i + "]";
+        if (!isObj(c)) { r.err(cw, "must be an object"); return; }
+        if (["learn", "lang", "col"].indexOf(c.aligns) < 0) r.err(cw + ".aligns", "learn, lang or col: which of the day's objectives this check is about");
+        if (c.aligns === "col" && day && !day.col) r.err(cw + ".aligns", "this day has no college objective in lessons.json");
+        var local = {}; validCheck(r, cw, c, o, local);
+        if (str(c.id)) { if (ids[k + ":" + c.id]) r.err(cw + ".id", "duplicate"); ids[k + ":" + c.id] = 1; }
+      });
+      if (o.placeholderSeen.hit && e.status !== "placeholder") r.err(w + ".status", "contains placeholder text, so status must be placeholder");
+      if (e.status === "approved" && (rv.en !== "approved" || rv.es !== "approved" || o.missingEs.length)) r.err(w + ".status", "approved needs both reviews approved and all Spanish written");
+    });
+    delete r.err; delete r.warn;
+    return r;
+  }
+
+  /* ---------- narration (static recordings, never generated by the site) ----------
+     Every recordable item has a narration id. The id fixes the file path; the script is built from the visible text
+     (or an override), and its revision is compared with the revision the recording was made from. */
+  var NS = {
+    day: /^day:(w\d\dd[1-5]):(learn|lang|col|success|agenda|exit)$/,
+    journal: /^journal:([a-z0-9-]+):(prompt|share|frames)$/,
+    stage: /^stage:([a-z]+(?:-[a-z]+)?):expect$/, // C10.2: also review, speech, fallback, revisit-done, revisit-open
+    assign: /^assign:([1-6]):(hs|col)$/,
+    concept: /^concept:((?:u[1-6]|x)-[a-z0-9-]+):(c\d{2,3})$/,
+    vocab: /^vocab:((?:u[1-6]|x)-[a-z0-9-]+):([a-z][a-z0-9-]*)$/,
+    pron: /^pron:((?:u[1-6]|x)-[a-z0-9-]+):([a-z][a-z0-9-]*)$/,
+    check: /^check:((?:u[1-6]|x)-[a-z0-9-]+):([a-z][a-z0-9-]*)(:explain)?$/,
+    objcheck: /^objcheck:(w\d\dd[1-5]):([a-z][a-z0-9-]*)$/,
+    // Nov 28 (finding 004): SkillScore questions are read part by part (question; each choice; after checking, each
+    // choice's feedback and the explanation), so the narration follows the shuffled order on screen and never gives an
+    // answer away before the student checks.
+    skill: /^skill:((?:u[1-6]|x)-[a-z0-9-]+):([a-z0-9][a-z0-9-]*)(:(?:opt|fb)-[a-z0-9]+|:explain)?$/
+  };
+  function parseNarrationId(id) {
+    if (!str(id)) return null;
+    var ns = id.split(":")[0], m = NS[ns] && id.match(NS[ns]);
+    return m ? { ns: ns, a: m[1], b: m[2], c: m[3] || null } : null;
+  }
+  /** C10.2: step descriptions are narrated as stage:<id>:expect, where the id is the EXPECT key in lowercase with hyphens
+      (revisitDone ↔ revisit-done), because narration ids and file paths are lowercase. */
+  function expectKey(id) { return String(id).replace(/-([a-z])/g, function (m, c) { return c.toUpperCase(); }); }
+  function expectId(key) { return String(key).replace(/[A-Z]/g, function (c) { return "-" + c.toLowerCase(); }); }
+  function narrationPath(id, lang) { return "media/narration/" + id.replace(/:/g, "/") + "." + lang + ".mp3"; }
+  var WORDS = {
+    example: ["Example.", "Ejemplo."], nonExample: ["Not an example.", "No es un ejemplo."], why: ["Why:", "Por qué:"],
+    choices: ["The choices are:", "Las opciones son:"], option: ["Option", "Opción"], exampleOf: ["Example:", "Ejemplo:"],
+    eq: ["Essential question:", "Pregunta esencial:"], goal: ["Today's goal:", "Meta de hoy:"], words: ["Words for today:", "Palabras de hoy:"],
+    blank: ["blank", "espacio en blanco"], // C10.4: Mr. Bennett's wording (Nov 26)
+    partner: ["With a partner.", "Con un compañero."], solo: ["On your own.", "Por tu cuenta."], group: ["In a small group.", "En un grupo pequeño."]
+  };
+  var w = function (k, lang) { return WORDS[k][lang === "es" ? 1 : 0]; };
+  var t = function (o, lang) { return isObj(o) ? (Array.isArray(o[lang]) ? o[lang].join(" ") : o[lang] || "") : ""; };
+  var sent = function (s) { s = norm(s); return s && !/[.!?:;…"”»]$/.test(s) ? s + "." : s; };
+  // C10.2: a sentence frame's blank (___) is read as the word "blank" / "espacio" (a voice would skip or mangle underscores).
+  var blanks = function (s, lang) { return s ? s.replace(/_{2,}/g, w("blank", lang)) : s; };
+  var join = function (parts) { return parts.map(sent).filter(Boolean).join(" "); };
+  /** The default narration script for a concept card: what is on the card, read in order (CONTENT_SCHEMA.md, Narration). */
+  function cardScript(L, c, lang) {
+    var vocab = {}; (L.vocabulary || []).forEach(function (x) { vocab[x.id] = x; });
+    var p = [t(c.heading, lang)];
+    if (c.type === "intro") { p.push(w("eq", lang) + " " + t(L.essentialQuestion, lang)); p.push(w("goal", lang) + " " + t(L.objectives && L.objectives.learn, lang)); }
+    if (c.body) p.push(t(c.body, lang));
+    if (c.list && Array.isArray(c.list[lang])) p = p.concat(c.list[lang]);
+    if (c.type === "vocabulary") (c.terms || []).forEach(function (id) { var x = vocab[id]; if (x) p.push(termScript(x, lang)); });
+    if (c.type === "example") (c.examples || []).forEach(function (e) { p.push((e.label && norm(t(e.label, lang)) ? sent(t(e.label, lang)) : w(e.kind === "nonExample" ? "nonExample" : "example", lang)) + " " + sent(t(e.text, lang)) + " " + w("why", lang) + " " + t(e.why, lang)); });
+    if (c.type === "practice") { p.push(w(c.mode === "solo" ? "solo" : c.mode === "group" ? "group" : "partner", lang)); p.push(t(c.prompt, lang)); }
+    if (c.type === "check" && c.check) p.push(checkScript(c.check, lang));
+    if (c.type === "takeaways" && c.points && Array.isArray(c.points[lang])) p = p.concat(c.points[lang]);
+    if (c.type === "lab") (c.links || []).forEach(function (l) { p.push(t(l.why, lang)); });
+    return join(p);
+  }
+  function termScript(x, lang) { return join([t(x.term, lang), t(x.def, lang), x.example ? w("exampleOf", lang) + " " + t(x.example, lang) : ""]); }
+  /** Questions are read with lettered choices. Feedback is not narrated: it depends on the answer and is shown as text. */
+  function checkScript(c, lang) {
+    return join([t(c.prompt, lang), w("choices", lang)].concat((c.options || []).map(function (o, i) { return w("option", lang) + " " + String.fromCharCode(65 + i) + ": " + t(o.text, lang); })));
+  }
+  /** The current script for a narration id, or null when the id points at nothing. data: { lessons (lessons.json days),
+      journals (array), units (array), learn (id → lesson), objchecks (objective-checks.json), narration (data/narration.json),
+      expect (stage id → {en, es}) }. Overrides: a card, term or check's `narration`, else narration.json items[id].script. */
+  /** C10.3: what the narrator reads is the script made speakable: the on-screen bold marks (**) are dropped (a voice reads
+      or garbles them, and they cost credits) and a number range is read as one ("1–2 minutes" → "1 to 2 minutes", "1 a 2"). The
+      lesson text on screen is unchanged. */
+  function speakable(s, lang) {
+    return s.replace(/\*\*|__/g, "").replace(/([.!?])\.(?=\s|$)/g, "$1").replace(/(\d)\s*[–-]\s*(\d)/g, "$1 " + (lang === "es" ? "a" : "to") + " $2").replace(/ {2,}/g, " ").trim();
+  }
+  function scriptFor(id, lang, data) { var s = scriptText(id, lang, data); return s == null ? s : speakable(s, lang); }
+  function scriptText(id, lang, data) {
+    var p = parseNarrationId(id); if (!p) return null;
+    var item = data.narration && data.narration.items && data.narration.items[id];
+    var over = item && item.script && norm(item.script[lang]) ? item.script[lang] : null;
+    var L, x;
+    switch (p.ns) {
+      case "day": {
+        var d = data.lessons && data.lessons[p.a]; if (!d) return null;
+        var f = d[p.b]; if (!f) return over;
+        return over || blanks(Array.isArray(f[lang]) ? join(f[lang]) : norm(f[lang]) || null, lang);
+      }
+      case "journal": {
+        var j = (data.journals || []).filter(function (z) { return z.id === p.a; })[0]; if (!j || !j[p.b]) return null;
+        var js = over || (Array.isArray(j[p.b][lang]) ? join(j[p.b][lang]) : norm(j[p.b][lang]) || null);
+        return over ? js : blanks(js, lang);
+      }
+      case "stage": { var e = data.expect && data.expect[expectKey(p.a)]; return e ? over || norm(e[lang]) || null : null; }
+      case "assign": {
+        var u = (data.units || []).filter(function (z) { return String(z.id) === p.a; })[0], a = u && u.assign && u.assign[p.b];
+        return a ? over || (lang === "en" ? join([a.name].concat(a.req || [])) : null) : null; // assignment text is English-only today
+      }
+      case "concept":
+        L = data.learn && data.learn[p.a]; x = L && (L.cards || []).filter(function (c) { return c.id === p.b; })[0];
+        if (!x) return null; return x.narration && norm(x.narration[lang]) ? norm(x.narration[lang]) : over || cardScript(L, x, lang) || null;
+      case "vocab": case "pron":
+        L = data.learn && data.learn[p.a]; x = L && (L.vocabulary || []).filter(function (v) { return v.id === p.b; })[0];
+        if (!x) return null; if (p.ns === "pron") return over || norm(t(x.term, lang)) || null;
+        return x.narration && norm(x.narration[lang]) ? norm(x.narration[lang]) : over || termScript(x, lang) || null;
+      case "check": {
+        L = data.learn && data.learn[p.a]; if (!L) return null;
+        var c = (L.cards || []).map(function (k) { return k.check; }).filter(function (k) { return k && k.id === p.b; })[0];
+        if (!c) return null;
+        if (p.c) return over || norm(t(c.explanation, lang)) || null;
+        return c.narration && norm(c.narration[lang]) ? norm(c.narration[lang]) : over || checkScript(c, lang) || null;
+      }
+      case "skill": {
+        var B = data.skills && data.skills[p.a], sq = B && (B.questions || []).filter(function (k) { return k.id === p.b; })[0];
+        if (!sq) return null; if (over) return over;
+        if (!p.c) return norm(t(sq.prompt, lang)) || null;
+        if (p.c === ":explain") return norm(t(sq.explain, lang)) || null;
+        var so = (sq.options || []).filter(function (k) { return k.id === p.c.replace(/^:(opt|fb)-/, ""); })[0]; if (!so) return null;
+        return norm(t(p.c.indexOf(":opt-") === 0 ? so.text : so.feedback, lang)) || null;
+      }
+      case "objcheck": {
+        var oc = data.objchecks && data.objchecks.days && data.objchecks.days[p.a];
+        var q = oc && (oc.checks || []).filter(function (k) { return k.id === p.b; })[0];
+        if (!q) return null; return q.narration && norm(q.narration[lang]) ? norm(q.narration[lang]) : over || checkScript(q, lang) || null;
+      }
+    }
+    return null;
+  }
+  /** Whether a recording can be played. none = nothing listed (no player); missing = listed, file not added yet;
+      stale = recorded from an older script (never played: the text changed); unreviewed = fresh, not yet approved by
+      Mr. Bennett: playable only from a LOCAL copy (ctx.local: localhost or a file), never on a published site, because
+      teacher view and the public development preview are not a privacy boundary (decision, Nov 25, 2026); ok = playable. */
+  function audioState(id, lang, data, ctx) {
+    var item = data.narration && data.narration.items && data.narration.items[id], a = item && item[lang];
+    var script = scriptFor(id, lang, data), cur = script ? rev(script) : null;
+    var base = { id: id, lang: lang, src: narrationPath(id, lang), rev: cur, script: script };
+    if (!a) return Object.assign(base, { state: "none" });
+    if (!a.present) return Object.assign(base, { state: "missing" });
+    if (!cur || a.rev !== cur) return Object.assign(base, { state: "stale", recorded: a.rev });
+    if (!a.reviewed) return Object.assign(base, { state: "unreviewed", playable: !!(ctx && ctx.local) });
+    return Object.assign(base, { state: "ok", playable: true });
+  }
+  /** data/narration.json. ctx: data for scriptFor plus mediaExists. */
+  function validateNarration(N, data, ctx) {
+    ctx = ctx || {};
+    var r = report();
+    if (!isObj(N) || N.schema !== SCHEMA || !isObj(N.items)) { r.err("narration", "must be { schema: 1, items: {} }"); delete r.err; delete r.warn; return r; }
+    // C10.3: the approved narrators (Mr. Bennett, Nov 26, 2026). Optional; when present, every recording must use them.
+    var P = N.production, SETS = ["stability", "similarity_boost", "style", "use_speaker_boost", "speed"];
+    if (P != null) {
+      if (!isObj(P) || !str(P.model) || !isObj(P.narrators) || !isObj(P.settings)) r.err("production", "needs model, narrators and settings");
+      else LANGS.forEach(function (lg) {
+        var n = P.narrators[lg], w = "production.narrators." + lg;
+        if (!isObj(n) || !/^[A-Za-z0-9_-]{1,100}$/.test(n.voice || "") || !str(n.name) || !n.name) { r.err(w, "needs voice (an ElevenLabs voice id) and name"); return; }
+        var st = P.settings[n.settings];
+        if (!isObj(st)) { r.err(w + ".settings", "names a set in production.settings"); return; }
+        Object.keys(st).forEach(function (k) {
+          var v = st[k];
+          if (SETS.indexOf(k) < 0) r.err("production.settings." + n.settings, "unknown setting " + k);
+          else if (k === "use_speaker_boost" ? typeof v !== "boolean" : !(typeof v === "number" && (k === "speed" ? v >= 0.7 && v <= 1.2 : v >= 0 && v <= 1))) r.err("production.settings." + n.settings + "." + k, "out of range");
+        });
+      });
+      if (P.reserved != null && !Array.isArray(P.reserved)) r.err("production.reserved", "a list of roles kept for other voices");
+    }
+    Object.keys(N.items).forEach(function (id) {
+      var it = N.items[id], wh = "items[" + id + "]";
+      if (!parseNarrationId(id)) { r.err(wh, "not a narration id (see CONTENT_SCHEMA.md, Narration)"); return; }
+      if (!isObj(it)) { r.err(wh, "must be an object"); return; }
+      if (it.script != null) pair(r, wh + ".script", it.script, { esApproved: false, missingEs: [] });
+      LANGS.forEach(function (lg) {
+        var a = it[lg]; if (a == null) return;
+        var lw = wh + "." + lg, s = scriptFor(id, lg, Object.assign({}, data, { narration: N }));
+        if (!s) r.err(lw, "there is no " + lg + " text for this id, so nothing can be recorded");
+        if (!isObj(a) || typeof a.present !== "boolean" || typeof a.reviewed !== "boolean") { r.err(lw, "needs present and reviewed (true/false)"); return; }
+        if (a.rev != null && !/^[0-9a-f]{8}$/.test(a.rev)) r.err(lw + ".rev", "8 hex digits");
+        if (a.present && a.rev == null) r.err(lw + ".rev", "a recording must record the script revision it was made from");
+        if (a.reviewed && !a.present) r.err(lw, "reviewed but not present");
+        if (a.present && !a.reviewed) r.warn(lw, "not reviewed: review it on a local copy, and don't commit or publish it until Mr. Bennett has reviewed it (the repository and the development preview are public)");
+        if (ctx.mediaExists) {
+          var file = narrationPath(id, lg), has = ctx.mediaExists(file);
+          if (a.present && !has) r.err(lw, "present is true but " + file + " is not in site/");
+          if (!a.present && has) r.warn(lw, file + " exists; set present to true");
+        }
+        // C10.3: what each recording used and cost; it must be the approved narrator, model and settings.
+        if (a.present) {
+          if (a.chars != null && !(Math.floor(a.chars) === a.chars && a.chars > 0)) r.err(lw + ".chars", "the script's length in characters");
+          if (a.credits != null && !(Math.floor(a.credits) === a.credits && a.credits >= 0)) r.err(lw + ".credits", "whole credits (estimated at the model's rate)");
+          if (a.recorded != null && !/^\d{4}-\d\d-\d\d$/.test(a.recorded)) r.err(lw + ".recorded", "YYYY-MM-DD");
+          if (isObj(P) && isObj(P.narrators) && isObj(P.narrators[lg])) {
+            var nr = P.narrators[lg];
+            if (a.voice !== nr.voice) r.err(lw + ".voice", "instructional narration uses the approved " + lg + " narrator (" + nr.name + ")");
+            if (a.model !== P.model) r.err(lw + ".model", "the approved model is " + P.model);
+            if (a.settings !== nr.settings) r.err(lw + ".settings", "the approved settings are " + nr.settings);
+          }
+        }
+        if (a.present && s && a.rev !== rev(s)) r.warn(lw, "stale: recorded from script " + a.rev + ", the text is now " + rev(s) + ". It will not play until it is re-recorded (or the text is restored).");
+      });
+    });
+    delete r.err; delete r.warn;
+    return r;
+  }
+  /** Every narration id a concept lesson can have (cards, terms, pronunciations, checks, explanations). */
+  function lessonNarrationIds(L) {
+    var ids = [];
+    (L.cards || []).forEach(function (c) {
+      ids.push("concept:" + L.id + ":" + c.id);
+      if (c.check) { ids.push("check:" + L.id + ":" + c.check.id); ids.push("check:" + L.id + ":" + c.check.id + ":explain"); }
+    });
+    (L.vocabulary || []).forEach(function (v) { ids.push("vocab:" + L.id + ":" + v.id); ids.push("pron:" + L.id + ":" + v.id); });
+    return ids;
+  }
+
+  /** C10.2: every daily-lesson narration id the data can fill: objectives, success criteria, agenda and exit per planned day;
+      journal prompt, sentence starters and Stand & Share per journal; and each step description. data: as scriptFor. */
+  function dailyNarrationIds(data) {
+    var ids = [];
+    Object.keys(data.lessons || {}).sort().forEach(function (k) { ["learn", "lang", "col", "success", "agenda", "exit"].forEach(function (f) { if (data.lessons[k][f]) ids.push("day:" + k + ":" + f); }); });
+    (data.journals || []).forEach(function (j) { if (j && /^[a-z0-9-]+$/.test(j.id || "")) ["prompt", "frames", "share"].forEach(function (f) { if (j[f]) ids.push("journal:" + j.id + ":" + f); }); });
+    Object.keys(data.expect || EXPECT).forEach(function (k) { ids.push("stage:" + expectId(k) + ":expect"); });
+    return ids;
+  }
+
+  /* ---------- placements: which concepts belong to a class meeting ---------- */
+  function placementId(p) { return p.lesson + "@" + p.key; }
+  /** C8 (authorized short-week protection): placements whose own planned day folds for this semester and group
+      (folded(key) is true) and that name one of this meeting's keys as their fallback (ifFolded["spring odd"]).
+      Each is returned with fallback = its own key. The same placement id keeps the same practice record. */
+  function fallbacksFor(keys, manifest, groupKey, folded) {
+    return (manifest && Array.isArray(manifest.placements) ? manifest.placements : []).filter(function (p) {
+      return p && !p.awaiting && isObj(p.ifFolded) && keys.indexOf(p.ifFolded[groupKey]) >= 0 && keys.indexOf(p.key) < 0 && folded(p.key);
+    }).map(function (p) { return Object.assign({ id: placementId(p), fallback: p.key }, p); });
+  }
+  /** The placements for a meeting's lesson keys, in the meeting's key order and then `order`. Awaiting ones are skipped. */
+  function placementsFor(keys, manifest) {
+    var list = (manifest && Array.isArray(manifest.placements) ? manifest.placements : []).filter(function (p) { return p && !p.awaiting && keys.indexOf(p.key) >= 0; });
+    return list.slice().sort(function (a, b) { return keys.indexOf(a.key) - keys.indexOf(b.key) || a.order - b.order; })
+      .map(function (p) { return Object.assign({ id: placementId(p) }, p); });
+  }
+  /** Who may see content with this status. Placeholders: teacher view and the preview site only; drafts likewise until
+      Mr. Bennett decides otherwise; approved: everyone. ctx: { teacher, preview }. */
+  function visible(status, ctx) { return status === "approved" || !!(ctx && (ctx.teacher || ctx.preview)); }
+  /** The cards a placement shows on a pathway. A review shows reviewPlan.cards (if set) or the whole lesson. */
+  function placementCards(L, p, path) {
+    var all = cardsFor(L, path);
+    if (p && p.kind === "review" && L.reviewPlan && Array.isArray(L.reviewPlan.cards)) return all.filter(function (c) { return L.reviewPlan.cards.indexOf(c.id) >= 0; });
+    return all;
+  }
+  function placementMinutes(L, p, path) {
+    var m = p && p.kind === "review" && L.reviewPlan && isObj(L.reviewPlan.minutes) ? L.reviewPlan.minutes : L.minutes || {};
+    return path === "col" ? m.col || m.hs || null : m.hs || m.col || null;
+  }
+
+  /** At most two objective checks for a meeting, about two minutes in all. One per lesson day first (so two concepts
+      on one day never repeat the same check), then a second from the first day if there is room. Stale or hidden checks
+      are left out. path: "hs" | "col". */
+  function objectiveChecksFor(keys, F, lessons, path, ctx) {
+    var pools = keys.map(function (k) {
+      var e = F && F.days && F.days[k], d = lessons && lessons[k];
+      if (!e || !d || !visible(e.status, ctx) || e.objectivesRev !== objectivesRev(d)) return [];
+      return (e.checks || []).filter(function (c) {
+        if (path === "col") return c.aligns === "lang" || (d.col ? c.aligns === "col" : c.aligns === "learn");
+        return c.aligns !== "col";
+      }).map(function (c) { return Object.assign({ key: k, nid: "objcheck:" + k + ":" + c.id }, c); });
+    });
+    var out = [], seenText = {};
+    for (var round = 0; out.length < 2 && round < 2; round++) pools.forEach(function (pl) {
+      var c = pl[round]; if (!c || out.length >= 2) return;
+      /* C3: "the same question" = the same prompt AND the same answer choices. Two days whose checks share a stem but
+         ask about different objectives are different questions, so both stay available in a shared meeting. */
+      var tx = [norm(c.prompt && c.prompt.en)].concat((c.options || []).map(function (o) { return norm(o.text && o.text.en); })).join("\u0001").toLowerCase();
+      if (seenText[tx]) return; seenText[tx] = 1; out.push(c);
+    });
+    return out;
+  }
+
+  /* ---------- the daily stages (shared by the Guided and Full Lesson views) ----------
+     One ordered list built from the data that exists for a meeting. Guided Learning shows one stage at a time;
+     the Full Lesson view shows them all. Both use this list, so there is one daily lesson system, not two. */
+  var EXPECT = {
+    // Nov 28 (Module 1 acceptance finding 006): "Nothing to turn in" read as "nothing is due today"; it means this step only.
+    objectives: { en: "Read what you will learn today and how you will know you have learned it. There's nothing to submit during this step.", es: "Lee lo que vas a aprender hoy y cómo sabrás que lo aprendiste. En este paso no se entrega nada." },
+    objcheck: { en: "One or two quick questions about today's goal. They are practice: you can try again, and they are not graded.", es: "Una o dos preguntas rápidas sobre la meta de hoy. Son práctica: puedes intentarlo otra vez y no se califican." },
+    journal: { en: "Write by hand in your journal for about 10 minutes. There is no wrong answer: write what you think.", es: "Escribe a mano en tu diario unos 10 minutos. No hay respuestas incorrectas: escribe lo que piensas." },
+    share: { en: "Stand up and talk with one classmate you haven't shared with yet. It is a short conversation with one partner, not a speech to the whole class, and you choose what to share from what you wrote.", es: "Ponte de pie y habla con un compañero con quien todavía no hayas compartido. Es una conversación corta con una persona, no un discurso para toda la clase, y tú eliges qué compartir de lo que escribiste." },
+    agenda: { en: "Here is the whole plan for today, so you know what is coming.", es: "Este es el plan completo de hoy, para que sepas lo que viene." },
+    speech: { en: "Today is a speech day. If you are speaking, you have prepared for this: take a breath and do your best. If you are listening, your job is to be a respectful, supportive audience.", es: "Hoy es un día de discursos. Si te toca hablar, te preparaste para esto: respira y da lo mejor de ti. Si escuchas, tu trabajo es ser un público respetuoso que apoya." },
+    concept: { en: "Short cards, one idea at a time. Go at your own pace: Back and Continue are always there, and the checks are practice.", es: "Tarjetas cortas, una idea a la vez. Ve a tu ritmo: Atrás y Continuar siempre están disponibles, y las preguntas son práctica." },
+    review: { en: "A short review of something you learned earlier. Even if you finished it before, this is a fresh start.", es: "Un repaso corto de algo que aprendiste antes. Aunque ya lo hayas terminado, este es un nuevo comienzo." },
+    // L6.1: the same placement met again in a later class (the fall "Getting started" class shares w01d1 with week 1).
+    revisitDone: { en: "You finished this lesson in an earlier class. Reviewing it is optional; your saved progress is kept.", es: "Terminaste esta lección en una clase anterior. Repasarla es opcional; tu progreso guardado se conserva." },
+    revisitOpen: { en: "You started this lesson in an earlier class. Continue where you left off; your saved progress is kept.", es: "Empezaste esta lección en una clase anterior. Continúa donde te quedaste; tu progreso guardado se conserva." },
+    // C8 (authorized short-week protection): a lesson this group's own class had no time for, offered in a nearby class.
+    fallback: { en: "Optional, from a short week: your class didn't have time for this lesson on its planned day. Use it if you have time; there is nothing to turn in and no check, and it never holds you back.", es: "Opcional, de una semana corta: tu clase no tuvo tiempo para esta lección en su día planeado. Úsala si tienes tiempo; no hay nada que entregar ni preguntas de la meta, y nunca te detiene." },
+    apply: { en: "Practice what you learned in a lab. Mistakes are part of practice.", es: "Practica lo que aprendiste en un laboratorio. Equivocarse es parte de practicar." },
+    reflect: { en: "Look back at what you learned today. This is for you to check yourself.", es: "Repasa lo que aprendiste hoy. Es para que te revises tú mismo." }
+  };
+  var TITLES = {
+    objectives: { en: "Today's goals", es: "Metas de hoy" }, objcheck: { en: "Check the goal", es: "Revisa la meta" },
+    journal: { en: "Daily Learning Journal", es: "Diario de aprendizaje" }, share: { en: "Stand & Share", es: "Ponte de pie y comparte" },
+    agenda: { en: "Today's agenda", es: "Agenda de hoy" }, concept: { en: "Learn Today's Concept", es: "Aprende el concepto de hoy" },
+    apply: { en: "Apply Your Learning", es: "Aplica lo que aprendiste" }, reflect: { en: "Reflect", es: "Reflexiona" }
+  };
+  /** input: { journal: bool, share: bool, objchecks: [check], concepts: [{ id (placement id), kind, title {en,es}, minutes }],
+      apply: bool, exit: bool, speech: bool }. Returns [{ id, kind, title, expect, minutes?, placement? }]. */
+  function stages(input) {
+    // C10.2: expectKey names the EXPECT text a stage shows, so its narration (stage:<expectId>:expect) reads the same words.
+    var s = [], add = function (id, kind, extra) { s.push(Object.assign({ id: id, kind: kind, title: TITLES[kind], expect: EXPECT[kind], expectKey: kind }, extra || {})); };
+    add("objectives", "objectives");
+    if (input.objchecks && input.objchecks.length) add("objcheck", "objcheck", { minutes: Math.min(2, input.objchecks.length) });
+    if (input.journal) add("journal", "journal", { minutes: 10 });
+    if (input.journal && input.share !== false) add("share", "share");
+    add("agenda", "agenda", input.speech ? { expect: EXPECT.speech, expectKey: "speech" } : null);
+    (input.concepts || []).forEach(function (c) {
+      add("concept:" + c.id, "concept", { title: c.title || TITLES.concept, minutes: c.minutes || null, placement: c.id,
+        expect: EXPECT[c.repeat ? (c.repeat.finished ? "revisitDone" : "revisitOpen") : c.kind === "review" ? "review" : "concept"],
+        expectKey: c.repeat ? (c.repeat.finished ? "revisitDone" : "revisitOpen") : c.kind === "review" ? "review" : "concept",
+        // L6.1: a placement already met in an earlier class: optional review when finished (not counted as known class time).
+        optional: !!(c.repeat && c.repeat.finished), repeatOf: c.repeat ? c.repeat.first : null });
+      // C8: a short-week fallback is always optional (never known class time, never a checklist task or objective check).
+      if (c.fallback) Object.assign(s[s.length - 1], { optional: true, fallbackOf: c.fallback, expect: EXPECT.fallback, expectKey: "fallback" });
+    });
+    if (input.apply) add("apply", "apply");
+    add("reflect", "reflect");
+    return s;
+  }
+
+  /* ---------- progress (pure; stored from slice L3 as speakup-learn-v1) ----------
+     One record per placement, so a Unit 6 review never inherits the Unit 2 completion, and the Unit 2 history stays.
+     viewed / finished = the student reached the first / last card. attempted / correct = check ids answered at least once /
+     answered correctly at least once. None of this is a grade, verified mastery, or work submitted to Canvas. */
+  function emptyProgress() { return { v: 1, placements: {}, days: {} }; }
+  /** L5: the Today's Lesson view this student prefers ("guided" by default, or "full"). Not a record of work. */
+  function onView(P, v) { var o = readProgress(P); if (v === "guided" || v === "full") o.pref = { view: v }; return o; }
+  function readProgress(raw) {
+    var p; try { p = typeof raw === "string" ? JSON.parse(raw) : raw; } catch (e) { p = null; }
+    if (!isObj(p) || p.v !== 1 || !isObj(p.placements)) return emptyProgress();
+    var out = emptyProgress();
+    Object.keys(p.placements).forEach(function (k) {
+      var e = p.placements[k]; if (!isObj(e) || !/^(u[1-6]-[a-z0-9-]+@w\d\dd[1-5]|x-[a-z0-9-]+@extended)$/.test(k)) return; // C8: <id>@extended
+      out.placements[k] = {
+        version: str(e.version) ? e.version : null, card: str(e.card) && /^c\d{2,3}$/.test(e.card) ? e.card : null,
+        viewed: /^\d{4}-\d{2}-\d{2}$/.test(e.viewed || "") ? e.viewed : null, finished: /^\d{4}-\d{2}-\d{2}$/.test(e.finished || "") ? e.finished : null,
+        attempted: Array.isArray(e.attempted) ? e.attempted.filter(function (x) { return str(x) && SHORT_ID.test(x); }) : [],
+        correct: Array.isArray(e.correct) ? e.correct.filter(function (x) { return str(x) && SHORT_ID.test(x); }) : []
+      };
+    });
+    if (isObj(p.pref) && (p.pref.view === "guided" || p.pref.view === "full")) out.pref = { view: p.pref.view };
+    if (isObj(p.days)) Object.keys(p.days).forEach(function (d) { var e = p.days[d]; if (/^\d{4}-\d{2}-\d{2}$/.test(d) && isObj(e) && str(e.stage) && e.stage.length < 80) out.days[d] = { stage: e.stage }; });
+    return out;
+  }
+  function entry(P, pid, L) {
+    var e = P.placements[pid];
+    // A MAJOR version change rebuilt the lesson: the saved card no longer means the same thing, so start at the beginning.
+    if (e && L && e.version && String(e.version).split(".")[0] !== String(L.version).split(".")[0]) e = Object.assign({}, e, { card: null });
+    return e || { version: L ? L.version : null, card: null, viewed: null, finished: null, attempted: [], correct: [] };
+  }
+  function withEntry(P, pid, e) { var o = readProgress(P); o.placements[pid] = e; return o; }
+  /** Reaching a card. Reaching the last card of the placement's cards marks it finished (the first time only). */
+  function onCard(P, pid, L, cardId, cards, today) {
+    var e = Object.assign({}, entry(P, pid, L)); e.version = L.version; e.card = cardId; e.viewed = e.viewed || today;
+    if (cards.length && cards[cards.length - 1].id === cardId) e.finished = e.finished || today;
+    return withEntry(P, pid, e);
+  }
+  /** Answering a check: record that it was attempted, and whether it was ever answered correctly. Never the choice itself. */
+  function onAnswer(P, pid, L, checkId, right) {
+    var e = Object.assign({}, entry(P, pid, L)); e.version = L.version;
+    e.attempted = e.attempted.indexOf(checkId) >= 0 ? e.attempted.slice() : e.attempted.concat(checkId);
+    e.correct = right && e.correct.indexOf(checkId) < 0 ? e.correct.concat(checkId) : e.correct.slice();
+    return withEntry(P, pid, e);
+  }
+  function onStage(P, day, stageId) { var o = readProgress(P); o.days[day] = { stage: stageId }; return o; }
+  /** L5: what kind of activity a stage is, from the stage kind and the data (nothing is inferred from free text).
+      Returns UI keys: individual, partner, speaking, presentation, writing, independent. Teacher-led instruction has no
+      data yet, so it is never claimed. */
+  function stageTypes(st, extra) {
+    extra = extra || {};
+    switch (st.kind) {
+      case "objectives": case "objcheck": case "reflect": return ["individual"];
+      case "journal": return ["writing"];
+      case "share": return ["partner"];
+      case "agenda": return extra.speech ? ["presentation"] : [];
+      case "concept": return extra.practice ? ["individual", "speaking"] : ["individual"];
+      case "apply": return ["independent"];
+    }
+    return [];
+  }
+  /** L5: known minute estimates for a meeting's stages, and whether they may crowd the block (a review flag, never a
+      timer). Estimates: objective checks, the journal (10) and concepts; other agenda items have no estimates in the
+      data. flag = known estimates use more than half the block (provisional rule, documented in proposal §16). */
+  /** L5/L6: known time estimates for one meeting. Advisory only: the flag (known estimates over half the block) is a
+      planning prompt, never a limit; nothing is shortened, moved or removed. `unspecified` lists the stages with no
+      estimate (Stand & Share, the agenda's own items, Apply, Reflect…), so "known" is never mistaken for the whole class. */
+  function meetingTiming(stageList, blockMinutes) {
+    var known = 0, parts = [], unspecified = [], optional = 0;
+    (stageList || []).forEach(function (st) {
+      if (st.optional) optional += st.minutes || 0; // L6.1: optional review of an earlier class's lesson
+      else if (st.minutes) { known += st.minutes; parts.push({ id: st.id, minutes: st.minutes }); } else if (st.kind !== "objectives") unspecified.push(st.id); });
+    var block = blockMinutes || 90;
+    return { known: known, block: block, left: block - known, parts: parts, unspecified: unspecified, optional: optional, flag: known > block / 2, advisory: true };
+  }
+  /** Plain-language status for a placement (never "graded", "mastered" or "submitted"). */
+  function summary(P, pid, L, checkIds) {
+    var e = entry(P, pid, L), n = checkIds.length;
+    return { viewed: !!e.viewed, finished: !!e.finished, card: e.card, attempted: e.attempted.filter(function (c) { return checkIds.indexOf(c) >= 0; }).length,
+      correct: e.correct.filter(function (c) { return checkIds.indexOf(c) >= 0; }).length, checks: n, finishedOn: e.finished };
+  }
+  /** Earlier records of the same lesson in other placements (e.g. the Unit 2 lesson, seen from the Unit 6 review). */
+  function history(P, lessonId, exceptPid) {
+    var o = readProgress(P);
+    return Object.keys(o.placements).filter(function (k) { return k.split("@")[0] === lessonId && k !== exceptPid; }).map(function (k) { return Object.assign({ placement: k }, o.placements[k]); });
+  }
+
+  /* ---------- the concept-lesson renderer, slice L2 (pure: returns HTML strings; the browser part adds events) ----------
+     One note card at a time: a heading, short text, at most one primary idea. Not a slide viewer. The same functions
+     build the printable version. o = { lang: "en"|"es", path: "hs"|"col", support: "guided"|"supported"|"growing"|"independent",
+     teacher: bool (teacher view or preview: status details, answer notes, planned visuals), placement: { kind },
+     labs: units.json labNames, studios: id → studios.json entry, adHref?: fn }. */
+  var UI = {
+    card: ["Card", "Tarjeta"], of: ["of", "de"], back: ["Back", "Atrás"], cont: ["Continue", "Continuar"], finish: ["Finish", "Terminar"],
+    start: ["Start again", "Empezar de nuevo"], cards: ["Cards in this lesson", "Tarjetas de esta lección"], goTo: ["Go to card", "Ir a la tarjeta"],
+    eq: ["Essential question", "Pregunta esencial"], learn: ["I can…", "Puedo…"], lobj: ["Today's goal", "Meta de hoy"], // C10.4: the label the narration reads (Mr. Bennett, Nov 26)
+    langobj: ["Language goal", "Meta de lenguaje"], colobj: ["College goal", "Meta universitaria"], about: ["About", "Unos"], min: ["minutes", "minutos"],
+    example: ["Example", "Ejemplo"], nonExample: ["Not an example", "No es un ejemplo"], why: ["Why?", "¿Por qué?"],
+    takeaways: ["Key takeaways", "Ideas clave"], apply: ["Apply your learning", "Aplica lo que aprendiste"], frames: ["Sentence starters", "Inicios de oración"],
+    tip: ["Language tip", "Consejo de lenguaje"], visual: ["Picture it", "Imagínalo"], help: ["Language help", "Ayuda de lenguaje"],
+    words: ["Words to know", "Palabras clave"], exampleOf: ["Example:", "Ejemplo:"], college: ["College extension", "Extensión universitaria"],
+    review: ["Review", "Repaso"], extended: ["Extended Learning · Optional", "Aprendizaje ampliado · Opcional"], extChip: ["Optional · not graded", "Opcional · sin calificación"], esSoon: ["Spanish coming soon", "Español próximamente"], sources: ["Sources and credits", "Fuentes y créditos"],
+    practiceSoon: ["Practice question. Answering it here arrives in the next build; nothing is graded.", "Pregunta de práctica. Poder responderla aquí llega en la próxima versión; nada se califica."],
+    answerNotes: ["Answer notes (teacher preview)", "Notas de respuestas (vista del maestro)"], correct: ["Correct", "Correcta"], notCorrect: ["Not correct", "No es correcta"],
+    explanation: ["Explanation", "Explicación"], visualPlanned: ["Planned visual, not added yet", "Imagen prevista, aún no agregada"], image: ["Image", "Imagen"], enlarge: ["Enlarge diagram", "Ampliar diagrama"], textVersion: ["Text version of this graphic", "Versión en texto de este gráfico"],
+    endTitle: ["You reached the end of this lesson", "Llegaste al final de esta lección"], endBody: ["Look back at the key takeaways, or print the lesson to study later.", "Repasa las ideas clave o imprime la lección para estudiar después."],
+    print: ["Printable version", "Versión para imprimir"], printNow: ["Print", "Imprimir"], answerPage: ["Answer notes", "Notas de respuestas"],
+    circle: ["Circle your answer.", "Encierra tu respuesta."], circleAll: ["Circle every correct answer.", "Encierra todas las respuestas correctas."],
+    noteAnswers: ["The answer notes are on the last page, so you can try first.", "Las notas de respuestas están en la última página, para que puedas intentarlo primero."],
+    placeholder: ["Temporary placeholder content: for testing the renderer only. Not curriculum.", "Contenido provisional: solo para probar el visor. No es currículo."],
+    draft: ["Draft: not yet approved by Mr. Bennett", "Borrador: aún no aprobado por el Sr. Bennett"], approved: ["Approved", "Aprobado"],
+    langReview: ["Language review", "Revisión de idioma"], english: ["English", "Inglés"], spanish: ["Spanish", "Español"], reviewDraft: ["draft", "borrador"], reviewOk: ["approved", "aprobado"],
+    chooseOne: ["Choose one answer.", "Elige una respuesta."], chooseAll: ["Choose every correct answer.", "Elige todas las respuestas correctas."],
+    practiceNote: ["Practice: try as many times as you like. It isn't graded.", "Práctica: inténtalo las veces que quieras. No se califica."],
+    checkBtn: ["Check my response", "Revisar mi respuesta"],
+    // Nov 28 (finding 003): scenario questions on example cards (data/learn/scenarios/, draft until approved).
+    scenKick: ["Try it · What would you do?", "Inténtalo · ¿Qué harías?"], scenCompare: ["Compare two examples from the lesson", "Compara dos ejemplos de la lección"], chooseFirst: ["Choose an answer first, then check it.", "Primero elige una respuesta y luego revísala."],
+    right: ["Correct.", "Correcto."], notYet: ["Not yet.", "Todavía no."], yourChoice: ["Your choice", "Tu elección"],
+    tryAgain: ["Change your answer and check again whenever you're ready. You can also continue: this never blocks you.", "Cambia tu respuesta y revísala otra vez cuando quieras. También puedes continuar: esto nunca te detiene."],
+    priorRight: ["You answered this correctly before.", "Ya respondiste esto correctamente antes."],
+    record: ["Your practice record", "Tu registro de práctica"], recordAll: ["You've reached every card.", "Llegaste a todas las tarjetas."],
+    recordSome: ["You've started this lesson.", "Empezaste esta lección."], recordChecks: ["Checks answered correctly so far:", "Preguntas respondidas correctamente hasta ahora:"],
+    recordNote: ["Saved only in this browser. It isn't a grade, it isn't sent to anyone, and it doesn't show that work was turned in. Canvas is the official record.", "Se guarda solo en este navegador. No es una calificación, no se envía a nadie y no indica que entregaste un trabajo. Canvas es el registro oficial."],
+    recordMemory: ["Teacher preview: practice here isn't saved and never changes a student's record.", "Vista previa del profesor: la práctica aquí no se guarda y nunca cambia el registro de un estudiante."],
+    recordEarlier: ["You finished the first lesson on {d}. This review keeps its own record.", "Terminaste la primera lección el {d}. Este repaso tiene su propio registro."],
+    resumed: ["Welcome back: you're on card {n}, where you left off.", "Bienvenido de nuevo: estás en la tarjeta {n}, donde te quedaste."], fromStart: ["Start from the first card", "Empezar desde la primera tarjeta"],
+    assignedTitle: ["Assigned reading for this class", "Lectura asignada para esta clase"], assignedNote: ["From the course pacing. This lesson doesn't add readings.", "Del plan del curso. Esta lección no agrega lecturas."],
+    chapter: ["Chapter", "Capítulo"], section: ["Section", "Sección"], exploreHs: ["Explore the Textbook", "Explora el libro de texto"], exploreCol: ["Go deeper", "Profundiza"],
+    optionalReading: ["Optional reading.", "Lectura opcional."],
+    say: ["Say it:", "Pronúncialo:"], cognate: ["Cognate", "Cognado"],
+    nrSay: ["Hear how to say", "Escuchar cómo se dice"], nrDef: ["Listen to the definition of", "Escuchar la definición de"],
+    nrQuestion: ["Listen to the question", "Escuchar la pregunta"], nrExpl: ["Listen to the explanation", "Escuchar la explicación"],
+    nrDefOf: ["the definition of", "la definición de"], nrQ: ["the question", "la pregunta"], nrE: ["the explanation", "la explicación"],
+    cognateNote: ["Cognates look and mean almost the same in English and Spanish, like persuasion and persuasión. Use them to connect new words to words you know.", "Los cognados se parecen y significan casi lo mismo en inglés y español, como persuasion y persuasión. Úsalos para conectar palabras nuevas con palabras que ya conoces."],
+    modePartner: ["With a partner", "Con un compañero"], modeSolo: ["On your own", "Por tu cuenta"], modeGroup: ["In a small group", "En un grupo pequeño"],
+    practiceKick: ["Speaking practice", "Práctica oral"], tips: ["Tips", "Consejos"], skip: ["Skip for now", "Omitir por ahora"],
+    speakNote: ["Ungraded speaking practice with real people. Nothing is recorded or collected. If your class can't do it right now, skip it: you can come back anytime.", "Práctica oral sin calificación, con personas reales. No se graba ni se recoge nada. Si tu clase no puede hacerla ahora, omítela: puedes volver cuando quieras."],
+    openLab: ["Open", "Abrir"], opensNew: ["(opens in a new tab)", "(se abre en una pestaña nueva)"], hsPath: ["High school", "Preparatoria"], colPath: ["College", "Universidad"]
+  };
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  /** Escaped text with **bold** (the only formatting content files may use). */
+  function fmt(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>"); }
+  function ui(k, o) { return UI[k][o.lang === "es" ? 1 : 0]; }
+  /** A field in the reader's language, falling back to English (marked) when the Spanish is not written yet. */
+  function pickT(v, o) {
+    if (!isObj(v)) return { t: "", lang: "en", fb: false };
+    var want = o.lang === "es" ? "es" : "en", x = v[want], empty = Array.isArray(x) ? !x.length || x.every(function (s) { return !norm(s); }) : !norm(x);
+    if (want === "es" && empty) return { t: v.en, lang: "en", fb: true };
+    return { t: x, lang: want, fb: false };
+  }
+  var other = function (v, o) { var lg = o.lang === "es" ? "en" : "es"; return isObj(v) && v[lg] && (Array.isArray(v[lg]) ? v[lg].length : norm(v[lg])) ? { t: v[lg], lang: lg } : null; };
+  var langAttr = function (p, o) { return p.lang !== (o.lang === "es" ? "es" : "en") ? ' lang="' + p.lang + '"' : ""; };
+  var soon = function (p, o) { return p.fb ? ' <span class="lr-soon">(' + ui("esSoon", o) + ")</span>" : ""; };
+  /** Text in a tag. With guided language support the other language appears underneath (as elsewhere in Speaking Lab). */
+  function T(tag, v, o, cls, noAlt) {
+    var p = pickT(v, o), alt = !noAlt && o.support === "guided" ? other(v, o) : null;
+    if (Array.isArray(p.t)) return p.t.map(function (s, i) {
+      var a = alt && Array.isArray(alt.t) && alt.t[i] ? '<span class="sl2-alt lr-alt" lang="' + alt.lang + '">' + fmt(alt.t[i]) + "</span>" : "";
+      return "<" + tag + (cls ? ' class="' + cls + '"' : "") + langAttr(p, o) + ">" + fmt(s) + (i === p.t.length - 1 ? soon(p, o) : "") + a + "</" + tag + ">";
+    }).join("");
+    var a1 = alt && !Array.isArray(alt.t) ? '<span class="sl2-alt lr-alt" lang="' + alt.lang + '">' + fmt(alt.t) + "</span>" : "";
+    return "<" + tag + (cls ? ' class="' + cls + '"' : "") + langAttr(p, o) + ">" + fmt(p.t) + soon(p, o) + a1 + "</" + tag + ">";
+  }
+  function plain(v, o) { var p = pickT(v, o); return norm(Array.isArray(p.t) ? p.t.join(" ") : p.t); }
+  var ICONS = { yes: "✓", no: "✗", star: "★", link: "→", eq: "?", pic: "▣" };
+  function figure(im, o, forPrint) {
+    if (!im) return "";
+    var alt = plain(im.alt, o), cap = im.caption ? T("span", im.caption, o, "lr-cap", true) : "";
+    if (!im.present) {
+      // Missing visuals never leave a gap for students; teachers see what is planned. Print gives the description.
+      if (forPrint) return '<p class="lr-imgtext">[' + ui("image", o) + ": " + esc(alt) + "]</p>";
+      return o.teacher ? '<p class="lr-visual-missing" role="note"><span aria-hidden="true">' + ICONS.pic + "</span> <b>" + ui("visualPlanned", o) + ":</b> " + esc(alt) + "</p>" : "";
+    }
+    // Refinement D: { en, es } files for visuals with words; the reader's language, falling back to English.
+    var pickSrc = function (v) { return isObj(v) ? v[o.lang === "es" ? "es" : "en"] || v.en : v; };
+    var dims = im.width && im.height ? ' width="' + im.width + '" height="' + im.height + '"' : "";
+    // The printable version loads every picture right away (Nov 28): a lazy image far down the page may never be fetched
+    // before printing in some browsers, and a printed lesson must not miss a picture. Screens keep lazy loading.
+    var img = function (src, cls) { return '<img class="lr-img' + (cls ? " " + cls : "") + '" src="' + esc(pickSrc(src)) + '" alt="' + esc(alt) + '"' + dims + (forPrint ? ' loading="eager"' : ' loading="lazy"') + ' decoding="async">'; };
+    var pics = im.dark && !forPrint ? img(im.src, "lr-img-light") + img(im.dark, "lr-img-dark") : img(im.src);
+    // C3: a diagram (or comparison) can be enlarged in place, in a dialog over the lesson; never in print.
+    var zoom = !forPrint && (im.kind === "diagram" || im.kind === "comparison") ? '<button type="button" class="lr-zoom" data-lr-zoom aria-haspopup="dialog"><span aria-hidden="true">⤢</span> ' + ui("enlarge", o) + "</button>" : "";
+    // C9: scene artwork (raster illustrations and photos) is shown edge to edge; small images keep their own width.
+    var scene = (im.kind === "illustration" || im.kind === "photo") && /\.(webp|png|jpg)$/.test(String(pickSrc(im.src)));
+    var fc = "lr-figure" + (im.layout === "hero" ? " lr-figure--hero" : "") + (im.size === "small" ? " lr-figure--small" : "") + (scene ? " lr-figure--scene" : "");
+    // C9.1: the full text of an infographic, one click away (screen readers get a short alt, then this). Not in print: the
+    // printed picture carries the same words. Never narrated (narration reads the card text only; tested).
+    var txt = im.text && !forPrint ? '<details class="lr-figtext"><summary>' + ui("textVersion", o) + "</summary>" + T("p", im.text, o) + "</details>" : "";
+    return '<figure class="' + fc + '"' + (im.size === "small" && im.width ? ' style="--lr-imgw:' + im.width + 'px"' : "") + ">" + pics + '<figcaption>' + zoom + cap + (im.credit ? ' <span class="lr-credit">' + esc(im.credit) + "</span>" : "") + "</figcaption>" + txt + "</figure>";
+  }
+  function mllBlock(c, o, vocab) {
+    var m = c.mll; if (!m) return "";
+    var parts = [];
+    if (m.frames) { var f = pickT(m.frames, o); parts.push('<div class="lr-mll-part"><h3 class="lr-h4">' + ui("frames", o) + '</h3><ul class="lr-frames"' + langAttr(f, o) + ">" + f.t.map(function (s, i) {
+      var a = o.support === "guided" ? other(m.frames, o) : null;
+      return "<li>" + fmt(s) + (a && a.t[i] ? '<span class="sl2-alt lr-alt" lang="' + a.lang + '">' + fmt(a.t[i]) + "</span>" : "") + "</li>"; }).join("") + "</ul></div>"); }
+    if (m.tip) parts.push('<div class="lr-mll-part"><h3 class="lr-h4">' + ui("tip", o) + "</h3>" + T("p", m.tip, o) + "</div>");
+    if (m.visual) parts.push('<div class="lr-mll-part"><h3 class="lr-h4">' + ui("visual", o) + "</h3>" + T("p", m.visual, o) + "</div>");
+    if (m.terms && m.terms.length) parts.push('<div class="lr-mll-part"><h3 class="lr-h4">' + ui("words", o) + '</h3><ul class="lr-chips">' + m.terms.map(function (id) { var v = vocab[id]; return v ? "<li>" + esc(plain(v.term, o)) + (o.support !== "independent" ? ' <span class="sl2-alt" lang="' + (o.lang === "es" ? "en" : "es") + '">' + esc(other(v.term, o) ? other(v.term, o).t : "") + "</span>" : "") + "</li>" : ""; }).join("") + "</ul></div>");
+    if (!parts.length) return "";
+    // Guided and supported: open. Independent: folded, one click away.
+    // C12 Phase D: Growing Independence (growing) and Independent Application (independent) start the language-help panel folded; it always opens.
+    return o.support === "independent" || o.support === "growing" ? '<details class="lr-mll"><summary>' + ui("help", o) + "</summary>" + parts.join("") + "</details>" : '<aside class="lr-mll" aria-label="' + ui("help", o) + '">' + parts.join("") + "</aside>";
+  }
+  function linkHtml(l, o) {
+    var why = l.why ? T("span", l.why, o, "lr-why", true) : "", name, href, ext = false;
+    if (l.lab) { var n = o.labs && o.labs[l.lab]; name = n ? n[o.lang === "es" ? 1 : 0] : l.lab; href = "#/labs/" + l.lab; }
+    else if (l.studio) { var s = o.studios && o.studios[l.studio]; if (!s) return ""; name = plain(s.title, o); href = s.route || s.href || ""; ext = /^https:/.test(href); if (o.adHref) href = o.adHref(href); if (s.status !== "available") href = ""; }
+    else { name = l.route; href = l.route; }
+    var a = href ? '<a class="btn lr-linkbtn" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + esc(name) + (ext ? ' <span class="sr">' + ui("opensNew", o) + "</span> ↗" : "") + "</a>" : '<span class="btn lr-linkbtn is-off" aria-disabled="true">' + esc(name) + "</span>";
+    return "<li>" + a + why + "</li>";
+  }
+  function checkPreview(k, o, forPrint) {
+    if (!k) return "";
+    var opts = (k.options || []).map(function (op, i) { return '<li><span class="lr-letter" aria-hidden="true">' + String.fromCharCode(65 + i) + "</span> " + esc(plain(op.text, o)) + "</li>"; }).join("");
+    var head = T("p", k.prompt, o, "lr-prompt", true);
+    if (forPrint) return head + '<p class="lr-small">' + ui(k.kind === "multi" ? "circleAll" : "circle", o) + '</p><ol class="lr-opts lr-opts-print" type="A">' + opts + "</ol>";
+    var notes = o.teacher ? '<details class="lr-notes"><summary>' + ui("answerNotes", o) + '</summary><ul class="lr-notelist">' + (k.options || []).map(function (op, i) {
+      return '<li class="' + (op.correct ? "is-ok" : "is-no") + '"><b><span aria-hidden="true">' + (op.correct ? ICONS.yes : ICONS.no) + "</span> " + String.fromCharCode(65 + i) + " · " + ui(op.correct ? "correct" : "notCorrect", o) + ":</b> " + esc(plain(op.feedback, o)) + "</li>"; }).join("") +
+      "</ul><p><b>" + ui("explanation", o) + ":</b> " + esc(plain(k.explanation, o)) + "</p></details>" : "";
+    return head + '<ol class="lr-opts" aria-label="' + esc(plain(k.prompt, o)) + '">' + opts + '</ol><p class="lr-small lr-practice">' + ui("practiceSoon", o) + "</p>" + notes;
+  }
+  /* ---------- Refinement A: textbook readings ----------
+     Assigned readings are never authored in lessons: they come from the pacing text of a class meeting's planned days
+     ("Read Ch. 13"), shown once per meeting with the edition for the pathway (high school: LibreTexts 4e; college:
+     OpenALG Manifold 4.2, data/textbooks.json). Lessons add only optional "explore" section links. */
+  function pacingText(pacing, key, path) {
+    if (!pacing || !pacing.weeks || !KEY_RE.test(key || "")) return "";
+    var e = (pacing.weeks[Number(key.slice(1, 3))] || [])[Number(key.slice(4)) - 1];
+    return Array.isArray(e) ? (path === "col" ? e[1] || e[0] : e[0]) || "" : e || "";
+  }
+  /** Chapters a pacing text assigns: "Read Ch. 13." → [13]; "Read Ch. 12 and Ch. 8." → [12, 8]. */
+  function pacingChapters(text) {
+    var out = [];
+    String(text || "").replace(/\bRead((?:\s+(?:and\s+)?Ch\.\s?\d+,?)+)/g, function (m, g) { g.replace(/Ch\.\s?(\d+)/g, function (x, n) { n = Number(n); if (out.indexOf(n) < 0) out.push(n); }); });
+    return out;
+  }
+  function editionFor(textbooks, path) { return ((textbooks && textbooks.editions) || []).filter(function (e) { return e.pathways.indexOf(path) >= 0; })[0] || null; }
+  function chapterLink(textbooks, n, path) {
+    var ed = editionFor(textbooks, path), c = textbooks && textbooks.chapters && textbooks.chapters[String(n)], x = ed && c && c[ed.id];
+    return x ? { chapter: n, title: x.title, url: x.url, edition: ed.id, editionTitle: ed.title } : null;
+  }
+  /** The assigned readings of a class meeting (its planned days, in order), each chapter once. */
+  function assignedReadings(keys, pacing, textbooks, path) {
+    var seen = {}, out = [];
+    (keys || []).forEach(function (k) { pacingChapters(pacingText(pacing, k, path)).forEach(function (n) {
+      if (seen[n]) return; seen[n] = 1; var l = chapterLink(textbooks, n, path); if (l) out.push(Object.assign({ key: k }, l)); }); });
+    return out;
+  }
+  /** What one concept placement shows: nothing for a review, and only the first concept placed on that planned day shows
+      the day's assignment (two concepts on one day never repeat it). */
+  function placementAssigned(p, manifest, pacing, textbooks, path) {
+    if (!p || p.kind !== "initial" || !p.key) return [];
+    var first = ((manifest && manifest.placements) || []).filter(function (x) { return x.key === p.key && x.kind === "initial" && !x.awaiting; })
+      .sort(function (a, b) { return a.order - b.order; })[0];
+    return first && first.lesson === p.lesson ? assignedReadings([p.key], pacing, textbooks, path) : [];
+  }
+  /** Optional readings of a lesson for a pathway (role explore), in file order. */
+  function exploreReadings(L, path) { return (L.readings || []).filter(function (x) { return x.role === "explore" && x.path === path; }); }
+  /** Grade-free answer checking: right only when exactly the correct options are chosen. Never stored (only the
+      check id goes into the progress record, as attempted and, if right, correct). */
+  function checkResult(k, sel) {
+    var opts = (k && k.options) || [], ids = opts.map(function (x) { return x.id; });
+    sel = (sel || []).filter(function (id, i, a) { return ids.indexOf(id) >= 0 && a.indexOf(id) === i; });
+    var good = opts.filter(function (x) { return x.correct; }).map(function (x) { return x.id; });
+    var ok = sel.length > 0 && sel.length === good.length && good.every(function (id) { return sel.indexOf(id) >= 0; });
+    return { empty: !sel.length, right: ok, selected: sel, found: sel.filter(function (id) { return good.indexOf(id) >= 0; }).length,
+      extra: sel.filter(function (id) { return good.indexOf(id) < 0; }).length, total: good.length };
+  }
+  function countLine(res, o) {
+    var es = o.lang === "es";
+    var a = es ? "Elegiste " + res.found + " de las " + res.total + " respuestas correctas" : "You chose " + res.found + " of the " + res.total + " correct answers";
+    return a + (res.extra ? (es ? " y " + res.extra + (res.extra === 1 ? " que no es correcta." : " que no son correctas.") : " and " + res.extra + (res.extra === 1 ? " that isn't." : " that aren't.")) : ".");
+  }
+  function feedbackHtml(k, o, res) {
+    if (!res) return "";
+    if (res.empty) return '<p class="lr-fbnote">' + ui("chooseFirst", o) + "</p>";
+    var opts = k.options || [];
+    return '<div class="lr-fbbox ' + (res.right ? "is-ok" : "is-no") + '"><p class="lr-verdict"><span aria-hidden="true">' + (res.right ? ICONS.yes : "↻") + "</span> <b>" + ui(res.right ? "right" : "notYet", o) + "</b>" +
+      (k.kind === "multi" && !res.right ? " " + countLine(res, o) : "") + "</p>" +
+      '<ul class="lr-fblist">' + res.selected.map(function (id) { var i = -1; opts.forEach(function (x, j) { if (x.id === id) i = j; }); var op = opts[i];
+        return "<li><b>" + ui("yourChoice", o) + " " + String.fromCharCode(65 + i) + ":</b> " + esc(plain(op.feedback, o)) + "</li>"; }).join("") + "</ul>" +
+      '<p class="lr-expl"><b>' + ui("explanation", o) + ":</b> " + esc(plain(k.explanation, o)) + (o.lessonId ? " " + narr(o, "check:" + o.lessonId + ":" + k.id + ":explain", "mini", { subject: ui("nrE", o), label: ui("nrExpl", o) }) : "") + "</p>" +
+      (res.right ? "" : '<p class="lr-small">' + ui("tryAgain", o) + "</p>") + "</div>";
+  }
+  /** An answerable knowledge check: native radio buttons or checkboxes in a fieldset, a Check button and a live region.
+      o.checks[id] = { sel, result } (page memory only); o.prior[id] = true when answered correctly before. */
+  function checkInteractive(k, o) {
+    if (!k) return "";
+    var st = (o.checks && o.checks[k.id]) || {}, sel = st.sel || [], multi = k.kind === "multi", id = esc(k.id);
+    var notes = checkPreview(k, o, false).split('<details class="lr-notes">');
+    return '<fieldset class="lr-check" data-lr-check="' + id + '" aria-describedby="lr-hint-' + id + '"><legend class="lr-prompt">' + T("span", k.prompt, o, "", false).replace(/^<span>|<\/span>$/g, "") + "</legend>" +
+      '<p class="lr-small" id="lr-hint-' + id + '">' + ui(multi ? "chooseAll" : "chooseOne", o) + " " + ui("practiceNote", o) + "</p>" +
+      (o.lessonId ? narr(o, "check:" + o.lessonId + ":" + k.id, "mini", { subject: ui("nrQ", o), label: ui("nrQuestion", o) }) : "") +
+      '<ul class="lr-choices">' + (k.options || []).map(function (op, i) {
+        return '<li><label class="lr-choice"><input type="' + (multi ? "checkbox" : "radio") + '" name="lr-' + id + '" value="' + esc(op.id) + '"' + (sel.indexOf(op.id) >= 0 ? " checked" : "") +
+          '> <span class="lr-letter" aria-hidden="true">' + String.fromCharCode(65 + i) + "</span> <span>" + esc(plain(op.text, o)) + "</span></label></li>"; }).join("") + "</ul>" +
+      '<p class="lr-checkrow"><button type="button" class="btn primary lr-checkbtn" data-lr-check-go="' + id + '">' + ui("checkBtn", o) + "</button>" +
+      (o.prior && o.prior[k.id] ? ' <span class="lr-prior"><span aria-hidden="true">' + ICONS.yes + "</span> " + ui("priorRight", o) + "</span>" : "") + "</p>" +
+      '<div class="lr-fb" id="lr-fb-' + id + '" role="status" aria-live="polite">' + feedbackHtml(k, o, st.result) + "</div></fieldset>" +
+      (notes[1] ? '<details class="lr-notes">' + notes[1] : "");
+  }
+  /** The student's own practice record, in plain words (never a grade, mastery or submission). rec = { summary, history, mode }. */
+  function recordHtml(rec, o) {
+    if (!rec || !rec.summary) return "";
+    var s = rec.summary, lines = [];
+    lines.push(ui(s.finished ? "recordAll" : "recordSome", o));
+    if (s.checks) lines.push(ui("recordChecks", o) + " " + s.correct + " " + ui("of", o) + " " + s.checks + ".");
+    var earlier = (rec.history || []).filter(function (h) { return h.finished; })[0];
+    if (earlier && o.placement && o.placement.kind === "review") lines.push(ui("recordEarlier", o).replace("{d}", esc(o.fmtDate ? o.fmtDate(earlier.finished) : earlier.finished)));
+    return '<section class="lr-record" aria-labelledby="lr-rec-h"><h2 class="lr-h3" id="lr-rec-h">' + ui("record", o) + "</h2><p>" + lines.map(esc).join(" ") + '</p><p class="lr-small">' +
+      ui(rec.mode === "memory" ? "recordMemory" : "recordNote", o) + "</p></section>";
+  }
+  function readingItem(x, o, forPrint) {
+    // A title that already names its chapter or section ("Chapter 13: …", "13.2 …") isn't prefixed again.
+    var title = plain(x.title, o), named = /^(chapter|cap[ií]tulo|section|secci[oó]n)\s+\d|^\d+\.\d+\b/i.test(title);
+    var label = named ? title : (x.section ? ui("section", o) + " " + x.section + ": " : ui("chapter", o) + " " + x.chapter + ": ") + title;
+    var link = forPrint ? "<b>" + esc(label) + "</b>" : '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(label) + ' <span class="sr">' + ui("opensNew", o) + "</span> ↗</a>";
+    return "<li>" + link + (x.why ? " " + T("span", x.why, o, "lr-why", true) : "") + "</li>";
+  }
+  function exploreBlock(list, o, open, forPrint) {
+    if (!list || !list.length) return "";
+    var head = ui(o.path === "col" ? "exploreCol" : "exploreHs", o), items = '<ul class="lr-readlist">' + list.map(function (x) { return readingItem(x, o, forPrint); }).join("") + "</ul>";
+    return open ? '<section class="lr-read"><h2 class="lr-h3">' + head + '</h2><p class="lr-small">' + ui("optionalReading", o) + "</p>" + items + "</section>"
+      : '<details class="lr-read"><summary>' + head + ' <span class="lr-small">(' + ui("optionalReading", o).replace(/\.$/, "") + ")</span></summary>" + items + "</details>";
+  }
+  /** Assigned reading for this class: from pacing (o.assigned), shown near the start, never authored by the lesson. */
+  function assignedBlock(list, o, forPrint) {
+    if (!list || !list.length) return "";
+    return '<aside class="lr-assigned" aria-label="' + ui("assignedTitle", o) + '"><p class="lr-kicker"><span aria-hidden="true">▤</span> ' + ui("assignedTitle", o) + '</p><ul class="lr-readlist">' + list.map(function (a) {
+      var ed = plain(a.editionTitle, o), label = ui("chapter", o) + " " + a.chapter + ": " + a.title;
+      return "<li>" + (forPrint ? "<b>" + esc(label) + "</b>" : '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(label) + ' <span class="sr">' + ui("opensNew", o) + "</span> ↗</a>") + ' <span class="lr-small">' + esc(ed) + "</span></li>"; }).join("") +
+      '</ul><p class="lr-small">' + ui("assignedNote", o) + "</p></aside>";
+  }
+  function practiceBody(c, o, forPrint, nextIndex) {
+    var mode = c.mode === "solo" ? "modeSolo" : c.mode === "group" ? "modeGroup" : "modePartner";
+    var frames = c.frames ? (function () { var f = pickT(c.frames, o), alt = o.support === "guided" ? other(c.frames, o) : null;
+      return '<div class="lr-mll-part"><h3 class="lr-h4">' + ui("frames", o) + '</h3><ul class="lr-frames"' + langAttr(f, o) + ">" + f.t.map(function (x, i) { return "<li>" + fmt(x) + (alt && alt.t[i] ? '<span class="sl2-alt lr-alt" lang="' + alt.lang + '">' + fmt(alt.t[i]) + "</span>" : "") + "</li>"; }).join("") + "</ul></div>"; })() : "";
+    var tips = c.tips ? (function () { var tp = pickT(c.tips, o), list = '<ul class="lr-list"' + langAttr(tp, o) + ">" + tp.t.map(function (x) { return "<li>" + fmt(x) + "</li>"; }).join("") + "</ul>";
+      return forPrint ? '<h3 class="lr-h4">' + ui("tips", o) + "</h3>" + list : '<details class="lr-tips"><summary>' + ui("tips", o) + "</summary>" + list + "</details>"; })() : "";
+    return '<p class="lr-kicker lr-practicekick"><span aria-hidden="true">◎</span> ' + ui("practiceKick", o) + " · " + ui(mode, o) + " · " + ui("about", o) + " " + c.minutes + " " + ui("min", o) + "</p>" +
+      T("p", c.prompt, o, "lr-practice-prompt") + (frames ? '<aside class="lr-mll" aria-label="' + ui("frames", o) + '">' + frames + "</aside>" : "") + tips +
+      (forPrint ? "" : '<p class="lr-small">' + ui("speakNote", o) + '</p><p><button type="button" class="btn lr-skip" data-lr-go="' + nextIndex + '">' + ui("skip", o) + " →</button></p>");
+  }
+  /** Narration controls (L4): o.narr(id, kind, extra) comes from the browser (js/narration.js); without it, nothing.
+      extra: { subject, verb, label } for the control's accessible name. */
+  function narr(o, id, kind, extra) { return o && typeof o.narr === "function" && !o.forPrint ? o.narr(id, kind, extra || {}) || "" : ""; }
+  /** The body of one card (shared by the guided card and the printable version). */
+  function cardBody(L, c, o, forPrint) {
+    var vocab = {}; (L.vocabulary || []).forEach(function (v) { vocab[v.id] = v; });
+    var out = [];
+    if (c.type === "intro") {
+      out.push('<div class="lr-eq"><p class="lr-kicker"><span aria-hidden="true">' + ICONS.eq + "</span> " + ui("eq", o) + "</p>" + T("p", L.essentialQuestion, o, "lr-eqtext") + "</div>");
+      var ob = L.objectives || {};
+      out.push('<ul class="lr-goals">' + (o.path === "col" && ob.college ? '<li><b>' + ui("colobj", o) + ":</b> " + T("span", ob.college, o, "", true) + "</li>" : "") +
+        "<li><b>" + ui("lobj", o) + ":</b> " + T("span", ob.learn, o, "", true) + "</li><li><b>" + ui("langobj", o) + ":</b> " + T("span", ob.lang, o, "", true) + "</li></ul>");
+    }
+    if (c.body) out.push(T("p", c.body, o));
+    if (c.list) { var li = pickT(c.list, o); out.push('<ul class="lr-list"' + langAttr(li, o) + ">" + li.t.map(function (s) { return "<li>" + fmt(s) + "</li>"; }).join("") + "</ul>"); }
+    if (c.type === "vocabulary") {
+      var anyCognate = false;
+      out.push('<dl class="lr-vocab">' + (c.terms || []).map(function (id) { var v = vocab[id]; if (!v) return "";
+        var say = v.pronounce && (v.pronounce[o.lang === "es" ? "es" : "en"] || ""), cog = v.cognate === true; anyCognate = anyCognate || cog;
+        var term = plain(v.term, o), nm = forPrint ? "" : narr(o, "pron:" + L.id + ":" + v.id, "mini", { verb: "say", subject: term, label: ui("nrSay", o) + " " + term }) +
+          narr(o, "vocab:" + L.id + ":" + v.id, "mini", { subject: ui("nrDefOf", o) + " " + term, label: ui("nrDef", o) + " " + term });
+        var extra = (say ? '<span class="lr-say"><span class="lr-small">' + ui("say", o) + "</span> " + esc(say) + "</span>" : "") + (cog ? '<span class="lr-cognate">' + ui("cognate", o) + "</span>" : "") + nm;
+        return '<div class="lr-term">' + T("dt", v.term, o) + (extra ? '<dd class="lr-termmeta">' + extra + "</dd>" : "") + "<dd>" + T("p", v.def, o, "lr-def") + (v.example ? '<p class="lr-ex"><b>' + ui("exampleOf", o) + "</b> " + esc(plain(v.example, o)) + "</p>" : "") + "</dd></div>"; }).join("") + "</dl>");
+      if (anyCognate) out.push('<p class="lr-small lr-cognatenote"><span class="lr-cognate">' + ui("cognate", o) + "</span> " + ui("cognateNote", o) + "</p>");
+    }
+    // Nov 28 (finding 003): a scenario question first (choose, then "Check my response"); the card's own labelled examples
+    // follow, folded, so no label gives the answer away before the student responds.
+    var scen = c.type === "example" && !forPrint && o.scenarios ? o.scenarios[L.id + ":" + c.id] : null;
+    if (scen) out.push('<div class="lr-scenario"><p class="lr-kicker">' + ui("scenKick", o) + "</p>" + checkInteractive(scen, Object.assign({}, o, { lessonId: null })) + '</div><details class="lr-compare"><summary>' + ui("scenCompare", o) + "</summary>");
+    if (c.type === "example") out.push('<ul class="lr-examples">' + (c.examples || []).map(function (e) {
+      var yes = e.kind !== "nonExample", why = forPrint ? '<p class="lr-whytext"><b>' + ui("why", o) + "</b> " + esc(plain(e.why, o)) + "</p>" : '<details class="lr-whybox"><summary>' + ui("why", o) + "</summary>" + T("p", e.why, o) + "</details>";
+      var label = e.label && plain(e.label, o) ? esc(plain(e.label, o)) : ui(yes ? "example" : "nonExample", o);
+      return '<li class="lr-exitem ' + (yes ? "is-yes" : "is-no") + '"><p class="lr-exlabel"><span aria-hidden="true">' + (yes ? ICONS.yes : ICONS.no) + "</span> " + label + "</p>" + T("p", e.text, o, "lr-extext") + why + "</li>"; }).join("") + "</ul>" + (scen ? "</details>" : ""));
+    if (c.type === "practice") out.push(practiceBody(c, o, forPrint, o.nextIndex));
+    if (c.type === "check") out.push(forPrint || o.interactive === false ? checkPreview(c.check, o, forPrint) : checkInteractive(c.check, o));
+    if (c.type === "takeaways") { var pt = pickT(c.points, o); out.push('<ul class="lr-take"' + langAttr(pt, o) + ">" + pt.t.map(function (s) { return '<li><span aria-hidden="true" class="lr-star">' + ICONS.star + "</span> " + fmt(s) + "</li>"; }).join("") + "</ul>"); }
+    if (c.type === "lab") out.push(forPrint ? '<ul class="lr-list">' + (c.links || []).map(function (l) { var x = linkHtml(l, o).replace(/<[^>]+>/g, " "); return "<li>" + norm(x) + "</li>"; }).join("") + "</ul>" : '<ul class="lr-links">' + (c.links || []).map(function (l) { return linkHtml(l, o); }).join("") + "</ul>");
+    if (!(c.image && c.image.layout === "hero")) out.push(figure(c.image, o, forPrint)); // C9: a hero image is drawn before the heading
+    out.push(mllBlock(c, o, vocab));
+    if (!forPrint && c.readingIds) out.push(exploreBlock((L.readings || []).filter(function (x) { return c.readingIds.indexOf(x.id) >= 0 && x.role === "explore" && x.path === o.path; }), o, false, false));
+    return out.join("");
+  }
+  function chips(L, o, P) {
+    var c = [];
+    if (L.status === "placeholder") c.push('<span class="lr-chip is-warn">' + ui("placeholder", o) + "</span>");
+    else if (L.status === "draft") c.push('<span class="lr-chip is-draft">' + ui("draft", o) + "</span>");
+    else c.push('<span class="lr-chip is-ok">' + ui("approved", o) + "</span>");
+    var rv = L.review || {}, r = function (x) { return ui(x === "approved" ? "reviewOk" : "reviewDraft", o); };
+    if (o.teacher) c.push('<span class="lr-chip">' + ui("langReview", o) + ": " + ui("english", o) + " " + r(rv.en) + " · " + ui("spanish", o) + " " + r(rv.es) + "</span>", '<span class="lr-chip">v' + esc(L.version) + "</span>");
+    if (P && P.kind === "review") c.push('<span class="lr-chip is-review">' + ui("review", o) + "</span>");
+    if (P && P.kind === "extended") c.push('<span class="lr-chip is-ext">' + ui("extChip", o) + "</span>");
+    if (o.path === "col") c.push('<span class="lr-chip">' + ui("colPath", o) + "</span>");
+    return '<p class="lr-chips-row">' + c.join(" ") + "</p>";
+  }
+  function sourcesBlock(L, o, open) {
+    var items = (L.sources || []).map(function (s) {
+      var bits = [esc(s.title), s.author ? esc(s.author) : "", s.publisher ? esc(s.publisher) : "", s.license && s.license !== "original" ? esc(s.license) : ""].filter(Boolean).join(" · ");
+      return "<li>" + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + bits + ' <span class="sr">' + ui("opensNew", o) + "</span></a>" : bits) + "</li>"; }).join("");
+    return open ? '<section class="lr-sources"><h2 class="lr-h3">' + ui("sources", o) + "</h2><ul>" + items + "</ul></section>" : '<details class="lr-sources"><summary>' + ui("sources", o) + "</summary><ul>" + items + "</ul></details>";
+  }
+  /** One guided card: progress, the card, Back/Continue. i is 0-based; i === cards.length is the end panel. */
+  function guided(L, o, i) {
+    var P = o.placement || { kind: "initial" }, cards = placementCards(L, P, o.path), n = cards.length;
+    i = Math.max(0, Math.min(i, n));
+    var mins = placementMinutes(L, P, o.path), end = i === n, c = cards[i];
+    var steps = '<nav class="lr-progress" aria-label="' + ui("cards", o) + '"><p class="lr-count" id="lr-count">' + (end ? ui("endTitle", o) : ui("card", o) + " " + (i + 1) + " " + ui("of", o) + " " + n) + '</p><ol class="lr-steps">' +
+      cards.map(function (k, j) { return '<li><button type="button" class="lr-dot' + (j < i ? " is-past" : "") + '" data-lr-go="' + j + '"' + (j === i ? ' aria-current="step"' : "") + ' aria-label="' + ui("goTo", o) + " " + (j + 1) + ": " + esc(plain(k.heading, o)) + '"></button></li>'; }).join("") +
+      '</ol><div class="lr-bar" aria-hidden="true"><span style="width:' + Math.round(100 * Math.min(i + (end ? 0 : 1), n) / Math.max(n, 1)) + '%"></span></div></nav>';
+    var reviewIntro = P.kind === "review" && i === 0 && L.reviewPlan && L.reviewPlan.intro ? T("p", L.reviewPlan.intro, o, "lr-reviewintro") : "";
+    o = Object.assign({}, o, { nextIndex: i + 1 });
+    var resume = o.resumed && !end && i > 0 ? '<p class="lr-resume sl2-noprint" role="note">' + ui("resumed", o).replace("{n}", i + 1) + ' <button type="button" class="linkbtn" data-lr-go="0">' + ui("fromStart", o) + "</button></p>" : "";
+    // C12 Phase B: with o.endExtra (SkillScore Challenge + what's next, js/skillscore.js) the end panel becomes the completion
+    // screen; the practice record, optional readings and sources stay, folded and less prominent.
+    // Beyond the Lesson (Nov 28): the optional closing conversation sits after the last card and before the SkillScore
+    // Challenge, on first-time placements only (never on reviews or Extended Learning); never a step, never required.
+    var recap = end && o.recap && P.kind !== "review" && P.kind !== "extended" ? o.recap : "";
+    var body = end && o.endExtra
+      ? '<article class="lr-card lr-end lr-complete" aria-labelledby="lr-h"><h2 class="lr-h2" id="lr-h" tabindex="-1">' + ui("endTitle", o) + "</h2>" + recap + o.endExtra +
+        '<details class="lr-endmore"><summary>' + ui("record", o) + " · " + ui("sources", o) + "</summary>" + recordHtml(o.record, o) + exploreBlock(exploreReadings(L, o.path), o, false, false) + sourcesBlock(L, o, false) + "</details></article>"
+      : end
+      ? '<article class="lr-card lr-end" aria-labelledby="lr-h"><h2 class="lr-h2" id="lr-h" tabindex="-1">' + ui("endTitle", o) + '</h2><p class="lr-text">' + ui("endBody", o) + "</p>" + recap +
+        '<p class="sl2-btns"><button type="button" class="btn" data-lr-go="0">' + ui("start", o) + '</button> <a class="btn" href="#/concept/' + esc(L.id) + (P.kind === "review" ? "/review" : "") + '/print">' + ui("print", o) + "</a></p>" + recordHtml(o.record, o) + exploreBlock(exploreReadings(L, o.path), o, true, false) + sourcesBlock(L, o, true) + "</article>"
+      : '<article class="lr-card lr-type-' + esc(c.type) + (c.path === "col" ? " is-col" : "") + (c.image && c.image.layout === "hero" ? " has-hero" : "") + '" aria-labelledby="lr-h" data-lr-card="' + esc(c.id) + '">' +
+        (c.image && c.image.layout === "hero" ? figure(c.image, o, false) : "") +
+        (c.path === "col" ? '<p class="lr-kicker lr-colkick">' + ui("college", o) + "</p>" : "") + reviewIntro +
+        T("h2", c.heading, o, "lr-h2", true).replace("<h2", '<h2 id="lr-h" tabindex="-1"') + narr(o, "concept:" + L.id + ":" + c.id, "card") +
+        '<div class="lr-content">' + cardBody(L, c, o, false) + "</div>" +
+        (o.teacher ? '<p class="lr-meta sl2-noprint">' + esc(c.id) + " · " + esc(c.type) + (c.path && c.path !== "all" ? " · " + esc(c.path) : "") + " · " + (c.sourceIds || []).map(esc).join(", ") + "</p>" : "") + "</article>";
+    var nav = '<div class="lr-nav sl2-noprint"><button type="button" class="btn lr-back" data-lr-go="' + (i - 1) + '"' + (i === 0 ? " disabled" : "") + ">← " + ui("back", o) + "</button>" +
+      (end ? "" : '<button type="button" class="btn primary lr-next" data-lr-go="' + (i + 1) + '">' + ui(i === n - 1 ? "finish" : "cont", o) + " →</button>") + "</div>";
+    return '<div class="lr-lesson" data-notr data-lr-lesson="' + esc(L.id) + '" data-lr-index="' + i + '">' +
+      '<div class="lr-head"><p class="app-eyebrow">' + (P.kind === "extended" ? ui("extended", o) : o.lang === "es" ? "Aprende el concepto de hoy" : "Learn Today's Concept") + (mins ? " · " + ui("about", o) + " " + mins + " " + ui("min", o) : "") + "</p>" +
+      T("h1", L.title, o, "sl2-h1 lr-title", true) + T("p", L.summary, o, "lr-summary", true) + chips(L, o, P) + assignedBlock(o.assigned, o, false) + "</div>" +
+      // C12 Phase E: the optional Speaking Lab Conversation (js/conversations.js fills the slot), first card of a first-time
+      // placement only: never on review placements, later cards or the end panel, never a step and never required.
+      (i === 0 && o.convo && P.kind !== "review" ? o.convo : "") +
+      steps + resume + '<div class="lr-stage">' + body + "</div>" + nav +
+      '<p class="sr" role="status" aria-live="polite" id="lr-live"></p>' + (end ? "" : sourcesBlock(L, o, false)) + "</div>";
+  }
+  /** The printable, accessible alternative: every card of the pathway in order; answer notes on the last page. */
+  function printable(L, o) {
+    var P = o.placement || { kind: "initial" }, cards = placementCards(L, P, o.path), checks = cards.filter(function (c) { return c.type === "check" && c.check; });
+    var mins = placementMinutes(L, P, o.path);
+    var body = cards.map(function (c, i) {
+      return '<section class="lr-pcard' + (c.path === "col" ? " is-col" : "") + '">' + (c.image && c.image.layout === "hero" ? figure(c.image, o, true) : "") + '<h2 class="lr-h3"><span class="lr-pnum">' + (i + 1) + ".</span> " + esc(plain(c.heading, o)) + (c.path === "col" ? " <small>(" + ui("college", o) + ")</small>" : "") + "</h2>" + cardBody(L, c, o, true) + "</section>";
+    }).join("");
+    var notes = checks.length ? '<section class="lr-answers"><h2 class="lr-h2">' + ui("answerPage", o) + "</h2>" + checks.map(function (c) { var k = c.check;
+      return '<div class="lr-ans"><p><b>' + esc(plain(c.heading, o)) + "</b>: " + esc(plain(k.prompt, o)) + "</p><ul>" + (k.options || []).map(function (op, i) {
+        return "<li><b>" + String.fromCharCode(65 + i) + " · " + ui(op.correct ? "correct" : "notCorrect", o) + ".</b> " + esc(plain(op.feedback, o)) + "</li>"; }).join("") + "</ul><p><b>" + ui("explanation", o) + ":</b> " + esc(plain(k.explanation, o)) + "</p></div>"; }).join("") + "</section>" : "";
+    return '<div class="lr-print" data-notr data-lr-print="' + esc(L.id) + '">' +
+      '<p class="sl2-noprint lr-printbar"><button type="button" class="btn primary" data-lr-print-now>' + ui("printNow", o) + '</button> <a class="btn" href="#/concept/' + esc(L.id) + (P.kind === "review" ? "/review" : "") + '">← ' + ui("back", o) + "</a></p>" +
+      '<div class="lr-phead"><h1 class="sl2-h1">' + esc(plain(L.title, o)) + "</h1><p>" + esc(plain(L.summary, o)) + "</p>" + chips(L, Object.assign({}, o, { teacher: false }), P) +
+      '<p class="lr-small">' + (mins ? ui("about", o) + " " + mins + " " + ui("min", o) + " · " : "") + ui(o.path === "col" ? "colPath" : "hsPath", o) + (checks.length ? " · " + ui("noteAnswers", o) : "") + "</p></div>" +
+      assignedBlock(o.assigned, o, true) + body + exploreBlock(exploreReadings(L, o.path), o, true, true) + notes + sourcesBlock(L, o, true) + "</div>";
+  }
+  var view = { UI: UI, esc: esc, fmt: fmt, pickT: pickT, cardBody: cardBody, guided: guided, printable: printable, chips: chips, checkInteractive: checkInteractive, feedbackHtml: feedbackHtml, recordHtml: recordHtml, linkHtml: linkHtml };
+
+  var core = {
+    SCHEMA: SCHEMA, ROUTES: ROUTES, CARD_LIMITS: CARD_LIMITS, EXPECT: EXPECT, TITLES: TITLES,
+    rev: rev, norm: norm, words: words, cardsFor: cardsFor,
+    validateLesson: validateLesson, validateManifest: validateManifest, validateObjectiveChecks: validateObjectiveChecks, validateNarration: validateNarration,
+    objectivesRev: objectivesRev, parseNarrationId: parseNarrationId, narrationPath: narrationPath, scriptFor: scriptFor, cardScript: cardScript,
+    audioState: audioState, lessonNarrationIds: lessonNarrationIds, dailyNarrationIds: dailyNarrationIds, expectId: expectId, expectKey: expectKey,
+    placementId: placementId, placementsFor: placementsFor, fallbacksFor: fallbacksFor, extendedCatalog: extendedCatalog,
+    CORE_ID_RE: CORE_ID_RE, EXT_ID_RE: EXT_ID_RE, GROUP_KEYS: GROUP_KEYS, visible: visible, placementCards: placementCards, placementMinutes: placementMinutes,
+    objectiveChecksFor: objectiveChecksFor, stages: stages,
+    checkResult: checkResult, pacingText: pacingText, pacingChapters: pacingChapters, chapterLink: chapterLink, assignedReadings: assignedReadings,
+    placementAssigned: placementAssigned, onView: onView, stageTypes: stageTypes, meetingTiming: meetingTiming, exploreReadings: exploreReadings, emptyProgress: emptyProgress, readProgress: readProgress, onCard: onCard, onAnswer: onAnswer, onStage: onStage, summary: summary, history: history,
+    view: view
+  };
+
+  /* ---------- browser: data loading (L1) and the teacher/preview renderer (L2) ---------- */
+  var api = { core: core };
+  if (root.document && root.fetch) {
+    var get = function (url, empty) {
+      return root.fetch(url, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : empty; })
+        .catch(function () { return empty; }).then(function (j) { return isObj(j) ? j : empty; });
+    };
+    var cache = {};
+    var ctx = function () {
+      var teacher = false;
+      try { var D = root.SL_DATA || {}; teacher = root.localStorage.getItem("speakup-teacher-ok") === (D.access && D.access.teacher && D.access.teacher.codeHash); } catch (e) {}
+      return { teacher: teacher, preview: !!(root.SLBuild && root.SLBuild.preview) };
+    };
+    api.ctx = ctx;
+    /** Resolves once the manifest, the objective checks and the narration list are loaded (or found missing). */
+    api.ready = Promise.all([
+      get("data/learn/index.json", { schema: 1, placements: [] }),
+      get("data/learn/objective-checks.json", { schema: 1, days: {} }),
+      get("data/narration.json", { schema: 1, items: {} }),
+      // Nov 28 (finding 003): scenario questions (draft: teacher view and preview only until approved; never in production).
+      get("data/learn/scenarios/u1-meeting1.json", { schema: 1, scenarios: {} })
+    ]).then(function (v) { api.manifest = v[0]; api.objchecks = v[1]; api.narration = v[2]; api.scenarios = visible(v[3].status, ctx()) ? v[3].scenarios || {} : {}; return api; });
+    /** One concept lesson (cached), or null if it is missing, invalid, or not visible to this viewer. */
+    api.lesson = function (id) {
+      if (!ID_RE.test(id || "")) return Promise.resolve(null);
+      if (!cache[id]) cache[id] = get("data/learn/" + id + ".json", null).then(function (L) {
+        if (!L) return null;
+        var v = validateLesson(L, { file: id });
+        if (v.errors.length) { if (ctx().teacher || ctx().preview) console.warn("Concept lesson " + id + " has errors:", v.errors); return null; }
+        return L;
+      });
+      return cache[id].then(function (L) { var ok = L && visible(L.status, ctx()) ? L : null; if (ok) LCACHE[id] = ok; return ok; });
+    };
+    var LCACHE = {}; // L5: lessons this viewer may see, once loaded (for the checklist, Quick Teach and the Lesson Manager)
+    /** Everything L2–L5 need for one class meeting, from the existing lesson model (SL2.lessonModel → lesson keys).
+        Returns { keys, placements, objchecks, stages } with the visible concept lessons loaded. */
+    /** L6.1: the first class (date) in which this group meets each placement, from the schedule engine and the page's
+        own planner (week 0 "Getting started" shares w01d1 with week 1). Cached per group and semester start. */
+    var FIRST = {};
+    function firstMeetings(g) {
+      var Xx = root.SL2, S = root.SLSchedule; if (!Xx || !S || !Xx.opts || !Xx.dayParts) return {};
+      var o = Xx.opts(g), k = g + "|" + (o && o.start || ""); if (FIRST[k]) return FIRST[k];
+      var out = {};
+      try { S.meetings(o).forEach(function (m) { if (m.extendOf) return; var dp = Xx.dayParts(null, m.date, g); if (!dp) return;
+        placementsFor(dp.keys, api.manifest).forEach(function (p) { if (!out[p.id]) out[p.id] = m.date; }); }); } catch (e) { out = {}; }
+      return (FIRST[k] = out);
+    }
+    api.firstMeetings = firstMeetings;
+    api.forMeeting = function (day, group) {
+      return api.ready.then(function () {
+        var SL2 = root.SL2, M = SL2 && SL2.lessonModel ? SL2.lessonModel(day, group) : null;
+        if (!M) return null;
+        var D = root.SL_DATA || {}, keys = M.keys || [], path = typeof level !== "undefined" && level === "col" && SL2.colUnlocked && SL2.colUnlocked() ? "col" : "hs";
+        var pls = placementsFor(keys, api.manifest);
+        // C8 (authorized short-week protection): a lesson whose own day folded for this group, offered here as optional.
+        var gk = SL2.groupKey ? SL2.groupKey(group) : null;
+        if (gk && SL2.keyFolded && !M.extendOf) pls = pls.concat(fallbacksFor(keys, api.manifest, gk, function (k) { return SL2.keyFolded(k, group); }));
+        return Promise.all(pls.map(function (p) { return api.lesson(p.lesson); })).then(function (ls) {
+          var shown = pls.map(function (p, i) { return ls[i] && placementCards(ls[i], p, path).length ? Object.assign({ lessonData: ls[i] }, p) : null; }).filter(Boolean);
+          var oc = objectiveChecksFor(keys, api.objchecks, D.lessons && D.lessons.days, path, ctx());
+          // L6.1: a placement this group already met in an earlier class (not an extended lesson's own continuation).
+          var first = firstMeetings(group), prog = loadP().placements;
+          shown.forEach(function (p) { var f = first[p.id]; if (f && f < day && !M.extendOf) p.repeat = { first: f, finished: !!(prog[p.id] && prog[p.id].finished) }; });
+          var st = stages({
+            journal: !!M.journal, share: !!(M.journal && M.journal.share), objchecks: oc, speech: M.agenda.some(function (a) { return a.speech; }),
+            concepts: shown.map(function (p) { return { id: p.id, kind: p.kind, title: p.lessonData.title, minutes: placementMinutes(p.lessonData, p, path), repeat: p.repeat || null, fallback: p.fallback || null }; }),
+            apply: !!(M.activities.length || shown.some(function (p) { return (p.lessonData.apply || []).length; })), exit: !!M.exit
+          });
+          return { day: day, group: group, keys: keys, path: path, placements: shown, objchecks: oc, stages: st };
+        });
+      });
+    };
+
+    /* ---------- L2: the renderer in the browser (teacher view and the development preview only) ----------
+       Routes: #/concept (lessons and "preview a file"), #/concept/<id>, #/concept/<id>/review, …/print.
+       Students never reach a lesson yet (L5 brings lessons into Today's Lesson): the route shows a short notice.
+       L3 progress (speakup-learn-v1, per placement; core.onCard/onAnswer): saved in this browser for students and on the
+       development preview (whose storage is separate, slpreview:). Teacher view on the student site and lesson files
+       opened from this computer keep practice in page memory only, so they never change a student's record.
+       Chosen answers live only on the screen (and in CHECKS, page memory) and are never stored. */
+    var LOCAL = {}, POS = {}, PREV = {}, CUR = null, FOCUS = false, idxMsg = "", CHECKS = {}, RESUMED = {}, MEMP = null;
+    var PKEY = "speakup-learn-v1";
+    var X = root.SL2;
+    // The page keeps lang and level as top-level script variables (not window properties).
+    var lng = function () { return typeof lang !== "undefined" && lang === "es" ? "es" : "en"; };
+    var Lx = function (en, es) { return lng() === "es" ? es : en; };
+    var allowed = function () { var c = ctx(); return c.teacher || c.preview; };
+    var studioMap = function () { var m = {}; ((root.SL_DATA || {}).studios || { experiences: [] }).experiences.forEach(function (s) { m[s.id] = s; }); return m; };
+    function vctx() { var D = root.SL_DATA || {}, M = api.manifest || { placements: [] };
+      return { labs: D.units && D.units.labNames, studios: studioMap(), file: null, textbooks: D.textbooks,
+        assignedChapters: function (id, path) { var out = []; M.placements.forEach(function (p) { if (p.lesson === id && p.kind === "initial") pacingChapters(pacingText(D.pacing, p.key, path)).forEach(function (n) { if (out.indexOf(n) < 0) out.push(n); }); }); return out; } }; }
+    /** The assigned reading this view shows: from pacing, only on the lesson's first placement for that day, never on a review
+        or a file preview (core.placementAssigned). */
+    function assignedFor(L, r, path) {
+      if (!CUR || CUR.src === "file" || r.kind === "review" || r.kind === "extended") return [];
+      var D = root.SL_DATA || {}, M = api.manifest || { placements: [] };
+      var p = M.placements.filter(function (x) { return x.lesson === L.id && x.kind === "initial" && (r.key ? x.key === r.key : true); })[0];
+      return placementAssigned(p, M, D.pacing, D.textbooks, path);
+    }
+    function opts(P) {
+      var lv = typeof level !== "undefined" && level === "col" && X && X.colUnlocked && X.colUnlocked() ? "col" : "hs";
+      return { lang: lng(), path: PREV.path || lv, support: PREV.support || (X && X.supportLevel ? X.supportLevel() : "supported"), teacher: allowed(),
+        placement: P || { kind: "initial" }, labs: vctx().labs, studios: studioMap(), adHref: root.SLBuild && root.SLBuild.preview ? root.SLBuild.adHref : null,
+        lessonId: CUR && CUR.L && CUR.L.id, narr: narrHook, scenarios: api.scenarios || {} };
+    }
+    var $ = function (id) { return root.document.getElementById(id); };
+    function parseArgs(a) {
+      a = a || [];
+      if (!a.length) return { page: "index" };
+      var m = String(a[0]).match(/^(.+)@(w\d\dd[1-5])$/);
+      // C8: an Extended Learning lesson has one fixed placement, <id>@extended (never a planned day).
+      // C12 Phase C: ".../card/cNN" opens that card (the Unit Review's study plan links to the card to revisit).
+      var ci = a.indexOf("card"), card = ci >= 0 && /^c\d{2}$/.test(String(a[ci + 1])) ? a[ci + 1] : null;
+      return { page: a[a.length - 1] === "print" ? "print" : "lesson", id: m ? m[1] : a[0], key: m ? m[2] : null, kind: EXT_ID_RE.test(String(a[0])) ? "extended" : a[1] === "review" ? "review" : "initial", card: card };
+    }
+    /* ---------- L3: where practice is kept ---------- */
+    function storeMode() { if (CUR && CUR.src === "file") return "memory"; var c = ctx(); if (c.preview) return "local"; if (c.teacher) return "memory"; return "local"; }
+    function loadP() {
+      if (storeMode() === "memory") return MEMP || (MEMP = emptyProgress());
+      var raw = null; try { raw = root.localStorage.getItem(PKEY); } catch (e) {}
+      return readProgress(raw);
+    }
+    function saveP(P) {
+      if (storeMode() === "memory") { MEMP = P; return; }
+      try { root.localStorage.setItem(PKEY, JSON.stringify(P)); } catch (e) {}
+    }
+    /** The placement this view records to: the route's explicit lesson@key, else the manifest's placement of that kind.
+        A lesson file from this computer, or a lesson not placed on any day, records to <id>@preview (page memory). */
+    /** Unreviewed recordings play only on a local copy (this computer), never on a published site. */
+    function isLocal() { try { return root.location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(root.location.hostname); } catch (e) { return false; } }
+    /** L4: the narration control for one id in the current lesson (js/narration.js draws it; audioState decides). */
+    function narrHook(id, kind, extra) {
+      if (!root.SLNarration || !CUR || !CUR.L) return "";
+      var D = root.SL_DATA || {}, lang = lng(), L = CUR.L, c = ctx();
+      var data = { lessons: (D.lessons && D.lessons.days) || {}, journals: (D.journals && D.journals.journals) || [], units: (D.units && D.units.units) || [],
+        learn: (function () { var m = {}; m[L.id] = L; return m; })(), objchecks: api.objchecks, narration: api.narration, expect: EXPECT,
+        skills: (function () { var m = {}, B = root.SLSkill && root.SLSkill.bankNow ? root.SLSkill.bankNow(L.id) : null; if (B) m[L.id] = B; return m; })() };
+      var st = audioState(id, lang, data, { local: isLocal() });
+      var card = null, m = id.match(/^concept:[^:]+:(c\d+)$/); if (m) (L.cards || []).forEach(function (x) { if (x.id === m[1]) card = x; });
+      // A transcript is offered when the recording's script differs from the text on the card (an override).
+      var transcript = !!(card && st.script && norm(st.script) !== norm(cardScript(L, card, lang)));
+      // Classroom policy: "Use earbuds with teacher permission." once per lesson, beside the first playable card control.
+      var reminder = false;
+      if (card && kind === "card" && root.SLNarration.core.mode(st, { kind: "card" }) === "play") {
+        var first = null, path = opts({ kind: CUR.r.kind }).path;
+        placementCards(L, { kind: CUR.r.kind }, path).some(function (x) {
+          var s2 = audioState("concept:" + L.id + ":" + x.id, lang, data, { local: isLocal() });
+          if (root.SLNarration.core.mode(s2, { kind: "card" }) === "play") { first = x.id; return true; } return false; });
+        reminder = first === card.id;
+      }
+      return root.SLNarration.html(st, Object.assign({ lang: lang, kind: kind, teacher: allowed() && c.teacher, transcript: transcript, reminder: reminder }, extra || {}));
+    }
+    function placementOf(L, r) {
+      if (CUR && CUR.src === "file") return L.id + "@preview";
+      if (EXT_ID_RE.test(L.id)) return L.id + "@extended"; // C8: never a calendar key, points or obligations
+      var M = api.manifest || { placements: [] };
+      var p = M.placements.filter(function (x) { return x.lesson === L.id && (r.key ? x.key === r.key : x.kind === r.kind); })[0];
+      return p ? L.id + "@" + p.key : L.id + "@preview";
+    }
+    var todayIso = function () { try { return X && X.today ? X.today() : new Date().toISOString().slice(0, 10); } catch (e) { return new Date().toISOString().slice(0, 10); } };
+    /** The saved-position key for the current view: placement and pathway (cards differ by pathway). */
+    function posKey() { return placementOf(CUR.L, CUR.r) + "|" + opts({ kind: CUR.r.kind }).path; }
+    function checkOf(L, id) { var k = null; (L.cards || []).forEach(function (c) { if (c.check && c.check.id === id) k = c.check; }); return k; }
+    function toolbar(r, o) {
+      var seg = function (key, val, label) { var on = o[key] === val; return '<button type="button" class="lr-seg' + (on ? " is-on" : "") + '" data-lr-pv="' + key + ":" + val + '" aria-pressed="' + on + '">' + label + "</button>"; };
+      return '<div class="lr-tools sl2-noprint" role="group" aria-label="' + Lx("Teacher preview options", "Opciones de vista previa del maestro") + '">' +
+        '<p class="lr-tools-note">' + Lx("Teacher preview. Students don't see concept lessons yet.", "Vista previa del profesor. Los estudiantes todavía no ven las lecciones de concepto.") + (CUR && CUR.src === "file" ? " <b>" + Lx("Opened from a file on this computer: not saved and not on the site.", "Abierto desde un archivo de esta computadora: no se guarda ni está en el sitio.") + "</b>" : "") +
+          " " + (storeMode() === "memory" ? Lx("Practice here is kept only until you leave this page and never changes a student's record.", "La práctica aquí se conserva solo hasta que salgas de esta página y nunca cambia el registro de un estudiante.") : Lx("Practice is saved on this preview site only, separately from the student site.", "La práctica se guarda solo en este sitio de vista previa, separada del sitio de los estudiantes.")) + "</p>" +
+        '<span class="lr-segs" role="group" aria-label="' + Lx("Pathway", "Trayectoria") + '">' + seg("path", "hs", Lx("High school", "Preparatoria")) + seg("path", "col", Lx("College", "Universidad")) + "</span>" +
+        '<span class="lr-segs" role="group" aria-label="' + Lx("Language support", "Apoyo de idioma") + '">' + seg("support", "guided", Lx("Guided", "Guiado")) + seg("support", "supported", Lx("Supported", "Con apoyo")) + seg("support", "independent", Lx("Independent", "Independiente")) + "</span>" +
+        '<span class="lr-toollinks"><a href="#/concept/' + view.esc(r.id) + (r.kind === "review" ? "/review" : "") + (r.page === "print" ? "" : "/print") + '">' + (r.page === "print" ? Lx("Card view", "Vista de tarjetas") : Lx("Printable version", "Versión para imprimir")) + '</a> · <a href="#/concept">' + Lx("All concept lessons", "Todas las lecciones de concepto") + "</a></span></div>";
+    }
+    function problems(v) {
+      if (!v || (!v.errors.length && !v.warnings.length)) return "";
+      var li = function (a, cls) { return a.map(function (x) { return '<li class="' + cls + '">' + view.esc(x) + "</li>"; }).join(""); };
+      return '<details class="lr-valid sl2-noprint"' + (v.errors.length ? " open" : "") + "><summary>" + Lx("Validator", "Validador") + ": " + v.errors.length + " " + Lx("errors", "errores") + ", " + v.warnings.length + " " + Lx("warnings", "advertencias") + "</summary><ul>" + li(v.errors, "is-err") + li(v.warnings, "is-warn") + "</ul></details>";
+    }
+    function load(id) {
+      if (LOCAL[id]) return Promise.resolve({ L: LOCAL[id], src: "file" });
+      if (!ID_RE.test(id || "")) return Promise.resolve(null);
+      return get("data/learn/" + id + ".json", null).then(function (L) { return L ? { L: L, src: "site" } : null; });
+    }
+    function draw() {
+      var el = $("lr-root"); if (!el || !CUR) return;
+      var r = CUR.r, o = opts({ kind: r.kind }), toolbar0 = toolbar;
+      // L5: inside Today's Lesson (Guided Learning) there is no teacher toolbar, and students never see validator notes.
+      if (CUR.embedded) toolbar = function () { return ""; };
+      // Nov 28 (display hygiene): inside the class meeting, card ids and teacher notes appear only with the teacher code,
+      // never on a student's or a reviewer's preview screen.
+      if (CUR.embedded) o.teacher = !!(allowed() && ctx().teacher);
+      try { drawInner(el, r, o); } finally { toolbar = toolbar0; }
+    }
+    function drawInner(el, r, o) {
+      if (!CUR.L) { el.innerHTML = '<div class="sl2-card lr-msg"><h1 class="sl2-h1">' + Lx("Lesson not found", "Lección no encontrada") + "</h1><p>" + Lx("There is no concept lesson with that name on the site yet.", "Todavía no hay una lección de concepto con ese nombre en el sitio.") + ' <a href="#/concept">' + Lx("All concept lessons", "Todas las lecciones de concepto") + "</a></p></div>"; return; }
+      if (CUR.v.errors.length) { el.innerHTML = toolbar(r, o) + '<div class="sl2-card lr-msg"><h1 class="sl2-h1">' + view.esc(CUR.L.id || r.id) + "</h1><p>" + Lx("This lesson has validation errors, so it isn't shown. Fix them (or report them to the content author) and open it again.", "Esta lección tiene errores de validación, por eso no se muestra. Corrígelos (o infórmalos al autor del contenido) y vuelve a abrirla.") + "</p></div>" + problems(CUR.v); return; }
+      o.assigned = assignedFor(CUR.L, r, o.path);
+      if (r.page === "print") { el.innerHTML = toolbar(r, o) + problems(CUR.v) + view.printable(CUR.L, o); return; }
+      var L = CUR.L, pid = placementOf(L, r), cards = placementCards(L, o.placement, o.path), key = posKey(), P = loadP();
+      if (r.card) { var want = -1; cards.forEach(function (c, j) { if (c.id === r.card) want = j; }); if (want >= 0) { POS[key] = want; RESUMED[key] = false; } r.card = null; }
+      if (POS[key] == null) {
+        // Resume at the saved card when it still exists (a MAJOR revision resets it: core.summary/entry).
+        var saved = summary(P, pid, L, []).card, at = -1;
+        cards.forEach(function (c, j) { if (c.id === saved) at = j; });
+        POS[key] = at > 0 ? at : 0; RESUMED[key] = at > 0;
+      }
+      var i = Math.min(POS[key], cards.length);
+      if (i < cards.length) { P = onCard(P, pid, L, cards[i].id, cards, todayIso()); saveP(P); }
+      var checkIds = cards.filter(function (c) { return c.check; }).map(function (c) { return c.check.id; });
+      var e = P.placements[pid] || { correct: [] }, prior = {}; (e.correct || []).forEach(function (id) { prior[id] = true; });
+      o.checks = CHECKS[pid] || (CHECKS[pid] = {}); o.prior = prior; o.resumed = !!RESUMED[key];
+      o.record = { summary: summary(P, pid, L, checkIds), history: history(P, L.id, pid), mode: storeMode() };
+      o.fmtDate = function (d) { try { return X && X.fmtLong ? X.fmtLong(d) : d; } catch (err) { return d; } };
+      CUR.pid = pid; CUR.key = key;
+      // C12 Phase B: the completion screen (SkillScore Challenge, badge, what's next) on the end panel of a site lesson.
+      var SK = root.SLSkill && root.SLSkill.ui && CUR.src === "site" && i >= cards.length ? root.SLSkill.ui : null;
+      o.endExtra = SK ? SK.end(L, { lang: o.lang, path: o.path, teacher: o.teacher, kind: r.kind, cards: cards.map(function (c) { return c.id; }) }) : "";
+      // C12 Phase E: a slot for the lesson's optional Speaking Lab Conversation (site lessons only; js/conversations.js).
+      var CV = root.SLConv && root.SLConv.slot && CUR.src === "site" ? root.SLConv : null;
+      o.convo = CV ? CV.slot(L.id) : "";
+      o.recap = CV && CV.recapSlot ? CV.recapSlot(L.id) : "";
+      el.innerHTML = toolbar(r, o) + problems(CUR.v) + view.guided(L, o, i);
+      if (CV && (i === 0 || i >= cards.length)) CV.fill(el, { lang: o.lang, teacher: o.teacher, instructor: !!ctx().teacher, support: o.support, local: isLocal(), cards: L.cards.map(function (c) { return { id: c.id, heading: c.heading }; }) });
+      if (SK) SK.after();
+      if (root.SLNarration && root.SLNarration.sync) root.SLNarration.sync(); // keeps playing only if the same item is still shown
+      if (FOCUS) { FOCUS = false; var hh = $("lr-h"); if (hh) { hh.focus({ preventScroll: true }); var top = hh.getBoundingClientRect().top; if (top < 70 || top > root.innerHeight - 80) hh.scrollIntoView({ block: "start" }); }
+        var live = $("lr-live"), cnt = $("lr-count"); if (live && cnt && hh) live.textContent = cnt.textContent + ": " + hh.textContent; }
+      if (typeof root.applyLang === "function") { /* the lesson area is data-notr: the page dictionary never rewrites it */ }
+    }
+    function indexHtml() {
+      var M = api.manifest || { placements: [] };
+      var rows = M.placements.map(function (p) {
+        var have = LOCAL[p.lesson] ? Lx("opened from a file", "abierto desde un archivo") : p.awaiting ? Lx("awaiting content", "esperando contenido") : Lx("on the site", "en el sitio");
+        var link = LOCAL[p.lesson] || !p.awaiting ? '<a href="#/concept/' + view.esc(p.lesson) + (p.kind === "review" ? "/review" : "") + '">' + Lx("Open", "Abrir") + "</a>" : "—";
+        return "<tr><td><code>" + view.esc(p.lesson) + "</code></td><td>" + view.esc(p.key) + "</td><td>" + (p.kind === "review" ? Lx("review", "repaso") : Lx("first lesson", "primera lección")) + "</td><td>" + have + "</td><td>" + link + "</td></tr>"; }).join("");
+      var local = Object.keys(LOCAL).filter(function (id) { return !M.placements.some(function (p) { return p.lesson === id; }); }).map(function (id) { return '<li><a href="#/concept/' + view.esc(id) + '">' + view.esc(id) + "</a> (" + Lx("not placed on a day yet", "aún sin día asignado") + ")</li>"; }).join("");
+      return '<div class="lr-index" data-notr><p class="app-eyebrow">' + Lx("Teacher preview", "Vista previa del profesor") + '</p><h1 class="sl2-h1">' + Lx("Concept lessons", "Lecciones de concepto") + "</h1>" +
+        '<p class="sl2-lead">' + Lx("Guided note-card lessons for Learn Today's Concept. Students don't see them yet: each appears in Today's Lesson only after Mr. Bennett approves it.", "Lecciones guiadas en tarjetas para Aprende el concepto de hoy. Los estudiantes todavía no las ven: cada una aparece en la Lección de hoy solo después de que el Sr. Bennett la apruebe.") + "</p>" +
+        '<section class="sl2-card lr-sec"><h2 class="sl2-h3">' + Lx("Placed on the calendar", "En el calendario") + '</h2><div class="sl2-tablewrap"><table class="sl2-table"><thead><tr><th scope="col">' + Lx("Lesson", "Lección") + '</th><th scope="col">' + Lx("Planned day", "Día planeado") + '</th><th scope="col">' + Lx("Kind", "Tipo") + '</th><th scope="col">' + Lx("Content", "Contenido") + '</th><th scope="col"><span class="sr">' + Lx("Open", "Abrir") + "</span></th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
+        '<p class="sl2-small">' + Lx("Dates come from the schedule (run node tests/tools/learn-validate.mjs --schedule).", "Las fechas vienen del calendario (node tests/tools/learn-validate.mjs --schedule).") + "</p></section>" +
+        '<section class="sl2-card lr-sec"><h2 class="sl2-h3">' + Lx("Preview a lesson file from this computer", "Ver un archivo de lección de esta computadora") + "</h2>" +
+        '<p>' + Lx("Choose a lesson .json file (for example one delivered by the curriculum team) to see it as students will. The file is read in this browser tab only: it is never uploaded, saved or added to the site.", "Elige un archivo .json de lección (por ejemplo, uno entregado por el equipo de currículo) para verlo como lo verán los estudiantes. El archivo se lee solo en esta pestaña: nunca se sube, se guarda ni se agrega al sitio.") + "</p>" +
+        '<p><label class="lr-file">' + Lx("Lesson file", "Archivo de lección") + ' <input type="file" id="lrFile" accept=".json,application/json"></label></p><div id="lrFileMsg" role="status" aria-live="polite">' + idxMsg + "</div>" + (local ? "<ul>" + local + "</ul>" : "") + "</section></div>";
+    }
+    function viewConcept(r) {
+      var a0 = parseArgs(r.args);
+      // L5: students may open an APPROVED lesson (for example its printable version); everything else stays "Coming soon".
+      if (!allowed() && a0.page !== "index") return '<div class="wrap sl2 app-view lr-wrap" id="sl2-main"><div id="lr-root" data-notr><p class="sl2-small">' + Lx("Loading…", "Cargando…") + "</p></div></div>";
+      if (!allowed()) return '<div class="wrap sl2 app-view" id="sl2-main"><div class="sl2-card lr-msg" data-notr><h1 class="sl2-h1">' + Lx("Coming soon", "Próximamente") + "</h1><p>" + Lx("Concept lessons are being prepared. You'll find them in Today's Lesson when they are ready.", "Las lecciones de concepto se están preparando. Las encontrarás en la Lección de hoy cuando estén listas.") + '</p><p><a class="btn primary" href="#/today">' + Lx("Today's Lesson", "Lección de hoy") + "</a></p></div></div>";
+      return '<div class="wrap sl2 app-view lr-wrap" id="sl2-main"><div id="lr-root" data-notr><p class="sl2-small">' + Lx("Loading…", "Cargando…") + "</p></div></div>";
+    }
+    function afterConcept(r) {
+      var a = parseArgs(r.args);
+      if (!allowed()) {
+        if (a.page === "index") return;
+        // api.lesson only returns lessons students may see (approved); anything else is "Coming soon".
+        api.ready.then(function () { return api.lesson(a.id); }).then(function (L) {
+          var el = $("lr-root"); if (!el) return;
+          if (!L) { el.innerHTML = '<div class="sl2-card lr-msg"><h1 class="sl2-h1">' + Lx("Coming soon", "Próximamente") + "</h1><p>" + (a.kind === "extended" ? Lx("This Extended Learning lesson is being prepared.", "Esta lección de Aprendizaje ampliado se está preparando.") + ' <a href="#/extended">' + Lx("Extended Learning", "Aprendizaje ampliado") + "</a>" : Lx("Concept lessons are being prepared. You'll find them in Today's Lesson when they are ready.", "Las lecciones de concepto se están preparando. Las encontrarás en la Lección de hoy cuando estén listas.")) + "</p></div>"; return; }
+          CUR = { r: a, L: L, src: "site", v: validateLesson(L, vctx()), embedded: true }; draw();
+        });
+        return;
+      }
+      if (a.page === "index") { api.ready.then(function () { var el = $("lr-root"); if (el) el.innerHTML = indexHtml(); }); return; }
+      // Wait for the manifest: the placement (and so the saved record) depends on it.
+      api.ready.then(function () { return load(a.id); }).then(function (got) {
+        var c = vctx(); c.file = a.id;
+        CUR = { r: a, L: got && got.L, src: got && got.src, v: got ? validateLesson(got.L, c) : null };
+        draw();
+      });
+    }
+    root.document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest("[data-lr-go],[data-lr-pv],[data-lr-print-now],[data-lr-check-go]") : null; if (!t || !CUR) return;
+      if (t.closest("[data-gl-objcheck]")) return; // L5: objective checks in Guided Learning have their own handler
+      if (t.hasAttribute("data-lr-check-go")) {
+        // Check an answer: feedback in the live region; only the check id is recorded (attempted, and correct if right).
+        var kid = t.getAttribute("data-lr-check-go"), scn = null, k = checkOf(CUR.L, kid), fs = t.closest("fieldset");
+        if (!k) Object.keys(api.scenarios || {}).forEach(function (sk) { if (sk.indexOf(CUR.L.id + ":") === 0 && api.scenarios[sk].id === kid) k = scn = api.scenarios[sk]; });
+        if (!k || !fs) return;
+        var sel = Array.prototype.map.call(fs.querySelectorAll("input:checked"), function (x) { return x.value; });
+        var res = checkResult(k, sel), cpid = placementOf(CUR.L, CUR.r), store = CHECKS[cpid] || (CHECKS[cpid] = {});
+        store[kid] = { sel: res.selected, result: res };
+        if (!res.empty && !scn) saveP(onAnswer(loadP(), placementOf(CUR.L, CUR.r), CUR.L, kid, res.right)); // a scenario is never recorded
+        var fb = $("lr-fb-" + kid); if (fb) { fb.innerHTML = view.feedbackHtml(k, opts({ kind: CUR.r.kind }), res); if (root.SLNarration && root.SLNarration.sync) root.SLNarration.sync(); }
+        return;
+      }
+      if (t.hasAttribute("data-lr-print-now")) { root.print(); return; }
+      if (t.hasAttribute("data-lr-pv")) { var kv = t.getAttribute("data-lr-pv").split(":"); PREV[kv[0]] = kv[1]; draw(); var b = root.document.querySelector('[data-lr-pv="' + kv[0] + ":" + kv[1] + '"]'); if (b) b.focus(); return; }
+      if (t.disabled) return;
+      var key = posKey();
+      POS[key] = Math.max(0, Number(t.getAttribute("data-lr-go")) || 0); RESUMED[key] = false; FOCUS = true; draw();
+      if (CUR && CUR.embedded && api.cmSyncHead) api.cmSyncHead();
+    });
+    /* C3: enlarge a diagram without leaving the lesson. A modal <dialog> (focus stays inside; Esc, Close or a click outside
+       the picture closes it) shows the same file the card shows; focus returns to the button. Nothing is stored. The dialog
+       lives inside the figure (the top layer shows it over the page), so nothing is added outside the lesson area. */
+    root.document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest && e.target.closest("[data-lr-zoom]"); if (!t) return;
+      var fig = t.closest("figure"), imgs = fig ? [].slice.call(fig.querySelectorAll("img.lr-img")) : [];
+      var im = imgs.filter(function (x) { return x.offsetParent !== null; })[0] || imgs[0]; if (!im) return;
+      var es = (root.document.documentElement.getAttribute("lang") || "").indexOf("es") === 0;
+      var d = root.document.createElement("dialog"); d.className = "lr-zoomdlg"; d.setAttribute("aria-label", im.alt);
+      var pic = root.document.createElement("img"); pic.src = im.currentSrc || im.src; pic.alt = im.alt; pic.className = "lr-zoomimg";
+      var close = root.document.createElement("button"); close.type = "button"; close.className = "btn lr-zoomclose"; close.textContent = es ? "Cerrar" : "Close";
+      d.appendChild(close); d.appendChild(pic);
+      close.addEventListener("click", function () { d.close(); });
+      d.addEventListener("click", function (ev) { if (ev.target === d) d.close(); });
+      d.addEventListener("close", function () { d.remove(); if (t.isConnected) t.focus(); });
+      fig.appendChild(d);
+      if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+      close.focus();
+    });
+    root.document.addEventListener("keydown", function (e) {
+      if (!CUR || CUR.r.page !== "lesson" || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var t = e.target; if (!t.closest || !t.closest(".lr-card") || t.closest("a,button,input,select,textarea,summary,label,dialog")) return;
+      // Nov 28: inside the class meeting the card's own buttons are replaced by the one Previous/Continue pair.
+      var btn = root.document.querySelector(CUR.embedded ? (e.key === "ArrowRight" ? ".cm-next, .cm-again" : ".cm-prev") : (e.key === "ArrowRight" ? ".lr-next" : ".lr-back")); if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
+    });
+    root.document.addEventListener("change", function (e) {
+      if (!e.target || e.target.id !== "lrFile" || !e.target.files || !e.target.files[0]) return;
+      var f = e.target.files[0], rd = new root.FileReader();
+      if (f.size > 2000000) { idxMsg = '<p class="is-err">' + Lx("That file is too large for a lesson.", "Ese archivo es demasiado grande para una lección.") + "</p>"; var m0 = $("lrFileMsg"); if (m0) m0.innerHTML = idxMsg; return; }
+      rd.onload = function () {
+        var L = null; try { L = JSON.parse(String(rd.result)); } catch (err) { L = null; }
+        var msg;
+        if (!isObj(L) || !ID_RE.test(L.id || "")) msg = '<p class="is-err">' + Lx("That isn't a concept lesson file (it needs an id such as u6-ethos-pathos-logos).", "Ese no es un archivo de lección de concepto (necesita un id como u6-ethos-pathos-logos).") + "</p>";
+        else { LOCAL[L.id] = L; idxMsg = ""; root.location.hash = "#/concept/" + L.id; return; }
+        idxMsg = msg; var m = $("lrFileMsg"); if (m) m.innerHTML = msg;
+      };
+      rd.readAsText(f);
+    });
+    // A visual that fails to load becomes its text description (teachers) or disappears (students): never a broken image.
+    root.document.addEventListener("error", function (e) {
+      var im = e.target; if (!im || im.tagName !== "IMG" || !im.classList.contains("lr-img")) return;
+      var fig = im.closest("figure"); if (!fig) return;
+      var p = root.document.createElement("p"); p.className = "lr-visual-missing"; p.setAttribute("role", "note");
+      p.textContent = Lx("Image not available: ", "Imagen no disponible: ") + im.alt;
+      if (allowed()) fig.replaceWith(p); else fig.remove();
+    }, true);
+    api.preview = { local: LOCAL, pos: POS, options: PREV, parse: parseArgs, storeMode: storeMode, KEY: PKEY };
+    api.narrHook = narrHook; // Nov 28: SkillScore questions use the same narration controls (js/skillscore.js)
+
+    /* ---------- L5: Guided Learning in Today's Lesson ----------
+       One stage at a time, from the same stage model (core.stages via api.forMeeting) and the same lesson model as the
+       Full Lesson view (student.js viewDay → SL2.glPieces). Moving between steps only saves the place (days[date].stage);
+       it never marks anything complete or graded. Concepts use the note-card renderer above (drafts only in teacher view
+       and on the preview). Narration uses js/narration.js. Nothing typed is collected; journals stay handwritten. */
+    var GL = null;
+    var GLUI = {
+      steps: ["Today's steps", "Los pasos de hoy"], step: ["Step", "Paso"], of: ["of", "de"], back: ["Previous step", "Paso anterior"], cont: ["Next step", "Siguiente paso"],
+      start: ["Return to the beginning", "Volver al principio"], plan: ["See today's full agenda", "Ver la agenda completa de hoy"],
+      planH: ["Today at a glance", "Hoy de un vistazo"], optReview: ["Optional review", "Repaso opcional"], lead: ["Today has {n} steps, listed above. Open the full agenda to see what each step involves and about how long it takes.", "Hoy hay {n} pasos, arriba. Abre la agenda completa para ver de qué se trata cada paso y cuánto tiempo toma más o menos."], agendaH: ["The agenda", "La agenda"], expect: ["What to expect", "Qué esperar"],
+      about: ["About", "Unos"], min: ["min (estimate)", "min (estimado)"], estNote: ["Times are estimates, not timers. Go at the pace of your class.", "Los tiempos son estimaciones, no temporizadores. Sigue el ritmo de tu clase."],
+      resumed: ["Welcome back: you're on step {n}, where you left off.", "Bienvenido de nuevo: estás en el paso {n}, donde te quedaste."], fromStart: ["Start from the first step", "Empezar desde el primer paso"],
+      noGrade: ["Moving between steps doesn't mark anything as done or graded. Canvas is where grades live.", "Pasar de un paso a otro no marca nada como hecho ni calificado. Las calificaciones están en Canvas."],
+      success: ["Success criteria", "Criterios de éxito"], exitCheck: ["Exit check: test yourself against today's success criteria.", "Revisión final: compárate con los criterios de éxito de hoy."],
+      exitRefl: ["Exit reflection", "Reflexión final"], checkNote: ["Practice: try again as many times as you like. Your answers aren't saved or graded.", "Práctica: inténtalo las veces que quieras. Tus respuestas no se guardan ni se califican."],
+      draft: ["Teacher preview: draft concept lessons and checks appear here. Students see only approved content.", "Vista previa del profesor: aquí aparecen lecciones y preguntas en borrador. Los estudiantes solo ven contenido aprobado."],
+      fromConcept: ["From today's concept", "Del concepto de hoy"], none: ["There is no lesson for this class yet.", "Todavía no hay lección para esta clase."],
+      handwritten: ["Journals are written by hand. Nothing you write is collected here.", "Los diarios se escriben a mano. Aquí no se recoge nada de lo que escribes."],
+      types: { individual: ["Individual learning", "Aprendizaje individual"], partner: ["Partner discussion", "Conversación en pareja"], speaking: ["Speaking practice", "Práctica oral"],
+        presentation: ["Formal presentations", "Presentaciones formales"], writing: ["Writing by hand", "Escritura a mano"], independent: ["Independent practice", "Práctica independiente"] }
+    };
+    var gx = function (k) { return GLUI[k][lng() === "es" ? 1 : 0]; };
+    var tl = function (o) { return isObj(o) ? o[lng()] || o.en || "" : o || ""; };
+    // Nov 28: plain-string titles (units.json) are translated through the page's own reviewed dictionary, as student.js does.
+    var tlx = function (o) { var s = tl(o); return typeof root.trText === "function" ? root.trText(s) : s; };
+    function glMode() { try { var P = loadP(); return P.pref && P.pref.view === "full" ? "full" : "guided"; } catch (e) { return "guided"; } }
+    function dayNarrData() {
+      var D = root.SL_DATA || {};
+      return { lessons: (D.lessons && D.lessons.days) || {}, journals: (D.journals && D.journals.journals) || [], units: (D.units && D.units.units) || [], learn: {}, objchecks: api.objchecks, narration: api.narration, expect: EXPECT };
+    }
+    /** Daily narration (objectives, journal, Stand & Share, agenda, exit, stage descriptions): the L4 player, same rules. */
+    function narrDay(id, kind, extra) {
+      if (!root.SLNarration || !parseNarrationId(id)) return "";
+      var st = audioState(id, lng(), dayNarrData(), { local: isLocal() });
+      return root.SLNarration.html(st, Object.assign({ lang: lng(), kind: kind || "mini", teacher: allowed() && ctx().teacher }, extra || {}));
+    }
+    function typeExtra(st) {
+      var x = { speech: !!(GL && GL.pieces && GL.pieces.speech) };
+      if (st.kind === "concept" && GL && GL.F) GL.F.placements.forEach(function (p) { if (p.id === st.placement) x.practice = placementCards(p.lessonData, p, GL.F.path).some(function (c) { return c.type === "practice"; }); });
+      return x;
+    }
+    function typeLabel(st) {
+      var out = stageTypes(st, typeExtra(st)).map(function (k) { return GLUI.types[k][lng() === "es" ? 1 : 0]; });
+      // L6: the agenda step also names the activity types Mr. Bennett set for its items (never inferred).
+      if (st.kind === "agenda" && GL && GL.pieces && GL.pieces.agendaTypes && root.SLManage) root.SLManage.AGENDA_TYPES.forEach(function (t) {
+        var lab = tl(t.label); if (GL.pieces.agendaTypes.indexOf(t.id) >= 0 && out.indexOf(lab) < 0) out.push(lab); });
+      return out.join(" · ");
+    }
+    function estLabel(m) { return m ? gx("about") + " " + m + " " + gx("min") : ""; }
+    function glOpts() {
+      var D = root.SL_DATA || {};
+      return { lang: lng(), path: GL.F.path, support: X && X.supportLevel ? X.supportLevel() : "supported", teacher: false, placement: { kind: "initial" }, checks: GL.checks, prior: {}, labs: D.units && D.units.labNames, studios: studioMap(), adHref: root.SLBuild && root.SLBuild.preview ? root.SLBuild.adHref : null };
+    }
+    function glPlan(open) {
+      var list = GL.F.stages.map(function (st, j) {
+        var ty = typeLabel(st), est = estLabel(st.minutes);
+        return '<li><button type="button" class="linkbtn" data-gl-go="' + j + '">' + view.esc(tl(st.title)) + "</button>" + (st.optional ? ' <span class="gl-type is-opt">' + gx("optReview") + "</span>" : "") + (ty ? ' <span class="gl-type">' + view.esc(ty) + "</span>" : "") + (est ? ' <span class="lr-small">· ' + est + "</span>" : "") +
+          '<br><span class="lr-small">' + view.esc(tl(st.expect)) + "</span></li>";
+      }).join("");
+      return '<details class="gl-plan sl2-noprint"' + (open ? " open" : "") + "><summary>" + gx("plan") + '</summary><div class="gl-plan-body"><h3 class="sl2-h3">' + gx("planH") + '</h3><ol class="gl-planlist">' + list + "</ol>" +
+        '<h3 class="sl2-h3">' + gx("agendaH") + "</h3>" + (GL.pieces.agenda || "") + '<p class="lr-small">' + gx("estNote") + "</p></div></details>";
+    }
+    function glBody(st) {
+      var P = GL.pieces || {}, F = GL.F, D = root.SL_DATA || {}, days = (D.lessons && D.lessons.days) || {};
+      var nd = function (id, x) { return narrDay(id, "mini", x); };
+      switch (st.kind) {
+        case "objectives": {
+          // C10.2: each Listen button sits beside the objective it reads (before, a class with two planned days showed a row
+          // of unlabelled Listen buttons under the objectives). The college pathway hears the college objective it sees.
+          var ks = F.keys.filter(function (k) { return days[k]; }), multi = ks.length > 1, part = function (n) { return multi ? " (" + Lx("part ", "parte ") + (n + 1) + ")" : ""; };
+          // String placement (no DOM writes outside #gl-root): the objectives are one <div class="sl2-obj"> per planned day with
+          // two <h3> headings (learning, language), and the success criteria one <li> per criterion (student.js viewDay).
+          var objHtml = P.objectives || "", sucHtml = P.success || "", sucHead = "";
+          var after = function (html, tag, n, add) { var i = -1; for (var c = 0; c <= n; c++) { i = html.indexOf(tag, i + 1); if (i < 0) return null; } return html.slice(0, i) + add + html.slice(i); };
+          var blocks = objHtml.split('<div class="sl2-obj">');
+          if (blocks.length - 1 === ks.length) {
+            objHtml = blocks[0] + ks.map(function (k, n) {
+              var colObj = F.path === "col" && days[k].col, b = blocks[n + 1];
+              var b1 = after(b, "</h3>", 0, " " + nd("day:" + k + ":" + (colObj ? "col" : "learn"), { subject: Lx("the learning objective", "el objetivo de aprendizaje") + part(n) })) || b;
+              return '<div class="sl2-obj">' + (after(b1, "</h3>", 1, " " + nd("day:" + k + ":lang", { subject: Lx("the language objective", "el objetivo de lenguaje") + part(n) })) || b1);
+            }).join("");
+          } else objHtml += '<p class="gl-narr">' + ks.map(function (k) { return nd("day:" + k + ":learn", { subject: Lx("the learning objective", "el objetivo de aprendizaje") }) + nd("day:" + k + ":lang", { subject: Lx("the language objective", "el objetivo de lenguaje") }); }).join("") + "</p>";
+          if (sucHtml && !multi) sucHead = " " + nd("day:" + ks[0] + ":success", { subject: gx("success") });
+          else if (sucHtml) {
+            // Several planned days share the class: one Listen at the first criterion of each day's group.
+            var at = 0, total = (sucHtml.match(/<\/li>/g) || []).length, marks = [];
+            ks.forEach(function (k, n) { var cnt = ((days[k].success || {})[lng()] || []).length; if (cnt) marks.push([at, nd("day:" + k + ":success", { subject: gx("success") + part(n) })]); at += cnt; });
+            if (at === total) marks.slice().reverse().forEach(function (m) { sucHtml = after(sucHtml, "</li>", m[0], " " + m[1]) || sucHtml; });
+            else sucHead = " " + ks.map(function (k) { return nd("day:" + k + ":success", { subject: gx("success") }); }).join("");
+          }
+          return objHtml + (sucHtml ? '<h3 class="sl2-h3">' + gx("success") + sucHead + "</h3>" + sucHtml : "");
+        }
+        case "objcheck":
+          return '<p class="lr-small">' + gx("checkNote") + "</p>" + F.objchecks.map(function (c) {
+            var k = Object.assign({}, c, { id: c.key + c.id });
+            return '<div class="gl-objcheck" data-gl-objcheck="' + view.esc(k.id) + '">' + nd(c.nid, { subject: Lx("the question", "la pregunta") }) + view.checkInteractive(k, glOpts()) + "</div>"; }).join("");
+        case "journal":
+          return P.journal + '<p class="gl-narr">' + (P.journalId ? nd("journal:" + P.journalId + ":prompt", { subject: Lx("the journal prompt", "la pregunta del diario") }) + nd("journal:" + P.journalId + ":frames", { subject: Lx("the sentence starters", "los inicios de oración") }) : "") + "</p>" +
+            '<p class="lr-small">' + gx("handwritten") + "</p>";
+        case "share":
+          return P.share + (P.journalId ? '<p class="gl-narr">' + nd("journal:" + P.journalId + ":share", { subject: Lx("the Stand & Share instructions", "las instrucciones de Ponte de pie y comparte") }) + "</p>" : "");
+        case "agenda":
+          return (P.agenda || "") + '<p class="gl-narr">' + F.keys.map(function (k) { return nd("day:" + k + ":agenda", { subject: Lx("the agenda", "la agenda") }); }).join("") + "</p>";
+        case "concept":
+          return '<div id="lr-root" class="gl-concept" data-notr><p class="sl2-small">' + Lx("Loading…", "Cargando…") + "</p></div>";
+        case "apply":
+          var links = []; F.placements.forEach(function (p) { (p.lessonData.apply || []).forEach(function (l) { links.push(view.linkHtml(l, glOpts())); }); });
+          return (P.apply || "") + (links.length ? '<h3 class="sl2-h3">' + gx("fromConcept") + '</h3><ul class="lr-links">' + links.join("") + "</ul>" : "");
+        case "reflect":
+          return (P.exit ? '<p><b>' + gx("exitRefl") + ":</b> " + view.esc(P.exit) + " " + F.keys.map(function (k) { return nd("day:" + k + ":exit", { subject: gx("exitRefl") }); }).join("") + "</p>" : "<p>" + gx("exitCheck") + "</p>") +
+            (P.success ? '<h3 class="sl2-h3">' + gx("success") + "</h3>" + P.success : "") + '<p class="lr-small">' + gx("noGrade") + "</p>" + finishedEarly();
+      }
+      return "";
+    }
+    function glConcept(st) {
+      var p = null; GL.F.placements.forEach(function (x) { if (x.id === st.placement) p = x; });
+      if (!p) return;
+      CUR = { r: { page: "lesson", id: p.lesson, key: p.key, kind: p.kind }, L: p.lessonData, src: "site", v: validateLesson(p.lessonData, vctx()), embedded: true };
+      draw();
+    }
+    /* ---------- Nov 28, 2026: the class meeting (visual design handoff + Module 1 acceptance findings 001–009) ----------
+       One sequence, one Previous/Continue pair, one course map. Built ONLY from the same stage model (api.forMeeting →
+       core.stages) and the same lesson pieces (SL2.glPieces) as before; nothing new is scheduled here.
+       Order: journal → Stand & Share → concise agenda → for each lesson: its own goals (lessons.json, per planned day) →
+       Check the Goal (that day's objective checks) → its cards (the real card renderer; its own navigation is replaced by
+       this one) → closing + SkillScore → next lesson … → Apply (when there are labs) → class wrap-up.
+       Screens without data are left out (never fabricated). Moving between screens saves only the place
+       (days[date].stage = the screen id) and never marks anything done or graded. */
+    var CMUI = {
+      map: ["Course map", "Mapa del curso"], myCourse: ["My course", "Mi curso"], lessons: ["lessons", "lecciones"], agendaLink: ["Today's agenda", "Agenda de hoy"],
+      prev: ["Previous", "Anterior"], cont: ["Continue", "Continuar"], again: ["Start the class again", "Volver al inicio de la clase"],
+      meeting: ["Class meeting", "Reunión de clase"], lessonOf: ["Lesson {n} of {t} · today", "Lección {n} de {t} · hoy"], stepOf: ["Step {n} of {t}", "Paso {n} de {t}"],
+      cardOf: ["Card {n} of {t}", "Tarjeta {n} de {t}"], endPanel: ["Lesson wrap-up", "Cierre de la lección"], about: ["about {m} min", "unos {m} min"],
+      today: ["Today", "Hoy"], hs: ["High school", "Preparatoria"], col: ["College", "Universidad"], opens: ["Opens {d}", "Se abre el {d}"], locked: ["Locked", "Bloqueada"],
+      soon: ["Coming soon", "Próximamente"], done: ["Earlier class", "Clase anterior"], openUnit: ["Open this module", "Abrir este módulo"], current: ["Current module", "Módulo actual"],
+      full: ["One-page view of today", "Ver todo el día en una página"], unitLinks: ["Lessons and journals", "Lecciones y diarios"], guide: ["Module guide", "Guía del módulo"], labs: ["Labs and studios", "Laboratorios y estudios"],
+      getReady: ["Get ready · Lesson {n}", "Prepárate · Lección {n}"], whatLearn: ["What will I learn?", "¿Qué voy a aprender?"],
+      learnObj: ["Learning objective", "Objetivo de aprendizaje"], langObj: ["Language objective", "Objetivo de lenguaje"], colObj: ["College learning objective", "Objetivo de aprendizaje (universidad)"],
+      noSubmit: ["No submission during this step. The class wrap-up names any assigned work.", "No se entrega nada en este paso. El cierre de la clase indica cualquier tarea asignada."],
+      allGoals: ["All of today's goals and success criteria", "Todas las metas y criterios de éxito de hoy"],
+      quick: ["Quick check · before the lesson", "Revisión rápida · antes de la lección"], checkH: ["Check the Goal", "Revisa la meta"],
+      checkNote: ["Practice: answer, check your response and try again as often as you like. Nothing is saved or graded.", "Práctica: responde, revisa tu respuesta e inténtalo las veces que quieras. No se guarda ni se califica."],
+      yourMeeting: ["Your class meeting", "Tu reunión de clase"], planH: ["Here's the plan for today", "Este es el plan de hoy"],
+      planLead: ["{n} short lessons, one journal and a class wrap-up. You'll see each lesson's goals when you reach it.", "{n} lecciones cortas, un diario y un cierre de clase. Verás las metas de cada lección cuando llegues a ella."],
+      planLead1: ["One lesson, one journal and a class wrap-up. You'll see the lesson's goals when you reach it.", "Una lección, un diario y un cierre de clase. Verás las metas de la lección cuando llegues a ella."],
+      journalShare: ["Journal and Stand & Share", "Diario y Ponte de pie y comparte"], journalShareT: ["10 minutes of writing by hand, then share with someone new", "10 minutos de escritura a mano y luego comparte con alguien nuevo"],
+      applyT: ["Practice in a lab", "Practica en un laboratorio"], wrap: ["Class wrap-up", "Cierre de la clase"], wrapT: ["Look back at today's goals and check for assigned work", "Repasa las metas de hoy y revisa si hay tareas asignadas"],
+      teacherAgenda: ["Mr. Bennett's agenda for today (with audio)", "La agenda del Sr. Bennett para hoy (con audio)"],
+      jKick: ["Daily Learning Journal #{n} · Write by hand", "Diario de aprendizaje #{n} · Escribe a mano"],
+      wrapKick: ["Before you go", "Antes de irte"], wrapH: ["Class wrap-up", "Cierre de la clase"], assigned: ["Assigned in Canvas", "Asignado en Canvas"],
+      noAssigned: ["Nothing is assigned in Canvas for this class meeting.", "No hay nada asignado en Canvas para esta reunión de clase."],
+      shareKick: ["Stand & Share · one partner", "Ponte de pie y comparte · una pareja"], agendaKick: ["Today", "Hoy"],
+      applyKick: ["Apply · ungraded practice", "Aplica · práctica sin calificación"], draft: ["Preview: draft lessons and checks are shown here. Students see only approved content.", "Vista previa: aquí se muestran lecciones y preguntas en borrador. Los estudiantes solo ven contenido aprobado."],
+      resumed: ["Welcome back: you're where you left off.", "Bienvenido de nuevo: estás donde te quedaste."], fromStart: ["Start from the beginning", "Empezar desde el principio"],
+      hint: ["One step at a time", "Un paso a la vez"], closeMap: ["Close the course map", "Cerrar el mapa del curso"]
+    };
+    var cmx = function (k, vars) { var s = CMUI[k][lng() === "es" ? 1 : 0]; Object.keys(vars || {}).forEach(function (v) { s = s.split("{" + v + "}").join(vars[v]); }); return s; };
+    var keyOrder = function (k) { var m = /^w(\d\d)d([1-5])$/.exec(k || ""); return m ? +m[1] * 10 + +m[2] : 999; };
+    /** The screens of this meeting, in order, from the stage model and the per-day objective checks. */
+    function cmScreens(F) {
+      var S = F.stages, D = root.SL_DATA || {}, days = (D.lessons && D.lessons.days) || {}, out = [], has = function (k) { return S.filter(function (s) { return s.kind === k; })[0]; };
+      var concepts = S.filter(function (s) { return s.kind === "concept"; }), lessonCount = concepts.length, seenKey = {};
+      if (has("journal")) out.push(Object.assign({ screen: "journal" }, has("journal")));
+      if (has("share")) out.push(Object.assign({ screen: "share" }, has("share")));
+      out.push(Object.assign({ screen: "agenda" }, has("agenda")));
+      var goalsFor = function (key, n, lessonData) {
+        if (seenKey[key] || !days[key]) return; seenKey[key] = 1;
+        out.push({ id: "goals:" + key, screen: "goals", kind: "goals", key: key, lessonNo: n, lessonData: lessonData, title: TITLES.objectives, expect: EXPECT.objectives, expectKey: "objectives" });
+        if ((F.checksByKey[key] || []).length) out.push({ id: "check:" + key, screen: "check", kind: "check", key: key, lessonNo: n, lessonData: lessonData, title: TITLES.objcheck, expect: EXPECT.objcheck, expectKey: "objcheck" });
+      };
+      // Planned days without a concept lesson (a speech day, for example) keep their goals and check, after the agenda.
+      F.keys.filter(function (k) { return !concepts.some(function (c) { return c.placement.split("@")[1] === k; }); }).forEach(function (k) { goalsFor(k, 0, null); });
+      concepts.forEach(function (c, n) {
+        var p = F.placements.filter(function (x) { return x.id === c.placement; })[0], key = c.placement.split("@")[1];
+        if (!c.optional && !c.fallbackOf) goalsFor(key, n + 1, p ? p.lessonData : null);
+        out.push(Object.assign({ screen: "concept", lessonNo: n + 1, lessonData: p ? p.lessonData : null, place: p }, c));
+      });
+      out.forEach(function (s) { s.lessonCount = lessonCount; });
+      if (has("apply")) out.push(Object.assign({ screen: "apply" }, has("apply")));
+      out.push(Object.assign({ screen: "wrap" }, has("reflect"), { title: { en: CMUI.wrap[0], es: CMUI.wrap[1] } }));
+      return out;
+    }
+    function posKeyFor(pid) { return pid + "|" + opts({ kind: "initial" }).path; }
+    function cmCards(s) { return s.place ? placementCards(s.place.lessonData, s.place, GL.F.path) : []; }
+    /** The course map: all six units; the current one expanded with its lessons (released by date for this class group,
+        approved for this viewer), later ones collapsed and visibly locked. Text, not color alone, says what is locked. */
+    function cmMap() {
+      var D = root.SL_DATA || {}, units = (D.units && D.units.units) || [], cur = GL.pieces.unit || 1, t = X && X.today ? X.today() : "";
+      var first = api.firstMeetings ? api.firstMeetings(GL.group) : {}, here = {}; GL.F.placements.forEach(function (p) { here[p.id] = 1; });
+      var fmt = function (d) { try { return X.fmtShort ? X.fmtShort(d) : d; } catch (e) { return d; } };
+      var idx = function (scr) { var j = -1; GL.screens.forEach(function (s, n) { if (j < 0 && s.screen === scr) j = n; }); return j; };
+      var topItems = [["agenda", cmx("agendaLink")], ["journal", tl(TITLES.journal)]].filter(function (x) { return idx(x[0]) >= 0; }).map(function (x) {
+        var j = idx(x[0]); return '<li><button type="button" class="cm-maplink' + (GL.i === j ? " is-current" : "") + '" data-cm-go="' + j + '"' + (GL.i === j ? ' aria-current="step"' : "") + ">" + view.esc(x[1]) + "</button></li>"; }).join("");
+      var unitHtml = units.map(function (u) {
+        var info = X.unitInfo ? X.unitInfo(u) : { open: true }, isCur = u.id === cur, title = tlx(u.title), list = "";
+        var pls = (api.manifest.placements || []).filter(function (p) { return p.kind === "initial" && p.lesson.indexOf("u" + u.id + "-") === 0 && !p.awaiting; })
+          .sort(function (a, b) { return keyOrder(a.key) - keyOrder(b.key) || (a.order || 0) - (b.order || 0); });
+        var seen = {}; pls = pls.filter(function (p) { if (seen[p.lesson]) return false; seen[p.lesson] = 1; return true; });
+        if (isCur) list = '<ul class="cm-maplist">' + pls.map(function (p) {
+          var pid = p.lesson + "@" + p.key, L = LCACHE_PUBLIC(p.lesson), name = L ? tl(L.title) : null, d = first[pid];
+          if (here[pid]) { var j = -1; GL.screens.forEach(function (s, n) { if (j < 0 && (s.key === p.key && s.screen === "goals" || s.placement === pid)) j = n; });
+            var on = GL.screens[GL.i] && (GL.screens[GL.i].key === p.key || GL.screens[GL.i].placement === pid);
+            return '<li><button type="button" class="cm-maplink is-today' + (on ? " is-current" : "") + '" data-cm-go="' + j + '"' + (on ? ' aria-current="step"' : "") + ">" + view.esc(name || p.lesson) + ' <span class="cm-tag">' + cmx("today") + "</span></button></li>"; }
+          if (!name) return '<li><span class="cm-maplink is-locked">' + cmx("soon") + "</span></li>";
+          if (d && d <= t) return '<li><a class="cm-maplink" href="#/unit/' + u.id + "/day/" + view.esc(d) + '">' + view.esc(name) + ' <span class="cm-tag">' + cmx("done") + "</span></a></li>";
+          return '<li><span class="cm-maplink is-locked"><span aria-hidden="true">🔒</span> ' + view.esc(name) + ' <span class="cm-tag">' + (d ? cmx("opens", { d: fmt(d) }) : cmx("locked")) + "</span></span></li>";
+        }).join("") + "</ul>";
+        var state = isCur ? cmx("current") : info.open ? "" : (info.at ? cmx("opens", { d: fmt(String(info.at).slice(0, 10)) }) : cmx("locked"));
+        var body = isCur ? list : info.open ? '<p class="cm-mapnote"><a href="#/unit/' + u.id + '">' + cmx("openUnit") + "</a></p>" : "";
+        return '<li class="cm-unit' + (isCur ? " is-current" : "") + (info.open ? "" : " is-locked") + '"><details' + (isCur ? " open" : "") + "><summary>" + (info.open ? "" : '<span aria-hidden="true">🔒 </span>') +
+          view.esc(Lx("Module ", "Módulo ") + u.id + " · " + title) + (state ? '<span class="cm-mapstate">' + view.esc(state) + "</span>" : "") + "</summary>" + body + "</details></li>";
+      }).join("");
+      var unitN = cur, n = (api.manifest.placements || []).filter(function (p) { return p.kind === "initial" && p.lesson.indexOf("u" + unitN + "-") === 0; }).map(function (p) { return p.lesson; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).length;
+      return '<nav class="cm-map" id="cm-map" aria-label="' + cmx("map") + '"><div class="cm-mapin"><button type="button" class="cm-mapclose" data-cm-map="close" aria-label="' + cmx("closeMap") + '">×</button>' +
+        '<p class="cm-maph">' + cmx("myCourse") + '</p><p class="cm-mapsub">' + view.esc(Lx("Module ", "Módulo ") + unitN + " · " + n + " " + cmx("lessons")) + "</p>" +
+        '<ul class="cm-maptop">' + topItems + '</ul><ul class="cm-units">' + unitHtml + "</ul>" +
+        '<div class="cm-mapfoot"><ul><li><a href="#/unit/' + unitN + '/lessons">' + cmx("unitLinks") + '</a></li><li><a href="#/unit/' + unitN + '/guide">' + cmx("guide") + '</a></li><li><a href="#/unit/' + unitN + '/labs">' + cmx("labs") + "</a></li>" +
+        '<li><button type="button" class="linkbtn" data-gl-mode="full">' + cmx("full") + "</button></li></ul>" + (X.supportToggle ? '<div class="cm-support" data-notr>' + X.supportToggle(true) + "</div>" : "") + "</div></div></nav>";
+    }
+    function LCACHE_PUBLIC(id) { return LCACHE[id] || null; }
+    /** One audio row (the existing player; nothing new plays): Listen controls for the given narration ids. */
+    function cmAudio(items) {
+      var h = items.map(function (x) { return narrDay(x[0], "mini", { subject: x[1] }); }).filter(Boolean).join(" ");
+      return h ? '<div class="cm-audio">' + h + "</div>" : "";
+    }
+    function cmObjBox(label, text, nid, subj) {
+      return '<div class="cm-obj"><p class="cm-objk">' + view.esc(label) + " " + narrDay(nid, "mini", { subject: subj }) + '</p><p class="cm-objt">' + view.esc(text) + "</p></div>";
+    }
+    function cmGoals(s) {
+      var D = root.SL_DATA || {}, d = ((D.lessons && D.lessons.days) || {})[s.key] || {}, col = GL.F.path === "col" && d.col;
+      var learn = col ? tl(d.col) : tl(d.learn), lang = tl(d.lang);
+      return '<p class="cm-kick">' + view.esc(cmx("getReady", { n: s.lessonNo || 1 })) + '</p><h2 class="cm-ch">' + view.esc(cmx("whatLearn")) + "</h2>" +
+        (learn ? cmObjBox(col ? cmx("colObj") : cmx("learnObj"), learn, "day:" + s.key + ":" + (col ? "col" : "learn"), Lx("the learning objective", "el objetivo de aprendizaje")) : "") +
+        (lang ? cmObjBox(cmx("langObj"), lang, "day:" + s.key + ":lang", Lx("the language objective", "el objetivo de lenguaje")) : "") +
+        '<p class="cm-note">' + view.esc(cmx("noSubmit")) + "</p>" +
+        '<details class="cm-fold"><summary>' + cmx("allGoals") + "</summary>" + (GL.pieces.objectives || "") + (GL.pieces.success ? '<h3 class="sl2-h3">' + gx("success") + "</h3>" + GL.pieces.success : "") + "</details>";
+    }
+    function cmCheck(s) {
+      return '<p class="cm-kick">' + view.esc(cmx("quick")) + '</p><h2 class="cm-ch">' + view.esc(cmx("checkH")) + "</h2>" + '<p class="cm-note">' + view.esc(cmx("checkNote")) + "</p>" +
+        (GL.F.checksByKey[s.key] || []).map(function (c) {
+          var k = Object.assign({}, c, { id: c.key + c.id });
+          return '<div class="gl-objcheck cm-choices" data-gl-objcheck="' + view.esc(k.id) + '">' + cmAudio([[c.nid, Lx("the question and choices", "la pregunta y las opciones")]]) + view.checkInteractive(k, glOpts()) + "</div>"; }).join("");
+    }
+    function cmAgenda() {
+      var rows = [], P = GL.pieces;
+      if (GL.screens.some(function (s) { return s.screen === "journal"; })) rows.push([cmx("journalShare"), cmx("journalShareT")]);
+      GL.screens.filter(function (s) { return s.screen === "concept"; }).forEach(function (s) { rows.push([tl(s.title), s.lessonData ? tl(s.lessonData.summary) : ""]); });
+      // C8: recovered essential work from a short week stays visible in the overview, not only in the folded agenda.
+      (P.agendaItems || []).filter(function (x) { return x.recover; }).forEach(function (x) { rows.push([x.t, ""]); });
+      if (GL.screens.some(function (s) { return s.screen === "apply"; })) rows.push([tl(TITLES.apply), cmx("applyT")]);
+      rows.push([cmx("wrap"), cmx("wrapT")]);
+      var n = GL.screens.filter(function (s) { return s.screen === "concept"; }).length;
+      return '<p class="cm-kick">' + view.esc(cmx("yourMeeting")) + '</p><h2 class="cm-ch">' + view.esc(cmx("planH")) + "</h2><p>" + view.esc(n === 1 ? cmx("planLead1") : cmx("planLead", { n: n })) + "</p>" +
+        '<ol class="cm-agenda">' + rows.map(function (r, j) { return '<li><span class="cm-num" aria-hidden="true">' + (j + 1) + '</span><div><p class="cm-at">' + view.esc(r[0]) + "</p>" + (r[1] ? '<p class="cm-ad">' + view.esc(r[1]) + "</p>" : "") + "</div></li>"; }).join("") + "</ol>" +
+        // 001: the teacher's own agenda keeps its recorded narration (day:<key>:agenda), exactly the words it reads.
+        '<details class="cm-fold"' + (P.speech ? " open" : "") + "><summary>" + cmx("teacherAgenda") + "</summary>" + (P.agenda || "") + cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":agenda", Lx("the agenda", "la agenda")]; })) + "</details>";
+    }
+    /* 008: the journal timer. Optional and never advances the class: Start / Pause / Resume / Reset / Hide, the teacher's
+       duration (10 minutes) or approved extended time, elapsed time measured from the clock (accurate after sleeping tabs),
+       and the state kept for this class day in this browser (speakup-timer-v1: date, minutes, start time, elapsed, hidden). */
+    var TKEY = "speakup-timer-v1", TT = null, CMSEEN = {};
+    function tLoad() { var t = null; try { t = JSON.parse(root.localStorage.getItem(TKEY) || "null"); } catch (e) {} return t && t.day === GL.day ? t : { day: GL.day, min: 10, startedAt: null, elapsed: 0, hidden: false }; }
+    function tSave(t) { try { root.localStorage.setItem(TKEY, JSON.stringify({ day: t.day, min: t.min, startedAt: t.startedAt, elapsed: t.elapsed, hidden: !!t.hidden })); } catch (e) {} }
+    function tLeft(t) { var el = t.elapsed + (t.startedAt ? Date.now() - t.startedAt : 0); return Math.max(0, t.min * 60000 - el); }
+    function tFmt(ms) { var s = Math.ceil(ms / 1000), m = Math.floor(s / 60); return m + ":" + String(s % 60).padStart(2, "0"); }
+    function cmTimer() {
+      var t = tLoad(), left = tLeft(t), run = !!t.startedAt;
+      if (t.hidden) return '<div class="cm-timer is-hidden"><button type="button" class="btn" data-cm-timer="show">' + Lx("Show the writing timer", "Mostrar el temporizador") + "</button></div>";
+      var opt = function (m, lab) { return '<option value="' + m + '"' + (t.min === m ? " selected" : "") + ">" + lab + "</option>"; };
+      var pct = Math.round(100 * (1 - left / (t.min * 60000)));
+      return '<div class="cm-timer" data-cm-timerbox><p class="cm-kick">' + Lx("Writing time", "Tiempo para escribir") + '</p>' +
+        '<div class="cm-ring" style="--p:' + pct + '"><span class="cm-time" id="cm-time" role="timer" aria-label="' + Lx("Time left", "Tiempo restante") + '">' + tFmt(left) + "</span></div>" +
+        '<p class="cm-tbtns">' + (left <= 0 ? "" : '<button type="button" class="btn primary" data-cm-timer="' + (run ? "pause" : "start") + '">' + (run ? Lx("Pause", "Pausar") : t.elapsed > 0 ? Lx("Resume", "Reanudar") : Lx("Start", "Iniciar")) + "</button> ") +
+        '<button type="button" class="btn" data-cm-timer="reset">' + Lx("Reset", "Reiniciar") + '</button> <button type="button" class="btn" data-cm-timer="hide">' + Lx("Hide timer", "Ocultar") + "</button></p>" +
+        '<label class="cm-tdur">' + Lx("Time", "Tiempo") + ' <select data-cm-timer="min"' + (run ? " disabled" : "") + ">" + opt(10, Lx("10 minutes (class)", "10 minutos (clase)")) + opt(15, Lx("15 minutes (extended time)", "15 minutos (tiempo extendido)")) + opt(20, Lx("20 minutes (extended time)", "20 minutos (tiempo extendido)")) + "</select></label>" +
+        '<p class="cm-note">' + (left <= 0 ? Lx("Time is up. Finish your thought; Continue when your class is ready.", "Se acabó el tiempo. Termina tu idea; continúa cuando tu clase esté lista.") : Lx("Time is a guide, not a deadline.", "El tiempo es una guía, no una fecha límite.")) + '</p><p class="sr" role="status" aria-live="polite" id="cm-tlive"></p></div>';
+    }
+    function tTick() {
+      if (TT) { root.clearInterval(TT); TT = null; }
+      var t = tLoad(); if (!t.startedAt) return;
+      TT = root.setInterval(function () {
+        var el = $("cm-time"); if (!el || !GL) { root.clearInterval(TT); TT = null; return; }
+        var t2 = tLoad(), left = tLeft(t2); el.textContent = tFmt(left);
+        var ring = el.parentNode; if (ring) ring.style.setProperty("--p", Math.round(100 * (1 - left / (t2.min * 60000))));
+        var live = $("cm-tlive"), s = Math.ceil(left / 1000);
+        if (live && (s === 300 || s === 60)) live.textContent = s === 300 ? Lx("Five minutes left.", "Quedan cinco minutos.") : Lx("One minute left.", "Queda un minuto.");
+        if (left <= 0) { t2.elapsed = t2.min * 60000; t2.startedAt = null; tSave(t2); root.clearInterval(TT); TT = null; cmRedrawCard(); var l2 = $("cm-tlive"); if (l2) l2.textContent = Lx("Writing time is up.", "Se acabó el tiempo para escribir."); }
+      }, 1000);
+    }
+    function cmJournal() {
+      var P = GL.pieces;
+      return '<div class="cm-jgrid"><div class="cm-jmain"><p class="cm-kick">' + view.esc(cmx("jKick", { n: P.number || "" })) + '</p><h2 class="cm-ch">' + view.esc(P.journalTitle || tl(TITLES.journal)) + "</h2>" +
+        (P.journalBody || P.journal || "") + (P.journalId ? cmAudio([["journal:" + P.journalId + ":prompt", Lx("the journal prompt", "la pregunta del diario")], ["journal:" + P.journalId + ":frames", Lx("the sentence starters", "los inicios de oración")]]) : "") +
+        '<p class="cm-note">' + gx("handwritten") + "</p></div>" + cmTimer() + "</div>";
+    }
+    function cmShare() {
+      var P = GL.pieces;
+      return '<p class="cm-kick">' + view.esc(cmx("shareKick")) + '</p><h2 class="cm-ch">' + view.esc(tl(TITLES.share)) + "</h2>" + (P.share || "") +
+        (P.journalId ? cmAudio([["journal:" + P.journalId + ":share", Lx("the Stand & Share instructions", "las instrucciones de Ponte de pie y comparte")]]) : "");
+    }
+    function cmWrap() {
+      var P = GL.pieces;
+      return '<p class="cm-kick">' + view.esc(cmx("wrapKick")) + '</p><h2 class="cm-ch">' + view.esc(cmx("wrapH")) + "</h2>" +
+        (P.exit ? '<p><b>' + gx("exitRefl") + ":</b> " + view.esc(P.exit) + "</p>" + cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":exit", gx("exitRefl")]; })) : "<p>" + gx("exitCheck") + "</p>") +
+        (P.success ? '<h3 class="sl2-h3">' + gx("success") + "</h3>" + P.success + cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":success", gx("success")]; })) : "") +
+        // 006/007 and finding 12: Canvas is named only when this meeting has assigned work; never a pretend submission.
+        (P.canvas ? '<div class="cm-assigned"><p class="cm-kick">' + cmx("assigned") + "</p>" + P.canvas + "</div>" : '<p class="cm-note">' + cmx("noAssigned") + "</p>") +
+        (GL.pieces.tasks ? '<div class="cm-tasks">' + GL.pieces.tasks(GL.day, !!GL.tasksOpen) + "</div>" : "") +
+        '<p class="cm-note">' + gx("noGrade") + "</p>" + finishedEarly();
+    }
+    /** The heading block: eyebrow, title, subtitle, what this screen is part of, one progress bar. */
+    function cmHead(s, i) {
+      var X2 = X || {}, date = X2.fmtLong ? X2.fmtLong(GL.day) : GL.day, path = GL.F.path === "col" ? cmx("col") : cmx("hs");
+      var lessonScr = s.screen === "goals" || s.screen === "check" || s.screen === "concept";
+      var D = root.SL_DATA || {}, u = ((D.units && D.units.units) || []).filter(function (x) { return x.id === GL.pieces.unit; })[0];
+      var eyebrow = lessonScr ? Lx("Module ", "Módulo ") + (GL.pieces.unit || "") + (u ? " · " + tlx(u.title) : "") : cmx("today") + " · " + date + " · " + path;
+      // A review, a revisit or a short-week fallback keeps its own description (it says the lesson is optional or a review).
+      var special = s.screen === "concept" && s.expectKey && s.expectKey !== "concept";
+      var title = lessonScr && s.lessonData ? tl(s.lessonData.title) : tl(s.title), sub = s.screen === "concept" && s.lessonData && !special ? tl(s.lessonData.summary) : tl(s.expect); // goals and checks say what the step is (and narrate it)
+      var left, right = "", pct;
+      if (lessonScr && s.lessonNo) {
+        var cards = s.screen === "concept" ? cmCards(s) : (s.place ? cmCards(s) : (s.lessonData ? placementCards(s.lessonData, { kind: "initial" }, GL.F.path) : []));
+        var pre = GL.screens.filter(function (x) { return x.lessonNo === s.lessonNo && (x.screen === "goals" || x.screen === "check"); }).length;
+        var total = pre + cards.length + 1, at;
+        if (s.screen === "concept") { var pk = posKeyFor(s.placement), ci = POS[pk] == null ? 0 : POS[pk]; at = pre + ci + 1; right = ci >= cards.length ? cmx("endPanel") : cmx("cardOf", { n: ci + 1, t: cards.length }); }
+        else { at = GL.screens.filter(function (x, n) { return n <= i && x.lessonNo === s.lessonNo; }).length; right = tl(s.title); }
+        var mins = s.lessonData ? placementMinutes(s.lessonData, { kind: "initial" }, GL.F.path) : 0;
+        if (mins) right += " · " + cmx("about", { m: mins });
+        left = cmx("lessonOf", { n: s.lessonNo, t: s.lessonCount }); pct = Math.round(100 * at / total);
+      } else {
+        var ms = GL.screens.filter(function (x) { return x.screen !== "goals" && x.screen !== "check" && x.screen !== "concept"; }), mi = ms.indexOf(s);
+        left = cmx("meeting"); right = cmx("stepOf", { n: i + 1, t: GL.screens.length }); pct = Math.round(100 * (i + 1) / GL.screens.length); if (mi < 0) mi = 0;
+      }
+      var ex = s.screen === "concept" && !special ? "" : narrDay("stage:" + expectId(s.screen === "agenda" && GL.pieces.speech ? "speech" : s.screen === "wrap" ? "reflect" : s.expectKey || s.kind || s.screen) + ":expect", "mini", { subject: gx("expect") });
+      return '<p class="cm-eyebrow">' + view.esc(eyebrow) + '</p><h1 class="cm-title" id="cm-h" tabindex="-1">' + view.esc(title) + "</h1>" +
+        (sub ? '<p class="cm-sub">' + view.esc(sub) + (ex ? " " + ex : "") + "</p>" : "") +
+        '<div class="cm-meta" id="cm-meta"><span>' + view.esc(left) + '</span><span class="cm-pill">' + view.esc(path) + "</span>" + (s.optional ? '<span class="cm-pill is-opt">' + view.esc(gx("optReview")) + "</span>" : "") + '<span class="cm-right">' + view.esc(right) + "</span></div>" +
+        '<div class="cm-bar" role="progressbar" aria-label="' + view.esc(left) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>';
+    }
+    function cmBody(s) {
+      switch (s.screen) {
+        case "journal": return cmJournal();
+        case "share": return cmShare();
+        case "agenda": return cmAgenda();
+        case "goals": return cmGoals(s);
+        case "check": return cmCheck(s);
+        case "concept": return '<div id="lr-root" class="gl-concept cm-concept" data-notr><p class="sl2-small">' + Lx("Loading…", "Cargando…") + "</p></div>";
+        case "apply": return '<p class="cm-kick">' + view.esc(cmx("applyKick")) + '</p><h2 class="cm-ch">' + view.esc(tl(TITLES.apply)) + "</h2>" + glBody({ kind: "apply" });
+        case "wrap": return cmWrap();
+      }
+      return "";
+    }
+    function cmRedrawCard() { if (GL && GL.screens && GL.screens[GL.i] && GL.screens[GL.i].screen === "journal") { var c = $("cm-card"); if (c) c.innerHTML = cmBody(GL.screens[GL.i]); tTick(); } }
+    function glRender(focus) {
+      var el = $("gl-root"); if (!el || !GL || !GL.F) return;
+      var SC = GL.screens, i = Math.max(0, Math.min(GL.i, SC.length - 1)), s = SC[i];
+      if (s.screen !== "concept" && CUR && CUR.embedded) CUR = null;
+      var drafts = allowed() && GL.F.placements.some(function (p) { return p.lessonData.status !== "approved"; });
+      var last = i === SC.length - 1, onEnd = false;
+      if (s.screen === "concept") { var pk = posKeyFor(s.placement); onEnd = POS[pk] != null && POS[pk] >= cmCards(s).length; }
+      var nxt = SC[i + 1], nextLabel = s.screen === "concept" && onEnd && nxt && nxt.screen === "goals" ? Lx("Continue to the next lesson", "Continuar con la siguiente lección") : cmx("cont");
+      var nav = '<div class="cm-nav sl2-noprint"><button type="button" class="btn cm-prev" data-cm-step="-1"' + (i === 0 && !(s.screen === "concept" && POS[posKeyFor(s.placement)] > 0) ? " disabled" : "") + ">← " + cmx("prev") + "</button>" +
+        '<span class="cm-hint">' + cmx("hint") + "</span>" +
+        (last ? '<button type="button" class="btn cm-again" data-cm-go="0">↺ ' + cmx("again") + "</button>" : '<button type="button" class="btn primary cm-next" data-cm-step="1">' + view.esc(nextLabel) + " →</button>") + "</div>";
+      var resume = GL.resumed && i > 0 && s.screen !== "concept" ? '<p class="cm-resume" role="note">' + cmx("resumed") + ' <button type="button" class="linkbtn" data-cm-go="0">' + cmx("fromStart") + "</button></p>" : "";
+      el.innerHTML = '<div class="cm-shell" data-cm-screen="' + view.esc(s.screen) + '">' + cmMap() +
+        '<div class="cm-main" data-nr-seq-scope="' + view.esc(s.id) + '"><button type="button" class="btn cm-maptoggle sl2-noprint" data-cm-map="open" aria-controls="cm-map" aria-expanded="false">☰ ' + cmx("map") + "</button>" +
+        (drafts ? '<p class="cm-draftnote">' + cmx("draft") + "</p>" : "") + resume + cmHead(s, i) +
+        '<section class="cm-card cm-s-' + view.esc(s.screen) + '" id="cm-card" aria-labelledby="cm-h" data-gl-stage="' + view.esc(s.id) + '">' +
+        // C10.4: "Listen to this entire step" (hidden until the screen has two or more playable recordings; js/narration.js).
+        (s.screen !== "concept" && root.SLNarration && root.SLNarration.seqHtml ? root.SLNarration.seqHtml(lng()) : "") + cmBody(s) + "</section>" +
+        nav + '<p class="sr" role="status" aria-live="polite" id="gl-live"></p></div></div>';
+      if (s.screen === "concept") glConcept(s);
+      if (s.screen === "journal") tTick();
+      if (root.SLNarration && root.SLNarration.sync) root.SLNarration.sync();
+      if (focus) {
+        var hh = s.screen === "concept" ? $("lr-h") || $("cm-h") : $("cm-h");
+        // Bring the screen's heading block into view below the sticky header (never behind it).
+        if (hh) { hh.focus({ preventScroll: true }); var mainEl = root.document.querySelector(".cm-main"), hdr = root.document.querySelector("header"), off = (hdr ? hdr.getBoundingClientRect().bottom : 0) + 12;
+          var top = mainEl ? mainEl.getBoundingClientRect().top : 0; if (mainEl && (top < off || top > root.innerHeight * 0.5)) root.scrollTo(0, Math.max(0, root.scrollY + top - off)); }
+        var live = $("gl-live"), hd = $("cm-h"); if (live && hd) live.textContent = hd.textContent + (s.screen === "concept" && $("lr-h") ? ": " + $("lr-h").textContent : "");
+      }
+    }
+    /** Keep the heading's card counter and bar in step when the card renderer redraws by itself (a "Revisit card" link). */
+    function cmSyncHead() {
+      if (!GL || !GL.screens) return; var s = GL.screens[GL.i]; if (!s || s.screen !== "concept") return;
+      var box = root.document.querySelector(".cm-main"); if (!box) return;
+      var tmp = root.document.createElement("div"); tmp.innerHTML = cmHead(s, GL.i);
+      var m = $("cm-meta"), b = box.querySelector(".cm-bar"); if (m && tmp.querySelector("#cm-meta")) m.innerHTML = tmp.querySelector("#cm-meta").innerHTML;
+      if (b && tmp.querySelector(".cm-bar")) b.outerHTML = tmp.querySelector(".cm-bar").outerHTML;
+    }
+    api.cmSyncHead = cmSyncHead;
+    // L6: a checkbox in the task summary redraws the page (js/checklist.js); keep the summary open and the focus on it.
+    var GLKEEP = null;
+    root.document.addEventListener("change", function (e) {
+      var c = e.target && e.target.closest ? e.target.closest("#gl-tasks [data-ck-toggle]") : null;
+      if (c && GL) GLKEEP = { day: GL.day, id: c.id, on: c.checked };
+      if (e.target && e.target.matches && e.target.matches('select[data-cm-timer="min"]') && GL) { var t = tLoad(); if (!t.startedAt) { t.min = Number(e.target.value) || 10; t.elapsed = 0; tSave(t); cmRedrawCard(); var s2 = root.document.querySelector('select[data-cm-timer="min"]'); if (s2) s2.focus(); } }
+    }, true);
+    root.document.addEventListener("toggle", function (e) { if (e.target && e.target.id === "gl-tasks" && GL) GL.tasksOpen = e.target.open; }, true);
+    function glGo(n, dir) {
+      if (!GL || !GL.F) return;
+      GL.i = Math.max(0, Math.min(n, GL.screens.length - 1)); GL.resumed = false; CMSEEN[GL.day] = 1;
+      var s = GL.screens[GL.i];
+      // Coming back into a lesson from the next screen lands on its wrap-up (closing + SkillScore), not its first card.
+      if (s.screen === "concept" && dir < 0) POS[posKeyFor(s.placement)] = cmCards(s).length;
+      if (s.screen === "concept" && dir > 0 && POS[posKeyFor(s.placement)] != null && POS[posKeyFor(s.placement)] >= cmCards(s).length) POS[posKeyFor(s.placement)] = 0;
+      saveP(onStage(loadP(), GL.day, s.id)); // the place only: nothing is marked done
+      if (root.SLNarration && root.SLNarration.stop) root.SLNarration.stop();
+      glRender(true);
+    }
+    /** Continue / Previous: inside a lesson they move card by card (the card renderer's own record of the place), then on. */
+    function cmStep(d) {
+      if (!GL || !GL.screens) return;
+      var s = GL.screens[GL.i];
+      if (s.screen === "concept") {
+        var pk = posKeyFor(s.placement), n = cmCards(s).length, ci = POS[pk] == null ? 0 : POS[pk];
+        if ((d > 0 && ci < n) || (d < 0 && ci > 0)) { CMSEEN[GL.day] = 1; GL.resumed = false; POS[pk] = ci + d; RESUMED[pk] = false; if (root.SLNarration && root.SLNarration.stop) root.SLNarration.stop(); glRender(true); return; }
+      }
+      glGo(GL.i + d, d);
+    }
+    function glMount(rootEl) {
+      var w = rootEl && rootEl.querySelector ? rootEl.querySelector(".gl-wrap") : null, el = $("gl-root");
+      if (!w || !el) { if (GL && CUR && CUR.embedded) CUR = null; GL = null; if (TT) { root.clearInterval(TT); TT = null; } return; }
+      var day = w.getAttribute("data-gl-day"), g = X && X.group ? X.group() : null; if (!g) return;
+      var token = {}; GL = { token: token, day: day, group: g, i: 0, checks: {} };
+      api.forMeeting(day, g).then(function (F) {
+        if (!GL || GL.token !== token) return;
+        var el2 = $("gl-root"); if (!el2) return;
+        if (!F) { el2.innerHTML = "<p>" + gx("none") + "</p>"; return; }
+        GL.F = F; GL.pieces = (X.glPieces && X.glPieces(day)) || {};
+        // The Full Lesson view always offers the unit's labs and studios; the class meeting offers the same Apply step.
+        if (GL.pieces.hasLabs && !F.stages.some(function (s) { return s.kind === "apply"; })) {
+          var at = F.stages.length - 1; F.stages = F.stages.slice(0, at).concat([{ id: "apply", kind: "apply", title: TITLES.apply, expect: EXPECT.apply, expectKey: "apply" }], F.stages.slice(at));
+        }
+        // 007A: each planned day's own Check the Goal questions (at most two per lesson; see objectiveChecksFor).
+        var D = root.SL_DATA || {}; F.checksByKey = {};
+        F.keys.forEach(function (k) { F.checksByKey[k] = objectiveChecksFor([k], api.objchecks, D.lessons && D.lessons.days, F.path, ctx()); });
+        GL.screens = cmScreens(F);
+        // The course map names the unit's other lessons: load them (cached; only lessons this viewer may see).
+        var u = GL.pieces.unit || 1, ids = (api.manifest.placements || []).filter(function (p) { return p.kind === "initial" && p.lesson.indexOf("u" + u + "-") === 0 && !p.awaiting; }).map(function (p) { return p.lesson; });
+        Promise.all(ids.map(function (id) { return api.lesson(id); })).then(function () {
+          if (!GL || GL.token !== token) return;
+          var saved = (loadP().days[day] || {}).stage, at2 = -1; GL.screens.forEach(function (st, j) { if (st.id === saved) at2 = j; });
+          // "Welcome back" until the student moves in this page load (a redraw after moving is not a return).
+          GL.i = at2 > 0 ? at2 : 0; GL.resumed = at2 > 0 && !CMSEEN[day];
+          var keep = GLKEEP && GLKEEP.day === day ? GLKEEP : null; GLKEEP = null;
+          if (keep) { GL.tasksOpen = true; GL.resumed = false; }
+          glRender(false);
+          if (keep) { var again = $(keep.id), live = $("ckLive"); if (again) again.focus(); if (live) live.textContent = keep.on ? Lx("Checked. Saved in this browser.", "Marcado. Guardado en este navegador.") : Lx("Unchecked.", "Desmarcado."); }
+        });
+      });
+    }
+    root.document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest("[data-gl-go],[data-gl-mode],[data-cm-go],[data-cm-step],[data-cm-map],[data-cm-timer],[data-sk-continue],[data-gl-objcheck] [data-lr-check-go]") : null; if (!t) return;
+      if (t.hasAttribute("data-gl-mode")) {
+        var v = t.getAttribute("data-gl-mode"); saveP(onView(loadP(), v));
+        if (root.SLNarration && root.SLNarration.stop) root.SLNarration.stop();
+        if (X && X.refresh) X.refresh();
+        var b = root.document.querySelector('[data-gl-mode="' + v + '"]'); if (b) b.focus();
+        return;
+      }
+      if (t.hasAttribute("data-cm-map")) {
+        var map = $("cm-map"), open = t.getAttribute("data-cm-map") === "open"; if (!map) return;
+        map.classList.toggle("is-open", open); var tg = root.document.querySelector(".cm-maptoggle"); if (tg) tg.setAttribute("aria-expanded", String(open));
+        if (open) { var f = map.querySelector(".cm-mapclose"); if (f) f.focus(); } else if (tg) tg.focus();
+        return;
+      }
+      if (t.hasAttribute("data-cm-timer") && t.tagName !== "SELECT") {
+        var a = t.getAttribute("data-cm-timer"), tm = tLoad();
+        if (a === "start") { tm.startedAt = Date.now(); }
+        else if (a === "pause") { tm.elapsed += Date.now() - (tm.startedAt || Date.now()); tm.startedAt = null; }
+        else if (a === "reset") { tm.startedAt = null; tm.elapsed = 0; }
+        else if (a === "hide") { tm.hidden = true; } else if (a === "show") { tm.hidden = false; }
+        tSave(tm); cmRedrawCard();
+        var again = root.document.querySelector('[data-cm-timer="' + (a === "start" ? "pause" : a === "pause" ? "start" : a === "hide" ? "show" : a === "show" ? "hide" : "start") + '"]') || root.document.querySelector("[data-cm-timer]"); if (again) again.focus();
+        var lv = $("cm-tlive"); if (lv) lv.textContent = a === "start" ? Lx("Timer started.", "Temporizador iniciado.") : a === "pause" ? Lx("Timer paused.", "Temporizador en pausa.") : a === "reset" ? Lx("Timer reset.", "Temporizador reiniciado.") : "";
+        return;
+      }
+      if (t.hasAttribute("data-sk-continue")) {
+        // Inside the class meeting, "Continue to Next Lesson" moves on to that lesson's goals when it is part of today.
+        if (!GL || !GL.screens) return;
+        var want = (t.getAttribute("href") || "").replace(/^#\/concept\//, "").split("/")[0], to = -1;
+        GL.screens.forEach(function (x, n) { if (to < 0 && n > GL.i && x.lessonData && x.lessonData.id === want) to = n; });
+        if (to >= 0) { e.preventDefault(); glGo(to, 1); }
+        return;
+      }
+      if (t.hasAttribute("data-cm-step")) { if (t.disabled) return; cmStep(Number(t.getAttribute("data-cm-step"))); return; }
+      if (t.hasAttribute("data-cm-go")) { var mp = $("cm-map"); if (mp) mp.classList.remove("is-open"); glGo(Number(t.getAttribute("data-cm-go")) || 0, 1); return; }
+      if (t.hasAttribute("data-gl-go")) { if (t.disabled) return; glGo(Number(t.getAttribute("data-gl-go")) || 0, 1); return; }
+      // An objective check (Check the Goal): practice only. Nothing is stored, the answer lives on the screen.
+      var wrap = t.closest("[data-gl-objcheck]"), id = wrap.getAttribute("data-gl-objcheck"), k = null, fs = t.closest("fieldset");
+      if (!GL || !GL.F || !fs) return;
+      Object.keys(GL.F.checksByKey || {}).forEach(function (kk) { (GL.F.checksByKey[kk] || []).forEach(function (c) { if (c.key + c.id === id) k = Object.assign({}, c, { id: id }); }); });
+      if (!k) GL.F.objchecks.forEach(function (c) { if (c.key + c.id === id) k = Object.assign({}, c, { id: id }); });
+      if (!k) return;
+      var sel = Array.prototype.map.call(fs.querySelectorAll("input:checked"), function (x) { return x.value; });
+      var res = checkResult(k, sel); GL.checks[id] = { sel: res.selected, result: res };
+      var fb = $("lr-fb-" + id); if (fb) fb.innerHTML = view.feedbackHtml(k, glOpts(), res);
+    });
+    root.document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { var mp = $("cm-map"); if (mp && mp.classList.contains("is-open")) { mp.classList.remove("is-open"); var tg = root.document.querySelector(".cm-maptoggle"); if (tg) { tg.setAttribute("aria-expanded", "false"); tg.focus(); } } }
+    });
+    /** The first screen of a stage (by stage id): "objectives" → the first lesson's goals, "objcheck" → its first Check the
+        Goal, a concept or other stage id → that screen. Returns the screen index (or -1). Used by the browser checks. */
+    function goStage(id) {
+      if (!GL || !GL.screens) return -1; var j = -1;
+      GL.screens.forEach(function (s, n) { if (j < 0 && (s.id === id || (id === "objectives" && s.screen === "goals") || (id === "objcheck" && s.screen === "check"))) j = n; });
+      if (j >= 0) glGo(j, 1); return j;
+    }
+    root.SLGuided = { mode: glMode, mount: glMount, go: glGo, goStage: goStage, step: cmStep, state: function () { return GL && GL.F && GL.screens ? { day: GL.day, step: GL.i, stages: GL.F.stages.map(function (s) { return s.id; }), screens: GL.screens.map(function (s) { return s.id; }), screen: GL.screens[GL.i] && GL.screens[GL.i].id } : null; } };
+    // learn.js loads after the page's first draw: if a lesson day is already on screen, draw it again with Guided Learning.
+    if (root.document.querySelector && root.document.querySelector(".gl-wrap, #tm-concepts") && X && X.refresh) X.refresh();
+
+    /* ---------- L5: the learning checklist, Quick Teach and the Lesson Manager ---------- */
+    /** Concept tasks for a meeting's lesson keys (checklist "Learn"): only lessons this viewer may see, already loaded.
+        Completion comes from the student's own practice record (reaching the last card); it is never a grade. */
+    function conceptTasks(keys, date) {
+      var path = typeof level !== "undefined" && level === "col" && X && X.colUnlocked && X.colUnlocked() ? "col" : "hs";
+      // L6.1: one task per placement, on the first class that meets it; a later class with the same planned day (the fall
+      // "Getting started" class and week 1) never adds a second task for the same record.
+      var g = X && X.group ? X.group() : null, first = date && g ? firstMeetings(g) : {};
+      return placementsFor(keys || [], api.manifest).filter(function (p) { var L = LCACHE[p.lesson]; return L && placementCards(L, p, path).length && !(first[p.id] && first[p.id] < date); }).map(function (p) {
+        var L = LCACHE[p.lesson], mins = placementMinutes(L, p, path), rv = p.kind === "review";
+        return { id: "concept-" + p.id.replace("@", "-"), key: p.key, kinds: ["learn"], req: false, min: mins, report: "auto", auto: "concept:" + p.id, href: "#/today",
+          title: { en: (rv ? "Review: " : "Learn Today's Concept: ") + (L.title.en || ""), es: (rv ? "Repaso: " : "Aprende el concepto de hoy: ") + (L.title.es || L.title.en || "") },
+          how: { en: "Guided note cards in Today's Lesson. Speaking Lab notes when you reach the last card, on this device only. It is a practice record, not a grade.", es: "Tarjetas guiadas en la Lección de hoy. Speaking Lab anota cuando llegas a la última tarjeta, solo en este dispositivo. Es un registro de práctica, no una calificación." } };
+      });
+    }
+    /** The student's own record for a placement (read only), or null. */
+    function placementRecord(pid) { try { var e = loadP().placements[pid]; return e ? { viewed: e.viewed, finished: e.finished } : null; } catch (err) { return null; } }
+    /** Quick Teach: one line per concept placed on these keys (teacher view sees drafts, marked as drafts). */
+    function quickLine(keys, printing) {
+      var rows = placementsFor(keys || [], api.manifest).filter(function (p) { return LCACHE[p.lesson]; }).map(function (p) {
+        var L = LCACHE[p.lesson], hs = placementMinutes(L, p, "hs"), col = placementMinutes(L, p, "col");
+        var name = (p.kind === "review" ? "Review: " : "") + (L.title.en || p.lesson);
+        return "<li><b>" + view.esc(name) + "</b> · " + (L.status === "approved" ? "approved" : "draft, students don't see it yet") + " · about " + hs + " min high school / " + col + " min college (estimates)" +
+          (printing ? "" : ' · <a href="#/concept/' + view.esc(p.lesson) + (p.kind === "review" ? "/review" : "") + '">Preview</a>') + "</li>";
+      });
+      return rows.length ? '<div class="pbq-concept"><p><b>Learn Today’s Concept</b> (guided note cards in Today’s Lesson):</p><ul>' + rows.join("") + "</ul></div>" : "";
+    }
+    /** Lesson Manager: every placement with its dates for one semester and group, status, cards, estimates and a timing
+        flag. rows: [{ date, keys, journal, extendOf }] from the schedule engine (teacher.js). Read only. */
+    function conceptManager(el, rows) {
+      if (!el) return;
+      api.ready.then(function () { return Promise.all((api.manifest.placements || []).map(function (p) { return p.awaiting ? null : api.lesson(p.lesson); })); }).then(function () {
+        var D = root.SL_DATA || {}, block = (D.calendar && D.calendar.block && D.calendar.block.minutes) || 90;
+        var list = (api.manifest.placements || []).map(function (p) {
+          var L = LCACHE[p.lesson], dates = rows.filter(function (m) { return m.keys.indexOf(p.key) >= 0; });
+          var cells = L ? [L.status + " · EN " + L.review.en + " / ES " + L.review.es + " · v" + L.version, placementCards(L, p, "hs").length + " / " + placementCards(L, p, "col").length, placementMinutes(L, p, "hs") + " / " + placementMinutes(L, p, "col") + " min"]
+            : [p.awaiting ? "awaiting content" : "not available", "—", "—"];
+          // L6.1: the first class (in this semester and group) that meets each placement; a later class with the same planned
+          // day shows it as an optional review for students who finished it (and adds no second checklist task).
+          var firstOf = {}; rows.forEach(function (m) { if (m.extendOf) return; placementsFor(m.keys, api.manifest).forEach(function (q) { if (!firstOf[q.id]) firstOf[q.id] = m.date; }); });
+          var when = dates.map(function (m) {
+            var pid = p.lesson + "@" + p.key, again = !m.extendOf && firstOf[pid] && firstOf[pid] < m.date;
+            var t = ["hs", "col"].map(function (path) {
+              var ps = placementsFor(m.keys, api.manifest).filter(function (q) { return LCACHE[q.lesson]; });
+              var oc = objectiveChecksFor(m.keys, api.objchecks, D.lessons && D.lessons.days, path, ctx());
+              return meetingTiming(stages({ journal: !!m.journal, share: !!m.journal, objchecks: oc, concepts: ps.map(function (q) {
+                var rep = !m.extendOf && firstOf[q.id] && firstOf[q.id] < m.date;
+                return { id: q.id, kind: q.kind, minutes: placementMinutes(LCACHE[q.lesson], q, path), repeat: rep ? { first: firstOf[q.id], finished: true } : null }; }) }), block);
+            });
+            var flag = t[0].flag || t[1].flag, NAMES = { share: "Stand & Share", agenda: "agenda", apply: "Apply", reflect: "Reflect" };
+            var un = t[0].unspecified.map(function (id) { return id === "agenda" ? (m.agenda || 0) + " agenda item" + (m.agenda === 1 ? "" : "s") : NAMES[id] || id; });
+            return '<li>' + view.esc(m.date) + (m.extendOf ? " (extended lesson)" : "") + (again ? " (again, first met " + view.esc(firstOf[pid]) + ": optional review for students who finished it; no second task)" : "") + ": <b>known estimates " + t[0].known + " / " + t[1].known + " of " + block + " min</b>" +
+              (t[0].optional ? ' <span class="sl2-small">+ ' + t[0].optional + " / " + t[1].optional + " min optional review</span>" : "") +
+              (un.length ? ' <span class="sl2-small">· no estimate yet: ' + view.esc(un.join(", ")) + "</span>" : "") +
+              (flag ? ' <b class="tm-flag">⚠ Advisory: the known estimates use more than half the block. Check the agenda; nothing has been shortened or moved.</b>' : "") + "</li>";
+          }).join("");
+          return "<tr><td><code>" + view.esc(p.lesson) + "</code>" + (L ? "<br>" + view.esc(L.title.en) : "") + "</td><td>" + view.esc(p.key) + " · " + (p.kind === "review" ? "review" : "first lesson") + "</td><td>" + cells.map(view.esc).join("</td><td>") +
+            '</td><td><ul class="tm-dates">' + (when || "<li>not in this semester for this group</li>") + "</ul></td><td>" + (L ? '<a href="#/concept/' + view.esc(p.lesson) + (p.kind === "review" ? "/review" : "") + '">Preview</a>' : "") + "</td></tr>";
+        }).join("");
+        el.innerHTML = '<div class="sl2-tablewrap"><table class="sl2-table"><thead><tr><th scope="col">Lesson</th><th scope="col">Placement</th><th scope="col">Status</th><th scope="col">Cards (HS / college)</th><th scope="col">Estimate (HS / college)</th><th scope="col">Class meetings and known time estimates (HS / college)</th><th scope="col"></th></tr></thead><tbody>' + list + "</tbody></table></div>" +
+          '<p class="sl2-small"><b>Known estimates</b> add only what has a time: the objective checks, the journal (10 min) and the concept lessons. Stand &amp; Share, the agenda\'s own items, Apply and Reflect have no estimates yet and are listed separately. The ⚠ advisory appears when the known estimates use more than half the ' + block + "-minute block: a planning prompt, not a scheduling rule or a judgment that the lesson can't fit. Estimates are never timers; lessons, pacing and activities are never changed automatically.</p>";
+      });
+    }
+    // Preload the placed lessons this viewer may see, so the checklist and Quick Teach can list them; redraw once if any.
+    api.ready.then(function () { return Promise.all((api.manifest.placements || []).map(function (p) { return p.awaiting ? null : api.lesson(p.lesson); })); }).then(function (ls) {
+      if (ls.some(Boolean) && root.document.querySelector && root.document.querySelector(".ck, .ck-lesson, .pbq") && X && X.refresh) X.refresh();
+    });
+    api.conceptTasks = conceptTasks; api.placementRecord = placementRecord; api.quickLine = quickLine; api.conceptManager = conceptManager;
+    if (X && X.addRoute) X.addRoute("concept", { view: viewConcept, after: afterConcept });
+
+    /* ---------- C8: Extended Learning (optional enrichment; docs/learn/EXTENDED_LEARNING.md) ----------
+       #/extended lists the areas and lessons this viewer may see (approved only for students; drafts in teacher view and
+       on the development preview). Lessons open at #/concept/<id> with the fixed placement <id>@extended. Independent of
+       the calendar: no class period, semester or date is needed, nothing is due, graded or required, and nothing here
+       enters Today's Lesson, objective checks, the checklist, the calendar or Quick Teach. No new storage key. */
+    var EXT = { cat: null, ls: {} };
+    api.extended = function () {
+      return api.ready.then(function () {
+        var X0 = api.manifest && api.manifest.extended, ids = X0 && Array.isArray(X0.lessons) ? X0.lessons.filter(function (e) { return e && !e.awaiting && EXT_ID_RE.test(e.lesson || ""); }).map(function (e) { return e.lesson; }) : [];
+        return Promise.all(ids.map(function (id) { return api.lesson(id); })).then(function (ls) {
+          var seen = {}; ls.forEach(function (L, i) { if (L) { seen[ids[i]] = true; EXT.ls[ids[i]] = L; } });
+          EXT.cat = extendedCatalog(api.manifest, function (id) { return !!seen[id]; }); return EXT.cat;
+        });
+      });
+    };
+    /** "Finished early?" link in Today's Lesson (Reflect step): only when Extended Learning has something to open. */
+    function finishedEarly() {
+      var cat = api.extendedCat ? api.extendedCat() : EXT.cat;
+      if (!cat || !cat.length) return "";
+      return '<p class="gl-extended sl2-noprint"><b>' + Lx("Finished early?", "¿Terminaste antes?") + "</b> " + '<a href="#/extended">' + Lx("Explore Extended Learning", "Explora el Aprendizaje ampliado") + "</a> " + Lx("(optional, not graded).", "(opcional, sin calificación).") + "</p>";
+    }
+    api.finishedEarly = finishedEarly;
+    function viewExtended() {
+      return '<div class="wrap sl2 app-view lr-ext" id="sl2-main"><div id="lx-root" data-notr><p class="sl2-small">' + Lx("Loading…", "Cargando…") + "</p></div></div>";
+    }
+    function extendedHtml(cat) {
+      var o = { lang: lng() }, P = function (v) { var x = view.pickT(v, o).t; return view.esc(Array.isArray(x) ? x.join(" ") : x || ""); }, teacher = allowed();
+      var path = typeof level !== "undefined" && level === "col" && X && X.colUnlocked && X.colUnlocked() ? "col" : "hs";
+      var areas = cat.map(function (a) {
+        return '<section class="sl2-card lx-area" aria-labelledby="lx-a-' + view.esc(a.id) + '"><h2 class="sl2-h2" id="lx-a-' + view.esc(a.id) + '">' + P(a.title) + "</h2><p>" + P(a.summary) + '</p><ol class="lx-list">' +
+          a.lessons.map(function (e) {
+            var L = EXT.ls[e.id], mins = L && L.minutes ? L.minutes[path] : null;
+            var st = L && L.status !== "approved" && teacher ? ' <span class="lr-chip is-draft">' + Lx("Draft (teacher view and preview only)", "Borrador (solo vista del maestro y vista previa)") + "</span>" : "";
+            return '<li class="lx-item"><a class="lx-link" href="#/concept/' + view.esc(e.id) + '"><b>' + P(L.title) + "</b></a>" + st + '<span class="lx-sum">' + P(L.summary) + "</span>" +
+              '<span class="sl2-small">' + (mins ? Lx("About ", "Unos ") + mins + Lx(" minutes", " minutos") + " · " : "") + Lx("Optional · not graded", "Opcional · sin calificación") + "</span></li>";
+          }).join("") + "</ol></section>";
+      }).join("");
+      return '<p class="app-eyebrow">' + Lx("Learning Labs", "Laboratorios de aprendizaje") + '</p><h1 class="sl2-h1">' + Lx("Extended Learning", "Aprendizaje ampliado") + "</h1>" +
+        '<p class="sl2-lead">' + Lx("Optional speaking practice for real events in school, work and everyday life. Open any lesson, any time: nothing here is due, graded or required, and you don't need a class period or a date.", "Práctica de oratoria opcional para acontecimientos reales en la escuela, el trabajo y la vida diaria. Abre cualquier lección cuando quieras: nada aquí tiene fecha de entrega, calificación ni es obligatorio, y no necesitas un periodo de clase ni una fecha.") + "</p>" +
+        (areas || '<div class="sl2-card"><p>' + Lx("Nothing here yet. Extended Learning lessons appear when Mr. Bennett approves them.", "Todavía no hay nada aquí. Las lecciones de Aprendizaje ampliado aparecen cuando el Sr. Bennett las aprueba.") + "</p></div>") +
+        '<p class="sl2-small">' + Lx("Your practice is saved only in this browser, like other lessons. During class, follow Mr. Bennett's directions for devices and earbuds.", "Tu práctica se guarda solo en este navegador, como en otras lecciones. Durante la clase, sigue las indicaciones del Sr. Bennett sobre los dispositivos y los audífonos.") + "</p>";
+    }
+    function afterExtended() {
+      api.extended().then(function (cat) { var el = $("lx-root"); if (el) el.innerHTML = extendedHtml(cat); });
+    }
+    /** The catalog for the Learning Labs card and the "Finished early?" link. Loaded only when one of them is drawn (no
+        extra requests on other pages); the first call starts loading and redraws once if there is something to show. */
+    api.extendedCat = function () {
+      if (EXT.cat === null && !EXT.loading) {
+        EXT.loading = true;
+        api.extended().then(function (cat) { if (cat.length && X && X.refresh && root.document.querySelector && root.document.querySelector(".app-labs, #gl-root")) X.refresh(); });
+      }
+      return EXT.cat;
+    };
+    if (X && X.addRoute) X.addRoute("extended", { view: viewExtended, after: afterExtended });
+  }
+  root.SLLearn = api;
+})(typeof window !== "undefined" ? window : this);

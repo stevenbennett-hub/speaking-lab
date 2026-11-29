@@ -1,0 +1,347 @@
+{
+  "$comment": "Concept lesson placements: the only place a concept lesson is attached to the calendar (CONTENT_SCHEMA.md). Each placement names a lesson and a planned day (lesson key); the schedule engine works out the dates. Keys approved by Mr. Bennett on Nov 25, 2026. awaiting = the lesson file has not been delivered yet, so nothing appears. Curriculum Package C1 (Nov 25, 2026) delivered all four; they are drafts, hidden from students and left out of production until approved. C2.1 (u1-respectful-audience@w01d1, initial, order 1) placed on Nov 25, 2026 with Mr. Bennett's authorization; draft. C2.2 (u1-transactional-communication@w01d2, u1-communication-barriers@w01d3, initial, order 1) placed on Nov 25, 2026 with Mr. Bennett's authorization; drafts. Unit 1 completion (C2.3–C2.6: u1-speech-anxiety@w01d4, u1-delivery-fundamentals@w01d5, u1-ethical-communication@w02d1, u1-keyword-rehearsal@w02d2, initial, order 1) placed on Nov 25, 2026 with Mr. Bennett's authorization; drafts. Unit 2 (C3: u2-audience-analysis@w03d1, u2-listening-peer-feedback@w03d2, u2-topic-and-purpose@w03d3, u2-gale-search-strategies@w03d5, u2-reading-research-notes@w04d1, u2-apa-references@w04d2, u2-oral-citations@w04d3, u2-thesis-organization@w05d1, u2-speech-outlines@w05d2, u2-supporting-evidence@w05d3, initial, order 1) placed on Nov 25, 2026 as drafts for instructor review, as Mr. Bennett directed in the C3 request; u2-credible-sources@w03d4 and @w13d4 unchanged. Units 3 and 4 (C4: u3-informative-foundations@w06d1, u3-speech-openings-closings@w06d2, u3-roots-achievements@w06d3, u3-challenges-legacy@w06d4, u3-true-stories@w06d5, u3-presentation-aids@w07d1, u3-rehearse-revise@w07d3; C5: u4-delivery-methods@w09d1, u4-concrete-directions@w09d2, u4-plan-process@w09d3, u4-step-visuals@w09d4, u4-props-and-speaking@w09d5, u4-demo-rehearsal@w10d1; initial, order 1) placed on Nov 25, 2026 as drafts, as Mr. Bennett directed. Three fold for one group (w06d4 and w06d5 spring odd, w10d1 fall odd): see docs/learn/review/SCHEDULING_REVIEW.md (issue I-34). Units 5 and 6 (C6: u5-stories-attention@w11d1, u5-choose-story@w11d2, u5-narrative-arc@w11d3, u5-vivid-details@w11d4, u5-narrative-rehearsal@w11d5; C7: u6-debatable-question@w13d2, u6-claim-arguments@w13d3, u6-evidence-map@w13d5, u6-sound-reasoning@w14d1, u6-fallacies-ads@w14d2, u6-persuasive-slides@w14d3, u6-counterargument@w14d4, u6-persuasive-closing@w15d2, u6-persuasive-rehearsal@w15d3; initial, order 1) placed on Nov 25, 2026 as drafts, as Mr. Bennett directed. C8 (Nov 25, 2026, Mr. Bennett): \"extended\" is the Extended Learning catalog (optional enrichment, x- lessons): areas and lessons by order only, never a key, date or unit; it never enters Today's Lesson, the calendar or the checklist. Placements may carry \"ifFolded\" (authorized short-week protection): an optional review offered on another planned day for one semester and group when the placement's own day folds there.",
+  "schema": 1,
+  "placements": [
+    {
+      "lesson": "u6-understanding-persuasion",
+      "key": "w13d1",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u6-ethos-pathos-logos",
+      "key": "w13d1",
+      "kind": "initial",
+      "order": 2
+    },
+    {
+      "lesson": "u2-credible-sources",
+      "key": "w03d4",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u2-credible-sources",
+      "key": "w13d4",
+      "kind": "review",
+      "order": 1,
+      "note": "Credible Sources Review, before Gale research in Unit 6"
+    },
+    {
+      "lesson": "u1-respectful-audience",
+      "key": "w01d1",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u1-transactional-communication",
+      "key": "w01d2",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u1-communication-barriers",
+      "key": "w01d3",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u1-speech-anxiety",
+      "key": "w01d4",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u1-delivery-fundamentals",
+      "key": "w01d5",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u1-ethical-communication",
+      "key": "w02d1",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u1-keyword-rehearsal",
+      "key": "w02d2",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u2-audience-analysis",
+      "key": "w03d1",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u2-listening-peer-feedback",
+      "key": "w03d2",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u2-topic-and-purpose",
+      "key": "w03d3",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u2-gale-search-strategies",
+      "key": "w03d5",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u2-reading-research-notes",
+      "key": "w04d1",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u2-apa-references",
+      "key": "w04d2",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u2-oral-citations",
+      "key": "w04d3",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u2-thesis-organization",
+      "key": "w05d1",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u2-speech-outlines",
+      "key": "w05d2",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u2-supporting-evidence",
+      "key": "w05d3",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u3-informative-foundations",
+      "key": "w06d1",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u3-speech-openings-closings",
+      "key": "w06d2",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u3-roots-achievements",
+      "key": "w06d3",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u3-challenges-legacy",
+      "key": "w06d4",
+      "kind": "initial",
+      "order": 1,
+      "ifFolded": {
+        "spring odd": "w07d1"
+      }
+    },
+    {
+      "lesson": "u3-true-stories",
+      "key": "w06d5",
+      "kind": "initial",
+      "order": 1,
+      "ifFolded": {
+        "spring odd": "w07d1"
+      }
+    },
+    {
+      "lesson": "u3-presentation-aids",
+      "key": "w07d1",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u3-rehearse-revise",
+      "key": "w07d3",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u4-delivery-methods",
+      "key": "w09d1",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u4-concrete-directions",
+      "key": "w09d2",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u4-plan-process",
+      "key": "w09d3",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u4-step-visuals",
+      "key": "w09d4",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u4-props-and-speaking",
+      "key": "w09d5",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u4-demo-rehearsal",
+      "key": "w10d1",
+      "kind": "initial",
+      "order": 1,
+      "ifFolded": {
+        "fall odd": "w09d5"
+      }
+    },
+    {
+      "lesson": "u5-stories-attention",
+      "key": "w11d1",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u5-choose-story",
+      "key": "w11d2",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u5-narrative-arc",
+      "key": "w11d3",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u5-vivid-details",
+      "key": "w11d4",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u5-narrative-rehearsal",
+      "key": "w11d5",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u6-debatable-question",
+      "key": "w13d2",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u6-claim-arguments",
+      "key": "w13d3",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u6-evidence-map",
+      "key": "w13d5",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u6-sound-reasoning",
+      "key": "w14d1",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u6-fallacies-ads",
+      "key": "w14d2",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u6-persuasive-slides",
+      "key": "w14d3",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u6-counterargument",
+      "key": "w14d4",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u6-persuasive-closing",
+      "key": "w15d2",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u6-persuasive-rehearsal",
+      "key": "w15d3",
+      "kind": "initial",
+      "order": 1
+    }
+  ],
+  "extended": {
+    "areas": [
+      {
+        "id": "special-occasion",
+        "order": 1,
+        "title": {
+          "en": "Special Occasion & Real-World Speaking",
+          "es": "Discursos para ocasiones especiales y la vida real"
+        },
+        "summary": {
+          "en": "Optional, self-directed speaking practice for events in school, work and everyday life.",
+          "es": "Práctica de oratoria opcional y autodirigida para acontecimientos escolares, laborales y de la vida cotidiana."
+        }
+      }
+    ],
+    "lessons": [
+      {
+        "lesson": "x-occasion-match",
+        "area": "special-occasion",
+        "order": 1
+      },
+      {
+        "lesson": "x-occasion-introduce",
+        "area": "special-occasion",
+        "order": 2
+      },
+      {
+        "lesson": "x-occasion-toast",
+        "area": "special-occasion",
+        "order": 3
+      },
+      {
+        "lesson": "x-occasion-awards",
+        "area": "special-occasion",
+        "order": 4
+      },
+      {
+        "lesson": "x-occasion-farewell",
+        "area": "special-occasion",
+        "order": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "$comment": "Take It With You (transfer of learning), Unit 1. Claude's DRAFT for Mr. Bennett's review (Nov 28, 2026); the Spanish needs a fluent human reviewer. Shown folded inside Beyond the Lesson (optional, never a step). Scenarios are fictional and hypothetical: a student's choice is never treated as evidence of what they do outside class, and nothing is stored, scored or shared. Challenges are optional, never reported, and always allow an imagined situation instead of a real one. Built into the recap files by tests/tools/conversations-build.mjs.",
+  "schema": 1,
+  "unit": 1,
+  "status": "draft",
+  "author": "claude",
+  "review": { "en": "draft", "es": "draft" },
+  "version": "0.1.0",
+  "domains": {
+    "relationships": { "en": "Friends and family", "es": "Amistades y familia" },
+    "workplace": { "en": "At work", "es": "En el trabajo" },
+    "interview": { "en": "Job interviews", "es": "Entrevistas de trabajo" },
+    "conflict": { "en": "Working through a disagreement", "es": "Resolver un desacuerdo" },
+    "digital": { "en": "Online and digital life", "es": "Vida digital y en línea" },
+    "community": { "en": "In the community", "es": "En la comunidad" },
+    "teamwork": { "en": "Leadership and teamwork", "es": "Liderazgo y trabajo en equipo" },
+    "education": { "en": "College and future learning", "es": "La universidad y el aprendizaje futuro" }
+  },
+  "lessons": {
+    "u1-respectful-audience": {
+      "scenarios": [
+        {
+          "id": "t1", "domain": "community", "objective": "o1", "type": "transfer",
+          "prompt": { "en": "At a neighborhood meeting, an older resident speaks slowly and stops often to find her words. People near you start side conversations. What would help her most?", "es": "En una reunión del vecindario, una vecina mayor habla despacio y se detiene a menudo para buscar las palabras. Las personas cerca de ti empiezan a platicar entre ellas. ¿Qué la ayudaría más?" },
+          "options": [
+            { "id": "a", "en": "Finish her sentences for her so the meeting can move along faster.", "es": "Terminar sus oraciones por ella para que la reunión avance más rápido.", "feedback": { "en": "It may feel helpful, but it takes her message away from her. Waiting lets her say it her way.", "es": "Puede parecer útil, pero le quita su mensaje. Esperar le permite decirlo a su manera." } },
+            { "id": "b", "en": "Keep listening quietly and save your question until she finishes.", "es": "Seguir escuchando en silencio y guardar tu pregunta hasta que termine.", "correct": true, "feedback": { "en": "Yes. Quiet attention and waiting give a speaker time to find the next idea, in class or anywhere else.", "es": "Sí. La atención en silencio y la espera le dan a quien habla tiempo para encontrar la siguiente idea, en clase o en cualquier lugar." } },
+            { "id": "c", "en": "Start gathering your things so she can tell that time is almost up.", "es": "Empezar a recoger tus cosas para que ella note que ya casi no queda tiempo.", "feedback": { "en": "Packing up sends the message that you've stopped listening, and that can make speaking harder.", "es": "Recoger tus cosas comunica que dejaste de escuchar, y eso puede hacer más difícil hablar." } }
+          ]
+        },
+        {
+          "id": "t2", "domain": "workplace", "objective": "o4", "type": "transfer",
+          "prompt": { "en": "At a training for a part-time job, a new coworker explains the safety steps while looking at the floor. Someone whispers, \"He obviously doesn't care.\" What is the most accurate way to think about it?", "es": "En una capacitación de un trabajo de medio tiempo, un compañero nuevo explica los pasos de seguridad mirando al piso. Alguien susurra: «Es obvio que no le importa». ¿Cuál es la forma más precisa de pensarlo?" },
+          "options": [
+            { "id": "a", "en": "Looking away doesn't prove how he feels, so keep listening to the steps.", "es": "Mirar hacia otro lado no demuestra cómo se siente, así que sigue escuchando los pasos.", "correct": true, "feedback": { "en": "Right. Where someone looks can depend on nerves, culture or an accommodation. Focus on the message, not a guess.", "es": "Correcto. Hacia dónde mira alguien puede depender de los nervios, la cultura o una adaptación. Concéntrate en el mensaje, no en una suposición." } },
+            { "id": "b", "en": "Agree with the whisper, because eye contact shows whether a person really cares.", "es": "Estar de acuerdo con el comentario, porque el contacto visual muestra si a alguien de verdad le importa.", "feedback": { "en": "Eye contact isn't proof of caring. That assumption can be unfair to the speaker.", "es": "El contacto visual no prueba que a alguien le importe. Esa suposición puede ser injusta con quien habla." } },
+            { "id": "c", "en": "Ask him in front of the group to look up so people will take him seriously.", "es": "Pedirle frente al grupo que levante la vista para que lo tomen en serio.", "feedback": { "en": "Correcting him in public adds pressure and still assumes something about him. Listening helps more.", "es": "Corregirlo en público agrega presión y sigue suponiendo algo sobre él. Escuchar ayuda más." } }
+          ]
+        }
+      ],
+      "challenge": { "en": "This week, notice one moment when someone speaks to a group: at a family dinner, a club, a team or a video call. Try one respectful listening behavior until they finish.", "es": "Esta semana, fíjate en un momento en que alguien le habla a un grupo: en una cena familiar, un club, un equipo o una videollamada. Practica una conducta de escucha respetuosa hasta que termine." }
+    },
+    "u1-transactional-communication": {
+      "scenarios": [
+        {
+          "id": "t1", "domain": "workplace", "objective": "o1", "type": "transfer",
+          "prompt": { "en": "You're taking a food order at a counter. While you repeat the order back, the customer frowns and shakes her head. What is happening, in transactional terms?", "es": "Estás tomando un pedido de comida en un mostrador. Mientras repites el pedido, la clienta frunce el ceño y niega con la cabeza. ¿Qué está pasando, según el modelo transaccional?" },
+          "options": [
+            { "id": "a", "en": "Nothing yet, because communication only begins after you finish talking.", "es": "Todavía nada, porque la comunicación empieza solo cuando terminas de hablar.", "feedback": { "en": "In the transactional model, both people send and receive at the same time, even while one is talking.", "es": "En el modelo transaccional, ambas personas envían y reciben al mismo tiempo, incluso mientras una habla." } },
+            { "id": "b", "en": "She is creating noise, so the best move is to keep going and finish the order.", "es": "Ella está creando ruido, así que lo mejor es seguir y terminar el pedido.", "feedback": { "en": "Her frown is feedback, not noise. Ignoring it could lead to the wrong order.", "es": "Su gesto es retroalimentación, no ruido. Ignorarlo podría terminar en un pedido equivocado." } },
+            { "id": "c", "en": "She is sending feedback while you speak, so stop and check the order.", "es": "Ella envía retroalimentación mientras hablas, así que detente y verifica el pedido.", "correct": true, "feedback": { "en": "Yes. She's a sender and a receiver at the same moment. Checking turns her feedback into a better message.", "es": "Sí. Ella es emisora y receptora al mismo tiempo. Verificar convierte su retroalimentación en un mejor mensaje." } }
+          ]
+        },
+        {
+          "id": "t2", "domain": "relationships", "objective": "o2", "type": "transfer",
+          "prompt": { "en": "You cancel weekend plans by text, and your friend answers, \"fine.\" You can't hear her voice or see her face. What is the best next step?", "es": "Cancelas los planes del fin de semana por mensaje de texto y tu amiga responde: «está bien.». No puedes oír su voz ni ver su cara. ¿Cuál es el mejor siguiente paso?" },
+          "options": [
+            { "id": "a", "en": "Decide that she must be angry and stop messaging her for a while.", "es": "Decidir que seguramente está enojada y dejar de escribirle por un tiempo.", "feedback": { "en": "That's a guess. A text channel leaves out tone, so the meaning isn't clear yet.", "es": "Eso es una suposición. Un mensaje de texto no transmite el tono, así que el significado todavía no está claro." } },
+            { "id": "b", "en": "Remember that text hides tone, and ask a quick question to check.", "es": "Recordar que el texto oculta el tono y hacer una pregunta rápida para verificar.", "correct": true, "feedback": { "en": "Yes. The channel changes how much feedback you get. A short, friendly question gives her a way to respond.", "es": "Sí. El canal cambia cuánta retroalimentación recibes. Una pregunta breve y amable le da una forma de responder." } },
+            { "id": "c", "en": "Send the same message again in capital letters so she reads it carefully.", "es": "Enviar el mismo mensaje otra vez en mayúsculas para que lo lea con atención.", "feedback": { "en": "Capital letters can read as shouting and add more noise to the message.", "es": "Las mayúsculas pueden leerse como gritos y agregan más ruido al mensaje." } }
+          ]
+        }
+      ],
+      "challenge": { "en": "During a conversation this week, at home, at work or with friends, notice one moment when the listener gave feedback (a nod, a frown, a question) while the speaker was still talking. Just notice it.", "es": "Durante una conversación esta semana, en casa, en el trabajo o con amistades, fíjate en un momento en que quien escuchaba dio retroalimentación (un gesto con la cabeza, un ceño fruncido, una pregunta) mientras la otra persona todavía hablaba. Solo obsérvalo." }
+    },
+    "u1-communication-barriers": {
+      "scenarios": [
+        {
+          "id": "t1", "domain": "education", "objective": "o2", "type": "transfer",
+          "prompt": { "en": "On a college visit, a guide gives directions to the financial aid office while a band practices nearby. You only hear \"left after the...\" What should you do?", "es": "En una visita a una universidad, un guía da indicaciones para llegar a la oficina de ayuda financiera mientras una banda ensaya cerca. Solo escuchas «a la izquierda después del...». ¿Qué deberías hacer?" },
+          "options": [
+            { "id": "a", "en": "Nod so you don't slow the group down, and try to work it out on your own later.", "es": "Asentir para no retrasar al grupo e intentar averiguarlo por tu cuenta después.", "feedback": { "en": "Nodding sends feedback that you understood when you didn't, so the misunderstanding stays.", "es": "Asentir envía la retroalimentación de que entendiste cuando no fue así, y el malentendido continúa." } },
+            { "id": "b", "en": "Follow whichever people seem to know where they're going.", "es": "Seguir a las personas que parezcan saber a dónde van.", "feedback": { "en": "They may be going somewhere else. Checking with the guide is more reliable.", "es": "Quizás van a otro lugar. Verificar con el guía es más confiable." } },
+            { "id": "c", "en": "Ask \"Left after which building?\" and repeat the directions back.", "es": "Preguntar «¿A la izquierda después de qué edificio?» y repetir las indicaciones.", "correct": true, "feedback": { "en": "Yes. A clarifying question and repeating back are feedback that repairs a message the noise broke.", "es": "Sí. Una pregunta aclaratoria y repetir las indicaciones son retroalimentación que repara un mensaje que el ruido interrumpió." } }
+          ]
+        },
+        {
+          "id": "t2", "domain": "teamwork", "objective": "o4", "type": "transfer",
+          "prompt": { "en": "You lead a group project. One member gave short answers all meeting, and another member says, \"She's mad at us.\" What is the most careful way to respond?", "es": "Diriges un proyecto en grupo. Una integrante dio respuestas cortas durante toda la reunión y otro integrante dice: «Está enojada con nosotros». ¿Cuál es la forma más cuidadosa de responder?" },
+          "options": [
+            { "id": "a", "en": "Treat it as a possible barrier, not a fact, and check in with her privately.", "es": "Tratarlo como una posible barrera, no como un hecho, y hablar con ella en privado.", "correct": true, "feedback": { "en": "Right. Short answers are an effect you can see; the cause is still unknown. A private, open question can find out.", "es": "Correcto. Las respuestas cortas son un efecto que puedes ver; la causa todavía es desconocida. Una pregunta abierta y en privado puede aclararlo." } },
+            { "id": "b", "en": "Believe your teammate and quietly give her less of the work from now on.", "es": "Creerle a tu compañero y, sin decir nada, darle menos trabajo a ella de ahora en adelante.", "feedback": { "en": "That acts on a guess and could leave her out for no reason.", "es": "Eso actúa con base en una suposición y podría excluirla sin razón." } },
+            { "id": "c", "en": "Ignore it, because noise only means sounds that people can actually hear.", "es": "Ignorarlo, porque el ruido solo significa sonidos que la gente puede oír.", "feedback": { "en": "Noise can also be psychological, like stress or distraction, not only sound.", "es": "El ruido también puede ser psicológico, como el estrés o una distracción, no solo sonido." } }
+          ]
+        }
+      ],
+      "challenge": { "en": "The next time you give someone directions or instructions (a sibling, a coworker, a teammate), use one shared reference point, like a landmark, a color or a step number, and ask them to repeat it back.", "es": "La próxima vez que le des indicaciones o instrucciones a alguien (un hermano, un compañero de trabajo, alguien de tu equipo), usa un punto de referencia compartido, como un lugar conocido, un color o un número de paso, y pídele que lo repita." }
+    },
+    "u1-speech-anxiety": {
+      "scenarios": [
+        {
+          "id": "t1", "domain": "interview", "objective": "o2", "type": "transfer",
+          "prompt": { "en": "Before a job interview, Andre's hands shake and he thinks, \"Everyone will see I'm not ready.\" Which plan is the most realistic?", "es": "Antes de una entrevista de trabajo, a Andre le tiemblan las manos y piensa: «Todos van a ver que no estoy listo». ¿Qué plan es el más realista?" },
+          "options": [
+            { "id": "a", "en": "Cancel the interview and try again once he no longer feels nervous at all.", "es": "Cancelar la entrevista e intentarlo de nuevo cuando ya no sienta nada de nervios.", "feedback": { "en": "Nerves may never disappear completely, and that's normal. Waiting for zero nerves can mean waiting forever.", "es": "Es posible que los nervios nunca desaparezcan por completo, y eso es normal. Esperar a no sentir nada puede ser esperar para siempre." } },
+            { "id": "b", "en": "Practice his answers out loud the day before and take a slow breath at the door.", "es": "Practicar sus respuestas en voz alta el día anterior y respirar despacio en la puerta.", "correct": true, "feedback": { "en": "Yes. Rehearsal and a calming breath are small, manageable steps that build confidence.", "es": "Sí. Ensayar y respirar con calma son pasos pequeños y manejables que generan confianza." } },
+            { "id": "c", "en": "Memorize every answer word for word.", "es": "Memorizar cada respuesta palabra por palabra.", "feedback": { "en": "Word-for-word memorizing can make a speaker freeze if one word slips. Practicing ideas is more flexible.", "es": "Memorizar palabra por palabra puede hacer que alguien se bloquee si olvida una palabra. Practicar las ideas es más flexible." } }
+          ]
+        },
+        {
+          "id": "t2", "domain": "community", "objective": "o1", "type": "transfer",
+          "prompt": { "en": "A student is asked to read an announcement at a community event. She says, \"If I'm nervous, that means I shouldn't be the one speaking.\" Which reply best fits what you learned?", "es": "A una estudiante le piden leer un anuncio en un evento de la comunidad. Ella dice: «Si estoy nerviosa, significa que no debería ser yo quien hable». ¿Qué respuesta se ajusta mejor a lo que aprendiste?" },
+          "options": [
+            { "id": "a", "en": "\"Only people who are born confident should speak in front of a crowd.\"", "es": "«Solo las personas que nacen con confianza deberían hablar frente a un público».", "feedback": { "en": "Confidence is built with preparation and practice. It isn't something only some people are born with.", "es": "La confianza se construye con preparación y práctica. No es algo con lo que solo algunas personas nacen." } },
+            { "id": "b", "en": "\"Just don't think about the audience at all.\"", "es": "«Simplemente no pienses en el público».", "feedback": { "en": "Trying not to think about something rarely works. A plan you can practice helps more.", "es": "Intentar no pensar en algo casi nunca funciona. Un plan que puedas practicar ayuda más." } },
+            { "id": "c", "en": "\"Nerves are normal and often mean you care. Practice can help you feel ready.\"", "es": "«Los nervios son normales y muchas veces significan que te importa. Practicar puede ayudarte a sentirte lista».", "correct": true, "feedback": { "en": "Yes. Nervousness is common, even for experienced speakers, and preparation is what confidence is built on.", "es": "Sí. Los nervios son comunes, incluso para oradores con experiencia, y la confianza se construye con la preparación." } }
+          ]
+        }
+      ],
+      "challenge": { "en": "Before a moment that might make you nervous this week (a test, a game, a conversation with an adult), try one strategy you learned, such as a slow breath or practicing out loud.", "es": "Antes de un momento que podría ponerte nervioso esta semana (un examen, un partido, una conversación con un adulto), prueba una estrategia que aprendiste, como respirar despacio o practicar en voz alta." }
+    },
+    "u1-delivery-fundamentals": {
+      "scenarios": [
+        {
+          "id": "t1", "domain": "workplace", "objective": "o1", "type": "transfer",
+          "prompt": { "en": "At a summer job, you explain safety rules to young campers. Kids in the back keep calling out, \"What?\" Which delivery change would help most?", "es": "En un trabajo de verano, explicas las reglas de seguridad a niños de un campamento. Los niños de atrás siguen gritando: «¿Qué?». ¿Qué cambio en tu forma de hablar ayudaría más?" },
+          "options": [
+            { "id": "a", "en": "Speak a little louder, slow down and pause after each rule.", "es": "Hablar un poco más fuerte, más despacio y hacer una pausa después de cada regla.", "correct": true, "feedback": { "en": "Yes. Volume, pace and pauses are tools for making each idea land, especially for listeners who are farther away.", "es": "Sí. El volumen, el ritmo y las pausas son herramientas para que cada idea llegue, sobre todo a quienes están más lejos." } },
+            { "id": "b", "en": "Talk faster so you can finish before they lose interest.", "es": "Hablar más rápido para terminar antes de que pierdan el interés.", "feedback": { "en": "A faster pace usually makes a message harder to follow, not easier.", "es": "Un ritmo más rápido suele hacer que el mensaje sea más difícil de seguir, no más fácil." } },
+            { "id": "c", "en": "Keep your voice the same, because the real problem is how well they're listening.", "es": "Mantener tu voz igual, porque el verdadero problema es qué tan bien escuchan.", "feedback": { "en": "Their \"What?\" is feedback. Adjusting your delivery is the speaker's best response.", "es": "Su «¿Qué?» es retroalimentación. Ajustar tu forma de hablar es la mejor respuesta de quien habla." } }
+          ]
+        },
+        {
+          "id": "t2", "domain": "conflict", "objective": "o2", "type": "transfer",
+          "prompt": { "en": "Two friends disagree about weekend plans. One says, \"I'm not upset,\" quickly and sharply, with her arms crossed. What is the most helpful way to respond?", "es": "Dos amigas no se ponen de acuerdo sobre los planes del fin de semana. Una dice «No estoy molesta» rápido y en tono cortante, con los brazos cruzados. ¿Cuál es la forma más útil de responder?" },
+          "options": [
+            { "id": "a", "en": "Tell her she's angry, because crossed arms always mean anger.", "es": "Decirle que está enojada, porque los brazos cruzados siempre significan enojo.", "feedback": { "en": "Body language can't be read like a code. Crossed arms might mean she's cold or simply comfortable.", "es": "El lenguaje corporal no se puede leer como un código. Los brazos cruzados podrían significar que tiene frío o que simplemente está cómoda." } },
+            { "id": "b", "en": "Notice that her tone and words don't match, and calmly ask how she feels about the plan.", "es": "Notar que su tono y sus palabras no coinciden, y preguntarle con calma cómo se siente sobre el plan.", "correct": true, "feedback": { "en": "Yes. Voice and body shape how a message is understood. Asking, instead of deciding for her, keeps the conversation open.", "es": "Sí. La voz y el cuerpo influyen en cómo se entiende un mensaje. Preguntar, en lugar de decidir por ella, mantiene abierta la conversación." } },
+            { "id": "c", "en": "Only her words matter, so the disagreement is over.", "es": "Solo importan sus palabras, así que el desacuerdo terminó.", "feedback": { "en": "Words are only part of a message. Her tone suggests there may be more to talk about.", "es": "Las palabras son solo una parte del mensaje. Su tono sugiere que tal vez falte hablar de algo más." } }
+          ]
+        }
+      ],
+      "challenge": { "en": "Choose one sentence you'll say to someone this week, like a thank-you, a request or a reminder. Pause briefly before the most important word and notice whether it comes across more clearly.", "es": "Elige una oración que le dirás a alguien esta semana, como un agradecimiento, una petición o un recordatorio. Haz una breve pausa antes de la palabra más importante y observa si se entiende con más claridad." }
+    },
+    "u1-ethical-communication": {
+      "scenarios": [
+        {
+          "id": "t1", "domain": "digital", "objective": "o2", "type": "transfer",
+          "prompt": { "en": "You want to share a surprising statistic about teen sleep in a post for your school club's page. What is the most honest way to do it?", "es": "Quieres compartir una estadística sorprendente sobre el sueño de los adolescentes en una publicación para la página del club de tu escuela. ¿Cuál es la forma más honesta de hacerlo?" },
+          "options": [
+            { "id": "a", "en": "Post the number as a fact, since statistics belong to everyone once they're published.", "es": "Publicar el número como un dato, ya que las estadísticas son de todos una vez que se publican.", "feedback": { "en": "Readers deserve to know where a number comes from so they can judge it. Credit still matters.", "es": "Quienes leen merecen saber de dónde viene un número para poder evaluarlo. Dar crédito sigue siendo importante." } },
+            { "id": "b", "en": "Change the number slightly so it doesn't look copied from anywhere.", "es": "Cambiar un poco el número para que no parezca copiado de ningún lugar.", "feedback": { "en": "Changing a number makes it inaccurate. Honest communication keeps the fact and credits it.", "es": "Cambiar un número lo hace inexacto. La comunicación honesta mantiene el dato y da crédito." } },
+            { "id": "c", "en": "Post the number and name where it came from, such as the organization and the year.", "es": "Publicar el número y nombrar de dónde viene, como la organización y el año.", "correct": true, "feedback": { "en": "Yes. Naming the source online works like an oral citation: it gives credit and lets readers check.", "es": "Sí. Nombrar la fuente en línea funciona como una cita oral: da crédito y permite que otros lo verifiquen." } }
+          ]
+        },
+        {
+          "id": "t2", "domain": "education", "objective": "o3", "type": "transfer",
+          "prompt": { "en": "A scholarship essay's instructions say AI tools may be used only for spelling and grammar. A friend suggests letting AI write your opening paragraph and then changing a few words. What fits the rules?", "es": "Las instrucciones de un ensayo para una beca dicen que las herramientas de IA solo pueden usarse para ortografía y gramática. Un amigo sugiere que la IA escriba tu primer párrafo y luego cambiar algunas palabras. ¿Qué cumple con las reglas?" },
+          "options": [
+            { "id": "a", "en": "Write the opening yourself and use AI only for spelling and grammar.", "es": "Escribir tú el primer párrafo y usar la IA solo para ortografía y gramática.", "correct": true, "feedback": { "en": "Right. The instructions set the permission. Your ideas and words stay yours, and AI only checks spelling and grammar.", "es": "Correcto. Las instrucciones establecen el permiso. Tus ideas y palabras siguen siendo tuyas, y la IA solo revisa ortografía y gramática." } },
+            { "id": "b", "en": "It's fine if you mention the AI tool at the end of the essay.", "es": "Está bien si mencionas la herramienta de IA al final del ensayo.", "feedback": { "en": "Disclosing is honest, but it doesn't give permission the instructions didn't allow.", "es": "Mencionarla es honesto, pero no da un permiso que las instrucciones no permitían." } },
+            { "id": "c", "en": "It's fine as long as you change enough of the words to make them sound like you.", "es": "Está bien siempre que cambies suficientes palabras para que suenen como tú.", "feedback": { "en": "Editing AI writing doesn't make the ideas yours, and it goes beyond what the instructions allow.", "es": "Editar un texto escrito por IA no hace tuyas las ideas, y va más allá de lo que permiten las instrucciones." } }
+          ]
+        }
+      ],
+      "challenge": { "en": "The next time you repeat a fact you heard or read, at dinner, in a group chat or at work, add where it came from: \"According to...\"", "es": "La próxima vez que repitas un dato que escuchaste o leíste, en la cena, en un chat de grupo o en el trabajo, agrega de dónde viene: «Según...»." }
+    },
+    "u1-keyword-rehearsal": {
+      "scenarios": [
+        {
+          "id": "t1", "domain": "interview", "objective": "o1", "type": "transfer",
+          "prompt": { "en": "At your first team meeting at a new job, you'll introduce yourself for about two minutes. How should you prepare?", "es": "En tu primera reunión de equipo en un trabajo nuevo, te presentarás durante unos dos minutos. ¿Cómo deberías prepararte?" },
+          "options": [
+            { "id": "a", "en": "Write out the whole introduction and read it word for word from the page.", "es": "Escribir toda la presentación y leerla palabra por palabra desde la hoja.", "feedback": { "en": "Reading every word makes it hard to connect with listeners. Key words keep you talking with them.", "es": "Leer cada palabra hace difícil conectar con quienes escuchan. Las palabras clave te permiten hablarles directamente." } },
+            { "id": "b", "en": "Skip preparing, so it sounds natural.", "es": "No prepararte, para que suene natural.", "feedback": { "en": "Speaking naturally usually comes from practice, not from skipping it.", "es": "Hablar con naturalidad casi siempre viene de practicar, no de dejar de hacerlo." } },
+            { "id": "c", "en": "Write a few key words on a card and practice out loud in your own words.", "es": "Escribir algunas palabras clave en una tarjeta y practicar en voz alta con tus propias palabras.", "correct": true, "feedback": { "en": "Yes. Key words remind you of your points, and practicing aloud makes the introduction sound like you.", "es": "Sí. Las palabras clave te recuerdan tus ideas, y practicar en voz alta hace que la presentación suene como tú." } }
+          ]
+        },
+        {
+          "id": "t2", "domain": "relationships", "objective": "o2", "type": "transfer",
+          "prompt": { "en": "Your younger cousin asks for help practicing a short talk for his class. His card has every sentence written out. What is the most helpful suggestion?", "es": "Tu primo menor te pide ayuda para practicar una charla corta para su clase. Su tarjeta tiene todas las oraciones escritas. ¿Cuál es la sugerencia más útil?" },
+          "options": [
+            { "id": "a", "en": "Tell him to memorize the whole card tonight so he won't forget anything.", "es": "Decirle que memorice toda la tarjeta esta noche para que no olvide nada.", "feedback": { "en": "Memorizing every sentence can make a speaker freeze. Key words are easier to recover from.", "es": "Memorizar cada oración puede hacer que alguien se bloquee. Con palabras clave es más fácil retomar." } },
+            { "id": "b", "en": "Turn each sentence into a key word or two, then practice aloud together.", "es": "Convertir cada oración en una o dos palabras clave y luego practicar juntos en voz alta.", "correct": true, "feedback": { "en": "Yes. Short cues plus practice with a partner, and fixing the card afterward, is how rehearsal works.", "es": "Sí. Pistas cortas, práctica con alguien más y ajustar la tarjeta después: así funciona un ensayo." } },
+            { "id": "c", "en": "Write a new version of the talk for him so it sounds perfect.", "es": "Escribirle una nueva versión de la charla para que suene perfecta.", "feedback": { "en": "Then it would be your talk, not his. Helping him practice keeps it his own.", "es": "Entonces sería tu charla, no la suya. Ayudarlo a practicar hace que siga siendo suya." } }
+          ]
+        }
+      ],
+      "challenge": { "en": "Before an important conversation this week, such as asking a teacher for help, a family discussion or a call about a job, jot down three key words to remind you of your points.", "es": "Antes de una conversación importante esta semana, como pedir ayuda a un profesor, una plática familiar o una llamada sobre un trabajo, anota tres palabras clave que te recuerden tus ideas." }
+    }
+  }
+}

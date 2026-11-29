@@ -1,0 +1,528 @@
+{
+  "schema": 1,
+  "id": "u3-presentation-aids",
+  "version": "0.1.3",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C4 original bilingual draft with localized visual assets and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-26",
+      "by": "Claude (directed by Mr. Bennett, Nov 26, 2026)",
+      "note": "C9.1 visual integration: a draft AI-assisted editorial illustration (fictional people and settings; never historical evidence) on c01 from C9.1 Unit 3 editorial artwork, with bilingual alt text and caption where it shows fictional historical material. Placed as a draft for instructor review (Mr. Bennett chose to see this style in context, Nov 26, 2026). No text, objective or check changed."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.7 artwork package (instructor-requested)",
+      "note": "C10.7 cinematic artwork on c01 (fictional people and settings; generated portraits, photographs and exhibits are not historical sources), with bilingual alt text and caption. No lesson text, objective, check, diagram or narration changed."
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-11-27",
+      "by": "ChatGPT / Claude integration",
+      "note": "C10.7R: updated draft illustrations (c01); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Presentation Aids That Teach",
+    "es": "Apoyos visuales que enseñan"
+  },
+  "summary": {
+    "en": "Choose visuals that help the audience understand the person and the main point.",
+    "es": "Elige imágenes que ayuden al público a comprender a la persona y el punto principal."
+  },
+  "essentialQuestion": {
+    "en": "How can a visual make your explanation easier to understand?",
+    "es": "¿Cómo puede un apoyo visual facilitar tu explicación?"
+  },
+  "minutes": {
+    "hs": 9,
+    "col": 12
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 3,
+    "module": "informative",
+    "topic": "presentation-aids",
+    "textbook": [
+      {
+        "chapter": 9
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can choose and credit a visual for each main point that helps listeners understand.",
+      "es": "Puedo elegir un apoyo visual para cada punto principal que ayude a entender, y darle crédito."
+    },
+    "lang": {
+      "en": "I can describe what a visual shows and why it matters.",
+      "es": "Puedo describir lo que muestra un apoyo visual y por qué es importante."
+    },
+    "college": {
+      "en": "I can evaluate a presentation aid as a rhetorical and evidentiary choice.",
+      "es": "Puedo evaluar un apoyo visual como decisión retórica y de evidencia."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "presentation-aid",
+      "term": {
+        "en": "presentation aid",
+        "es": "apoyo visual"
+      },
+      "def": {
+        "en": "A resource that helps listeners understand a message.",
+        "es": "Recurso que ayuda al público a comprender un mensaje."
+      },
+      "pronounce": {
+        "en": "prez-un-TAY-shun ayd"
+      }
+    },
+    {
+      "id": "contrast",
+      "term": {
+        "en": "contrast",
+        "es": "contraste"
+      },
+      "def": {
+        "en": "A visible difference that makes elements distinguishable.",
+        "es": "Diferencia visible que permite distinguir elementos."
+      },
+      "pronounce": {
+        "en": "KON-trast"
+      },
+      "cognate": true
+    },
+    {
+      "id": "credit",
+      "term": {
+        "en": "credit",
+        "es": "crédito"
+      },
+      "def": {
+        "en": "Information identifying the creator or source.",
+        "es": "Información que identifica al creador o la fuente."
+      },
+      "pronounce": {
+        "en": "KRED-it"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 9: Presentation Aids in Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/09:_Presentation_Aids_in_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 9: Presentation Aids in Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f797f761-6fe2-459c-9954-4446c5d47ad7",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 9,
+      "title": {
+        "en": "Presentation Aids in Speaking",
+        "es": "Presentation Aids in Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/09:_Presentation_Aids_in_Speaking",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 9,
+      "title": {
+        "en": "Presentation Aids in Speaking",
+        "es": "Presentation Aids in Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f797f761-6fe2-459c-9954-4446c5d47ad7",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Presentation Aids That Teach",
+        "es": "Apoyos visuales que enseñan"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Choose visuals that help the audience understand the person and the main point. A photograph, timeline, map or simple chart can clarify information when accurate, relevant and legible. Credit each borrowed visual and follow the current assignment requirements. A picture is not evidence of a claim unless its source and context support that claim."
+        ],
+        "es": [
+          "Elige imágenes que ayuden al público a comprender a la persona y el punto principal. Una fotografía, cronología, mapa o gráfico sencillo puede aclarar información cuando es preciso, pertinente y legible. Acredita cada imagen ajena y sigue los requisitos actuales. Una imagen no demuestra una afirmación si su fuente y contexto no la respaldan."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u3-presentation-aids/u3-presentation-aids-c01-c107r.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student in glasses and a mustard sweater gestures beside a tabletop globe while three classmates listen.",
+          "es": "Un estudiante con gafas y suéter color mostaza hace gestos junto a un globo terráqueo de mesa mientras tres compañeros escuchan."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941,
+        "caption": {
+          "en": "Illustration: choose a visual aid that clarifies your point. This generated globe is illustrative, not a geographic source; use verified maps and visuals in your speech.",
+          "es": "Ilustración: elige un apoyo visual que aclare tu punto. Este globo generado es ilustrativo, no una fuente geográfica; usa mapas e imágenes verificados en tu discurso."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "presentation-aid",
+        "contrast",
+        "credit"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "This visual shows ___, which matters because ___."
+          ],
+          "es": [
+            "Esta imagen muestra ___, lo cual importa porque ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Make the message visible",
+        "es": "Haz visible el mensaje"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Use a clear focal point, readable labels, strong contrast and enough empty space. Choose one visual idea per slide where practical. Avoid tiny captions and busy backgrounds. The two example slides show the same fictional topic; the focused slide supports a spoken explanation."
+        ],
+        "es": [
+          "Usa un punto focal claro, etiquetas legibles, contraste fuerte y suficiente espacio libre. Elige una idea visual por diapositiva cuando sea práctico. Evita textos diminutos y fondos recargados. Las dos diapositivas muestran el mismo tema ficticio; la enfocada apoya la explicación oral."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u3-presentation-aids/concept-1.en.svg",
+          "es": "media/learn/u3-presentation-aids/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Compare two presentation slides: Crowded — Small text and competing elements.; Focused — One clear image and key phrase.. The first mock slide has many small lines and a tiny image; the second has a large central visual and short labels.",
+          "es": "Compara dos diapositivas: Saturada — Texto pequeño y elementos que compiten.; Enfocada — Una imagen clara y una frase clave.. La primera diapositiva simulada tiene muchas líneas pequeñas y una imagen diminuta; la segunda tiene una imagen central grande y etiquetas breves."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Find, check, credit, explain",
+        "es": "Busca, verifica, acredita y explica"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Check the creator, original source, date or context and permission or license before reusing a visual. Follow your instructor’s credit format; a search engine is not the original source. Introduce the visual at the relevant moment and explain what it shows. If you use an illustration, label it honestly."
+        ],
+        "es": [
+          "Verifica el creador, la fuente original, fecha o contexto y permiso o licencia antes de reutilizar una imagen. Sigue el formato de crédito del profesor; un buscador no es la fuente original. Presenta el recurso en el momento pertinente y explica qué muestra. Si usas una ilustración, identifícala con honestidad."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u3-presentation-aids/concept-2.en.svg",
+          "es": "media/learn/u3-presentation-aids/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Choose and explain a visual: Find — Relevant to a main point.; Check — Source, context and accuracy.; Credit — Creator, source and permission.; Explain — What it shows and why it matters..",
+          "es": "Elige y explica un apoyo visual: Busca — Pertinente para un punto principal.; Verifica — Fuente, contexto y precisión.; Acredita — Creador, fuente y permiso.; Explica — Qué muestra y por qué importa.."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Useful aid",
+            "es": "Apoyo útil"
+          },
+          "text": {
+            "en": "A verified timeline marks three relevant turning points and you explain each one.",
+            "es": "Una cronología verificada marca tres momentos clave y explicas cada uno."
+          },
+          "why": {
+            "en": "It clarifies sequence and meaning.",
+            "es": "Aclara secuencia y significado."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Decorative distraction",
+            "es": "Distracción decorativa"
+          },
+          "text": {
+            "en": "An unrelated animated background plays throughout the speech.",
+            "es": "Un fondo animado sin relación se reproduce durante el discurso."
+          },
+          "why": {
+            "en": "It competes for attention without teaching the point.",
+            "es": "Compite por la atención sin enseñar el punto."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "What should you do before using a historical photo?",
+          "es": "¿Qué debes hacer antes de usar una foto histórica?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Verify its source and context, check reuse rights, credit and explain it.",
+              "es": "Verificar fuente y contexto, revisar derechos de uso, acreditarla y explicarla."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. Accuracy, permission and explanation all matter.",
+              "es": "Sí. Importan precisión, permiso y explicación."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Assume the first image in a search is accurate.",
+              "es": "Suponer que la primera imagen del buscador es precisa."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Search ranking is not verification.",
+              "es": "El orden del buscador no verifica la información."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Use the image without discussing what it shows.",
+              "es": "Usar la imagen sin explicar qué muestra."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A visual needs a spoken connection.",
+              "es": "Un apoyo visual necesita una conexión oral."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Choose visuals that clarify meaning. Verify and credit borrowed visuals.",
+          "es": "Elige imágenes que aclaren el significado. Verifica y acredita recursos ajenos."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Compare one of your slides with the focused example. Ask a partner to identify its main idea from a distance and name one improvement.",
+        "es": "Compara una diapositiva propia con el ejemplo enfocado. Pide a tu pareja de trabajo que identifique su idea principal desde lejos y nombre una mejora."
+      },
+      "frames": {
+        "en": [
+          "This visual shows ___, which matters because ___."
+        ],
+        "es": [
+          "Esta imagen muestra ___, lo cual importa porque ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas and follow classroom expectations."
+        ],
+        "es": [
+          "Usa tus propias ideas y sigue las expectativas de la clase."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Evaluate a chart or historical image for selection bias, cropping, scale, caption and provenance. Explain how changing one visual choice could change interpretation while keeping the underlying data accurate."
+        ],
+        "es": [
+          "Evalúa un gráfico o una imagen histórica por sesgo de selección, recorte, escala, pie de imagen y procedencia. Explica cómo cambiar una decisión visual podría cambiar la interpretación sin alterar los datos."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Choose visuals that clarify meaning.",
+          "Verify and credit borrowed visuals.",
+          "Speak to the audience, not the slide."
+        ],
+        "es": [
+          "Elige imágenes que aclaren el significado.",
+          "Verifica y acredita recursos ajenos.",
+          "Habla al público, no a la diapositiva."
+        ]
+      }
+    }
+  ]
+}

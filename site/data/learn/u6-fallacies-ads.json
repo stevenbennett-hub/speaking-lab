@@ -1,0 +1,498 @@
+{
+  "schema": 1,
+  "id": "u6-fallacies-ads",
+  "version": "0.1.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C7 original bilingual draft; proposed placement w14d2; localized instructional graphics."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C6/C7 review (directed by Mr. Bennett): diagram files carry lang, an SVG title id and a description (the card's alt text); distinct titles replace the repeated \"Compare storytelling choices\" (visible heading, SVG title, alt text); doubled final periods in alt text corrected. No other content change."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-27",
+      "by": "ChatGPT / Claude integration",
+      "note": "C10.10: added draft persuasive-speaking illustration(s) (c01); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Spot and repair weak arguments",
+    "es": "Detectar y corregir argumentos débiles"
+  },
+  "summary": {
+    "en": "How can we turn a misleading appeal into a fair argument?",
+    "es": "¿Cómo convertimos una apelación engañosa en un argumento justo?"
+  },
+  "essentialQuestion": {
+    "en": "How can we turn a misleading appeal into a fair argument?",
+    "es": "¿Cómo convertimos una apelación engañosa en un argumento justo?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 6,
+    "module": "persuasive",
+    "topic": "fallacies-ads",
+    "textbook": [
+      {
+        "chapter": 14
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can find weak reasoning in real ads and posts and rewrite it as a fair argument.",
+      "es": "Puedo encontrar razonamientos débiles en anuncios y publicaciones reales y reescribirlos como argumentos justos."
+    },
+    "lang": {
+      "en": "I can explain a flaw with \"This is weak because ___.\"",
+      "es": "Puedo explicar una falla con \"Esto es débil porque ___\"."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "term": {
+        "en": "Bandwagon",
+        "es": "Apelación a la mayoría"
+      },
+      "def": {
+        "en": "Treating popularity as sufficient proof of a claim.",
+        "es": "Tratar la popularidad como prueba suficiente de una afirmación."
+      }
+    },
+    {
+      "id": "term-2",
+      "term": {
+        "en": "Straw man",
+        "es": "Hombre de paja"
+      },
+      "def": {
+        "en": "Misrepresenting a position to make it easier to attack.",
+        "es": "Deformar una postura para que sea más fácil atacarla."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts) — Chapter 14: Logical Reasoning",
+      "author": "Kris Barton and Barbara G. Tucker, via GALILEO Open Learning Materials",
+      "publisher": "Open textbook registry",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/14:_Logical_Reasoning",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Edition 4.2 (OpenALG Manifold) — Chapter 14: Logical Reasoning",
+      "author": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
+      "publisher": "Open textbook registry",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/eeac0a9a-bf33-4c56-8da7-6b2230af5c8e",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 14,
+      "title": {
+        "en": "Logical Reasoning",
+        "es": "Logical Reasoning (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/14:_Logical_Reasoning",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 14,
+      "title": {
+        "en": "Logical Reasoning",
+        "es": "Logical Reasoning (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/eeac0a9a-bf33-4c56-8da7-6b2230af5c8e",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Spot and repair weak arguments",
+        "es": "Detectar y corregir argumentos débiles"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "How can we turn a misleading appeal into a fair argument?",
+          "Ads and posts may use emotional language, repetition, popularity and testimonials."
+        ],
+        "es": [
+          "¿Cómo convertimos una apelación engañosa en un argumento justo?",
+          "Los anuncios y publicaciones pueden usar lenguaje emotivo, repetición, popularidad y testimonios."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u6-fallacies-ads/u6-fallacies-ads-c01-c1010.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student holding a printed page gestures toward a classmate who listens.",
+          "es": "Una estudiante que sostiene una hoja impresa gesticula ante un compañero que escucha."
+        },
+        "caption": {
+          "en": "Illustration of peer analysis: use an assigned Ad Detective example or teacher-provided advertisement to identify and repair a weak argument. No actual advertisement is depicted.",
+          "es": "Ilustración de análisis entre compañeros: usa un ejemplo asignado de Ad Detective o un anuncio proporcionado por el profesor para detectar y corregir un argumento débil. No se muestra un anuncio real."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "term-1",
+        "term-2"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "The ad claims ___; it would need evidence of ___; a fair version is ___."
+          ],
+          "es": [
+            "El anuncio afirma ___; necesitaría evidencia de ___; una versión justa es ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Analyze an appeal fairly",
+        "es": "Analiza una apelación con justicia"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Ads and posts may use emotional language, repetition, popularity and testimonials. These techniques are not automatically fallacies. Ask whether the appeal is being used as adequate evidence for a conclusion. A celebrity can describe personal experience but does not automatically have relevant expertise."
+        ],
+        "es": [
+          "Los anuncios y publicaciones pueden usar lenguaje emotivo, repetición, popularidad y testimonios. Estas técnicas no son automáticamente falacias. Pregunta si se usa la apelación como evidencia suficiente para una conclusión. Una celebridad puede describir su experiencia personal, pero no posee automáticamente conocimientos pertinentes."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-fallacies-ads/concept-1.en.svg",
+          "es": "media/learn/u6-fallacies-ads/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Analyze an appeal fairly: Popularity claim; Missing evidence; Fair rewrite.",
+          "es": "Analiza una apelación con justicia: Afirmación de popularidad; Evidencia faltante; Reformulación justa."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Repair the reasoning",
+        "es": "Corrige el razonamiento"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Identify the actual claim, the evidence offered and the missing link. Rewrite the claim so it matches what the evidence can establish. A bandwagon claim needs evidence of quality or effectiveness, not simply popularity. A straw man should be replaced by an accurate account of the opposing position and a response to it."
+        ],
+        "es": [
+          "Identifica la afirmación real, la evidencia ofrecida y la conexión que falta. Reescribe la afirmación para que coincida con lo que la evidencia puede establecer. Una apelación a la mayoría necesita evidencia de calidad o eficacia, no solo popularidad. Sustituye un hombre de paja por una descripción fiel de la postura contraria y una respuesta a ella."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-fallacies-ads/concept-2.en.svg",
+          "es": "media/learn/u6-fallacies-ads/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Repair the reasoning: Weak ad; Evidence-based ad; Everyone uses it. Best choice!; Compare features and costs.",
+          "es": "Corrige el razonamiento: Anuncio débil; Anuncio con evidencia; Todos lo usan. ¡La mejor opción!; Compara funciones y costos."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the examples",
+        "es": "Compara los ejemplos"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "text": {
+            "en": "Many students use this planner; compare its features and actual usefulness before deciding.",
+            "es": "Muchos estudiantes usan esta agenda; compara sus funciones y utilidad real antes de decidir."
+          },
+          "why": {
+            "en": "Popularity may be relevant context, but effectiveness requires evidence.",
+            "es": "La popularidad puede ser contexto pertinente, pero la eficacia exige evidencia."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "text": {
+            "en": "Everyone uses this planner, so it must be the best.",
+            "es": "Todos usan esta agenda, así que debe ser la mejor."
+          },
+          "why": {
+            "en": "Popularity alone does not establish quality.",
+            "es": "La popularidad por sí sola no demuestra calidad."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which revision fixes the bandwagon reasoning?",
+          "es": "¿Qué revisión corrige la apelación a la mayoría?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Compare the planner’s features, cost and relevant evidence of usefulness.",
+              "es": "Compara funciones, costo y evidencia pertinente de utilidad de la agenda."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Relevant evidence can support a qualified comparison.",
+              "es": "La evidencia pertinente puede apoyar una comparación matizada."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Say even more people use it.",
+              "es": "Di que aún más personas la usan."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "More popularity is still not proof of quality.",
+              "es": "Más popularidad sigue sin demostrar calidad."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Claim that popular products are always poor.",
+              "es": "Afirma que los productos populares siempre son malos."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Rejecting popularity alone does not prove the opposite.",
+              "es": "Rechazar la popularidad por sí sola no demuestra lo contrario."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Relevant evidence can support a qualified comparison.",
+          "es": "La evidencia pertinente puede apoyar una comparación matizada."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it with a partner",
+        "es": "Pruébalo con un compañero"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Use an assigned Ad Detective example or a teacher-provided ad. Identify the claim and the missing evidence, then offer a fair rewrite to a partner.",
+        "es": "Usa un ejemplo asignado de Ad Detective o un anuncio proporcionado por el profesor. Identifica la afirmación y la evidencia faltante; ofrece una reformulación justa a un compañero."
+      },
+      "frames": {
+        "en": [
+          "The ad claims ___; it would need evidence of ___; a fair version is ___."
+        ],
+        "es": [
+          "El anuncio afirma ___; necesitaría evidencia de ___; una versión justa es ___."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze your choices",
+        "es": "Universidad: analiza tus decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "path": "col",
+      "body": {
+        "en": [
+          "Distinguish an appeal’s rhetorical effectiveness from its evidential adequacy. Evaluate whether a testimonial is representative, independently verifiable and relevant to the precise claim. Rewrite it without overstating what the testimony proves."
+        ],
+        "es": [
+          "Distingue la eficacia retórica de una apelación de la suficiencia de su evidencia. Evalúa si un testimonio es representativo, verificable de manera independiente y pertinente para la afirmación concreta. Reescríbelo sin exagerar lo que demuestra."
+        ]
+      }
+    },
+    {
+      "id": "c10",
+      "type": "lab",
+      "heading": {
+        "en": "Optional lab connection",
+        "es": "Conexión opcional con el laboratorio"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "links": [
+        {
+          "lab": "plab",
+          "why": {
+            "en": "Practice analyzing persuasive appeals in the existing lab.",
+            "es": "Practica el análisis de apelaciones persuasivas en el laboratorio existente."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Relevant evidence can support a qualified comparison.",
+          "Diagnose the reasoning and improve the claim."
+        ],
+        "es": [
+          "La evidencia pertinente puede apoyar una comparación matizada.",
+          "Diagnostica el razonamiento y mejora la afirmación."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$comment": "Nov 28, 2026 (Module 1 redesign): Unit 1 recordings whose text changed by Mr. Bennett's direction. They stay in the 406-clip history (u1-recordings.json is unchanged and nothing is deleted), but their revision no longer matches the text on screen, so the site treats them as stale and never plays them. Each needs a new recording, which is a paid generation and needs Mr. Bennett's separate authorization. Tests check this list against the inventory exactly.",
+  "clips": [
+    {
+      "id": "concept:u1-respectful-audience:c03",
+      "language": "en",
+      "recordedRev": "21b11132",
+      "currentRev": "51a12fe3",
+      "finding": "002",
+      "reason": "The phone-procedure sentence was removed from card c03."
+    },
+    {
+      "id": "concept:u1-respectful-audience:c03",
+      "language": "es",
+      "recordedRev": "6a8e6194",
+      "currentRev": "4456cfa9",
+      "finding": "002",
+      "reason": "La oración sobre los teléfonos se quitó de la tarjeta c03."
+    },
+    {
+      "id": "stage:objectives:expect",
+      "language": "en",
+      "recordedRev": "8a93cee9",
+      "currentRev": "1b5b7aea",
+      "finding": "006",
+      "reason": "\"Nothing to turn in\" became \"There's nothing to submit during this step\"."
+    },
+    {
+      "id": "stage:objectives:expect",
+      "language": "es",
+      "recordedRev": "cb340a31",
+      "currentRev": "c513b159",
+      "finding": "006",
+      "reason": "\"No hay nada que entregar\" became \"En este paso no se entrega nada\"."
+    }
+  ]
+}

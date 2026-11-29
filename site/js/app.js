@@ -58,6 +58,18 @@
     if (g) { const m = X.lessonModel(t, g); if (m && m.meeting && m.meeting.date === t) { m.activities.forEach(x => out.add(x)); m.featured.forEach(x => out.add(x)); } }
     return out;
   }
+  /** C8: Extended Learning entry (optional enrichment), only when it has a lesson this viewer may open (approved for
+      students; drafts in teacher view and on the preview). Independent of units, periods and dates. */
+  function extCard() {
+    const cat = window.SLLearn && SLLearn.extendedCat ? SLLearn.extendedCat() : null;
+    if (!cat || !cat.length) return "";
+    const n = cat.reduce((a, x) => a + x.lessons.length, 0);
+    return `<section class="sl2-card app-ext" aria-labelledby="app-ext-h"><p class="app-eyebrow">${L("Optional · not graded", "Opcional · sin calificación")}</p>
+      <h2 class="sl2-h2" id="app-ext-h">${L("Extended Learning", "Aprendizaje ampliado")}</h2>
+      <p>${L("Speaking for real events: introductions, toasts, awards, farewells and more. Open any lesson, any time; nothing is due or required.", "Discursos para acontecimientos reales: presentaciones, brindis, premios, despedidas y más. Abre cualquier lección cuando quieras; nada tiene fecha de entrega ni es obligatorio.")}</p>
+      <p class="sl2-small">${L(`${n} lessons in ${cat.length} area${cat.length > 1 ? "s" : ""}`, `${n} lecciones en ${cat.length} área${cat.length > 1 ? "s" : ""}`)}</p>
+      <a class="btn" href="#/extended">${L("Explore Extended Learning", "Explorar el Aprendizaje ampliado")} →</a></section>`;
+  }
   function viewLabs() {
     const cur = X.currentUnitId(), st = X.achState(), today = todayIds();
     if (!F) F = { view: today.size ? "today" : cur ? "current" : "all", unit: "", skill: "", type: "", avail: "" };
@@ -71,9 +83,9 @@
     const sel = (k, label, opts) => `<label class="app-sel"><span>${label}</span><select data-app-f="${k}"><option value="">${L("Any", "Todos")}</option>${opts.map(([v, t]) => `<option value="${h(v)}"${String(F[k]) === String(v) ? " selected" : ""}>${h(t)}</option>`).join("")}</select></label>`;
     const card = it => {
       const rel = relatedBadges(it.a.id, st), pr = progress(it, st.src), isToday = today.has(it.a.id);
-      const unitsTxt = it.units.length === 6 ? L("All units", "Todas las unidades") : `${it.units.length > 1 ? L("Units", "Unidades") : L("Unit", "Unidad")} ${it.units.join(", ")}`;
+      const unitsTxt = it.units.length === 6 ? L("All modules", "Todos los módulos") : `${it.units.length > 1 ? L("Modules", "Módulos") : L("Module", "Módulo")} ${it.units.join(", ")}`;
       const act = it.open ? `<a class="btn${isToday ? " primary" : ""}" href="${h(it.href)}" data-app-open${it.external ? ' target="_blank" rel="noopener"' : ""}>${it.external ? L("Open", "Abrir") : L("Explore", "Explorar")}<span class="sr"> ${h(it.title)}${it.external ? ` ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}` : ""}</span>${it.external ? " ↗" : " →"}</a>`
-        : `<p class="app-avail">${X.ICON.lock} ${it.soon ? L("Coming later", "Llegará después") : L(`Opens with Unit ${it.opensAt}`, `Se abre con la Unidad ${it.opensAt}`)}</p>`;
+        : `<p class="app-avail">${X.ICON.lock} ${it.soon ? L("Coming later", "Llegará después") : L(`Opens with Module ${it.opensAt}`, `Se abre con el Módulo ${it.opensAt}`)}</p>`;
       return `<li class="app-card app-act${isToday ? " is-today" : ""}${it.open ? "" : " is-locked"}">
         <p class="app-eyebrow">${isToday ? `<span class="app-today-pill">${L("Today", "Hoy")}</span> ` : ""}${h(unitsTxt)} · ${h(two(CAT.types[it.a.type]))}</p>
         <h3>${h(it.title)}</h3><p>${h(it.blurb)}</p>
@@ -85,15 +97,16 @@
     return `<div class="wrap sl2 app-view app-labs" id="sl2-main" data-notr>
       <p class="app-eyebrow">${L("Practice · Investigate", "Practicar · Investigar")}</p>
       <h1 class="sl2-h1">${L("Learning Labs & Studios", "Laboratorios y estudios")}</h1>
-      <p class="sl2-lead">${L("Interactive practice for your current unit and your communication goals. Retry as often as you like; opening an activity never counts as mastery.", "Práctica interactiva para tu unidad actual y tus metas de comunicación. Repite cuantas veces quieras; abrir una actividad nunca cuenta como dominio.")}</p>
+      <p class="sl2-lead">${L("Interactive practice for your current module and your communication goals. Retry as often as you like; opening an activity never counts as mastery.", "Práctica interactiva para tu módulo actual y tus metas de comunicación. Repite cuantas veces quieras; abrir una actividad nunca cuenta como dominio.")}</p>
       ${btp && btp.open ? `<section class="app-film" aria-labelledby="app-film-h"><div class="app-film-in">
-        <p class="app-eyebrow">${L("Featured cinematic experience", "Experiencia cinematográfica destacada")} · ${L("Unit 1", "Unidad 1")}</p>
+        <p class="app-eyebrow">${L("Featured cinematic experience", "Experiencia cinematográfica destacada")} · ${L("Module 1", "Módulo 1")}</p>
         <h2 id="app-film-h">${h(btp.title)}</h2><p>${h(btp.blurb)}</p>
         <p class="app-prog">${h(progress(btp, st.src) || "")}</p>
         <a class="btn primary" href="${h(btp.href)}" data-app-open>${L("Explore the episode", "Explorar el episodio")} →</a></div></section>` : ""}
+      ${extCard()}
       <div class="app-filters" role="group" aria-label="${L("Filter activities", "Filtrar actividades")}">
-        ${today.size ? chip("today", L("Today", "Hoy")) : ""}${cur ? chip("current", L(`Current unit (${cur})`, `Unidad actual (${cur})`)) : ""}${chip("all", L("All activities", "Todas"))}
-        ${sel("unit", L("Unit", "Unidad"), [1, 2, 3, 4, 5, 6].map(n => [n, `${L("Unit", "Unidad")} ${n}`]))}
+        ${today.size ? chip("today", L("Today", "Hoy")) : ""}${cur ? chip("current", L(`Current module (${cur})`, `Módulo actual (${cur})`)) : ""}${chip("all", L("All activities", "Todas"))}
+        ${sel("unit", L("Module", "Módulo"), [1, 2, 3, 4, 5, 6].map(n => [n, `${L("Module", "Módulo")} ${n}`]))}
         ${sel("skill", L("Skill", "Habilidad"), Object.entries(CAT.skills).map(([k, v]) => [k, two(v)]))}
         ${sel("type", L("Type", "Tipo"), Object.entries(CAT.types).map(([k, v]) => [k, two(v)]))}
         ${sel("avail", L("Availability", "Disponibilidad"), [["now", L("Available now", "Disponible")], ["later", L("Not open yet", "Todavía no")]])}
@@ -110,7 +123,7 @@
     const units = labUnits(id), a = CAT.activities.find(x => x.id === id);
     return `<div class="wrap sl2 app-view app-labhost" id="sl2-main"><div data-notr>
       <nav class="sl2-back app-crumbs" aria-label="${L("Breadcrumb", "Ruta")}"><a href="#/labs">← ${L("Learning Labs", "Laboratorios")}</a> <span aria-hidden="true">·</span> <a href="#/today">${L("Today’s Lesson", "Lección de hoy")}</a> <span aria-hidden="true">·</span> <a href="#/achievements">${L("My Achievements", "Mis logros")}</a></nav>
-      <p class="app-eyebrow">${units.length ? `${units.length > 1 ? L("Units", "Unidades") : L("Unit", "Unidad")} ${units.join(", ")} · ` : ""}${h(two(CAT.types[a ? a.type : "lab"]))}</p>
+      <p class="app-eyebrow">${units.length ? `${units.length > 1 ? L("Modules", "Módulos") : L("Module", "Módulo")} ${units.join(", ")} · ` : ""}${h(two(CAT.types[a ? a.type : "lab"]))}</p>
       <h1 class="sl2-h1">${h(two(LAB_NAMES[id]))}</h1></div>
       <div id="app-slot-lab" class="app-slot"></div>
       <p class="sl2-back sl2-noprint" data-notr><a href="#/labs">← ${L("Back to Learning Labs", "Volver a los laboratorios")}</a></p></div>`;
@@ -127,9 +140,9 @@
   // Each area points at the page's existing section(s) or an existing studio; nothing is copied.
   const AREAS = [
     { id: "textbook", host: ["resources"], icon: "▤", k: ["Read", "Leer"], t: ["Textbook and readings", "Libro de texto y lecturas"], d: ["Exploring Public Speaking, chapter by chapter, plus slide decks and research tools.", "Exploring Public Speaking por capítulos, presentaciones y herramientas de investigación."] },
-    { id: "videos", host: ["videos"], icon: "▷", k: ["Watch", "Ver"], t: ["Model speeches and videos", "Discursos modelo y videos"], d: ["Student example speeches and instructional videos for every unit.", "Discursos de ejemplo de estudiantes y videos para cada unidad."] },
+    { id: "videos", host: ["videos"], icon: "▷", k: ["Watch", "Ver"], t: ["Model speeches and videos", "Discursos modelo y videos"], d: ["Student example speeches and instructional videos for every module.", "Discursos de ejemplo de estudiantes y videos para cada módulo."] },
     { id: "speeches", host: ["speeches"], icon: "❝", k: ["Analyze", "Analizar"], t: ["Voices of Change", "Voces del cambio"], d: ["Speeches that changed history, with analysis questions.", "Discursos que cambiaron la historia, con preguntas de análisis."] },
-    { id: "assignments", go: () => `#/unit/${X.currentUnitId() || 1}/guide`, icon: "✎", k: ["Prepare", "Preparar"], t: ["Speech assignment guides", "Guías de los discursos"], d: ["Requirements for each speech in the unit guide.", "Los requisitos de cada discurso en la guía de la unidad."] },
+    { id: "assignments", go: () => `#/unit/${X.currentUnitId() || 1}/guide`, icon: "✎", k: ["Prepare", "Preparar"], t: ["Speech assignment guides", "Guías de los discursos"], d: ["Requirements for each speech in the module guide.", "Los requisitos de cada discurso en la guía del módulo."] },
     { id: "rubrics", host: ["rubrics"], icon: "✓", k: ["Prepare", "Preparar"], t: ["Rubrics", "Rúbricas"], d: ["The performance criteria for every speech.", "Los criterios de evaluación de cada discurso."] },
     { id: "research", host: ["references"], icon: "⌕", k: ["Investigate", "Investigar"], t: ["Research and citation", "Investigación y citas"], d: ["How to cite the textbook, course references, and the Research & Academic Integrity Studio.", "Cómo citar el libro, las referencias del curso y el Estudio de investigación e integridad académica."], links: [["#/research", ["Research & Academic Integrity Studio", "Estudio de investigación e integridad académica"]]] },
     { id: "policy", icon: "✦", k: ["Integrity", "Integridad"], t: ["Academic integrity and AI policy", "Integridad académica y política de IA"], d: ["The four AI permission levels, the class default, and why your own thinking matters.", "Los cuatro niveles de permiso de IA, el nivel de la clase y por qué importa tu propio pensamiento."], links: [["#/ai", ["AI Coaching Studio", "Estudio de coaching con IA"]], ["#/research/integrity", ["Plagiarism Investigator", "Investigador de plagio"]]] },
@@ -166,7 +179,7 @@
   function viewArea(r) {
     const a = AREAS.find(x => x.id === r.args[0]);
     if (!a) return `<div class="wrap sl2 app-view" id="sl2-main" data-notr><h1 class="sl2-h1">${L("Resource not found", "Recurso no encontrado")}</h1><p><a class="btn" href="#/resources">← ${L("Resources", "Recursos")}</a></p></div>`;
-    const chapters = a.id === "textbook" && typeof CH !== "undefined" ? `<section class="sl2-card"><h2 class="sl2-h3">${L("Chapters", "Capítulos")}</h2><ol class="app-chapters">${Object.entries(CH).map(([n, c]) => `<li value="${n}"><a href="${h(BOOK + c[0])}" target="_blank" rel="noopener">${h(trText(c[1]))}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`).join("")}</ol></section>` : "";
+    const chapters = a.id === "textbook" && typeof CH !== "undefined" ? `<section class="sl2-card"><h2 class="sl2-h3">${L("Chapters", "Capítulos")}</h2><p class="sl2-small">${typeof level !== "undefined" && level === "col" ? L("College edition: Exploring Public Speaking, OpenALG Manifold, Version 4.2.", "Edición universitaria: Exploring Public Speaking, OpenALG Manifold, versión 4.2.") : L("High school edition: Exploring Public Speaking 4e, LibreTexts.", "Edición de preparatoria: Exploring Public Speaking 4e, LibreTexts.")} CC BY-NC-SA 4.0.</p><ol class="app-chapters">${Object.keys(CH).map(n => [n, typeof bookChapter === "function" ? bookChapter(n) : { url: BOOK + CH[n][0], title: CH[n][1] }]).map(([n, c]) => `<li value="${n}"><a href="${h(c.url)}" target="_blank" rel="noopener">${h(trText(c.title))}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`).join("")}</ol></section>` : "";
     return `<div class="wrap sl2 app-view app-reshost" id="sl2-main"><div data-notr>
       <nav class="sl2-back app-crumbs" aria-label="${L("Breadcrumb", "Ruta")}"><a href="#/resources">← ${L("Resources", "Recursos")}</a> <span aria-hidden="true">·</span> <a href="#/today">${L("Today’s Lesson", "Lección de hoy")}</a></nav>
       <p class="app-eyebrow">${h(two(a.k))}</p><h1 class="sl2-h1">${h(two(a.t))}</h1>

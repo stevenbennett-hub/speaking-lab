@@ -1,0 +1,188 @@
+{
+  "$comment": "Textbook registry (refinement A, L3.1). One shared curriculum; whole-chapter links by pathway: high school uses LibreTexts 4e, college uses OpenALG Manifold 4.2 (approved Nov 25, 2026). Chapter links come from ChatGPT's crosswalk (docs/learn/crosswalk/, verified Nov 25, 2026). Manifold links open the chapter; Manifold section anchors are not verified. Reading assignments are never stored here: they come only from pacing.json ('Read Ch. N').",
+  "schema": 1,
+  "editions": [
+    {
+      "id": "libretexts-4e",
+      "pathways": [
+        "hs"
+      ],
+      "title": {
+        "en": "Exploring Public Speaking 4e (LibreTexts)",
+        "es": "Exploring Public Speaking 4e (LibreTexts)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)",
+      "host": "socialsci.libretexts.org",
+      "attribution": "Kris Barton and Barbara G. Tucker, via GALILEO Open Learning Materials",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    {
+      "id": "manifold-4.2",
+      "pathways": [
+        "col"
+      ],
+      "title": {
+        "en": "Exploring Public Speaking, Edition 4.2 (OpenALG Manifold)",
+        "es": "Exploring Public Speaking, edición 4.2 (OpenALG Manifold)"
+      },
+      "url": "https://alg.manifoldapp.org/projects/exploring-public-speaking",
+      "host": "alg.manifoldapp.org",
+      "attribution": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    }
+  ],
+  "chapters": {
+    "1": {
+      "libretexts-4e": {
+        "title": "The Basics of Public Speaking",
+        "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/01:_The_Basics_of_Public_Speaking"
+      },
+      "manifold-4.2": {
+        "title": "The Basics of Public Speaking",
+        "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/68cc432b-1be1-4172-8dd0-0e1c8a03acb8"
+      }
+    },
+    "2": {
+      "libretexts-4e": {
+        "title": "Audience Analysis and Listening",
+        "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/02:_Audience_Analysis_and_Listening"
+      },
+      "manifold-4.2": {
+        "title": "Audience Analysis and Listening",
+        "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/927fb18f-265e-4677-8ea5-794bd68f3338"
+      }
+    },
+    "3": {
+      "libretexts-4e": {
+        "title": "Ethics in Public Speaking",
+        "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/03:_Ethics_in_Public_Speaking"
+      },
+      "manifold-4.2": {
+        "title": "Ethics in Public Speaking",
+        "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/1cfb2bec-33d3-4d42-938d-68464225f7e3"
+      }
+    },
+    "4": {
+      "libretexts-4e": {
+        "title": "Developing Topics for Your Speech",
+        "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/04:_Developing_Topics_for_Your_Speech"
+      },
+      "manifold-4.2": {
+        "title": "Developing Topics for Your Speech",
+        "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/040c1b65-4125-4246-8186-769bf4678a3c"
+      }
+    },
+    "5": {
+      "libretexts-4e": {
+        "title": "Researching Your Speech Topic",
+        "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/05:_Researching_Your_Speech_Topic"
+      },
+      "manifold-4.2": {
+        "title": "Researching Your Speeches",
+        "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/54c3fe7f-4867-494a-8c2f-61747d101c7d"
+      }
+    },
+    "6": {
+      "libretexts-4e": {
+        "title": "Organizing and Outlining Your Speech",
+        "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/06:_Organizing_and_Outlining_Your_Speech"
+      },
+      "manifold-4.2": {
+        "title": "Organizing and Outlining Your Speech",
+        "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/676312be-93fa-4b49-b7d1-08280319fc26"
+      }
+    },
+    "7": {
+      "libretexts-4e": {
+        "title": "Incorporating Evidence into Your Speech",
+        "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/07:_Incorporating_Evidence_into_Your_Speech"
+      },
+      "manifold-4.2": {
+        "title": "Supporting Your Speech Ideas",
+        "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/13ca710d-a99b-458e-befa-e9fc52bb2d20"
+      }
+    },
+    "8": {
+      "libretexts-4e": {
+        "title": "Introductions and Conclusions and Transitions",
+        "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/08:_Introductions_and_Conclusions_and_Transitions"
+      },
+      "manifold-4.2": {
+        "title": "Introductions and Conclusions",
+        "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/35f1f5a8-c9bc-4ee5-b5a3-1b08d361f50f"
+      }
+    },
+    "9": {
+      "libretexts-4e": {
+        "title": "Presentation Aids in Speaking",
+        "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/09:_Presentation_Aids_in_Speaking"
+      },
+      "manifold-4.2": {
+        "title": "Presentation Aids in Speaking",
+        "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f797f761-6fe2-459c-9954-4446c5d47ad7"
+      }
+    },
+    "10": {
+      "libretexts-4e": {
+        "title": "Language",
+        "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/10:_Language"
+      },
+      "manifold-4.2": {
+        "title": "Language",
+        "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/d4f15931-4da1-4a61-82ad-ecbd4ce97b21"
+      }
+    },
+    "11": {
+      "libretexts-4e": {
+        "title": "Delivery",
+        "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery"
+      },
+      "manifold-4.2": {
+        "title": "Delivery",
+        "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab"
+      }
+    },
+    "12": {
+      "libretexts-4e": {
+        "title": "Informative Speaking",
+        "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/12:_Informative_Speaking"
+      },
+      "manifold-4.2": {
+        "title": "Informative Speaking",
+        "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f7799e5d-8193-4fd2-b1f5-76344844d646"
+      }
+    },
+    "13": {
+      "libretexts-4e": {
+        "title": "Persuasive Speaking",
+        "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/13:_Persuasive_Speaking"
+      },
+      "manifold-4.2": {
+        "title": "Persuasive Speaking",
+        "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/6a02c010-0f1e-409f-8045-4202248041a4"
+      }
+    },
+    "14": {
+      "libretexts-4e": {
+        "title": "Logical Reasoning",
+        "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/14:_Logical_Reasoning"
+      },
+      "manifold-4.2": {
+        "title": "Logical Reasoning",
+        "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/eeac0a9a-bf33-4c56-8da7-6b2230af5c8e"
+      }
+    },
+    "15": {
+      "libretexts-4e": {
+        "title": "Special Occasion Speaking",
+        "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/15:_Special_Occasion_Speaking"
+      },
+      "manifold-4.2": {
+        "title": "Special Occasion Speaking",
+        "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/33e60bc4-09f0-4419-8e99-9c76b1bc959b"
+      }
+    }
+  }
+}

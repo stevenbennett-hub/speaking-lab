@@ -1,0 +1,559 @@
+{
+  "schema": 1,
+  "id": "u2-supporting-evidence",
+  "version": "0.1.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C3 original bilingual draft, with localized instructional diagrams and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.6 artwork package (instructor-requested)",
+      "note": "C10.6 cinematic opening photograph on c01 (fictional people and settings; any printed or on-screen text is illustrative only), with bilingual alt text and caption. No lesson text, objective, check, journal or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Supporting Main Points with Evidence",
+    "es": "Respaldo de puntos principales con evidencia"
+  },
+  "summary": {
+    "en": "A main point tells listeners an idea; supporting material helps them understand or evaluate it.",
+    "es": "Un punto principal comunica una idea; el material de apoyo ayuda al público a comprenderla o evaluarla."
+  },
+  "essentialQuestion": {
+    "en": "What makes evidence useful to a listener?",
+    "es": "¿Qué hace útil la evidencia para el público?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 11
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 2,
+    "module": "research",
+    "topic": "supporting-evidence",
+    "textbook": [
+      {
+        "chapter": 7
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can support each main point with facts, examples or testimony.",
+      "es": "Puedo apoyar cada punto principal con datos, ejemplos o testimonios."
+    },
+    "lang": {
+      "en": "I can name the type of evidence I am using.",
+      "es": "Puedo nombrar el tipo de evidencia que uso."
+    },
+    "college": {
+      "en": "I can evaluate the relevance, sufficiency and limits of supporting evidence.",
+      "es": "Puedo evaluar la pertinencia, suficiencia y límites de la evidencia."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "evidence",
+      "term": {
+        "en": "evidence",
+        "es": "evidencia"
+      },
+      "pronounce": {
+        "en": "EV-ih-dens"
+      },
+      "cognate": true,
+      "def": {
+        "en": "Information that supports or helps test a claim.",
+        "es": "Información que respalda o ayuda a comprobar una afirmación."
+      }
+    },
+    {
+      "id": "example",
+      "term": {
+        "en": "example",
+        "es": "ejemplo"
+      },
+      "pronounce": {
+        "en": "ig-ZAM-pul"
+      },
+      "def": {
+        "en": "A specific instance that illustrates an idea.",
+        "es": "Un caso concreto que ilustra una idea."
+      }
+    },
+    {
+      "id": "testimony",
+      "term": {
+        "en": "testimony",
+        "es": "testimonio"
+      },
+      "pronounce": {
+        "en": "TES-tuh-moh-nee"
+      },
+      "cognate": true,
+      "def": {
+        "en": "A statement from a person with relevant knowledge or experience.",
+        "es": "Una declaración de alguien con conocimiento o experiencia pertinente."
+      }
+    },
+    {
+      "id": "statistic",
+      "term": {
+        "en": "statistic",
+        "es": "estadística"
+      },
+      "pronounce": {
+        "en": "stuh-TIS-tik"
+      },
+      "cognate": true,
+      "def": {
+        "en": "Numerical information that describes a measured quantity or pattern.",
+        "es": "Información numérica que describe una cantidad o patrón medido."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original examples and diagrams; aligned with existing pacing. No legacy text or imagery reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 7: Incorporating Evidence into Your Speech",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/07:_Incorporating_Evidence_into_Your_Speech",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 7: Supporting Your Speech Ideas",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/13ca710d-a99b-458e-befa-e9fc52bb2d20",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 7,
+      "title": {
+        "en": "Incorporating Evidence into Your Speech",
+        "es": "Incorporating Evidence into Your Speech (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/07:_Incorporating_Evidence_into_Your_Speech",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 7,
+      "title": {
+        "en": "Supporting Your Speech Ideas",
+        "es": "Supporting Your Speech Ideas (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/13ca710d-a99b-458e-befa-e9fc52bb2d20",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Supporting Main Points with Evidence",
+        "es": "Respaldo de puntos principales con evidencia"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A main point tells listeners an idea; supporting material helps them understand or evaluate it. Choose evidence that is relevant, credible and sufficient for the specific claim. Then explain its meaning in your own words. Simply placing a fact beside a claim does not show how they connect."
+        ],
+        "es": [
+          "Un punto principal comunica una idea; el material de apoyo ayuda al público a comprenderla o evaluarla. Elige evidencia pertinente, confiable y suficiente para la afirmación concreta. Luego explica su significado con tus propias palabras. Colocar un dato junto a una afirmación no muestra cómo se conectan."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u2-supporting-evidence/u2-supporting-evidence-c01-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student reviews highlighted research pages and points to one useful detail while notes sit nearby.",
+          "es": "Una estudiante revisa páginas de investigación subrayadas y señala un detalle útil mientras tiene sus notas cerca."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration of selecting a strong piece of supporting evidence from research notes.",
+          "es": "Ilustración de la selección de una evidencia de apoyo sólida a partir de notas de investigación."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "evidence",
+        "example",
+        "testimony",
+        "statistic"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "This evidence supports ___ because ___."
+          ],
+          "es": [
+            "Esta evidencia respalda ___ porque ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Choose the right support",
+        "es": "Elige el respaldo adecuado"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Facts establish verifiable details; examples make an idea concrete; testimony offers a relevant perspective; statistics describe measured patterns. Definitions and descriptions can also clarify a topic. A single example can illustrate a claim but may not establish that the claim holds for an entire population."
+        ],
+        "es": [
+          "Los datos establecen detalles verificables; los ejemplos concretan una idea; los testimonios ofrecen una perspectiva pertinente; las estadísticas describen patrones medidos. Las definiciones y descripciones también aclaran un tema. Un ejemplo puede ilustrar una afirmación sin demostrar que se cumple en toda una población."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-supporting-evidence/concept-1.en.svg",
+          "es": "media/learn/u2-supporting-evidence/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Match support to the claim: Fact — What can be verified?; Example — What illustrates it?; Testimony — Whose experience is relevant?; Statistic — What was measured?.",
+          "es": "Relaciona el respaldo con la afirmación: Dato — ¿Qué se puede verificar?; Ejemplo — ¿Qué lo ilustra?; Testimonio — ¿Qué experiencia es pertinente?; Estadística — ¿Qué se midió?."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Explain the connection",
+        "es": "Explica la conexión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "In a fictional community project speech, a report might describe the expansion of a reading program. Cite the report, identify the detail, and explain how it supports your main point about access. Do not claim that the program improved outcomes unless your evidence supports that stronger claim."
+        ],
+        "es": [
+          "En un discurso ficticio sobre un proyecto comunitario, un informe podría describir la expansión de un programa de lectura. Cita el informe, identifica el detalle y explica cómo respalda el punto sobre acceso. No afirmes que mejoró los resultados si la evidencia no respalda esa afirmación más fuerte."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-supporting-evidence/concept-2.en.svg",
+          "es": "media/learn/u2-supporting-evidence/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Point + evidence + explanation: Main point — Access expanded.; Evidence — Verified report of expansion; Explanation — Show how it supports access..",
+          "es": "Punto + evidencia + explicación: Punto principal — Se amplió el acceso.; Evidencia — Informe verificado de expansión; Explicación — Muestra cómo respalda el acceso.."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Careful claim",
+            "es": "Afirmación cuidadosa"
+          },
+          "text": {
+            "en": "A verified enrollment record can support a claim about how many people participated.",
+            "es": "Un registro de inscripción verificado puede respaldar una afirmación sobre cuántas personas participaron."
+          },
+          "why": {
+            "en": "It matches the claim to what the source measures.",
+            "es": "Relaciona la afirmación con lo que mide la fuente."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Overclaim",
+            "es": "Exageración"
+          },
+          "text": {
+            "en": "One participant liked the program, so everyone benefited.",
+            "es": "A un participante le gustó el programa, así que todos se beneficiaron."
+          },
+          "why": {
+            "en": "One testimony does not establish a universal outcome.",
+            "es": "Un testimonio no establece un resultado universal."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Your source describes one person’s experience. Which use is most defensible?",
+          "es": "Tu fuente describe la experiencia de una persona. ¿Qué uso es más defendible?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Prove that all people had the same experience.",
+              "es": "Demostrar que todas las personas tuvieron la misma experiencia."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "One case cannot establish that conclusion.",
+              "es": "Un caso no permite establecer esa conclusión."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Present it as an attributed example and explain its limits.",
+              "es": "Presentarla como ejemplo atribuido y explicar sus límites."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Correct: it can illustrate without overgeneralizing.",
+              "es": "Correcto: puede ilustrar sin generalizar en exceso."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Report it as a statistic for the whole population.",
+              "es": "Presentarla como estadística de toda la población."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A single account is not a population statistic.",
+              "es": "Un relato individual no es una estadística poblacional."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Match evidence to the point. Cite the source and explain the connection.",
+          "es": "Relaciona la evidencia con el punto. Cita la fuente y explica la conexión."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Choose one main point from your outline. Name a credible fact, example or testimony you could use. Explain aloud exactly how it supports that point and what it cannot establish.",
+        "es": "Elige un punto principal de tu esquema. Nombra un dato, ejemplo o testimonio confiable que puedas usar. Explica en voz alta cómo respalda el punto y qué no permite establecer."
+      },
+      "frames": {
+        "en": [
+          "This evidence supports ___ because ___."
+        ],
+        "es": [
+          "Esta evidencia respalda ___ porque ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas. Ask for clarification if needed."
+        ],
+        "es": [
+          "Usa tus propias ideas. Pide aclaraciones si las necesitas."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Evaluate whether your support is sufficient, relevant and representative. Ask how the source gathered its information and what comparison or context is missing. When a numerical claim appears, check the denominator and time period. Avoid treating correlation or sequence as proof of causation."
+        ],
+        "es": [
+          "Evalúa si el respaldo es suficiente, pertinente y representativo. Pregunta cómo obtuvo la fuente su información y qué comparación o contexto falta. Ante una afirmación numérica, revisa el denominador y el período. Evita tratar la correlación o la secuencia como prueba de causalidad."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "lab",
+      "heading": {
+        "en": "Apply your learning",
+        "es": "Aplica lo aprendido"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "links": [
+        {
+          "lab": "obuild",
+          "why": {
+            "en": "Apply these ideas using the existing course activity.",
+            "es": "Aplica estas ideas usando la actividad existente del curso."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Match evidence to the point.",
+          "Cite the source and explain the connection.",
+          "Do not claim more than the evidence supports."
+        ],
+        "es": [
+          "Relaciona la evidencia con el punto.",
+          "Cita la fuente y explica la conexión.",
+          "No afirmes más de lo que respalda la evidencia."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,547 @@
+{
+  "schema": 1,
+  "id": "u2-gale-search-strategies",
+  "version": "0.1.3",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C3 original bilingual draft, with localized instructional diagrams and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+      "note": "English \"professor\" → \"teacher\" (issue I-31); Spanish \"profesor\" unchanged. No other change."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.6 artwork package (instructor-requested)",
+      "note": "C10.6 cinematic opening photograph on c01 (fictional people and settings; any printed or on-screen text is illustrative only), with bilingual alt text and caption. No lesson text, objective, check, journal or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Finding Sources in Gale",
+    "es": "Búsqueda de fuentes en Gale"
+  },
+  "summary": {
+    "en": "A search engine and a research database help you find information, but neither guarantees that every result answers your question.",
+    "es": "Un buscador y una base de datos de investigación ayudan a encontrar información, pero ninguno garantiza que cada resultado responda a tu pregunta."
+  },
+  "essentialQuestion": {
+    "en": "How can a question turn into a useful database search?",
+    "es": "¿Cómo convertir una pregunta en una búsqueda útil en una base de datos?"
+  },
+  "minutes": {
+    "hs": 7,
+    "col": 9
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 2,
+    "module": "research",
+    "topic": "gale-search-strategies",
+    "textbook": [
+      {
+        "chapter": 5
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can log in to Gale and find at least one credible source about my person.",
+      "es": "Puedo entrar a Gale y encontrar al menos una fuente confiable sobre mi persona."
+    },
+    "lang": {
+      "en": "I can read a source's title and summary to decide whether it answers my question.",
+      "es": "Puedo leer el título y el resumen de una fuente para decidir si responde mi pregunta."
+    },
+    "college": {
+      "en": "I can compare search strategies for background and scholarly information.",
+      "es": "Puedo comparar estrategias de búsqueda de contexto e información académica."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "database",
+      "term": {
+        "en": "database",
+        "es": "base de datos"
+      },
+      "pronounce": {
+        "en": "DAY-tuh-bays"
+      },
+      "def": {
+        "en": "An organized collection of searchable information.",
+        "es": "Una colección organizada de información que se puede buscar."
+      }
+    },
+    {
+      "id": "keyword",
+      "term": {
+        "en": "keyword",
+        "es": "palabra clave"
+      },
+      "pronounce": {
+        "en": "KEE-wurd"
+      },
+      "def": {
+        "en": "A word or phrase used to retrieve relevant information.",
+        "es": "Una palabra o frase usada para encontrar información pertinente."
+      }
+    },
+    {
+      "id": "relevance",
+      "term": {
+        "en": "relevance",
+        "es": "pertinencia"
+      },
+      "pronounce": {
+        "en": "REL-uh-vuns"
+      },
+      "def": {
+        "en": "How directly a source addresses the question.",
+        "es": "Grado en que una fuente responde directamente a la pregunta."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original examples and diagrams; aligned with existing pacing. No legacy text or imagery reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 5: Researching Your Speech Topic",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/05:_Researching_Your_Speech_Topic",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 5: Researching Your Speeches",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/54c3fe7f-4867-494a-8c2f-61747d101c7d",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 5,
+      "title": {
+        "en": "Researching Your Speech Topic",
+        "es": "Researching Your Speech Topic (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/05:_Researching_Your_Speech_Topic",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 5,
+      "title": {
+        "en": "Researching Your Speeches",
+        "es": "Researching Your Speeches (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/54c3fe7f-4867-494a-8c2f-61747d101c7d",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Finding Sources in Gale",
+        "es": "Búsqueda de fuentes en Gale"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A search engine and a research database help you find information, but neither guarantees that every result answers your question. Today use the school’s authorized Gale access, enter your selected person’s name, then refine the search with a contribution, event or issue."
+        ],
+        "es": [
+          "Un buscador y una base de datos de investigación ayudan a encontrar información, pero ninguno garantiza que cada resultado responda a tu pregunta. Hoy usa el acceso autorizado de la escuela a Gale, escribe el nombre de la persona elegida y delimita la búsqueda con una contribución, un acontecimiento o un tema."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u2-gale-search-strategies/u2-database-research-c01-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student studies a library database search screen, takes notes in a notebook, and keeps printed articles nearby.",
+          "es": "Una estudiante consulta una pantalla de búsqueda de una base de datos, toma notas en un cuaderno y tiene artículos impresos cerca."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration of searching a research database and recording useful results.",
+          "es": "Ilustración de una búsqueda en una base de datos y del registro de resultados útiles."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "database",
+        "keyword",
+        "relevance"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "I will search for ___ because ___."
+          ],
+          "es": [
+            "Buscaré ___ porque ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Build a search",
+        "es": "Construye una búsqueda"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Start with the person’s full name. Add a focused term related to your question. Quotation marks around a name can help when the search interface supports exact phrases. If results are too narrow, remove a term or try a synonym. Ask your teacher if the school access page is unavailable."
+        ],
+        "es": [
+          "Empieza con el nombre completo de la persona. Añade un término concreto relacionado con tu pregunta. Las comillas alrededor del nombre pueden ayudar si la interfaz permite frases exactas. Si hay pocos resultados, quita un término o prueba un sinónimo. Pide ayuda al profesor si no está disponible el acceso escolar."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-gale-search-strategies/concept-1.en.svg",
+          "es": "media/learn/u2-gale-search-strategies/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Search strategy: Question — How did they contribute?; Keywords — Name + contribution; Refine — Try synonyms or fewer terms..",
+          "es": "Estrategia de búsqueda: Pregunta — ¿Cómo contribuyó?; Palabras clave — Nombre + contribución; Ajusta — Prueba sinónimos o menos términos.."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Read the result before opening",
+        "es": "Lee el resultado antes de abrirlo"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Look at the title, source type, author or publisher, date and summary when available. A title that contains the name might discuss something unrelated. Open promising results, read enough to confirm relevance, and apply the credible-source checks you learned earlier."
+        ],
+        "es": [
+          "Observa el título, el tipo de fuente, el autor o editor, la fecha y el resumen si están disponibles. Un título que contiene el nombre puede tratar otro asunto. Abre los resultados prometedores, lee lo suficiente para confirmar su pertinencia y aplica las comprobaciones de fuentes confiables que ya aprendiste."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-gale-search-strategies/concept-2.en.svg",
+          "es": "media/learn/u2-gale-search-strategies/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Read before selecting: Promising result — Title and summary address the question.; Weak fit — Name appears; topic is unrelated.. Illustrative search-result cards, not the live Gale interface.",
+          "es": "Lee antes de elegir: Resultado prometedor — El título y el resumen responden a la pregunta.; Poca pertinencia — Aparece el nombre; el tema no se relaciona.. Tarjetas ilustrativas de resultados, no la interfaz real de Gale."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Search revision",
+            "es": "Ajuste de búsqueda"
+          },
+          "text": {
+            "en": "Full name + education; then try schooling or literacy if needed.",
+            "es": "Nombre completo + educación; luego prueba escolarización o alfabetización si hace falta."
+          },
+          "why": {
+            "en": "Synonyms can reveal relevant sources.",
+            "es": "Los sinónimos pueden revelar fuentes pertinentes."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Unfocused search",
+            "es": "Búsqueda sin enfoque"
+          },
+          "text": {
+            "en": "Enter only “history” and select the first result.",
+            "es": "Escribe solo «historia» y elige el primer resultado."
+          },
+          "why": {
+            "en": "The query gives too little direction.",
+            "es": "La búsqueda ofrece muy poca orientación."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "A result names your person but its summary discusses a different subject. What next?",
+          "es": "Un resultado nombra a tu persona, pero su resumen trata otro tema. ¿Qué haces?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Use it because the name appears.",
+              "es": "Úsalo porque aparece el nombre."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A matching name alone does not establish relevance.",
+              "es": "La coincidencia del nombre no establece pertinencia."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Discard every source from that database.",
+              "es": "Descarta todas las fuentes de esa base de datos."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "One weak result does not invalidate the database.",
+              "es": "Un resultado débil no invalida la base de datos."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Refine the search and check a more relevant result.",
+              "es": "Ajusta la búsqueda y revisa un resultado más pertinente."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Correct: evaluate how the result answers your question.",
+              "es": "Correcto: evalúa cómo responde el resultado a tu pregunta."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Search with a focused question. Read titles and summaries.",
+          "es": "Busca con una pregunta delimitada. Lee títulos y resúmenes."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "On your district computer, list two search terms for your selected person. Explain to a partner how each relates to your research question before starting the assigned Gale search.",
+        "es": "En tu computadora del distrito, anota dos términos de búsqueda para la persona elegida. Explica a tu pareja de trabajo cómo se relaciona cada término con tu pregunta antes de iniciar la búsqueda asignada en Gale."
+      },
+      "frames": {
+        "en": [
+          "I will search for ___ because ___."
+        ],
+        "es": [
+          "Buscaré ___ porque ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas. Ask for clarification if needed."
+        ],
+        "es": [
+          "Usa tus propias ideas. Pide aclaraciones si las necesitas."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Compare two search terms that describe the same concept. Which retrieves scholarship and which retrieves broader background? Search terms can shape the evidence you encounter, so record what you tried and revise when a perspective is missing."
+        ],
+        "es": [
+          "Compara dos términos que describen el mismo concepto. ¿Cuál recupera investigación académica y cuál información de contexto? Los términos pueden influir en la evidencia que encuentras; registra qué probaste y ajusta la búsqueda si falta una perspectiva."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "lab",
+      "heading": {
+        "en": "Apply your learning",
+        "es": "Aplica lo aprendido"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "links": [
+        {
+          "lab": "rlab",
+          "why": {
+            "en": "Apply these ideas using the existing course activity.",
+            "es": "Aplica estas ideas usando la actividad existente del curso."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Search with a focused question.",
+          "Read titles and summaries.",
+          "Evaluate before using."
+        ],
+        "es": [
+          "Busca con una pregunta delimitada.",
+          "Lee títulos y resúmenes.",
+          "Evalúa antes de usar."
+        ]
+      }
+    }
+  ]
+}

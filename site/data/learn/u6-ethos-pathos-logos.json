@@ -1,0 +1,581 @@
+{
+  "schema": 1,
+  "id": "u6-ethos-pathos-logos",
+  "version": "0.3.0",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "Original bilingual C1 draft based on C0 manuscript and current curriculum map."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C1.1: textbook alignment, clearer examples and summaries, bilingual scaffolds and highlighted concepts. Draft review only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "L3.1 optional readings, vocabulary cues, speaking practice and aligned examples; draft review."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Ethos, Pathos and Logos",
+    "es": "Ethos, pathos y logos"
+  },
+  "summary": {
+    "en": "Discover how credibility, emotion and reasoning shape persuasive messages.",
+    "es": "Descubre cómo la credibilidad, la emoción y el razonamiento dan forma a los mensajes persuasivos."
+  },
+  "minutes": {
+    "hs": 12,
+    "col": 15
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 6,
+    "module": "persuasive",
+    "topic": "ethos-pathos-logos",
+    "textbook": [
+      {
+        "chapter": 13,
+        "section": "13.4"
+      }
+    ],
+    "related": [
+      "u6-understanding-persuasion",
+      "u2-credible-sources"
+    ],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can identify and evaluate the three persuasive appeals.",
+      "es": "Puedo identificar y evaluar los tres recursos persuasivos."
+    },
+    "lang": {
+      "en": "I can explain an appeal using “The ad uses ___ when it ___.”",
+      "es": "Puedo explicar un recurso con «El anuncio usa ___ cuando ___». "
+    },
+    "college": {
+      "en": "I can evaluate the interaction of appeals in an argument.",
+      "es": "Puedo evaluar la interacción de los recursos en un argumento."
+    }
+  },
+  "essentialQuestion": {
+    "en": "How do messages earn trust, connect with feelings and use reasoning?",
+    "es": "¿Cómo generan confianza los mensajes, conectan con emociones y usan el razonamiento?"
+  },
+  "vocabulary": [
+    {
+      "id": "ethos",
+      "term": {
+        "en": "ethos",
+        "es": "ethos"
+      },
+      "def": {
+        "en": "An appeal through perceived credibility or character.",
+        "es": "Un recurso basado en la credibilidad o el carácter percibido."
+      },
+      "pronounce": {
+        "en": "EE-thahs"
+      }
+    },
+    {
+      "id": "pathos",
+      "term": {
+        "en": "pathos",
+        "es": "pathos"
+      },
+      "def": {
+        "en": "An appeal to emotions or values.",
+        "es": "Un recurso dirigido a emociones o valores."
+      },
+      "pronounce": {
+        "en": "PAY-thahs"
+      }
+    },
+    {
+      "id": "logos",
+      "term": {
+        "en": "logos",
+        "es": "logos"
+      },
+      "def": {
+        "en": "An appeal through reasoning and evidence.",
+        "es": "Un recurso basado en el razonamiento y la evidencia."
+      },
+      "pronounce": {
+        "en": "LOH-gahs"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts), 13.4 — Traditional Views of Persuasion",
+      "author": "Kris Barton and Barbara G. Tucker (textbook contributors)",
+      "publisher": "LibreTexts",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/13:_Persuasive_Speaking/13.04:_Traditional_Views_of_Persuasion",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Original instructional synthesis aligned with the identified section; see C1.1 crosswalk. No textbook wording or images reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "original",
+      "title": "Original instructional writing for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Fictional examples; C0 legacy topic inventory used for planning only, not adapted expression."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Version 4.2 (OpenALG Manifold), Chapter 13",
+      "author": "Barbara G. Tucker and Matthew LeHew (editors)",
+      "publisher": "Affordable Learning Georgia / Dalton State College",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/854ab4c2-e2c0-4c50-8a85-ef9d3d4bcab8",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter reading page includes section 13.4. Original synthesis; no copied wording or images."
+    }
+  ],
+  "cards": [
+    {
+      "type": "intro",
+      "heading": {
+        "en": "Three ways to persuade",
+        "es": "Tres formas de persuadir"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Speakers often combine credibility, emotion and reasoning. These three appeals are commonly called ethos, pathos and logos. They are not three separate boxes that every sentence must fit into. A single message may use more than one appeal, and an appeal is not automatically effective or ethical simply because it has a name."
+        ],
+        "es": [
+          "Los oradores suelen combinar credibilidad, emoción y razonamiento. Estos tres recursos se conocen como ethos, pathos y logos. No son tres categorías separadas en las que deba encajar cada oración. Un mensaje puede usar más de un recurso, y ninguno es automáticamente eficaz o ético por tener un nombre."
+        ]
+      },
+      "id": "c01",
+      "image": {
+        "src": {
+          "en": "media/learn/u6-ethos-pathos-logos/appeals-triangle.en.svg",
+          "es": "media/learn/u6-ethos-pathos-logos/appeals-triangle.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Three connected appeals: credibility, emotion, reasoning.",
+          "es": "Tres recursos conectados: credibilidad, emoción, razonamiento."
+        },
+        "credit": "Original diagram for The Speaking Lab (Claude), draft for review",
+        "license": "original"
+      }
+    },
+    {
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words to know",
+        "es": "Palabras clave"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "terms": [
+        "ethos",
+        "pathos",
+        "logos"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "The ad uses ___ when it ___."
+          ],
+          "es": [
+            "El anuncio usa ___ cuando ___."
+          ]
+        }
+      },
+      "id": "c02"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Ethos: credibility",
+        "es": "Ethos: credibilidad"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "**Ethos concerns why an audience might trust a speaker or source.** Relevant experience, accurate citations, honesty and fair treatment of opposing views can help build credibility. Imagine a student who has worked in the school garden explaining its needs. That experience may help establish trust, but it does not prove every claim the student makes."
+        ],
+        "es": [
+          "**El ethos se refiere a por qué el público podría confiar en un orador o una fuente.** La experiencia pertinente, las citas correctas, la honestidad y el trato justo de opiniones contrarias pueden fortalecer la credibilidad. Imagina a un estudiante que ha trabajado en el huerto escolar y explica sus necesidades. Esa experiencia puede generar confianza, pero no demuestra todas sus afirmaciones."
+        ]
+      },
+      "id": "c03",
+      "mll": {
+        "frames": {
+          "en": [
+            "This is ethos because the speaker ___."
+          ],
+          "es": [
+            "Esto es ethos porque el orador ___."
+          ]
+        }
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ]
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Pathos: emotion",
+        "es": "Pathos: emoción"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "**Pathos connects a message to feelings, concerns or values.** A speaker might describe the excitement of seeing students harvest food they grew themselves. Emotion can help listeners understand why an issue matters. It becomes misleading when a speaker relies on fear or guilt to distract from weak evidence or pressures listeners instead of respecting their choices."
+        ],
+        "es": [
+          "**El pathos conecta un mensaje con emociones, preocupaciones o valores.** Un orador podría describir la alegría de ver a los estudiantes cosechar alimentos que cultivaron. La emoción puede ayudar al público a entender por qué importa un tema. Se vuelve engañosa cuando el orador recurre al miedo o la culpa para ocultar pruebas débiles o presiona al público en lugar de respetar sus decisiones."
+        ]
+      },
+      "id": "c04"
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Logos: reasoning",
+        "es": "Logos: razonamiento"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "**Logos concerns how reasons and evidence support a conclusion.** A garden proposal could compare costs, available space and maintenance needs. Numbers alone are not proof: the information must be trustworthy and relevant, and the conclusion must follow from it. Ask what evidence supports the claim and whether another explanation is possible."
+        ],
+        "es": [
+          "**El logos se refiere a cómo las razones y las pruebas respaldan una conclusión.** Una propuesta de huerto podría comparar costos, espacio disponible y necesidades de mantenimiento. Los números por sí solos no demuestran una afirmación: la información debe ser confiable y pertinente, y la conclusión debe derivarse de ella. Pregunta qué pruebas respaldan la afirmación y si existe otra explicación posible."
+        ]
+      },
+      "id": "c05"
+    },
+    {
+      "type": "example",
+      "heading": {
+        "en": "When appeals work together",
+        "es": "Cuando los recursos se combinan"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "text": {
+            "en": "Fictional proposal: I volunteer at the garden, and our plan compares supply costs.",
+            "es": "Propuesta ficticia: Soy voluntario en el huerto y nuestro plan compara los costos de materiales."
+          },
+          "why": {
+            "en": "Experience supports ethos; comparing costs supports logos.",
+            "es": "La experiencia apoya el ethos; comparar costos apoya el logos."
+          },
+          "label": {
+            "en": "Effective use",
+            "es": "Uso eficaz"
+          }
+        },
+        {
+          "kind": "nonExample",
+          "text": {
+            "en": "Fictional proposal: A famous celebrity supports the garden, so every cost estimate must be correct.",
+            "es": "Propuesta ficticia: Una celebridad apoya el huerto, así que todos los cálculos de costos deben ser correctos."
+          },
+          "why": {
+            "en": "This IS an appeal to ethos, but NOT an example of appeals working together effectively. Fame does not establish relevant expertise or verify the costs.",
+            "es": "Esto SÍ es un recurso de ethos, pero NO es un ejemplo de recursos que se combinan eficazmente. La fama no demuestra experiencia pertinente ni verifica los costos."
+          },
+          "label": {
+            "en": "Misuse",
+            "es": "Uso inadecuado"
+          }
+        }
+      ],
+      "id": "c06"
+    },
+    {
+      "type": "check",
+      "heading": {
+        "en": "Try it",
+        "es": "Practica"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "A fictional ad shows a sad student unable to join a club because of transportation. Which appeal is most prominent?",
+          "es": "Un anuncio ficticio muestra a un estudiante triste que no puede participar en un club por falta de transporte. ¿Qué recurso predomina?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Ethos",
+              "es": "Ethos"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Look at the emotion rather than the source’s credibility.",
+              "es": "Observa la emoción, no la credibilidad de la fuente."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Pathos",
+              "es": "Pathos"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The image invites empathy.",
+              "es": "La imagen invita a sentir empatía."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Logos",
+              "es": "Logos"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The image alone does not establish a reasoned comparison.",
+              "es": "La imagen por sí sola no establece una comparación razonada."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "The main appeal is emotional; a responsible argument also needs relevant evidence.",
+          "es": "El recurso principal es emocional; un argumento responsable también necesita evidencia pertinente."
+        }
+      },
+      "id": "c07",
+      "mll": {
+        "frames": {
+          "en": [
+            "The main appeal is ___ because ___."
+          ],
+          "es": [
+            "El recurso principal es ___ porque ___."
+          ]
+        }
+      }
+    },
+    {
+      "type": "concept",
+      "heading": {
+        "en": "Evaluate appeals together",
+        "es": "Evalúa los recursos juntos"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Analyze how a speaker’s credibility, emotional framing and reasoning reinforce or undermine one another. Ask whether the evidence would still support the conclusion without the emotional appeal. Explain why a credible speaker can still make a weak argument."
+        ],
+        "es": [
+          "Analiza cómo la credibilidad, las emociones y el razonamiento de un orador se refuerzan o se debilitan entre sí. Pregunta si la evidencia respaldaría la conclusión sin el recurso emocional. Explica por qué un orador creíble puede presentar un argumento débil."
+        ]
+      },
+      "path": "col",
+      "id": "c08"
+    },
+    {
+      "type": "takeaways",
+      "heading": {
+        "en": "Key ideas",
+        "es": "Ideas clave"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "points": {
+        "en": [
+          "Ethos builds trust; pathos connects with feelings; logos uses reasoning.",
+          "Evaluate the fairness and evidence behind each appeal."
+        ],
+        "es": [
+          "El ethos genera confianza; el pathos conecta con emociones; el logos usa razonamiento.",
+          "Evalúa la honestidad y la evidencia detrás de cada recurso."
+        ]
+      },
+      "id": "c09"
+    },
+    {
+      "id": "c11",
+      "type": "practice",
+      "heading": {
+        "en": "Try two appeals",
+        "es": "Prueba dos recursos persuasivos"
+      },
+      "sourceIds": [
+        "s2"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Give a partner a short fictional school garden proposal using two appeals. Your partner names the appeals and explains whether the reasons are relevant. Switch roles.",
+        "es": "Presenta a un compañero una propuesta ficticia breve para un huerto escolar usando dos recursos persuasivos. Tu compañero identifica los recursos y explica si las razones son pertinentes. Cambien de papel."
+      },
+      "frames": {
+        "en": [
+          "This uses ___ because ___."
+        ],
+        "es": [
+          "Esto usa ___ porque ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Listen to your partner without interrupting."
+        ],
+        "es": [
+          "Escucha a tu compañero sin interrumpir."
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "heading": {
+        "en": "Apply your learning",
+        "es": "Aplica lo aprendido"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "links": [
+        {
+          "studio": "ad-detective",
+          "why": {
+            "en": "Identify an appeal, its clue and the quality of its evidence.",
+            "es": "Identifica un recurso, su pista y la calidad de su evidencia."
+          }
+        },
+        {
+          "lab": "plab",
+          "why": {
+            "en": "Practice recognizing persuasive appeals.",
+            "es": "Practica cómo reconocer recursos persuasivos."
+          }
+        }
+      ],
+      "id": "c10"
+    }
+  ],
+  "apply": [
+    {
+      "studio": "ad-detective",
+      "why": {
+        "en": "Identify an appeal, its clue and the quality of its evidence.",
+        "es": "Identifica un recurso, su pista y la calidad de su evidencia."
+      }
+    },
+    {
+      "lab": "plab",
+      "why": {
+        "en": "Practice recognizing persuasive appeals.",
+        "es": "Practica cómo reconocer recursos persuasivos."
+      }
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 13,
+      "section": "13.4",
+      "title": {
+        "en": "Traditional Views of Persuasion",
+        "es": "Traditional Views of Persuasion (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/13:_Persuasive_Speaking/13.04:_Traditional_Views_of_Persuasion"
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 13,
+      "title": {
+        "en": "Chapter 13: Traditional Views of Persuasion (chapter text)",
+        "es": "Capítulo 13: Traditional Views of Persuasion (texto del capítulo, en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/854ab4c2-e2c0-4c50-8a85-ef9d3d4bcab8",
+      "why": {
+        "en": "Find the relevant topic within the chapter.",
+        "es": "Busca el tema correspondiente dentro del capítulo."
+      }
+    }
+  ]
+}

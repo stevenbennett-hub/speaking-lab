@@ -29,7 +29,11 @@ test("film: 1080p original unchanged; optional 720p copy about 5–6 MB; student
 test("technoference feedback is Mr. Bennett's exact wording", () => {
   const ep = json("../site/data/btp/episode-1.json");
   const b = ep.stages.flatMap(s => s.barriers || []).find(x => x.id === "techno");
-  assert.equal(b.why.en, "The dialogue alone does not establish technoference. Now observe the opening of the film. Alex is holding a phone while Jordan is working on the group assignment.\n\nDoes the presence of a phone automatically mean that technoference is occurring? What additional evidence would help you determine whether technology is interfering with their communication or collaboration?\n\nDiscuss your observations with a partner. Distinguish what you can directly observe from what you are assuming.");
+  assert.equal(b.why.en, "The dialogue alone does not establish technoference. Now observe the opening of the film. Alex is holding a phone while Jordan is working on the group assignment.\n\nDoes the presence of a phone automatically mean that technoference is occurring? What additional evidence would help you determine whether technology is interfering with their communication or collaboration?\n\nDiscuss your observations with a partner. Distinguish what you can directly observe from what you are assuming." +
+    // Updated assertion (Nov 25, 2026): Mr. Bennett's Wyandotte phone-policy note is appended as a transfer question; the
+    // original wording above is unchanged.
+    "\n\nThis fictional scenario takes place in a school with different cell phone rules. At Wyandotte, students do not have access to their phones during the school day. How might unrelated videos, music or other media on a school computer create a similar communication problem?");
+  assert.match(b.why.es, /\n\nEsta situación ficticia ocurre en una escuela con reglas diferentes sobre los teléfonos celulares\. En Wyandotte, los estudiantes no tienen acceso a sus teléfonos durante la jornada escolar\. ¿Cómo podrían los videos, la música u otros contenidos ajenos a la clase en una computadora escolar causar un problema similar de comunicación\?$/);
   assert.deepEqual(b.evidence, ["none"], "still no evidence in the words");
   assert.match(read("../site/css/student.css"), /\.btp-pl \{ white-space: pre-line; \}/, "the three paragraphs show as paragraphs");
 });
