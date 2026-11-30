@@ -1,932 +1,937 @@
 {
-  "schema": 1,
-  "lesson": "u1-respectful-audience",
-  "version": "0.1.0",
-  "status": "draft",
-  "review": {
-    "en": "draft",
-    "es": "draft"
+ "schema": 1,
+ "lesson": "u1-respectful-audience",
+ "version": "0.1.0",
+ "status": "approved",
+ "review": {
+  "en": "approved",
+  "es": "approved"
+ },
+ "authors": [
+  "Claude (draft for Mr. Bennett's review; C12 Phase B sample, G1)"
+ ],
+ "updated": "2026-11-27",
+ "note": "Practice questions only (SkillScore). Drawn from this lesson's own cards; each question names the card to revisit. Not graded; never a formal assessment. Human Spanish review required.",
+ "objectives": [
+  {
+   "id": "o1",
+   "essential": true,
+   "from": "learn",
+   "en": "Choose respectful audience behaviors during a speech.",
+   "es": "Elegir conductas respetuosas del público durante un discurso."
   },
-  "authors": [
-    "Claude (draft for Mr. Bennett's review; C12 Phase B sample, G1)"
-  ],
-  "updated": "2026-11-27",
-  "note": "Practice questions only (SkillScore). Drawn from this lesson's own cards; each question names the card to revisit. Not graded; never a formal assessment. Human Spanish review required.",
-  "objectives": [
+  {
+   "id": "o2",
+   "essential": true,
+   "from": "learn",
+   "en": "Explain why respectful behaviors help speakers.",
+   "es": "Explicar por qué las conductas respetuosas ayudan a quienes hablan."
+  },
+  {
+   "id": "o3",
+   "essential": true,
+   "from": "learn",
+   "en": "Apply the classroom technology and accommodation expectations during speeches and discussions.",
+   "es": "Aplicar las normas de tecnología y de adaptaciones en clase durante los discursos y las discusiones."
+  },
+  {
+   "id": "o4",
+   "essential": true,
+   "from": "college",
+   "en": "Distinguish attentive participation from assumptions about another person's behavior.",
+   "es": "Distinguir la participación atenta de las suposiciones sobre la conducta de otra persona.",
+   "path": "col"
+  }
+ ],
+ "questions": [
+  {
+   "id": "q01",
+   "objective": "o1",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "A classmate is giving a speech. Which behavior shows respect?",
+    "es": "Un compañero de clase está dando un discurso. ¿Qué conducta muestra respeto?"
+   },
+   "options": [
     {
-      "id": "o1",
-      "essential": true,
-      "from": "learn",
-      "en": "Choose respectful audience behaviors during a speech.",
-      "es": "Elegir conductas respetuosas del público durante un discurso."
+     "id": "a",
+     "text": {
+      "en": "Stay seated and keep your attention on the speaker.",
+      "es": "Permanecer sentado y mantener la atención en quien habla."
+     },
+     "correct": true
     },
     {
-      "id": "o2",
-      "essential": true,
-      "from": "learn",
-      "en": "Explain why respectful behaviors help speakers.",
-      "es": "Explicar por qué las conductas respetuosas ayudan a quienes hablan."
+     "id": "b",
+     "text": {
+      "en": "Whisper a quick, encouraging comment to the friend next to you.",
+      "es": "Susurrarle un comentario rápido de ánimo al amigo que tienes al lado."
+     },
+     "correct": false
     },
     {
-      "id": "o3",
-      "essential": true,
-      "from": "learn",
-      "en": "Apply the classroom technology and accommodation expectations during speeches and discussions.",
-      "es": "Aplicar las normas de tecnología y de adaptaciones en clase durante los discursos y las discusiones."
+     "id": "c",
+     "text": {
+      "en": "Check your grades on your laptop.",
+      "es": "Revisar tus calificaciones en la computadora."
+     },
+     "correct": false
     },
     {
-      "id": "o4",
-      "essential": true,
-      "from": "college",
-      "en": "Distinguish attentive participation from assumptions about another person's behavior.",
-      "es": "Distinguir la participación atenta de las suposiciones sobre la conducta de otra persona.",
-      "path": "col"
+     "id": "d",
+     "text": {
+      "en": "Start quietly packing your bag so you're ready when the speech ends.",
+      "es": "Empezar a guardar tus cosas en silencio para estar listo cuando termine."
+     },
+     "correct": false
     }
-  ],
-  "questions": [
+   ],
+   "explain": {
+    "en": "Staying seated and attentive protects the speaker's time and space. The other choices compete with the speech for attention.",
+    "es": "Permanecer sentado y atento cuida el tiempo y el espacio de quien habla. Las otras opciones compiten con el discurso por la atención."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q02",
+   "objective": "o1",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "Which of these is a deliberate distraction to avoid during a speech?",
+    "es": "¿Cuál de estas es una distracción intencional que debes evitar durante un discurso?"
+   },
+   "options": [
     {
-      "id": "q01",
-      "objective": "o1",
-      "tier": 1,
-      "kind": "single",
-      "prompt": {
-        "en": "A classmate is giving a speech. Which behavior shows respect?",
-        "es": "Un compañero de clase está dando un discurso. ¿Qué conducta muestra respeto?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Stay seated and keep your attention on the speaker.",
-            "es": "Permanecer sentado y mantener la atención en quien habla."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Whisper a quick, encouraging comment to the friend next to you.",
-            "es": "Susurrarle un comentario rápido de ánimo al amigo que tienes al lado."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Check your grades on your laptop.",
-            "es": "Revisar tus calificaciones en la computadora."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Start quietly packing your bag so you're ready when the speech ends.",
-            "es": "Empezar a guardar tus cosas en silencio para estar listo cuando termine."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Staying seated and attentive protects the speaker's time and space. The other choices compete with the speech for attention.",
-        "es": "Permanecer sentado y atento cuida el tiempo y el espacio de quien habla. Las otras opciones compiten con el discurso por la atención."
-      },
-      "review": "c04"
+     "id": "a",
+     "text": {
+      "en": "Making a mocking face at the speaker.",
+      "es": "Hacerle un gesto de burla a quien habla."
+     },
+     "correct": true
     },
     {
-      "id": "q02",
-      "objective": "o1",
-      "tier": 1,
-      "kind": "single",
-      "prompt": {
-        "en": "Which of these is a deliberate distraction to avoid during a speech?",
-        "es": "¿Cuál de estas es una distracción intencional que debes evitar durante un discurso?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Making a mocking face at the speaker.",
-            "es": "Hacerle un gesto de burla a quien habla."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Nodding now and then when you understand a point.",
-            "es": "Asentir de vez en cuando al entender una idea."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Sitting quietly and listening.",
-            "es": "Estar sentado en silencio y escuchar."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Taking the notes your teacher asked for during the speech.",
-            "es": "Tomar las notas que tu profesor pidió durante el discurso."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Mocking expressions are named in the lesson as something to avoid. Nodding, listening and assigned note-taking support the speaker.",
-        "es": "La lección menciona los gestos de burla como algo que se debe evitar. Asentir, escuchar y tomar las notas asignadas apoyan a quien habla."
-      },
-      "review": "c04"
+     "id": "b",
+     "text": {
+      "en": "Nodding now and then when you understand a point.",
+      "es": "Asentir de vez en cuando al entender una idea."
+     },
+     "correct": false
     },
     {
-      "id": "q03",
-      "objective": "o1",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "In the middle of a speech, the speaker loses their place and pauses. What is the most respectful response?",
-        "es": "A mitad de un discurso, quien habla pierde el hilo y hace una pausa. ¿Cuál es la respuesta más respetuosa?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Wait quietly and give the speaker time to continue.",
-            "es": "Esperar en silencio y darle tiempo para continuar."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Call out what you think comes next.",
-            "es": "Decir en voz alta lo que crees que sigue."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Laugh to make the moment feel lighter.",
-            "es": "Reírte para que el momento se sienta más ligero."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Start a quiet conversation until the speaker recovers.",
-            "es": "Empezar una conversación en voz baja hasta que se recupere."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Waiting quietly gives the speaker time without adding pressure, just like the respectful choice in the lesson's example.",
-        "es": "Esperar en silencio le da tiempo a quien habla sin añadir presión, igual que la opción respetuosa del ejemplo de la lección."
-      },
-      "review": "c05"
+     "id": "c",
+     "text": {
+      "en": "Sitting quietly and listening.",
+      "es": "Estar sentado en silencio y escuchar."
+     },
+     "correct": false
     },
     {
-      "id": "q04",
-      "objective": "o1",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "You strongly disagree with a classmate's message. What should you do during their speech?",
-        "es": "No estás de acuerdo con el mensaje de un compañero de clase. ¿Qué debes hacer durante su discurso?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Listen respectfully and support the person.",
-            "es": "Escuchar con respeto y apoyar a la persona."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Shake your head so the speaker knows where you stand.",
-            "es": "Negar con la cabeza para que sepa cuál es tu postura."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Interrupt with your counterargument.",
-            "es": "Interrumpir con tu argumento en contra."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Stop listening, since you already disagree.",
-            "es": "Dejar de escuchar, porque ya no estás de acuerdo."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "The lesson says to support the person even if you disagree with the message. Disagreement can be shared respectfully at the right time, not during the speech.",
-        "es": "La lección dice que apoyes a la persona aunque no estés de acuerdo con su mensaje. El desacuerdo se puede expresar con respeto en el momento adecuado, no durante el discurso."
-      },
-      "review": "c04"
-    },
-    {
-      "id": "q05",
-      "objective": "o2",
-      "tier": 1,
-      "kind": "single",
-      "prompt": {
-        "en": "Why do side conversations hurt a speech?",
-        "es": "¿Por qué las conversaciones paralelas perjudican un discurso?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "They compete with the speech for the audience's attention.",
-            "es": "Compiten con el discurso por la atención del público."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "They make the speaker rush to finish more quickly.",
-            "es": "Hacen que quien habla se apure para terminar antes."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "They only bother the teacher.",
-            "es": "Solo le molestan al profesor."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "They're fine as long as they're quietly about the speech topic.",
-            "es": "No hay problema si son en voz baja y sobre el tema del discurso."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "A side conversation competes with the speech for attention, for the speaker and for other listeners, even when it is about the topic.",
-        "es": "Una conversación paralela compite con el discurso por la atención, tanto de quien habla como del resto del público, aunque trate sobre el tema."
-      },
-      "review": "c05"
-    },
-    {
-      "id": "q06",
-      "objective": "o2",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "Which ending best completes the sentence “I can help the speaker by ___”?",
-        "es": "¿Qué final completa mejor la oración «Puedo ayudar al orador al ___»?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "…waiting quietly through pauses.",
-            "es": "…esperar en silencio durante las pausas."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "…telling them they look nervous.",
-            "es": "…decirle que se ve nervioso."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "…packing my bag so the class can finish faster.",
-            "es": "…guardar mis cosas para que la clase termine más rápido."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "…reading ahead in my notes for my own speech.",
-            "es": "…adelantar la lectura de mis notas para mi propio discurso."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "A strong explanation names a respectful behavior and how it helps the speaker. Waiting quietly gives the speaker time to recover.",
-        "es": "Una buena explicación nombra una conducta respetuosa y cómo ayuda a quien habla. Esperar en silencio le da tiempo para recuperarse."
-      },
-      "review": "c02"
-    },
-    {
-      "id": "q07",
-      "objective": "o2",
-      "tier": 2,
-      "kind": "multi",
-      "prompt": {
-        "en": "Select ALL the behaviors that protect the speaking space.",
-        "es": "Selecciona TODAS las conductas que cuidan el espacio de quien habla."
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Staying seated unless you have an urgent need or an approved accommodation.",
-            "es": "Permanecer sentado, salvo por una necesidad urgente o una adaptación autorizada."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Saving unrelated questions until the speaker finishes.",
-            "es": "Esperar a que termine la presentación para hacer preguntas sobre otros temas."
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Avoiding side conversations.",
-            "es": "Evitar las conversaciones paralelas."
-          },
-          "correct": true
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Asking a nearby classmate about a different assignment.",
-            "es": "Preguntarle a un compañero cercano sobre otra tarea."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Staying seated, saving unrelated questions and avoiding side conversations all protect the speaker. Asking about another assignment can wait.",
-        "es": "Permanecer sentado, esperar para hacer preguntas sobre otros temas y evitar conversaciones paralelas cuidan a quien habla. La pregunta sobre otra tarea puede esperar."
-      },
-      "review": "c04"
-    },
-    {
-      "id": "q08",
-      "objective": "o2",
-      "tier": 3,
-      "kind": "single",
-      "prompt": {
-        "en": "Two listeners sit in the front row. One whispers jokes during the speech; the other listens and waits. The speaker speeds up and skips a point. What is the most likely explanation?",
-        "es": "Dos personas del público se sientan en la primera fila. Una susurra bromas durante el discurso; la otra escucha y espera. Quien habla se acelera y se salta una idea. ¿Cuál es la explicación más probable?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "The whispering competed for attention and added pressure on the speaker.",
-            "es": "Los susurros compitieron por la atención y presionaron a quien habla."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "The quiet listener confused the speaker by not reacting to anything.",
-            "es": "La persona en silencio confundió a quien habla al no reaccionar a nada."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Audiences have no effect on how a speech goes.",
-            "es": "El público no influye en cómo sale un discurso."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "The speaker simply did not prepare well enough for the speech.",
-            "es": "Quien habla simplemente no se preparó lo suficiente para el discurso."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Audience behavior affects speakers. A distraction near the speaker adds pressure, while quiet attention gives the speaker room to think.",
-        "es": "La conducta del público influye en quien habla. Una distracción cercana añade presión, mientras que la atención en silencio le da espacio para pensar."
-      },
-      "review": "c05"
-    },
-    {
-      "id": "q09",
-      "objective": "o3",
-      "tier": 1,
-      "kind": "single",
-      "prompt": {
-        "en": "During classmates' speeches, what happens to your laptop?",
-        "es": "Durante los discursos de tus compañeros, ¿qué pasa con tu computadora?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Close it, unless an approved accommodation requires it.",
-            "es": "Cerrarla, salvo que una adaptación autorizada la requiera."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Keep it open to take notes on anything you like.",
-            "es": "Dejarla abierta para tomar notas sobre lo que quieras."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Keep it open but turned away, as long as the sound is off.",
-            "es": "Dejarla abierta pero girada, siempre que no tenga sonido."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Use it to look up the speaker's topic.",
-            "es": "Usarla para buscar el tema de quien habla."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "During speeches, laptops close unless an approved accommodation requires them.",
-        "es": "Durante los discursos, las computadoras se cierran salvo que una adaptación autorizada requiera su uso."
-      },
-      "review": "c03"
-    },
-    {
-      "id": "q10",
-      "objective": "o3",
-      "tier": 1,
-      "kind": "single",
-      "prompt": {
-        "en": "What is the expectation for earbuds during class discussions?",
-        "es": "¿Qué se espera con los audífonos durante las discusiones en clase?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "They stay put away unless an approved accommodation requires them.",
-            "es": "Permanecen guardados salvo que una adaptación autorizada los requiera."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Wearing just one earbud is fine if you can still hear.",
-            "es": "Usar uno solo está bien si todavía puedes oír."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "They are fine if the music is quiet.",
-            "es": "Están bien si la música está baja."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "They're fine once you've already finished your own part.",
-            "es": "Están bien una vez que ya terminaste tu parte."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Earbuds stay away during discussions and speeches unless an approved accommodation requires them. Permission never covers music or unrelated media.",
-        "es": "Los audífonos se guardan durante las discusiones y los discursos, salvo por una adaptación autorizada. El permiso nunca incluye música ni contenidos ajenos a la tarea."
-      },
-      "review": "c03"
-    },
-    {
-      "id": "q11",
-      "objective": "o3",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "During a speech, you notice a classmate using earbuds because of an approved accommodation. What should you do?",
-        "es": "Durante un discurso, notas que un compañero usa audífonos por una adaptación autorizada. ¿Qué debes hacer?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Respect it. Approved accommodations are honored.",
-            "es": "Respetarlo. Las adaptaciones autorizadas se respetan."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Tell the teacher that your classmate is breaking the rules.",
-            "es": "Decirle al profesor que tu compañero no está cumpliendo las reglas."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Ask your classmate to take them out.",
-            "es": "Pedirle a tu compañero que se los quite."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Assume your classmate is not listening.",
-            "es": "Suponer que tu compañero no está escuchando."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "The expectations include approved accommodations. A classmate's accommodation is not a rule violation, and it is not yours to question.",
-        "es": "Las normas incluyen las adaptaciones autorizadas. La adaptación de un compañero no es una falta, y no te corresponde cuestionarla."
-      },
-      "review": "c03"
-    },
-    {
-      "id": "q12",
-      "objective": "o3",
-      "tier": 1,
-      "kind": "single",
-      "prompt": {
-        "en": "You are about to present and you are chewing gum. What should you do?",
-        "es": "Estás por presentar y tienes chicle en la boca. ¿Qué debes hacer?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Dispose of it before you start speaking.",
-            "es": "Tirarlo antes de empezar a hablar."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Keep it; nobody will notice.",
-            "es": "Dejarlo; nadie lo va a notar."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Hide it in your cheek while you speak.",
-            "es": "Esconderlo en la mejilla mientras hablas."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Ask afterward whether it was allowed.",
-            "es": "Preguntar después si estaba permitido."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "If you are presenting, dispose of gum before speaking so it doesn't affect your voice or distract listeners.",
-        "es": "Si vas a presentar, tira el chicle antes de hablar para que no afecte tu voz ni distraiga al público."
-      },
-      "review": "c03"
-    },
-    {
-      "id": "q13",
-      "objective": "o3",
-      "tier": 3,
-      "kind": "single",
-      "prompt": {
-        "en": "During a speech, you suddenly feel ill and need to leave. What is the best choice?",
-        "es": "Durante un discurso, de repente te sientes mal y necesitas salir. ¿Cuál es la mejor opción?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Leave as quietly as you can; urgent needs are an exception.",
-            "es": "Salir con el mayor silencio posible; las urgencias son una excepción."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Stay seated until the speech ends, no matter how sick you feel.",
-            "es": "Quedarte sentado hasta que termine el discurso, sin importar cómo te sientas."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Announce to the class why you are leaving so no one worries.",
-            "es": "Anunciarle a la clase por qué sales para que nadie se preocupe."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Ask the speaker to stop until you come back.",
-            "es": "Pedirle a quien habla que se detenga hasta que regreses."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Staying seated is the ordinary expectation, but urgent needs are an exception. Leaving quietly protects both you and the speaker.",
-        "es": "Permanecer sentado es lo normal, pero las necesidades urgentes son una excepción. Salir en silencio te cuida a ti y a quien habla."
-      },
-      "review": "c04"
-    },
-    {
-      "id": "q14",
-      "objective": "o1",
-      "tier": 3,
-      "kind": "single",
-      "prompt": {
-        "en": "Your group finishes a task early while another student is presenting. What best protects the speaker?",
-        "es": "Tu grupo termina una tarea antes de tiempo mientras otro estudiante presenta. ¿Qué cuida mejor a quien habla?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Listen quietly until the end.",
-            "es": "Escuchar en silencio hasta el final."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Start discussing your next task, keeping your voices low.",
-            "es": "Empezar a hablar de la siguiente tarea en voz baja."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Pack up so you are ready to leave.",
-            "es": "Guardar tus cosas para estar listos para salir."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Quietly show your group something on a laptop screen.",
-            "es": "Mostrarle algo a tu grupo en la pantalla de la computadora, sin ruido."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Even quiet side activity competes with the speech. Finishing early is a chance to be a full audience for your classmate.",
-        "es": "Incluso una actividad paralela en silencio compite con el discurso. Terminar antes es una oportunidad para ser un público completo para tu compañero."
-      },
-      "review": "c04"
-    },
-    {
-      "id": "q15",
-      "objective": "o2",
-      "tier": 1,
-      "kind": "single",
-      "prompt": {
-        "en": "Which statement best describes an audience's role in a speech?",
-        "es": "¿Qué afirmación describe mejor el papel del público en un discurso?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "It helps the speaker succeed through attention and respect.",
-            "es": "Ayuda a quien habla a tener éxito con su atención y respeto."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "The audience has no role until the speech ends.",
-            "es": "El público no tiene ningún papel hasta que termina el discurso."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Its main job is to notice and point out the speaker's mistakes.",
-            "es": "Su función principal es notar y señalar los errores de quien habla."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Only the teacher's attention matters.",
-            "es": "Solo importa la atención del profesor."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "The lesson's question is how an audience can help a speaker succeed. Attention and respect are the audience's part of the communication.",
-        "es": "La pregunta de la lección es cómo puede el público ayudar a quien habla a tener éxito. La atención y el respeto son la parte del público en la comunicación."
-      },
-      "review": "c01"
-    },
-    {
-      "id": "q16",
-      "objective": "o1",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "During partner practice, your partner introduces themselves. What shows that you listened?",
-        "es": "Durante la práctica en parejas, tu compañero se presenta. ¿Qué demuestra que escuchaste?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Repeating one detail your partner chose to share.",
-            "es": "Repetir un detalle que tu compañero decidió compartir."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Correcting your partner's grammar.",
-            "es": "Corregir la gramática de tu compañero."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Starting your own introduction while they finish.",
-            "es": "Empezar tu propia presentación mientras termina."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Asking personal questions they did not bring up.",
-            "es": "Hacerle preguntas personales sobre algo que no mencionó."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Repeating a detail your partner chose to share shows you listened without interrupting, and it respects what they decided to share.",
-        "es": "Repetir un detalle que tu compañero decidió compartir demuestra que escuchaste sin interrumpir y respeta lo que eligió contar."
-      },
-      "review": "c07"
-    },
-    {
-      "id": "q17",
-      "objective": "o4",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "While you speak, a listener looks away from you. What is the most reasonable conclusion?",
-        "es": "Mientras hablas, una persona del público mira hacia otro lado. ¿Cuál es la conclusión más razonable?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "You cannot tell; attention is not always visible in the same way.",
-            "es": "No puedes saberlo; la atención no siempre se manifiesta de la misma manera."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "The listener has probably lost interest in what you're saying now.",
-            "es": "Probablemente ya perdió el interés en lo que estás diciendo."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "The listener is being disrespectful.",
-            "es": "La persona está siendo irrespetuosa."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "You should pause until the listener looks back at you.",
-            "es": "Deberías hacer una pausa hasta que te vuelva a mirar."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "A listener may look away, move or use assistive technology while still listening carefully. Avoid assuming intent from posture or eye contact.",
-        "es": "Una persona puede mirar hacia otro lado, moverse o usar tecnología de apoyo y aun así escuchar con atención. Evita suponer su intención por la postura o el contacto visual."
-      },
-      "review": "c08",
-      "path": "col"
-    },
-    {
-      "id": "q18",
-      "objective": "o4",
-      "tier": 3,
-      "kind": "single",
-      "prompt": {
-        "en": "You are asked to describe how an audience behaved during a classmate's speech. Which comment is the most fair and accurate?",
-        "es": "Te piden describir cómo se comportó el público durante el discurso de un compañero. ¿Qué comentario es el más justo y preciso?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "“Two listeners held a side conversation during the second main point.”",
-            "es": "«Dos personas tuvieron una conversación paralela durante la segunda idea principal»."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "“The student by the window clearly didn't care.”",
-            "es": "«El estudiante junto a la ventana claramente no tenía interés»."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "“Anyone who wasn't making eye contact wasn't listening.”",
-            "es": "«Quien no hacía contacto visual no estaba escuchando»."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "“The audience seemed disrespectful overall.”",
-            "es": "«En general, el público parecía irrespetuoso»."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "A fair evaluation describes communication behaviors you observed. It does not assume someone's intent from their posture, eye contact or appearance.",
-        "es": "Una evaluación justa describe conductas de comunicación que observaste. No supone la intención de alguien por su postura, contacto visual o apariencia."
-      },
-      "review": "c08",
-      "path": "col"
+     "id": "d",
+     "text": {
+      "en": "Taking the notes your teacher asked for during the speech.",
+      "es": "Tomar las notas que tu profesor pidió durante el discurso."
+     },
+     "correct": false
     }
-  ]
+   ],
+   "explain": {
+    "en": "Mocking expressions are named in the lesson as something to avoid. Nodding, listening and assigned note-taking support the speaker.",
+    "es": "La lección menciona los gestos de burla como algo que se debe evitar. Asentir, escuchar y tomar las notas asignadas apoyan a quien habla."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q03",
+   "objective": "o1",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "In the middle of a speech, the speaker loses their place and pauses. What is the most respectful response?",
+    "es": "A mitad de un discurso, quien habla pierde el hilo y hace una pausa. ¿Cuál es la respuesta más respetuosa?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Wait quietly and give the speaker time to continue.",
+      "es": "Esperar en silencio y darle tiempo para continuar."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Call out what you think comes next.",
+      "es": "Decir en voz alta lo que crees que sigue."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Laugh to make the moment feel lighter.",
+      "es": "Reírte para que el momento se sienta más ligero."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Start a quiet conversation until the speaker recovers.",
+      "es": "Empezar una conversación en voz baja hasta que se recupere."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Waiting quietly gives the speaker time without adding pressure, just like the respectful choice in the lesson's example.",
+    "es": "Esperar en silencio le da tiempo a quien habla sin añadir presión, igual que la opción respetuosa del ejemplo de la lección."
+   },
+   "review": "c05"
+  },
+  {
+   "id": "q04",
+   "objective": "o1",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "You strongly disagree with a classmate's message. What should you do during their speech?",
+    "es": "No estás de acuerdo con el mensaje de un compañero de clase. ¿Qué debes hacer durante su discurso?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Listen respectfully and support the person.",
+      "es": "Escuchar con respeto y apoyar a la persona."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Shake your head so the speaker knows where you stand.",
+      "es": "Negar con la cabeza para que sepa cuál es tu postura."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Interrupt with your counterargument.",
+      "es": "Interrumpir con tu argumento en contra."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Stop listening, since you already disagree.",
+      "es": "Dejar de escuchar, porque ya no estás de acuerdo."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The lesson says to support the person even if you disagree with the message. Disagreement can be shared respectfully at the right time, not during the speech.",
+    "es": "La lección dice que apoyes a la persona aunque no estés de acuerdo con su mensaje. El desacuerdo se puede expresar con respeto en el momento adecuado, no durante el discurso."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q05",
+   "objective": "o2",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "Why do side conversations hurt a speech?",
+    "es": "¿Por qué las conversaciones paralelas perjudican un discurso?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "They compete with the speech for the audience's attention.",
+      "es": "Compiten con el discurso por la atención del público."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "They make the speaker rush to finish more quickly.",
+      "es": "Hacen que quien habla se apure para terminar antes."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "They only bother the teacher.",
+      "es": "Solo le molestan al profesor."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "They're fine as long as they're quietly about the speech topic.",
+      "es": "No hay problema si son en voz baja y sobre el tema del discurso."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A side conversation competes with the speech for attention, for the speaker and for other listeners, even when it is about the topic.",
+    "es": "Una conversación paralela compite con el discurso por la atención, tanto de quien habla como del resto del público, aunque trate sobre el tema."
+   },
+   "review": "c05"
+  },
+  {
+   "id": "q06",
+   "objective": "o2",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "Which ending best completes the sentence “I can help the speaker by ___”?",
+    "es": "¿Qué final completa mejor la oración «Puedo ayudar al orador al ___»?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "…waiting quietly through pauses.",
+      "es": "…esperar en silencio durante las pausas."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "…telling them they look nervous.",
+      "es": "…decirle que se ve nervioso."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "…packing my bag so the class can finish faster.",
+      "es": "…guardar mis cosas para que la clase termine más rápido."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "…reading ahead in my notes for my own speech.",
+      "es": "…adelantar la lectura de mis notas para mi propio discurso."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A strong explanation names a respectful behavior and how it helps the speaker. Waiting quietly gives the speaker time to recover.",
+    "es": "Una buena explicación nombra una conducta respetuosa y cómo ayuda a quien habla. Esperar en silencio le da tiempo para recuperarse."
+   },
+   "review": "c02"
+  },
+  {
+   "id": "q07",
+   "objective": "o2",
+   "tier": 2,
+   "kind": "multi",
+   "prompt": {
+    "en": "Select ALL the behaviors that protect the speaking space.",
+    "es": "Selecciona TODAS las conductas que cuidan el espacio de quien habla."
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Staying seated unless you have an urgent need or an approved accommodation.",
+      "es": "Permanecer sentado, salvo por una necesidad urgente o una adaptación autorizada."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Saving unrelated questions until the speaker finishes.",
+      "es": "Esperar a que termine la presentación para hacer preguntas sobre otros temas."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Avoiding side conversations.",
+      "es": "Evitar las conversaciones paralelas."
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Asking a nearby classmate about a different assignment.",
+      "es": "Preguntarle a un compañero cercano sobre otra tarea."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Staying seated, saving unrelated questions and avoiding side conversations all protect the speaker. Asking about another assignment can wait.",
+    "es": "Permanecer sentado, esperar para hacer preguntas sobre otros temas y evitar conversaciones paralelas cuidan a quien habla. La pregunta sobre otra tarea puede esperar."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q08",
+   "objective": "o2",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "Two listeners sit in the front row. One whispers jokes during the speech; the other listens and waits. The speaker speeds up and skips a point. What is the most likely explanation?",
+    "es": "Dos personas del público se sientan en la primera fila. Una susurra bromas durante el discurso; la otra escucha y espera. Quien habla se acelera y se salta una idea. ¿Cuál es la explicación más probable?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "The whispering competed for attention and added pressure on the speaker.",
+      "es": "Los susurros compitieron por la atención y presionaron a quien habla."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "The quiet listener confused the speaker by not reacting to anything.",
+      "es": "La persona en silencio confundió a quien habla al no reaccionar a nada."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Audiences have no effect on how a speech goes.",
+      "es": "El público no influye en cómo sale un discurso."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The speaker simply did not prepare well enough for the speech.",
+      "es": "Quien habla simplemente no se preparó lo suficiente para el discurso."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Audience behavior affects speakers. A distraction near the speaker adds pressure, while quiet attention gives the speaker room to think.",
+    "es": "La conducta del público influye en quien habla. Una distracción cercana añade presión, mientras que la atención en silencio le da espacio para pensar."
+   },
+   "review": "c05"
+  },
+  {
+   "id": "q09",
+   "objective": "o3",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "During classmates' speeches, what happens to your laptop?",
+    "es": "Durante los discursos de tus compañeros, ¿qué pasa con tu computadora?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Close it, unless an approved accommodation requires it.",
+      "es": "Cerrarla, salvo que una adaptación autorizada la requiera."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Keep it open to take notes on anything you like.",
+      "es": "Dejarla abierta para tomar notas sobre lo que quieras."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Keep it open but turned away, as long as the sound is off.",
+      "es": "Dejarla abierta pero girada, siempre que no tenga sonido."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Use it to look up the speaker's topic.",
+      "es": "Usarla para buscar el tema de quien habla."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "During speeches, laptops close unless an approved accommodation requires them.",
+    "es": "Durante los discursos, las computadoras se cierran salvo que una adaptación autorizada requiera su uso."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q10",
+   "objective": "o3",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "What is the expectation for earbuds during class discussions?",
+    "es": "¿Qué se espera con los audífonos durante las discusiones en clase?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "They stay put away unless an approved accommodation requires them.",
+      "es": "Permanecen guardados salvo que una adaptación autorizada los requiera."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Wearing just one earbud is fine if you can still hear.",
+      "es": "Usar uno solo está bien si todavía puedes oír."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "They are fine if the music is quiet.",
+      "es": "Están bien si la música está baja."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "They're fine once you've already finished your own part.",
+      "es": "Están bien una vez que ya terminaste tu parte."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Earbuds stay away during discussions and speeches unless an approved accommodation requires them. Permission never covers music or unrelated media.",
+    "es": "Los audífonos se guardan durante las discusiones y los discursos, salvo por una adaptación autorizada. El permiso nunca incluye música ni contenidos ajenos a la tarea."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q11",
+   "objective": "o3",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "During a speech, you notice a classmate using earbuds because of an approved accommodation. What should you do?",
+    "es": "Durante un discurso, notas que un compañero usa audífonos por una adaptación autorizada. ¿Qué debes hacer?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Respect it. Approved accommodations are honored.",
+      "es": "Respetarlo. Las adaptaciones autorizadas se respetan."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Tell the teacher that your classmate is breaking the rules.",
+      "es": "Decirle al profesor que tu compañero no está cumpliendo las reglas."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Ask your classmate to take them out.",
+      "es": "Pedirle a tu compañero que se los quite."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Assume your classmate is not listening.",
+      "es": "Suponer que tu compañero no está escuchando."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The expectations include approved accommodations. A classmate's accommodation is not a rule violation, and it is not yours to question.",
+    "es": "Las normas incluyen las adaptaciones autorizadas. La adaptación de un compañero no es una falta, y no te corresponde cuestionarla."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q12",
+   "objective": "o3",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "You are about to present and you are chewing gum. What should you do?",
+    "es": "Estás por presentar y tienes chicle en la boca. ¿Qué debes hacer?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Dispose of it before you start speaking.",
+      "es": "Tirarlo antes de empezar a hablar."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Keep it; nobody will notice.",
+      "es": "Dejarlo; nadie lo va a notar."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Hide it in your cheek while you speak.",
+      "es": "Esconderlo en la mejilla mientras hablas."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Ask afterward whether it was allowed.",
+      "es": "Preguntar después si estaba permitido."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "If you are presenting, dispose of gum before speaking so it doesn't affect your voice or distract listeners.",
+    "es": "Si vas a presentar, tira el chicle antes de hablar para que no afecte tu voz ni distraiga al público."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q13",
+   "objective": "o3",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "During a speech, you suddenly feel ill and need to leave. What is the best choice?",
+    "es": "Durante un discurso, de repente te sientes mal y necesitas salir. ¿Cuál es la mejor opción?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Leave as quietly as you can; urgent needs are an exception.",
+      "es": "Salir con el mayor silencio posible; las urgencias son una excepción."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Stay seated until the speech ends, no matter how sick you feel.",
+      "es": "Quedarte sentado hasta que termine el discurso, sin importar cómo te sientas."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Announce to the class why you are leaving so no one worries.",
+      "es": "Anunciarle a la clase por qué sales para que nadie se preocupe."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Ask the speaker to stop until you come back.",
+      "es": "Pedirle a quien habla que se detenga hasta que regreses."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Staying seated is the ordinary expectation, but urgent needs are an exception. Leaving quietly protects both you and the speaker.",
+    "es": "Permanecer sentado es lo normal, pero las necesidades urgentes son una excepción. Salir en silencio te cuida a ti y a quien habla."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q14",
+   "objective": "o1",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "Your group finishes a task early while another student is presenting. What best protects the speaker?",
+    "es": "Tu grupo termina una tarea antes de tiempo mientras otro estudiante presenta. ¿Qué cuida mejor a quien habla?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Listen quietly until the end.",
+      "es": "Escuchar en silencio hasta el final."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Start discussing your next task, keeping your voices low.",
+      "es": "Empezar a hablar de la siguiente tarea en voz baja."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Pack up so you are ready to leave.",
+      "es": "Guardar tus cosas para estar listos para salir."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Quietly show your group something on a laptop screen.",
+      "es": "Mostrarle algo a tu grupo en la pantalla de la computadora, sin ruido."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Even quiet side activity competes with the speech. Finishing early is a chance to be a full audience for your classmate.",
+    "es": "Incluso una actividad paralela en silencio compite con el discurso. Terminar antes es una oportunidad para ser un público completo para tu compañero."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q15",
+   "objective": "o2",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "Which statement best describes an audience's role in a speech?",
+    "es": "¿Qué afirmación describe mejor el papel del público en un discurso?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "It helps the speaker succeed through attention and respect.",
+      "es": "Ayuda a quien habla a tener éxito con su atención y respeto."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "The audience has no role until the speech ends.",
+      "es": "El público no tiene ningún papel hasta que termina el discurso."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Its main job is to notice and point out the speaker's mistakes.",
+      "es": "Su función principal es notar y señalar los errores de quien habla."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Only the teacher's attention matters.",
+      "es": "Solo importa la atención del profesor."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The lesson's question is how an audience can help a speaker succeed. Attention and respect are the audience's part of the communication.",
+    "es": "La pregunta de la lección es cómo puede el público ayudar a quien habla a tener éxito. La atención y el respeto son la parte del público en la comunicación."
+   },
+   "review": "c01"
+  },
+  {
+   "id": "q16",
+   "objective": "o1",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "During partner practice, your partner introduces themselves. What shows that you listened?",
+    "es": "Durante la práctica en parejas, tu compañero se presenta. ¿Qué demuestra que escuchaste?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Repeating one detail your partner chose to share.",
+      "es": "Repetir un detalle que tu compañero decidió compartir."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Correcting your partner's grammar.",
+      "es": "Corregir la gramática de tu compañero."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Starting your own introduction while they finish.",
+      "es": "Empezar tu propia presentación mientras termina."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Asking personal questions they did not bring up.",
+      "es": "Hacerle preguntas personales sobre algo que no mencionó."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Repeating a detail your partner chose to share shows you listened without interrupting, and it respects what they decided to share.",
+    "es": "Repetir un detalle que tu compañero decidió compartir demuestra que escuchaste sin interrumpir y respeta lo que eligió contar."
+   },
+   "review": "c07"
+  },
+  {
+   "id": "q17",
+   "objective": "o4",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "While you speak, a listener looks away from you. What is the most reasonable conclusion?",
+    "es": "Mientras hablas, una persona del público mira hacia otro lado. ¿Cuál es la conclusión más razonable?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "You cannot tell; attention is not always visible in the same way.",
+      "es": "No puedes saberlo; la atención no siempre se manifiesta de la misma manera."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "The listener has probably lost interest in what you're saying now.",
+      "es": "Probablemente ya perdió el interés en lo que estás diciendo."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "The listener is being disrespectful.",
+      "es": "La persona está siendo irrespetuosa."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "You should pause until the listener looks back at you.",
+      "es": "Deberías hacer una pausa hasta que te vuelva a mirar."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A listener may look away, move or use assistive technology while still listening carefully. Avoid assuming intent from posture or eye contact.",
+    "es": "Una persona puede mirar hacia otro lado, moverse o usar tecnología de apoyo y aun así escuchar con atención. Evita suponer su intención por la postura o el contacto visual."
+   },
+   "review": "c08",
+   "path": "col"
+  },
+  {
+   "id": "q18",
+   "objective": "o4",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "You are asked to describe how an audience behaved during a classmate's speech. Which comment is the most fair and accurate?",
+    "es": "Te piden describir cómo se comportó el público durante el discurso de un compañero. ¿Qué comentario es el más justo y preciso?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "“Two listeners held a side conversation during the second main point.”",
+      "es": "«Dos personas tuvieron una conversación paralela durante la segunda idea principal»."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "“The student by the window clearly didn't care.”",
+      "es": "«El estudiante junto a la ventana claramente no tenía interés»."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "“Anyone who wasn't making eye contact wasn't listening.”",
+      "es": "«Quien no hacía contacto visual no estaba escuchando»."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "“The audience seemed disrespectful overall.”",
+      "es": "«En general, el público parecía irrespetuoso»."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A fair evaluation describes communication behaviors you observed. It does not assume someone's intent from their posture, eye contact or appearance.",
+    "es": "Una evaluación justa describe conductas de comunicación que observaste. No supone la intención de alguien por su postura, contacto visual o apariencia."
+   },
+   "review": "c08",
+   "path": "col"
+  }
+ ],
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
 }

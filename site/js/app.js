@@ -140,6 +140,8 @@
   // Each area points at the page's existing section(s) or an existing studio; nothing is copied.
   const AREAS = [
     { id: "textbook", host: ["resources"], icon: "▤", k: ["Read", "Leer"], t: ["Textbook and readings", "Libro de texto y lecturas"], d: ["Exploring Public Speaking, chapter by chapter, plus slide decks and research tools.", "Exploring Public Speaking por capítulos, presentaciones y herramientas de investigación."] },
+    // Finding 031 (Nov 29, candidate): the Communication Theory Library, listed only when its data has loaded (the production filter removes it until approved).
+    { id: "theory", go: () => "#/theory", show: () => !!(window.SLTheory && window.SLTheory.data()), icon: "◇", k: ["Explore", "Explorar"], t: ["Communication Theory Library", "Biblioteca de teorías de la comunicación"], d: ["The theories, models and frameworks behind the skills, searchable in English and Spanish. Optional; nothing is scored.", "Las teorías, modelos y marcos detrás de las habilidades, con búsqueda en inglés y español. Opcional; nada se califica."] },
     { id: "videos", host: ["videos"], icon: "▷", k: ["Watch", "Ver"], t: ["Model speeches and videos", "Discursos modelo y videos"], d: ["Student example speeches and instructional videos for every module.", "Discursos de ejemplo de estudiantes y videos para cada módulo."] },
     { id: "speeches", host: ["speeches"], icon: "❝", k: ["Analyze", "Analizar"], t: ["Voices of Change", "Voces del cambio"], d: ["Speeches that changed history, with analysis questions.", "Discursos que cambiaron la historia, con preguntas de análisis."] },
     { id: "assignments", go: () => `#/unit/${X.currentUnitId() || 1}/guide`, icon: "✎", k: ["Prepare", "Preparar"], t: ["Speech assignment guides", "Guías de los discursos"], d: ["Requirements for each speech in the module guide.", "Los requisitos de cada discurso en la guía del módulo."] },
@@ -155,13 +157,13 @@
   let rq = "";
   function viewResources() {
     const q = rq.trim().toLowerCase();
-    const list = AREAS.filter(a => !q || [two(a.t), two(a.d), two(a.k)].join(" ").toLowerCase().includes(q));
+    const shown = AREAS.filter(a => !a.show || a.show()), list = shown.filter(a => !q || [two(a.t), two(a.d), two(a.k)].join(" ").toLowerCase().includes(q));
     return `<div class="wrap sl2 app-view app-res" id="sl2-main" data-notr>
       <p class="app-eyebrow">${L("Read · Watch · Reference", "Leer · Ver · Consultar")}</p>
       <h1 class="sl2-h1">${L("Resources", "Recursos")}</h1>
       <p class="sl2-lead">${L("Everything you need to read, watch and prepare, without leaving Speaking Lab.", "Todo lo que necesitas leer, ver y preparar, sin salir de Speaking Lab.")}</p>
       <p class="app-search"><label for="appResQ">${L("Search resources", "Buscar recursos")}</label> <input id="appResQ" type="search" value="${h(rq)}" autocomplete="off"></p>
-      <p class="sl2-small" role="status">${L(`${list.length} of ${AREAS.length} areas`, `${list.length} de ${AREAS.length} áreas`)}</p>
+      <p class="sl2-small" role="status">${L(`${list.length} of ${shown.length} areas`, `${list.length} de ${shown.length} áreas`)}</p>
       <ul class="app-grid">${list.map(a => `<li class="app-card"><div class="app-icon" aria-hidden="true">${a.icon}</div><p class="app-eyebrow">${h(two(a.k))}</p>
         <h3><a class="app-cardlink" href="${a.go ? h(a.go()) : `#/resources/${a.id}`}">${h(two(a.t))}</a></h3><p>${h(two(a.d))}</p>
         ${a.links ? `<p class="sl2-small">${a.links.map(([href, t]) => `<a href="${href}">${h(two(t))}</a>`).join(" · ")}</p>` : ""}
@@ -232,8 +234,11 @@
         <p class="sl2-small">${n === 0 ? L("The sound files have not been added to Speaking Lab yet, so nothing will play.", "Los archivos de sonido todavía no se han agregado a Speaking Lab, así que no sonará nada.") : n == null ? "" : L(`${n} sounds available.`, `${n} sonidos disponibles.`)}</p></div>
         ${check("anim", `<b>${L("Achievement animations", "Animaciones de logros")}</b>`)}
         <fieldset class="app-fs"><legend>${L("Motion", "Movimiento")}</legend>${radio("app-motion", "device", P.motion, L("Follow my device setting", "Seguir el ajuste de mi dispositivo"), " data-app-motion")}${radio("app-motion", "reduce", P.motion, L("Reduce motion", "Reducir el movimiento"), " data-app-motion")}</fieldset>
+        <fieldset class="app-fs"><legend>${L("Duke, your learning companion", "Duke, tu compañero de aprendizaje")}</legend>${radio("app-duke", "on", P.companion || "on", L("Show welcomes, tips and encouragement", "Mostrar bienvenidas, consejos y ánimo"), " data-app-duke")}${radio("app-duke", "celebrate", P.companion || "on", L("Only celebrations", "Solo celebraciones"), " data-app-duke")}${radio("app-duke", "off", P.companion || "on", L("Off", "Desactivado"), " data-app-duke")}</fieldset>
+        <p class="sl2-small">${L("Duke never gives answers, never talks over a recording or a timer, and never covers your work.", "Duke nunca da respuestas, nunca habla sobre una grabación o un temporizador y nunca tapa tu trabajo.")}</p>
         <p class="sl2-small">${SLSound.reducedMotion() ? L("Motion is reduced: celebrations appear without animation.", "Movimiento reducido: las celebraciones aparecen sin animación.") : L("Celebrations use a short, gentle animation you can close right away.", "Las celebraciones usan una animación breve y suave que puedes cerrar de inmediato.")}</p>
       </section>
+      ${window.SLSupports && SLSupports.studentHtml ? SLSupports.studentHtml() : ""}
       <section class="app-card" aria-labelledby="pf-work"><p class="app-eyebrow">${L("Your work", "Tu trabajo")}</p><h2 class="sl2-h2" id="pf-work">${L("Progress backup", "Copia de tu progreso")}</h2>
         <p>${L("Your progress is saved only in this browser on this computer. Clearing the browser or using another computer starts fresh unless you restore a backup file.", "Tu progreso se guarda solo en este navegador y en esta computadora. Si borras el navegador o usas otra computadora, empiezas de nuevo a menos que restaures una copia.")}</p>
         <p class="sl2-btns"><button type="button" class="btn" data-mywork="1">${L("Back up or restore my progress", "Copiar o restaurar mi progreso")}</button></p>
@@ -241,7 +246,7 @@
       </section>
       <section class="app-card" aria-labelledby="pf-teach"><p class="app-eyebrow">${L("Teacher", "Maestro")}</p><h2 class="sl2-h2" id="pf-teach">${L("Teacher access", "Acceso del maestro")}</h2>
         <p class="sl2-small">${L("A classroom convenience code for Mr. Bennett, not a secure sign-in.", "Un código de conveniencia para el Sr. Bennett, no un inicio de sesión seguro.")}</p>
-        <p class="sl2-btns"><button type="button" class="btn" data-sl2-teacher="1">${L("Teacher tools", "Herramientas del maestro")}</button></p>
+        <p class="sl2-btns"><button type="button" class="btn" data-sl2-teacher="1">${L("Teacher tools", "Herramientas del maestro")}</button> <a class="btn" href="#/supports">${L("Learning Support Manager (teacher)", "Administrador de apoyos (maestro)")}</a></p>
       </section>
       </div>
       <p role="status" class="sl2-small" id="appPrefMsg"></p>
@@ -254,6 +259,7 @@
     const t = e.target;
     if (t.matches("[data-app-pref]")) { const k = t.dataset.appPref; SLSound.set({ [k]: k === "volume" ? Number(t.value) : t.checked }); keepFocus(`[data-app-pref="${k}"]`); msg(L("Saved.", "Guardado.")); return; }
     if (t.matches("[data-app-motion]")) { SLSound.set({ motion: t.value }); keepFocus(`[data-app-motion][value="${t.value}"]`); return; }
+    if (t.matches("[data-app-duke]")) { SLSound.set({ companion: t.value }); keepFocus(`[data-app-duke][value="${t.value}"]`); msg(L("Saved.", "Guardado.")); return; }
     if (t.matches("[data-app-theme]")) { document.documentElement.dataset.theme = t.value; try { localStorage.setItem("speakup-theme", t.value); } catch (er) {} const b = $id("themeBtn"); if (b) b.setAttribute("aria-pressed", String(t.value === "dark")); return; }
     if (t.matches("[data-app-path]")) { const v = t.value; if (v === "col") { chooseLevel("col", t); keepFocus('[data-app-path][value="col"]'); } else { X.choosePath(v, t, true); keepFocus(`[data-app-path][value="${v}"]`); } return; }
     if (t.matches("[data-app-f]")) { F[t.dataset.appF] = t.value; keepFocus(`[data-app-f="${t.dataset.appF}"]`); }

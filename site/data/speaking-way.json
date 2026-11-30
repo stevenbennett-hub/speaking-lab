@@ -1,0 +1,574 @@
+{
+ "$comment": "The Bulldog Speaking Way (Nov 29, 2026; Claude draft for Mr. Bennett's review; Spanish needs a fluent reviewer). One source for every place PVLEGS appears (the lesson, the quick reference #/speaking-way, Impromptu feedback, the post-speech reflection, the Teaching Guide). Framework: Palmer (2011), taught in original words. Production-filtered until approved.",
+ "schema": 1,
+ "status": "approved",
+ "review": {
+  "en": "approved",
+  "es": "approved"
+ },
+ "esTerms": {
+  "status": "proposed",
+  "by": "Mr. Bennett, Nov 29, 2026 (RC9 directive)",
+  "note": "Proposed Spanish names for the six skills; the English acronym PVLEGS stays. Needs a fluent human review before production."
+ },
+ "title": {
+  "en": "The Bulldog Speaking Way",
+  "es": "La manera Bulldog de hablar"
+ },
+ "acronym": "PVLEGS",
+ "chant": {
+  "en": "P-V-L-E-G-S: Poise, Voice, Life, Eye contact, Gestures, Speed. That's the Bulldog Speaking Way!",
+  "es": "P-V-L-E-G-S: Poise (serenidad y presencia), Voice (voz), Life (expresividad), Eye contact (contacto visual y conexión), Gestures (gestos), Speed (ritmo). ¡Esa es la manera Bulldog de hablar!"
+ },
+ "duke": {
+  "en": "Before every speech, run the letters: P-V-L-E-G-S. Pick one to focus on. You don't need all six to be perfect; you need one to be better than last time.",
+  "es": "Antes de cada discurso, repasa las letras: P-V-L-E-G-S. Elige una para concentrarte. No necesitas que las seis salgan perfectas; necesitas que una salga mejor que la vez pasada."
+ },
+ "yourWay": {
+  "en": "Every letter has more than one right way. If an accommodation or your plan changes how you present (seated, notes, a different way to connect, a communication support), your way counts.",
+  "es": "Cada letra tiene más de una forma correcta. Si una adaptación o tu plan cambia cómo presentas (sentado, con notas, otra forma de conectar, un apoyo de comunicación), tu manera cuenta."
+ },
+ "credit": {
+  "en": "PVLEGS was created by Erik Palmer (Well Spoken: Teaching Speaking to All Students, Stenhouse, 2011). The Speaking Lab didn't invent it; we explain it here in our own words.",
+  "es": "PVLEGS fue creado por Erik Palmer (Well Spoken: Teaching Speaking to All Students, Stenhouse, 2011). El Speaking Lab no lo inventó; aquí lo explicamos con nuestras propias palabras."
+ },
+ "tagline": {
+  "en": "Six skills. One confident voice.",
+  "es": "Seis habilidades. Una voz segura."
+ },
+ "letters": [
+  {
+   "id": "P",
+   "word": {
+    "en": "Poise",
+    "es": "Poise · serenidad y presencia"
+   },
+   "line": {
+    "en": "Compose yourself and speak with purpose, even if you feel nervous.",
+    "es": "Recupera la calma y habla con propósito, aunque sientas nervios."
+   },
+   "example": {
+    "en": "Before her first word, Maya sets her notes down, settles her feet (or her chair), takes one breath and looks at the room.",
+    "es": "Antes de su primera palabra, Maya deja sus notas, afirma los pies (o la silla), respira una vez y mira al salón."
+   },
+   "challenge": {
+    "en": "Starting before you're ready, or habits you can choose to change (clicking a pen, opening with “sorry”), pull attention from your message. Movement your body needs is never a Poise problem.",
+    "es": "Empezar antes de estar listo, o hábitos que puedes decidir cambiar (presionar un bolígrafo, empezar con «perdón»), distraen de tu mensaje. El movimiento que tu cuerpo necesita nunca es un problema de Poise."
+   },
+   "try": {
+    "en": "Settle before your first word: notes ready, one breath, then begin on purpose.",
+    "es": "Prepárate antes de la primera palabra: notas listas, una respiración y luego empieza con intención."
+   },
+   "practice": {
+    "en": "Take your ready position for five seconds, then say your name and one sentence. Your partner names one thing that showed you were ready.",
+    "es": "Toma tu posición de listo durante cinco segundos y luego di tu nombre y una oración. Tu compañero nombra algo que mostró que estabas listo."
+   },
+   "your": {
+    "en": "Standing or seated, with any movement your body needs. Poise means purpose, not stillness or looking a certain way.",
+    "es": "De pie o sentado, con el movimiento que tu cuerpo necesite. Poise significa propósito, no quedarse inmóvil ni verse de cierta manera."
+   }
+  },
+  {
+   "id": "V",
+   "word": {
+    "en": "Voice",
+    "es": "Voice · voz"
+   },
+   "line": {
+    "en": "Say every word clearly, at the right volume for the room (with approved amplification or a communication device if that's your plan).",
+    "es": "Pronuncia cada palabra con claridad y con el volumen adecuado para el salón (con amplificación aprobada o un dispositivo de comunicación si ese es tu plan)."
+   },
+   "example": {
+    "en": "Jordan says, “My name is Jordan Reyes,” so the back row hears every sound, right to the last letter.",
+    "es": "Jordan dice: «Me llamo Jordan Reyes», y la última fila oye cada sonido, hasta la última letra."
+   },
+   "challenge": {
+    "en": "Trailing off: the first words are strong, then the ends of sentences fade or get swallowed.",
+    "es": "Apagarse: las primeras palabras salen fuertes y el final de las oraciones se pierde."
+   },
+   "try": {
+    "en": "Aim your voice at the back row; finish the ends of your words.",
+    "es": "Dirige tu voz a la última fila; termina bien el final de las palabras."
+   },
+   "practice": {
+    "en": "Say your first sentence twice: once to your partner, then to the back wall. Your partner tells you whether the last word came through.",
+    "es": "Di tu primera oración dos veces: una a tu compañero y otra a la pared del fondo. Tu compañero te dice si se oyó la última palabra."
+   },
+   "your": {
+    "en": "Approved amplification, a communication device or another approved support counts as Voice.",
+    "es": "La amplificación aprobada, un dispositivo de comunicación u otro apoyo aprobado cuentan como Voice."
+   }
+  },
+  {
+   "id": "L",
+   "word": {
+    "en": "Life",
+    "es": "Life · expresividad"
+   },
+   "line": {
+    "en": "Let your voice and expression show you care about the message.",
+    "es": "Deja que tu voz y tu expresión muestren que el mensaje te importa."
+   },
+   "example": {
+    "en": "Talking about her grandmother's kitchen, Ana's voice warms and slows on “that's where I learned to listen.”",
+    "es": "Al hablar de la cocina de su abuela, la voz de Ana se vuelve cálida y más lenta en «ahí aprendí a escuchar»."
+   },
+   "challenge": {
+    "en": "Monotone: every sentence has the same tone, so the important idea sounds like everything else.",
+    "es": "Monotonía: todas las oraciones tienen el mismo tono y la idea importante suena igual que lo demás."
+   },
+   "try": {
+    "en": "Change your tone for the important word; let a story sound like a story.",
+    "es": "Cambia el tono en la palabra importante; que una historia suene a historia."
+   },
+   "practice": {
+    "en": "Say “This is the part that matters most” three ways: calm, excited and serious. Choose the one that fits your speech.",
+    "es": "Di «Esta es la parte que más importa» de tres maneras: tranquila, emocionada y seria. Elige la que va con tu discurso."
+   },
+   "your": {
+    "en": "Expression looks different on different speakers; Life doesn't have to be loud.",
+    "es": "La expresión se ve distinta en cada orador; Life no tiene que ser fuerte."
+   }
+  },
+  {
+   "id": "E",
+   "word": {
+    "en": "Eye contact",
+    "es": "Eye contact · contacto visual y conexión"
+   },
+   "line": {
+    "en": "Connect with your audience in a way that works for you, not just with your notes.",
+    "es": "Conecta con tu público de una manera que funcione para ti, no solo con tus notas."
+   },
+   "example": {
+    "en": "Devon glances at his key word, looks up and shares the idea with one side of the room, then the other.",
+    "es": "Devon mira su palabra clave, levanta la vista y comparte la idea con un lado del salón y luego con el otro."
+   },
+   "challenge": {
+    "en": "Talking to the card or the screen, so the audience feels left out of the conversation.",
+    "es": "Hablarle a la tarjeta o a la pantalla, y el público se siente fuera de la conversación."
+   },
+   "try": {
+    "en": "Look up at the end of each idea and share it with a different part of the room.",
+    "es": "Levanta la vista al final de cada idea y compártela con otra parte del salón."
+   },
+   "practice": {
+    "en": "Read one key word, look up, and say the whole idea to your partner before you look down again.",
+    "es": "Lee una palabra clave, levanta la vista y dile la idea completa a tu compañero antes de volver a mirar abajo."
+   },
+   "your": {
+    "en": "Eye contact, looking toward the room, or another way of connecting that works for you and your plan. Cultures and people connect differently.",
+    "es": "Contacto visual, mirar hacia el salón u otra forma de conectar que funcione para ti y tu plan. Las culturas y las personas conectan de maneras distintas."
+   }
+  },
+  {
+   "id": "G",
+   "word": {
+    "en": "Gestures",
+    "es": "Gestures · gestos"
+   },
+   "line": {
+    "en": "Use movement or expression on purpose, to match your words.",
+    "es": "Usa el movimiento o la expresión con intención, de acuerdo con tus palabras."
+   },
+   "example": {
+    "en": "Saying “three reasons,” Luis holds up three fingers, then lets his hands rest until his next point.",
+    "es": "Al decir «tres razones», Luis muestra tres dedos y luego deja las manos en reposo hasta su siguiente idea."
+   },
+   "challenge": {
+    "en": "Hands that never stop moving, or hands hidden the whole time, so movement doesn't match meaning.",
+    "es": "Manos que nunca paran, o manos escondidas todo el tiempo, y el movimiento no acompaña al significado."
+   },
+   "try": {
+    "en": "Plan one gesture for your main point; let your hands rest the rest of the time.",
+    "es": "Planea un gesto para tu idea principal; deja las manos en reposo el resto del tiempo."
+   },
+   "practice": {
+    "en": "Pick one sentence from your speech and plan one gesture or facial expression that matches it. Show your partner.",
+    "es": "Elige una oración de tu discurso y planea un gesto o una expresión facial que la acompañe. Muéstrasela a tu compañero."
+   },
+   "your": {
+    "en": "Movement in the way your body allows; a facial expression or a head movement counts too.",
+    "es": "Movimiento de la manera que tu cuerpo permita; una expresión facial o un movimiento de cabeza también cuentan."
+   }
+  },
+  {
+   "id": "S",
+   "word": {
+    "en": "Speed",
+    "es": "Speed · ritmo"
+   },
+   "line": {
+    "en": "Not too fast, not too slow; pause for emphasis.",
+    "es": "Ni muy rápido ni muy lento; haz pausas para dar énfasis."
+   },
+   "example": {
+    "en": "After her opening question, Keisha pauses for one beat, so the question stays in the air before she answers it.",
+    "es": "Después de su pregunta inicial, Keisha hace una pausa de un tiempo, y la pregunta queda en el aire antes de que la responda."
+   },
+   "challenge": {
+    "en": "Rushing to get it over with, especially at the end, so the last idea is lost.",
+    "es": "Apresurarse para terminar pronto, sobre todo al final, y la última idea se pierde."
+   },
+   "try": {
+    "en": "Pause after your hook and before your ending; count one beat.",
+    "es": "Haz una pausa después del gancho y antes del final; cuenta un tiempo."
+   },
+   "practice": {
+    "en": "Mark two pauses in your opening with a slash ( / ). Say it with the pauses while your partner counts the beats.",
+    "es": "Marca dos pausas en tu inicio con una barra ( / ). Dilo con las pausas mientras tu compañero cuenta los tiempos."
+   },
+   "your": {
+    "en": "Your natural pace is the starting point; aim for clear, not rushed. Language and processing supports may change your pace, and that's fine.",
+    "es": "Tu ritmo natural es el punto de partida; busca claridad, no prisa. Los apoyos de idioma o de procesamiento pueden cambiar tu ritmo, y está bien."
+   }
+  }
+ ],
+ "parts": {
+  "line": {
+   "en": "What it means",
+   "es": "Qué significa"
+  },
+  "example": {
+   "en": "What it sounds and looks like",
+   "es": "Cómo suena y cómo se ve"
+  },
+  "challenge": {
+   "en": "A common challenge",
+   "es": "Un reto común"
+  },
+  "try": {
+   "en": "Duke's strategy",
+   "es": "La estrategia de Duke"
+  },
+  "practice": {
+   "en": "Practice (1 minute)",
+   "es": "Práctica (1 minuto)"
+  },
+  "your": {
+   "en": "Your way counts",
+   "es": "Tu manera cuenta"
+  }
+ },
+ "feedback": {
+  "en": "PVLEGS feedback: name one letter that was strong and one letter to try next time.",
+  "es": "Retroalimentación PVLEGS: nombra una letra que salió fuerte y una letra para intentar la próxima vez."
+ },
+ "semester": [
+  {
+   "where": {
+    "en": "Module 1 · Impromptu Speaking Challenge",
+    "es": "Módulo 1 · Reto de discurso improvisado"
+   },
+   "use": {
+    "en": "Partner feedback by letter",
+    "es": "Retroalimentación en pareja por letra"
+   }
+  },
+  {
+   "where": {
+    "en": "Module 1 · Self-Introduction Speech",
+    "es": "Módulo 1 · Discurso de presentación"
+   },
+   "use": {
+    "en": "Self-check before you speak; reflection after",
+    "es": "Autoevaluación antes de hablar; reflexión después"
+   }
+  },
+  {
+   "where": {
+    "en": "Modules 3–6 · every speech",
+    "es": "Módulos 3–6 · cada discurso"
+   },
+   "use": {
+    "en": "Rehearsal focus letter and peer feedback",
+    "es": "Letra de enfoque para ensayar y retroalimentación entre compañeros"
+   }
+  },
+  {
+   "where": {
+    "en": "Module 4 · Delivery Methods",
+    "es": "Módulo 4 · Métodos de presentación"
+   },
+   "use": {
+    "en": "Compare PVLEGS across impromptu, extemporaneous and manuscript",
+    "es": "Compara PVLEGS en lo improvisado, lo extemporáneo y lo leído"
+   }
+  }
+ ],
+ "posters": [
+  {
+   "id": "use-ai",
+   "title": {
+    "en": "Use AI the Right Way",
+    "es": "Usa la IA de la manera correcta"
+   },
+   "lede": {
+    "en": "Let AI support your learning, not replace it.",
+    "es": "Deja que la IA apoye tu aprendizaje, no que lo reemplace."
+   },
+   "first": {
+    "en": "First, check your assignment's AI level. Your teacher sets it for each assignment; the class default is Grammar and spelling only.",
+    "es": "Primero, revisa el nivel de IA de tu tarea. Tu profesor lo fija para cada tarea; el nivel de la clase es Solo gramática y ortografía."
+   },
+   "items": [
+    {
+     "label": {
+      "en": "Grammar",
+      "es": "Gramática"
+     },
+     "level": "grammar",
+     "text": {
+      "en": "Check spelling, grammar and sentence clarity in writing you wrote yourself.",
+      "es": "Revisa la ortografía, la gramática y la claridad de oraciones que escribiste tú."
+     }
+    },
+    {
+     "label": {
+      "en": "Clarify",
+      "es": "Aclarar"
+     },
+     "level": "coach",
+     "text": {
+      "en": "Ask AI to explain directions or a concept in other words.",
+      "es": "Pide a la IA que explique instrucciones o un concepto con otras palabras."
+     }
+    },
+    {
+     "label": {
+      "en": "Brainstorm",
+      "es": "Generar ideas"
+     },
+     "level": "coach",
+     "text": {
+      "en": "Ask questions that help you think of ideas; the ideas you use are yours.",
+      "es": "Haz preguntas que te ayuden a ti a pensar; las ideas que uses son tuyas."
+     }
+    },
+    {
+     "label": {
+      "en": "Organize",
+      "es": "Organizar"
+     },
+     "level": "coach",
+     "text": {
+      "en": "Get feedback on the order of your ideas; AI doesn't write your outline.",
+      "es": "Pide comentarios sobre el orden de tus ideas; la IA no escribe tu esquema."
+     }
+    },
+    {
+     "label": {
+      "en": "Practice",
+      "es": "Practicar"
+     },
+     "level": "coach",
+     "text": {
+      "en": "Rehearse with AI as a listener or question-asker.",
+      "es": "Ensaya con la IA como oyente o para que te haga preguntas."
+     }
+    },
+    {
+     "label": {
+      "en": "Support",
+      "es": "Apoyo"
+     },
+     "level": "teacher",
+     "text": {
+      "en": "Use the approved AI prompts in our Speaking Labs.",
+      "es": "Usa las instrucciones de IA aprobadas en nuestros Speaking Labs."
+     }
+    }
+   ],
+   "always": {
+    "en": "Always: use only teacher-approved AI tools. Never type personal or confidential information (yours or anyone else's). Never use a citation or fact you haven't found and checked in a real source; AI can invent sources. Tell your teacher how you used AI when the assignment asks.",
+    "es": "Siempre: usa solo herramientas de IA aprobadas por tu profesor. Nunca escribas información personal o confidencial (tuya ni de nadie). Nunca uses una cita o un dato que no hayas encontrado y comprobado en una fuente real; la IA puede inventar fuentes. Dile a tu profesor cómo usaste la IA cuando la tarea lo pida."
+   },
+   "footer": {
+    "en": "Use AI as a coach, not a substitute.",
+    "es": "Usa la IA como entrenador, no como sustituto."
+   },
+   "levelNote": {
+    "en": "These levels match the course's AI permission levels. Your assignment's level always decides.",
+    "es": "Estos niveles corresponden a los niveles de permiso de IA del curso. El nivel de tu tarea siempre decide."
+   },
+   "status": "approved"
+  },
+  {
+   "id": "your-work",
+   "title": {
+    "en": "Do Not Let AI Do the Work",
+    "es": "No permitas que la IA haga el trabajo"
+   },
+   "lede": {
+    "en": "Your speech should sound like you.",
+    "es": "Tu discurso debe sonar como tú."
+   },
+   "items": [
+    {
+     "label": {
+      "en": "Don't copy",
+      "es": "No copies"
+     },
+     "text": {
+      "en": "Don't turn in AI text as if it were your own.",
+      "es": "No entregues texto de IA como si fuera tuyo."
+     }
+    },
+    {
+     "label": {
+      "en": "Don't hand it off",
+      "es": "No delegues"
+     },
+     "text": {
+      "en": "Don't let AI write your whole speech or your slides.",
+      "es": "No dejes que la IA escriba todo tu discurso ni tus diapositivas."
+     }
+    },
+    {
+     "label": {
+      "en": "Don't stop thinking",
+      "es": "No dejes de pensar"
+     },
+     "text": {
+      "en": "Your ideas, your examples and your voice still matter.",
+      "es": "Tus ideas, tus ejemplos y tu voz siguen importando."
+     }
+    },
+    {
+     "label": {
+      "en": "Don't skip sources",
+      "es": "No te saltes las fuentes"
+     },
+     "text": {
+      "en": "Read your sources instead of relying only on AI. AI can invent sources; never cite one you haven't opened.",
+      "es": "Lee tus fuentes en lugar de confiar solo en la IA. La IA puede inventar fuentes; nunca cites una que no hayas abierto."
+     }
+    },
+    {
+     "label": {
+      "en": "Don't skip fact-checking",
+      "es": "No te saltes la verificación"
+     },
+     "text": {
+      "en": "Check important facts before you use them.",
+      "es": "Comprueba los datos importantes antes de usarlos."
+     }
+    },
+    {
+     "label": {
+      "en": "Be ready",
+      "es": "Prepárate"
+     },
+     "text": {
+      "en": "You should be able to explain your work out loud, and tell your teacher how you used AI when the assignment asks.",
+      "es": "Debes poder explicar tu trabajo en voz alta y decirle a tu profesor cómo usaste la IA cuando la tarea lo pida."
+     }
+    }
+   ],
+   "footer": {
+    "en": "AI is a tool. Your voice is the assignment.",
+    "es": "La IA es una herramienta. Tu voz es la tarea."
+   },
+   "status": "approved"
+  }
+ ],
+ "posterLevels": {
+  "grammar": {
+   "en": "Grammar level and up",
+   "es": "nivel de gramática o más"
+  },
+  "coach": {
+   "en": "Guided coaching level and up",
+   "es": "nivel de orientación guiada o más"
+  },
+  "teacher": {
+   "en": "only when your teacher allows it",
+   "es": "solo cuando tu profesor lo permita"
+  }
+ },
+ "placements": [
+  {
+   "lesson": "u1-ethical-communication",
+   "card": "c05",
+   "kind": "poster",
+   "poster": "use-ai"
+  },
+  {
+   "lesson": "u1-ethical-communication",
+   "card": "c06",
+   "kind": "poster",
+   "poster": "your-work"
+  },
+  {
+   "lesson": "u2-credible-sources",
+   "card": "c04",
+   "kind": "poster",
+   "poster": "your-work"
+  },
+  {
+   "lesson": "u1-speaking-way",
+   "card": "c02",
+   "kind": "print"
+  },
+  {
+   "lesson": "u1-keyword-rehearsal",
+   "card": "c06",
+   "kind": "speech",
+   "speech": {
+    "en": "Self-Introduction Speech",
+    "es": "Discurso de presentación"
+   }
+  },
+  {
+   "lesson": "u2-listening-peer-feedback",
+   "card": "c07",
+   "kind": "feedback"
+  },
+  {
+   "lesson": "u3-rehearse-revise",
+   "card": "c07",
+   "kind": "speech",
+   "speech": {
+    "en": "Informative Speech",
+    "es": "Discurso informativo"
+   }
+  },
+  {
+   "lesson": "u4-delivery-methods",
+   "card": "c07",
+   "kind": "methods"
+  },
+  {
+   "lesson": "u4-demo-rehearsal",
+   "card": "c07",
+   "kind": "speech",
+   "speech": {
+    "en": "How-To / Demonstration Speech",
+    "es": "Discurso demostrativo"
+   }
+  },
+  {
+   "lesson": "u5-narrative-rehearsal",
+   "card": "c07",
+   "kind": "speech",
+   "speech": {
+    "en": "Narrative Speech",
+    "es": "Discurso narrativo"
+   }
+  },
+  {
+   "lesson": "u6-persuasive-rehearsal",
+   "card": "c07",
+   "kind": "speech",
+   "speech": {
+    "en": "Persuasive Speech",
+    "es": "Discurso persuasivo"
+   }
+  }
+ ],
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
+}

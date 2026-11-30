@@ -14,10 +14,10 @@
   "en": "I Waited This Time",
   "es": "Esta vez esperé"
  },
- "status": "draft",
+ "status": "approved",
  "review": {
-  "en": "draft",
-  "es": "draft"
+  "en": "approved",
+  "es": "approved"
  },
  "pilot": true,
  "cast": [
@@ -226,5 +226,10 @@
    "es": "Esta semana, fíjate en un momento en que alguien le habla a un grupo: en una cena familiar, un club, un equipo o una videollamada. Practica una conducta de escucha respetuosa hasta que termine."
   }
  },
- "source": "docs/c12/conversations/unit1-recaps/unit1-recaps-draft.json"
+ "source": "docs/c12/conversations/unit1-recaps/unit1-recaps-draft.json",
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
 }

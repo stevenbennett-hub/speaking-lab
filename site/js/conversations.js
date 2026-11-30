@@ -18,7 +18,7 @@
   var pick = function (v, lang) { return v ? (lang === "es" ? v.es || v.en : v.en) : ""; };
   var UI = {
     series: ["Speaking Lab Conversations", "Conversaciones de Speaking Lab"], optional: ["Optional", "Opcional"],
-    episode: ["Episode", "Episodio"], read: ["Read the conversation", "Leer la conversación"], about: ["about 1 minute", "aproximadamente 1 minuto"],
+    episode: ["Episode", "Episodio"], foundational: ["Foundations episode", "Episodio de fundamentos"], returnsF: ["Returns to the foundations episode", "Regresa al episodio de fundamentos"], read: ["Read the conversation", "Leer la conversación"], about: ["about 1 minute", "aproximadamente 1 minuto"],
     other: ["Leer en español", "Read in English"], toEs: ["Leer en español", "Leer en español"], toEn: ["Read in English", "Read in English"],
     track: ["Audio language", "Idioma del audio"],
     follow: ["Read along", "Lectura guiada"], fWord: ["Follow each word", "Seguir cada palabra"], fSpeaker: ["Follow each speaker", "Seguir a quien habla"],
@@ -137,9 +137,11 @@
     var first = audioOn ? track : lang, second = first === "es" ? "en" : "es";
     var entry = arr(R.lessons).filter(function (l) { return l.episode === ep.id; })[0] || {};
     var closing = ep.kind === "closing";
-    var unitEps = arr(R.lessons).filter(function (l) { return l.unit === ep.unit && l.episode; });
-    var num = unitEps.map(function (l) { return l.episode; }).indexOf(closing ? ep.opening : ep.id) + 1, prev = !closing && num > 1 ? unitEps[num - 2] : null;
-    var opening = closing ? unitEps[num - 1] : null;
+    // A foundational episode (Symbols and Meaning candidate, Nov 29) is never numbered, so Episodes 2–7 keep their numbers.
+    var unitEps = arr(R.lessons).filter(function (l) { return l.unit === ep.unit && l.episode && !l.label; });
+    var mine = arr(R.lessons).filter(function (l) { return l.episode === (closing ? ep.opening : ep.id); })[0] || {}, found = !!mine.label;
+    var num = found ? 0 : unitEps.map(function (l) { return l.episode; }).indexOf(closing ? ep.opening : ep.id) + 1, prev = !closing && num > 1 ? unitEps[num - 2] : null;
+    var opening = closing ? (found ? mine : unitEps[num - 1]) : null;
     var hid = "cv-h-" + esc(ep.id);
     var cast = arr(ep.cast).map(function (id) {
       var c = arr(R.characters).filter(function (x) { return x.id === id; })[0]; if (!c) return "";
@@ -189,10 +191,10 @@
         (more.length ? "<p><b>" + ui("tMore", lang) + "</b></p><ul>" + more.map(function (q) { return "<li>" + esc(pick(q, lang)) + "</li>"; }).join("") + "</ul>" : "") + '<p class="cv-small"><code>' + esc(ep.id) + "</code> · " + esc(entry.key || "") + "</p></div>";
     }
     return '<section class="cv-card sl2-card" aria-labelledby="' + hid + '" data-cv="' + esc(ep.id) + '" data-nr-cue-scope data-nr-follow="' + (audioOn ? follow : "none") + '" data-nr-autoscroll="' + (audioOn && autoscroll ? "on" : "off") + '">' +
-      '<p class="cv-kicker">' + ui(closing ? "closing" : "series", lang) + " · " + ui("episode", lang) + " " + num + ' · <span class="cv-opt">' + ui("optional", lang) + "</span></p>" +
+      '<p class="cv-kicker">' + ui(closing ? "closing" : "series", lang) + " · " + (found ? ui("foundational", lang) : ui("episode", lang) + " " + num) + ' · <span class="cv-opt">' + ui("optional", lang) + "</span></p>" +
       '<div class="cv-top"><div class="cv-cast" aria-hidden="false">' + cast + '</div><div class="cv-intro">' +
       '<h2 class="cv-title" id="' + hid + '">' + esc(pick(ep.title, lang)) + "</h2>" +
-      '<p class="cv-meta">' + esc(names(arr(ep.cast), R, lang)) + (prev ? " · " + ui("cont", lang) + " " + (num - 1) + ": " + esc(pick(prev.title, lang)) : "") + (opening ? " · " + ui("returns", lang) + " " + num + ": " + esc(pick(opening.title, lang)) : "") + "</p>" +
+      '<p class="cv-meta">' + esc(names(arr(ep.cast), R, lang)) + (prev ? " · " + ui("cont", lang) + " " + (num - 1) + ": " + esc(pick(prev.title, lang)) : "") + (opening ? " · " + (found ? ui("returnsF", lang) : ui("returns", lang) + " " + num) + ": " + esc(pick(opening.title, lang)) : "") + "</p>" +
       (ep.objectives && ep.objectives.learn ? '<p class="cv-goal"><b>' + ui("goal", lang) + "</b> " + esc(pick(ep.objectives.learn, lang)) + "</p>" : "") + "</div></div>" +
       player +
       wordsToKnow(ep, lang, o.support) +
@@ -236,8 +238,8 @@
         (l.title ? esc(pick(l.title, lang)) : "—") + "</td><td>" + esc(names(arr(l.cast), R, lang) || "—") + "</td><td>" + (l.site ? (lang === "es" ? "sí" : "yes") : "—") + "</td></tr>"; }).join("");
     var arcs = arr(R.arcs).map(function (a) { return "<li><b>" + esc(U(a.unit)) + ":</b> " + esc(a.arc) + (a.theme ? " · " + esc(a.theme) : "") + " · <i>" + esc(pick(a.film, lang)) + "</i></li>"; }).join("");
     return '<div class="cv-reg" data-notr><p class="app-eyebrow">' + (lang === "es" ? "Vista previa del profesor · borrador" : "Teacher preview · draft") + '</p><h1 class="sl2-h1">' + ui("series", lang) + "</h1>" +
-      '<p class="sl2-lead">' + (lang === "es" ? c.drafted + " de 52 conversaciones redactadas en el repositorio · " + c.awaitingPackage + " con paquete pendiente · " + c.planned + " planeadas · " + c.onSite + " en el sitio (piloto del Módulo 1)."
-        : c.drafted + " of 52 conversations drafted in the repository · " + c.awaitingPackage + " awaiting a package · " + c.planned + " planned · " + c.onSite + " on the site (Module 1 pilot).") + "</p>" +
+      '<p class="sl2-lead">' + (lang === "es" ? c.drafted + " de " + c.lessons + " conversaciones redactadas en el repositorio · " + c.awaitingPackage + " con paquete pendiente · " + c.planned + " planeadas · " + c.onSite + " en el sitio (piloto del Módulo 1)."
+        : c.drafted + " of " + c.lessons + " conversations drafted in the repository · " + c.awaitingPackage + " awaiting a package · " + c.planned + " planned · " + c.onSite + " on the site (Module 1 pilot).") + "</p>" +
       '<section class="sl2-card"><h2 class="sl2-h3">' + (lang === "es" ? "Temporada 1" : "Season One") + "</h2><ul>" + arcs + "</ul></section>" +
       // Beyond the Lesson (Nov 28): the closing conversations, with the pilot status. Each opens at the end of its lesson.
       (arr(R.recaps).length ? '<section class="sl2-card cv-recaps"><h2 class="sl2-h3">' + ui("closing", lang) + " (" + arr(R.recaps).length + ')</h2><div class="sl2-tablewrap"><table class="sl2-table"><thead><tr><th scope="col">' + (lang === "es" ? "Primera clase" : "First class") + '</th><th scope="col">' + (lang === "es" ? "Conversación de cierre" : "Closing conversation") + '</th><th scope="col">' + (lang === "es" ? "Lección" : "Lesson") + '</th><th scope="col">' + (lang === "es" ? "Estudiantes" : "Students") + "</th></tr></thead><tbody>" +

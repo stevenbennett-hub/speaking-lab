@@ -105,7 +105,7 @@
   /** Slice 12: show an existing classic section (labs, videos, speeches, rubrics, …) inside an application view.
       The same element moves in and back out (a marker comment keeps its place), so nothing is copied and every
       lab keeps its own code and storage. */
-  function host(id, slot) { const hm = homeOf(id); if (!hm || !slot) return null; slot.appendChild(hm.el); return hm.el; }
+  function host(id, slot) { const hm = homeOf(id); if (!hm || !slot) return null; hm.el.setAttribute("data-tr", ""); slot.appendChild(hm.el); return hm.el; }
   const putHome = () => Object.values(homes).forEach(({ el, mark }) => { if (el.parentNode !== mark.parentNode || el.previousSibling !== mark) mark.parentNode.insertBefore(el, mark.nextSibling); });
   const skip = document.querySelector("a.skip");
 
@@ -196,6 +196,8 @@
     if (route.name === "unit") mountUnitParts();
     // C12 Phase B: My Learning Journey (SkillScore and lesson badges) on My Achievements, filled by js/skillscore.js.
     if (route.name === "achievements" && window.SLSkill && SLSkill.ui && SLSkill.ui.journey) SLSkill.ui.journey(lang);
+    // Finding 025: the Communication Growth card (completion date only; never reflection answers).
+    if (route.name === "achievements" && window.SLReflect && SLReflect.data()) { const rs = document.getElementById("rf-ach-slot"); if (rs) rs.innerHTML = SLReflect.achievementsCard(); }
     if (route.name === "home" && window.SLCourse) SLCourse.afterHome();
     if (window.SLGuided && SLGuided.mount) SLGuided.mount(root); // L5: fills the Guided Learning steps, if this view has a lesson
     if (focus) { const hd = root.querySelector("h1"); if (hd) { hd.tabIndex = -1; hd.focus({ preventScroll: true }); } window.scrollTo(0, 0); }
@@ -203,7 +205,7 @@
   /** In the student view, "My course" is the current header link. */
   function markNav(on) {
     // Today's Lesson while in a unit's Today tab, My Achievements on that page, Lesson Manager for teacher pages, else My Course.
-    const r = route || {}, NAVR = { today: "#/today", calendar: "#/calendar", achievements: "#/achievements", labs: "#/labs", resources: "#/resources", preferences: "#/preferences", btp: "#/labs", ai: "#/labs", research: "#/labs" };
+    const r = route || {}, NAVR = { today: "#/today", calendar: "#/calendar", achievements: "#/achievements", labs: "#/labs", resources: "#/resources", preferences: "#/preferences", btp: "#/labs", ai: "#/labs", research: "#/labs", theory: "#/resources", "speaking-way": "#/resources" }; // Combined RC8 (Nov 29): the Theory Library and the Speaking Way reference sit under Resources
     const cur = !on ? null : r.name === "unit" && r.tab === "today" && !r.day ? "#/today" : r.name === "unit" && r.tab === "labs" ? "#/labs" : NAVR[r.name] || (EXTRA[r.name] && ["teacher", "present", "sub", "demo"].includes(r.name) ? "#/teacher" : "#/");
     document.querySelectorAll("header nav.links a, header a.navteacher, header a.prefbtn").forEach(a => { if (on && a.getAttribute("href") === cur) a.setAttribute("aria-current", "page"); else if (on || a.getAttribute("aria-current") === "page") a.removeAttribute("aria-current"); });
   }
@@ -305,7 +307,7 @@
     </div>`;
   }
   function tile(i, isCur) {
-    const u = i.u, st = STATE[i.state], title = trText(u.title), blurb = trText(u.blurb).split(/(?<=\.)\s/)[0];
+    const u = i.u, st = STATE[i.state], title = trText(u.title), blurb = trText(u.blurb).replace(/\.\s/, ".\u0000").split("\u0000")[0]; /* RC9: no regex lookbehind (Safari before 16.4) */
     const pr = i.pr, prog = i.state === "locked" ? L(`Opens ${fmtAt(i.at)}`, `Se abre el ${fmtAt(i.at)}`)
       : pr.quizBest == null && pr.testBest == null ? L("Not started on this computer", "Sin empezar en esta computadora")
       : [pr.quizBest != null ? L(`Reading check ${pr.quizBest}%`, `Comprobación de lectura ${pr.quizBest}%`) : "", pr.testBest != null ? L(`Practice test ${pr.testBest}%`, `Examen de práctica ${pr.testBest}%`) : ""].filter(Boolean).join(" · ");
@@ -776,6 +778,7 @@
       <p class="sl2-small">${L("A module is completed when its reading check is 80% or higher and its practice test is done.", "Un módulo está completado cuando su comprobación de lectura es de 80% o más y su examen de práctica está hecho.")}</p>
       <div class="sl2-tablewrap"><table class="sl2-table"><thead><tr><th scope="col">${L("Module", "Módulo")}</th><th scope="col">${L("Reading check (best)", "Comprobación de lectura (mejor)")}</th><th scope="col">${L("Practice test (best)", "Examen de práctica (mejor)")}</th><th scope="col">${L("Status", "Estado")}</th></tr></thead><tbody>${unitRows}</tbody></table></div>
       <section class="sl2-achsec" id="sk-journey" hidden aria-labelledby="sk-journey-h"></section>
+      <div id="rf-ach-slot"></div>
       ${sec("knowledge")}${sec("applied")}
       ${(() => { const list = st.res.filter(r => indep.includes(r.badge.id) && r.status === "active"); return list.length ? `<section class="sl2-achsec app-achsec is-independent" aria-labelledby="sl2-lv-ind"><p class="app-eyebrow">${L("Applied learning", "Aprendizaje aplicado")}</p><h2 class="sl2-h2" id="sl2-lv-ind">${L("Independent mastery", "Dominio independiente")}</h2><p class="sl2-small">${L("Badges that bring several skills together across a whole experience, done on your own.", "Insignias que reúnen varias habilidades en toda una experiencia, hechas por tu cuenta.")}</p><ul class="sl2-badges">${list.map(badgeCard).join("")}</ul></section>` : ""; })()}
       ${sec("communication")}
@@ -860,6 +863,6 @@
   }
   try { achState(); } catch (e) {} // records anything already earned, silently (no celebration on load)
   try { if (window.SLSound) SLSound.unitOpened(null, openUnitIds(), false); } catch (e) {} // first visit: units already open are recorded silently
-  window.SL2 = { IN_APP, dayParts, addRoute, host, choosePath, supportToggle, groupBar, viewDay, unitById, STATE, AC, SUPPORT_LEVELS, path, colEnabled: () => COL_ENABLED, colUnlocked: () => colUnlocked(), siteBase, refresh, route: () => route, currentUnitId, unitInfo, lessonModel, groupKey, keyFolded, recoveriesFor, glPieces: day => GLP[day] || null, opts, weeks, fmtLong, fmtShort, fmtAt, lessonKey, unitOpen, released, releasedAt, lockedNotice, achState, supportsOn, supportLevel, teacherOn, aiOf, aiNow, aiLevel, aiCard, ICON, h, L, pick, other, today, now, group, DEFAULT_EXPECT };
+  window.SL2 = { IN_APP, dayParts, addRoute, host, choosePath, supportToggle, groupBar, viewDay, unitById, STATE, AC, SUPPORT_LEVELS, path, colEnabled: () => COL_ENABLED, colUnlocked: () => colUnlocked(), siteBase, refresh, route: () => route, currentUnitId, unitInfo, lessonModel, groupKey, keyFolded, recoveriesFor, glPieces: day => GLP[day] || null, opts, weeks, fmtLong, fmtShort, fmtAt, lessonKey, unitOpen, released, releasedAt, lockedNotice, achState, supportsOn, supportLevel, teacherOn, teacherCodeOk: v => hash("teacher", v) === D.access.teacher.codeHash, aiOf, aiNow, aiLevel, aiCard, ICON, h, L, pick, other, today, now, group, DEFAULT_EXPECT };
   go();
 })();

@@ -1,483 +1,488 @@
 {
-  "schema": 1,
-  "id": "u1-keyword-rehearsal",
-  "version": "0.1.3",
-  "status": "draft",
-  "review": {
-    "en": "draft",
-    "es": "draft"
+ "schema": 1,
+ "id": "u1-keyword-rehearsal",
+ "version": "0.1.3",
+ "status": "approved",
+ "review": {
+  "en": "approved",
+  "es": "approved"
+ },
+ "updated": "2026-11-25",
+ "changes": [
+  {
+   "version": "0.1.0",
+   "date": "2026-11-25",
+   "by": "ChatGPT",
+   "note": "Original bilingual Unit 1 completion draft."
   },
-  "updated": "2026-11-25",
-  "changes": [
-    {
-      "version": "0.1.0",
-      "date": "2026-11-25",
-      "by": "ChatGPT",
-      "note": "Original bilingual Unit 1 completion draft."
-    },
-    {
-      "version": "0.1.1",
-      "date": "2026-11-25",
-      "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
-      "note": "Spanish terminology (TERMINOLOGY_PROPOSAL.md, I-37): \"esquema de exposición\" for the speaking outline and \"público\" for the audience (vocabulary term and c07), with gender agreement. No English change."
-    },
-    {
-      "version": "0.1.2",
-      "date": "2026-11-26",
-      "by": "Claude (directed by Mr. Bennett, Nov 26, 2026)",
-      "note": "C9.1 visual integration: a corrected bilingual infographic (English and Spanish files, AI-assisted, fictional people) on c03, replacing a held C9 asset that never reached the site, with a short alt text, the full text version and a caption. Draft: human Spanish review and VoiceOver review outstanding. No lesson text, objective, check or narration changed."
-    },
-    {
-      "version": "0.1.3",
-      "date": "2026-11-26",
-      "by": "Claude, following instructor review of ChatGPT artwork",
-      "note": "C10.5 cinematic artwork on c01; fictional people, bilingual captions and alt text. No lesson text, objective, check or narration changed."
-    }
-  ],
-  "authors": [
-    {
-      "role": "curriculum",
-      "name": "ChatGPT"
-    },
-    {
-      "role": "translation",
-      "name": "ChatGPT"
-    }
-  ],
-  "title": {
-    "en": "Rehearsing from Keywords",
-    "es": "Ensayar con palabras clave"
+  {
+   "version": "0.1.1",
+   "date": "2026-11-25",
+   "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+   "note": "Spanish terminology (TERMINOLOGY_PROPOSAL.md, I-37): \"esquema de exposición\" for the speaking outline and \"público\" for the audience (vocabulary term and c07), with gender agreement. No English change."
   },
-  "summary": {
-    "en": "Prepare brief cues and practice speaking naturally.",
-    "es": "Prepara recordatorios breves y practica hablar con naturalidad."
+  {
+   "version": "0.1.2",
+   "date": "2026-11-26",
+   "by": "Claude (directed by Mr. Bennett, Nov 26, 2026)",
+   "note": "C9.1 visual integration: a corrected bilingual infographic (English and Spanish files, AI-assisted, fictional people) on c03, replacing a held C9 asset that never reached the site, with a short alt text, the full text version and a caption. Draft: human Spanish review and VoiceOver review outstanding. No lesson text, objective, check or narration changed."
   },
-  "essentialQuestion": {
-    "en": "How can notes support my message without becoming a script?",
-    "es": "¿Cómo pueden las notas apoyar mi mensaje sin convertirse en un guion?"
+  {
+   "version": "0.1.3",
+   "date": "2026-11-26",
+   "by": "Claude, following instructor review of ChatGPT artwork",
+   "note": "C10.5 cinematic artwork on c01; fictional people, bilingual captions and alt text. No lesson text, objective, check or narration changed."
+  }
+ ],
+ "authors": [
+  {
+   "role": "curriculum",
+   "name": "ChatGPT"
   },
-  "minutes": {
-    "hs": 7,
-    "col": 9
-  },
-  "path": "all",
-  "alignment": {
-    "unit": 1,
-    "module": "communication",
-    "topic": "keyword-rehearsal",
-    "textbook": [
-      {
-        "chapter": 11
-      }
-    ]
-  },
-  "objectives": {
-    "learn": {
-      "en": "I can prepare a key-word note card and rehearse my speech with a partner.",
-      "es": "Puedo preparar una tarjeta de notas con palabras clave y ensayar mi discurso con un compañero."
-    },
-    "lang": {
-      "en": "I can write key words and short phrases, not full sentences, to guide my speaking.",
-      "es": "Puedo escribir palabras clave y frases cortas, no oraciones completas, para guiar lo que digo."
-    },
-    "college": {
-      "en": "I can use a brief speaking outline to rehearse extemporaneously.",
-      "es": "Puedo usar un esquema breve para ensayar de forma extemporánea."
-    }
-  },
-  "sources": [
-    {
-      "id": "s1",
-      "type": "original",
-      "title": "Original instructional synthesis for The Speaking Lab",
-      "author": "ChatGPT",
-      "license": "original",
-      "use": "written",
-      "notes": "Aligned to L6 pacing and instructor playbook; original fictional examples. No legacy text or images reproduced."
-    },
-    {
-      "id": "s2",
-      "type": "textbook",
-      "title": "Exploring Public Speaking — libretexts-4e, Chapter 11",
-      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
-      "license": "CC BY-NC-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "use": "aligned",
-      "notes": "Chapter-level curriculum alignment; section-level comparison pending."
-    },
-    {
-      "id": "s3",
-      "type": "textbook",
-      "title": "Exploring Public Speaking — manifold-4.2, Chapter 11",
-      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
-      "license": "CC BY-NC-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "use": "aligned",
-      "notes": "Chapter-level curriculum alignment; section-level comparison pending."
-    }
-  ],
-  "readings": [
-    {
-      "id": "r1",
-      "edition": "libretexts-4e",
-      "path": "hs",
-      "role": "explore",
-      "chapter": 11,
-      "title": {
-        "en": "Delivery",
-        "es": "Delivery (en inglés)"
-      },
-      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
-      "why": {
-        "en": "Explore the related chapter for more background.",
-        "es": "Consulta el capítulo relacionado para ampliar el tema."
-      }
-    },
-    {
-      "id": "r2",
-      "edition": "manifold-4.2",
-      "path": "col",
-      "role": "explore",
-      "chapter": 11,
-      "title": {
-        "en": "Delivery",
-        "es": "Delivery (en inglés)"
-      },
-      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
-      "why": {
-        "en": "Explore the related chapter for more background.",
-        "es": "Consulta el capítulo relacionado para ampliar el tema."
-      }
-    }
-  ],
-  "vocabulary": [
-    {
-      "id": "keyword",
-      "term": {
-        "en": "key word",
-        "es": "palabra clave"
-      },
-      "pronounce": {
-        "en": "KEE wurd"
-      },
-      "def": {
-        "en": "A brief word or phrase that cues an idea.",
-        "es": "Una palabra o frase breve que recuerda una idea."
-      }
-    },
-    {
-      "id": "speaking-outline",
-      "term": {
-        "en": "speaking outline",
-        "es": "esquema de exposición"
-      },
-      "pronounce": {
-        "en": "SPEE-king OUT-line"
-      },
-      "def": {
-        "en": "A brief plan used while delivering a speech.",
-        "es": "Un plan breve que se usa al presentar un discurso."
-      }
-    },
-    {
-      "id": "extemporaneous",
-      "term": {
-        "en": "extemporaneous delivery",
-        "es": "expresión extemporánea"
-      },
-      "pronounce": {
-        "en": "ek-stem-puh-RAY-nee-us"
-      },
-      "def": {
-        "en": "Prepared speaking using brief notes and flexible wording.",
-        "es": "Expresión oral preparada con notas breves y palabras flexibles."
-      }
-    }
-  ],
-  "cards": [
-    {
-      "type": "intro",
-      "heading": {
-        "en": "Notes are cues",
-        "es": "Las notas son recordatorios"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "body": {
-        "en": [
-          "A speaking note card helps you remember ideas while keeping your attention on communicating. You prepare the message in advance, then express it in your own words as you speak. This is different from reading every sentence or improvising without preparation."
-        ],
-        "es": [
-          "Una tarjeta de notas te ayuda a recordar ideas mientras mantienes la atención en comunicar. Preparas el mensaje de antemano y luego lo expresas con tus propias palabras al hablar. Esto es distinto de leer cada oración o improvisar sin preparación."
-        ]
-      },
-      "readingIds": [
-        "r1",
-        "r2"
-      ],
-      "id": "c01",
-      "image": {
-        "src": "media/learn/u1-keyword-rehearsal/scene-c105-keyword-rehearsal.webp",
-        "present": true,
-        "kind": "illustration",
-        "ai": true,
-        "alt": {
-          "en": "A student rehearses with one small note card while a friend listens in a classroom.",
-          "es": "Un estudiante ensaya con una tarjeta pequeña mientras una compañera lo escucha en el aula."
-        },
-        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students.",
-        "license": "original",
-        "layout": "hero",
-        "width": 1600,
-        "height": 900,
-        "caption": {
-          "en": "Practice with brief cues rather than reading a full script.",
-          "es": "Ensaya con notas breves en lugar de leer un guion completo."
-        }
-      }
-    },
-    {
-      "type": "vocabulary",
-      "heading": {
-        "en": "Words for today",
-        "es": "Palabras de hoy"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "terms": [
-        "keyword",
-        "speaking-outline",
-        "extemporaneous"
-      ],
-      "id": "c02"
-    },
-    {
-      "type": "concept",
-      "heading": {
-        "en": "Build a useful note card",
-        "es": "Prepara una tarjeta útil"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "body": {
-        "en": [
-          "Use a few key words for your opening, main ideas and closing. Add brief cues for transitions or source credit when needed. Keep notes readable and organized. Follow the assignment requirements for the note card or college speaking outline."
-        ],
-        "es": [
-          "Usa unas pocas palabras clave para el inicio, las ideas principales y el cierre. Añade recordatorios breves para las transiciones o el reconocimiento de fuentes cuando sea necesario. Mantén las notas legibles y organizadas. Sigue los requisitos de la tarea para la tarjeta o el esquema universitario."
-        ]
-      },
-      "id": "c03",
-      "image": {
-        "src": {
-          "en": "media/learn/u1-keyword-rehearsal/c91-02-keyword-rehearsal.en.svg",
-          "es": "media/learn/u1-keyword-rehearsal/c91-02-keyword-rehearsal.es.svg"
-        },
-        "present": true,
-        "kind": "diagram",
-        "ai": true,
-        "alt": {
-          "en": "Infographic: Rehearse from keywords. Use brief cues to recall ideas, not a script to read word for word.",
-          "es": "Infografía: Ensaya con palabras clave. Usa recordatorios breves para recordar ideas, no un guion para leer palabra por palabra."
-        },
-        "text": {
-          "en": "Use brief cues to recall ideas, not a script to read word for word. Opening: Choose a cue for your opening and central idea. Main points: Keep a few keywords, transitions and any needed source-credit cues. Practice aloud: Try a comfortable posture, sitting or standing. Look toward listeners when comfortable and appropriate. Revise the cues: Keep the message and evidence accurate; honor approved accommodations. Example cues: guitar  •  first lesson  •  patience  •  keep practicing",
-          "es": "Usa recordatorios breves para recordar ideas, no un guion para leer palabra por palabra. Inicio: Elige un recordatorio para el inicio y la idea central. Puntos principales: Conserva palabras clave, transiciones y los datos necesarios de las fuentes. Ensaya en voz alta: Adopta una postura cómoda, sentado o de pie. Mira hacia el público cuando sea cómodo y apropiado. Revisa las notas: Mantén exactos el mensaje y las pruebas; respeta las adaptaciones autorizadas. Ejemplo: guitarra  •  primera lección  •  paciencia  •  seguir practicando"
-        },
-        "credit": "Original bilingual infographic composed by ChatGPT for The Speaking Lab; AI-assisted illustration, fictional people and settings where depicted.",
-        "license": "original",
-        "caption": {
-          "en": "Read the graphic as an example; the lesson text remains authoritative.",
-          "es": "Lee el gráfico como un ejemplo; el texto de la lección sigue siendo la referencia principal."
-        }
-      }
-    },
-    {
-      "type": "example",
-      "heading": {
-        "en": "From sentence to cue",
-        "es": "De oración a recordatorio"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "examples": [
-        {
-          "kind": "example",
-          "label": {
-            "en": "Useful cues",
-            "es": "Recordatorios útiles"
-          },
-          "text": {
-            "en": "Opening: guitar • first lesson • patience • keep practicing.",
-            "es": "Inicio: guitarra • primera lección • paciencia • seguir practicando."
-          },
-          "why": {
-            "en": "The words recall the story without dictating each sentence.",
-            "es": "Las palabras recuerdan la historia sin dictar cada oración."
-          }
-        },
-        {
-          "kind": "nonExample",
-          "label": {
-            "en": "Full script",
-            "es": "Guion completo"
-          },
-          "text": {
-            "en": "My guitar reminds me of the first lesson I took and how I learned to be patient when practicing.",
-            "es": "Mi guitarra me recuerda la primera lección que tomé y cómo aprendí a tener paciencia al practicar."
-          },
-          "why": {
-            "en": "A full sentence may tempt you to read instead of speaking naturally.",
-            "es": "Una oración completa puede llevarte a leer en lugar de hablar con naturalidad."
-          }
-        }
-      ],
-      "id": "c04"
-    },
-    {
-      "type": "check",
-      "heading": {
-        "en": "Choose a speaking cue",
-        "es": "Elige un recordatorio oral"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "check": {
-        "id": "k1",
-        "kind": "single",
-        "prompt": {
-          "en": "Which note best supports prepared speaking in your own words?",
-          "es": "¿Qué nota apoya mejor una presentación preparada con tus propias palabras?"
-        },
-        "options": [
-          {
-            "id": "a",
-            "text": {
-              "en": "Artifact: guitar; first lesson; patience.",
-              "es": "Artefacto: guitarra; primera lección; paciencia."
-            },
-            "correct": true,
-            "feedback": {
-              "en": "Brief cues remind you of the ideas.",
-              "es": "Los recordatorios breves te recuerdan las ideas."
-            }
-          },
-          {
-            "id": "b",
-            "text": {
-              "en": "A complete paragraph copied onto the card.",
-              "es": "Un párrafo completo copiado en la tarjeta."
-            },
-            "correct": false,
-            "feedback": {
-              "en": "A full paragraph encourages reading.",
-              "es": "Un párrafo completo favorece la lectura."
-            }
-          },
-          {
-            "id": "c",
-            "text": {
-              "en": "A card with no cues for the main idea.",
-              "es": "Una tarjeta sin recordatorios de la idea principal."
-            },
-            "correct": false,
-            "feedback": {
-              "en": "Useful notes should support the message.",
-              "es": "Las notas útiles deben apoyar el mensaje."
-            }
-          }
-        ],
-        "explanation": {
-          "en": "Use keywords that help you recall the meaning, not a script.",
-          "es": "Usa palabras clave que te ayuden a recordar el significado, no un guion."
-        }
-      },
-      "id": "c05"
-    },
-    {
-      "type": "practice",
-      "heading": {
-        "en": "Rehearse and revise",
-        "es": "Ensaya y revisa"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "mode": "partner",
-      "minutes": 2,
-      "prompt": {
-        "en": "Use a few keywords to say your opening to a partner. Ask which idea was clear and which cue you need to adjust. Switch roles. Continue with the scheduled full rehearsal and timing activity when directed.",
-        "es": "Usa unas pocas palabras clave para decir tu inicio a un compañero. Pregunta qué idea quedó clara y qué recordatorio necesitas ajustar. Cambien de papel. Continúa con el ensayo completo y la medición del tiempo previstos cuando se indique."
-      },
-      "frames": {
-        "en": [
-          "My main idea is ___.",
-          "I will change this cue to ___."
-        ],
-        "es": [
-          "Mi idea principal es ___.",
-          "Cambiaré este recordatorio por ___."
-        ]
-      },
-      "tips": {
-        "en": [
-          "Do not read full sentences.",
-          "Use approved supports when needed."
-        ],
-        "es": [
-          "No leas oraciones completas.",
-          "Usa los apoyos autorizados cuando los necesites."
-        ]
-      },
-      "id": "c06"
-    },
-    {
-      "type": "concept",
-      "heading": {
-        "en": "College: outline for delivery",
-        "es": "Universidad: esquema para presentar"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "body": {
-        "en": [
-          "A speaking outline condenses the preparation outline into cues for delivery. Keep the thesis, main-point order, transitions and any needed citation details visible. Rehearse aloud and adjust cues without changing the evidence or meaning."
-        ],
-        "es": [
-          "Un esquema de exposición condensa el esquema de preparación en recordatorios para presentar. Mantén visibles la tesis, el orden de los puntos principales, las transiciones y los datos necesarios de las citas. Ensaya en voz alta y ajusta los recordatorios sin cambiar las pruebas ni el significado."
-        ]
-      },
-      "path": "col",
-      "id": "c07"
-    },
-    {
-      "type": "takeaways",
-      "heading": {
-        "en": "Remember these ideas",
-        "es": "Recuerda estas ideas"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "points": {
-        "en": [
-          "Use brief cues instead of a full script.",
-          "Rehearse aloud with a partner.",
-          "Revise notes using feedback."
-        ],
-        "es": [
-          "Usa recordatorios breves en lugar de un guion completo.",
-          "Ensaya en voz alta con un compañero.",
-          "Revisa las notas con retroalimentación."
-        ]
-      },
-      "id": "c08"
-    }
+  {
+   "role": "translation",
+   "name": "ChatGPT"
+  }
+ ],
+ "title": {
+  "en": "Rehearsing from Keywords",
+  "es": "Ensayar con palabras clave"
+ },
+ "summary": {
+  "en": "Prepare brief cues and practice speaking naturally.",
+  "es": "Prepara recordatorios breves y practica hablar con naturalidad."
+ },
+ "essentialQuestion": {
+  "en": "How can notes support my message without becoming a script?",
+  "es": "¿Cómo pueden las notas apoyar mi mensaje sin convertirse en un guion?"
+ },
+ "minutes": {
+  "hs": 7,
+  "col": 9
+ },
+ "path": "all",
+ "alignment": {
+  "unit": 1,
+  "module": "communication",
+  "topic": "keyword-rehearsal",
+  "textbook": [
+   {
+    "chapter": 11
+   }
   ]
+ },
+ "objectives": {
+  "learn": {
+   "en": "I can prepare a key-word note card and rehearse my speech with a partner.",
+   "es": "Puedo preparar una tarjeta de notas con palabras clave y ensayar mi discurso con un compañero."
+  },
+  "lang": {
+   "en": "I can write key words and short phrases, not full sentences, to guide my speaking.",
+   "es": "Puedo escribir palabras clave y frases cortas, no oraciones completas, para guiar lo que digo."
+  },
+  "college": {
+   "en": "I can use a brief speaking outline to rehearse extemporaneously.",
+   "es": "Puedo usar un esquema breve para ensayar de forma extemporánea."
+  }
+ },
+ "sources": [
+  {
+   "id": "s1",
+   "type": "original",
+   "title": "Original instructional synthesis for The Speaking Lab",
+   "author": "ChatGPT",
+   "license": "original",
+   "use": "written",
+   "notes": "Aligned to L6 pacing and instructor playbook; original fictional examples. No legacy text or images reproduced."
+  },
+  {
+   "id": "s2",
+   "type": "textbook",
+   "title": "Exploring Public Speaking — libretexts-4e, Chapter 11",
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+   "license": "CC BY-NC-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "use": "aligned",
+   "notes": "Chapter-level curriculum alignment; section-level comparison pending."
+  },
+  {
+   "id": "s3",
+   "type": "textbook",
+   "title": "Exploring Public Speaking — manifold-4.2, Chapter 11",
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+   "license": "CC BY-NC-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "use": "aligned",
+   "notes": "Chapter-level curriculum alignment; section-level comparison pending."
+  }
+ ],
+ "readings": [
+  {
+   "id": "r1",
+   "edition": "libretexts-4e",
+   "path": "hs",
+   "role": "explore",
+   "chapter": 11,
+   "title": {
+    "en": "Delivery",
+    "es": "Delivery (en inglés)"
+   },
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+   "why": {
+    "en": "Explore the related chapter for more background.",
+    "es": "Consulta el capítulo relacionado para ampliar el tema."
+   }
+  },
+  {
+   "id": "r2",
+   "edition": "manifold-4.2",
+   "path": "col",
+   "role": "explore",
+   "chapter": 11,
+   "title": {
+    "en": "Delivery",
+    "es": "Delivery (en inglés)"
+   },
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+   "why": {
+    "en": "Explore the related chapter for more background.",
+    "es": "Consulta el capítulo relacionado para ampliar el tema."
+   }
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "keyword",
+   "term": {
+    "en": "key word",
+    "es": "palabra clave"
+   },
+   "pronounce": {
+    "en": "KEE wurd"
+   },
+   "def": {
+    "en": "A brief word or phrase that cues an idea.",
+    "es": "Una palabra o frase breve que recuerda una idea."
+   }
+  },
+  {
+   "id": "speaking-outline",
+   "term": {
+    "en": "speaking outline",
+    "es": "esquema de exposición"
+   },
+   "pronounce": {
+    "en": "SPEE-king OUT-line"
+   },
+   "def": {
+    "en": "A brief plan used while delivering a speech.",
+    "es": "Un plan breve que se usa al presentar un discurso."
+   }
+  },
+  {
+   "id": "extemporaneous",
+   "term": {
+    "en": "extemporaneous delivery",
+    "es": "expresión extemporánea"
+   },
+   "pronounce": {
+    "en": "ek-stem-puh-RAY-nee-us"
+   },
+   "def": {
+    "en": "Prepared speaking using brief notes and flexible wording.",
+    "es": "Expresión oral preparada con notas breves y palabras flexibles."
+   }
+  }
+ ],
+ "cards": [
+  {
+   "type": "intro",
+   "heading": {
+    "en": "Notes are cues",
+    "es": "Las notas son recordatorios"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "A speaking note card helps you remember ideas while keeping your attention on communicating. You prepare the message in advance, then express it in your own words as you speak. This is different from reading every sentence or improvising without preparation."
+    ],
+    "es": [
+     "Una tarjeta de notas te ayuda a recordar ideas mientras mantienes la atención en comunicar. Preparas el mensaje de antemano y luego lo expresas con tus propias palabras al hablar. Esto es distinto de leer cada oración o improvisar sin preparación."
+    ]
+   },
+   "readingIds": [
+    "r1",
+    "r2"
+   ],
+   "id": "c01",
+   "image": {
+    "src": "media/learn/u1-keyword-rehearsal/scene-c105-keyword-rehearsal.webp",
+    "present": true,
+    "kind": "illustration",
+    "ai": true,
+    "alt": {
+     "en": "A student rehearses with one small note card while a friend listens in a classroom.",
+     "es": "Un estudiante ensaya con una tarjeta pequeña mientras una compañera lo escucha en el aula."
+    },
+    "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students.",
+    "license": "original",
+    "layout": "hero",
+    "width": 1600,
+    "height": 900,
+    "caption": {
+     "en": "Practice with brief cues rather than reading a full script.",
+     "es": "Ensaya con notas breves en lugar de leer un guion completo."
+    }
+   }
+  },
+  {
+   "type": "vocabulary",
+   "heading": {
+    "en": "Words for today",
+    "es": "Palabras de hoy"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "terms": [
+    "keyword",
+    "speaking-outline",
+    "extemporaneous"
+   ],
+   "id": "c02"
+  },
+  {
+   "type": "concept",
+   "heading": {
+    "en": "Build a useful note card",
+    "es": "Prepara una tarjeta útil"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "Use a few key words for your opening, main ideas and closing. Add brief cues for transitions or source credit when needed. Keep notes readable and organized. Follow the assignment requirements for the note card or college speaking outline."
+    ],
+    "es": [
+     "Usa unas pocas palabras clave para el inicio, las ideas principales y el cierre. Añade recordatorios breves para las transiciones o el reconocimiento de fuentes cuando sea necesario. Mantén las notas legibles y organizadas. Sigue los requisitos de la tarea para la tarjeta o el esquema universitario."
+    ]
+   },
+   "id": "c03",
+   "image": {
+    "src": {
+     "en": "media/learn/u1-keyword-rehearsal/c91-02-keyword-rehearsal.en.svg",
+     "es": "media/learn/u1-keyword-rehearsal/c91-02-keyword-rehearsal.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "ai": true,
+    "alt": {
+     "en": "Infographic: Rehearse from keywords. Use brief cues to recall ideas, not a script to read word for word.",
+     "es": "Infografía: Ensaya con palabras clave. Usa recordatorios breves para recordar ideas, no un guion para leer palabra por palabra."
+    },
+    "text": {
+     "en": "Use brief cues to recall ideas, not a script to read word for word. Opening: Choose a cue for your opening and central idea. Main points: Keep a few keywords, transitions and any needed source-credit cues. Practice aloud: Try a comfortable posture, sitting or standing. Look toward listeners when comfortable and appropriate. Revise the cues: Keep the message and evidence accurate; honor approved accommodations. Example cues: guitar  •  first lesson  •  patience  •  keep practicing",
+     "es": "Usa recordatorios breves para recordar ideas, no un guion para leer palabra por palabra. Inicio: Elige un recordatorio para el inicio y la idea central. Puntos principales: Conserva palabras clave, transiciones y los datos necesarios de las fuentes. Ensaya en voz alta: Adopta una postura cómoda, sentado o de pie. Mira hacia el público cuando sea cómodo y apropiado. Revisa las notas: Mantén exactos el mensaje y las pruebas; respeta las adaptaciones autorizadas. Ejemplo: guitarra  •  primera lección  •  paciencia  •  seguir practicando"
+    },
+    "credit": "Original bilingual infographic composed by ChatGPT for The Speaking Lab; AI-assisted illustration, fictional people and settings where depicted.",
+    "license": "original",
+    "caption": {
+     "en": "Read the graphic as an example; the lesson text remains authoritative.",
+     "es": "Lee el gráfico como un ejemplo; el texto de la lección sigue siendo la referencia principal."
+    }
+   }
+  },
+  {
+   "type": "example",
+   "heading": {
+    "en": "From sentence to cue",
+    "es": "De oración a recordatorio"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "examples": [
+    {
+     "kind": "example",
+     "label": {
+      "en": "Useful cues",
+      "es": "Recordatorios útiles"
+     },
+     "text": {
+      "en": "Opening: guitar • first lesson • patience • keep practicing.",
+      "es": "Inicio: guitarra • primera lección • paciencia • seguir practicando."
+     },
+     "why": {
+      "en": "The words recall the story without dictating each sentence.",
+      "es": "Las palabras recuerdan la historia sin dictar cada oración."
+     }
+    },
+    {
+     "kind": "nonExample",
+     "label": {
+      "en": "Full script",
+      "es": "Guion completo"
+     },
+     "text": {
+      "en": "My guitar reminds me of the first lesson I took and how I learned to be patient when practicing.",
+      "es": "Mi guitarra me recuerda la primera lección que tomé y cómo aprendí a tener paciencia al practicar."
+     },
+     "why": {
+      "en": "A full sentence may tempt you to read instead of speaking naturally.",
+      "es": "Una oración completa puede llevarte a leer en lugar de hablar con naturalidad."
+     }
+    }
+   ],
+   "id": "c04"
+  },
+  {
+   "type": "check",
+   "heading": {
+    "en": "Choose a speaking cue",
+    "es": "Elige un recordatorio oral"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "check": {
+    "id": "k1",
+    "kind": "single",
+    "prompt": {
+     "en": "Which note best supports prepared speaking in your own words?",
+     "es": "¿Qué nota apoya mejor una presentación preparada con tus propias palabras?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Artifact: guitar; first lesson; patience.",
+       "es": "Artefacto: guitarra; primera lección; paciencia."
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Brief cues remind you of the ideas.",
+       "es": "Los recordatorios breves te recuerdan las ideas."
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "A complete paragraph copied onto the card.",
+       "es": "Un párrafo completo copiado en la tarjeta."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A full paragraph encourages reading.",
+       "es": "Un párrafo completo favorece la lectura."
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "A card with no cues for the main idea.",
+       "es": "Una tarjeta sin recordatorios de la idea principal."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Useful notes should support the message.",
+       "es": "Las notas útiles deben apoyar el mensaje."
+      }
+     }
+    ],
+    "explanation": {
+     "en": "Use keywords that help you recall the meaning, not a script.",
+     "es": "Usa palabras clave que te ayuden a recordar el significado, no un guion."
+    }
+   },
+   "id": "c05"
+  },
+  {
+   "type": "practice",
+   "heading": {
+    "en": "Rehearse and revise",
+    "es": "Ensaya y revisa"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "mode": "partner",
+   "minutes": 2,
+   "prompt": {
+    "en": "Use a few keywords to say your opening to a partner. Ask which idea was clear and which cue you need to adjust. Switch roles. Continue with the scheduled full rehearsal and timing activity when directed.",
+    "es": "Usa unas pocas palabras clave para decir tu inicio a un compañero. Pregunta qué idea quedó clara y qué recordatorio necesitas ajustar. Cambien de papel. Continúa con el ensayo completo y la medición del tiempo previstos cuando se indique."
+   },
+   "frames": {
+    "en": [
+     "My main idea is ___.",
+     "I will change this cue to ___."
+    ],
+    "es": [
+     "Mi idea principal es ___.",
+     "Cambiaré este recordatorio por ___."
+    ]
+   },
+   "tips": {
+    "en": [
+     "Do not read full sentences.",
+     "Use approved supports when needed."
+    ],
+    "es": [
+     "No leas oraciones completas.",
+     "Usa los apoyos autorizados cuando los necesites."
+    ]
+   },
+   "id": "c06"
+  },
+  {
+   "type": "concept",
+   "heading": {
+    "en": "College: outline for delivery",
+    "es": "Universidad: esquema para presentar"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "A speaking outline condenses the preparation outline into cues for delivery. Keep the thesis, main-point order, transitions and any needed citation details visible. Rehearse aloud and adjust cues without changing the evidence or meaning."
+    ],
+    "es": [
+     "Un esquema de exposición condensa el esquema de preparación en recordatorios para presentar. Mantén visibles la tesis, el orden de los puntos principales, las transiciones y los datos necesarios de las citas. Ensaya en voz alta y ajusta los recordatorios sin cambiar las pruebas ni el significado."
+    ]
+   },
+   "path": "col",
+   "id": "c07"
+  },
+  {
+   "type": "takeaways",
+   "heading": {
+    "en": "Remember these ideas",
+    "es": "Recuerda estas ideas"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "points": {
+    "en": [
+     "Use brief cues instead of a full script.",
+     "Rehearse aloud with a partner.",
+     "Revise notes using feedback."
+    ],
+    "es": [
+     "Usa recordatorios breves en lugar de un guion completo.",
+     "Ensaya en voz alta con un compañero.",
+     "Revisa las notas con retroalimentación."
+    ]
+   },
+   "id": "c08"
+  }
+ ],
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
 }

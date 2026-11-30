@@ -1,0 +1,1134 @@
+{
+ "schema": 1,
+ "lesson": "u1-symbols-and-meaning",
+ "version": "0.2.0",
+ "status": "approved",
+ "review": {
+  "en": "approved",
+  "es": "approved"
+ },
+ "authors": [
+  "ChatGPT (draft)",
+  "Claude (mapping and corrections, Nov 29, 2026)"
+ ],
+ "updated": "2026-11-29",
+ "objectives": [
+  {
+   "id": "o1",
+   "essential": true,
+   "from": "learn",
+   "en": "Distinguish a symbol, a thought and a referent; explain why word meanings are conventional.",
+   "es": "Distinguir un símbolo, un pensamiento y un referente; explicar por qué los significados de las palabras se basan en convenciones."
+  },
+  {
+   "id": "o2",
+   "essential": true,
+   "from": "lang",
+   "en": "Use denotation, connotation and context to explain differences in meaning.",
+   "es": "Usar denotación, connotación y contexto para explicar diferencias de significado."
+  },
+  {
+   "id": "o3",
+   "essential": true,
+   "from": "learn",
+   "en": "Explain how experience and context affect interpretation; choose supportive clarification.",
+   "es": "Explicar cómo la experiencia y el contexto influyen en la interpretación; elegir una aclaración respetuosa."
+  },
+  {
+   "id": "o4",
+   "essential": true,
+   "from": "col",
+   "en": "Distinguish signifier and signified; explain how meanings develop and change through interaction.",
+   "es": "Distinguir significante y significado; explicar cómo los significados se desarrollan y cambian mediante la interacción.",
+   "path": "col"
+  }
+ ],
+ "questions": [
+  {
+   "id": "q01",
+   "objective": "o1",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "Which item is a symbol for a flower?",
+    "es": "¿Cuál es un símbolo de una flor?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "A written word “rose”",
+      "es": "La palabra escrita «rosa»"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "A flower growing outside",
+      "es": "Una flor que crece afuera"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "The scent of the flower",
+      "es": "El aroma de la flor"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "A stem on the plant",
+      "es": "Un tallo de la planta"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The written word represents the flower; the other choices are the flower or its properties.",
+    "es": "La palabra escrita representa la flor; las otras opciones son la flor o sus propiedades."
+   },
+   "review": "c02"
+  },
+  {
+   "id": "q02",
+   "objective": "o1",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "What is a referent in the triangle of meaning?",
+    "es": "¿Qué es un referente en el triángulo del significado?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "The spoken or written label",
+      "es": "La etiqueta oral o escrita"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "The thing being referred to",
+      "es": "Aquello a lo que se alude"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "A feeling linked to a word",
+      "es": "Un sentimiento ligado a una palabra"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The setting of a conversation",
+      "es": "La situación de una conversación"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A referent is the thing referred to, not its label or your association.",
+    "es": "El referente es aquello a lo que se alude, no su etiqueta ni tu asociación."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q03",
+   "objective": "o2",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "Which example gives a denotation of home?",
+    "es": "¿Cuál ejemplo da una denotación de hogar?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "A feeling of belonging",
+      "es": "Una sensación de pertenencia"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "A memory of a holiday",
+      "es": "Un recuerdo de una fiesta"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "A place someone lives",
+      "es": "Un lugar donde vive alguien"
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "A sense of comfort",
+      "es": "Una sensación de comodidad"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A conventional literal meaning is denotation; the other choices are associations.",
+    "es": "Un significado literal convencional es una denotación; las demás opciones son asociaciones."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q04",
+   "objective": "o2",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "Which best describes a connotation?",
+    "es": "¿Cuál describe mejor una connotación?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "The printed form of a word",
+      "es": "La forma impresa de una palabra"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "The literal definition of a term",
+      "es": "La definición literal de un término"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "The thing a word refers to",
+      "es": "Aquello a lo que alude una palabra"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "An association with a word",
+      "es": "Una asociación con una palabra"
+     },
+     "correct": true
+    }
+   ],
+   "explain": {
+    "en": "Connotation is an association, not the form, literal definition or referent.",
+    "es": "La connotación es una asociación, no la forma, definición literal ni referente."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q05",
+   "objective": "o3",
+   "tier": 1,
+   "kind": "multi",
+   "prompt": {
+    "en": "Select ALL the responses that help clarify what a speaker means by a word.",
+    "es": "Selecciona TODAS las respuestas que ayudan a aclarar qué quiere decir alguien con una palabra."
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Ask what the person means by the word",
+      "es": "Preguntar qué quiere decir la persona con la palabra"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Agree on a specific example or detail",
+      "es": "Acordar un ejemplo o un detalle concreto"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Guess the meaning from the person's group",
+      "es": "Adivinar el significado por el grupo de la persona"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Repeat your own interpretation more firmly",
+      "es": "Repetir tu propia interpretación con más firmeza"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Asking and agreeing on specifics build shared meaning; guessing from someone's group or insisting on your own reading does not.",
+    "es": "Preguntar y acordar detalles construye un significado compartido; adivinar por el grupo de alguien o insistir en tu propia interpretación no lo hace."
+   },
+   "review": "c05"
+  },
+  {
+   "id": "q06",
+   "objective": "o1",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "One person says rose and another says rosa while pointing to the same flower. What does this show?",
+    "es": "Una persona dice rose y otra dice rosa mientras señalan la misma flor. ¿Qué demuestra esto?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "The flower changes with language",
+      "es": "La flor cambia según el idioma"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Different symbols can share a referent",
+      "es": "Distintos símbolos pueden compartir un referente"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "The words have identical sounds",
+      "es": "Las palabras tienen sonidos idénticos"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Only one label can be meaningful",
+      "es": "Solo una etiqueta puede tener significado"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Different languages may use different conventions for the same referent.",
+    "es": "Distintos idiomas pueden usar diferentes convenciones para el mismo referente."
+   },
+   "review": "c02"
+  },
+  {
+   "id": "q07",
+   "objective": "o1",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "Lee hears “home” and pictures an apartment. What is the picture in Lee’s mind?",
+    "es": "Lee oye «hogar» e imagina un apartamento. ¿Qué es la imagen en su mente?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "The actual apartment",
+      "es": "El apartamento real"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "The written symbol",
+      "es": "El símbolo escrito"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "A thought or reference",
+      "es": "Un pensamiento o referencia"
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The conversation setting",
+      "es": "La situación de la conversación"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The mental image is a thought/reference; the actual place is a referent.",
+    "es": "La imagen mental es un pensamiento o referencia; el lugar real es un referente."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q08",
+   "objective": "o2",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "A store calls a jacket “inexpensive”; a review calls the same jacket “cheap.” The price is identical. What may differ?",
+    "es": "Una tienda dice que una chaqueta es «económica»; una reseña dice que la misma chaqueta es «barata». El precio es idéntico. ¿Qué puede variar?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "The spelling alone",
+      "es": "Solo la ortografía"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "The jacket's actual price",
+      "es": "El precio real de la chaqueta"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "The medium carrying the words",
+      "es": "El medio que transmite las palabras"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The associations they evoke",
+      "es": "Las asociaciones que evocan"
+     },
+     "correct": true
+    }
+   ],
+   "explain": {
+    "en": "Similar denotations can carry different connotations: “inexpensive” sounds like a good value, while “cheap” can suggest low quality.",
+    "es": "Denotaciones parecidas pueden tener connotaciones distintas: «económica» suena a buen precio, mientras que «barata» puede sugerir mala calidad."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q09",
+   "objective": "o2",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "“That’s cold” describes a drink in one conversation and an unkind comment in another. What helps explain the difference?",
+    "es": "«Qué frío» describe una bebida en una conversación y un comentario poco amable en otra. ¿Qué ayuda a explicar la diferencia?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "The context of each exchange",
+      "es": "El contexto de cada intercambio"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "The number of letters",
+      "es": "La cantidad de letras"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "The identity of the alphabet",
+      "es": "La identidad del alfabeto"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The number of speakers",
+      "es": "La cantidad de interlocutores"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Context helps determine which meaning is intended.",
+    "es": "El contexto ayuda a determinar qué significado se quiere transmitir."
+   },
+   "review": "c05"
+  },
+  {
+   "id": "q10",
+   "objective": "o3",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "A partner introduces a name you have never heard. What is the most respectful next step?",
+    "es": "Una persona se presenta con un nombre que nunca has oído. ¿Cuál es el siguiente paso más respetuoso?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Offer a shorter name instead",
+      "es": "Ofrecer un nombre más corto"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Ask how they say their name",
+      "es": "Preguntar cómo pronuncia su nombre"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Choose a familiar pronunciation",
+      "es": "Elegir una pronunciación conocida"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Avoid using their name entirely",
+      "es": "Evitar usar su nombre por completo"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Ask and follow their preference rather than assigning a name.",
+    "es": "Pregunta y respeta su preferencia en lugar de asignarle un nombre."
+   },
+   "review": "c06"
+  },
+  {
+   "id": "q11",
+   "objective": "o3",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "A classmate looks away while listening. Which response avoids an unsupported assumption?",
+    "es": "Un compañero mira hacia otro lado mientras escucha. ¿Qué respuesta evita una suposición sin fundamento?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Assume they are uninterested",
+      "es": "Suponer que no tiene interés"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Demand constant eye contact",
+      "es": "Exigir contacto visual constante"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Check understanding respectfully",
+      "es": "Comprobar la comprensión con respeto"
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Treat looking away as agreement",
+      "es": "Interpretar la mirada apartada como acuerdo"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Attention can appear in different ways; ask about understanding, not eye contact.",
+    "es": "La atención puede manifestarse de distintas formas; pregunta por la comprensión, no por el contacto visual."
+   },
+   "review": "c05"
+  },
+  {
+   "id": "q12",
+   "objective": "o1",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "Two teammates hear “meet at the bank.” One goes to a financial office and the other to a river. What best explains this?",
+    "es": "Dos compañeros oyen «nos vemos en el banco». Uno va a una entidad financiera y el otro a un banco de la plaza. ¿Qué explica mejor lo ocurrido?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "No symbol was used, only a place name",
+      "es": "No se usó ningún símbolo, solo un lugar"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Each teammate heard a different word",
+      "es": "Cada uno oyó una palabra diferente"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "The setting of the message did not matter",
+      "es": "La situación del mensaje no importaba"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "They linked one word to different referents",
+      "es": "Vincularon una palabra con distintos referentes"
+     },
+     "correct": true
+    }
+   ],
+   "explain": {
+    "en": "A shared word can activate different concepts and referents; a location detail would clarify.",
+    "es": "Una palabra compartida puede activar distintos conceptos y referentes; un detalle del lugar aclararía el mensaje."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q13",
+   "objective": "o2",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "Two students agree that “home” means a place to live but one associates it with stress and the other with comfort. What differs?",
+    "es": "Dos estudiantes coinciden en que «hogar» significa un lugar donde vivir, pero uno lo asocia con estrés y el otro con comodidad. ¿Qué difiere?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Their connotations",
+      "es": "Sus connotaciones"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "The spelling of home",
+      "es": "La ortografía de hogar"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Their shared denotation",
+      "es": "Su denotación compartida"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The medium of speech",
+      "es": "El medio oral"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Their conventional meaning is shared, while their associations differ.",
+    "es": "Comparten el significado convencional, pero sus asociaciones difieren."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q14",
+   "objective": "o3",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "A student is labeled “quiet” after one discussion. Later they lead a presentation. What should a listener conclude?",
+    "es": "Se etiqueta a un estudiante como «callado» después de una discusión. Luego dirige una presentación. ¿Qué debería concluir quien escucha?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "The first label explains everything",
+      "es": "La primera etiqueta lo explica todo"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "A label is not a fixed identity",
+      "es": "Una etiqueta no es una identidad fija"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "The presentation proves no meaning",
+      "es": "La presentación no demuestra ningún significado"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Names prevent people from changing",
+      "es": "Los nombres impiden que las personas cambien"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A momentary description is not a complete identity; update interpretations with evidence.",
+    "es": "Una descripción momentánea no es una identidad completa; actualiza tus interpretaciones según la evidencia."
+   },
+   "review": "c06"
+  },
+  {
+   "id": "q15",
+   "objective": "o3",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "Your group agrees to make a “short” presentation. Members expect different lengths. What will help most?",
+    "es": "Tu grupo acuerda hacer una presentación «breve». Sus integrantes esperan duraciones distintas. ¿Qué ayudará más?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Repeat the word “short”",
+      "es": "Repetir la palabra «breve»"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Assume everyone means two minutes",
+      "es": "Suponer que todos piensan en dos minutos"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Agree on a specific duration",
+      "es": "Acordar una duración concreta"
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Choose the first speaker’s meaning",
+      "es": "Elegir el significado de quien habló primero"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A shared criterion clarifies meaning and prepares the group for action.",
+    "es": "Un criterio compartido aclara el significado y prepara al grupo para actuar."
+   },
+   "review": "c07"
+  },
+  {
+   "id": "q16",
+   "objective": "o4",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "In Saussure’s model, what is the signified when you read “tree”?",
+    "es": "En el modelo de Saussure, ¿cuál es el significado al leer «árbol»?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "The printed letters",
+      "es": "Las letras impresas"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "A specific tree outside",
+      "es": "Un árbol concreto afuera"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "The speaker’s voice",
+      "es": "La voz de quien habla"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The associated concept",
+      "es": "El concepto asociado"
+     },
+     "correct": true
+    }
+   ],
+   "explain": {
+    "en": "The signified is the concept; the word form is the signifier. A physical tree is an external referent.",
+    "es": "El significado es el concepto; la forma de la palabra es el significante. Un árbol físico es un referente externo."
+   },
+   "review": "c08",
+   "path": "col"
+  },
+  {
+   "id": "q17",
+   "objective": "o4",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "After discussing expectations, a team agrees that “done” means having an outline and a tested slide deck. Which theory best explains the development of this shared meaning?",
+    "es": "Tras conversar sobre expectativas, un equipo acuerda que «terminado» significa tener un esquema y diapositivas revisadas. ¿Qué teoría explica mejor el desarrollo de este significado compartido?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Symbolic interactionism",
+      "es": "Interaccionismo simbólico"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "A literal definition alone",
+      "es": "Solo una definición literal"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "A fixed biological code",
+      "es": "Un código biológico fijo"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "A sound transmission model",
+      "es": "Un modelo de transmisión sonora"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Interaction and interpretation shape what the group does with the word.",
+    "es": "La interacción y la interpretación influyen en cómo usa el grupo la palabra."
+   },
+   "review": "c08",
+   "path": "col"
+  },
+  {
+   "id": "q18",
+   "objective": "o4",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "A group changes the name of a project, but its physical materials stay the same. Which explanation fits both models?",
+    "es": "Un grupo cambia el nombre de un proyecto, pero los materiales físicos siguen iguales. ¿Qué explicación concuerda con ambos modelos?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "The referent must change before the name can",
+      "es": "El referente debe cambiar antes que el nombre"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "A new signifier can carry an agreed concept",
+      "es": "Un nuevo significante puede llevar un concepto acordado"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "All meaning is fixed by the physical object",
+      "es": "Todo significado lo fija el objeto físico"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The signified is the word printed on the cover",
+      "es": "El significado es la palabra impresa en la portada"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The word form can change through convention and interaction even when the external referent stays the same.",
+    "es": "La forma de la palabra puede cambiar mediante convención e interacción aunque el referente externo siga igual."
+   },
+   "review": "c08",
+   "path": "col"
+  },
+  {
+   "id": "q19",
+   "objective": "o2",
+   "tier": 2,
+   "kind": "multi",
+   "prompt": {
+    "en": "Two people hear the word “dog.” One thinks of companionship; the other remembers being bitten. Select ALL the true statements.",
+    "es": "Dos personas oyen la palabra «perro». Una piensa en compañía; la otra recuerda que la mordieron. Selecciona TODAS las afirmaciones verdaderas."
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "They share the word's conventional definition",
+      "es": "Comparten la definición convencional de la palabra"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Their connotations differ because of experience",
+      "es": "Sus connotaciones cambian por la experiencia"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "One of them is using the wrong definition",
+      "es": "Una de ellas usa la definición equivocada"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The person who was bitten should feel differently",
+      "es": "La persona a quien mordieron debería sentir otra cosa"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The denotation is shared; the associations come from experience. Nobody is required to feel differently.",
+    "es": "La denotación es compartida; las asociaciones vienen de la experiencia. Nadie está obligado a sentir otra cosa."
+   },
+   "review": "c10"
+  },
+  {
+   "id": "q20",
+   "objective": "o3",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "A friend worries about a speech because classmates laughed during a past presentation. What response uses your understanding of symbols?",
+    "es": "Un amigo se preocupa por un discurso porque sus compañeros se rieron durante una presentación anterior. ¿Qué respuesta aplica tu comprensión de los símbolos?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Tell them the word speech is harmless",
+      "es": "Decirle que la palabra discurso es inofensiva"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Ask for details in front of the class",
+      "es": "Pedir detalles ante la clase"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Insist they should enjoy speaking",
+      "es": "Insistir en que debería disfrutar hablar"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Acknowledge the experience and offer support",
+      "es": "Reconocer la experiencia y ofrecer apoyo"
+     },
+     "correct": true
+    }
+   ],
+   "explain": {
+    "en": "The word may evoke a different association for them. Acknowledge their concern without demanding disclosure.",
+    "es": "La palabra puede evocar una asociación distinta. Reconoce su preocupación sin exigir que cuente lo ocurrido."
+   },
+   "review": "c10"
+  },
+  {
+   "id": "q21",
+   "objective": "o2",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "A student calls an idea “ridiculous.” Another says “I see it differently.” Both disagree. Why might their effects differ?",
+    "es": "Un estudiante llama «ridícula» a una idea. Otro dice «Lo veo de otra manera». Ambos discrepan. ¿Por qué podrían tener efectos distintos?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Word choice can carry different relational meanings",
+      "es": "La elección de palabras puede tener otro sentido relacional"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Any disagreement always has the same effect on people",
+      "es": "Todo desacuerdo siempre causa el mismo efecto en la gente"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "The words alone decide how everyone will react",
+      "es": "Las palabras por sí solas deciden cómo reaccionará cada uno"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The two statements carry no social meaning at all",
+      "es": "Las dos afirmaciones no tienen ningún significado social"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Word choice, tone and context can influence whether disagreement feels respectful or harmful; reactions are not guaranteed.",
+    "es": "La elección de palabras, el tono y el contexto pueden influir en si el desacuerdo se siente respetuoso o dañino; las reacciones no están garantizadas."
+   },
+   "review": "c10"
+  },
+  {
+   "id": "q22",
+   "objective": "o3",
+   "tier": 2,
+   "kind": "multi",
+   "prompt": {
+    "en": "A classmate says they enjoy giving speeches. Select ALL the reasonable conclusions.",
+    "es": "Un compañero dice que disfruta dar discursos. Selecciona TODAS las conclusiones razonables."
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Their association with “speech” is positive",
+      "es": "Su asociación con «discurso» es positiva"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Other classmates may feel differently about it",
+      "es": "Otros compañeros pueden sentirlo de otra manera"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Everyone in class shares their interpretation",
+      "es": "Todos en la clase comparten su interpretación"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The word “speech” has no shared definition",
+      "es": "La palabra «discurso» no tiene una definición compartida"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "One person's positive association is real, and experiences differ; the shared definition stays the same.",
+    "es": "La asociación positiva de una persona es real, y las experiencias varían; la definición compartida sigue siendo la misma."
+   },
+   "review": "c10"
+  }
+ ],
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
+}

@@ -1,504 +1,509 @@
 {
-  "schema": 1,
-  "id": "u1-speech-anxiety",
-  "version": "0.1.4",
-  "status": "draft",
-  "review": {
-    "en": "draft",
-    "es": "draft"
+ "schema": 1,
+ "id": "u1-speech-anxiety",
+ "version": "0.1.4",
+ "status": "approved",
+ "review": {
+  "en": "approved",
+  "es": "approved"
+ },
+ "updated": "2026-11-25",
+ "changes": [
+  {
+   "version": "0.1.0",
+   "date": "2026-11-25",
+   "by": "ChatGPT",
+   "note": "Original bilingual Unit 1 completion draft."
   },
-  "updated": "2026-11-25",
-  "changes": [
-    {
-      "version": "0.1.0",
-      "date": "2026-11-25",
-      "by": "ChatGPT",
-      "note": "Original bilingual Unit 1 completion draft."
-    },
-    {
-      "version": "0.1.1",
-      "date": "2026-11-25",
-      "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
-      "note": "Spanish terminology T-7 (c03: \"compañeros de clase\"). The English typo in c04 (\"teacherto\") is left for ChatGPT (issue I-22)."
-    },
-    {
-      "version": "0.1.2",
-      "date": "2026-11-25",
-      "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
-      "note": "English typo in c04 corrected (\"teacherto\" → \"teacher to\"), issue I-22. No other change."
-    },
-    {
-      "version": "0.1.3",
-      "date": "2026-11-25",
-      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
-      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
-    },
-    {
-      "version": "0.1.4",
-      "date": "2026-11-26",
-      "by": "Claude (directed by Mr. Bennett, Nov 26, 2026)",
-      "note": "C9.1 visual integration: a corrected bilingual infographic (English and Spanish files, AI-assisted, fictional people) on c03, replacing a held C9 asset that never reached the site, with a short alt text, the full text version and a caption. Draft: human Spanish review and VoiceOver review outstanding. No lesson text, objective, check or narration changed."
-    }
-  ],
-  "authors": [
-    {
-      "role": "curriculum",
-      "name": "ChatGPT"
-    },
-    {
-      "role": "translation",
-      "name": "ChatGPT"
-    }
-  ],
-  "title": {
-    "en": "Speech Anxiety and Confidence",
-    "es": "Ansiedad al hablar y confianza"
+  {
+   "version": "0.1.1",
+   "date": "2026-11-25",
+   "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+   "note": "Spanish terminology T-7 (c03: \"compañeros de clase\"). The English typo in c04 (\"teacherto\") is left for ChatGPT (issue I-22)."
   },
-  "summary": {
-    "en": "Choose realistic ways to manage speaking nerves.",
-    "es": "Elige maneras realistas de manejar los nervios al hablar."
+  {
+   "version": "0.1.2",
+   "date": "2026-11-25",
+   "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+   "note": "English typo in c04 corrected (\"teacherto\" → \"teacher to\"), issue I-22. No other change."
   },
-  "essentialQuestion": {
-    "en": "How can I communicate even when I feel nervous?",
-    "es": "¿Cómo puedo comunicarme aunque sienta nervios?"
+  {
+   "version": "0.1.3",
+   "date": "2026-11-25",
+   "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+   "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
   },
-  "minutes": {
-    "hs": 8,
-    "col": 10
+  {
+   "version": "0.1.4",
+   "date": "2026-11-26",
+   "by": "Claude (directed by Mr. Bennett, Nov 26, 2026)",
+   "note": "C9.1 visual integration: a corrected bilingual infographic (English and Spanish files, AI-assisted, fictional people) on c03, replacing a held C9 asset that never reached the site, with a short alt text, the full text version and a caption. Draft: human Spanish review and VoiceOver review outstanding. No lesson text, objective, check or narration changed."
+  }
+ ],
+ "authors": [
+  {
+   "role": "curriculum",
+   "name": "ChatGPT"
   },
-  "path": "all",
-  "alignment": {
-    "unit": 1,
-    "module": "communication",
-    "topic": "speech-anxiety",
-    "textbook": [
-      {
-        "chapter": 1,
-        "section": "1.2"
-      }
-    ]
-  },
-  "objectives": {
-    "learn": {
-      "en": "I can explain why speaking nerves are normal and choose two strategies to manage them.",
-      "es": "Puedo explicar por qué los nervios al hablar son normales y elegir dos estrategias para manejarlos."
-    },
-    "lang": {
-      "en": "I can describe feelings and strategies with sentences like \"When I feel ___, I can ___.\"",
-      "es": "Puedo describir sentimientos y estrategias con oraciones como \"Cuando me siento ___, puedo ___\"."
-    },
-    "college": {
-      "en": "I can connect an artifact to a clear thesis and explain how preparation supports speaking.",
-      "es": "Puedo conectar un artefacto con una tesis clara y explicar cómo la preparación favorece la expresión oral."
-    }
-  },
-  "sources": [
-    {
-      "id": "s1",
-      "type": "original",
-      "title": "Original instructional synthesis for The Speaking Lab",
-      "author": "ChatGPT",
-      "license": "original",
-      "use": "written",
-      "notes": "Aligned to L6 pacing and instructor playbook; original fictional examples. No legacy text or images reproduced."
-    },
-    {
-      "id": "s2",
-      "type": "textbook",
-      "title": "Exploring Public Speaking — libretexts-4e, Chapter 1",
-      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/01:_The_Basics_of_Public_Speaking",
-      "license": "CC BY-NC-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "use": "aligned",
-      "notes": "Chapter-level curriculum alignment; section-level comparison pending."
-    },
-    {
-      "id": "s3",
-      "type": "textbook",
-      "title": "Exploring Public Speaking — manifold-4.2, Chapter 1",
-      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/68cc432b-1be1-4172-8dd0-0e1c8a03acb8",
-      "license": "CC BY-NC-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "use": "aligned",
-      "notes": "Chapter-level curriculum alignment; section-level comparison pending."
-    }
-  ],
-  "readings": [
-    {
-      "id": "r1",
-      "edition": "libretexts-4e",
-      "path": "hs",
-      "role": "explore",
-      "chapter": 1,
-      "title": {
-        "en": "The Basics of Public Speaking",
-        "es": "The Basics of Public Speaking (en inglés)"
-      },
-      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/01:_The_Basics_of_Public_Speaking",
-      "why": {
-        "en": "Explore the related chapter for more background.",
-        "es": "Consulta el capítulo relacionado para ampliar el tema."
-      }
-    },
-    {
-      "id": "r2",
-      "edition": "manifold-4.2",
-      "path": "col",
-      "role": "explore",
-      "chapter": 1,
-      "title": {
-        "en": "The Basics of Public Speaking",
-        "es": "The Basics of Public Speaking (en inglés)"
-      },
-      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/68cc432b-1be1-4172-8dd0-0e1c8a03acb8",
-      "why": {
-        "en": "Explore the related chapter for more background.",
-        "es": "Consulta el capítulo relacionado para ampliar el tema."
-      }
-    }
-  ],
-  "vocabulary": [
-    {
-      "id": "speech-anxiety",
-      "term": {
-        "en": "speech anxiety",
-        "es": "ansiedad al hablar"
-      },
-      "pronounce": {
-        "en": "SPEECH ang-ZY-uh-tee"
-      },
-      "def": {
-        "en": "Nervousness or fear related to speaking in front of others.",
-        "es": "Nerviosismo o temor relacionado con hablar ante otras personas."
-      }
-    },
-    {
-      "id": "rehearsal",
-      "term": {
-        "en": "rehearsal",
-        "es": "ensayo"
-      },
-      "pronounce": {
-        "en": "ri-HUR-sul"
-      },
-      "def": {
-        "en": "Practicing a speech before presenting it.",
-        "es": "Practicar un discurso antes de presentarlo."
-      }
-    },
-    {
-      "id": "strategy",
-      "term": {
-        "en": "strategy",
-        "es": "estrategia"
-      },
-      "pronounce": {
-        "en": "STRAT-uh-jee"
-      },
-      "def": {
-        "en": "A planned way to handle a challenge.",
-        "es": "Una manera planificada de afrontar un reto."
-      },
-      "cognate": true
-    }
-  ],
-  "cards": [
-    {
-      "type": "intro",
-      "heading": {
-        "en": "Nerves are normal",
-        "es": "Los nervios son normales"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "body": {
-        "en": [
-          "Speaking can feel unfamiliar or important. Nervousness does not mean you are a poor speaker. Confidence develops through preparation and manageable practice, not through a promise that all nerves will disappear."
-        ],
-        "es": [
-          "Hablar ante otras personas puede resultar nuevo o importante. Sentir nervios no significa que seas un mal orador. La confianza se desarrolla con preparación y práctica manejable, no con la promesa de que todos los nervios desaparecerán."
-        ]
-      },
-      "readingIds": [
-        "r1",
-        "r2"
-      ],
-      "id": "c01",
-      "image": {
-        "src": "media/learn/u1-speech-anxiety/scene-nervous-student.webp",
-        "present": true,
-        "kind": "illustration",
-        "ai": true,
-        "alt": {
-          "en": "A student pauses with note cards before speaking.",
-          "es": "Una estudiante hace una pausa con sus tarjetas antes de hablar."
-        },
-        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
-        "license": "original",
-        "layout": "hero",
-        "width": 1672,
-        "height": 941
-      }
-    },
-    {
-      "type": "vocabulary",
-      "heading": {
-        "en": "Words for today",
-        "es": "Palabras de hoy"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "terms": [
-        "speech-anxiety",
-        "rehearsal",
-        "strategy"
-      ],
-      "id": "c02"
-    },
-    {
-      "type": "concept",
-      "heading": {
-        "en": "Notice without judging",
-        "es": "Observa sin juzgar"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "body": {
-        "en": [
-          "A faster heartbeat, shaky voice or worried thoughts may appear before a speech. People experience nerves differently. Notice what you need without comparing yourself with classmates. You do not have to share personal feelings publicly."
-        ],
-        "es": [
-          "Antes de un discurso pueden aparecer latidos rápidos, voz temblorosa o pensamientos de preocupación. Cada persona vive los nervios de manera diferente. Observa lo que necesitas sin compararte con tus compañeros de clase. No tienes que compartir sentimientos personales en público."
-        ]
-      },
-      "id": "c03",
-      "image": {
-        "src": {
-          "en": "media/learn/u1-speech-anxiety/c91-03-speech-anxiety.en.svg",
-          "es": "media/learn/u1-speech-anxiety/c91-03-speech-anxiety.es.svg"
-        },
-        "present": true,
-        "kind": "diagram",
-        "ai": true,
-        "alt": {
-          "en": "Infographic: Notice nerves without judging. People experience speaking anxiety differently. Nervousness does not define your ability.",
-          "es": "Infografía: Observa los nervios sin juzgar. Cada persona vive la ansiedad al hablar de manera diferente. Los nervios no definen tu capacidad."
-        },
-        "text": {
-          "en": "People experience speaking anxiety differently. Nervousness does not define your ability. Possible signs: A faster heartbeat, a shaky voice or worried thoughts may occur. Prepare: Practice a brief opening or rehearse aloud. Pause and focus: Breathe comfortably and focus on one idea you want listeners to understand. Ask for support: If anxiety makes participation difficult, talk privately with your teacher. You do not have to share personal feelings publicly. No strategy guarantees that nerves disappear.",
-          "es": "Cada persona vive la ansiedad al hablar de manera diferente. Los nervios no definen tu capacidad. Posibles señales: Pueden aparecer latidos rápidos, voz temblorosa o pensamientos de preocupación. Prepárate: Practica un inicio breve o ensaya en voz alta. Haz una pausa y enfócate: Respira con comodidad y céntrate en una idea que quieras transmitir. Pide apoyo: Si la ansiedad dificulta tu participación, habla en privado con tu profesor. No tienes que compartir sentimientos personales en público. Ninguna estrategia garantiza que los nervios desaparezcan."
-        },
-        "credit": "Original bilingual infographic composed by ChatGPT for The Speaking Lab; AI-assisted illustration, fictional people and settings where depicted.",
-        "license": "original",
-        "caption": {
-          "en": "Read the graphic as an example; the lesson text remains authoritative.",
-          "es": "Lee el gráfico como un ejemplo; el texto de la lección sigue siendo la referencia principal."
-        }
-      }
-    },
-    {
-      "type": "concept",
-      "heading": {
-        "en": "Choose two strategies",
-        "es": "Elige dos estrategias"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "body": {
-        "en": [
-          "Prepare a short opening, rehearse aloud, or pause and breathe comfortably before you begin. Focus on one message you want listeners to understand. If anxiety makes participation difficult, talk privately with your teacher to plan support."
-        ],
-        "es": [
-          "Prepara un inicio breve, ensaya en voz alta o haz una pausa y respira con comodidad antes de comenzar. Concéntrate en un mensaje que quieras transmitir. Si la ansiedad dificulta tu participación, habla en privado con tu profesor para planificar apoyo."
-        ]
-      },
-      "id": "c04"
-    },
-    {
-      "type": "example",
-      "heading": {
-        "en": "Preparation, not perfection",
-        "es": "Preparación, no perfección"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "examples": [
-        {
-          "kind": "example",
-          "label": {
-            "en": "Helpful plan",
-            "es": "Plan útil"
-          },
-          "text": {
-            "en": "Practice the opening twice and pause before beginning.",
-            "es": "Ensayar el inicio dos veces y hacer una pausa antes de comenzar."
-          },
-          "why": {
-            "en": "These actions are specific and manageable.",
-            "es": "Son acciones concretas y manejables."
-          }
-        },
-        {
-          "kind": "nonExample",
-          "label": {
-            "en": "Unhelpful expectation",
-            "es": "Expectativa poco útil"
-          },
-          "text": {
-            "en": "Wait until you feel no nerves at all.",
-            "es": "Esperar hasta no sentir ningún nervio."
-          },
-          "why": {
-            "en": "Confidence does not require perfect calm.",
-            "es": "La confianza no exige calma absoluta."
-          }
-        }
-      ],
-      "id": "c05"
-    },
-    {
-      "type": "check",
-      "heading": {
-        "en": "Choose a realistic plan",
-        "es": "Elige un plan realista"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "check": {
-        "id": "k1",
-        "kind": "single",
-        "prompt": {
-          "en": "A speaker feels nervous before presenting. Which plan is most useful?",
-          "es": "Una persona siente nervios antes de presentar. ¿Qué plan es más útil?"
-        },
-        "options": [
-          {
-            "id": "a",
-            "text": {
-              "en": "Rehearse a short opening and pause before speaking.",
-              "es": "Ensayar un inicio breve y hacer una pausa antes de hablar."
-            },
-            "correct": true,
-            "feedback": {
-              "en": "These are manageable actions.",
-              "es": "Son acciones manejables."
-            }
-          },
-          {
-            "id": "b",
-            "text": {
-              "en": "Memorize every gesture and avoid any pause.",
-              "es": "Memorizar cada gesto y evitar cualquier pausa."
-            },
-            "correct": false,
-            "feedback": {
-              "en": "Rigid delivery may add pressure.",
-              "es": "Una presentación rígida puede aumentar la presión."
-            }
-          },
-          {
-            "id": "c",
-            "text": {
-              "en": "Only practice silently by reading the slides.",
-              "es": "Practicar solo en silencio leyendo las diapositivas."
-            },
-            "correct": false,
-            "feedback": {
-              "en": "Silent reading does not rehearse speaking.",
-              "es": "Leer en silencio no permite ensayar la expresión oral."
-            }
-          }
-        ],
-        "explanation": {
-          "en": "Practice speaking in small, realistic steps.",
-          "es": "Practica la expresión oral en pasos pequeños y realistas."
-        }
-      },
-      "id": "c06"
-    },
-    {
-      "type": "practice",
-      "heading": {
-        "en": "Try a short opening",
-        "es": "Ensaya un inicio breve"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "mode": "partner",
-      "minutes": 2,
-      "prompt": {
-        "en": "Choose an object or artifact you are comfortable discussing. Tell a partner what it represents and why. Switch roles. You may practice privately or use an approved alternative.",
-        "es": "Elige un objeto o artefacto del que te sientas cómodo hablando. Explica a un compañero qué representa y por qué. Cambien de papel. Puedes practicar en privado o usar una alternativa autorizada."
-      },
-      "frames": {
-        "en": [
-          "This object represents ___.",
-          "When I feel nervous, I can ___."
-        ],
-        "es": [
-          "Este objeto representa ___.",
-          "Cuando siento nervios, puedo ___."
-        ]
-      },
-      "tips": {
-        "en": [
-          "Focus on the message, not perfection."
-        ],
-        "es": [
-          "Concéntrate en el mensaje, no en la perfección."
-        ]
-      },
-      "id": "c07"
-    },
-    {
-      "type": "concept",
-      "heading": {
-        "en": "College: connect artifact and thesis",
-        "es": "Universidad: conecta el artefacto y la tesis"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "body": {
-        "en": [
-          "An artifact is more than a description of an object. Choose an object that supports one central claim about you. Rehearse explaining that connection; a clear thesis gives your attention a useful focus."
-        ],
-        "es": [
-          "Un artefacto es más que la descripción de un objeto. Elige un objeto que apoye una idea central sobre ti. Ensaya cómo explicar esa conexión; una tesis clara ayuda a orientar tu atención."
-        ]
-      },
-      "path": "col",
-      "id": "c08"
-    },
-    {
-      "type": "takeaways",
-      "heading": {
-        "en": "Remember these ideas",
-        "es": "Recuerda estas ideas"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "points": {
-        "en": [
-          "Nerves do not define your ability.",
-          "Choose two manageable preparation strategies.",
-          "Practice a meaningful opening."
-        ],
-        "es": [
-          "Los nervios no definen tu capacidad.",
-          "Elige dos estrategias de preparación manejables.",
-          "Ensaya un inicio significativo."
-        ]
-      },
-      "id": "c09"
-    }
+  {
+   "role": "translation",
+   "name": "ChatGPT"
+  }
+ ],
+ "title": {
+  "en": "Speech Anxiety and Confidence",
+  "es": "Ansiedad al hablar y confianza"
+ },
+ "summary": {
+  "en": "Choose realistic ways to manage speaking nerves.",
+  "es": "Elige maneras realistas de manejar los nervios al hablar."
+ },
+ "essentialQuestion": {
+  "en": "How can I communicate even when I feel nervous?",
+  "es": "¿Cómo puedo comunicarme aunque sienta nervios?"
+ },
+ "minutes": {
+  "hs": 8,
+  "col": 10
+ },
+ "path": "all",
+ "alignment": {
+  "unit": 1,
+  "module": "communication",
+  "topic": "speech-anxiety",
+  "textbook": [
+   {
+    "chapter": 1,
+    "section": "1.2"
+   }
   ]
+ },
+ "objectives": {
+  "learn": {
+   "en": "I can explain why speaking nerves are normal and choose two strategies to manage them.",
+   "es": "Puedo explicar por qué los nervios al hablar son normales y elegir dos estrategias para manejarlos."
+  },
+  "lang": {
+   "en": "I can describe feelings and strategies with sentences like \"When I feel ___, I can ___.\"",
+   "es": "Puedo describir sentimientos y estrategias con oraciones como \"Cuando me siento ___, puedo ___\"."
+  },
+  "college": {
+   "en": "I can connect an artifact to a clear thesis and explain how preparation supports speaking.",
+   "es": "Puedo conectar un artefacto con una tesis clara y explicar cómo la preparación favorece la expresión oral."
+  }
+ },
+ "sources": [
+  {
+   "id": "s1",
+   "type": "original",
+   "title": "Original instructional synthesis for The Speaking Lab",
+   "author": "ChatGPT",
+   "license": "original",
+   "use": "written",
+   "notes": "Aligned to L6 pacing and instructor playbook; original fictional examples. No legacy text or images reproduced."
+  },
+  {
+   "id": "s2",
+   "type": "textbook",
+   "title": "Exploring Public Speaking — libretexts-4e, Chapter 1",
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/01:_The_Basics_of_Public_Speaking",
+   "license": "CC BY-NC-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "use": "aligned",
+   "notes": "Chapter-level curriculum alignment; section-level comparison pending."
+  },
+  {
+   "id": "s3",
+   "type": "textbook",
+   "title": "Exploring Public Speaking — manifold-4.2, Chapter 1",
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/68cc432b-1be1-4172-8dd0-0e1c8a03acb8",
+   "license": "CC BY-NC-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "use": "aligned",
+   "notes": "Chapter-level curriculum alignment; section-level comparison pending."
+  }
+ ],
+ "readings": [
+  {
+   "id": "r1",
+   "edition": "libretexts-4e",
+   "path": "hs",
+   "role": "explore",
+   "chapter": 1,
+   "title": {
+    "en": "The Basics of Public Speaking",
+    "es": "The Basics of Public Speaking (en inglés)"
+   },
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/01:_The_Basics_of_Public_Speaking",
+   "why": {
+    "en": "Explore the related chapter for more background.",
+    "es": "Consulta el capítulo relacionado para ampliar el tema."
+   }
+  },
+  {
+   "id": "r2",
+   "edition": "manifold-4.2",
+   "path": "col",
+   "role": "explore",
+   "chapter": 1,
+   "title": {
+    "en": "The Basics of Public Speaking",
+    "es": "The Basics of Public Speaking (en inglés)"
+   },
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/68cc432b-1be1-4172-8dd0-0e1c8a03acb8",
+   "why": {
+    "en": "Explore the related chapter for more background.",
+    "es": "Consulta el capítulo relacionado para ampliar el tema."
+   }
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "speech-anxiety",
+   "term": {
+    "en": "speech anxiety",
+    "es": "ansiedad al hablar"
+   },
+   "pronounce": {
+    "en": "SPEECH ang-ZY-uh-tee"
+   },
+   "def": {
+    "en": "Nervousness or fear related to speaking in front of others.",
+    "es": "Nerviosismo o temor relacionado con hablar ante otras personas."
+   }
+  },
+  {
+   "id": "rehearsal",
+   "term": {
+    "en": "rehearsal",
+    "es": "ensayo"
+   },
+   "pronounce": {
+    "en": "ri-HUR-sul"
+   },
+   "def": {
+    "en": "Practicing a speech before presenting it.",
+    "es": "Practicar un discurso antes de presentarlo."
+   }
+  },
+  {
+   "id": "strategy",
+   "term": {
+    "en": "strategy",
+    "es": "estrategia"
+   },
+   "pronounce": {
+    "en": "STRAT-uh-jee"
+   },
+   "def": {
+    "en": "A planned way to handle a challenge.",
+    "es": "Una manera planificada de afrontar un reto."
+   },
+   "cognate": true
+  }
+ ],
+ "cards": [
+  {
+   "type": "intro",
+   "heading": {
+    "en": "Nerves are normal",
+    "es": "Los nervios son normales"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "Speaking can feel unfamiliar or important. Nervousness does not mean you are a poor speaker. Confidence develops through preparation and manageable practice, not through a promise that all nerves will disappear."
+    ],
+    "es": [
+     "Hablar ante otras personas puede resultar nuevo o importante. Sentir nervios no significa que seas un mal orador. La confianza se desarrolla con preparación y práctica manejable, no con la promesa de que todos los nervios desaparecerán."
+    ]
+   },
+   "readingIds": [
+    "r1",
+    "r2"
+   ],
+   "id": "c01",
+   "image": {
+    "src": "media/learn/u1-speech-anxiety/scene-nervous-student.webp",
+    "present": true,
+    "kind": "illustration",
+    "ai": true,
+    "alt": {
+     "en": "A student pauses with note cards before speaking.",
+     "es": "Una estudiante hace una pausa con sus tarjetas antes de hablar."
+    },
+    "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+    "license": "original",
+    "layout": "hero",
+    "width": 1672,
+    "height": 941
+   }
+  },
+  {
+   "type": "vocabulary",
+   "heading": {
+    "en": "Words for today",
+    "es": "Palabras de hoy"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "terms": [
+    "speech-anxiety",
+    "rehearsal",
+    "strategy"
+   ],
+   "id": "c02"
+  },
+  {
+   "type": "concept",
+   "heading": {
+    "en": "Notice without judging",
+    "es": "Observa sin juzgar"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "A faster heartbeat, shaky voice or worried thoughts may appear before a speech. People experience nerves differently. Notice what you need without comparing yourself with classmates. You do not have to share personal feelings publicly."
+    ],
+    "es": [
+     "Antes de un discurso pueden aparecer latidos rápidos, voz temblorosa o pensamientos de preocupación. Cada persona vive los nervios de manera diferente. Observa lo que necesitas sin compararte con tus compañeros de clase. No tienes que compartir sentimientos personales en público."
+    ]
+   },
+   "id": "c03",
+   "image": {
+    "src": {
+     "en": "media/learn/u1-speech-anxiety/c91-03-speech-anxiety.en.svg",
+     "es": "media/learn/u1-speech-anxiety/c91-03-speech-anxiety.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "ai": true,
+    "alt": {
+     "en": "Infographic: Notice nerves without judging. People experience speaking anxiety differently. Nervousness does not define your ability.",
+     "es": "Infografía: Observa los nervios sin juzgar. Cada persona vive la ansiedad al hablar de manera diferente. Los nervios no definen tu capacidad."
+    },
+    "text": {
+     "en": "People experience speaking anxiety differently. Nervousness does not define your ability. Possible signs: A faster heartbeat, a shaky voice or worried thoughts may occur. Prepare: Practice a brief opening or rehearse aloud. Pause and focus: Breathe comfortably and focus on one idea you want listeners to understand. Ask for support: If anxiety makes participation difficult, talk privately with your teacher. You do not have to share personal feelings publicly. No strategy guarantees that nerves disappear.",
+     "es": "Cada persona vive la ansiedad al hablar de manera diferente. Los nervios no definen tu capacidad. Posibles señales: Pueden aparecer latidos rápidos, voz temblorosa o pensamientos de preocupación. Prepárate: Practica un inicio breve o ensaya en voz alta. Haz una pausa y enfócate: Respira con comodidad y céntrate en una idea que quieras transmitir. Pide apoyo: Si la ansiedad dificulta tu participación, habla en privado con tu profesor. No tienes que compartir sentimientos personales en público. Ninguna estrategia garantiza que los nervios desaparezcan."
+    },
+    "credit": "Original bilingual infographic composed by ChatGPT for The Speaking Lab; AI-assisted illustration, fictional people and settings where depicted.",
+    "license": "original",
+    "caption": {
+     "en": "Read the graphic as an example; the lesson text remains authoritative.",
+     "es": "Lee el gráfico como un ejemplo; el texto de la lección sigue siendo la referencia principal."
+    }
+   }
+  },
+  {
+   "type": "concept",
+   "heading": {
+    "en": "Choose two strategies",
+    "es": "Elige dos estrategias"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "Prepare a short opening, rehearse aloud, or pause and breathe comfortably before you begin. Focus on one message you want listeners to understand. If anxiety makes participation difficult, talk privately with your teacher to plan support."
+    ],
+    "es": [
+     "Prepara un inicio breve, ensaya en voz alta o haz una pausa y respira con comodidad antes de comenzar. Concéntrate en un mensaje que quieras transmitir. Si la ansiedad dificulta tu participación, habla en privado con tu profesor para planificar apoyo."
+    ]
+   },
+   "id": "c04"
+  },
+  {
+   "type": "example",
+   "heading": {
+    "en": "Preparation, not perfection",
+    "es": "Preparación, no perfección"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "examples": [
+    {
+     "kind": "example",
+     "label": {
+      "en": "Helpful plan",
+      "es": "Plan útil"
+     },
+     "text": {
+      "en": "Practice the opening twice and pause before beginning.",
+      "es": "Ensayar el inicio dos veces y hacer una pausa antes de comenzar."
+     },
+     "why": {
+      "en": "These actions are specific and manageable.",
+      "es": "Son acciones concretas y manejables."
+     }
+    },
+    {
+     "kind": "nonExample",
+     "label": {
+      "en": "Unhelpful expectation",
+      "es": "Expectativa poco útil"
+     },
+     "text": {
+      "en": "Wait until you feel no nerves at all.",
+      "es": "Esperar hasta no sentir ningún nervio."
+     },
+     "why": {
+      "en": "Confidence does not require perfect calm.",
+      "es": "La confianza no exige calma absoluta."
+     }
+    }
+   ],
+   "id": "c05"
+  },
+  {
+   "type": "check",
+   "heading": {
+    "en": "Choose a realistic plan",
+    "es": "Elige un plan realista"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "check": {
+    "id": "k1",
+    "kind": "single",
+    "prompt": {
+     "en": "A speaker feels nervous before presenting. Which plan is most useful?",
+     "es": "Una persona siente nervios antes de presentar. ¿Qué plan es más útil?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Rehearse a short opening and pause before speaking.",
+       "es": "Ensayar un inicio breve y hacer una pausa antes de hablar."
+      },
+      "correct": true,
+      "feedback": {
+       "en": "These are manageable actions.",
+       "es": "Son acciones manejables."
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Memorize every gesture and avoid any pause.",
+       "es": "Memorizar cada gesto y evitar cualquier pausa."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Rigid delivery may add pressure.",
+       "es": "Una presentación rígida puede aumentar la presión."
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Only practice silently by reading the slides.",
+       "es": "Practicar solo en silencio leyendo las diapositivas."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Silent reading does not rehearse speaking.",
+       "es": "Leer en silencio no permite ensayar la expresión oral."
+      }
+     }
+    ],
+    "explanation": {
+     "en": "Practice speaking in small, realistic steps.",
+     "es": "Practica la expresión oral en pasos pequeños y realistas."
+    }
+   },
+   "id": "c06"
+  },
+  {
+   "type": "practice",
+   "heading": {
+    "en": "Try a short opening",
+    "es": "Ensaya un inicio breve"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "mode": "partner",
+   "minutes": 2,
+   "prompt": {
+    "en": "Choose an object or artifact you are comfortable discussing. Tell a partner what it represents and why. Switch roles. You may practice privately or use an approved alternative.",
+    "es": "Elige un objeto o artefacto del que te sientas cómodo hablando. Explica a un compañero qué representa y por qué. Cambien de papel. Puedes practicar en privado o usar una alternativa autorizada."
+   },
+   "frames": {
+    "en": [
+     "This object represents ___.",
+     "When I feel nervous, I can ___."
+    ],
+    "es": [
+     "Este objeto representa ___.",
+     "Cuando siento nervios, puedo ___."
+    ]
+   },
+   "tips": {
+    "en": [
+     "Focus on the message, not perfection."
+    ],
+    "es": [
+     "Concéntrate en el mensaje, no en la perfección."
+    ]
+   },
+   "id": "c07"
+  },
+  {
+   "type": "concept",
+   "heading": {
+    "en": "College: connect artifact and thesis",
+    "es": "Universidad: conecta el artefacto y la tesis"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "An artifact is more than a description of an object. Choose an object that supports one central claim about you. Rehearse explaining that connection; a clear thesis gives your attention a useful focus."
+    ],
+    "es": [
+     "Un artefacto es más que la descripción de un objeto. Elige un objeto que apoye una idea central sobre ti. Ensaya cómo explicar esa conexión; una tesis clara ayuda a orientar tu atención."
+    ]
+   },
+   "path": "col",
+   "id": "c08"
+  },
+  {
+   "type": "takeaways",
+   "heading": {
+    "en": "Remember these ideas",
+    "es": "Recuerda estas ideas"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "points": {
+    "en": [
+     "Nerves do not define your ability.",
+     "Choose two manageable preparation strategies.",
+     "Practice a meaningful opening."
+    ],
+    "es": [
+     "Los nervios no definen tu capacidad.",
+     "Elige dos estrategias de preparación manejables.",
+     "Ensaya un inicio significativo."
+    ]
+   },
+   "id": "c09"
+  }
+ ],
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
 }

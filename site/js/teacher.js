@@ -58,7 +58,7 @@
   const say = msg => { flash = msg; };
 
   /* ---------- manager shell ---------- */
-  const TABS = [["calendar", L("Calendar", "Calendario")], ["week", L("Week planner", "Plan semanal")], ["schedule", L("Schedule and releases", "Horario y aperturas")], ["journals", L("Journal library", "Biblioteca de diarios")], ["review", L("Review", "Revisión")], ["publish", L("Publish", "Publicar")], ["year", L("New semester or year", "Nuevo semestre o año")], ["playbook", L("Playbook", "Guía docente")], ["concepts", L("Concept lessons", "Lecciones de concepto")], ["health", L("Schedule health", "Salud del horario")]];
+  const TABS = [["calendar", L("Calendar", "Calendario")], ["week", L("Week planner", "Plan semanal")], ["schedule", L("Schedule and releases", "Horario y aperturas")], ["journals", L("Journal library", "Biblioteca de diarios")], ["review", L("Review", "Revisión")], ["publish", L("Publish", "Publicar")], ["year", L("New semester or year", "Nuevo semestre o año")], ["guide", L("Teaching guide", "Guía para enseñar")], ["playbook", L("Playbook", "Guía docente")], ["concepts", L("Concept lessons", "Lecciones de concepto")], ["health", L("Schedule health", "Salud del horario")]];
   function shell(tab, body) {
     const ch = changedFiles();
     return `<div class="wrap sl2 tm" id="sl2-main" data-notr>
@@ -82,7 +82,7 @@
     let body = "";
     try {
       body = tab === "week" ? tabWeek(Number(a1) || currentWeek()) : tab === "day" ? tabLesson(a1) : tab === "date" ? tabDate(a1) : tab === "schedule" ? tabSchedule()
-        : tab === "journals" ? tabJournals(a1) : tab === "review" ? tabReview(a1) : tab === "publish" ? tabPublish() : tab === "year" ? tabYear() : tab === "concepts" ? tabConcepts() : tab === "health" ? tabHealth() : tab === "playbook" ? (window.SLPlaybook ? SLPlaybook.tab(a1, a2, pbCtx(), r.args[3], r.args[4]) : "") : tab === "print" ? null : tabCalendar();
+        : tab === "journals" ? tabJournals(a1) : tab === "review" ? tabReview(a1) : tab === "publish" ? tabPublish() : tab === "year" ? tabYear() : tab === "concepts" ? tabConcepts() : tab === "health" ? tabHealth() : tab === "playbook" ? (window.SLPlaybook ? SLPlaybook.tab(a1, a2, pbCtx(), r.args[3], r.args[4]) : "") : tab === "guide" ? (window.SLTeachGuide ? SLTeachGuide.tab(a1, pbCtx()) : "") : tab === "print" ? null : tabCalendar();
     } catch (e) { console.error(e); body = `<p class="tm-err">${h(String(e.message || e))}</p>`; }
     if (tab === "print") return ["plan", "quick", "sub", "playbook"].includes(a1) && window.SLPlaybook ? SLPlaybook.print(a1, a2, pbCtx()) : printWeek(Number(a2) || currentWeek());
     const out = shell(tab === "day" ? "week" : tab === "date" ? "calendar" : tab, body); flash = ""; return out;

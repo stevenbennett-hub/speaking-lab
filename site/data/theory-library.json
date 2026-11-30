@@ -1,0 +1,2216 @@
+{
+ "schema": 1,
+ "status": "approved",
+ "baseline": "RC6 private kit; planned additions Finding 027–030 are not verified implementations",
+ "modules": {
+  "1": {
+   "en": "Talk to Me",
+   "es": "Hablemos"
+  },
+  "2": {
+   "en": "Audience, Research & Structure",
+   "es": "Público, investigación y estructura"
+  },
+  "3": {
+   "en": "Heritage Month",
+   "es": "Mes de la herencia cultural"
+  },
+  "4": {
+   "en": "How-To Speech",
+   "es": "Discurso de demostración"
+  },
+  "5": {
+   "en": "Narrative Speech",
+   "es": "Discurso narrativo"
+  },
+  "6": {
+   "en": "Persuasive Speech",
+   "es": "Discurso persuasivo"
+  }
+ },
+ "sources": {
+  "process": {
+   "label": "Exploring Public Speaking 4e, §1.3",
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_%28Barton_and_Tucker%29/01%3A_The_Basics_of_Public_Speaking/1.03%3A_Understanding_the_Process_of_Public_Speaking",
+   "scope": "Open textbook section",
+   "verification": {
+    "status": "partial",
+    "accessed": "2026-11-29"
+   }
+  },
+  "words": {
+   "label": "MacEwan University open text, How Words Work",
+   "url": "https://openbooks.macewan.ca/professionalcommunication/chapter/3-1-how-words-work/",
+   "scope": "Secondary open text; original Ogden & Richards and Hayakawa editions to verify before publication",
+   "verification": {
+    "status": "verified",
+    "accessed": "2026-11-29"
+   }
+  },
+  "lang": {
+   "label": "Exploring Public Speaking, Edition 4.2, chapter 10",
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/d4f15931-4da1-4a61-82ad-ecbd4ce97b21",
+   "scope": "Open textbook chapter",
+   "verification": {
+    "status": "verified",
+    "accessed": "2026-11-29"
+   }
+  },
+  "perception": {
+   "label": "Communication in the Real World (University of Minnesota, 2016), ch. 2",
+   "url": "https://open.lib.umn.edu/communication/part/chapter-2-communication-and-perception/",
+   "scope": "Supplemental open textbook",
+   "verification": {
+    "status": "verified",
+    "accessed": "2026-11-29"
+   }
+  },
+  "apprehension": {
+   "label": "McCroskey, J. C. (1977). Oral communication apprehension: A summary of recent theory and research.",
+   "url": "https://doi.org/10.1111/j.1468-2958.1977.tb00599.x",
+   "scope": "Scholarly review; bibliographic record/abstract checked",
+   "verification": {
+    "status": "secondary",
+    "accessed": "2026-11-29"
+   }
+  },
+  "listen": {
+   "label": "Exploring Public Speaking 4e, §2.5",
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_%28Barton_and_Tucker%29/02%3A_Audience_Analysis_and_Listening/2.05%3A_Listening_in_Public_Speaking_Settings",
+   "scope": "Open textbook section",
+   "verification": {
+    "status": "verified",
+    "accessed": "2026-11-29"
+   }
+  },
+  "pvlegs": {
+   "label": "Palmer, E. Now Presenting … (ASCD); see Well Spoken (2011)",
+   "url": "https://www.ascd.org/el/articles/now-presenting-%E2%80%A6",
+   "scope": "Author explanation; protected graphic/brand not reused; rights review before publication",
+   "verification": {
+    "status": "verified",
+    "accessed": "2026-11-29"
+   }
+  },
+  "audience": {
+   "label": "Exploring Public Speaking 4e, chapter 2",
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_%28Barton_and_Tucker%29/02%3A_Audience_Analysis_and_Listening",
+   "scope": "Open textbook chapter",
+   "verification": {
+    "status": "verified",
+    "accessed": "2026-11-29"
+   }
+  },
+  "acrl": {
+   "label": "Association of College & Research Libraries, Framework for Information Literacy for Higher Education",
+   "url": "https://www.ala.org/acrl/standards/ilframework",
+   "scope": "Professional framework; not a KCKCC requirement",
+   "verification": {
+    "status": "verified",
+    "accessed": "2026-11-29"
+   }
+  },
+  "local": {
+   "label": "Speaking Lab Finding 028 — proposed PAWS method",
+   "url": "",
+   "scope": "Local teaching mnemonic; not a published theory or approved AI permission",
+   "verification": {
+    "status": "local",
+    "accessed": "2026-11-29"
+   }
+  },
+  "culture": {
+   "label": "Communication in the Real World, chapter 8",
+   "url": "https://open.lib.umn.edu/communication/part/chapter-8-culture-and-communication/",
+   "scope": "Supplemental open textbook",
+   "verification": {
+    "status": "partial",
+    "accessed": "2026-11-29"
+   }
+  },
+  "fisher": {
+   "label": "Fisher, W. R. (1984). Narration as a human communication paradigm: The case of public moral argument.",
+   "url": "https://doi.org/10.1080/03637758409390180",
+   "scope": "Scholarly source; bibliographic record/abstract checked; full-text review pending",
+   "verification": {
+    "status": "secondary",
+    "accessed": "2026-11-29"
+   }
+  },
+  "rhetoric": {
+   "label": "Exploring Public Speaking 4e, §13.4",
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_%28Barton_and_Tucker%29/13%3A_Persuasive_Speaking/13.04%3A_Traditional_Views_of_Persuasion",
+   "scope": "Open textbook section; Aristotle primary edition not specified",
+   "verification": {
+    "status": "verified",
+    "accessed": "2026-11-29"
+   }
+  },
+  "toulmin": {
+   "label": "Purdue OWL, Toulmin Argument",
+   "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/historical_perspectives_on_argumentation/toulmin_argument.html",
+   "scope": "University explanation; original book edition to verify",
+   "verification": {
+    "status": "verified",
+    "accessed": "2026-11-29"
+   }
+  },
+  "elm": {
+   "label": "Petty, R. E., & Cacioppo, J. T. (1986). The Elaboration Likelihood Model of Persuasion.",
+   "url": "https://doi.org/10.1016/S0065-2601%2808%2960214-2",
+   "scope": "Scholarly chapter; bibliographic record/abstract checked",
+   "verification": {
+    "status": "secondary",
+    "accessed": "2026-11-29"
+   }
+  },
+  "framing": {
+   "label": "Entman, R. M. (1993). Framing: Toward clarification of a fractured paradigm. Journal of Communication, 43(4), 51–58.",
+   "url": "https://doi.org/10.1111/j.1460-2466.1993.tb01304.x",
+   "scope": "Scholarly article; bibliographic record/abstract checked",
+   "verification": {
+    "status": "secondary",
+    "accessed": "2026-11-29"
+   }
+  },
+  "reasoning": {
+   "label": "Exploring Public Speaking 4e, chapter 14",
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_%28Barton_and_Tucker%29/14%3A_Logical_Reasoning",
+   "scope": "Open textbook chapter",
+   "verification": {
+    "status": "verified",
+    "accessed": "2026-11-29"
+   }
+  },
+  "monroe": {
+   "label": "Exploring Public Speaking 4e, §13.5",
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_%28Barton_and_Tucker%29/13%3A_Persuasive_Speaking/13.05%3A_Constructing_a_Persuasive_Speech",
+   "scope": "Open textbook section",
+   "verification": {
+    "status": "verified",
+    "accessed": "2026-11-29"
+   }
+  },
+  "fisher-oer": {
+   "label": "Rose, J. (2025). Communication in Practice, §11.3 Narrative Paradigm Theory (CC BY 4.0)",
+   "url": "https://open.lib.umn.edu/commpractice/chapter/narrative-paradigm-theory/",
+   "scope": "Open textbook explanation",
+   "verification": {
+    "status": "verified",
+    "accessed": "2026-11-29"
+   }
+  },
+  "noise-types": {
+   "label": "Introduction to Speech Communication, “Why Listening Is Difficult” (noise types)",
+   "url": "https://open.library.okstate.edu/speech2713/chapter/4-3-why-listening-is-difficult-2/",
+   "scope": "Supplemental open textbook section",
+   "verification": {
+    "status": "verified",
+    "accessed": "2026-11-30"
+   }
+  },
+  "cultural-humility": {
+   "label": "Krumrey, Intercultural Communication for the Community College (2nd ed.), Introduction",
+   "url": "https://openoregon.pressbooks.pub/comm115/?p=4",
+   "scope": "Supplemental open textbook section",
+   "verification": {
+    "status": "verified",
+    "accessed": "2026-11-30"
+   }
+  },
+  "realworld-process": {
+   "label": "Communication in the Real World, §1.2 The Communication Process",
+   "url": "https://courses.lumenlearning.com/suny-realworldcomm/chapter/1-2-the-communication-process/",
+   "scope": "Supplemental open textbook section",
+   "verification": {
+    "status": "verified",
+    "accessed": "2026-11-30"
+   }
+  }
+ },
+ "textbookChapters": {
+  "1": {
+   "libretexts-4e": {
+    "title": "The Basics of Public Speaking",
+    "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/01:_The_Basics_of_Public_Speaking"
+   },
+   "manifold-4.2": {
+    "title": "The Basics of Public Speaking",
+    "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/68cc432b-1be1-4172-8dd0-0e1c8a03acb8"
+   }
+  },
+  "2": {
+   "libretexts-4e": {
+    "title": "Audience Analysis and Listening",
+    "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/02:_Audience_Analysis_and_Listening"
+   },
+   "manifold-4.2": {
+    "title": "Audience Analysis and Listening",
+    "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/927fb18f-265e-4677-8ea5-794bd68f3338"
+   }
+  },
+  "3": {
+   "libretexts-4e": {
+    "title": "Ethics in Public Speaking",
+    "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/03:_Ethics_in_Public_Speaking"
+   },
+   "manifold-4.2": {
+    "title": "Ethics in Public Speaking",
+    "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/1cfb2bec-33d3-4d42-938d-68464225f7e3"
+   }
+  },
+  "5": {
+   "libretexts-4e": {
+    "title": "Researching Your Speech Topic",
+    "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/05:_Researching_Your_Speech_Topic"
+   },
+   "manifold-4.2": {
+    "title": "Researching Your Speeches",
+    "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/54c3fe7f-4867-494a-8c2f-61747d101c7d"
+   }
+  },
+  "7": {
+   "libretexts-4e": {
+    "title": "Incorporating Evidence into Your Speech",
+    "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/07:_Incorporating_Evidence_into_Your_Speech"
+   },
+   "manifold-4.2": {
+    "title": "Supporting Your Speech Ideas",
+    "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/13ca710d-a99b-458e-befa-e9fc52bb2d20"
+   }
+  },
+  "10": {
+   "libretexts-4e": {
+    "title": "Language",
+    "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/10:_Language"
+   },
+   "manifold-4.2": {
+    "title": "Language",
+    "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/d4f15931-4da1-4a61-82ad-ecbd4ce97b21"
+   }
+  },
+  "11": {
+   "libretexts-4e": {
+    "title": "Delivery",
+    "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery"
+   },
+   "manifold-4.2": {
+    "title": "Delivery",
+    "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab"
+   }
+  },
+  "12": {
+   "libretexts-4e": {
+    "title": "Informative Speaking",
+    "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/12:_Informative_Speaking"
+   },
+   "manifold-4.2": {
+    "title": "Informative Speaking",
+    "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f7799e5d-8193-4fd2-b1f5-76344844d646"
+   }
+  },
+  "13": {
+   "libretexts-4e": {
+    "title": "Persuasive Speaking",
+    "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/13:_Persuasive_Speaking"
+   },
+   "manifold-4.2": {
+    "title": "Persuasive Speaking",
+    "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/6a02c010-0f1e-409f-8045-4202248041a4"
+   }
+  },
+  "14": {
+   "libretexts-4e": {
+    "title": "Logical Reasoning",
+    "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/14:_Logical_Reasoning"
+   },
+   "manifold-4.2": {
+    "title": "Logical Reasoning",
+    "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/eeac0a9a-bf33-4c56-8da7-6b2230af5c8e"
+   }
+  }
+ },
+ "entries": [
+  {
+   "id": "transactional",
+   "kind": "model",
+   "primaryModule": 1,
+   "chapters": [
+    1
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "Transactional communication",
+    "es": "Comunicación transaccional"
+   },
+   "attribution": {
+    "en": "Transactional tradition; see textbook chapter 1",
+    "es": "Tradición transaccional; ver el capítulo 1 del libro de texto"
+   },
+   "sourceIds": [
+    "process",
+    "realworld-process"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u1-transactional-communication",
+     "title": {
+      "en": "Transactional Communication",
+      "es": "Comunicación transaccional"
+     }
+    },
+    {
+     "id": "u1-communication-barriers",
+     "title": {
+      "en": "Communication Barriers and Feedback",
+      "es": "Barreras de comunicación y retroalimentación"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "People create and interpret messages together. Feedback, context and interference can shape meaning throughout an exchange.",
+    "es": "Las personas crean e interpretan mensajes juntas. La retroalimentación, el contexto y las interferencias influyen en el significado durante el intercambio."
+   },
+   "example": {
+    "en": "A speaker notices puzzled faces and explains a term differently while the audience responds.",
+    "es": "Una persona nota expresiones de confusión y explica un término de otra manera mientras el público responde."
+   },
+   "collegeLens": {
+    "en": "Compare a transmission model with a transactional model. Explain what simultaneous feedback adds.",
+    "es": "Compara un modelo de transmisión con uno transaccional. Explica qué aporta la retroalimentación simultánea."
+   },
+   "caution": {
+    "en": "Communication does not guarantee shared understanding; diagrams simplify a changing process.",
+    "es": "La comunicación no garantiza que todos entiendan lo mismo; los diagramas simplifican un proceso cambiante."
+   },
+   "practice": {
+    "en": "Describe one example of feedback and one adjustment you could make.",
+    "es": "Describe un ejemplo de retroalimentación y un ajuste que podrías hacer."
+   },
+   "revisitModules": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "origin": "scholarly",
+   "aliases": [
+    "transaction",
+    "communication model",
+    "modelo de comunicación",
+    "feedback",
+    "retroalimentación"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "noise",
+   "kind": "concept",
+   "primaryModule": 1,
+   "chapters": [
+    1
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "Communication noise and feedback",
+    "es": "Ruido y retroalimentación"
+   },
+   "attribution": {
+    "en": "Communication models; textbook chapter 1",
+    "es": "Modelos de comunicación; capítulo 1 del libro de texto"
+   },
+   "sourceIds": [
+    "process",
+    "realworld-process",
+    "noise-types"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u1-communication-barriers",
+     "title": {
+      "en": "Communication Barriers and Feedback",
+      "es": "Barreras de comunicación y retroalimentación"
+     }
+    },
+    {
+     "id": "u1-transactional-communication",
+     "title": {
+      "en": "Transactional Communication",
+      "es": "Comunicación transaccional"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "Noise is anything that interferes with a message, including environmental distractions, thoughts, bodily conditions and unclear meanings. Feedback helps people adjust.",
+    "es": "El ruido es cualquier interferencia en un mensaje, como distracciones del entorno, pensamientos, condiciones físicas o significados poco claros. La retroalimentación ayuda a ajustar el mensaje."
+   },
+   "example": {
+    "en": "A student hears an unfamiliar word during a speech and asks for a definition.",
+    "es": "Un estudiante oye una palabra desconocida durante un discurso y pide una definición."
+   },
+   "collegeLens": {
+    "en": "Distinguish semantic, physical, psychological and physiological interference; explain why categories may overlap.",
+    "es": "Distingue las interferencias semánticas, físicas, psicológicas y fisiológicas; explica por qué pueden coincidir."
+   },
+   "caution": {
+    "en": "Do not infer a listener's motives from silence or disability-related behavior.",
+    "es": "No deduzcas las intenciones de quien escucha a partir del silencio o de conductas relacionadas con una discapacidad."
+   },
+   "practice": {
+    "en": "Identify a barrier and propose a respectful repair.",
+    "es": "Identifica una barrera y propone una manera respetuosa de resolverla."
+   },
+   "revisitModules": [
+    2,
+    4
+   ],
+   "origin": "scholarly",
+   "aliases": [
+    "interference",
+    "barrier",
+    "semantic noise",
+    "ruido semántico",
+    "barrera",
+    "interferencia"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "semantic-triangle",
+   "kind": "model",
+   "primaryModule": 1,
+   "chapters": [
+    10
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "Triangle of meaning",
+    "es": "Triángulo del significado"
+   },
+   "attribution": {
+    "en": "C. K. Ogden and I. A. Richards (1923)",
+    "es": "C. K. Ogden and I. A. Richards (1923)"
+   },
+   "sourceIds": [
+    "words"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u1-transactional-communication",
+     "title": {
+      "en": "Transactional Communication",
+      "es": "Comunicación transaccional"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "A symbol points to a referent through the idea or interpretation associated with it. The word is not the thing itself.",
+    "es": "Un símbolo remite a un referente mediante la idea o interpretación asociada con él. La palabra no es la cosa misma."
+   },
+   "example": {
+    "en": "Two students hear “dog”; one imagines a family pet and the other recalls being frightened.",
+    "es": "Dos estudiantes oyen «perro»: uno imagina una mascota y el otro recuerda un susto."
+   },
+   "collegeLens": {
+    "en": "Explain how the model distinguishes symbol, thought and referent. Consider its limits in social interaction.",
+    "es": "Explica cómo el modelo distingue símbolo, pensamiento y referente. Considera sus límites en la interacción social."
+   },
+   "caution": {
+    "en": "Different associations do not mean words have no shared conventional meanings.",
+    "es": "Tener asociaciones distintas no significa que las palabras carezcan de significados convencionales compartidos."
+   },
+   "practice": {
+    "en": "Choose a word and explain two possible associations without sharing private experiences.",
+    "es": "Elige una palabra y explica dos asociaciones posibles sin compartir experiencias privadas."
+   },
+   "revisitModules": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "origin": "scholarly",
+   "aliases": [
+    "semantic triangle",
+    "triangle of reference",
+    "Ogden",
+    "Richards",
+    "referent",
+    "triángulo semántico",
+    "referente",
+    "símbolo"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "denotation-connotation",
+   "kind": "concept",
+   "primaryModule": 1,
+   "chapters": [
+    10
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "Denotation and connotation",
+    "es": "Denotación y connotación"
+   },
+   "attribution": {
+    "en": "Language studies; textbook chapter 10",
+    "es": "Estudios del lenguaje; capítulo 10 del libro de texto"
+   },
+   "sourceIds": [
+    "words",
+    "lang"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u4-concrete-directions",
+     "title": {
+      "en": "Clear Language and Signposts",
+      "es": "Lenguaje claro e indicadores verbales"
+     }
+    },
+    {
+     "id": "u5-vivid-details",
+     "title": {
+      "en": "Bringing stories to life",
+      "es": "Dar vida a las historias"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "Denotation is a word's conventional meaning; connotation includes associations and feelings that may vary across people and contexts.",
+    "es": "La denotación es el significado convencional de una palabra; la connotación incluye asociaciones y sentimientos que pueden variar según las personas y los contextos."
+   },
+   "example": {
+    "en": "“Inexpensive” and “cheap” can describe a similar price but suggest different judgments.",
+    "es": "«Económico» y «barato» pueden indicar un precio parecido, pero sugerir valoraciones distintas."
+   },
+   "collegeLens": {
+    "en": "Analyze how connotations influence framing without assuming that every listener shares them.",
+    "es": "Analiza cómo las connotaciones influyen en el encuadre sin suponer que todo el público las comparte."
+   },
+   "caution": {
+    "en": "A connotation is not always negative or emotional.",
+    "es": "Una connotación no siempre es negativa ni emocional."
+   },
+   "practice": {
+    "en": "Replace a loaded word with a neutral one and discuss what changes.",
+    "es": "Sustituye una palabra cargada de valor por otra neutral y comenta qué cambia."
+   },
+   "revisitModules": [
+    2,
+    3,
+    5,
+    6
+   ],
+   "origin": "scholarly",
+   "aliases": [
+    "denotation",
+    "connotation",
+    "denotación",
+    "connotación",
+    "word choice"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "perception",
+   "kind": "concept",
+   "primaryModule": 1,
+   "chapters": [
+    1,
+    2
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "Perception and perception checking",
+    "es": "Percepción y comprobación de interpretaciones"
+   },
+   "attribution": {
+    "en": "Communication in the Real World, chapter 2",
+    "es": "Communication in the Real World, capítulo 2"
+   },
+   "sourceIds": [
+    "perception"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u1-transactional-communication",
+     "title": {
+      "en": "Transactional Communication",
+      "es": "Comunicación transaccional"
+     }
+    },
+    {
+     "id": "u1-communication-barriers",
+     "title": {
+      "en": "Communication Barriers and Feedback",
+      "es": "Barreras de comunicación y retroalimentación"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "We attend to some information, organize it and interpret it. Checking a perception means testing our interpretation rather than treating it as fact.",
+    "es": "Prestamos atención a cierta información, la organizamos y la interpretamos. Comprobar una percepción significa verificar nuestra interpretación en vez de darla por un hecho."
+   },
+   "example": {
+    "en": "A classmate is quiet. They could be concentrating, tired or unsure; ask respectfully instead of assuming disrespect.",
+    "es": "Un compañero está callado. Puede estar concentrado, cansado o inseguro; pregunta con respeto en vez de suponer falta de respeto."
+   },
+   "collegeLens": {
+    "en": "Examine alternative attributions and how expectations can influence interpretation.",
+    "es": "Examina atribuciones alternativas y cómo las expectativas influyen en la interpretación."
+   },
+   "caution": {
+    "en": "A possible explanation is not proof of someone's intention.",
+    "es": "Una explicación posible no demuestra la intención de otra persona."
+   },
+   "practice": {
+    "en": "State an observation, two possible interpretations and a clarifying question.",
+    "es": "Expresa una observación, dos interpretaciones posibles y una pregunta aclaratoria."
+   },
+   "revisitModules": [
+    2,
+    3,
+    6
+   ],
+   "origin": "scholarly",
+   "aliases": [
+    "perception checking",
+    "assumption",
+    "attribution",
+    "suposición",
+    "percepción"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "self-concept",
+   "kind": "concept",
+   "primaryModule": 1,
+   "chapters": [
+    1
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "Self-concept and communication identity",
+    "es": "Autoconcepto e identidad comunicativa"
+   },
+   "attribution": {
+    "en": "Communication in the Real World, chapter 2",
+    "es": "Communication in the Real World, capítulo 2"
+   },
+   "sourceIds": [
+    "perception"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u1-speech-anxiety",
+     "title": {
+      "en": "Speech Anxiety and Confidence",
+      "es": "Ansiedad al hablar y confianza"
+     }
+    },
+    {
+     "id": "u1-keyword-rehearsal",
+     "title": {
+      "en": "Rehearsing from Keywords",
+      "es": "Ensayar con palabras clave"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "Self-concept is how people understand themselves. Communication experiences and feedback may influence that understanding over time.",
+    "es": "El autoconcepto es la manera en que las personas se entienden a sí mismas. Las experiencias comunicativas y la retroalimentación pueden influir en esa idea con el tiempo."
+   },
+   "example": {
+    "en": "Someone who struggled in a speech can learn a new rehearsal strategy and gradually change how they see their speaking ability.",
+    "es": "Alguien que tuvo dificultades en un discurso puede aprender una estrategia de ensayo y cambiar poco a poco su percepción de su capacidad."
+   },
+   "collegeLens": {
+    "en": "Distinguish self-concept from confidence in a specific communication task; examine the role of social feedback.",
+    "es": "Distingue el autoconcepto de la confianza en una tarea comunicativa específica; examina el papel de la retroalimentación social."
+   },
+   "caution": {
+    "en": "Confidence is not the same as competence, and learners need not disclose personal struggles.",
+    "es": "La confianza no equivale a la competencia, y nadie tiene que revelar dificultades personales."
+   },
+   "practice": {
+    "en": "Write one achievable communication goal for a fictional student.",
+    "es": "Escribe una meta comunicativa alcanzable para un estudiante ficticio."
+   },
+   "revisitModules": [
+    3,
+    5
+   ],
+   "origin": "scholarly",
+   "aliases": [
+    "identity",
+    "self-efficacy",
+    "identidad",
+    "autoconcepto",
+    "confidence",
+    "confianza"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "apprehension",
+   "kind": "concept",
+   "primaryModule": 1,
+   "chapters": [
+    1,
+    11
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "Communication apprehension",
+    "es": "Aprensión comunicativa"
+   },
+   "attribution": {
+    "en": "James C. McCroskey; 1977 review",
+    "es": "James C. McCroskey; revisión de 1977"
+   },
+   "sourceIds": [
+    "apprehension"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u1-speech-anxiety",
+     "title": {
+      "en": "Speech Anxiety and Confidence",
+      "es": "Ansiedad al hablar y confianza"
+     }
+    },
+    {
+     "id": "u1-keyword-rehearsal",
+     "title": {
+      "en": "Rehearsing from Keywords",
+      "es": "Ensayar con palabras clave"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "Fear or anxiety connected to actual or anticipated communication can vary by situation. Preparation and appropriate supports may help.",
+    "es": "El miedo o la ansiedad relacionados con una comunicación real o anticipada pueden variar según la situación. La preparación y los apoyos adecuados pueden ayudar."
+   },
+   "example": {
+    "en": "A student practices a short speech with a partner before presenting to a larger group.",
+    "es": "Un estudiante ensaya un discurso breve con un compañero antes de presentarlo ante un grupo más grande."
+   },
+   "collegeLens": {
+    "en": "Distinguish situation-specific apprehension from broader patterns; consider how perceived evaluation and context matter.",
+    "es": "Distingue la aprensión propia de una situación de patrones más amplios; considera la evaluación percibida y el contexto."
+   },
+   "caution": {
+    "en": "This is not a diagnosis; nervousness does not prove poor speaking ability.",
+    "es": "Esto no es un diagnóstico; los nervios no demuestran una baja capacidad para hablar."
+   },
+   "practice": {
+    "en": "Choose a preparation strategy and explain when it could help.",
+    "es": "Elige una estrategia de preparación y explica cuándo podría ayudar."
+   },
+   "revisitModules": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "origin": "scholarly",
+   "aliases": [
+    "speech anxiety",
+    "nervousness",
+    "stage fright",
+    "McCroskey",
+    "ansiedad",
+    "nervios",
+    "aprensión"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "listening",
+   "kind": "skill",
+   "primaryModule": 1,
+   "chapters": [
+    2
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "Active and critical listening",
+    "es": "Escucha activa y crítica"
+   },
+   "attribution": {
+    "en": "Textbook chapter 2",
+    "es": "Capítulo 2 del libro de texto"
+   },
+   "sourceIds": [
+    "listen"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u2-listening-peer-feedback",
+     "title": {
+      "en": "Listening and Useful Peer Feedback",
+      "es": "Escucha y retroalimentación útil"
+     }
+    },
+    {
+     "id": "u1-respectful-audience",
+     "title": {
+      "en": "Respectful Classroom Communication",
+      "es": "Comunicación respetuosa en el aula"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "Active listening involves attending, interpreting and responding to a message. Critical listening adds evaluation of claims and support.",
+    "es": "La escucha activa implica prestar atención, interpretar y responder a un mensaje. La escucha crítica añade la evaluación de afirmaciones y evidencias."
+   },
+   "example": {
+    "en": "Paraphrase a partner's claim and ask which source supports it before offering feedback.",
+    "es": "Reformula la afirmación de un compañero y pregunta qué fuente la respalda antes de comentar."
+   },
+   "collegeLens": {
+    "en": "Compare informational, empathetic and critical listening goals; explain how selective attention can affect evaluation.",
+    "es": "Compara los propósitos de la escucha informativa, empática y crítica; explica cómo influye la atención selectiva."
+   },
+   "caution": {
+    "en": "Listening respectfully does not require agreement or a particular eye-contact pattern.",
+    "es": "Escuchar con respeto no exige estar de acuerdo ni mantener un patrón específico de contacto visual."
+   },
+   "practice": {
+    "en": "Give a paraphrase and one evidence-focused question after a short speech.",
+    "es": "Reformula una idea y plantea una pregunta sobre la evidencia después de un discurso breve."
+   },
+   "revisitModules": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "origin": "scholarly",
+   "aliases": [
+    "active listening",
+    "critical listening",
+    "paraphrase",
+    "escucha activa",
+    "escucha crítica",
+    "paráfrasis"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "pvlegs",
+   "kind": "framework",
+   "primaryModule": 1,
+   "chapters": [
+    11
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "The Bulldog Speaking Way (PVLEGS)",
+    "es": "La manera Bulldog de hablar (PVLEGS)"
+   },
+   "attribution": {
+    "en": "Erik Palmer's PVLEGS; original local adaptation",
+    "es": "PVLEGS de Erik Palmer; adaptación local original"
+   },
+   "sourceIds": [
+    "pvlegs"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u1-delivery-fundamentals",
+     "title": {
+      "en": "Vocal and Nonverbal Delivery",
+      "es": "Expresión vocal y no verbal"
+     }
+    },
+    {
+     "id": "u4-delivery-methods",
+     "title": {
+      "en": "Four Methods of Delivery",
+      "es": "Cuatro métodos de exposición"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "Six delivery skills from Erik Palmer's PVLEGS: Poise (purposeful composure), Voice (clarity and appropriate volume), Life (meaningful expression), Eye contact (accessible audience connection), Gestures (purposeful movement or expression) and Speed (an understandable pace with intentional pauses). Every skill has more than one right way.",
+    "es": "Seis habilidades de presentación del PVLEGS de Erik Palmer: Poise (serenidad y presencia: calma con propósito), Voice (voz: clara, con el volumen adecuado), Life (expresividad: expresión con sentido), Eye contact (contacto visual y conexión: una conexión accesible con el público), Gestures (gestos: movimiento o expresión con intención) y Speed (ritmo: comprensible, con pausas intencionales). Cada habilidad tiene más de una forma correcta."
+   },
+   "example": {
+    "en": "Practice one sentence twice, adjusting the pace and volume to fit the room.",
+    "es": "Practica una oración dos veces y ajusta el ritmo y el volumen al espacio."
+   },
+   "collegeLens": {
+    "en": "Justify delivery choices in relation to audience, purpose and accessibility.",
+    "es": "Justifica las decisiones de expresión según el público, el propósito y la accesibilidad."
+   },
+   "caution": {
+    "en": "This is an instructional framework, not a diagnostic instrument. Authorized supports and accessible communication methods are valid.",
+    "es": "Es un marco didáctico, no un instrumento diagnóstico. Los apoyos autorizados y los métodos accesibles de comunicación son válidos."
+   },
+   "practice": {
+    "en": "Choose one skill to rehearse and ask for specific partner feedback.",
+    "es": "Elige una habilidad para ensayar y pide comentarios específicos a un compañero."
+   },
+   "revisitModules": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "origin": "instructional",
+   "aliases": [
+    "Palmer",
+    "Bulldog Speaking Way",
+    "delivery",
+    "poise",
+    "voice",
+    "eye contact",
+    "gestures",
+    "speed",
+    "presentación",
+    "voz"
+   ],
+   "harmonized": {
+    "from": {
+     "title": {
+      "en": "The Bulldog Speaking Way (PVLEGS)",
+      "es": "La forma Bulldog de hablar (PVLEGS)"
+     },
+     "definition": {
+      "en": "Six rehearsal cues: poise, voice (clarity and volume), life, eye contact or accessible audience connection, gestures and speed. Use them to support meaning.",
+      "es": "Seis claves de ensayo: serenidad, voz (claridad y volumen), expresividad, contacto visual u otra conexión accesible con el público, gestos y ritmo. Úsalas para comunicar mejor."
+     }
+    },
+    "why": "one PVLEGS wording across the lesson, coaching, posters and library (Nov 29 evening); Spanish glosses follow the Speaking Way component (fluent review pending)"
+   },
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "audience",
+   "kind": "concept",
+   "primaryModule": 2,
+   "chapters": [
+    2
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "Audience analysis and adaptation",
+    "es": "Análisis y adaptación al público"
+   },
+   "attribution": {
+    "en": "Textbook chapter 2",
+    "es": "Capítulo 2 del libro de texto"
+   },
+   "sourceIds": [
+    "audience"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u2-audience-analysis",
+     "title": {
+      "en": "Audience Analysis and Adaptation",
+      "es": "Análisis y adaptación al público"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "Consider what listeners know, value and need, along with the setting and purpose. Adapt the message using evidence rather than stereotypes.",
+    "es": "Considera lo que el público sabe, valora y necesita, además del contexto y el propósito. Adapta el mensaje con evidencia, no con estereotipos."
+   },
+   "example": {
+    "en": "Explain the same school policy to incoming students and to a school board.",
+    "es": "Explica la misma norma escolar a estudiantes nuevos y a la junta escolar."
+   },
+   "collegeLens": {
+    "en": "Compare situational, demographic and psychographic information; identify what remains uncertain.",
+    "es": "Compara información situacional, demográfica y psicográfica; identifica qué sigue siendo incierto."
+   },
+   "caution": {
+    "en": "Group characteristics do not predict every individual's beliefs.",
+    "es": "Las características de un grupo no predicen las creencias de cada persona."
+   },
+   "practice": {
+    "en": "Revise one example for a different audience and justify your choice.",
+    "es": "Adapta un ejemplo a otro público y justifica tu decisión."
+   },
+   "revisitModules": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "origin": "scholarly",
+   "aliases": [
+    "audience analysis",
+    "demographic",
+    "psychographic",
+    "análisis del público",
+    "adaptation",
+    "adaptación"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "information-literacy",
+   "kind": "framework",
+   "primaryModule": 2,
+   "chapters": [
+    5,
+    7
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "Information literacy and evidence quality",
+    "es": "Alfabetización informacional y calidad de la evidencia"
+   },
+   "attribution": {
+    "en": "ACRL framework; textbook chapters 5 and 7",
+    "es": "Marco de ACRL; capítulos 5 y 7 del libro de texto"
+   },
+   "sourceIds": [
+    "acrl"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u2-credible-sources",
+     "title": {
+      "en": "Evaluating Credible Sources",
+      "es": "Evaluar fuentes confiables"
+     }
+    },
+    {
+     "id": "u2-supporting-evidence",
+     "title": {
+      "en": "Supporting Main Points with Evidence",
+      "es": "Respaldo de puntos principales con evidencia"
+     }
+    },
+    {
+     "id": "u2-reading-research-notes",
+     "title": {
+      "en": "Reading Research and Taking Notes",
+      "es": "Lectura de investigación y toma de notas"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "Find, evaluate and use information responsibly. Evidence must fit the claim; authority and usefulness depend on the question being asked.",
+    "es": "Busca, evalúa y utiliza información de forma responsable. La evidencia debe corresponder a la afirmación; la autoridad y utilidad dependen de la pregunta."
+   },
+   "example": {
+    "en": "Compare a school survey with a national study before making a claim about all teenagers.",
+    "es": "Compara una encuesta escolar con un estudio nacional antes de hacer una afirmación sobre todos los adolescentes."
+   },
+   "collegeLens": {
+    "en": "Examine methods, sampling, limitations and conflicting findings before drawing a conclusion.",
+    "es": "Examina métodos, muestras, limitaciones y resultados contradictorios antes de concluir."
+   },
+   "caution": {
+    "en": "Peer review and prestigious credentials do not guarantee a claim is correct.",
+    "es": "La revisión por pares y las credenciales prestigiosas no garantizan que una afirmación sea correcta."
+   },
+   "practice": {
+    "en": "Explain what evidence would be needed to support a broader claim.",
+    "es": "Explica qué evidencia haría falta para respaldar una afirmación más amplia."
+   },
+   "revisitModules": [
+    3,
+    4,
+    6
+   ],
+   "origin": "professional",
+   "aliases": [
+    "ACRL",
+    "credible sources",
+    "evidence",
+    "lateral reading",
+    "fuentes confiables",
+    "evidencia"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "paws",
+   "kind": "framework",
+   "primaryModule": 2,
+   "chapters": [
+    3,
+    5
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "PAWS: purposeful AI prompting",
+    "es": "PAWS: instrucciones de IA con propósito"
+   },
+   "attribution": {
+    "en": "Speaking Lab proposed instructional mnemonic",
+    "es": "Mnemotecnia didáctica propuesta por Speaking Lab"
+   },
+   "sourceIds": [
+    "local"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u1-ethical-communication",
+     "title": {
+      "en": "Ethics, Attribution and Responsible AI",
+      "es": "Ética, atribución y uso responsable de la IA"
+     }
+    },
+    {
+     "id": "u2-credible-sources",
+     "title": {
+      "en": "Evaluating Credible Sources",
+      "es": "Evaluar fuentes confiables"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "Purpose, Add Context, Write Boundaries, Specify the Response: communicate a learning task clearly, then check the output independently.",
+    "es": "Propósito, añade contexto, escribe límites y especifica la respuesta: comunica con claridad una tarea de aprendizaje y verifica el resultado de forma independiente."
+   },
+   "example": {
+    "en": "Ask an approved tool for search terms, not a completed speech or invented citations.",
+    "es": "Pide a una herramienta autorizada términos de búsqueda, no un discurso completo ni citas inventadas."
+   },
+   "collegeLens": {
+    "en": "Analyze how changing context and constraints affects the output; check original sources and disclose assistance as required.",
+    "es": "Analiza cómo los cambios de contexto y límites afectan el resultado; verifica fuentes originales y declara la ayuda cuando corresponda."
+   },
+   "caution": {
+    "en": "A well-structured prompt does not guarantee truth or teacher authorization.",
+    "es": "Una instrucción bien estructurada no garantiza la veracidad ni la autorización docente."
+   },
+   "practice": {
+    "en": "Draft a four-part prompt for a permitted research task without private information.",
+    "es": "Redacta una instrucción de cuatro partes para una tarea de investigación permitida sin incluir datos privados."
+   },
+   "revisitModules": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "origin": "local",
+   "aliases": [
+    "prompt",
+    "AI",
+    "IA",
+    "artificial intelligence",
+    "inteligencia artificial",
+    "Prompt Builder"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "intercultural",
+   "kind": "concept",
+   "primaryModule": 3,
+   "chapters": [
+    1,
+    2,
+    10
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "Intercultural communication and cultural humility",
+    "es": "Comunicación intercultural y humildad cultural"
+   },
+   "attribution": {
+    "en": "Communication in the Real World, chapter 8",
+    "es": "Communication in the Real World, capítulo 8"
+   },
+   "sourceIds": [
+    "culture",
+    "cultural-humility"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u3-roots-achievements",
+     "title": {
+      "en": "Early Life, Roots and Achievements",
+      "es": "Primeros años, raíces y logros"
+     }
+    },
+    {
+     "id": "u3-informative-foundations",
+     "title": {
+      "en": "Informative Speaking",
+      "es": "Discurso informativo"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "People communicate through learned norms and meanings that vary across contexts. Cultural humility means remaining open to learning and revising assumptions.",
+    "es": "Las personas se comunican mediante normas y significados aprendidos que varían según el contexto. La humildad cultural implica estar dispuesto a aprender y revisar suposiciones."
+   },
+   "example": {
+    "en": "Research a tradition from reliable sources and avoid describing every member of a community as identical.",
+    "es": "Investiga una tradición con fuentes confiables y evita describir a todos los miembros de una comunidad como iguales."
+   },
+   "collegeLens": {
+    "en": "Analyze how identities, power and situational context complicate cultural generalizations.",
+    "es": "Analiza cómo las identidades, el poder y el contexto complican las generalizaciones culturales."
+   },
+   "caution": {
+    "en": "Culture is not a fixed explanation for every individual behavior.",
+    "es": "La cultura no es una explicación fija de toda conducta individual."
+   },
+   "practice": {
+    "en": "Revise a broad cultural statement to make it specific and evidence-based.",
+    "es": "Revisa una afirmación cultural general para hacerla específica y basada en evidencia."
+   },
+   "revisitModules": [
+    4,
+    5,
+    6
+   ],
+   "origin": "scholarly",
+   "aliases": [
+    "culture",
+    "cultural humility",
+    "cultura",
+    "humildad cultural",
+    "ethnocentrism",
+    "etnocentrismo"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "abstraction",
+   "kind": "model",
+   "primaryModule": 4,
+   "chapters": [
+    10,
+    12
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "Ladder of abstraction",
+    "es": "Escalera de abstracción"
+   },
+   "attribution": {
+    "en": "S. I. Hayakawa; see supplemental open text",
+    "es": "S. I. Hayakawa; ver el texto abierto complementario"
+   },
+   "sourceIds": [
+    "words"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u4-concrete-directions",
+     "title": {
+      "en": "Clear Language and Signposts",
+      "es": "Lenguaje claro e indicadores verbales"
+     }
+    },
+    {
+     "id": "u4-plan-process",
+     "title": {
+      "en": "Choose and Plan a Demonstration",
+      "es": "Elige y planifica una demostración"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "Language ranges from broad categories to concrete, specific examples. Choose the level that helps your audience understand.",
+    "es": "El lenguaje abarca desde categorías amplias hasta ejemplos concretos y específicos. Elige el nivel que ayude al público a comprender."
+   },
+   "example": {
+    "en": "Move from “materials” to “paper” to “one sheet of cardstock for this demonstration.”",
+    "es": "Pasa de «materiales» a «papel» y luego a «una hoja de cartulina para esta demostración»."
+   },
+   "collegeLens": {
+    "en": "Compare what is gained or lost when moving between abstract and concrete descriptions.",
+    "es": "Compara lo que se gana o se pierde al pasar de descripciones abstractas a concretas."
+   },
+   "caution": {
+    "en": "Abstract language is useful for general principles; concrete language is not always better.",
+    "es": "El lenguaje abstracto sirve para principios generales; el concreto no siempre es mejor."
+   },
+   "practice": {
+    "en": "Make one vague instruction more specific without changing its purpose.",
+    "es": "Haz más específica una instrucción vaga sin cambiar su propósito."
+   },
+   "revisitModules": [
+    5,
+    6
+   ],
+   "origin": "scholarly",
+   "aliases": [
+    "Hayakawa",
+    "ladder",
+    "abstract",
+    "concrete",
+    "escalera de abstracción",
+    "concreto",
+    "abstracto"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "figurative",
+   "kind": "concept",
+   "primaryModule": 5,
+   "chapters": [
+    10
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "Figurative language and imagery",
+    "es": "Lenguaje figurado e imágenes sensoriales"
+   },
+   "attribution": {
+    "en": "Textbook chapter 10",
+    "es": "Capítulo 10 del libro de texto"
+   },
+   "sourceIds": [
+    "lang"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u5-vivid-details",
+     "title": {
+      "en": "Bringing stories to life",
+      "es": "Dar vida a las historias"
+     }
+    },
+    {
+     "id": "u5-stories-attention",
+     "title": {
+      "en": "Why stories hold attention",
+      "es": "Por qué las historias captan la atención"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "Figurative language uses nonliteral comparisons or expressions. Imagery evokes sensory experience to help listeners picture a scene.",
+    "es": "El lenguaje figurado utiliza comparaciones o expresiones no literales. Las imágenes sensoriales evocan experiencias para que el público imagine una escena."
+   },
+   "example": {
+    "en": "“The hallway buzzed like a beehive” compares the sound of a busy hallway with a hive.",
+    "es": "«El pasillo zumbaba como una colmena» compara el sonido de un pasillo concurrido con una colmena."
+   },
+   "collegeLens": {
+    "en": "Analyze how a metaphor highlights some aspects of an experience while obscuring others.",
+    "es": "Analiza cómo una metáfora destaca ciertos aspectos de una experiencia y deja otros en segundo plano."
+   },
+   "caution": {
+    "en": "A vivid expression should not introduce an inaccurate factual claim.",
+    "es": "Una expresión vívida no debe introducir una afirmación factual incorrecta."
+   },
+   "practice": {
+    "en": "Replace a generic description with a sensory detail or an appropriate comparison.",
+    "es": "Sustituye una descripción genérica por un detalle sensorial o una comparación adecuada."
+   },
+   "revisitModules": [
+    6
+   ],
+   "origin": "scholarly",
+   "aliases": [
+    "metaphor",
+    "simile",
+    "imagery",
+    "metáfora",
+    "símil",
+    "imágenes"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "narrative",
+   "kind": "theory",
+   "primaryModule": 5,
+   "chapters": [
+    10,
+    12
+   ],
+   "pathway": "college",
+   "title": {
+    "en": "Narrative paradigm",
+    "es": "Paradigma narrativo"
+   },
+   "attribution": {
+    "en": "Walter R. Fisher (1984)",
+    "es": "Walter R. Fisher (1984)"
+   },
+   "sourceIds": [
+    "fisher",
+    "fisher-oer"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u5-narrative-arc",
+     "title": {
+      "en": "Building a narrative arc",
+      "es": "Construir el arco narrativo"
+     }
+    },
+    {
+     "id": "u5-stories-attention",
+     "title": {
+      "en": "Why stories hold attention",
+      "es": "Por qué las historias captan la atención"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "Fisher's framework explores how people assess stories as meaningful reasons. Coherence concerns how a story fits together; fidelity concerns how it resonates with values and experience.",
+    "es": "El marco de Fisher explora cómo las personas evalúan relatos como razones significativas. La coherencia se refiere a cómo encajan sus partes; la fidelidad, a su relación con valores y experiencias."
+   },
+   "example": {
+    "en": "A persuasive personal story can sound consistent and compelling without independently proving a broad claim.",
+    "es": "Una historia personal persuasiva puede parecer coherente y convincente sin demostrar por sí sola una afirmación general."
+   },
+   "collegeLens": {
+    "en": "Compare narrative coherence and fidelity with independent evidence and logical evaluation.",
+    "es": "Compara la coherencia y fidelidad narrativas con la evidencia independiente y la evaluación lógica."
+   },
+   "caution": {
+    "en": "A compelling story is not necessarily factually accurate; this is a theoretical lens, not a truth test.",
+    "es": "Un relato convincente no siempre es exacto; es una perspectiva teórica, no una prueba de verdad."
+   },
+   "practice": {
+    "en": "Evaluate a fictional narrative's consistency, values and evidentiary limits.",
+    "es": "Evalúa la consistencia, los valores y los límites de evidencia de un relato ficticio."
+   },
+   "revisitModules": [
+    6
+   ],
+   "origin": "scholarly",
+   "aliases": [
+    "Fisher",
+    "narrative paradigm",
+    "coherence",
+    "fidelity",
+    "story",
+    "paradigma narrativo",
+    "relato"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "rhetoric",
+   "kind": "framework",
+   "primaryModule": 6,
+   "chapters": [
+    13
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "Ethos, pathos and logos",
+    "es": "Ethos, pathos y logos"
+   },
+   "attribution": {
+    "en": "Aristotle, Rhetoric; textbook chapter 13",
+    "es": "Aristóteles, Retórica; capítulo 13 del libro de texto"
+   },
+   "sourceIds": [
+    "rhetoric"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u6-ethos-pathos-logos",
+     "title": {
+      "en": "Ethos, Pathos and Logos",
+      "es": "Ethos, pathos y logos"
+     }
+    },
+    {
+     "id": "u6-understanding-persuasion",
+     "title": {
+      "en": "Understanding Persuasion",
+      "es": "Entender la persuasión"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "Persuasive appeals can draw on perceived credibility, emotion and reasoning. Effective ethical speakers use these in ways appropriate to their message.",
+    "es": "Las apelaciones persuasivas pueden apoyarse en la credibilidad percibida, la emoción y el razonamiento. Quien habla de manera ética las utiliza según su mensaje."
+   },
+   "example": {
+    "en": "A speaker explains relevant expertise, describes a human consequence and gives evidence supporting a proposal.",
+    "es": "Una persona explica su experiencia pertinente, describe una consecuencia humana y aporta evidencia que respalda una propuesta."
+   },
+   "collegeLens": {
+    "en": "Analyze how appeals interact and evaluate their ethical use in a particular rhetorical situation.",
+    "es": "Analiza cómo interactúan las apelaciones y evalúa su uso ético en una situación retórica."
+   },
+   "caution": {
+    "en": "An emotional appeal is not automatically manipulative; credibility does not replace evidence.",
+    "es": "Una apelación emocional no es necesariamente manipuladora; la credibilidad no sustituye la evidencia."
+   },
+   "practice": {
+    "en": "Identify two appeals in a speech and explain whether they support its purpose ethically.",
+    "es": "Identifica dos apelaciones en un discurso y explica si apoyan su propósito de manera ética."
+   },
+   "revisitModules": [
+    3,
+    5
+   ],
+   "origin": "scholarly",
+   "aliases": [
+    "Aristotle",
+    "ethos",
+    "pathos",
+    "logos",
+    "Aristóteles",
+    "appeals",
+    "apelaciones"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "toulmin",
+   "kind": "model",
+   "primaryModule": 6,
+   "chapters": [
+    13,
+    14
+   ],
+   "pathway": "college",
+   "title": {
+    "en": "Toulmin model of argument",
+    "es": "Modelo argumentativo de Toulmin"
+   },
+   "attribution": {
+    "en": "Stephen Toulmin, The Uses of Argument (1958)",
+    "es": "Stephen Toulmin, The Uses of Argument (1958)"
+   },
+   "sourceIds": [
+    "toulmin"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u6-claim-arguments",
+     "title": {
+      "en": "Building a thesis and arguments",
+      "es": "Construir una tesis y argumentos"
+     }
+    },
+    {
+     "id": "u6-counterargument",
+     "title": {
+      "en": "Counterarguments and respectful rebuttals",
+      "es": "Contraargumentos y refutaciones respetuosas"
+     }
+    },
+    {
+     "id": "u6-sound-reasoning",
+     "title": {
+      "en": "Sound reasoning and common fallacies",
+      "es": "Razonamiento sólido y falacias comunes"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "An argument links grounds to a claim through a warrant. Backing supports the warrant, a qualifier limits the claim, and rebuttal conditions identify exceptions.",
+    "es": "Un argumento conecta los datos con una afirmación mediante una garantía inferencial. El respaldo sostiene la garantía, el modalizador limita la afirmación y las condiciones de refutación indican excepciones."
+   },
+   "example": {
+    "en": "A school survey supports adding a quiet study area if student demand is a relevant reason and space is available.",
+    "es": "Una encuesta escolar apoya crear una zona tranquila de estudio si la demanda estudiantil es una razón pertinente y hay espacio."
+   },
+   "collegeLens": {
+    "en": "Identify an unstated warrant, test its backing, qualify the conclusion and name an exception.",
+    "es": "Identifica una garantía implícita, examina su respaldo, matiza la conclusión y señala una excepción."
+   },
+   "caution": {
+    "en": "A complete-looking argument can still contain false premises or a weak warrant.",
+    "es": "Un argumento aparentemente completo aún puede contener premisas falsas o una garantía débil."
+   },
+   "practice": {
+    "en": "Map a claim, grounds and warrant; then identify one limitation.",
+    "es": "Representa una afirmación, los datos y la garantía; después identifica una limitación."
+   },
+   "revisitModules": [],
+   "origin": "scholarly",
+   "aliases": [
+    "warrant",
+    "claim",
+    "grounds",
+    "backing",
+    "qualifier",
+    "rebuttal",
+    "garantía",
+    "respaldo",
+    "argument"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "elm",
+   "kind": "theory",
+   "primaryModule": 6,
+   "chapters": [
+    13
+   ],
+   "pathway": "college",
+   "title": {
+    "en": "Elaboration Likelihood Model",
+    "es": "Modelo de probabilidad de elaboración"
+   },
+   "attribution": {
+    "en": "Richard E. Petty and John T. Cacioppo (1986)",
+    "es": "Richard E. Petty and John T. Cacioppo (1986)"
+   },
+   "sourceIds": [
+    "elm"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u6-understanding-persuasion",
+     "title": {
+      "en": "Understanding Persuasion",
+      "es": "Entender la persuasión"
+     }
+    },
+    {
+     "id": "u6-ethos-pathos-logos",
+     "title": {
+      "en": "Ethos, Pathos and Logos",
+      "es": "Ethos, pathos y logos"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "Persuasion can involve varying degrees of effortful consideration. Motivation and ability affect how thoroughly someone examines arguments versus relying on simpler cues.",
+    "es": "La persuasión puede implicar distintos grados de reflexión. La motivación y la capacidad influyen en cuánto analiza alguien los argumentos o se apoya en señales más simples."
+   },
+   "example": {
+    "en": "A listener personally affected by a proposed policy may examine its evidence closely; another may rely more on a familiar source.",
+    "es": "Una persona afectada por una política propuesta puede examinar la evidencia con detalle; otra quizá se apoye más en una fuente conocida."
+   },
+   "collegeLens": {
+    "en": "Analyze motivation, ability and elaboration as a continuum, not as fixed audience types.",
+    "es": "Analiza la motivación, la capacidad y la elaboración como un continuo, no como tipos fijos de público."
+   },
+   "caution": {
+    "en": "Central and peripheral processing are not labels for smart or unintelligent people; neither guarantees agreement.",
+    "es": "El procesamiento central y periférico no distingue a personas inteligentes de las que no lo son; ninguno garantiza el acuerdo."
+   },
+   "practice": {
+    "en": "Explain how to make a message easier to evaluate without exploiting a listener's attention.",
+    "es": "Explica cómo facilitar la evaluación de un mensaje sin aprovecharte de la atención del público."
+   },
+   "revisitModules": [],
+   "origin": "scholarly",
+   "aliases": [
+    "elaboration likelihood",
+    "central route",
+    "peripheral route",
+    "Petty",
+    "Cacioppo",
+    "ruta central",
+    "ruta periférica"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "framing",
+   "kind": "theory",
+   "primaryModule": 6,
+   "chapters": [
+    10,
+    13
+   ],
+   "pathway": "college",
+   "title": {
+    "en": "Framing",
+    "es": "Encuadre"
+   },
+   "attribution": {
+    "en": "Robert M. Entman (1993)",
+    "es": "Robert M. Entman (1993)"
+   },
+   "sourceIds": [
+    "framing"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u6-understanding-persuasion",
+     "title": {
+      "en": "Understanding Persuasion",
+      "es": "Entender la persuasión"
+     }
+    },
+    {
+     "id": "u6-debatable-question",
+     "title": {
+      "en": "From a question to a position",
+      "es": "De una pregunta a una postura"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "Framing involves selecting and emphasizing aspects of an issue, which can influence how a message defines a problem or suggests a response.",
+    "es": "El encuadre implica seleccionar y destacar aspectos de un tema, lo que puede influir en cómo un mensaje define un problema o propone una respuesta."
+   },
+   "example": {
+    "en": "A report highlights either the benefits or costs of the same proposed project, while both facts remain relevant.",
+    "es": "Un informe destaca los beneficios o los costos de un mismo proyecto propuesto, aunque ambos datos son pertinentes."
+   },
+   "collegeLens": {
+    "en": "Compare problem definitions, causal interpretations, evaluations and proposed remedies across messages.",
+    "es": "Compara definiciones de problemas, interpretaciones causales, valoraciones y soluciones propuestas entre mensajes."
+   },
+   "caution": {
+    "en": "Framing is not necessarily lying; omission or distortion can make it unethical.",
+    "es": "El encuadre no equivale necesariamente a mentir; la omisión o distorsión puede hacerlo poco ético."
+   },
+   "practice": {
+    "en": "Present the same verified facts with two emphases, then identify what each omits.",
+    "es": "Presenta los mismos hechos verificados con dos énfasis e identifica qué omite cada uno."
+   },
+   "revisitModules": [],
+   "origin": "scholarly",
+   "aliases": [
+    "frame",
+    "Entman",
+    "emphasis",
+    "encuadre",
+    "marco"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "fallacies",
+   "kind": "concept",
+   "primaryModule": 6,
+   "chapters": [
+    14
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "Logical reasoning and fallacies",
+    "es": "Razonamiento lógico y falacias"
+   },
+   "attribution": {
+    "en": "Textbook chapter 14",
+    "es": "Capítulo 14 del libro de texto"
+   },
+   "sourceIds": [
+    "reasoning"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u6-sound-reasoning",
+     "title": {
+      "en": "Sound reasoning and common fallacies",
+      "es": "Razonamiento sólido y falacias comunes"
+     }
+    },
+    {
+     "id": "u6-fallacies-ads",
+     "title": {
+      "en": "Spot and repair weak arguments",
+      "es": "Detectar y corregir argumentos débiles"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "Reasoning connects evidence to conclusions. A fallacy is a defect in reasoning; identify why support fails rather than just attaching a label.",
+    "es": "El razonamiento conecta la evidencia con las conclusiones. Una falacia es un defecto de razonamiento; identifica por qué falla el respaldo en vez de limitarte a poner una etiqueta."
+   },
+   "example": {
+    "en": "One negative experience at a restaurant does not establish that all restaurants are poor.",
+    "es": "Una experiencia negativa en un restaurante no demuestra que todos los restaurantes sean malos."
+   },
+   "collegeLens": {
+    "en": "Distinguish deductive validity, inductive strength and the truth of premises; test alternative causal explanations.",
+    "es": "Distingue validez deductiva, fuerza inductiva y verdad de las premisas; examina explicaciones causales alternativas."
+   },
+   "caution": {
+    "en": "An unpopular conclusion is not necessarily fallacious, and an argument with a flaw can have a true conclusion.",
+    "es": "Una conclusión impopular no es necesariamente falaz, y un argumento defectuoso puede tener una conclusión verdadera."
+   },
+   "practice": {
+    "en": "Find a missing link in a fictional argument and repair it with an appropriate qualification.",
+    "es": "Encuentra un vínculo ausente en un argumento ficticio y corrígelo con una precisión adecuada."
+   },
+   "revisitModules": [],
+   "origin": "scholarly",
+   "aliases": [
+    "fallacy",
+    "ad hominem",
+    "straw man",
+    "hasty generalization",
+    "falacia",
+    "hombre de paja"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  {
+   "id": "monroe",
+   "kind": "framework",
+   "primaryModule": 6,
+   "chapters": [
+    13
+   ],
+   "pathway": "both",
+   "title": {
+    "en": "Monroe's Motivated Sequence",
+    "es": "Secuencia motivadora de Monroe"
+   },
+   "attribution": {
+    "en": "Alan H. Monroe; textbook chapter 13",
+    "es": "Alan H. Monroe; capítulo 13 del libro de texto"
+   },
+   "sourceIds": [
+    "monroe"
+   ],
+   "relatedRC6Lessons": [
+    {
+     "id": "u6-understanding-persuasion",
+     "title": {
+      "en": "Understanding Persuasion",
+      "es": "Entender la persuasión"
+     }
+    },
+    {
+     "id": "u6-persuasive-closing",
+     "title": {
+      "en": "Conclusions and calls to action",
+      "es": "Conclusiones y llamados a la acción"
+     }
+    }
+   ],
+   "status": "approved",
+   "review": {
+    "academic": "approved",
+    "es": "approved",
+    "rights": "approved",
+    "alignment": "related lesson IDs verified; depth and placement pending"
+   },
+   "definition": {
+    "en": "A persuasive organizational pattern moving through attention, need, satisfaction, visualization and action.",
+    "es": "Un patrón de organización persuasiva que pasa por atención, necesidad, satisfacción, visualización y acción."
+   },
+   "example": {
+    "en": "Explain a school problem, propose a realistic solution, picture its consequences and invite a feasible next step.",
+    "es": "Explica un problema escolar, propone una solución realista, describe sus consecuencias e invita a dar un paso viable."
+   },
+   "collegeLens": {
+    "en": "Evaluate whether each stage is supported by evidence and whether this pattern fits the purpose better than alternatives.",
+    "es": "Evalúa si cada etapa está respaldada por evidencia y si el patrón se ajusta mejor al propósito que otras opciones."
+   },
+   "caution": {
+    "en": "It is a structure, not a guarantee of persuasion; avoid exaggerating a need or promising impossible results.",
+    "es": "Es una estructura, no una garantía de persuasión; evita exagerar una necesidad o prometer resultados imposibles."
+   },
+   "practice": {
+    "en": "Outline a short ethical call-to-action speech using the five stages.",
+    "es": "Esboza un discurso breve con una llamada a la acción ética mediante las cinco etapas."
+   },
+   "revisitModules": [],
+   "origin": "instructional",
+   "aliases": [
+    "motivated sequence",
+    "Monroe",
+    "call to action",
+    "secuencia motivada",
+    "llamado a la acción"
+   ],
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  }
+ ],
+ "$comment": "Finding 031 (Nov 29, 2026): the Communication Theory Library registry. Seed: ChatGPT's handoff (docs/c12/theory-library/handoff/, byte-for-byte). Entry wording is ChatGPT's draft. Claude added origin (scholarly / professional / instructional / local), search aliases and the URL corrections listed below. Draft pending academic, translation and rights review; production-filtered. Reading an entry is never recorded, scored or rewarded.",
+ "origins": {
+  "scholarly": {
+   "en": "Communication scholarship",
+   "es": "Investigación en comunicación"
+  },
+  "professional": {
+   "en": "Professional framework",
+   "es": "Marco profesional"
+  },
+  "instructional": {
+   "en": "Instructional framework",
+   "es": "Marco didáctico"
+  },
+  "local": {
+   "en": "Speaking Lab teaching method (proposed)",
+   "es": "Método didáctico de Speaking Lab (propuesto)"
+  }
+ },
+ "corrections": [
+  {
+   "source": "listen",
+   "field": "url",
+   "from": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_%28Barton_and_Tucker%29/02%253A_Audience_Analysis_and_Listening/2.05%253A_Listening_in_Public_Speaking_Settings",
+   "to": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_%28Barton_and_Tucker%29/02%3A_Audience_Analysis_and_Listening/2.05%3A_Listening_in_Public_Speaking_Settings",
+   "why": "double-encoded path (%253A) would not resolve to the section"
+  },
+  {
+   "source": "monroe",
+   "field": "url",
+   "from": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_%28Barton_and_Tucker%29/13%253A_Persuasive_Speaking/13.07%253A_Sample_Outline-_Persuasive_Speech_Using_Monroe%27s_Motivated_Sequence_Pattern",
+   "to": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_%28Barton_and_Tucker%29/13%3A_Persuasive_Speaking/13.07%3A_Sample_Outline-_Persuasive_Speech_Using_Monroe%27s_Motivated_Sequence_Pattern",
+   "why": "double-encoded path (%253A) would not resolve to the section"
+  },
+  {
+   "source": "monroe",
+   "field": "url",
+   "from": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_%28Barton_and_Tucker%29/13%3A_Persuasive_Speaking/13.07%3A_Sample_Outline-_Persuasive_Speech_Using_Monroe%27s_Motivated_Sequence_Pattern",
+   "to": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_%28Barton_and_Tucker%29/13%3A_Persuasive_Speaking/13.05%3A_Constructing_a_Persuasive_Speech",
+   "why": "§13.7 is a sample outline that labels the steps without explaining them; §13.5 explains attention, need, satisfaction, visualization and action (read Nov 29)"
+  },
+  {
+   "source": "fisher-oer",
+   "field": "added",
+   "from": null,
+   "to": "https://open.lib.umn.edu/commpractice/chapter/narrative-paradigm-theory/",
+   "why": "accessible OER explanation of Fisher's coherence and fidelity (read Nov 29); the primary article could not be read here"
+  }
+ ],
+ "seedSha256": "344a190983ea82704297719812a99bb1fdd4972b861e0152650846d2dbe1a851",
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
+}

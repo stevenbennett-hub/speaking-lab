@@ -992,3 +992,315 @@ a.cm-maplink:hover, button.cm-maplink:hover { background: var(--app-surface-2); 
 .cm-shell .lr-card .lr-h2 { margin-top: 0; }
 .sk-q legend:focus { outline: none; } .sk-q legend:focus-visible { outline: 3px solid var(--app-teal); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .cm-bar span { transition: none; } }
+
+/* Finding 010 (Nov 29): proficiency-based completion. The ladder states the rule before the first question (80 required,
+   90 and 100 optional); text, not color alone, says what is reached. Lock panels say why a lesson is locked and how to
+   open it. Teal only (gold stays for achievements). */
+.sk-ladder { list-style: none; margin: var(--sp-3) 0; padding: 0; display: grid; gap: 6px; }
+.sk-ladder li { display: flex; gap: 10px; align-items: baseline; padding: 8px 12px; border: 1px solid var(--app-line); border-radius: var(--r-md); background: var(--app-surface); }
+.sk-ladder li.is-req { border-color: var(--app-teal); border-width: 2px; }
+.sk-ladder li.is-done { background: var(--app-teal-bg); }
+.sk-lnum { font-weight: 800; min-width: 2.6em; color: var(--app-teal); }
+.sk-encourage { font-weight: 600; }
+.sk-done { border-left: 4px solid var(--app-teal); padding: 4px 0 4px 12px; margin: var(--sp-3) 0; }
+.sk-review { border: 1px solid var(--app-line); border-radius: var(--r-md); padding: 12px 16px; margin: var(--sp-3) 0; background: var(--app-surface); }
+.sk-review ul { margin: 0; padding-left: 1.1em; } .sk-review li { margin: 0 0 8px; } .sk-review p { margin: 2px 0; }
+.sk-rh { font-size: 1.05rem; margin: 0 0 8px; }
+.sk-lockmsg, .lr-lock { border: 2px dashed var(--app-line); border-radius: var(--r-md); padding: 12px 16px; background: var(--app-surface); }
+.lr-lock { text-align: left; padding: 20px; }
+.lr-lockicon { font-size: 2rem; margin: 0; }
+.lr-return { background: var(--app-teal-bg); border-radius: var(--r-md); padding: 8px 14px; margin: 0 0 var(--sp-3); }
+.sk-ovr { margin-top: var(--sp-3); font-size: var(--fs-sm); }
+.sk-ovr summary { cursor: pointer; color: var(--app-muted); }
+.sk-ovr input { font: inherit; padding: 4px 8px; border: 1px solid var(--app-line); border-radius: 6px; background: var(--app-surface); color: var(--app-ink); }
+@media print { .lr-return, .sk-ovr { display: none !important; } }
+/* Finding 011 (Nov 29): Check the Goal gate. The confirmation is text plus icon; a disabled Continue keeps its label and
+   the reason is written beside it (#cm-hint). */
+.cm-ready { border: 2px solid var(--app-teal); background: var(--app-teal-bg); border-radius: var(--r-md); padding: 12px 16px; margin: var(--sp-3) 0; }
+.cm-ready-h { font-weight: 800; font-size: 1.15rem; margin: 0 0 4px; color: var(--app-ink); }
+.cm-ready p:last-child { margin-bottom: 0; }
+.cm-nav .cm-next:disabled { opacity: .55; cursor: not-allowed; }
+.lr-goalgate { background: var(--app-surface); border: 1px solid var(--app-line); border-radius: var(--r-md); padding: 20px; }
+
+/* Nov 29 (Mr. Bennett): the Wyandotte Bulldog celebrations. Transparent SVG with its own outline, so it reads on light and
+   dark themes; the bulldog is decorative (the words carry the meaning). Motion only without a reduced-motion setting. */
+.sk-ms-art { display: flex; align-items: flex-end; justify-content: center; gap: 4px; flex-wrap: wrap; }
+.sk-ms-art .sk-medal { width: 104px; height: 122px; margin: 0; }
+.bd-wrap { width: 170px; }
+.is-mastery .bd-wrap { width: 230px; }
+.bd { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 2px 0 rgba(255,255,255,.35)); }
+:root[data-theme="dark"] .bd { filter: drop-shadow(0 0 1px rgba(255,255,255,.7)) drop-shadow(0 3px 8px rgba(0,0,0,.45)); }
+.sk-cheer { font-weight: 800; color: var(--app-ink); }
+.bd-all { transform-box: fill-box; transform-origin: 50% 100%; }
+.bd-badge .bd-all { animation: bd-pop .55s cubic-bezier(.2,1.4,.4,1) both; }
+.bd-badge .bd-thumbarm { transform-box: fill-box; transform-origin: 0% 100%; animation: bd-thumb .9s ease-in-out .5s 2 both; }
+.bd-advanced .bd-all { animation: bd-hop .7s ease-in-out 0s 3 both; }
+.bd-advanced .bd-star { transform-box: fill-box; transform-origin: 50% 50%; animation: bd-twinkle 1.2s ease-in-out calc(var(--d, 0) * 1s) infinite; }
+.bd-star1 { --d: .2; } .bd-star2 { --d: .45; } .bd-star3 { --d: .7; } .bd-star4 { --d: .3; } .bd-star5 { --d: .6; } .bd-star6 { --d: .85; }
+.bd-mastery .bd-lift { animation: bd-raise .9s cubic-bezier(.2,1.2,.4,1) .15s both; }
+.bd-mastery .bd-glint { animation: bd-glint 1.6s ease-in-out 1s infinite; }
+@keyframes bd-pop { 0% { transform: scale(.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes bd-thumb { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-12deg); } }
+@keyframes bd-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14px); } 60% { transform: translateY(-14px) rotate(-2deg); } }
+@keyframes bd-twinkle { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(1.35) rotate(25deg); opacity: .7; } }
+@keyframes bd-raise { 0% { transform: translateY(70px); } 100% { transform: translateY(0); } }
+@keyframes bd-glint { 0%, 100% { opacity: .2; } 50% { opacity: .9; } }
+/* 100: full-screen moment (a dialog over the page; Esc, Continue or × closes it). */
+.sk-bdfull { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(15, 22, 38, .72); overflow-y: auto; }
+.sk-bdfull > .sk-milestone { max-width: 560px; width: 100%; margin: 0; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.sk-bdclose { position: fixed; top: 14px; right: 16px; z-index: 1002; width: 44px; height: 44px; border-radius: 50%; border: 0; font-size: 28px; line-height: 1; background: var(--app-surface); color: var(--app-ink); cursor: pointer; }
+.sk-bdclose:focus-visible { outline: 3px solid var(--app-teal); outline-offset: 3px; }
+.sk-confetti-full { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1001; }
+.sk-confetti-full i { position: absolute; top: -16px; width: 9px; height: 15px; border-radius: 2px; background: #C8102E; opacity: 0;
+  animation: sk-fallfull 2.6s ease-in calc(var(--i) * 45ms) 2 both; }
+.sk-confetti-full i:nth-child(3n) { background: #F2B705; } .sk-confetti-full i:nth-child(4n) { background: #161616; } .sk-confetti-full i:nth-child(5n) { background: #FFFFFF; } .sk-confetti-full i:nth-child(7n) { background: #8DD7BC; }
+@keyframes sk-fallfull { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(110vh) rotate(var(--rot, 540deg)); opacity: .9; } }
+.sk-replay { margin: 4px 0 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .bd *, .bd .bd-all { animation: none !important; }
+  .sk-confetti-full i { animation: none; opacity: .85; top: calc(4% + var(--i) * 1.8%); transform: rotate(calc(var(--i) * 23deg)); }
+}
+:root[data-motion="reduce"] .bd *, :root[data-motion="reduce"] .bd .bd-all { animation: none !important; }
+:root[data-motion="reduce"] .sk-confetti-full i { animation: none; opacity: .85; top: calc(4% + var(--i) * 1.8%); transform: rotate(calc(var(--i) * 23deg)); }
+.sk-bdfull .sk-milestone > .sk-confetti { display: none; } /* the full-screen confetti replaces the panel's */
+
+/* Symbols and Meaning candidate (Nov 29): the Symbol Lab chips (pressed state in words via aria-pressed and a check). */
+.lr-symlab { display: grid; gap: 12px; margin: 12px 0; }
+.lr-symword { border: 1px solid var(--app-line); border-radius: var(--r-md); padding: 10px 14px; background: var(--app-surface); }
+.lr-symhead { margin: 0 0 4px; }
+.lr-symchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; }
+.lr-symchip { min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--app-line); background: var(--app-bg); color: var(--app-ink); font: inherit; cursor: pointer; }
+.lr-symchip[aria-pressed="true"] { background: var(--app-teal-bg); border-color: var(--app-teal); font-weight: 700; }
+.lr-symchip[aria-pressed="true"]::before { content: "✓ "; }
+.lr-symchip:focus-visible { outline: 3px solid var(--app-teal); outline-offset: 2px; }
+
+/* ---------- Duke, the learning companion (Finding 015, Nov 29, 2026; prototype) ----------
+   Inline and static: never an overlay, never timed, no sound. The art is decorative (aria-hidden). */
+.duke { display: flex; align-items: center; gap: 12px; margin: 16px 0 4px; padding: 10px 40px 10px 10px; position: relative; max-width: 640px;
+  background: var(--app-surface); color: var(--app-text); border: 1px solid var(--app-line); border-left: 4px solid #C8102E; border-radius: 12px; }
+.duke-art { flex: none; width: 64px; }
+.duke-art svg, .duke-art img { display: block; width: 100%; height: auto; overflow: visible; }
+.duke.is-compact { padding: 6px 36px 6px 8px; }
+.duke.is-compact .duke-art { width: 44px; }
+.duke-msg { margin: 0; }
+.duke-name { font-weight: 700; margin-right: .25em; }
+.duke-name::after { content: ":"; }
+.duke-x { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.duke-x:hover { background: rgba(0,0,0,.06); }
+.duke-x:focus-visible { outline: 3px solid var(--app-teal, #14666C); outline-offset: 2px; }
+.duke-tip { display: block; padding: 6px 12px; }
+.duke-tip summary { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; min-height: 44px; }
+.duke-tip .duke-art-s { width: 40px; }
+.duke-tip p { margin: 6px 0 4px 50px; }
+.duke .bd *, .duke .bd .bd-all { animation: none !important; }   /* Duke's inline cards never move */
+:root[data-theme="dark"] .duke { border-left-color: #E5485F; }
+:root[data-theme="dark"] .duke-x:hover { background: rgba(255,255,255,.1); }
+@media print { .duke { display: none; } }
+
+/* ---------- Apply activities (Finding 018, Nov 29, 2026) ---------- */
+.ap-card { border: 1px solid var(--app-line); border-top: 4px solid var(--app-teal); border-radius: 12px; padding: 14px 16px; margin: 0 0 18px; background: var(--app-surface-2); }
+.ap-obj .sl2-obj { margin: 6px 0; }
+.ap-routine { margin: 4px 0 6px 1.2em; padding: 0; }
+.ap-routine li { margin: 4px 0; }
+.ap-details { margin: 8px 0 16px; }
+.ap-details > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.iw-timing, .iw-frame, .iw-vs { margin: 10px 0; }
+.iw-timing fieldset { border: 1px solid var(--app-line); border-radius: 8px; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.iw-timing summary, .iw-frame summary, .iw-vs summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.iw-frame ol { margin: 6px 0 6px 1.2em; padding: 0; }
+
+/* ---------- Today's Teaching Guide (teacher view prototype, Nov 29, 2026) ---------- */
+.tg-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
+@media (max-width: 900px) { .tg-grid { grid-template-columns: 1fr; } }
+.tg-card { background: var(--app-surface); border: 1px solid var(--app-line); border-radius: 12px; padding: 12px 16px; margin: 0 0 14px; }
+.tg-card h3 { margin: 0 0 8px; }
+.tg-card h4 { margin: 10px 0 4px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--app-muted); }
+.tg-rhythm { display: flex; gap: 3px; border-radius: 10px; overflow: hidden; min-height: 54px; }
+.tg-seg { padding: 6px 8px; font-size: 13px; line-height: 1.25; color: #fff; min-width: 64px; }
+.tg-seg.is-write { background: #5A4FB0; } .tg-seg.is-pair { background: #1F7364; } .tg-seg.is-digital { background: #3B5B92; } .tg-seg.is-human { background: #C8431F; } .tg-seg.is-reflect { background: #56658A; }
+.tg-seq > li { margin: 6px 0; } .tg-sub { margin: 2px 0 0 1em; font-size: 14px; }
+.tg-check { margin: 6px 0; }
+@media print { .tg-grid { display: block; } .tg-card { break-inside: avoid; border: 1px solid #999; } .tg-seg { color: #000; background: #eee !important; border: 1px solid #999; } }
+
+/* ---------- Learning Support Manager (Finding 019, Nov 29, 2026; prototype) ---------- */
+:root[data-ls-text] { font-size: 112.5%; }
+:root[data-ls-text] body { font-size: 1.125rem; }
+:root[data-ls-contrast] { --app-muted: var(--app-ink); --app-line: #5b6880; }
+:root[data-ls-contrast][data-theme="dark"] { --app-line: #a7b3c9; }
+:root[data-ls-calm] .duke, :root[data-ls-calm] .sk-confetti, :root[data-ls-calm] .sk-confetti-full, :root[data-ls-calm] .lr-hero-deco { display: none !important; }
+:root[data-ls-motion] *, :root[data-ls-motion] *::before, :root[data-ls-motion] *::after { animation: none !important; transition: none !important; }
+:root[data-ls-key] .lr-content b, :root[data-ls-key] .lr-content strong { background: color-mix(in srgb, var(--app-gold-bg) 45%, transparent); padding: 0 .15em; border-radius: 3px; }
+.ls-box { margin: 14px 0 0; padding: 10px 14px; border: 1px solid var(--app-line); border-left: 4px solid var(--app-teal); border-radius: 10px; background: var(--app-surface-2); }
+.ls-box p { margin: 4px 0; } .ls-box ul { margin: 4px 0 4px 1.2em; padding: 0; }
+.ls-more { margin-top: 8px; }
+.ls-mgr .ls-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+@media (max-width: 760px) { .ls-mgr .ls-levels { grid-template-columns: 1fr; } }
+.ls-level { display: block; border: 1px solid var(--app-line); border-radius: 10px; padding: 10px; cursor: pointer; }
+.ls-level.is-on { border-color: var(--app-teal); box-shadow: 0 0 0 2px var(--app-teal) inset; }
+.ls-level span { display: block; font-size: 14px; color: var(--app-muted); margin-top: 4px; }
+.ls-cat { border: 1px solid var(--app-line); border-radius: 10px; margin: 10px 0; padding: 8px 12px; }
+.ls-opt { display: inline-flex; gap: 6px; align-items: center; margin: 4px 14px 4px 0; min-height: 32px; }
+.ls-tag { font-size: 12px; border-radius: 999px; padding: 0 7px; background: var(--app-surface-2); border: 1px solid var(--app-line); }
+.ls-tag.ls-modify { background: #fdecea; border-color: #e7a59c; color: #7a1d12; }
+.ls-notice { background: #fff6e0; border: 1px solid #e9c46a; border-radius: 8px; padding: 8px 10px; color: #4a3a00; }
+.iw-cues { font-weight: 700; font-size: 18px; border: 2px dashed var(--app-line); border-radius: 10px; padding: 8px 12px; text-align: center; }
+
+/* D-010-1 (Nov 29): Teacher-Led Classroom Mode. A clear, calm banner; pending notes in words (never color alone). */
+.cm-teacherled { margin: 0 0 12px; padding: 10px 14px; border-radius: var(--r-md); border: 2px solid var(--app-navy, #172238); background: var(--app-surface-2); color: var(--app-ink); }
+.cm-teacherled:focus { outline: 3px solid var(--app-teal); outline-offset: 2px; }
+.cm-tl-h { margin: 0 0 4px; font-weight: 700; }
+.cm-teacherled p:last-child { margin: 0; font-size: 14px; }
+.cm-tl-pending ul { margin: 4px 0 6px 18px; padding: 0; } .cm-tl-ph { margin: 6px 0 2px; font-weight: 700; } .cm-tl-none { margin: 6px 0; font-size: 14px; }
+.cm-tl-note { margin: var(--sp-3) 0; padding: 8px 12px; border-left: 4px solid var(--app-navy, #172238); background: var(--app-surface-2); border-radius: 6px; font-size: 14px; }
+.cm-classjoin { margin: var(--sp-3) 0; padding: 8px 12px; border: 1px solid var(--app-line); border-radius: var(--r-md); background: var(--app-surface); }
+.cm-classjoin summary { cursor: pointer; font-weight: 600; min-height: 24px; }
+.cm-class-code { font-size: 20px; letter-spacing: .2em; text-transform: uppercase; width: 7.5em; padding: 6px 8px; }
+.tg-classcode { border: 2px solid var(--app-navy, #172238); border-radius: var(--r-md); padding: 12px 16px; margin: 0 0 var(--sp-4); background: var(--app-surface); }
+.tg-classcode .tg-code { font-size: 44px; font-weight: 800; letter-spacing: .25em; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.tg-project { position: fixed; inset: 0; z-index: 1000; background: #fff; color: #172238; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+.tg-project .tg-code { font-size: min(22vw, 220px); font-weight: 800; letter-spacing: .15em; line-height: 1; margin: 16px 0; }
+.tg-project p { font-size: 24px; max-width: 30em; }
+@media print { .tg-project, .cm-classjoin { display: none !important; } }
+.tg-ccgrid { display: grid; grid-template-columns: minmax(180px, 1fr) 3fr; gap: 16px; } @media (max-width: 700px) { .tg-ccgrid { grid-template-columns: 1fr; } }
+/* RC6: Learning Support Manager usability (device status, pending changes, proposed modification preview). */
+.ls-status { margin: 0 0 var(--sp-3); padding: 8px 12px; border-radius: var(--r-md); background: var(--app-surface-2); border: 1px solid var(--app-line); }
+.ls-dirty { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.ls-proposed { margin-top: var(--sp-3); padding: 10px 12px; border: 2px dashed var(--app-line); border-radius: var(--r-md); }
+.ls-draftrub summary { cursor: pointer; font-weight: 600; min-height: 24px; }
+.ls-draftrub .sl2-table { font-size: 13px; }
+.ap-apps { margin-top: var(--sp-4); } .ap-type { font-weight: 600; }
+.cm-focus { margin: var(--sp-3) 0; padding: 8px 12px; border-left: 4px solid var(--app-teal); background: var(--app-teal-bg); border-radius: 6px; }
+
+/* Duke design handoff (Nov 29): the red-and-white portrait (opaque near-white background) sits in a rounded neutral
+   tile, object-fit: contain (never cropped), with its aspect ratio reserved (no layout shift). Celebration effects are
+   separate decorative elements, play once when the existing achievement fires (or on replay) and are off with reduced
+   motion (device or site setting). They never intercept clicks. */
+.duke-portrait { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 14px; background: #F7F5F2; box-shadow: inset 0 0 0 1px rgba(23,34,56,.08); }
+.duke-art .duke-portrait { width: 56px; height: 56px; }
+.duke.is-compact .duke-art .duke-portrait { width: 48px; height: 48px; }
+.duke-tip summary .duke-portrait { width: 40px; height: 40px; display: inline-block; vertical-align: middle; }
+.bd-wrap:has(.duke-portrait) { width: clamp(150px, 24vw, 210px); }
+.is-mastery .bd-wrap:has(.duke-portrait) { width: clamp(170px, 26vw, 230px); }
+.bd-wrap .duke-portrait.is-large { width: 100%; height: auto; margin: 0 auto; }
+.sk-ms-art:has(.duke-portrait) { align-items: center; gap: 16px; }
+.sk-ms-art { pointer-events: none; }
+.sk-ms-art.is-noduke { justify-content: center; }
+.sk-milestone.is-badge .duke-portrait.is-large { animation: dk-pop .45s ease-out 1 both; }
+.sk-milestone.is-advanced .duke-portrait.is-large { animation: dk-bounce .8s ease-out 1 both; }
+.sk-milestone.is-mastery .duke-portrait.is-large { animation: dk-pop .6s ease-out 1 both; }
+@keyframes dk-pop { from { transform: scale(.92); } 60% { transform: scale(1.05); } to { transform: scale(1); } }
+@keyframes dk-bounce { 0% { transform: translateY(0); } 30% { transform: translateY(-10px); } 55% { transform: translateY(0); } 75% { transform: translateY(-4px); } 100% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .duke-portrait, .sk-milestone .duke-portrait.is-large { animation: none !important; } }
+:root[data-motion="reduce"] .duke-portrait, :root[data-anim="off"] .duke-portrait { animation: none !important; }
+:root[data-theme="dark"] .duke-portrait { background: #F7F5F2; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+/* Finding 025 (Nov 29): post-speech reflection. */
+.rf-cycle { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 var(--sp-3); }
+.rf-cycle li { padding: 4px 10px; border-radius: 999px; background: var(--app-surface-2); font-size: 14px; }
+.rf-cycle li.is-on { background: var(--app-teal); color: #fff; font-weight: 700; }
+.rf-privacy { font-size: 14px; padding: 8px 12px; border-left: 4px solid var(--app-teal); background: var(--app-teal-bg); border-radius: 6px; }
+.rf-card textarea { width: 100%; min-height: 4.5em; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--app-line); background: var(--app-surface); color: var(--app-ink); }
+.rf-label { display: block; font-weight: 600; margin-bottom: 4px; }
+.rf-scale, .rf-skill { border: 1px solid var(--app-line); border-radius: var(--r-md); padding: 8px 12px; margin: 0 0 var(--sp-3); }
+.rf-pt { display: inline-flex; align-items: center; gap: 6px; margin: 4px 12px 4px 0; min-height: 24px; }
+.rf-k { font-weight: 700; margin: 0 0 4px; }
+.rf-support, .rf-acc, .rf-alt { font-size: 14px; padding: 8px 12px; background: var(--app-surface-2); border-radius: 8px; }
+.rf-starters { margin: 0 0 var(--sp-3); font-size: 14px; }
+.rf-summary { border: 1px solid var(--app-line); border-radius: var(--r-md); padding: 8px 16px; }
+.rf-entry { border-top: 1px solid var(--app-line); padding-top: 8px; }
+@media print { .rf .cm-nav, .rf .rf-cycle, .rf .duke, .rf .sl2-btns { display: none !important; } }
+
+/* ---------- The Bulldog Speaking Way (Finding 027, draft): original poster, Duke's coaching panels, the reminder strip.
+   Red is Duke's coaching accent (never gold: gold stays for achievements). Letters keep English with Spanish glosses. ---------- */
+.sw-poster { margin: 14px 0; padding: 18px 18px 14px; border-radius: 16px; background: var(--app-surface); border: 1px solid var(--app-line); border-top: 6px solid #A6192E; }
+.sw-head { text-align: center; }
+.sw-acr { margin: 0; font-weight: 800; letter-spacing: .18em; color: #A6192E; font-size: .95rem; }
+.sw-title { margin: 4px 0 2px; font-size: 1.35rem; color: var(--app-ink); }
+.sw-tag { margin: 0 0 12px; font-style: italic; color: var(--app-muted); }
+.sw-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.sw-tile { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; align-items: start; column-gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--app-surface-2, #F7F8FB); border: 1px solid var(--app-line); }
+.sw-big { grid-row: 1 / 3; display: inline-grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: 10px; background: #A6192E; color: #FFFFFF; font-weight: 800; font-size: 1.15rem; }
+.sw-word { font-weight: 700; color: var(--app-ink); }
+.sw-line { font-size: .92rem; color: var(--app-text); }
+.sw-duke { display: flex; align-items: center; gap: 12px; margin: 14px 0 6px; }
+.sw-dukeart, .sw-coachart { flex: 0 0 64px; width: 64px; }
+.sw-dukeart .duke-portrait, .sw-coachart .duke-portrait, .sw-dukeart svg, .sw-coachart svg { width: 64px; height: 64px; }
+.sw-dukesays { margin: 0; }
+.sw-yours { margin: 8px 0 4px; padding: 8px 12px; border-left: 4px solid var(--app-teal); background: var(--app-teal-bg, #E6F2F1); border-radius: 8px; }
+.sw-credit { margin-top: 8px; font-size: .85rem; color: var(--app-muted); }
+.sw-coach { margin: 12px 0; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--app-line); border-left: 6px solid #A6192E; background: var(--app-surface); }
+.sw-coachhead { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.sw-coachletter { margin: 0; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; color: var(--app-ink); }
+.sw-coachletter .sw-big { grid-row: auto; }
+.sw-part { margin: 8px 0; }
+.sw-ph { margin: 0 0 2px; font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--app-muted); }
+.sw-part p { margin: 0; }
+.sw-part.is-practice { padding: 8px 10px; border-radius: 10px; background: var(--app-surface-2, #F7F8FB); }
+.sw-part.is-your p { font-style: italic; }
+.sw-strip { margin: 10px 0; padding: 8px 12px; border-radius: 12px; border: 1px dashed #A6192E; background: var(--app-surface); }
+.sw-stripline { margin: 0; }
+.sw-chips { display: inline-flex; gap: 4px; vertical-align: middle; }
+.sw-chip { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 6px; border: 1px solid #A6192E; color: #A6192E; font-weight: 800; text-decoration: none; font-size: .9rem; }
+.sw-chip.is-on { background: #A6192E; color: #FFFFFF; }
+.sw-tagh { font-weight: 400; font-style: italic; font-size: .7em; color: var(--app-muted); }
+.sw-pagecard { margin: 10px 0 18px; }
+.sw-pagedef { margin: 0 0 4px; }
+:root[data-theme="dark"] .sw-poster { border-top-color: #E5485F; }
+:root[data-theme="dark"] .sw-acr, :root[data-theme="dark"] .sw-chip { color: #FF8A99; border-color: #E5485F; }
+:root[data-theme="dark"] .sw-big, :root[data-theme="dark"] .sw-chip.is-on { background: #E5485F; color: #141B2E; }
+:root[data-theme="dark"] .sw-coach { border-left-color: #E5485F; }
+:root[data-theme="dark"] .sw-strip { border-color: #E5485F; }
+@media print { .sw-poster, .sw-coach { break-inside: avoid; box-shadow: none; } .sw-dukeart, .sw-coachart { display: none; } .sw-big { background: #FFFFFF !important; color: #000 !important; border: 2px solid #000; } }
+/* Finding 027 (recovered text): Duke's Pre-Speech Check. Self-assessment, page memory only. */
+.sw-precheck .sw-pcrow { border: 1px solid var(--sl2-line, #c9cfdb); border-radius: 10px; padding: .6rem .9rem; margin: .7rem 0; }
+.sw-precheck legend { font-weight: 700; padding: 0 .3rem; }
+.sw-precheck legend .sw-big { font-size: 1.2em; }
+.sw-precheck legend .sw-line { font-weight: 400; }
+.sw-pcopt { display: inline-flex; gap: .35rem; align-items: center; margin: .25rem 1rem .25rem 0; min-height: 44px; }
+.sw-sugg { margin: .3rem 0 0; font-style: italic; }
+/* Finding 031 (Nov 29, candidate): Communication Theory Library. Original schematic diagrams (stroke only, theme tokens). */
+.tl .tl-filters { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; margin: 14px 0 6px; }
+.tl .tl-filters label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 14px; color: var(--app-ink); }
+.tl .tl-filters input, .tl .tl-filters select { min-height: 40px; min-width: 12rem; max-width: 100%; padding: 6px 10px; border: 1px solid var(--app-line); border-radius: 8px; background: var(--app-surface); color: var(--app-ink); font: inherit; font-weight: 400; }
+.tl .tl-list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 12px; }
+.tl .tl-item { margin: 0; }
+.tl .tl-item h2 { margin: 4px 0 6px; font-size: 19px; text-transform: none; letter-spacing: 0; color: var(--app-ink); }
+.tl .tl-item h2 a { color: inherit; }
+.tl .tl-item p { margin: 0; }
+.tl-chips, .tl .app-eyebrow { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.tl-chip { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .02em; text-transform: none; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--app-line); color: var(--app-ink); background: var(--app-surface-2); }
+.tl-chip.tl-o-scholarly { background: var(--app-teal-bg); color: var(--app-teal); border-color: transparent; }
+.tl-chip.tl-o-instructional, .tl-chip.tl-o-local, .tl-chip.tl-o-professional { border-style: dashed; }
+.tl-chip.tl-rev, .tl-chip.tl-col { background: transparent; }
+.tl .tl-attr { color: var(--app-muted); margin: 0 0 8px; }
+.tl .tl-block { margin: 14px 0; }
+.tl .tl-block h2 { margin: 0 0 4px; }
+.tl .tl-caution { border-left: 4px solid var(--app-line); padding-left: 12px; }
+.tl .tl-try { border-left: 4px solid var(--app-teal); padding-left: 12px; }
+.tl-figure { margin: 16px 0; max-width: 560px; }
+.tl-figure svg { width: 100%; height: auto; display: block; }
+.tl-figure .node { fill: var(--app-surface); stroke: var(--app-teal); stroke-width: 2; }
+.tl-figure .arrow { fill: none; stroke: var(--app-ink); stroke-width: 2; }
+.tl-figure text { fill: var(--app-ink); font: 600 14px/1.2 var(--body, system-ui, sans-serif); }
+.tl-col-lens { margin: 14px 0; border: 1px solid var(--app-line); border-radius: 10px; padding: 8px 12px; background: var(--app-surface); }
+.tl-col-lens summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+.tl-review span { margin-right: 6px; }
+.tl-duke { display: flex; gap: 10px; align-items: center; }
+.tl-duke .tl-dukeart { width: 48px; flex: 0 0 48px; }
+.tl-explore { margin-top: 14px; border-top: 1px solid var(--app-line); padding-top: 10px; }
+.tl-explore .tl-exh { font-weight: 700; margin: 0 0 4px; }
+.tl-explore ul { margin: 0; padding-left: 1.2em; }
+@media print { .tl .sl2-noprint, .tl-explore { display: none !important; } .tl-col-lens { border: 0; padding: 0; } }
+/* Nov 29 evening: Theory Library diagram refinements (shared context frame; qualifier and rebuttal as separate parts). */
+.tl-figure .ctx { fill: none; stroke: var(--app-muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.tl-figure .band { fill: none; stroke: var(--app-teal); stroke-width: 10; stroke-linecap: round; opacity: .35; }
+.tl-figure text.sm { font-size: 12px; font-weight: 500; }
+.tl-figure .node.q, .tl-figure .node.r { stroke-dasharray: 4 3; }
+.tl-chip.tl-ver { font-weight: 600; }
+/* RC9: Speaking Way asides (poster links, recurring PVLEGS reference) and the real-text posters. */
+.sw-aside { margin: 12px 0 0; padding: 8px 12px; border-left: 4px solid #A6192E; background: var(--app-surface); border-radius: 0 10px 10px 0; font-size: .95rem; line-height: 1.5; }
+.sw-asidechip { display: inline-block; font-weight: 700; letter-spacing: .06em; font-size: .78rem; padding: 1px 6px; border-radius: 6px; border: 1px solid currentColor; margin-right: 4px; }
+.sw-textposter { max-width: 44rem; padding: 20px; border-radius: 16px; background: var(--app-surface); border: 1px solid var(--app-line); border-top: 6px solid #A6192E; }
+.sw-plede { font-size: 1.1rem; } .sw-plist { padding-left: 1.2rem; line-height: 1.6; } .sw-plist li { margin: 6px 0; }
+.sw-plevel { font-size: .9em; opacity: .85; } .sw-palways { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--app-line); }
+:root[data-theme="dark"] .sw-aside, :root[data-theme="dark"] .sw-textposter { border-left-color: #E5485F; border-top-color: #E5485F; }
+@media print { .sw-textposter { border: 1px solid #000; box-shadow: none; } }

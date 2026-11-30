@@ -17,7 +17,7 @@
   const WKEY = "speakup-welcome-v1"; // "open" | "closed": a per-browser display preference (no personal data)
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-  const ext = L("(opens in a new tab)", "(se abre en una pestaña nueva)");
+  const extL = () => L("(opens in a new tab)", "(se abre en una pestaña nueva)"); // RC10: evaluated per render (it was fixed at load, so it stayed English after switching)
   const lvl = () => (typeof level !== "undefined" && level === "col" ? "col" : "hs");
   const translate = () => { if (typeof applyLang === "function") try { applyLang(); } catch (e) {} };
 
@@ -94,7 +94,7 @@
       return `<tr><th scope="row">${L("Module", "Módulo")} ${u.id}</th><td>${h(trText(a.name))}</td><td>${pts ? h(trText(pts)) : "—"}</td><td><a href="#/unit/${u.id}/guide">${L("Requirements and rubric", "Requisitos y rúbrica")}</a></td></tr>`; }).join("");
     const approved = ((D.checklist && D.checklist.assessments) || []).filter(a => a.status === "approved");
     return card(L("Canvas is the official gradebook", "Canvas es el registro oficial de calificaciones"), `<p>${L("Mr. Bennett posts assignments, collects submissions and enters grades in Canvas. Speaking Lab helps you learn, practice and prepare, and shows what is planned. It never submits work, enters grades or confirms anything in Canvas.", "El Sr. Bennett publica tareas, recibe entregas y pone calificaciones en Canvas. Speaking Lab te ayuda a aprender, practicar y prepararte, y muestra lo planeado. Nunca entrega trabajos, pone calificaciones ni confirma nada en Canvas.")}</p>
-        <p><a class="btn" href="https://myapps.classlink.com/home" target="_blank" rel="noopener">${L("Canvas through ClassLink", "Canvas por ClassLink")}<span class="sr"> ${ext}</span> ↗</a></p>`)
+        <p><a class="btn" href="https://myapps.classlink.com/home" target="_blank" rel="noopener">${L("Canvas through ClassLink", "Canvas por ClassLink")}<span class="sr"> ${extL()}</span> ↗</a></p>`)
       + card(L("Graded work already set in the course", "Trabajo calificado ya establecido en el curso"), `<div class="sl2-tablewrap"><table class="sl2-table"><caption class="sr">${L("Graded assignment by module", "Tarea calificada por módulo")}</caption><thead><tr><th scope="col">${L("Module", "Módulo")}</th><th scope="col">${L("Assignment", "Tarea")}</th><th scope="col">${L("Points", "Puntos")}</th><th scope="col"><span class="sr">${L("Link", "Enlace")}</span></th></tr></thead><tbody>${units}</tbody></table></div>
         <p><b>${L("Daily Learning Journals:", "Diarios de aprendizaje:")}</b> ${L("one per class, handwritten; every 10 journals make one 100-point set. Mr. Bennett announces when a set is collected.", "uno por clase, a mano; cada 10 diarios forman un grupo de 100 puntos. El Sr. Bennett avisa cuándo se recoge un grupo.")}</p>
         ${approved.length ? `<p><b>${L("Other graded assignments Mr. Bennett has designated:", "Otras tareas calificadas que designó el Sr. Bennett:")}</b></p><ul>${approved.map(a => `<li>${h(pick(a.title))}${a.points != null ? ` · ${a.points} ${L("points", "puntos")}` : ""}</li>`).join("")}</ul>` : ""}
@@ -211,7 +211,7 @@
       <div class="wy-grid">
         <section class="sl2-card wy-sec" aria-labelledby="wyHistH"><h2 class="sl2-h2" id="wyHistH">${L("Our school", "Nuestra escuela")}</h2>
           <div id="wy-slot-photo"></div>
-          <p class="sl2-small">${L("Learn more about the school’s history:", "Aprende más sobre la historia de la escuela:")} <a href="https://en.wikipedia.org/wiki/Wyandotte_High_School" target="_blank" rel="noopener">${L("Wikipedia: Wyandotte High School", "Wikipedia: Wyandotte High School")}<span class="sr"> ${ext}</span> ↗</a></p></section>
+          <p class="sl2-small">${L("Learn more about the school’s history:", "Aprende más sobre la historia de la escuela:")} <a href="https://en.wikipedia.org/wiki/Wyandotte_High_School" target="_blank" rel="noopener">${L("Wikipedia: Wyandotte High School", "Wikipedia: Wyandotte High School")}<span class="sr"> ${extL()}</span> ↗</a></p></section>
         <section class="sl2-card wy-sec" aria-label="${L("Voices of Wyandotte", "Voces de Wyandotte")}"><div id="wy-slot-voices"></div></section>
       </div></div>
       <p class="sl2-back sl2-noprint" data-notr><a href="#/">← ${L("Back to My Course", "Volver a Mi curso")}</a> · <a href="#/today">${L("Today’s Lesson", "Lección de hoy")}</a></p></div>`;

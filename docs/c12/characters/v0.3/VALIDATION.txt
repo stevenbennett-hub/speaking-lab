@@ -1,6 +1,0 @@
-Original contact sheet: 1254×1254. Four individual crops: 627×627, no upscaling.
-Four distinct voice IDs verified against user-provided strings (not provider metadata).
-Seven original scripts copied byte-identically from C10.11A.
-Episode 1: 7 turns, both languages. 24 audition lines.
-No audio generated. No site changes. No provider/API calls.
-HTML contains embedded portraits and language controls; browser/VoiceOver testing not performed.

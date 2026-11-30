@@ -1,0 +1,3 @@
+Speaking Lab development preview preview-u1-rc10
+Built from the reviewed candidate 468f93f93346 as one commit on top of 7605dd43a8a9 (preview-u1-rc3).
+Development preview: drafts are shown for review and are labelled; nothing here is approved course content unless marked.

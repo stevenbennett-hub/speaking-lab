@@ -1,6 +1,0 @@
-PASS: 7 unique closing IDs mapped to all 7 baseline Unit 1 opening IDs; related cards, objective IDs and initial placements verified.
-PASS: 36 bilingual turns (5 or 6 per episode); 6,272 spoken characters across both languages.
-PASS: character registry and four portraits byte-identical to baseline.
-PASS: standalone preview JavaScript syntax check (node --check).
-BLOCKED: Chromium local file navigation disallowed by environment administrator; browser interaction and accessibility testing not completed.
-Not performed: human Spanish review, actual audio generation/alignment, runtime integration, Canvas import or full site regression.

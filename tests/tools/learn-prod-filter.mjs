@@ -142,6 +142,41 @@ export function filterArtifact(out) {
   if (!regOk && existsSync(portraits)) { rmSync(portraits, { recursive: true }); report.files.push("media/conversations/"); }
   const badges = join(out, "data", "lesson-badges.json");
   if (existsSync(badges)) { let G = null; try { G = JSON.parse(readFileSync(badges, "utf8")); } catch (e) {} if (!(G && G.status === "approved")) { rmSync(badges); report.files.push("data/lesson-badges.json"); } }
+  // Finding 019 (Nov 29): the Learning Support catalog and pilot scaffolds stay out of production until approved.
+  const sup = join(out, "data", "supports.json");
+  if (existsSync(sup)) { let S = null; try { S = JSON.parse(readFileSync(sup, "utf8")); } catch (e) {} if (!(S && S.status === "approved")) { rmSync(sup); report.files.push("data/supports.json"); } }
+  // Duke design handoff (Nov 29): companion artwork ships only when companion.json is approved AND the file is a reviewed
+  // pose's src; unreviewed candidate binaries are removed (not only their JSON reference).
+  const cmpDir = join(out, "media", "companion");
+  if (existsSync(cmpDir)) { let C = null; try { C = JSON.parse(readFileSync(join(out, "data", "companion.json"), "utf8")); } catch (e) {}
+    const ok = new Set(C && C.status === "approved" ? Object.values(C.art || {}).filter(a => a && a.reviewed === true && a.src).map(a => a.src.replace(/^media\/companion\//, "")) : []);
+    for (const f of readdirSync(cmpDir)) if (!ok.has(f)) { rmSync(join(cmpDir, f)); report.files.push("media/companion/" + f); } }
+  // Finding 027 (Nov 29): The Bulldog Speaking Way words (draft) leave production until approved.
+  const swF = join(out, "data", "speaking-way.json");
+  if (existsSync(swF)) { let S = null; try { S = JSON.parse(readFileSync(swF, "utf8")); } catch (e) {} if (!(S && S.status === "approved")) { rmSync(swF); report.files.push("data/speaking-way.json"); } }
+  // Finding 025 (Nov 29): post-speech reflection templates (draft) leave production until approved.
+  const refDir = join(out, "data", "reflections");
+  if (existsSync(refDir)) for (const f of readdirSync(refDir)) { let S = null; try { S = JSON.parse(readFileSync(join(refDir, f), "utf8")); } catch (e) {} if (!(S && S.status === "approved")) { rmSync(join(refDir, f)); report.files.push("data/reflections/" + f); } }
+  const supDir = join(out, "data", "supports");
+  if (existsSync(supDir)) for (const f of readdirSync(supDir)) { let S = null; try { S = JSON.parse(readFileSync(join(supDir, f), "utf8")); } catch (e) {} if (!(S && S.status === "approved")) { rmSync(join(supDir, f)); report.files.push("data/supports/" + f); } }
+  // Finding 018 (Nov 29): Apply activities stay out of production until approved (js/apply.js then shows nothing).
+  const apl = join(out, "data", "apply-activities.json");
+  if (existsSync(apl)) { let A = null; try { A = JSON.parse(readFileSync(apl, "utf8")); } catch (e) {} if (!(A && A.status === "approved")) { rmSync(apl); report.files.push("data/apply-activities.json"); } }
+  // Finding 015 (Nov 29): Duke's message bank stays out of production until approved (js/companion.js then shows nothing).
+  const duke = join(out, "data", "companion.json");
+  if (existsSync(duke)) { let D = null; try { D = JSON.parse(readFileSync(duke, "utf8")); } catch (e) {} if (!(D && D.status === "approved")) { rmSync(duke); report.files.push("data/companion.json"); } }
+  // Finding 031 (Nov 29, candidate): the Theory Library registry stays out of production until approved (js/theory.js then shows nothing).
+  const thy = join(out, "data", "theory-library.json");
+  if (existsSync(thy)) { let T = null; try { T = JSON.parse(readFileSync(thy, "utf8")); } catch (e) {} if (!(T && T.status === "approved")) { rmSync(thy); report.files.push("data/theory-library.json"); } }
+  // RC10 §1 (Nov 30): approved files still carry drafts inside them. Production keeps only what was approved item by item:
+  // Theory entries (each needs its own approval), posters not held, Duke's live messages (never the proposed, withdrawn or
+  // review notes), and approved alternative rubrics (never draftRubrics).
+  const rewrite = (f, fn) => { if (!existsSync(f)) return; const D = JSON.parse(readFileSync(f, "utf8")); const n = fn(D); if (n) { writeFileSync(f, JSON.stringify(D, null, 1) + "\n"); report.files.push(n); } };
+  rewrite(thy, T => { const before = T.entries.length; T.entries = T.entries.filter(e => e.status === "approved"); return before !== T.entries.length ? "data/theory-library.json: " + (before - T.entries.length) + " unapproved entries" : null; });
+  rewrite(join(out, "data", "speaking-way.json"), S => { const held = new Set((S.posters || []).filter(p => p.status === "held").map(p => p.id)); if (!held.size) return null;
+    S.posters = S.posters.filter(p => !held.has(p.id)); S.placements = (S.placements || []).filter(p => !(p.kind === "poster" && held.has(p.poster))); return "data/speaking-way.json: held posters " + [...held].join(", "); });
+  rewrite(duke, C => { let n = 0; for (const k of Object.keys(C.categories || {})) for (const x of ["proposed", "withdrawn", "currentReview"]) if (x in C.categories[k]) { delete C.categories[k][x]; n++; } return n ? "data/companion.json: " + n + " draft blocks" : null; });
+  rewrite(sup, S => { let n = 0; for (const a of S.assignments || []) { if (a.draftRubrics) { n += a.draftRubrics.length; delete a.draftRubrics; } a.rubrics = (a.rubrics || []).filter(r => r.status === "approved" || (n++, false)); } return n ? "data/supports.json: " + n + " unapproved rubrics" : null; });
   // Folders left empty by the removals go too.
   const prune = d => { if (!existsSync(d)) return; for (const e of readdirSync(d, { withFileTypes: true })) if (e.isDirectory()) prune(join(d, e.name)); if (!readdirSync(d).length && d !== join(out, "media", "narration")) rmSync(d, { recursive: true }); };
   prune(join(out, "media", "narration"));
@@ -209,6 +244,23 @@ export function verifyArtifact(dir) {
   if (existsSync(scv)) for (const f of readdirSync(scv)) { let Q = null; try { Q = JSON.parse(readFileSync(join(scv, f), "utf8")); } catch (e) {}
     if (!(Q && Q.status === "approved" && Q.review && Q.review.en === "approved" && Q.review.es === "approved")) bad.push("data/learn/scenarios/" + f + " is not approved"); }
   if (existsSync(join(dir, "data", "lesson-badges.json"))) { let G = null; try { G = JSON.parse(readFileSync(join(dir, "data", "lesson-badges.json"), "utf8")); } catch (e) {} if (!(G && G.status === "approved")) bad.push("data/lesson-badges.json is not approved"); }
+  const cmpD = join(dir, "media", "companion");
+  if (existsSync(cmpD)) { let C = null; try { C = JSON.parse(readFileSync(join(dir, "data", "companion.json"), "utf8")); } catch (e) {}
+    const ok = new Set(C && C.status === "approved" ? Object.values(C.art || {}).filter(a => a && a.reviewed === true && a.src).map(a => a.src.replace(/^media\/companion\//, "")) : []);
+    for (const f of readdirSync(cmpD)) if (!ok.has(f)) bad.push("media/companion/" + f + " is not reviewed artwork"); }
+  const swD = join(dir, "data", "speaking-way.json");
+  if (existsSync(swD)) { let S = null; try { S = JSON.parse(readFileSync(swD, "utf8")); } catch (e) {} if (!(S && S.status === "approved")) bad.push("data/speaking-way.json is not approved"); }
+  const refD = join(dir, "data", "reflections");
+  if (existsSync(refD)) for (const f of readdirSync(refD)) { let S = null; try { S = JSON.parse(readFileSync(join(refD, f), "utf8")); } catch (e) {} if (!(S && S.status === "approved")) bad.push("data/reflections/" + f + " is not approved"); }
+  if (existsSync(join(dir, "data", "supports.json"))) { let S = null; try { S = JSON.parse(readFileSync(join(dir, "data", "supports.json"), "utf8")); } catch (e) {} if (!(S && S.status === "approved")) bad.push("data/supports.json is not approved"); }
+  if (existsSync(join(dir, "data", "apply-activities.json"))) { let A = null; try { A = JSON.parse(readFileSync(join(dir, "data", "apply-activities.json"), "utf8")); } catch (e) {} if (!(A && A.status === "approved")) bad.push("data/apply-activities.json is not approved"); }
+  if (existsSync(join(dir, "data", "theory-library.json"))) { let T = null; try { T = JSON.parse(readFileSync(join(dir, "data", "theory-library.json"), "utf8")); } catch (e) {} if (!(T && T.status === "approved")) bad.push("data/theory-library.json is not approved"); }
+  if (existsSync(join(dir, "data", "companion.json"))) { let D = null; try { D = JSON.parse(readFileSync(join(dir, "data", "companion.json"), "utf8")); } catch (e) {} if (!(D && D.status === "approved")) bad.push("data/companion.json is not approved"); }
+  { const r = f => { try { return JSON.parse(readFileSync(join(dir, "data", f), "utf8")); } catch (e) { return null; } };
+    const T = r("theory-library.json"); if (T) for (const e of T.entries || []) if (e.status !== "approved") bad.push("theory entry " + e.id + " is not approved");
+    const S = r("speaking-way.json"); if (S) for (const p of S.posters || []) if (p.status === "held") bad.push("poster " + p.id + " is held");
+    const C = r("companion.json"); if (C) for (const k of Object.keys(C.categories || {})) for (const x of ["proposed", "withdrawn"]) if (C.categories[k][x]) bad.push("companion.json " + k + "." + x + " is a draft");
+    const P = r("supports.json"); if (P) for (const a of P.assignments || []) { if (a.draftRubrics) bad.push("supports.json draftRubrics in " + a.id); for (const x of a.rubrics || []) if (x.status !== "approved") bad.push("supports.json rubric " + x.id + " is not approved"); } }
   const lm = join(dir, "media", "learn");
   if (existsSync(lm)) for (const e of readdirSync(lm, { withFileTypes: true })) if (e.isDirectory() && e.name !== "shared" && !keep[e.name]) bad.push("media/learn/" + e.name + "/ belongs to content that is not approved");
   return bad;

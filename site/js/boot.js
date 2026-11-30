@@ -24,7 +24,7 @@
     textbooks: "data/textbooks.json"
   };
   // Loaded in order after the page's own scripts (they use the page's functions).
-  var AFTER = ["js/progress.js", "js/achievements.js", "js/sound.js", "js/celebrate.js", "js/manage.js", "js/student.js", "js/teacher.js", "js/btp.js", "js/aistudio.js", "js/research.js", "js/playbook.js", "js/app.js", "js/certificates.js", "js/checklist.js", "js/course.js", "js/narration.js", "js/conversations.js", "js/calendar.js", "js/learn.js", "js/health.js", "js/skillscore.js", "js/unitreview.js"];
+  var AFTER = ["js/progress.js", "js/achievements.js", "js/sound.js", "js/celebrate.js", "js/manage.js", "js/student.js", "js/teacher.js", "js/btp.js", "js/aistudio.js", "js/research.js", "js/playbook.js", "js/app.js", "js/certificates.js", "js/checklist.js", "js/course.js", "js/narration.js", "js/conversations.js", "js/theory.js", "js/calendar.js", "js/speakingway.js", "js/learn.js", "js/health.js", "js/skillscore.js", "js/companion.js", "js/apply.js", "js/teachguide.js", "js/supports.js", "js/reflect.js", "js/unitreview.js"];
 
   var params = new URLSearchParams(location.search);
   var preview = null;
@@ -108,7 +108,7 @@
   /** The Development Preview bar: always visible on the preview build, never on the student site. */
   function previewBar(day) {
     var bar = document.createElement("div");
-    bar.id = "slPreviewBar"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Development Preview"); bar.setAttribute("data-notr", "");
+    bar.id = "slPreviewBar"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Development Preview"); bar.setAttribute("data-notr", ""); bar.setAttribute("lang", "en"); // RC10: a development tool in English; marked so screen readers read it as English in Spanish mode
     bar.style.cssText = "position:relative;z-index:9999;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;margin:0;padding:8px 16px;background:#7A2E0E;color:#fff;font:600 15px/1.4 system-ui,sans-serif";
     var label = document.createElement("strong"); label.textContent = "DEVELOPMENT PREVIEW";
     var note = document.createElement("span"); note.style.fontWeight = "400";

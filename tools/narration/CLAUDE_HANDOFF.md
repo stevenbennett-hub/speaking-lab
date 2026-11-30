@@ -1,9 +1,0 @@
-# C10.1 — integration request for Claude
-
-Review and test the supplied local narration toolkit against the latest C8/C9 build. This is production tooling, not a new student-facing feature. Do not call ElevenLabs or spend credits until the instructor separately approves voices, exact script inventory, model, rate, plan digest and cumulative budget. Keep the API key local and all unreviewed audio private.
-
-Confirm the regenerated core inventory and revision hashes, the existing narration manifest and path conventions, and coverage of both language pathways. Preserve the existing audio player, playback controls, classroom earbud policy, accessibility and privacy. Confirm the 12-clip pilot covers the intended speech-anxiety cards and vocabulary; present the script-review CSV and current cost estimate for instructor review. If C8/C9 changed IDs, update pilot selection transparently. Verify model compatibility and current credit rates, do not assume the example profile is final.
-
-Run the 12 supplied tests plus repository integration tests using mocked API responses. Check cumulative ledger/resume behavior, existing recording conflicts, corrupted MP3s, stale revisions, manual approval, production filtering, and export into a temporary local copy. No unreviewed recordings or draft lesson media may enter a production artifact. Reconcile actual provider billing after any later authorized pilot; a ledger cap is not an actual billing guarantee. Report any gaps and changes. Keep one production workspace across months; only increase the cumulative cap following explicit authorization and balance confirmation.
-
-Return the updated toolkit, regenerated inventory, bilingual pilot plan, estimated credit budget, and test report. Do not push, merge, deploy, approve curriculum or generate films. Do not generate even a single paid pilot clip before separate authorization.

@@ -1,6 +1,0 @@
-Verified 5/5 exact lesson IDs, bilingual objectives and selected card IDs/headings against Phase D archive. All 5 lessons covered once. Matching EN/ES speakers and turn counts. Registry byte-identical to Unit 6. Static HTML parse and 5 details blocks verified. No live browser, audio, human Spanish or full regression testing performed. No changes to baseline archive.
-x-occasion-match: {'en': 118, 'es': 124} words
-x-occasion-introduce: {'en': 127, 'es': 119} words
-x-occasion-awards: {'en': 122, 'es': 131} words
-x-occasion-toast: {'en': 125, 'es': 119} words
-x-occasion-farewell: {'en': 144, 'es': 132} words

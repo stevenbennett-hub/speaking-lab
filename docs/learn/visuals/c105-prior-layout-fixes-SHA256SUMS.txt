@@ -1,6 +1,0 @@
-9da1b201c248b761eb7e9a225cb41d29e9d1fbe2cbec3ef315c4e79b13509474  site/media/learn/u1-communication-barriers/c91-05-communication-barriers.en.svg
-96e8a40b81640c3cfc9b6c24e3f64af7eb96de06a98c7ecd734ffa507f647489  site/media/learn/u1-communication-barriers/c91-05-communication-barriers.es.svg
-a7b58720c2fa814c0efaf3f18335f386c6b182772458049e1ac3baf2134fe771  site/media/learn/u1-transactional-communication/c91-06-feedback-in-action.en.svg
-c690f95f0278d6c8cf346be24080dddf17af8a868950ae69ea5f6da2ebdf1021  site/media/learn/u1-transactional-communication/c91-06-feedback-in-action.es.svg
-c67fbdfe2394367d1050684e6c0e84c3cc5ba5e5bbb8f29d6343eddce8fbbcec  README.md
-c5c33e91c6b68cbe10306beeb22ccba21300dad0fd641e11b1d23c9076235cc7  replacement-manifest.json

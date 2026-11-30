@@ -1,0 +1,139 @@
+{
+ "$comment": "Finding 019 Module 1 pilot, Example A (Claude draft for review; Spanish needs a fluent reviewer). Scaffolds for Respectful Classroom Communication: the same objectives, cards and SkillScore expectations, with optional supports a teacher turns on (Learning Support Manager). simple = \"In other words\"; words = expanded vocabulary (everyday words); question = a guided reading question; starters = sentence starters; key = the phrase the card highlights. Nothing here changes the lesson file, its narration or its assessment.",
+ "schema": 1,
+ "status": "approved",
+ "lesson": "u1-respectful-audience",
+ "cards": {
+  "c01": {
+   "simple": {
+    "en": "Speaking is hard. When you listen well, you make it easier for the speaker.",
+    "es": "Hablar es difícil. Cuando escuchas bien, se lo haces más fácil a quien habla."
+   },
+   "question": {
+    "en": "What is one thing you can do today to help a classmate who is speaking?",
+    "es": "¿Qué es una cosa que puedes hacer hoy para ayudar a un compañero que está hablando?"
+   },
+   "key": {
+    "en": "Respect is something we practice",
+    "es": "El respeto se practica"
+   }
+  },
+  "c02": {
+   "words": [
+    {
+     "en": "audience: the people who listen (in class, that's you and your classmates)",
+     "es": "público: las personas que escuchan (en clase, tú y tus compañeros)"
+    },
+    {
+     "en": "respect: treating someone in a way that shows they matter",
+     "es": "respeto: tratar a alguien de una forma que muestre que importa"
+    },
+    {
+     "en": "distraction: anything that pulls attention away from the speaker",
+     "es": "distracción: todo lo que aleja la atención de quien habla"
+    }
+   ]
+  },
+  "c03": {
+   "simple": {
+    "en": "Use the computer only for today's work. Earbuds stay put away unless an approved accommodation needs them. During speeches, laptops close.",
+    "es": "Usa la computadora solo para el trabajo de hoy. Los audífonos se guardan, salvo que una adaptación autorizada los necesite. Durante los discursos, las computadoras se cierran."
+   },
+   "question": {
+    "en": "Why might an open laptop distract a speaker, even if it's quiet?",
+    "es": "¿Por qué una computadora abierta podría distraer a quien habla, aunque esté en silencio?"
+   },
+   "key": {
+    "en": "During speeches,",
+    "es": "Durante los discursos,"
+   }
+  },
+  "c04": {
+   "simple": {
+    "en": "Stay in your seat, save other questions for later, and don't talk while someone speaks. You can disagree and still be kind.",
+    "es": "Quédate en tu asiento, guarda otras preguntas para después y no hables mientras alguien habla. Puedes no estar de acuerdo y seguir siendo amable."
+   },
+   "starters": [
+    {
+     "en": "I can protect the speaking space by…",
+     "es": "Puedo cuidar el espacio de quien habla al…"
+    },
+    {
+     "en": "Even if I disagree, I can…",
+     "es": "Aunque no esté de acuerdo, puedo…"
+    }
+   ],
+   "key": {
+    "en": "Support the person even if you disagree with the message.",
+    "es": "Apoya a la persona aunque no estés de acuerdo con el mensaje."
+   }
+  },
+  "c05": {
+   "question": {
+    "en": "Which choice helps the speaker most? Why?",
+    "es": "¿Qué opción ayuda más a quien habla? ¿Por qué?"
+   }
+  },
+  "c07": {
+   "starters": [
+    {
+     "en": "One way I can support you is…",
+     "es": "Una forma en que puedo apoyarte es…"
+    },
+    {
+     "en": "Take your time; I'm listening.",
+     "es": "Tómate tu tiempo; te estoy escuchando."
+    },
+    {
+     "en": "I noticed that you…",
+     "es": "Noté que tú…"
+    }
+   ]
+  },
+  "c08": {
+   "simple": {
+    "en": "People listen in different ways. Looking away or moving doesn't always mean someone isn't listening.",
+    "es": "Las personas escuchan de formas distintas. Mirar a otro lado o moverse no siempre significa que alguien no escucha."
+   },
+   "question": {
+    "en": "What might be true about a listener who looks away?",
+    "es": "¿Qué podría ser cierto sobre alguien que mira hacia otro lado?"
+   },
+   "key": {
+    "en": "Attention is not always visible in the same way.",
+    "es": "La atención no siempre se manifiesta de la misma manera."
+   }
+  },
+  "c09": {
+   "simple": {
+    "en": "Three habits: laptops closed and earbuds away during speeches, protect the speaker's time, respect every speaker.",
+    "es": "Tres hábitos: computadoras cerradas y audífonos guardados durante los discursos, cuidar el tiempo de quien habla y respetar a cada orador."
+   }
+  }
+ },
+ "reflection": {
+  "prompts": [
+   {
+    "en": "Today I learned that a respectful audience…",
+    "es": "Hoy aprendí que un público respetuoso…"
+   },
+   {
+    "en": "One thing I will do during my classmates' speeches is…",
+    "es": "Una cosa que haré durante los discursos de mis compañeros es…"
+   },
+   {
+    "en": "This helps the speaker because…",
+    "es": "Esto ayuda a quien habla porque…"
+   }
+  ],
+  "note": {
+   "en": "Think or write; nothing is saved or graded.",
+   "es": "Piensa o escribe; nada se guarda ni se califica."
+  }
+ },
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
+}

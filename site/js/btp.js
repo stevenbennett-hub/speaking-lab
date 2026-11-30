@@ -210,7 +210,7 @@
   function viewSeries() {
     const list = entries().filter(x => SL2.unitOpen(x.units[0]));
     return wrap(`<p class="sl2-back"><a href="#/">← ${L("My course", "Mi curso")}</a></p>
-      <p class="sl2-kicker">${L("Beyond the Podium", "Beyond the Podium")}</p>
+      <p class="sl2-kicker"><span lang="en">Beyond the Podium</span></p>
       <h1 class="sl2-h1">${L("Communication in Real Life", "La comunicación en la vida real")}</h1>
       <p class="sl2-lead">${L("Short films about everyday conversations. Investigate what happens, see more than one side, and practice what to say.", "Cortometrajes sobre conversaciones de todos los días. Investiga qué pasa, mira más de un lado y practica qué decir.")}</p>
       <h2 class="sr">${L("Episodes", "Episodios")}</h2>

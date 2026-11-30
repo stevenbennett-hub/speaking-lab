@@ -7,10 +7,10 @@
   "en": "Why Am I So Nervous?",
   "es": "¿Por qué tengo tantos nervios?"
  },
- "status": "draft",
+ "status": "approved",
  "review": {
-  "en": "draft",
-  "es": "draft"
+  "en": "approved",
+  "es": "approved"
  },
  "cast": [
   "jordan",
@@ -140,5 +140,10 @@
    "cognate": true
   }
  ],
- "source": "docs/c12/characters/v0.3/unit1-conversations-draft.json"
+ "source": "docs/c12/characters/v0.3/unit1-conversations-draft.json",
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
 }

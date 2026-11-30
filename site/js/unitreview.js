@@ -200,8 +200,21 @@
       return "<li><p><b>" + esc(lessonTitle(p.lesson)) + "</b> <span class=\"sl2-small\">(" + esc(why) + ")</span></p>" + (p.cards.length ? "<ul>" + p.cards.map(function (c) { return "<li>" + cardLink(p.lesson, c) + "</li>"; }).join("") + "</ul>" : "") +
         (!p.proficient ? '<p class="sl2-small"><a href="#/concept/' + esc(p.lesson) + '">' + L2("Then try its SkillScore Challenge (on the lesson's last card)", "Luego intenta su Desafío SkillScore (en la última tarjeta de la lección)") + "</a></p>" : "") + "</li>";
     }).join("") + "</ol>" : '<p class="is-ok">✓ ' + L2("Nothing to review right now: every lesson is proficient and your last quiz had no misses.", "Nada que repasar por ahora: todas las lecciones son competentes y tu última prueba no tuvo fallos.") + "</p>";
-    return ach + "<h3>" + L2("What to review next", "Qué repasar a continuación") + "</h3>" + rows +
+    return ach + completionHtml() + "<h3>" + L2("What to review next", "Qué repasar a continuación") + "</h3>" + rows +
       '<p class="sl2-small">' + L2("Based on your SkillScore practice and your last practice quiz. Practice records, not grades.", "Según tu práctica de SkillScore y tu última prueba de práctica. Son registros de práctica, no calificaciones.") + "</p>";
+  }
+  /** RC7: normal Module 1 completion = every lesson complete (SkillScore 80 or a teacher's authorization) and the After the
+      Podium reflection (or a teacher-recorded alternative format or exception). Separate from the conceptual badge above;
+      the reflection never adds SkillScore, proficiency or mastery. */
+  function completionHtml() {
+    var RF = root.SLReflect, m = RF && RF.moduleStatus ? RF.moduleStatus(ST.unit) : null; if (!m || !m.required) return "";
+    var S = root.SLSkill, done = arr(R.lessons).filter(function (l) { try { var g = S && S.gate ? S.gate(l, path()) : null; return g && g.met; } catch (e) { return false; } }).length, all = arr(R.lessons).length;
+    var by = m.by === "alternative" ? L2("alternative format recorded by your teacher", "formato alternativo registrado por tu profesor") : m.by === "exception" ? L2("exception recorded by your teacher", "excepción registrada por tu profesor") : L2("finished", "terminada");
+    var ok = done === all && m.met;
+    return '<section class="sl2-card ur-complete" aria-labelledby="ur-complete-h"><h3 id="ur-complete-h">' + L2("Module " + ST.unit + " completion", "Completar el Módulo " + ST.unit) + (ok ? ' <span class="lr-chip is-ok">' + L2("Complete", "Completo") + "</span>" : "") + "</h3><ul>" +
+      "<li" + (done === all ? ' class="is-ok"' : "") + ">" + (done === all ? "✓ " : "") + L2("Lessons complete: ", "Lecciones completas: ") + done + " / " + all + "</li>" +
+      "<li" + (m.met ? ' class="is-ok"' : "") + ">" + (m.met ? "✓ " : "") + '<a href="#/reflect/u' + ST.unit + '">' + L2("After the Podium: post-speech reflection", "After the Podium: reflexión después del discurso") + "</a> · " + (m.met ? esc(by) : L2("after your Self-Introduction Speech", "después de tu discurso de presentación")) + "</li></ul>" +
+      '<p class="sl2-small">' + L2("The reflection is required but never graded, and it doesn't add to SkillScore or badges.", "La reflexión es obligatoria, pero nunca se califica y no suma a SkillScore ni a las insignias.") + "</p></section>";
   }
   function viewAssessment() {
     var A = R.assessment || {};

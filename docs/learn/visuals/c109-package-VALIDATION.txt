@@ -1,5 +1,0 @@
-7 placed (dry run); 0 already in place; 0 held; 0 conflict(s); 7 rows.
-7 placed; 0 already in place; 0 held; 0 conflict(s); 7 rows.
-0 placed (dry run); 7 already in place; 0 held; 0 conflict(s); 7 rows.
-All original archive files unchanged except the five targeted lesson JSON files. After removing new image objects and restoring version/change history, each targeted lesson is identical to baseline. Seven WebP assets match the installed bytes and declared dimensions.
-Full browser/automated regression suite and instructor/human Spanish review not performed.

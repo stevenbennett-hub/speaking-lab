@@ -1,1 +1,0 @@
-Baseline archive read successfully. 7 chapters; 36 lesson references resolved to exact JSON IDs; 8 bilingual pilot shots. Existing archive and character scripts not modified. HTML generated with embedded existing portrait references; no browser or human translation tests run. No media generated.

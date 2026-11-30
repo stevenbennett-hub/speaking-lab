@@ -1,933 +1,938 @@
 {
-  "schema": 1,
-  "lesson": "u1-communication-barriers",
-  "version": "0.1.0",
-  "status": "draft",
-  "review": {
-    "en": "draft",
-    "es": "draft"
+ "schema": 1,
+ "lesson": "u1-communication-barriers",
+ "version": "0.1.0",
+ "status": "approved",
+ "review": {
+  "en": "approved",
+  "es": "approved"
+ },
+ "authors": [
+  "Claude (draft for Mr. Bennett's review, G1; independent review by ChatGPT planned)"
+ ],
+ "updated": "2026-11-27",
+ "note": "Practice questions only (SkillScore). Drawn from this lesson's own cards; each question names the card to revisit. Not graded; never a formal assessment. Human Spanish review required.",
+ "objectives": [
+  {
+   "id": "o1",
+   "essential": true,
+   "from": "learn",
+   "en": "Explain how noise can change how accurately a message is understood.",
+   "es": "Explicar cómo el ruido puede cambiar la precisión con que se entiende un mensaje."
   },
-  "authors": [
-    "Claude (draft for Mr. Bennett's review, G1; independent review by ChatGPT planned)"
-  ],
-  "updated": "2026-11-27",
-  "note": "Practice questions only (SkillScore). Drawn from this lesson's own cards; each question names the card to revisit. Not graded; never a formal assessment. Human Spanish review required.",
-  "objectives": [
+  {
+   "id": "o2",
+   "essential": true,
+   "from": "learn",
+   "en": "Use feedback, such as clarifying questions, to repair misunderstanding.",
+   "es": "Usar la retroalimentación, como las preguntas de aclaración, para corregir malentendidos."
+  },
+  {
+   "id": "o3",
+   "essential": true,
+   "from": "lang",
+   "en": "Give clear directions using position words and shared reference points.",
+   "es": "Dar instrucciones claras con palabras de posición y puntos de referencia compartidos."
+  },
+  {
+   "id": "o4",
+   "essential": true,
+   "path": "col",
+   "from": "col",
+   "en": "Distinguish possible sources of misunderstanding from evidence of their effects.",
+   "es": "Distinguir las posibles causas de un malentendido de la evidencia de sus efectos."
+  }
+ ],
+ "questions": [
+  {
+   "id": "q01",
+   "objective": "o1",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "Two classmates understand the word “draft” differently: one means a first version, the other a cold breeze. What kind of noise is this?",
+    "es": "Dos compañeros entienden la palabra «borrador» de forma distinta: uno piensa en una primera versión y el otro en el utensilio para la pizarra. ¿Qué tipo de ruido es este?"
+   },
+   "options": [
     {
-      "id": "o1",
-      "essential": true,
-      "from": "learn",
-      "en": "Explain how noise can change how accurately a message is understood.",
-      "es": "Explicar cómo el ruido puede cambiar la precisión con que se entiende un mensaje."
+     "id": "a",
+     "text": {
+      "en": "Physical noise",
+      "es": "Ruido físico"
+     },
+     "correct": false
     },
     {
-      "id": "o2",
-      "essential": true,
-      "from": "learn",
-      "en": "Use feedback, such as clarifying questions, to repair misunderstanding.",
-      "es": "Usar la retroalimentación, como las preguntas de aclaración, para corregir malentendidos."
+     "id": "b",
+     "text": {
+      "en": "Semantic noise",
+      "es": "Ruido semántico"
+     },
+     "correct": true
     },
     {
-      "id": "o3",
-      "essential": true,
-      "from": "lang",
-      "en": "Give clear directions using position words and shared reference points.",
-      "es": "Dar instrucciones claras con palabras de posición y puntos de referencia compartidos."
+     "id": "c",
+     "text": {
+      "en": "Feedback",
+      "es": "Retroalimentación"
+     },
+     "correct": false
     },
     {
-      "id": "o4",
-      "essential": true,
-      "path": "col",
-      "from": "col",
-      "en": "Distinguish possible sources of misunderstanding from evidence of their effects.",
-      "es": "Distinguir las posibles causas de un malentendido de la evidencia de sus efectos."
+     "id": "d",
+     "text": {
+      "en": "Context",
+      "es": "Contexto"
+     },
+     "correct": false
     }
-  ],
-  "questions": [
+   ],
+   "explain": {
+    "en": "Semantic noise comes from interpreting words or symbols differently.",
+    "es": "El ruido semántico surge cuando se interpretan las palabras o los símbolos de forma distinta."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q02",
+   "objective": "o1",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "Which is an example of physical noise?",
+    "es": "¿Cuál es un ejemplo de ruido físico?"
+   },
+   "options": [
     {
-      "id": "q01",
-      "objective": "o1",
-      "tier": 1,
-      "kind": "single",
-      "prompt": {
-        "en": "Two classmates understand the word “draft” differently: one means a first version, the other a cold breeze. What kind of noise is this?",
-        "es": "Dos compañeros entienden la palabra «borrador» de forma distinta: uno piensa en una primera versión y el otro en el utensilio para la pizarra. ¿Qué tipo de ruido es este?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Physical noise",
-            "es": "Ruido físico"
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Semantic noise",
-            "es": "Ruido semántico"
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Feedback",
-            "es": "Retroalimentación"
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Context",
-            "es": "Contexto"
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Semantic noise comes from interpreting words or symbols differently.",
-        "es": "El ruido semántico surge cuando se interpretan las palabras o los símbolos de forma distinta."
-      },
-      "review": "c03"
+     "id": "a",
+     "text": {
+      "en": "A loud conversation in the next row",
+      "es": "Una conversación en voz alta en la fila de al lado"
+     },
+     "correct": true
     },
     {
-      "id": "q02",
-      "objective": "o1",
-      "tier": 1,
-      "kind": "single",
-      "prompt": {
-        "en": "Which is an example of physical noise?",
-        "es": "¿Cuál es un ejemplo de ruido físico?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "A loud conversation in the next row",
-            "es": "Una conversación en voz alta en la fila de al lado"
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Worrying about a test while listening",
-            "es": "Preocuparse por un examen mientras escuchas"
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Not knowing what a word means",
-            "es": "No saber qué significa una palabra"
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Asking a clarifying question",
-            "es": "Hacer una pregunta de aclaración"
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Physical noise is external interference, such as competing sounds.",
-        "es": "El ruido físico es una interferencia externa, como los sonidos que compiten."
-      },
-      "review": "c03"
+     "id": "b",
+     "text": {
+      "en": "Worrying about a test while listening",
+      "es": "Preocuparse por un examen mientras escuchas"
+     },
+     "correct": false
     },
     {
-      "id": "q03",
-      "objective": "o1",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "You keep thinking about an argument from lunch and miss your partner's directions. Which barrier is affecting you?",
-        "es": "Sigues pensando en una discusión del almuerzo y te pierdes las instrucciones de tu compañero. ¿Qué barrera te está afectando?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Physical noise",
-            "es": "Ruido físico"
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Semantic noise",
-            "es": "Ruido semántico"
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "An internal distraction",
-            "es": "Una distracción interna"
-          },
-          "correct": true
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "A vague direction",
-            "es": "Una instrucción vaga"
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Internal distractions, such as worry, can interfere with communication even in a quiet room.",
-        "es": "Las distracciones internas, como la preocupación, pueden interferir en la comunicación incluso en un salón silencioso."
-      },
-      "review": "c03"
+     "id": "c",
+     "text": {
+      "en": "Not knowing what a word means",
+      "es": "No saber qué significa una palabra"
+     },
+     "correct": false
     },
     {
-      "id": "q04",
-      "objective": "o1",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "During partner directions, a student watches an unrelated video on a school computer with the sound off. Why is this still a barrier?",
-        "es": "Durante las instrucciones en pareja, un estudiante mira un video que no tiene que ver con la tarea en la computadora de la escuela, sin sonido. ¿Por qué sigue siendo una barrera?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "It divides attention away from the message.",
-            "es": "Divide la atención y la aleja del mensaje."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "It only matters if the sound is on.",
-            "es": "Solo importa si tiene sonido."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Videos are semantic noise.",
-            "es": "Los videos son ruido semántico."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "It isn't a barrier if the partner doesn't notice.",
-            "es": "No es una barrera si el compañero no lo nota."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "The lesson explains that unrelated media divides attention; technology should support the current learning task, not compete with it.",
-        "es": "La lección explica que los contenidos ajenos a la tarea dividen la atención; la tecnología debe apoyar la tarea de aprendizaje, no competir con ella."
-      },
-      "review": "c03"
-    },
-    {
-      "id": "q05",
-      "objective": "o1",
-      "tier": 3,
-      "kind": "multi",
-      "prompt": {
-        "en": "Select ALL the situations that involve noise in the communication process.",
-        "es": "Selecciona TODAS las situaciones que implican ruido en el proceso de comunicación."
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "A fire drill bell rings during directions.",
-            "es": "Suena el timbre de un simulacro durante las instrucciones."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "A listener hears an unfamiliar term and isn't sure what it means.",
-            "es": "Quien escucha oye un término desconocido y no sabe qué significa."
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "A speaker is anxious and loses track of the point.",
-            "es": "El orador está nervioso y pierde el hilo."
-          },
-          "correct": true
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "A listener repeats the direction back to check it.",
-            "es": "Quien escucha repite la instrucción para comprobarla."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Sound, word meaning and worry can all interfere. Repeating a direction back is feedback that reduces misunderstanding.",
-        "es": "El sonido, el significado de las palabras y la preocupación pueden interferir. Repetir una instrucción es retroalimentación que reduce los malentendidos."
-      },
-      "review": "c03"
-    },
-    {
-      "id": "q06",
-      "objective": "o2",
-      "tier": 1,
-      "kind": "single",
-      "prompt": {
-        "en": "What is a clarification?",
-        "es": "¿Qué es una aclaración?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "A request or explanation that makes a message clearer",
-            "es": "Una pregunta o explicación que hace más claro un mensaje"
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "A sound that interrupts a speaker",
-            "es": "Un sonido que interrumpe al orador"
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "A guess the listener makes about what the speaker meant",
-            "es": "Una suposición de quien escucha sobre lo que quiso decir el orador"
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "A short summary written down after the speech is over",
-            "es": "Un resumen breve que se escribe cuando termina el discurso"
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Clarification is a request or explanation that makes a message clearer.",
-        "es": "Una aclaración es una pregunta o explicación que hace más claro un mensaje."
-      },
-      "review": "c02"
-    },
-    {
-      "id": "q07",
-      "objective": "o2",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "Your partner says, “Put the star by the box.” Which response is the most useful feedback?",
-        "es": "Tu compañero dice: «Pon la estrella junto a la caja». ¿Cuál es la retroalimentación más útil?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "“Okay.”",
-            "es": "«Está bien»."
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "“Which side of the box: left or right?”",
-            "es": "«¿De qué lado de la caja: a la izquierda o a la derecha?»"
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "“I'll just guess and fix it later.”",
-            "es": "«Voy a adivinar y luego lo arreglo»."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "“Could you repeat that a little louder?”",
-            "es": "«¿Podrías repetirlo un poco más fuerte?»"
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "A good clarifying question names the missing information, here the side. Volume wasn't the problem.",
-        "es": "Una buena pregunta de aclaración nombra la información que falta, en este caso el lado. El volumen no era el problema."
-      },
-      "review": "c05"
-    },
-    {
-      "id": "q08",
-      "objective": "o2",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "Why does a clarifying question help both partners in the back-to-back drawing activity?",
-        "es": "¿Por qué una pregunta de aclaración ayuda a ambos compañeros en la actividad de dibujar espalda con espalda?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "It identifies what is missing so the sender can improve the message.",
-            "es": "Identifica lo que falta para que el emisor pueda mejorar el mensaje."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "It lets the listener take over and lead the rest of the activity.",
-            "es": "Permite que quien escucha tome el control y dirija el resto de la actividad."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "It proves the sender made a mistake.",
-            "es": "Demuestra que el emisor se equivocó."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "It ends the exchange more quickly so the drawing gets done.",
-            "es": "Termina el intercambio más rápido para que el dibujo quede listo."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Clarifying questions help both partners find what's missing and revise the message together.",
-        "es": "Las preguntas de aclaración ayudan a ambos compañeros a encontrar lo que falta y a revisar juntos el mensaje."
-      },
-      "review": "c01"
-    },
-    {
-      "id": "q09",
-      "objective": "o2",
-      "tier": 3,
-      "kind": "single",
-      "prompt": {
-        "en": "After the drawing activity, your drawings don't match. What should you do first?",
-        "es": "Después de la actividad de dibujo, sus dibujos no coinciden. ¿Qué deben hacer primero?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Decide whose drawing is wrong.",
-            "es": "Decidir de quién es el dibujo equivocado."
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Compare the directions and questions to find where meaning changed.",
-            "es": "Comparar las instrucciones y las preguntas para ver dónde cambió el significado."
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Start the drawing over right away without talking about what happened.",
-            "es": "Empezar el dibujo de nuevo enseguida, sin hablar de lo que pasó."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Ask the teacher to choose a winner.",
-            "es": "Pedirle al profesor que elija un ganador."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Repair means comparing understanding and revising the message, not assigning blame.",
-        "es": "Corregir significa comparar la comprensión y revisar el mensaje, no buscar culpables."
-      },
-      "review": "c08"
-    },
-    {
-      "id": "q10",
-      "objective": "o2",
-      "tier": 3,
-      "kind": "single",
-      "prompt": {
-        "en": "A partner keeps answering “Uh-huh” to every direction, and the drawing comes out wrong. What would have helped most?",
-        "es": "Un compañero responde «Ajá» a cada instrucción y el dibujo sale mal. ¿Qué habría ayudado más?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Speaking faster so the partner had less to remember at once",
-            "es": "Hablar más rápido para que el compañero tuviera menos que recordar"
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Asking the partner to describe what they drew so far",
-            "es": "Pedirle al compañero que describa lo que lleva dibujado"
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Giving fewer directions overall",
-            "es": "Dar menos instrucciones en total"
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Trusting that each “uh-huh” meant the partner understood",
-            "es": "Confiar en que cada «ajá» significaba que el compañero entendía"
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "“Uh-huh” isn't evidence of shared meaning. Asking the partner to describe their drawing checks understanding.",
-        "es": "«Ajá» no es evidencia de un significado compartido. Pedirle al compañero que describa su dibujo comprueba la comprensión."
-      },
-      "review": "c05"
-    },
-    {
-      "id": "q11",
-      "objective": "o3",
-      "tier": 1,
-      "kind": "single",
-      "prompt": {
-        "en": "Which direction is the most precise?",
-        "es": "¿Qué instrucción es la más precisa?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "“Put a circle over there.”",
-            "es": "«Pon un círculo por allá»."
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "“Draw a small circle above the square.”",
-            "es": "«Dibuja un círculo pequeño arriba del cuadrado»."
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "“Add the round shape somewhere near the middle.”",
-            "es": "«Agrega la figura redonda en algún lugar cerca del centro»."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "“Do the same thing you did on the last one.”",
-            "es": "«Haz lo mismo que hiciste en la anterior»."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "A precise direction names the shape, its size and its position relative to a shared reference point.",
-        "es": "Una instrucción precisa nombra la figura, su tamaño y su posición respecto a un punto de referencia compartido."
-      },
-      "review": "c04"
-    },
-    {
-      "id": "q12",
-      "objective": "o3",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "Why is “Put a circle over there” hard to follow?",
-        "es": "¿Por qué es difícil seguir «Pon un círculo por allá»?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "It uses too many position words for one shape.",
-            "es": "Usa demasiadas palabras de posición para una sola figura."
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "The listener has no clear reference point.",
-            "es": "Quien escucha no tiene un punto de referencia claro."
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "It names a shape the listener may not know.",
-            "es": "Nombra una figura que quien escucha quizá no conozca."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "It sounds too formal for a partner activity.",
-            "es": "Suena demasiado formal para una actividad en pareja."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "“Over there” depends on the speaker's view. A shared reference point, like “above the square,” fixes this.",
-        "es": "«Por allá» depende de lo que ve quien habla. Un punto de referencia compartido, como «arriba del cuadrado», lo resuelve."
-      },
-      "review": "c04"
-    },
-    {
-      "id": "q13",
-      "objective": "o3",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "Complete the direction so a partner could draw it without seeing your paper: “Draw a triangle ___.”",
-        "es": "Completa la instrucción para que un compañero pueda dibujarla sin ver tu hoja: «Dibuja un triángulo ___»."
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "“…to the left of the square, the same height as the square.”",
-            "es": "«…a la izquierda del cuadrado, a la misma altura»."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "“…wherever it looks best to you on the page.”",
-            "es": "«…donde te parezca que se ve mejor en la hoja»."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "“…like mine.”",
-            "es": "«…como el mío»."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "“…somewhere near the other shape you drew.”",
-            "es": "«…en algún lugar cerca de la otra figura que dibujaste»."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Position words plus a shared reference point (the square) make the direction usable.",
-        "es": "Las palabras de posición junto con un punto de referencia compartido (el cuadrado) hacen que la instrucción sirva."
-      },
-      "review": "c06"
-    },
-    {
-      "id": "q14",
-      "objective": "o3",
-      "tier": 3,
-      "kind": "multi",
-      "prompt": {
-        "en": "A partner says, “Put the line next to the square.” Select ALL the details that would make this direction more precise.",
-        "es": "Un compañero dice: «Pon la línea junto al cuadrado». Selecciona TODOS los detalles que harían más precisa esta instrucción."
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Which side of the square",
-            "es": "De qué lado del cuadrado"
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Whether the line is short or long",
-            "es": "Si la línea es corta o larga"
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Whether it is vertical or horizontal",
-            "es": "Si es vertical u horizontal"
-          },
-          "correct": true
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "The partner's favorite color",
-            "es": "El color favorito del compañero"
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Side, length and direction all reduce ambiguity. A favorite color doesn't tell the listener where or how to draw.",
-        "es": "El lado, la longitud y la orientación reducen la ambigüedad. El color favorito no indica dónde ni cómo dibujar."
-      },
-      "review": "c04"
-    },
-    {
-      "id": "q15",
-      "objective": "o3",
-      "tier": 3,
-      "kind": "single",
-      "prompt": {
-        "en": "A speaker says “to the right,” but the listener sits facing the speaker. Why might the drawing still come out wrong?",
-        "es": "Quien habla dice «a la derecha», pero quien escucha está sentado de frente. ¿Por qué podría salir mal el dibujo?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "“Right” may be understood from two different viewpoints.",
-            "es": "«Derecha» puede entenderse desde dos puntos de vista diferentes."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "The listener stopped paying attention halfway through.",
-            "es": "Quien escucha dejó de prestar atención a la mitad."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "“Right” is not a position word.",
-            "es": "«Derecha» no es una palabra de posición."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "The speaker spoke too quietly for the listener to hear.",
-            "es": "El orador habló demasiado bajo para que lo oyeran."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Facing each other reverses left and right. A shared reference on the paper (“toward the edge with the star”) prevents this kind of semantic noise.",
-        "es": "Estar frente a frente invierte la izquierda y la derecha. Una referencia compartida en la hoja («hacia el borde donde está la estrella») evita este tipo de ruido semántico."
-      },
-      "review": "c04"
-    },
-    {
-      "id": "q16",
-      "objective": "o4",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "Two drawings don't match. What does the mismatch show?",
-        "es": "Dos dibujos no coinciden. ¿Qué muestra esa diferencia?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "That the listener wasn't careful enough while drawing",
-            "es": "Que quien escuchaba no tuvo suficiente cuidado al dibujar"
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "That there was a difference in interpretation",
-            "es": "Que hubo una diferencia de interpretación"
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Exactly which word in the directions caused the problem",
-            "es": "Exactamente qué palabra de las instrucciones causó el problema"
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "That the directions had physical noise",
-            "es": "Que las instrucciones tuvieron ruido físico"
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "A mismatch is evidence of an effect, a difference in interpretation, but it doesn't prove why it happened.",
-        "es": "La diferencia es evidencia de un efecto, una diferencia de interpretación, pero no demuestra por qué ocurrió."
-      },
-      "review": "c07",
-      "path": "col"
-    },
-    {
-      "id": "q17",
-      "objective": "o4",
-      "tier": 3,
-      "kind": "single",
-      "prompt": {
-        "en": "A group concludes, “Our drawings differ because Sam didn't listen.” Which response best applies the lesson's reasoning?",
-        "es": "Un grupo concluye: «Nuestros dibujos son distintos porque Sam no escuchó». ¿Qué respuesta aplica mejor el razonamiento de la lección?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Agree, since the drawings differ.",
-            "es": "Estar de acuerdo, porque los dibujos son distintos."
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Compare the instructions, questions and drawings first.",
-            "es": "Comparar primero las instrucciones, las preguntas y los dibujos."
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Repeat the activity until the drawings match.",
-            "es": "Repetir la actividad hasta que los dibujos coincidan."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Point to the vaguest direction as the cause without checking.",
-            "es": "Señalar la instrucción más vaga como la causa, sin comprobarlo."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "The lesson warns against assuming carelessness. Evidence from the instructions and questions points to likely sources, and several may fit.",
-        "es": "La lección advierte que no hay que suponer descuido. La evidencia de las instrucciones y las preguntas señala las causas probables, y puede haber varias."
-      },
-      "review": "c07",
-      "path": "col"
-    },
-    {
-      "id": "q18",
-      "objective": "o4",
-      "tier": 3,
-      "kind": "single",
-      "prompt": {
-        "en": "Which statement is a hypothesis about a source of noise rather than evidence of an effect?",
-        "es": "¿Qué afirmación es una hipótesis sobre una causa del ruido y no una evidencia de un efecto?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "“The triangle in drawing B is upside down.”",
-            "es": "«El triángulo del dibujo B está al revés»."
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "“Maybe “point up” meant different things to us.”",
-            "es": "«Tal vez “con la punta hacia arriba” significó algo distinto para cada uno»."
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "“Drawing B has four shapes; drawing A has five.”",
-            "es": "«El dibujo B tiene cuatro figuras; el dibujo A tiene cinco»."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "“The circles are in different places.”",
-            "es": "«Los círculos están en lugares distintos»."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Observations about the drawings are evidence of effects. A possible cause, like a word read two ways, is a hypothesis to test.",
-        "es": "Las observaciones sobre los dibujos son evidencia de efectos. Una posible causa, como una palabra entendida de dos maneras, es una hipótesis que hay que comprobar."
-      },
-      "review": "c07",
-      "path": "col"
+     "id": "d",
+     "text": {
+      "en": "Asking a clarifying question",
+      "es": "Hacer una pregunta de aclaración"
+     },
+     "correct": false
     }
-  ]
+   ],
+   "explain": {
+    "en": "Physical noise is external interference, such as competing sounds.",
+    "es": "El ruido físico es una interferencia externa, como los sonidos que compiten."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q03",
+   "objective": "o1",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "You keep thinking about an argument from lunch and miss your partner's directions. Which barrier is affecting you?",
+    "es": "Sigues pensando en una discusión del almuerzo y te pierdes las instrucciones de tu compañero. ¿Qué barrera te está afectando?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Physical noise",
+      "es": "Ruido físico"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Semantic noise",
+      "es": "Ruido semántico"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "An internal distraction",
+      "es": "Una distracción interna"
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "A vague direction",
+      "es": "Una instrucción vaga"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Internal distractions, such as worry, can interfere with communication even in a quiet room.",
+    "es": "Las distracciones internas, como la preocupación, pueden interferir en la comunicación incluso en un salón silencioso."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q04",
+   "objective": "o1",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "During partner directions, a student watches an unrelated video on a school computer with the sound off. Why is this still a barrier?",
+    "es": "Durante las instrucciones en pareja, un estudiante mira un video que no tiene que ver con la tarea en la computadora de la escuela, sin sonido. ¿Por qué sigue siendo una barrera?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "It divides attention away from the message.",
+      "es": "Divide la atención y la aleja del mensaje."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "It only matters if the sound is on.",
+      "es": "Solo importa si tiene sonido."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Videos are semantic noise.",
+      "es": "Los videos son ruido semántico."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "It isn't a barrier if the partner doesn't notice.",
+      "es": "No es una barrera si el compañero no lo nota."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The lesson explains that unrelated media divides attention; technology should support the current learning task, not compete with it.",
+    "es": "La lección explica que los contenidos ajenos a la tarea dividen la atención; la tecnología debe apoyar la tarea de aprendizaje, no competir con ella."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q05",
+   "objective": "o1",
+   "tier": 3,
+   "kind": "multi",
+   "prompt": {
+    "en": "Select ALL the situations that involve noise in the communication process.",
+    "es": "Selecciona TODAS las situaciones que implican ruido en el proceso de comunicación."
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "A fire drill bell rings during directions.",
+      "es": "Suena el timbre de un simulacro durante las instrucciones."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "A listener hears an unfamiliar term and isn't sure what it means.",
+      "es": "Quien escucha oye un término desconocido y no sabe qué significa."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "A speaker is anxious and loses track of the point.",
+      "es": "El orador está nervioso y pierde el hilo."
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "A listener repeats the direction back to check it.",
+      "es": "Quien escucha repite la instrucción para comprobarla."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Sound, word meaning and worry can all interfere. Repeating a direction back is feedback that reduces misunderstanding.",
+    "es": "El sonido, el significado de las palabras y la preocupación pueden interferir. Repetir una instrucción es retroalimentación que reduce los malentendidos."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q06",
+   "objective": "o2",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "What is a clarification?",
+    "es": "¿Qué es una aclaración?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "A request or explanation that makes a message clearer",
+      "es": "Una pregunta o explicación que hace más claro un mensaje"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "A sound that interrupts a speaker",
+      "es": "Un sonido que interrumpe al orador"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "A guess the listener makes about what the speaker meant",
+      "es": "Una suposición de quien escucha sobre lo que quiso decir el orador"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "A short summary written down after the speech is over",
+      "es": "Un resumen breve que se escribe cuando termina el discurso"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Clarification is a request or explanation that makes a message clearer.",
+    "es": "Una aclaración es una pregunta o explicación que hace más claro un mensaje."
+   },
+   "review": "c02"
+  },
+  {
+   "id": "q07",
+   "objective": "o2",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "Your partner says, “Put the star by the box.” Which response is the most useful feedback?",
+    "es": "Tu compañero dice: «Pon la estrella junto a la caja». ¿Cuál es la retroalimentación más útil?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "“Okay.”",
+      "es": "«Está bien»."
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "“Which side of the box: left or right?”",
+      "es": "«¿De qué lado de la caja: a la izquierda o a la derecha?»"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "“I'll just guess and fix it later.”",
+      "es": "«Voy a adivinar y luego lo arreglo»."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "“Could you repeat that a little louder?”",
+      "es": "«¿Podrías repetirlo un poco más fuerte?»"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A good clarifying question names the missing information, here the side. Volume wasn't the problem.",
+    "es": "Una buena pregunta de aclaración nombra la información que falta, en este caso el lado. El volumen no era el problema."
+   },
+   "review": "c05"
+  },
+  {
+   "id": "q08",
+   "objective": "o2",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "Why does a clarifying question help both partners in the back-to-back drawing activity?",
+    "es": "¿Por qué una pregunta de aclaración ayuda a ambos compañeros en la actividad de dibujar espalda con espalda?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "It identifies what is missing so the sender can improve the message.",
+      "es": "Identifica lo que falta para que el emisor pueda mejorar el mensaje."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "It lets the listener take over and lead the rest of the activity.",
+      "es": "Permite que quien escucha tome el control y dirija el resto de la actividad."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "It proves the sender made a mistake.",
+      "es": "Demuestra que el emisor se equivocó."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "It ends the exchange more quickly so the drawing gets done.",
+      "es": "Termina el intercambio más rápido para que el dibujo quede listo."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Clarifying questions help both partners find what's missing and revise the message together.",
+    "es": "Las preguntas de aclaración ayudan a ambos compañeros a encontrar lo que falta y a revisar juntos el mensaje."
+   },
+   "review": "c01"
+  },
+  {
+   "id": "q09",
+   "objective": "o2",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "After the drawing activity, your drawings don't match. What should you do first?",
+    "es": "Después de la actividad de dibujo, sus dibujos no coinciden. ¿Qué deben hacer primero?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Decide whose drawing is wrong.",
+      "es": "Decidir de quién es el dibujo equivocado."
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Compare the directions and questions to find where meaning changed.",
+      "es": "Comparar las instrucciones y las preguntas para ver dónde cambió el significado."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Start the drawing over right away without talking about what happened.",
+      "es": "Empezar el dibujo de nuevo enseguida, sin hablar de lo que pasó."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Ask the teacher to choose a winner.",
+      "es": "Pedirle al profesor que elija un ganador."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Repair means comparing understanding and revising the message, not assigning blame.",
+    "es": "Corregir significa comparar la comprensión y revisar el mensaje, no buscar culpables."
+   },
+   "review": "c08"
+  },
+  {
+   "id": "q10",
+   "objective": "o2",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "A partner keeps answering “Uh-huh” to every direction, and the drawing comes out wrong. What would have helped most?",
+    "es": "Un compañero responde «Ajá» a cada instrucción y el dibujo sale mal. ¿Qué habría ayudado más?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Speaking faster so the partner had less to remember at once",
+      "es": "Hablar más rápido para que el compañero tuviera menos que recordar"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Asking the partner to describe what they drew so far",
+      "es": "Pedirle al compañero que describa lo que lleva dibujado"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Giving fewer directions overall",
+      "es": "Dar menos instrucciones en total"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Trusting that each “uh-huh” meant the partner understood",
+      "es": "Confiar en que cada «ajá» significaba que el compañero entendía"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "“Uh-huh” isn't evidence of shared meaning. Asking the partner to describe their drawing checks understanding.",
+    "es": "«Ajá» no es evidencia de un significado compartido. Pedirle al compañero que describa su dibujo comprueba la comprensión."
+   },
+   "review": "c05"
+  },
+  {
+   "id": "q11",
+   "objective": "o3",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "Which direction is the most precise?",
+    "es": "¿Qué instrucción es la más precisa?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "“Put a circle over there.”",
+      "es": "«Pon un círculo por allá»."
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "“Draw a small circle above the square.”",
+      "es": "«Dibuja un círculo pequeño arriba del cuadrado»."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "“Add the round shape somewhere near the middle.”",
+      "es": "«Agrega la figura redonda en algún lugar cerca del centro»."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "“Do the same thing you did on the last one.”",
+      "es": "«Haz lo mismo que hiciste en la anterior»."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A precise direction names the shape, its size and its position relative to a shared reference point.",
+    "es": "Una instrucción precisa nombra la figura, su tamaño y su posición respecto a un punto de referencia compartido."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q12",
+   "objective": "o3",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "Why is “Put a circle over there” hard to follow?",
+    "es": "¿Por qué es difícil seguir «Pon un círculo por allá»?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "It uses too many position words for one shape.",
+      "es": "Usa demasiadas palabras de posición para una sola figura."
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "The listener has no clear reference point.",
+      "es": "Quien escucha no tiene un punto de referencia claro."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "It names a shape the listener may not know.",
+      "es": "Nombra una figura que quien escucha quizá no conozca."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "It sounds too formal for a partner activity.",
+      "es": "Suena demasiado formal para una actividad en pareja."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "“Over there” depends on the speaker's view. A shared reference point, like “above the square,” fixes this.",
+    "es": "«Por allá» depende de lo que ve quien habla. Un punto de referencia compartido, como «arriba del cuadrado», lo resuelve."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q13",
+   "objective": "o3",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "Complete the direction so a partner could draw it without seeing your paper: “Draw a triangle ___.”",
+    "es": "Completa la instrucción para que un compañero pueda dibujarla sin ver tu hoja: «Dibuja un triángulo ___»."
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "“…to the left of the square, the same height as the square.”",
+      "es": "«…a la izquierda del cuadrado, a la misma altura»."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "“…wherever it looks best to you on the page.”",
+      "es": "«…donde te parezca que se ve mejor en la hoja»."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "“…like mine.”",
+      "es": "«…como el mío»."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "“…somewhere near the other shape you drew.”",
+      "es": "«…en algún lugar cerca de la otra figura que dibujaste»."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Position words plus a shared reference point (the square) make the direction usable.",
+    "es": "Las palabras de posición junto con un punto de referencia compartido (el cuadrado) hacen que la instrucción sirva."
+   },
+   "review": "c06"
+  },
+  {
+   "id": "q14",
+   "objective": "o3",
+   "tier": 3,
+   "kind": "multi",
+   "prompt": {
+    "en": "A partner says, “Put the line next to the square.” Select ALL the details that would make this direction more precise.",
+    "es": "Un compañero dice: «Pon la línea junto al cuadrado». Selecciona TODOS los detalles que harían más precisa esta instrucción."
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Which side of the square",
+      "es": "De qué lado del cuadrado"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Whether the line is short or long",
+      "es": "Si la línea es corta o larga"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Whether it is vertical or horizontal",
+      "es": "Si es vertical u horizontal"
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The partner's favorite color",
+      "es": "El color favorito del compañero"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Side, length and direction all reduce ambiguity. A favorite color doesn't tell the listener where or how to draw.",
+    "es": "El lado, la longitud y la orientación reducen la ambigüedad. El color favorito no indica dónde ni cómo dibujar."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q15",
+   "objective": "o3",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "A speaker says “to the right,” but the listener sits facing the speaker. Why might the drawing still come out wrong?",
+    "es": "Quien habla dice «a la derecha», pero quien escucha está sentado de frente. ¿Por qué podría salir mal el dibujo?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "“Right” may be understood from two different viewpoints.",
+      "es": "«Derecha» puede entenderse desde dos puntos de vista diferentes."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "The listener stopped paying attention halfway through.",
+      "es": "Quien escucha dejó de prestar atención a la mitad."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "“Right” is not a position word.",
+      "es": "«Derecha» no es una palabra de posición."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The speaker spoke too quietly for the listener to hear.",
+      "es": "El orador habló demasiado bajo para que lo oyeran."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Facing each other reverses left and right. A shared reference on the paper (“toward the edge with the star”) prevents this kind of semantic noise.",
+    "es": "Estar frente a frente invierte la izquierda y la derecha. Una referencia compartida en la hoja («hacia el borde donde está la estrella») evita este tipo de ruido semántico."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q16",
+   "objective": "o4",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "Two drawings don't match. What does the mismatch show?",
+    "es": "Dos dibujos no coinciden. ¿Qué muestra esa diferencia?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "That the listener wasn't careful enough while drawing",
+      "es": "Que quien escuchaba no tuvo suficiente cuidado al dibujar"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "That there was a difference in interpretation",
+      "es": "Que hubo una diferencia de interpretación"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Exactly which word in the directions caused the problem",
+      "es": "Exactamente qué palabra de las instrucciones causó el problema"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "That the directions had physical noise",
+      "es": "Que las instrucciones tuvieron ruido físico"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A mismatch is evidence of an effect, a difference in interpretation, but it doesn't prove why it happened.",
+    "es": "La diferencia es evidencia de un efecto, una diferencia de interpretación, pero no demuestra por qué ocurrió."
+   },
+   "review": "c07",
+   "path": "col"
+  },
+  {
+   "id": "q17",
+   "objective": "o4",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "A group concludes, “Our drawings differ because Sam didn't listen.” Which response best applies the lesson's reasoning?",
+    "es": "Un grupo concluye: «Nuestros dibujos son distintos porque Sam no escuchó». ¿Qué respuesta aplica mejor el razonamiento de la lección?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Agree, since the drawings differ.",
+      "es": "Estar de acuerdo, porque los dibujos son distintos."
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Compare the instructions, questions and drawings first.",
+      "es": "Comparar primero las instrucciones, las preguntas y los dibujos."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Repeat the activity until the drawings match.",
+      "es": "Repetir la actividad hasta que los dibujos coincidan."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Point to the vaguest direction as the cause without checking.",
+      "es": "Señalar la instrucción más vaga como la causa, sin comprobarlo."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The lesson warns against assuming carelessness. Evidence from the instructions and questions points to likely sources, and several may fit.",
+    "es": "La lección advierte que no hay que suponer descuido. La evidencia de las instrucciones y las preguntas señala las causas probables, y puede haber varias."
+   },
+   "review": "c07",
+   "path": "col"
+  },
+  {
+   "id": "q18",
+   "objective": "o4",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "Which statement is a hypothesis about a source of noise rather than evidence of an effect?",
+    "es": "¿Qué afirmación es una hipótesis sobre una causa del ruido y no una evidencia de un efecto?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "“The triangle in drawing B is upside down.”",
+      "es": "«El triángulo del dibujo B está al revés»."
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "“Maybe “point up” meant different things to us.”",
+      "es": "«Tal vez “con la punta hacia arriba” significó algo distinto para cada uno»."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "“Drawing B has four shapes; drawing A has five.”",
+      "es": "«El dibujo B tiene cuatro figuras; el dibujo A tiene cinco»."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "“The circles are in different places.”",
+      "es": "«Los círculos están en lugares distintos»."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Observations about the drawings are evidence of effects. A possible cause, like a word read two ways, is a hypothesis to test.",
+    "es": "Las observaciones sobre los dibujos son evidencia de efectos. Una posible causa, como una palabra entendida de dos maneras, es una hipótesis que hay que comprobar."
+   },
+   "review": "c07",
+   "path": "col"
+  }
+ ],
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
 }

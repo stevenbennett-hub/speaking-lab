@@ -1,982 +1,987 @@
 {
-  "schema": 1,
-  "lesson": "u1-transactional-communication",
-  "version": "0.1.0",
-  "status": "draft",
-  "review": {
-    "en": "draft",
-    "es": "draft"
+ "schema": 1,
+ "lesson": "u1-transactional-communication",
+ "version": "0.1.0",
+ "status": "approved",
+ "review": {
+  "en": "approved",
+  "es": "approved"
+ },
+ "authors": [
+  "Claude (draft for Mr. Bennett's review, G1; independent review by ChatGPT planned)"
+ ],
+ "updated": "2026-11-27",
+ "note": "Practice questions only (SkillScore). Drawn from this lesson's own cards; each question names the card to revisit. Not graded; never a formal assessment. Human Spanish review required.",
+ "objectives": [
+  {
+   "id": "o1",
+   "essential": true,
+   "from": "learn",
+   "en": "Explain how both people send and receive messages at the same time.",
+   "es": "Explicar cómo ambas personas envían y reciben mensajes al mismo tiempo."
   },
-  "authors": [
-    "Claude (draft for Mr. Bennett's review, G1; independent review by ChatGPT planned)"
-  ],
-  "updated": "2026-11-27",
-  "note": "Practice questions only (SkillScore). Drawn from this lesson's own cards; each question names the card to revisit. Not graded; never a formal assessment. Human Spanish review required.",
-  "objectives": [
+  {
+   "id": "o2",
+   "essential": true,
+   "from": "lang",
+   "en": "Use the terms sender, receiver, message, channel, noise, feedback and context correctly.",
+   "es": "Usar correctamente los términos emisor, receptor, mensaje, canal, ruido, retroalimentación y contexto."
+  },
+  {
+   "id": "o3",
+   "essential": true,
+   "from": "learn",
+   "en": "Label the parts of a real communication exchange.",
+   "es": "Identificar las partes de un intercambio comunicativo real."
+  },
+  {
+   "id": "o4",
+   "essential": true,
+   "path": "col",
+   "from": "col",
+   "en": "Distinguish a transactional model from a one-way model and explain the role of context.",
+   "es": "Distinguir un modelo transaccional de uno unidireccional y explicar el papel del contexto."
+  }
+ ],
+ "questions": [
+  {
+   "id": "q01",
+   "objective": "o2",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "In the communication process, what is the channel?",
+    "es": "En el proceso de comunicación, ¿qué es el canal?"
+   },
+   "options": [
     {
-      "id": "o1",
-      "essential": true,
-      "from": "learn",
-      "en": "Explain how both people send and receive messages at the same time.",
-      "es": "Explicar cómo ambas personas envían y reciben mensajes al mismo tiempo."
+     "id": "a",
+     "text": {
+      "en": "The means by which a message travels",
+      "es": "El medio por el que se transmite un mensaje"
+     },
+     "correct": true
     },
     {
-      "id": "o2",
-      "essential": true,
-      "from": "lang",
-      "en": "Use the terms sender, receiver, message, channel, noise, feedback and context correctly.",
-      "es": "Usar correctamente los términos emisor, receptor, mensaje, canal, ruido, retroalimentación y contexto."
+     "id": "b",
+     "text": {
+      "en": "The person who interprets the message",
+      "es": "La persona que interpreta el mensaje"
+     },
+     "correct": false
     },
     {
-      "id": "o3",
-      "essential": true,
-      "from": "learn",
-      "en": "Label the parts of a real communication exchange.",
-      "es": "Identificar las partes de un intercambio comunicativo real."
+     "id": "c",
+     "text": {
+      "en": "Anything that interferes with meaning",
+      "es": "Todo lo que interfiere con el significado"
+     },
+     "correct": false
     },
     {
-      "id": "o4",
-      "essential": true,
-      "path": "col",
-      "from": "col",
-      "en": "Distinguish a transactional model from a one-way model and explain the role of context.",
-      "es": "Distinguir un modelo transaccional de uno unidireccional y explicar el papel del contexto."
+     "id": "d",
+     "text": {
+      "en": "The response a listener gives",
+      "es": "La respuesta que da quien escucha"
+     },
+     "correct": false
     }
-  ],
-  "questions": [
+   ],
+   "explain": {
+    "en": "The channel is how a message travels, such as sound, writing or a video call. The other choices describe the receiver, noise and feedback.",
+    "es": "El canal es cómo se transmite un mensaje, por ejemplo el sonido, la escritura o una videollamada. Las otras opciones describen al receptor, el ruido y la retroalimentación."
+   },
+   "review": "c02"
+  },
+  {
+   "id": "q02",
+   "objective": "o2",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "Which term means the circumstances surrounding communication, such as the place, time and relationship?",
+    "es": "¿Qué término significa las circunstancias que rodean la comunicación, como el lugar, el momento y la relación?"
+   },
+   "options": [
     {
-      "id": "q01",
-      "objective": "o2",
-      "tier": 1,
-      "kind": "single",
-      "prompt": {
-        "en": "In the communication process, what is the channel?",
-        "es": "En el proceso de comunicación, ¿qué es el canal?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "The means by which a message travels",
-            "es": "El medio por el que se transmite un mensaje"
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "The person who interprets the message",
-            "es": "La persona que interpreta el mensaje"
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Anything that interferes with meaning",
-            "es": "Todo lo que interfiere con el significado"
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "The response a listener gives",
-            "es": "La respuesta que da quien escucha"
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "The channel is how a message travels, such as sound, writing or a video call. The other choices describe the receiver, noise and feedback.",
-        "es": "El canal es cómo se transmite un mensaje, por ejemplo el sonido, la escritura o una videollamada. Las otras opciones describen al receptor, el ruido y la retroalimentación."
-      },
-      "review": "c02"
+     "id": "a",
+     "text": {
+      "en": "Feedback",
+      "es": "Retroalimentación"
+     },
+     "correct": false
     },
     {
-      "id": "q02",
-      "objective": "o2",
-      "tier": 1,
-      "kind": "single",
-      "prompt": {
-        "en": "Which term means the circumstances surrounding communication, such as the place, time and relationship?",
-        "es": "¿Qué término significa las circunstancias que rodean la comunicación, como el lugar, el momento y la relación?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Feedback",
-            "es": "Retroalimentación"
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Context",
-            "es": "Contexto"
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Channel",
-            "es": "Canal"
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Message",
-            "es": "Mensaje"
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Context is the setting and situation that shape how a message is understood.",
-        "es": "El contexto es la situación y el entorno que influyen en cómo se entiende un mensaje."
-      },
-      "review": "c03"
+     "id": "b",
+     "text": {
+      "en": "Context",
+      "es": "Contexto"
+     },
+     "correct": true
     },
     {
-      "id": "q03",
-      "objective": "o2",
-      "tier": 1,
-      "kind": "single",
-      "prompt": {
-        "en": "A listener's puzzled look tells the speaker the explanation isn't clear. What is the puzzled look?",
-        "es": "La cara de confusión de quien escucha le indica al orador que la explicación no está clara. ¿Qué es esa cara de confusión?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Noise",
-            "es": "Ruido"
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Context",
-            "es": "Contexto"
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Feedback",
-            "es": "Retroalimentación"
-          },
-          "correct": true
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "A channel",
-            "es": "Un canal"
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "A response that gives information about how a message is received is feedback, and it can be nonverbal.",
-        "es": "Una respuesta que informa cómo se recibe un mensaje es retroalimentación, y puede ser no verbal."
-      },
-      "review": "c03"
+     "id": "c",
+     "text": {
+      "en": "Channel",
+      "es": "Canal"
+     },
+     "correct": false
     },
     {
-      "id": "q04",
-      "objective": "o2",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "A lawnmower outside makes it hard to hear a partner's directions. Which part of the model does the lawnmower represent?",
-        "es": "Una cortadora de césped afuera dificulta oír las instrucciones de un compañero. ¿Qué parte del modelo representa la cortadora?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Noise",
-            "es": "Ruido"
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Feedback",
-            "es": "Retroalimentación"
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "The receiver",
-            "es": "El receptor"
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "The message",
-            "es": "El mensaje"
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Noise is anything that interferes with communication, including competing sounds.",
-        "es": "El ruido es todo lo que interfiere en la comunicación, incluidos los sonidos que compiten."
-      },
-      "review": "c03"
-    },
-    {
-      "id": "q05",
-      "objective": "o2",
-      "tier": 2,
-      "kind": "multi",
-      "prompt": {
-        "en": "Select ALL the terms that name people or roles in the communication process.",
-        "es": "Selecciona TODOS los términos que nombran personas o funciones en el proceso de comunicación."
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Sender",
-            "es": "Emisor"
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Receiver",
-            "es": "Receptor"
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Channel",
-            "es": "Canal"
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Context",
-            "es": "Contexto"
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Sender and receiver are roles people play; in a transactional exchange each person plays both. Channel and context are not people.",
-        "es": "Emisor y receptor son funciones que cumplen las personas; en un intercambio transaccional cada persona cumple ambas. El canal y el contexto no son personas."
-      },
-      "review": "c02"
-    },
-    {
-      "id": "q06",
-      "objective": "o1",
-      "tier": 1,
-      "kind": "single",
-      "prompt": {
-        "en": "In transactional communication, who sends messages?",
-        "es": "En la comunicación transaccional, ¿quién envía mensajes?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Only the person speaking",
-            "es": "Solo la persona que habla"
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Both people, even while listening",
-            "es": "Ambas personas, incluso mientras escuchan"
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Only the person with more authority",
-            "es": "Solo la persona con más autoridad"
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "No one until the speaker finishes",
-            "es": "Nadie hasta que el orador termine"
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Both people send and receive at the same time: a listener's nod or question is a message too.",
-        "es": "Ambas personas envían y reciben al mismo tiempo: el gesto o la pregunta de quien escucha también es un mensaje."
-      },
-      "review": "c04"
-    },
-    {
-      "id": "q07",
-      "objective": "o1",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "While you explain directions, your partner nods slowly and then frowns. What is the best way to describe what is happening?",
-        "es": "Mientras explicas unas instrucciones, tu compañero asiente despacio y luego frunce el ceño. ¿Cuál es la mejor forma de describir lo que pasa?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Your partner is sending feedback while receiving your message.",
-            "es": "Tu compañero envía retroalimentación mientras recibe tu mensaje."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Your partner is not communicating at all until they actually speak.",
-            "es": "Tu compañero no comunica nada hasta que de verdad habla."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "You are the only sender in the exchange.",
-            "es": "Eres el único emisor del intercambio."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "The frown proves your partner disagrees with what you are saying.",
-            "es": "El ceño fruncido demuestra que tu compañero no está de acuerdo contigo."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Nonverbal signals are feedback sent during the exchange. A frown is a clue to check, not proof of what someone thinks.",
-        "es": "Las señales no verbales son retroalimentación enviada durante el intercambio. Un ceño fruncido es una pista que conviene verificar, no una prueba de lo que alguien piensa."
-      },
-      "review": "c04"
-    },
-    {
-      "id": "q08",
-      "objective": "o1",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "A classmate nods while you talk. What can you reasonably conclude?",
-        "es": "Un compañero asiente mientras hablas. ¿Qué puedes concluir razonablemente?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "They definitely understood everything you just said.",
-            "es": "Definitivamente entendió todo lo que acabas de decir."
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "It's a clue, not proof; check it.",
-            "es": "Es una pista, no una prueba; compruébala."
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "They are no longer a receiver.",
-            "es": "Ya no es un receptor."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Nodding is noise that blocks the message from arriving.",
-            "es": "Asentir es ruido que impide que llegue el mensaje."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "The lesson says feedback provides clues, not proof, of understanding. A quick question can confirm it.",
-        "es": "La lección dice que la retroalimentación ofrece pistas, no pruebas, de comprensión. Una pregunta breve puede confirmarlo."
-      },
-      "review": "c04"
-    },
-    {
-      "id": "q09",
-      "objective": "o1",
-      "tier": 3,
-      "kind": "single",
-      "prompt": {
-        "en": "Which statement shows a one-way misunderstanding of a classroom conversation?",
-        "es": "¿Qué afirmación muestra una idea unidireccional equivocada de una conversación en clase?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "“The listener's questions help the speaker shape the message.”",
-            "es": "«Las preguntas de quien escucha ayudan a dar forma al mensaje»."
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "“The listener only receives; they never send anything.”",
-            "es": "«Quien escucha solo recibe; nunca envía nada»."
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "“Both people keep adjusting to each other as the exchange continues.”",
-            "es": "«Ambas personas se siguen ajustando mientras continúa el intercambio»."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "“Gestures can be part of the message.”",
-            "es": "«Los gestos pueden ser parte del mensaje»."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "The lesson calls this an incomplete model: listeners send verbal and nonverbal signals even while listening.",
-        "es": "La lección lo llama un modelo incompleto: quien escucha envía señales verbales y no verbales incluso mientras escucha."
-      },
-      "review": "c05"
-    },
-    {
-      "id": "q10",
-      "objective": "o1",
-      "tier": 3,
-      "kind": "single",
-      "prompt": {
-        "en": "During a group project call, one student keeps talking while the others type in the chat that they're confused. The speaker never looks at the chat. Which part of the process is breaking down?",
-        "es": "Durante una llamada de un proyecto en grupo, un estudiante sigue hablando mientras los demás escriben en el chat que están confundidos. El orador nunca mira el chat. ¿Qué parte del proceso está fallando?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "The speaker isn't receiving the feedback being sent.",
-            "es": "El orador no está recibiendo la retroalimentación que le envían."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "The others have no channel they could use to respond at all.",
-            "es": "Los demás no tienen ningún canal para responder."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "There is no context for the call, so feedback can't happen.",
-            "es": "No hay contexto para la llamada, así que no puede haber retroalimentación."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "The chat messages are not feedback.",
-            "es": "Los mensajes del chat no son retroalimentación."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "The listeners are sending feedback through the chat channel, but the speaker isn't receiving it, so the speaker can't adjust.",
-        "es": "Quienes escuchan envían retroalimentación por el canal del chat, pero el orador no la recibe y por eso no puede adaptarse."
-      },
-      "review": "c04"
-    },
-    {
-      "id": "q11",
-      "objective": "o3",
-      "tier": 1,
-      "kind": "single",
-      "prompt": {
-        "en": "You say, “Open the outline.” Your classmate asks, “The speaking outline?” In this moment, what is your classmate?",
-        "es": "Dices: «Abre el esquema». Tu compañero pregunta: «¿El esquema para hablar?». En este momento, ¿qué es tu compañero?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Only a receiver of the message",
-            "es": "Solo receptor del mensaje"
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Both a receiver and a sender",
-            "es": "Receptor y emisor a la vez"
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "The channel",
-            "es": "El canal"
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "A source of noise in the exchange",
-            "es": "Una fuente de ruido en el intercambio"
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Your classmate received your words and sent feedback, which is also a new message.",
-        "es": "Tu compañero recibió tus palabras y envió retroalimentación, que también es un mensaje nuevo."
-      },
-      "review": "c05"
-    },
-    {
-      "id": "q12",
-      "objective": "o3",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "In the outline example, your spoken words travel through sound. What is sound in this exchange?",
-        "es": "En el ejemplo del esquema, tus palabras viajan por el sonido. ¿Qué es el sonido en este intercambio?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "The feedback",
-            "es": "La retroalimentación"
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "The context",
-            "es": "El contexto"
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "The receiver",
-            "es": "El receptor"
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "The channel",
-            "es": "El canal"
-          },
-          "correct": true
-        }
-      ],
-      "explain": {
-        "en": "Sound is the means by which the spoken message travels, so it is the channel.",
-        "es": "El sonido es el medio por el que viaja el mensaje oral, así que es el canal."
-      },
-      "review": "c05"
-    },
-    {
-      "id": "q13",
-      "objective": "o3",
-      "tier": 2,
-      "kind": "multi",
-      "prompt": {
-        "en": "A student texts a friend: “Meet at the usual spot?” The friend replies, “Library or cafeteria?” Select ALL the true statements.",
-        "es": "Un estudiante le escribe a un amigo: «¿Nos vemos en el lugar de siempre?». El amigo responde: «¿Biblioteca o cafetería?». Selecciona TODAS las afirmaciones verdaderas."
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "The text message is the channel.",
-            "es": "El mensaje de texto es el canal."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "The reply is feedback and a new message.",
-            "es": "La respuesta es retroalimentación y un mensaje nuevo."
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "“The usual spot” may mean different things to each person.",
-            "es": "«El lugar de siempre» puede significar cosas distintas para cada persona."
-          },
-          "correct": true
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "The friend is only a receiver.",
-            "es": "El amigo es solo un receptor."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "Texting is the channel, the reply is feedback and a new message, and the unclear phrase shows how meaning depends on shared context.",
-        "es": "El mensaje de texto es el canal, la respuesta es retroalimentación y un mensaje nuevo, y la frase poco clara muestra que el significado depende del contexto compartido."
-      },
-      "review": "c04"
-    },
-    {
-      "id": "q14",
-      "objective": "o3",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "A joke that works with close friends falls flat when you repeat it during a formal class presentation. Which element of the model best explains the difference?",
-        "es": "Un chiste que funciona con tus amigos no causa gracia cuando lo repites en una presentación formal en clase. ¿Qué elemento del modelo explica mejor la diferencia?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Channel",
-            "es": "Canal"
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Context",
-            "es": "Contexto"
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Sender",
-            "es": "Emisor"
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Noise",
-            "es": "Ruido"
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "The words stayed the same; the setting and relationships changed. That is context.",
-        "es": "Las palabras fueron las mismas; cambiaron la situación y las relaciones. Eso es el contexto."
-      },
-      "review": "c03"
-    },
-    {
-      "id": "q15",
-      "objective": "o3",
-      "tier": 3,
-      "kind": "single",
-      "prompt": {
-        "en": "You explain a homework change. Your partner says, “Got it,” but turns in the old assignment. What does this show about feedback?",
-        "es": "Explicas un cambio en la tarea. Tu compañero dice «Entendido», pero entrega la tarea anterior. ¿Qué muestra esto sobre la retroalimentación?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Feedback is a clue, not proof, so check understanding.",
-            "es": "La retroalimentación es una pista, no una prueba; conviene comprobar."
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Spoken feedback is always more accurate than nonverbal feedback.",
-            "es": "La retroalimentación oral siempre es más precisa que la no verbal."
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Your partner was never a receiver.",
-            "es": "Tu compañero nunca fue receptor."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "The channel was the only problem.",
-            "es": "El canal fue el único problema."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "“Got it” sounded like understanding, but it wasn't proof. Asking your partner to repeat the change would have checked meaning.",
-        "es": "«Entendido» parecía comprensión, pero no era una prueba. Pedirle a tu compañero que repitiera el cambio habría servido para comprobar el significado."
-      },
-      "review": "c04"
-    },
-    {
-      "id": "q16",
-      "objective": "o3",
-      "tier": 3,
-      "kind": "single",
-      "prompt": {
-        "en": "You explain the term “noise” to a partner, and your partner adds, “Like when I'm worried and can't focus?” What makes this a strong transactional exchange?",
-        "es": "Le explicas el término «ruido» a un compañero y él agrega: «¿Como cuando estoy preocupado y no me concentro?». ¿Qué hace que este sea un buen intercambio transaccional?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Your partner simply repeats your definition back to you word for word.",
-            "es": "Tu compañero solo repite tu definición palabra por palabra."
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Your partner's response adds an idea and checks meaning.",
-            "es": "La respuesta de tu compañero agrega una idea y comprueba el significado."
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "You avoid stopping for questions so the explanation stays on track.",
-            "es": "Evitas detenerte por preguntas para que la explicación no se desvíe."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "You switch roles before your partner answers.",
-            "es": "Cambian de papel antes de que tu compañero responda."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "The partner sends a new message that adds an example and checks shared understanding, which is what the practice card asks for.",
-        "es": "El compañero envía un mensaje nuevo que agrega un ejemplo y comprueba la comprensión compartida, que es lo que pide la tarjeta de práctica."
-      },
-      "review": "c07"
-    },
-    {
-      "id": "q17",
-      "objective": "o4",
-      "tier": 2,
-      "kind": "single",
-      "prompt": {
-        "en": "According to the lesson, what is a one-way model useful for?",
-        "es": "Según la lección, ¿para qué sirve un modelo unidireccional?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Tracing a message from a source to a destination",
-            "es": "Seguir un mensaje desde una fuente hasta un destino"
-          },
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Showing how communicators influence each other in real time",
-            "es": "Mostrar cómo los comunicadores se influyen mutuamente en tiempo real"
-          },
-          "correct": false
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Explaining why context changes meaning",
-            "es": "Explicar por qué el contexto cambia el significado"
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Measuring how much a listener understood",
-            "es": "Medir cuánto entendió quien escucha"
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "A one-way model traces a message's path. Mutual influence and context are what the transactional model emphasizes.",
-        "es": "Un modelo unidireccional sigue el recorrido de un mensaje. La influencia mutua y el contexto son lo que destaca el modelo transaccional."
-      },
-      "review": "c08",
-      "path": "col"
-    },
-    {
-      "id": "q18",
-      "objective": "o4",
-      "tier": 3,
-      "kind": "single",
-      "prompt": {
-        "en": "A formal speech has no spoken questions from the audience. A classmate argues this proves the speech is one-way communication. What is the strongest response?",
-        "es": "En un discurso formal el público no hace preguntas en voz alta. Un compañero dice que eso demuestra que el discurso es comunicación unidireccional. ¿Cuál es la mejor respuesta?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "Agree, because feedback only counts when it is spoken out loud.",
-            "es": "De acuerdo, porque la retroalimentación solo cuenta si se dice en voz alta."
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "Disagree: the audience still sends feedback the speaker can use.",
-            "es": "En desacuerdo: el público sí envía retroalimentación que el orador puede usar."
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "Agree, because a speech always has just one sender and many receivers.",
-            "es": "De acuerdo, porque un discurso siempre tiene un solo emisor y muchos receptores."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "Disagree, because speeches have no context.",
-            "es": "No estar de acuerdo, porque los discursos no tienen contexto."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "The lesson notes that even a formal speech includes audience feedback, such as attention, expressions or laughter, though the speaker may not receive a spoken response.",
-        "es": "La lección señala que incluso un discurso formal incluye retroalimentación del público, como la atención, las expresiones o la risa, aunque el orador no reciba una respuesta oral."
-      },
-      "review": "c08",
-      "path": "col"
-    },
-    {
-      "id": "q19",
-      "objective": "o4",
-      "tier": 3,
-      "kind": "single",
-      "prompt": {
-        "en": "Which situation would a transactional model explain better than a one-way model?",
-        "es": "¿Qué situación explicaría mejor un modelo transaccional que uno unidireccional?"
-      },
-      "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "A recorded announcement plays over the speakers in an empty hallway.",
-            "es": "Un anuncio grabado suena por las bocinas en un pasillo vacío."
-          },
-          "correct": false
-        },
-        {
-          "id": "b",
-          "text": {
-            "en": "A tutor rephrases an idea after noticing a student's confusion.",
-            "es": "Un tutor reformula una idea al notar la confusión de un estudiante."
-          },
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": {
-            "en": "A letter is mailed from one city to another.",
-            "es": "Una carta se envía por correo de una ciudad a otra."
-          },
-          "correct": false
-        },
-        {
-          "id": "d",
-          "text": {
-            "en": "A sign lists the library's hours.",
-            "es": "Un letrero indica el horario de la biblioteca."
-          },
-          "correct": false
-        }
-      ],
-      "explain": {
-        "en": "The tutor and student influence each other in real time, which is what the transactional model emphasizes.",
-        "es": "El tutor y el estudiante se influyen mutuamente en tiempo real, que es lo que destaca el modelo transaccional."
-      },
-      "review": "c08",
-      "path": "col"
+     "id": "d",
+     "text": {
+      "en": "Message",
+      "es": "Mensaje"
+     },
+     "correct": false
     }
-  ]
+   ],
+   "explain": {
+    "en": "Context is the setting and situation that shape how a message is understood.",
+    "es": "El contexto es la situación y el entorno que influyen en cómo se entiende un mensaje."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q03",
+   "objective": "o2",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "A listener's puzzled look tells the speaker the explanation isn't clear. What is the puzzled look?",
+    "es": "La cara de confusión de quien escucha le indica al orador que la explicación no está clara. ¿Qué es esa cara de confusión?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Noise",
+      "es": "Ruido"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Context",
+      "es": "Contexto"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Feedback",
+      "es": "Retroalimentación"
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "A channel",
+      "es": "Un canal"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A response that gives information about how a message is received is feedback, and it can be nonverbal.",
+    "es": "Una respuesta que informa cómo se recibe un mensaje es retroalimentación, y puede ser no verbal."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q04",
+   "objective": "o2",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "A lawnmower outside makes it hard to hear a partner's directions. Which part of the model does the lawnmower represent?",
+    "es": "Una cortadora de césped afuera dificulta oír las instrucciones de un compañero. ¿Qué parte del modelo representa la cortadora?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Noise",
+      "es": "Ruido"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Feedback",
+      "es": "Retroalimentación"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "The receiver",
+      "es": "El receptor"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The message",
+      "es": "El mensaje"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Noise is anything that interferes with communication, including competing sounds.",
+    "es": "El ruido es todo lo que interfiere en la comunicación, incluidos los sonidos que compiten."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q05",
+   "objective": "o2",
+   "tier": 2,
+   "kind": "multi",
+   "prompt": {
+    "en": "Select ALL the terms that name people or roles in the communication process.",
+    "es": "Selecciona TODOS los términos que nombran personas o funciones en el proceso de comunicación."
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Sender",
+      "es": "Emisor"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Receiver",
+      "es": "Receptor"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Channel",
+      "es": "Canal"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Context",
+      "es": "Contexto"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Sender and receiver are roles people play; in a transactional exchange each person plays both. Channel and context are not people.",
+    "es": "Emisor y receptor son funciones que cumplen las personas; en un intercambio transaccional cada persona cumple ambas. El canal y el contexto no son personas."
+   },
+   "review": "c02"
+  },
+  {
+   "id": "q06",
+   "objective": "o1",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "In transactional communication, who sends messages?",
+    "es": "En la comunicación transaccional, ¿quién envía mensajes?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Only the person speaking",
+      "es": "Solo la persona que habla"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Both people, even while listening",
+      "es": "Ambas personas, incluso mientras escuchan"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Only the person with more authority",
+      "es": "Solo la persona con más autoridad"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "No one until the speaker finishes",
+      "es": "Nadie hasta que el orador termine"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Both people send and receive at the same time: a listener's nod or question is a message too.",
+    "es": "Ambas personas envían y reciben al mismo tiempo: el gesto o la pregunta de quien escucha también es un mensaje."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q07",
+   "objective": "o1",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "While you explain directions, your partner nods slowly and then frowns. What is the best way to describe what is happening?",
+    "es": "Mientras explicas unas instrucciones, tu compañero asiente despacio y luego frunce el ceño. ¿Cuál es la mejor forma de describir lo que pasa?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Your partner is sending feedback while receiving your message.",
+      "es": "Tu compañero envía retroalimentación mientras recibe tu mensaje."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Your partner is not communicating at all until they actually speak.",
+      "es": "Tu compañero no comunica nada hasta que de verdad habla."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "You are the only sender in the exchange.",
+      "es": "Eres el único emisor del intercambio."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The frown proves your partner disagrees with what you are saying.",
+      "es": "El ceño fruncido demuestra que tu compañero no está de acuerdo contigo."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Nonverbal signals are feedback sent during the exchange. A frown is a clue to check, not proof of what someone thinks.",
+    "es": "Las señales no verbales son retroalimentación enviada durante el intercambio. Un ceño fruncido es una pista que conviene verificar, no una prueba de lo que alguien piensa."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q08",
+   "objective": "o1",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "A classmate nods while you talk. What can you reasonably conclude?",
+    "es": "Un compañero asiente mientras hablas. ¿Qué puedes concluir razonablemente?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "They definitely understood everything you just said.",
+      "es": "Definitivamente entendió todo lo que acabas de decir."
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "It's a clue, not proof; check it.",
+      "es": "Es una pista, no una prueba; compruébala."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "They are no longer a receiver.",
+      "es": "Ya no es un receptor."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Nodding is noise that blocks the message from arriving.",
+      "es": "Asentir es ruido que impide que llegue el mensaje."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The lesson says feedback provides clues, not proof, of understanding. A quick question can confirm it.",
+    "es": "La lección dice que la retroalimentación ofrece pistas, no pruebas, de comprensión. Una pregunta breve puede confirmarlo."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q09",
+   "objective": "o1",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "Which statement shows a one-way misunderstanding of a classroom conversation?",
+    "es": "¿Qué afirmación muestra una idea unidireccional equivocada de una conversación en clase?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "“The listener's questions help the speaker shape the message.”",
+      "es": "«Las preguntas de quien escucha ayudan a dar forma al mensaje»."
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "“The listener only receives; they never send anything.”",
+      "es": "«Quien escucha solo recibe; nunca envía nada»."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "“Both people keep adjusting to each other as the exchange continues.”",
+      "es": "«Ambas personas se siguen ajustando mientras continúa el intercambio»."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "“Gestures can be part of the message.”",
+      "es": "«Los gestos pueden ser parte del mensaje»."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The lesson calls this an incomplete model: listeners send verbal and nonverbal signals even while listening.",
+    "es": "La lección lo llama un modelo incompleto: quien escucha envía señales verbales y no verbales incluso mientras escucha."
+   },
+   "review": "c05"
+  },
+  {
+   "id": "q10",
+   "objective": "o1",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "During a group project call, one student keeps talking while the others type in the chat that they're confused. The speaker never looks at the chat. Which part of the process is breaking down?",
+    "es": "Durante una llamada de un proyecto en grupo, un estudiante sigue hablando mientras los demás escriben en el chat que están confundidos. El orador nunca mira el chat. ¿Qué parte del proceso está fallando?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "The speaker isn't receiving the feedback being sent.",
+      "es": "El orador no está recibiendo la retroalimentación que le envían."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "The others have no channel they could use to respond at all.",
+      "es": "Los demás no tienen ningún canal para responder."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "There is no context for the call, so feedback can't happen.",
+      "es": "No hay contexto para la llamada, así que no puede haber retroalimentación."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The chat messages are not feedback.",
+      "es": "Los mensajes del chat no son retroalimentación."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The listeners are sending feedback through the chat channel, but the speaker isn't receiving it, so the speaker can't adjust.",
+    "es": "Quienes escuchan envían retroalimentación por el canal del chat, pero el orador no la recibe y por eso no puede adaptarse."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q11",
+   "objective": "o3",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "You say, “Open the outline.” Your classmate asks, “The speaking outline?” In this moment, what is your classmate?",
+    "es": "Dices: «Abre el esquema». Tu compañero pregunta: «¿El esquema para hablar?». En este momento, ¿qué es tu compañero?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Only a receiver of the message",
+      "es": "Solo receptor del mensaje"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Both a receiver and a sender",
+      "es": "Receptor y emisor a la vez"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "The channel",
+      "es": "El canal"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "A source of noise in the exchange",
+      "es": "Una fuente de ruido en el intercambio"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Your classmate received your words and sent feedback, which is also a new message.",
+    "es": "Tu compañero recibió tus palabras y envió retroalimentación, que también es un mensaje nuevo."
+   },
+   "review": "c05"
+  },
+  {
+   "id": "q12",
+   "objective": "o3",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "In the outline example, your spoken words travel through sound. What is sound in this exchange?",
+    "es": "En el ejemplo del esquema, tus palabras viajan por el sonido. ¿Qué es el sonido en este intercambio?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "The feedback",
+      "es": "La retroalimentación"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "The context",
+      "es": "El contexto"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "The receiver",
+      "es": "El receptor"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The channel",
+      "es": "El canal"
+     },
+     "correct": true
+    }
+   ],
+   "explain": {
+    "en": "Sound is the means by which the spoken message travels, so it is the channel.",
+    "es": "El sonido es el medio por el que viaja el mensaje oral, así que es el canal."
+   },
+   "review": "c05"
+  },
+  {
+   "id": "q13",
+   "objective": "o3",
+   "tier": 2,
+   "kind": "multi",
+   "prompt": {
+    "en": "A student texts a friend: “Meet at the usual spot?” The friend replies, “Library or cafeteria?” Select ALL the true statements.",
+    "es": "Un estudiante le escribe a un amigo: «¿Nos vemos en el lugar de siempre?». El amigo responde: «¿Biblioteca o cafetería?». Selecciona TODAS las afirmaciones verdaderas."
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "The text message is the channel.",
+      "es": "El mensaje de texto es el canal."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "The reply is feedback and a new message.",
+      "es": "La respuesta es retroalimentación y un mensaje nuevo."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "“The usual spot” may mean different things to each person.",
+      "es": "«El lugar de siempre» puede significar cosas distintas para cada persona."
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The friend is only a receiver.",
+      "es": "El amigo es solo un receptor."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Texting is the channel, the reply is feedback and a new message, and the unclear phrase shows how meaning depends on shared context.",
+    "es": "El mensaje de texto es el canal, la respuesta es retroalimentación y un mensaje nuevo, y la frase poco clara muestra que el significado depende del contexto compartido."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q14",
+   "objective": "o3",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "A joke that works with close friends falls flat when you repeat it during a formal class presentation. Which element of the model best explains the difference?",
+    "es": "Un chiste que funciona con tus amigos no causa gracia cuando lo repites en una presentación formal en clase. ¿Qué elemento del modelo explica mejor la diferencia?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Channel",
+      "es": "Canal"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Context",
+      "es": "Contexto"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Sender",
+      "es": "Emisor"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Noise",
+      "es": "Ruido"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The words stayed the same; the setting and relationships changed. That is context.",
+    "es": "Las palabras fueron las mismas; cambiaron la situación y las relaciones. Eso es el contexto."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q15",
+   "objective": "o3",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "You explain a homework change. Your partner says, “Got it,” but turns in the old assignment. What does this show about feedback?",
+    "es": "Explicas un cambio en la tarea. Tu compañero dice «Entendido», pero entrega la tarea anterior. ¿Qué muestra esto sobre la retroalimentación?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Feedback is a clue, not proof, so check understanding.",
+      "es": "La retroalimentación es una pista, no una prueba; conviene comprobar."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Spoken feedback is always more accurate than nonverbal feedback.",
+      "es": "La retroalimentación oral siempre es más precisa que la no verbal."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Your partner was never a receiver.",
+      "es": "Tu compañero nunca fue receptor."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The channel was the only problem.",
+      "es": "El canal fue el único problema."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "“Got it” sounded like understanding, but it wasn't proof. Asking your partner to repeat the change would have checked meaning.",
+    "es": "«Entendido» parecía comprensión, pero no era una prueba. Pedirle a tu compañero que repitiera el cambio habría servido para comprobar el significado."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q16",
+   "objective": "o3",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "You explain the term “noise” to a partner, and your partner adds, “Like when I'm worried and can't focus?” What makes this a strong transactional exchange?",
+    "es": "Le explicas el término «ruido» a un compañero y él agrega: «¿Como cuando estoy preocupado y no me concentro?». ¿Qué hace que este sea un buen intercambio transaccional?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Your partner simply repeats your definition back to you word for word.",
+      "es": "Tu compañero solo repite tu definición palabra por palabra."
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Your partner's response adds an idea and checks meaning.",
+      "es": "La respuesta de tu compañero agrega una idea y comprueba el significado."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "You avoid stopping for questions so the explanation stays on track.",
+      "es": "Evitas detenerte por preguntas para que la explicación no se desvíe."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "You switch roles before your partner answers.",
+      "es": "Cambian de papel antes de que tu compañero responda."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The partner sends a new message that adds an example and checks shared understanding, which is what the practice card asks for.",
+    "es": "El compañero envía un mensaje nuevo que agrega un ejemplo y comprueba la comprensión compartida, que es lo que pide la tarjeta de práctica."
+   },
+   "review": "c07"
+  },
+  {
+   "id": "q17",
+   "objective": "o4",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "According to the lesson, what is a one-way model useful for?",
+    "es": "Según la lección, ¿para qué sirve un modelo unidireccional?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Tracing a message from a source to a destination",
+      "es": "Seguir un mensaje desde una fuente hasta un destino"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Showing how communicators influence each other in real time",
+      "es": "Mostrar cómo los comunicadores se influyen mutuamente en tiempo real"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Explaining why context changes meaning",
+      "es": "Explicar por qué el contexto cambia el significado"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Measuring how much a listener understood",
+      "es": "Medir cuánto entendió quien escucha"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A one-way model traces a message's path. Mutual influence and context are what the transactional model emphasizes.",
+    "es": "Un modelo unidireccional sigue el recorrido de un mensaje. La influencia mutua y el contexto son lo que destaca el modelo transaccional."
+   },
+   "review": "c08",
+   "path": "col"
+  },
+  {
+   "id": "q18",
+   "objective": "o4",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "A formal speech has no spoken questions from the audience. A classmate argues this proves the speech is one-way communication. What is the strongest response?",
+    "es": "En un discurso formal el público no hace preguntas en voz alta. Un compañero dice que eso demuestra que el discurso es comunicación unidireccional. ¿Cuál es la mejor respuesta?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Agree, because feedback only counts when it is spoken out loud.",
+      "es": "De acuerdo, porque la retroalimentación solo cuenta si se dice en voz alta."
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Disagree: the audience still sends feedback the speaker can use.",
+      "es": "En desacuerdo: el público sí envía retroalimentación que el orador puede usar."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Agree, because a speech always has just one sender and many receivers.",
+      "es": "De acuerdo, porque un discurso siempre tiene un solo emisor y muchos receptores."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Disagree, because speeches have no context.",
+      "es": "No estar de acuerdo, porque los discursos no tienen contexto."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The lesson notes that even a formal speech includes audience feedback, such as attention, expressions or laughter, though the speaker may not receive a spoken response.",
+    "es": "La lección señala que incluso un discurso formal incluye retroalimentación del público, como la atención, las expresiones o la risa, aunque el orador no reciba una respuesta oral."
+   },
+   "review": "c08",
+   "path": "col"
+  },
+  {
+   "id": "q19",
+   "objective": "o4",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "Which situation would a transactional model explain better than a one-way model?",
+    "es": "¿Qué situación explicaría mejor un modelo transaccional que uno unidireccional?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "A recorded announcement plays over the speakers in an empty hallway.",
+      "es": "Un anuncio grabado suena por las bocinas en un pasillo vacío."
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "A tutor rephrases an idea after noticing a student's confusion.",
+      "es": "Un tutor reformula una idea al notar la confusión de un estudiante."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "A letter is mailed from one city to another.",
+      "es": "Una carta se envía por correo de una ciudad a otra."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "A sign lists the library's hours.",
+      "es": "Un letrero indica el horario de la biblioteca."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The tutor and student influence each other in real time, which is what the transactional model emphasizes.",
+    "es": "El tutor y el estudiante se influyen mutuamente en tiempo real, que es lo que destaca el modelo transaccional."
+   },
+   "review": "c08",
+   "path": "col"
+  }
+ ],
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
 }

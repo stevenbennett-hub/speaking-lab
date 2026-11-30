@@ -1,1 +1,0 @@
-PASS: 5 unique lesson IDs, all initial placements in order; all referenced card IDs exist; bilingual speaker sequences match; registry preserved byte-for-byte; no audio or private assessment materials copied. HTML generated; browser/VoiceOver not tested.

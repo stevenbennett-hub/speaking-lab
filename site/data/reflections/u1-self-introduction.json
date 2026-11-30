@@ -1,0 +1,439 @@
+{
+ "$comment": "Finding 025 (Mr. Bennett, Nov 29, 2026): After the Podium post-speech reflection (renamed in RC7; Beyond the Podium stays the film's title), Module 1 pilot (Claude draft; Spanish needs a fluent reviewer). Reusable schema: common stages (common.*) plus module-specific items (skills, prompts). Answers are never stored: page memory only, with copy, print and download. Only a completion date may be kept. Never graded on confidence, feelings or disclosure; no SkillScore or badge. The production filter removes this file until it is approved.",
+ "schema": 1,
+ "status": "approved",
+ "review": {
+  "en": "approved",
+  "es": "approved"
+ },
+ "id": "u1-self-introduction",
+ "module": 1,
+ "title": {
+  "en": "After the Podium: Post-Speech Reflection",
+  "es": "After the Podium: reflexión después del discurso"
+ },
+ "assignment": {
+  "en": "Self-Introduction Speech",
+  "es": "Discurso de presentación personal"
+ },
+ "opensAt": {
+  "key": "w02d3",
+  "why": "the first Self-Introduction performance day for the student's class group"
+ },
+ "minutes": {
+  "min": 8,
+  "max": 12
+ },
+ "cycle": [
+  "Learn",
+  "Practice",
+  "Prepare",
+  "Perform",
+  "Reflect",
+  "Grow"
+ ],
+ "privacy": {
+  "en": "Your answers stay on this screen. They are not saved, sent or graded. Copy, print or download them if you want to keep them; Canvas is where you turn in work if your teacher asks.",
+  "es": "Tus respuestas se quedan en esta pantalla. No se guardan, no se envían y no se califican. Cópialas, imprímelas o descárgalas si quieres conservarlas; Canvas es donde entregas trabajos si tu profesor lo pide."
+ },
+ "noDisclose": {
+  "en": "You never have to share medical information, a disability, a difficult past experience or anything private. Write only what you're comfortable with.",
+  "es": "Nunca tienes que compartir información médica, una discapacidad, una experiencia difícil del pasado ni nada privado. Escribe solo lo que te haga sentir cómodo."
+ },
+ "stages": [
+  {
+   "id": "recognize",
+   "title": {
+    "en": "Recognize the experience",
+    "es": "Reconoce la experiencia"
+   },
+   "intro": {
+    "en": "Think back to the moment before your speech and the moment after.",
+    "es": "Piensa en el momento antes de tu discurso y en el momento después."
+   },
+   "simple": {
+    "en": "How did you feel before and after? Both answers are optional.",
+    "es": "¿Cómo te sentiste antes y después? Las dos respuestas son opcionales."
+   },
+   "scale": {
+    "optional": true,
+    "label": {
+     "en": "Confidence (optional, 1–5)",
+     "es": "Confianza (opcional, 1–5)"
+    },
+    "before": {
+     "en": "Before my speech",
+     "es": "Antes de mi discurso"
+    },
+    "after": {
+     "en": "After my speech",
+     "es": "Después de mi discurso"
+    },
+    "points": [
+     {
+      "en": "1 · Very unsure",
+      "es": "1 · Muy inseguro"
+     },
+     {
+      "en": "2",
+      "es": "2"
+     },
+     {
+      "en": "3 · In between",
+      "es": "3 · Más o menos"
+     },
+     {
+      "en": "4",
+      "es": "4"
+     },
+     {
+      "en": "5 · Very confident",
+      "es": "5 · Muy seguro"
+     }
+    ],
+    "note": {
+     "en": "This is how you felt, not a score of your speech. Confidence doesn't have to go up after every speech.",
+     "es": "Esto es cómo te sentiste, no una calificación de tu discurso. La confianza no tiene que subir después de cada discurso."
+    }
+   },
+   "prompt": {
+    "en": "In a sentence or two: what was it like to give this speech?",
+    "es": "En una o dos oraciones: ¿cómo fue dar este discurso?"
+   },
+   "starters": [
+    {
+     "en": "Before I spoke, I felt ___ because ___.",
+     "es": "Antes de hablar, me sentí ___ porque ___."
+    },
+    {
+     "en": "After I finished, I noticed ___.",
+     "es": "Cuando terminé, noté ___."
+    }
+   ],
+   "support": {
+    "en": "If this speech felt hard, that is real and it counts. Getting up and speaking is the practice; growth often shows up over several speeches, not one.",
+    "es": "Si este discurso fue difícil, eso es real y cuenta. Ponerte de pie y hablar es la práctica; el crecimiento muchas veces aparece a lo largo de varios discursos, no en uno."
+   }
+  },
+  {
+   "id": "evaluate",
+   "title": {
+    "en": "Evaluate your communication skills",
+    "es": "Evalúa tus habilidades de comunicación"
+   },
+   "intro": {
+    "en": "Rate each skill for this speech. These match the Self-Introduction rubric and this module's goals.",
+    "es": "Califica cada habilidad en este discurso. Coinciden con la rúbrica del discurso de presentación y las metas de este módulo."
+   },
+   "simple": {
+    "en": "Pick the words that fit you best for each skill.",
+    "es": "Elige las palabras que mejor te describan en cada habilidad."
+   },
+   "levels": [
+    {
+     "en": "Just starting",
+     "es": "Apenas empiezo"
+    },
+    {
+     "en": "Getting there",
+     "es": "Voy avanzando"
+    },
+    {
+     "en": "Solid",
+     "es": "Bien logrado"
+    },
+    {
+     "en": "A strength",
+     "es": "Una fortaleza"
+    }
+   ],
+   "na": {
+    "en": "Not part of my plan",
+    "es": "No es parte de mi plan"
+   },
+   "accommodation": {
+    "en": "Speakers connect and present in different ways. If your plan or an accommodation changes how you present (for example sitting, using notes, a different way to connect than eye contact, or a communication support), rate yourself on that way, or choose “Not part of my plan.”",
+    "es": "Los oradores conectan y presentan de distintas maneras. Si tu plan o una adaptación cambia cómo presentas (por ejemplo, sentado, con notas, otra forma de conectar en lugar del contacto visual o un apoyo de comunicación), califícate según esa manera o elige «No es parte de mi plan»."
+   },
+   "skills": [
+    {
+     "id": "organization",
+     "name": {
+      "en": "Organization and clarity",
+      "es": "Organización y claridad"
+     },
+     "look": {
+      "en": "A hook, clear parts (where you're from, an interest, a goal) and a memorable ending.",
+      "es": "Un gancho, partes claras (de dónde eres, un interés, una meta) y un final memorable."
+     },
+     "rubric": "Organization",
+     "pvlegs": []
+    },
+    {
+     "id": "voice",
+     "name": {
+      "en": "Vocal delivery",
+      "es": "Expresión vocal"
+     },
+     "look": {
+      "en": "Easy to hear and understand, with a steady pace.",
+      "es": "Fácil de oír y entender, con un ritmo constante."
+     },
+     "rubric": "Voice",
+     "pvlegs": [
+      "V",
+      "S"
+     ]
+    },
+    {
+     "id": "nonverbal",
+     "name": {
+      "en": "Nonverbal communication",
+      "es": "Comunicación no verbal"
+     },
+     "look": {
+      "en": "Posture, gestures and expression that support your words, in the way that works for you.",
+      "es": "Postura, gestos y expresión que apoyan tus palabras, de la manera que funcione para ti."
+     },
+     "rubric": "(Module 1 delivery goals)",
+     "pvlegs": [
+      "P",
+      "G",
+      "L"
+     ]
+    },
+    {
+     "id": "audience",
+     "name": {
+      "en": "Audience connection",
+      "es": "Conexión con el público"
+     },
+     "look": {
+      "en": "Connecting with listeners (eye contact, looking around the room or another way) and using the card only as a reminder.",
+      "es": "Conectar con quienes escuchan (contacto visual, mirar al salón u otra forma) y usar la tarjeta solo como recordatorio."
+     },
+     "rubric": "Audience Connection",
+     "pvlegs": [
+      "E"
+     ]
+    },
+    {
+     "id": "preparation",
+     "name": {
+      "en": "Preparation",
+      "es": "Preparación"
+     },
+     "look": {
+      "en": "A key-word card, an object that connects to you, and rehearsal out loud.",
+      "es": "Una tarjeta con palabras clave, un objeto que te represente y ensayo en voz alta."
+     },
+     "rubric": "Object Connection · Key-Word Rehearsal",
+     "pvlegs": []
+    },
+    {
+     "id": "confidence",
+     "name": {
+      "en": "Confidence",
+      "es": "Confianza"
+     },
+     "look": {
+      "en": "Starting and finishing even if you felt nervous.",
+      "es": "Empezar y terminar aunque te sintieras nervioso."
+     },
+     "rubric": "(self-reported; never scored)",
+     "pvlegs": [
+      "P"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": {
+    "en": "Reflect on evidence",
+    "es": "Reflexiona con evidencia"
+   },
+   "intro": {
+    "en": "Use specific moments from your speech.",
+    "es": "Usa momentos específicos de tu discurso."
+   },
+   "simple": {
+    "en": "Answer one question at a time.",
+    "es": "Responde una pregunta a la vez."
+   },
+   "items": [
+    {
+     "id": "strength",
+     "prompt": {
+      "en": "One strength, with a specific example",
+      "es": "Una fortaleza, con un ejemplo específico"
+     },
+     "starters": [
+      {
+       "en": "One thing I did well was ___. For example, ___.",
+       "es": "Algo que hice bien fue ___. Por ejemplo, ___."
+      }
+     ]
+    },
+    {
+     "id": "improve",
+     "prompt": {
+      "en": "One area to improve",
+      "es": "Un aspecto para mejorar"
+     },
+     "starters": [
+      {
+       "en": "Next time I want to work on ___.",
+       "es": "La próxima vez quiero trabajar en ___."
+      }
+     ]
+    },
+    {
+     "id": "feedback",
+     "prompt": {
+      "en": "One piece of feedback from your teacher or a classmate",
+      "es": "Un comentario de tu profesor o de un compañero de clase"
+     },
+     "later": {
+      "en": "Feedback isn't available yet — I'll add it later.",
+      "es": "Todavía no tengo retroalimentación; la agregaré después."
+     },
+     "starters": [
+      {
+       "en": "My teacher/classmate noticed that ___.",
+       "es": "Mi profesor o un compañero notó que ___."
+      }
+     ]
+    },
+    {
+     "id": "strategy",
+     "prompt": {
+      "en": "One strategy you could use to improve",
+      "es": "Una estrategia que podrías usar para mejorar"
+     },
+     "starters": [
+      {
+       "en": "To improve, I could ___.",
+       "es": "Para mejorar, podría ___."
+      }
+     ]
+    }
+   ],
+   "pvlegs": {
+    "en": "Tip: name a PVLEGS letter in your strength and your area to improve.",
+    "es": "Consejo: nombra una letra de PVLEGS en tu fortaleza y en lo que quieres mejorar."
+   }
+  },
+  {
+   "id": "goal",
+   "title": {
+    "en": "Set a growth goal",
+    "es": "Fija una meta de crecimiento"
+   },
+   "intro": {
+    "en": "Write one specific, achievable goal for your next presentation.",
+    "es": "Escribe una meta específica y alcanzable para tu próxima presentación."
+   },
+   "simple": {
+    "en": "One goal. Make it something you can practice.",
+    "es": "Una meta. Que sea algo que puedas practicar."
+   },
+   "prompt": {
+    "en": "My communication goal",
+    "es": "Mi meta de comunicación"
+   },
+   "starters": [
+    {
+     "en": "During my next speech, I will improve ___ by ___.",
+     "es": "En mi próximo discurso, voy a mejorar ___ mediante ___."
+    },
+    {
+     "en": "One strategy I will practice before my next presentation is ___.",
+     "es": "Una estrategia que practicaré antes de mi próxima presentación es ___."
+    },
+    {
+     "en": "One communication habit I want to strengthen is ___.",
+     "es": "Un hábito de comunicación que quiero fortalecer es ___."
+    }
+   ],
+   "check": {
+    "en": "Is it specific (what), doable (how) and something you can see next time?",
+    "es": "¿Es específica (qué), posible (cómo) y algo que podrás notar la próxima vez?"
+   }
+  },
+  {
+   "id": "celebrate",
+   "title": {
+    "en": "Celebrate and look ahead",
+    "es": "Celebra y mira hacia adelante"
+   },
+   "intro": {
+    "en": "You finished your reflection. Improvement comes from reflection, practice and persistence, one speech at a time.",
+    "es": "Terminaste tu reflexión. La mejora viene de reflexionar, practicar y persistir, un discurso a la vez."
+   },
+   "next": {
+    "en": "Next: Module 2 begins with audience analysis. Bring your goal with you.",
+    "es": "Siguiente: el módulo 2 empieza con el análisis del público. Lleva tu meta contigo."
+   }
+  }
+ ],
+ "vocab": [
+  {
+   "term": {
+    "en": "strength",
+    "es": "fortaleza"
+   },
+   "def": {
+    "en": "something you already do well",
+    "es": "algo que ya haces bien"
+   }
+  },
+  {
+   "term": {
+    "en": "strategy",
+    "es": "estrategia"
+   },
+   "def": {
+    "en": "a specific action you can practice",
+    "es": "una acción concreta que puedes practicar"
+   }
+  },
+  {
+   "term": {
+    "en": "feedback",
+    "es": "retroalimentación"
+   },
+   "def": {
+    "en": "what a listener noticed about your speech",
+    "es": "lo que alguien que escuchó notó sobre tu discurso"
+   }
+  },
+  {
+   "term": {
+    "en": "goal",
+    "es": "meta"
+   },
+   "def": {
+    "en": "what you want to get better at next time",
+    "es": "lo que quieres mejorar la próxima vez"
+   }
+  }
+ ],
+ "alternative": {
+  "en": "If your plan allows another way to respond (talking it through with your teacher, a drawing, or a recording made outside Speaking Lab), use it. Your teacher decides what counts.",
+  "es": "Si tu plan permite otra manera de responder (hablarlo con tu profesor, un dibujo o una grabación hecha fuera de Speaking Lab), úsala. Tu profesor decide qué cuenta."
+ },
+ "requirement": {
+  "en": "Finishing this reflection is part of completing Module 1. It isn't graded and never earns SkillScore, proficiency or mastery. If your plan calls for another format, or your teacher makes an exception, your teacher records it.",
+  "es": "Terminar esta reflexión es parte de completar el Módulo 1. No se califica y nunca otorga SkillScore, competencia ni dominio. Si tu plan pide otro formato, o tu profesor hace una excepción, tu profesor lo registra."
+ },
+ "storage": {
+  "en": "Keep your downloaded growth record in school-approved storage, such as your school Google Drive. Don't leave it in a shared computer's Downloads folder or in a public folder.",
+  "es": "Guarda tu registro de crecimiento descargado en un almacenamiento aprobado por la escuela, como tu Google Drive escolar. No lo dejes en la carpeta de descargas de una computadora compartida ni en una carpeta pública."
+ },
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
+}

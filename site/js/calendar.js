@@ -24,7 +24,7 @@
   const PD = /inservice|records? prep|professional|\bPD\b/i;
   const addDays = (s, n) => { const d = new Date(s + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   /** The sentence of a pacing entry that matched (sentences end at ". " before a capital letter, so "Ch. 4" stays whole). */
-  const sentence = (t, re) => { const parts = String(t || "").split(/(?<=[a-z)]\.)\s+(?=[A-Z])/); return ((re && parts.find(p => re.test(p))) || parts[0]).replace(/\.$/, ""); };
+  const sentence = (t, re) => { const parts = String(t || "").replace(/([a-z)]\.)\s+(?=[A-Z])/g, "$1\u0000").split("\u0000"); /* RC9: no regex lookbehind (Safari before 16.4 can't parse it) */ return ((re && parts.find(p => re.test(p))) || parts[0]).replace(/\.$/, ""); };
   const monday = s => { const d = new Date(s + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
 
   /**

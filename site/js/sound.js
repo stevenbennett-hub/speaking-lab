@@ -12,7 +12,7 @@
 (function (root) {
   "use strict";
   const KEY = "speakup-prefs-v1";
-  const DEFAULTS = { v: 1, sound: false, ui: false, ach: false, volume: 60, anim: true, motion: "device" };
+  const DEFAULTS = { v: 1, sound: false, ui: false, ach: false, volume: 60, anim: true, motion: "device", companion: "on" };   // companion: Duke (Finding 015) on | celebrate | off
   // Which file each cue plays and which switch it belongs to.
   const CUES = {
     ui: ["ui-click", "ui"], open: ["studio-open", "ui"], backup: ["backup-success", "ui"],
@@ -30,6 +30,7 @@
       for (const k of ["sound", "ui", "ach", "anim"]) if (typeof p[k] === "boolean") out[k] = p[k];
       if (typeof p.volume === "number" && p.volume >= 0 && p.volume <= 100) out.volume = Math.round(p.volume);
       if (p.motion === "device" || p.motion === "reduce") out.motion = p.motion;
+      if (p.companion === "on" || p.companion === "celebrate" || p.companion === "off") out.companion = p.companion;
     }
     return out;
   }
@@ -45,7 +46,9 @@
 
   /* ---------- motion ---------- */
   const deviceReduced = () => { try { return !!(root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } };
-  const reducedMotion = () => prefs().motion === "reduce" || deviceReduced();
+  // Finding 019: a teacher-set Learning Support (reduced motion, sound effects off) also applies.
+  const lsHas = id => { try { return !!(root.SLSupports && root.SLSupports.has && root.SLSupports.has(id)); } catch (e) { return false; } };
+  const reducedMotion = () => prefs().motion === "reduce" || deviceReduced() || lsHas("reducedMotion");
   const animations = () => prefs().anim && !reducedMotion();
   function apply(p) {
     p = p || prefs();
@@ -70,6 +73,7 @@
   const presenting = () => !!(root.document && root.document.body && root.document.body.classList.contains("sl2-present"));
   /** Why a cue would not play right now (null = it may play). Used by tests and by cue(). */
   function blocked(name, p) {
+    if (lsHas("noSound")) return "off";   // Finding 019: sound effects off (Learning Support)
     p = p || prefs(); const c = CUES[name];
     if (!c) return "unknown";
     if (!p.sound) return "off";

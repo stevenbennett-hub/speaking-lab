@@ -1,0 +1,808 @@
+{
+ "$comment": "Finding 019 (Mr. Bennett, Nov 29, 2026): Learning Support Manager catalog (prototype, draft; production-filtered). Generic, non-identifying support options a teacher selects on a student's device; nothing here names a student, a disability, a plan (IEP/504) or a reason. level: universal (anyone may also turn it on in Preferences), scaffold (same objectives, more support) or modify (teacher-authorized change to an expected outcome, assignment or criterion under an approved plan; never applied automatically and never inferred from another selection). pilot: true when the Module 1 pilot implements the effect; false = catalogued, designed, not built yet. Student-facing wording is always neutral (My Learning Supports).",
+ "schema": 1,
+ "status": "approved",
+ "categories": [
+  {
+   "id": "reading",
+   "en": "Reading and comprehension",
+   "es": "Lectura y comprensión",
+   "options": [
+    {
+     "id": "narration",
+     "level": "universal",
+     "pilot": true,
+     "en": "Text-to-speech and narration",
+     "es": "Lectura en voz alta y narración",
+     "student": {
+      "en": "Listen buttons are shown wherever a recording exists.",
+      "es": "Los botones para escuchar aparecen donde hay una grabación."
+     }
+    },
+    {
+     "id": "simplified",
+     "level": "scaffold",
+     "pilot": true,
+     "en": "Simplified explanations (\"In other words\")",
+     "es": "Explicaciones simplificadas («En otras palabras»)",
+     "student": {
+      "en": "Each card adds a short \"In other words\" explanation.",
+      "es": "Cada tarjeta añade una explicación breve «En otras palabras»."
+     }
+    },
+    {
+     "id": "chunked",
+     "level": "scaffold",
+     "pilot": true,
+     "en": "Chunked reading (one part at a time)",
+     "es": "Lectura por partes (una parte a la vez)",
+     "student": {
+      "en": "Long cards show one part at a time.",
+      "es": "Las tarjetas largas muestran una parte a la vez."
+     }
+    },
+    {
+     "id": "keyconcepts",
+     "level": "scaffold",
+     "pilot": true,
+     "en": "Highlighted key concepts",
+     "es": "Conceptos clave destacados",
+     "student": {
+      "en": "Key ideas are highlighted.",
+      "es": "Las ideas clave están destacadas."
+     }
+    },
+    {
+     "id": "vocab",
+     "level": "scaffold",
+     "pilot": true,
+     "en": "Expanded vocabulary explanations",
+     "es": "Explicaciones ampliadas del vocabulario",
+     "student": {
+      "en": "A \"Words to know\" box on each card.",
+      "es": "Un recuadro «Palabras para saber» en cada tarjeta."
+     }
+    },
+    {
+     "id": "visualex",
+     "level": "scaffold",
+     "pilot": false,
+     "en": "Additional visual examples",
+     "es": "Ejemplos visuales adicionales"
+    },
+    {
+     "id": "guidedq",
+     "level": "scaffold",
+     "pilot": true,
+     "en": "Guided reading questions",
+     "es": "Preguntas guía de lectura",
+     "student": {
+      "en": "A question to think about on each card.",
+      "es": "Una pregunta para pensar en cada tarjeta."
+     }
+    }
+   ]
+  },
+  {
+   "id": "attention",
+   "en": "Attention and executive functioning",
+   "es": "Atención y funciones ejecutivas",
+   "options": [
+    {
+     "id": "calm",
+     "level": "universal",
+     "pilot": true,
+     "en": "Reduced visual distractions",
+     "es": "Menos distracciones visuales",
+     "student": {
+      "en": "A calmer screen: decorations and the companion are hidden.",
+      "es": "Una pantalla más tranquila: se ocultan las decoraciones y el compañero."
+     }
+    },
+    {
+     "id": "onestep",
+     "level": "scaffold",
+     "pilot": false,
+     "en": "One instruction at a time",
+     "es": "Una instrucción a la vez"
+    },
+    {
+     "id": "checklist",
+     "level": "scaffold",
+     "pilot": false,
+     "en": "Step-by-step checklist",
+     "es": "Lista de pasos"
+    },
+    {
+     "id": "progress",
+     "level": "universal",
+     "pilot": true,
+     "en": "Visual progress indicators",
+     "es": "Indicadores visuales de progreso",
+     "student": {
+      "en": "Progress bars stay visible (already on for everyone).",
+      "es": "Las barras de progreso se mantienen visibles (ya activas para todos)."
+     }
+    },
+    {
+     "id": "reminders",
+     "level": "scaffold",
+     "pilot": false,
+     "en": "Additional reminders",
+     "es": "Recordatorios adicionales"
+    },
+    {
+     "id": "breaks",
+     "level": "scaffold",
+     "pilot": false,
+     "en": "Flexible breaks",
+     "es": "Descansos flexibles"
+    },
+    {
+     "id": "journalTime",
+     "level": "scaffold",
+     "pilot": true,
+     "value": [
+      10,
+      15,
+      20
+     ],
+     "en": "Adjustable journal timer",
+     "es": "Temporizador del diario ajustable",
+     "student": {
+      "en": "Your journal timer starts at the time your teacher set.",
+      "es": "Tu temporizador del diario empieza con el tiempo que puso tu maestro."
+     }
+    },
+    {
+     "id": "reducedMotion",
+     "level": "universal",
+     "pilot": true,
+     "en": "Reduced motion",
+     "es": "Movimiento reducido",
+     "student": {
+      "en": "Animations are turned off.",
+      "es": "Las animaciones están desactivadas."
+     }
+    }
+   ]
+  },
+  {
+   "id": "writing",
+   "en": "Writing and organization",
+   "es": "Escritura y organización",
+   "options": [
+    {
+     "id": "starters",
+     "level": "scaffold",
+     "pilot": true,
+     "en": "Sentence starters",
+     "es": "Inicios de oración",
+     "student": {
+      "en": "Sentence starters appear where you write or speak.",
+      "es": "Aparecen inicios de oración donde escribes o hablas."
+     }
+    },
+    {
+     "id": "frames",
+     "level": "scaffold",
+     "pilot": false,
+     "en": "Paragraph frames",
+     "es": "Marcos de párrafo"
+    },
+    {
+     "id": "organizer",
+     "level": "scaffold",
+     "pilot": true,
+     "en": "Graphic organizers / guided speech outline",
+     "es": "Organizadores gráficos / esquema guiado",
+     "student": {
+      "en": "The speech planning frame opens automatically.",
+      "es": "El marco para planear el discurso se abre automáticamente."
+     }
+    },
+    {
+     "id": "wordbank",
+     "level": "scaffold",
+     "pilot": true,
+     "en": "Word and transition-word banks",
+     "es": "Bancos de palabras y de transiciones",
+     "student": {
+      "en": "Word and transition banks appear while you plan.",
+      "es": "Aparecen bancos de palabras y de transiciones mientras planeas."
+     }
+    },
+    {
+     "id": "altresponse",
+     "level": "modify",
+     "pilot": false,
+     "en": "Alternative response formats (where authorized)",
+     "es": "Formatos de respuesta alternativos (si se autorizan)"
+    }
+   ]
+  },
+  {
+   "id": "assessment",
+   "en": "Assessment support",
+   "es": "Apoyo en evaluaciones",
+   "options": [
+    {
+     "id": "untimed",
+     "level": "universal",
+     "pilot": true,
+     "en": "Untimed practice (SkillScore is never timed)",
+     "es": "Práctica sin tiempo (SkillScore nunca tiene tiempo)",
+     "student": {
+      "en": "Practice is never timed.",
+      "es": "La práctica nunca tiene tiempo."
+     }
+    },
+    {
+     "id": "extendedTime",
+     "level": "scaffold",
+     "pilot": false,
+     "en": "Extended time (timed activities)",
+     "es": "Tiempo extendido (actividades con tiempo)"
+    },
+    {
+     "id": "oneAtATime",
+     "level": "universal",
+     "pilot": true,
+     "en": "Questions presented individually (SkillScore already does)",
+     "es": "Preguntas una por una (SkillScore ya lo hace)",
+     "student": {
+      "en": "One question at a time.",
+      "es": "Una pregunta a la vez."
+     }
+    },
+    {
+     "id": "readAloudQ",
+     "level": "scaffold",
+     "pilot": false,
+     "en": "Read-aloud questions and choices (when permitted)",
+     "es": "Lectura en voz alta de preguntas y opciones (si se permite)"
+    },
+    {
+     "id": "morePractice",
+     "level": "universal",
+     "pilot": true,
+     "en": "Additional practice opportunities (unlimited rounds)",
+     "es": "Más oportunidades de práctica (rondas ilimitadas)",
+     "student": {
+      "en": "Practice as many rounds as you like.",
+      "es": "Practica todas las rondas que quieras."
+     }
+    },
+    {
+     "id": "altAssessment",
+     "level": "modify",
+     "pilot": true,
+     "en": "Teacher-authorized alternative assessment (recorded as its own state, never as SkillScore proficiency)",
+     "es": "Evaluación alternativa autorizada por el profesor (registrada aparte, nunca como competencia de SkillScore)"
+    },
+    {
+     "id": "fewerChoices",
+     "level": "modify",
+     "pilot": false,
+     "en": "Reduced answer choices (only where the construct allows; needs reviewed items)",
+     "es": "Menos opciones de respuesta (solo si no afecta lo evaluado; requiere preguntas revisadas)"
+    }
+   ]
+  },
+  {
+   "id": "speaking",
+   "en": "Public speaking support",
+   "es": "Apoyo para hablar en público",
+   "options": [
+    {
+     "id": "prepTime",
+     "level": "scaffold",
+     "pilot": true,
+     "value": [
+      60,
+      120
+     ],
+     "en": "Additional preparation time (+1 or +2 minutes)",
+     "es": "Tiempo de preparación adicional (+1 o +2 minutos)",
+     "student": {
+      "en": "More preparation time in speaking activities.",
+      "es": "Más tiempo de preparación en las actividades orales."
+     }
+    },
+    {
+     "id": "speakTime",
+     "level": "scaffold",
+     "pilot": true,
+     "value": [
+      -60,
+      60
+     ],
+     "en": "Adjusted speaking time (shorter or longer by 1 minute)",
+     "es": "Tiempo para hablar ajustado (1 minuto más corto o más largo)",
+     "student": {
+      "en": "Your speaking time is adjusted in speaking activities.",
+      "es": "Tu tiempo para hablar está ajustado en las actividades orales."
+     }
+    },
+    {
+     "id": "notesAccess",
+     "level": "scaffold",
+     "pilot": true,
+     "en": "Increased access to speaking notes",
+     "es": "Más acceso a las notas para hablar",
+     "student": {
+      "en": "Your notes stay visible while you speak.",
+      "es": "Tus notas quedan visibles mientras hablas."
+     }
+    },
+    {
+     "id": "partnerPresent",
+     "level": "scaffold",
+     "pilot": true,
+     "en": "Partner or small-group presentation",
+     "es": "Presentación en pareja o en grupo pequeño",
+     "student": {
+      "en": "You may present to a partner or a small group.",
+      "es": "Puedes presentar a un compañero o a un grupo pequeño."
+     }
+    },
+    {
+     "id": "teacherOnly",
+     "level": "modify",
+     "pilot": false,
+     "en": "Teacher-only presentation (when authorized)",
+     "es": "Presentación solo ante el profesor (si se autoriza)"
+    },
+    {
+     "id": "seated",
+     "level": "scaffold",
+     "pilot": false,
+     "en": "Seated presentation",
+     "es": "Presentación sentado"
+    },
+    {
+     "id": "altComm",
+     "level": "modify",
+     "pilot": false,
+     "en": "Alternative communication methods",
+     "es": "Métodos de comunicación alternativos"
+    },
+    {
+     "id": "rehearsal",
+     "level": "scaffold",
+     "pilot": false,
+     "en": "Additional rehearsal opportunities",
+     "es": "Más oportunidades de ensayo"
+    },
+    {
+     "id": "gradual",
+     "level": "scaffold",
+     "pilot": false,
+     "en": "Gradual progression toward larger audiences",
+     "es": "Avance gradual hacia públicos más grandes"
+    },
+    {
+     "id": "visualCues",
+     "level": "scaffold",
+     "pilot": true,
+     "en": "Optional visual reminders while speaking",
+     "es": "Recordatorios visuales opcionales al hablar",
+     "student": {
+      "en": "A quiet reminder of your speech plan while you speak.",
+      "es": "Un recordatorio discreto de tu plan mientras hablas."
+     }
+    }
+   ]
+  },
+  {
+   "id": "sensory",
+   "en": "Sensory and physical accessibility",
+   "es": "Accesibilidad sensorial y física",
+   "options": [
+    {
+     "id": "textSize",
+     "level": "universal",
+     "pilot": true,
+     "en": "Larger text",
+     "es": "Texto más grande",
+     "student": {
+      "en": "Larger text.",
+      "es": "Texto más grande."
+     }
+    },
+    {
+     "id": "contrast",
+     "level": "universal",
+     "pilot": true,
+     "en": "Increased contrast",
+     "es": "Más contraste",
+     "student": {
+      "en": "Stronger contrast.",
+      "es": "Más contraste."
+     }
+    },
+    {
+     "id": "noSound",
+     "level": "universal",
+     "pilot": true,
+     "en": "Sound effects off",
+     "es": "Efectos de sonido desactivados",
+     "student": {
+      "en": "Sound effects stay off.",
+      "es": "Los efectos de sonido quedan desactivados."
+     }
+    },
+    {
+     "id": "keyboard",
+     "level": "universal",
+     "pilot": true,
+     "en": "Keyboard navigation (built in)",
+     "es": "Navegación con teclado (incluida)",
+     "student": {
+      "en": "Everything works with the keyboard.",
+      "es": "Todo funciona con el teclado."
+     }
+    },
+    {
+     "id": "screenReader",
+     "level": "universal",
+     "pilot": true,
+     "en": "Screen reader compatibility (built in)",
+     "es": "Compatibilidad con lectores de pantalla (incluida)",
+     "student": {
+      "en": "Pages work with a screen reader.",
+      "es": "Las páginas funcionan con lector de pantalla."
+     }
+    },
+    {
+     "id": "diagrams",
+     "level": "universal",
+     "pilot": true,
+     "en": "Accessible diagrams (text versions, Enlarge)",
+     "es": "Diagramas accesibles (versión de texto, Ampliar)",
+     "student": {
+      "en": "Diagrams have text versions and Enlarge.",
+      "es": "Los diagramas tienen versión de texto y Ampliar."
+     }
+    },
+    {
+     "id": "motorAlt",
+     "level": "scaffold",
+     "pilot": false,
+     "en": "Alternatives to fine-motor interactions",
+     "es": "Alternativas a interacciones de motricidad fina"
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "id": "reading",
+   "en": "Reading support",
+   "es": "Apoyo de lectura",
+   "supports": [
+    "simplified",
+    "vocab",
+    "keyconcepts",
+    "guidedq",
+    "narration"
+   ]
+  },
+  {
+   "id": "focus",
+   "en": "Focus and organization",
+   "es": "Enfoque y organización",
+   "supports": [
+    "calm",
+    "chunked",
+    "reducedMotion"
+   ]
+  },
+  {
+   "id": "speaking",
+   "en": "Speaking practice support",
+   "es": "Apoyo para practicar oralmente",
+   "supports": [
+    "prepTime",
+    "organizer",
+    "wordbank",
+    "starters",
+    "partnerPresent",
+    "visualCues",
+    "notesAccess"
+   ]
+  },
+  {
+   "id": "sensory",
+   "en": "Sensory comfort",
+   "es": "Comodidad sensorial",
+   "supports": [
+    "textSize",
+    "contrast",
+    "noSound",
+    "reducedMotion",
+    "calm"
+   ]
+  }
+ ],
+ "assignments": [
+  {
+   "id": "u1-speech",
+   "unit": 1,
+   "en": "Self-Introduction Speech",
+   "es": "Discurso de presentación personal",
+   "standard": {
+    "length": {
+     "en": "1–2 minutes",
+     "es": "1–2 minutos"
+    },
+    "details": 3,
+    "notecard": true,
+    "rubric": "standard"
+   },
+   "allowed": {
+    "length": [
+     {
+      "id": "short",
+      "en": "30–60 seconds",
+      "es": "30–60 segundos"
+     },
+     {
+      "id": "one",
+      "en": "about 1 minute",
+      "es": "aproximadamente 1 minuto"
+     }
+    ],
+    "details": [
+     2,
+     1
+    ]
+   },
+   "rubrics": [],
+   "$rubrics": "Only rubrics with status \"approved\" (reviewed by Mr. Bennett) allow a modified assignment to be activated. The draft below can be previewed by the teacher but never activated (RC6, Nov 29).",
+   "draftRubrics": [
+    {
+     "id": "u1-speech-alt-1",
+     "status": "draft",
+     "for": {
+      "length": [
+       "short",
+       "one"
+      ],
+      "details": [
+       2,
+       1
+      ]
+     },
+     "basis": "Built from the class Self-Introduction rubric (high school, site/index.html RUBRICS.intro.hs): the same five rows, points and five levels (Exceeds · Meets · Approaching · Beginning · Missing) and the Academic Integrity gate. Only the expectations a teacher-authorized modification changes are adjusted; everything else is the class rubric's own wording.",
+     "rows": [
+      {
+       "name": {
+        "en": "Organization",
+        "es": "Organización"
+       },
+       "points": 15,
+       "std": "SL.4",
+       "levels": [
+        {
+         "en": "Hook, the authorized number of clear parts (where from, interest or goal), memorable ending",
+         "es": "Gancho, el número autorizado de partes claras (de dónde eres, un interés o una meta) y un final memorable"
+        },
+        {
+         "en": "Authorized parts present; hook or ending could be stronger",
+         "es": "Las partes autorizadas están presentes; el gancho o el final podrían ser más fuertes"
+        },
+        {
+         "en": "One authorized part missing or hard to follow",
+         "es": "Falta una parte autorizada o es difícil de seguir"
+        },
+        {
+         "en": "Most authorized parts missing",
+         "es": "Faltan la mayoría de las partes autorizadas"
+        },
+        {
+         "en": "No speech content",
+         "es": "No hay contenido"
+        }
+       ],
+       "changed": "“three clear parts” → “the authorized number of clear parts” (1 or 2 supporting details)",
+       "supports": {
+        "en": "An authorized script or notes may carry the organization; using them is never a deduction.",
+        "es": "Un guion o notas autorizados pueden sostener la organización; usarlos nunca resta puntos."
+       }
+      },
+      {
+       "name": {
+        "en": "Object Connection",
+        "es": "Conexión con el objeto"
+       },
+       "points": 10,
+       "std": "SL.5",
+       "levels": [
+        {
+         "en": "Object shared and clearly explained; it reveals something real about you",
+         "es": "Objeto compartido y bien explicado; revela algo real sobre ti"
+        },
+        {
+         "en": "Object shared and connected",
+         "es": "Objeto compartido y conectado"
+        },
+        {
+         "en": "Object shared but connection unclear",
+         "es": "Objeto compartido pero la conexión no es clara"
+        },
+        {
+         "en": "Object named but not shared in any approved way",
+         "es": "Objeto nombrado pero no compartido de ninguna manera aprobada"
+        },
+        {
+         "en": "No object",
+         "es": "Sin objeto"
+        }
+       ],
+       "changed": "“shown” → “shared” (shown, or an authorized photo, drawing, image or description); Beginning = not shared in any approved way",
+       "supports": {
+        "en": "“Shared” means shown, or presented in a way the plan authorizes: a photo, a drawing, a digital image, or a spoken or written description when the object can't be brought or handled.",
+        "es": "«Compartido» significa mostrado, o presentado de una manera que el plan autoriza: una foto, un dibujo, una imagen digital, o una descripción oral o escrita cuando no se puede traer o manipular el objeto."
+       }
+      },
+      {
+       "name": {
+        "en": "Audience Connection",
+        "es": "Conexión con el público"
+       },
+       "points": 10,
+       "std": "SL.4",
+       "levels": [
+        {
+         "en": "Connects with the audience throughout, in the way the student's plan supports (for example eye contact, looking toward the room, facing the audience, expression or gestures, or through an approved communication device)",
+         "es": "Conecta con el público durante todo el discurso, de la manera que apoya su plan (por ejemplo, contacto visual, mirar hacia el salón, estar de frente al público, expresión o gestos, o mediante un dispositivo de comunicación aprobado)"
+        },
+        {
+         "en": "Connects with the audience at key moments (opening, main idea and ending) in the plan's way",
+         "es": "Conecta con el público en los momentos clave (inicio, idea principal y final) de la manera de su plan"
+        },
+        {
+         "en": "Connects with the audience at least once in the plan's way",
+         "es": "Conecta con el público al menos una vez de la manera de su plan"
+        },
+        {
+         "en": "Little connection with the audience in any approved way",
+         "es": "Poca conexión con el público de cualquier manera aprobada"
+        },
+        {
+         "en": "Did not present in any approved format",
+         "es": "No presentó en ningún formato aprobado"
+        }
+       ],
+       "changed": "the class rubric's card-reading levels are replaced by levels of connection in the plan's way (throughout · key moments · at least once · little); eye contact is one example, never a requirement",
+       "supports": {
+        "en": "Reading from authorized notes or a script, or speaking through AAC, is not a deduction: this row looks only at connection with the audience, in the plan's way.",
+        "es": "Leer de notas o de un guion autorizados, o hablar mediante CAA, no resta puntos: esta fila solo evalúa la conexión con el público, de la manera del plan."
+       }
+      },
+      {
+       "name": {
+        "en": "Voice",
+        "es": "Voz"
+       },
+       "points": 10,
+       "std": "SL.4 · SL.6",
+       "levels": [
+        {
+         "en": "Easy to understand throughout, well paced; formal English",
+         "es": "Fácil de entender todo el tiempo, buen ritmo; inglés formal"
+        },
+        {
+         "en": "Understandable; pace or fillers slightly distracting",
+         "es": "Se entiende; el ritmo o las muletillas distraen un poco"
+        },
+        {
+         "en": "Hard to understand at times, or rushed",
+         "es": "A veces difícil de entender, o apresurado"
+        },
+        {
+         "en": "Hard to understand for most of it",
+         "es": "Difícil de entender la mayor parte del tiempo"
+        },
+        {
+         "en": "Did not present in any approved format",
+         "es": "No presentó en ningún formato aprobado"
+        }
+       ],
+       "changed": "“easy to hear” → “easy to understand”, with approved supports counting at every level (not only Exceeds)",
+       "supports": {
+        "en": "At every level, speech through approved amplification, AAC, an interpreter or another approved support counts as the student's voice. “Formal English” applies to the student's own word choices.",
+        "es": "En todos los niveles, hablar mediante amplificación aprobada, CAA, un intérprete u otro apoyo aprobado cuenta como la voz del estudiante. «Inglés formal» se aplica a las palabras que el estudiante elige."
+       }
+      },
+      {
+       "name": {
+        "en": "Time (authorized length)",
+        "es": "Tiempo (duración autorizada)"
+       },
+       "points": 5,
+       "std": "SL.4",
+       "levels": [
+        {
+         "en": "Within the authorized length (see the timing table)",
+         "es": "Dentro de la duración autorizada (ver la tabla de tiempos)"
+        },
+        {
+         "en": "Meets band for the authorized length",
+         "es": "Banda «Cumple» de la duración autorizada"
+        },
+        {
+         "en": "Approaching band for the authorized length",
+         "es": "Banda «En camino» de la duración autorizada"
+        },
+        {
+         "en": "Beginning band for the authorized length",
+         "es": "Banda «Inicial» de la duración autorizada"
+        },
+        {
+         "en": "Did not present in any approved format",
+         "es": "No presentó en ningún formato aprobado"
+        }
+       ],
+       "changed": "“1:00–2:00” → explicit bands for each authorized length: above the window in the class rubric's 15-second steps; below it in 10-second steps because the windows are shorter (decision D-RC7-5b)",
+       "timing": {
+        "short": {
+         "label": {
+          "en": "30–60 seconds",
+          "es": "30–60 segundos"
+         },
+         "bands": [
+          "0:30–1:00",
+          "0:20–0:29 or 1:01–1:15",
+          "0:10–0:19 or 1:16–1:30",
+          "under 0:10 or over 1:30"
+         ]
+        },
+        "one": {
+         "label": {
+          "en": "about 1 minute",
+          "es": "aproximadamente 1 minuto"
+         },
+         "bands": [
+          "0:45–1:15",
+          "0:35–0:44 or 1:16–1:30",
+          "0:25–0:34 or 1:31–1:45",
+          "under 0:25 or over 1:45"
+         ]
+        }
+       },
+       "supports": {
+        "en": "Timing starts with the first word and ends with the last. Time a communication device or an interpreter takes counts as speaking time; pauses the plan authorizes (processing or device time) are not counted against the student.",
+        "es": "El tiempo empieza con la primera palabra y termina con la última. El tiempo que usa un dispositivo de comunicación o un intérprete cuenta como tiempo de discurso; las pausas que el plan autoriza (de procesamiento o del dispositivo) no se cuentan en contra del estudiante."
+       }
+      }
+     ],
+     "gate": {
+      "en": "Academic Integrity (required, unscored, unchanged): disclosure complete; any AI use only refined the student's own work. A teacher-authorized script is the student's own work.",
+      "es": "Integridad académica (obligatoria, sin puntos, sin cambios): divulgación completa; cualquier uso de IA solo mejoró el trabajo propio del estudiante. Un guion autorizado por el profesor es trabajo propio del estudiante."
+     },
+     "review": "Approved in principle (RC7 §5). Stays draft until Mr. Bennett approves these corrections and a fluent reviewer checks the Spanish; then set status to \"approved\" and move it into rubrics[]. High school pathway only.",
+     "version": "0.2",
+     "pathway": "hs",
+     "changes": [
+      {
+       "version": "0.2",
+       "date": "2026-11-29",
+       "note": "RC7 §5 corrections: supports never penalized (notes, scripts, amplification, AAC, other approved supports) at any level; audience connection judged in the plan's way; Object Connection accepts authorized alternatives; timing boundaries defined for each authorized length; integrity gate kept; high school pathway only. Still draft; fluent Spanish review required."
+      }
+     ],
+     "supportsAllLevels": {
+      "en": "At every level, approved supports are never penalized: authorized notes or a script, approved amplification, augmentative and alternative communication (AAC), an interpreter, or another support in the student's plan. Each row judges the skill the row names, through the student's approved way of communicating.",
+      "es": "En todos los niveles, los apoyos aprobados nunca se penalizan: notas o un guion autorizados, amplificación aprobada, comunicación aumentativa y alternativa (CAA), un intérprete u otro apoyo del plan del estudiante. Cada fila evalúa la habilidad que nombra, a través de la manera aprobada en que el estudiante se comunica."
+     }
+    }
+   ]
+  }
+ ],
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
+}

@@ -1,11 +1,12 @@
 name: Test, and deploy main to GitHub Pages
 
-# Tests run on every branch (dev included) and on pull requests.
-# Only the main branch can deploy to the live site. Two locks:
-# (Further safeguards in the build job: no preview switch file, and no unapproved concept-lesson content.)
-#   1. the build and deploy jobs below run only when the ref is refs/heads/main, even if someone
-#      starts this workflow by hand on another branch;
-#   2. recommended repo setting: Settings > Environments > github-pages > Deployment branches = main only.
+# Clean release tree (RC10, Nov 30, 2026; tools/release/public-tree.mjs). Tests run on every branch and pull request.
+# Only main deploys. Locks:
+#   1. the build and deploy jobs run only when the ref is refs/heads/main;
+#   2. recommended repo setting: Settings > Environments > github-pages > Deployment branches = main only;
+#   3. no preview switch file;
+#   4. the production filter runs again on site/ (already filtered in a stable release; it must change nothing that
+#      matters) and verifies the artifact; any unapproved content fails the deploy.
 on:
   push:
   pull_request:
@@ -28,7 +29,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Built-in Node test runner: no packages to install. A failing test stops the deploy.
       - run: node --test tests/*.test.mjs
   build:
     needs: test
@@ -36,18 +36,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Third lock: the development preview switch file must never reach the live site (see site/js/build.js).
       - name: Refuse to deploy a preview build
-        run: test ! -e site/data/preview.json || { echo "site/data/preview.json is for the preview repository only"; exit 1; }
-      # Fourth lock (approved Nov 25, 2026): concept lessons, objective checks, narration and lesson media that Mr. Bennett
-      # has not approved never reach the live site. The repository's site/ folder is not changed: drafts stay on dev and on
-      # the development preview. The artifact is a filtered copy, verified before upload; any unapproved content fails here.
+        run: test ! -e site/data/preview.json || { echo "site/data/preview.json is for the preview only"; exit 1; }
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build the production artifact without unapproved learn content
+      - name: Build and verify the production artifact (approved content only)
         run: node tests/tools/learn-prod-filter.mjs site _site
-      # The live site is site/ (Speak Up), filtered as above. The React app in src/ is kept for its content but not deployed.
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

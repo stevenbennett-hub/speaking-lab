@@ -765,6 +765,7 @@
       var e = F && F.days && F.days[k], d = lessons && lessons[k];
       if (!e || !d || !visible(e.status, ctx) || e.objectivesRev !== objectivesRev(d)) return [];
       return (e.checks || []).filter(function (c) {
+        if (c.lesson) return false; // a lesson's own Check the Goal (lessonChecksFor), not the day's
         if (path === "col") return c.aligns === "lang" || (d.col ? c.aligns === "col" : c.aligns === "learn");
         return c.aligns !== "col";
       }).map(function (c) { return Object.assign({ key: k, nid: "objcheck:" + k + ":" + c.id }, c); });
@@ -778,6 +779,19 @@
       if (seenText[tx]) return; seenText[tx] = 1; out.push(c);
     });
     return out;
+  }
+
+  /* Symbols and Meaning candidate (Mr. Bennett, Nov 28 §6 decision 3: per-lesson objectives and Check the Goal, approved in
+     principle). When a planned day hosts a second lesson with its own objectives, that lesson's goal checks are the
+     entries of the day marked lesson: <id>. Existing day-level checks, ids and progress are unchanged. */
+  function lessonChecksFor(key, L, F, path, ctx) {
+    var e = F && F.days && F.days[key]; if (!e || !L || !visible(e.status, ctx)) return [];
+    var col = !!(L.objectives && L.objectives.college);
+    return (e.checks || []).filter(function (c) {
+      if (c.lesson !== L.id) return false;
+      if (path === "col") return c.aligns === "lang" || (col ? c.aligns === "col" : c.aligns === "learn");
+      return c.aligns !== "col";
+    }).map(function (c) { return Object.assign({ key: key, nid: "objcheck:" + key + ":" + c.id }, c); });
   }
 
   /* ---------- the daily stages (shared by the Guided and Full Lesson views) ----------
@@ -852,6 +866,8 @@
       };
     });
     if (isObj(p.pref) && (p.pref.view === "guided" || p.pref.view === "full")) out.pref = { view: p.pref.view };
+    // Finding 011: Check the Goal passed, per planned day (":col" for the college check): { on: date, by: "check"|"teacher" }.
+    if (isObj(p.goals)) Object.keys(p.goals).forEach(function (g) { var e = p.goals[g]; if (/^w\d\dd[1-5](\.u[1-6]-[a-z0-9-]+)?(:col)?$/.test(g) && isObj(e) && /^\d{4}-\d{2}-\d{2}$/.test(e.on || "") && (e.by === "check" || e.by === "teacher")) (out.goals = out.goals || {})[g] = { on: e.on, by: e.by }; });
     if (isObj(p.days)) Object.keys(p.days).forEach(function (d) { var e = p.days[d]; if (/^\d{4}-\d{2}-\d{2}$/.test(d) && isObj(e) && str(e.stage) && e.stage.length < 80) out.days[d] = { stage: e.stage }; });
     return out;
   }
@@ -876,6 +892,8 @@
     return withEntry(P, pid, e);
   }
   function onStage(P, day, stageId) { var o = readProgress(P); o.days[day] = { stage: stageId }; return o; }
+  /** Finding 011: Check the Goal passed (the first time only; ids and dates, never the answers). */
+  function onGoal(P, gid, by, today) { var o = readProgress(P); o.goals = o.goals || {}; if (!o.goals[gid]) o.goals[gid] = { on: today, by: by === "teacher" ? "teacher" : "check" }; return o; }
   /** L5: what kind of activity a stage is, from the stage kind and the data (nothing is inferred from free text).
       Returns UI keys: individual, partner, speaking, presentation, writing, independent. Teacher-led instruction has no
       data yet, so it is never claimed. */
@@ -935,7 +953,10 @@
     practiceSoon: ["Practice question. Answering it here arrives in the next build; nothing is graded.", "Pregunta de práctica. Poder responderla aquí llega en la próxima versión; nada se califica."],
     answerNotes: ["Answer notes (teacher preview)", "Notas de respuestas (vista del maestro)"], correct: ["Correct", "Correcta"], notCorrect: ["Not correct", "No es correcta"],
     explanation: ["Explanation", "Explicación"], visualPlanned: ["Planned visual, not added yet", "Imagen prevista, aún no agregada"], image: ["Image", "Imagen"], enlarge: ["Enlarge diagram", "Ampliar diagrama"], textVersion: ["Text version of this graphic", "Versión en texto de este gráfico"],
-    endTitle: ["You reached the end of this lesson", "Llegaste al final de esta lección"], endBody: ["Look back at the key takeaways, or print the lesson to study later.", "Repasa las ideas clave o imprime la lección para estudiar después."],
+    endTitle: ["You reached the end of this lesson", "Llegaste al final de esta lección"],
+    // Finding 010: with the SkillScore Challenge the end panel is the lesson wrap-up; "complete" is said only after it.
+    wrapTitle: ["Lesson wrap-up: show what you know", "Cierre de la lección: demuestra lo que sabes"],
+    backSk: ["Return to the SkillScore Challenge", "Volver al Desafío SkillScore"], backSkNote: ["Your SkillScore and your place in the challenge are saved.", "Tu SkillScore y tu lugar en el desafío están guardados."], endBody: ["Look back at the key takeaways, or print the lesson to study later.", "Repasa las ideas clave o imprime la lección para estudiar después."],
     print: ["Printable version", "Versión para imprimir"], printNow: ["Print", "Imprimir"], answerPage: ["Answer notes", "Notas de respuestas"],
     circle: ["Circle your answer.", "Encierra tu respuesta."], circleAll: ["Circle every correct answer.", "Encierra todas las respuestas correctas."],
     noteAnswers: ["The answer notes are on the last page, so you can try first.", "Las notas de respuestas están en la última página, para que puedas intentarlo primero."],
@@ -947,6 +968,8 @@
     checkBtn: ["Check my response", "Revisar mi respuesta"],
     // Nov 28 (finding 003): scenario questions on example cards (data/learn/scenarios/, draft until approved).
     scenKick: ["Try it · What would you do?", "Inténtalo · ¿Qué harías?"], scenCompare: ["Compare two examples from the lesson", "Compara dos ejemplos de la lección"], chooseFirst: ["Choose an answer first, then check it.", "Primero elige una respuesta y luego revísala."],
+    // Finding 011: Check the Goal must be answered correctly before the lesson; feedback guides without giving the answer away.
+    tryAgainGate: ["Look back at the learning objective, then choose again. Try as many times as you need; it's never graded.", "Vuelve a leer el objetivo de aprendizaje y elige otra vez. Inténtalo las veces que necesites; nunca se califica."],
     right: ["Correct.", "Correcto."], notYet: ["Not yet.", "Todavía no."], yourChoice: ["Your choice", "Tu elección"],
     tryAgain: ["Change your answer and check again whenever you're ready. You can also continue: this never blocks you.", "Cambia tu respuesta y revísala otra vez cuando quieras. También puedes continuar: esto nunca te detiene."],
     priorRight: ["You answered this correctly before.", "Ya respondiste esto correctamente antes."],
@@ -1112,8 +1135,8 @@
       (k.kind === "multi" && !res.right ? " " + countLine(res, o) : "") + "</p>" +
       '<ul class="lr-fblist">' + res.selected.map(function (id) { var i = -1; opts.forEach(function (x, j) { if (x.id === id) i = j; }); var op = opts[i];
         return "<li><b>" + ui("yourChoice", o) + " " + String.fromCharCode(65 + i) + ":</b> " + esc(plain(op.feedback, o)) + "</li>"; }).join("") + "</ul>" +
-      '<p class="lr-expl"><b>' + ui("explanation", o) + ":</b> " + esc(plain(k.explanation, o)) + (o.lessonId ? " " + narr(o, "check:" + o.lessonId + ":" + k.id + ":explain", "mini", { subject: ui("nrE", o), label: ui("nrExpl", o) }) : "") + "</p>" +
-      (res.right ? "" : '<p class="lr-small">' + ui("tryAgain", o) + "</p>") + "</div>";
+      (o.gate && !res.right ? "" : '<p class="lr-expl"><b>' + ui("explanation", o) + ":</b> " + esc(plain(k.explanation, o)) + (o.lessonId ? " " + narr(o, "check:" + o.lessonId + ":" + k.id + ":explain", "mini", { subject: ui("nrE", o), label: ui("nrExpl", o) }) : "") + "</p>") +
+      (res.right ? "" : '<p class="lr-small">' + ui(o.gate ? "tryAgainGate" : "tryAgain", o) + "</p>") + "</div>";
   }
   /** An answerable knowledge check: native radio buttons or checkboxes in a fieldset, a Check button and a live region.
       o.checks[id] = { sel, result } (page memory only); o.prior[id] = true when answered correctly before. */
@@ -1178,6 +1201,41 @@
       extra: { subject, verb, label } for the control's accessible name. */
   function narr(o, id, kind, extra) { return o && typeof o.narr === "function" && !o.forPrint ? o.narr(id, kind, extra || {}) || "" : ""; }
   /** The body of one card (shared by the guided card and the printable version). */
+  /* Symbols and Meaning candidate (Nov 29): the Symbol Lab. Four words, each with its shared definition and possible
+     associations to explore (including "no particular feeling" and "prefer not to answer"). Choices are toggles on the
+     screen only: nothing is stored, sent, scored or required, and no one is asked to explain a personal experience. */
+  function symbolLabHtml(lab, o, forPrint) {
+    var words = lab.words || [];
+    if (forPrint) return '<ul class="lr-list">' + words.map(function (w) { return "<li><b>" + esc(plain(w.word, o)) + ":</b> " + esc(plain(w.denotation, o)) + "</li>"; }).join("") + "</ul>";
+    var es = o.lang === "es";
+    return '<div class="lr-symlab">' + words.map(function (w, i) {
+      var id = "lr-sym-" + i;
+      return '<div class="lr-symword" role="group" aria-labelledby="' + id + '"><p class="lr-symhead" id="' + id + '"><b>' + esc(plain(w.word, o)) + "</b> · <span>" + (es ? "Definición compartida: " : "Shared definition: ") + esc(plain(w.denotation, o)) + "</span></p>" +
+        '<p class="lr-small">' + (es ? "Asociaciones posibles (elige las que quieras o ninguna):" : "Possible associations (choose any, or none):") + '</p><p class="lr-symchips">' +
+        (w.choices || []).map(function (ch) { return '<button type="button" class="lr-symchip" aria-pressed="false" data-lr-sym>' + esc(plain(ch, o)) + "</button>"; }).join(" ") + "</p></div>";
+    }).join("") + (lab.note ? '<p class="lr-small lr-symnote">' + esc(plain(lab.note, o)) + " " + (es ? "Nada se guarda ni se comparte." : "Nothing is saved or shared.") + "</p>" : "") + "</div>";
+  }
+  /* Module 1 consistency A-4 (Mr. Bennett, Nov 29 evening: "review longer instructional cards for readability and
+     meaningful chunking"): a paragraph longer than CHUNK_WORDS English words is shown as two paragraphs, split at the
+     sentence boundary nearest its middle (each language at its own boundary). Display only: the words, the card, its
+     narration script and revision are unchanged, so existing recordings stay valid. */
+  var CHUNK_WORDS = 60;
+  function splitMid(t) {
+    var parts = String(t).match(/[^.!?]+[.!?]+["”»)]*\s*/g); if (!parts || parts.length < 2 || parts.join("") !== String(t)) return null;
+    var total = String(t).length, run = 0, best = -1, bestD = Infinity;
+    for (var i = 0; i < parts.length - 1; i++) { run += parts[i].length; var d = Math.abs(run - total / 2); if (d < bestD) { bestD = d; best = i; } }
+    return [parts.slice(0, best + 1).join("").trim(), parts.slice(best + 1).join("").trim()];
+  }
+  function chunkBody(b) {
+    if (!isObj(b) || !Array.isArray(b.en)) return b;
+    var en = [], es = Array.isArray(b.es) ? [] : b.es, changed = false;
+    b.en.forEach(function (p, i) {
+      var ps = Array.isArray(b.es) ? b.es[i] : null, se = words(p) > CHUNK_WORDS ? splitMid(p) : null, ss = se && ps != null ? splitMid(ps) : null;
+      if (se && (ps == null || ss)) { en.push(se[0], se[1]); if (ss) es.push(ss[0], ss[1]); changed = true; }
+      else { en.push(p); if (Array.isArray(b.es) && ps != null) es.push(ps); }
+    });
+    return changed ? Object.assign({}, b, { en: en, es: es }) : b;
+  }
   function cardBody(L, c, o, forPrint) {
     var vocab = {}; (L.vocabulary || []).forEach(function (v) { vocab[v.id] = v; });
     var out = [];
@@ -1187,7 +1245,10 @@
       out.push('<ul class="lr-goals">' + (o.path === "col" && ob.college ? '<li><b>' + ui("colobj", o) + ":</b> " + T("span", ob.college, o, "", true) + "</li>" : "") +
         "<li><b>" + ui("lobj", o) + ":</b> " + T("span", ob.learn, o, "", true) + "</li><li><b>" + ui("langobj", o) + ":</b> " + T("span", ob.lang, o, "", true) + "</li></ul>");
     }
-    if (c.body) out.push(T("p", c.body, o));
+    if (c.body) out.push(T("p", chunkBody(c.body), o));
+    // Finding 027 (Nov 29, draft): The Bulldog Speaking Way poster and Duke's per-skill coaching panels (SLSpeakingWay).
+    if (root.SLSpeakingWay && c.speakingWay) out.push(root.SLSpeakingWay.graphic(o.lang === "es" ? "es" : "en", { idx: c.id, links: !!c.speakingWayLinks && !forPrint }));
+    if (root.SLSpeakingWay && c.speakingWayLetter) out.push(root.SLSpeakingWay.coach(c.speakingWayLetter, o.lang === "es" ? "es" : "en", { forPrint: !!forPrint }));
     if (c.list) { var li = pickT(c.list, o); out.push('<ul class="lr-list"' + langAttr(li, o) + ">" + li.t.map(function (s) { return "<li>" + fmt(s) + "</li>"; }).join("") + "</ul>"); }
     if (c.type === "vocabulary") {
       var anyCognate = false;
@@ -1207,13 +1268,19 @@
       var yes = e.kind !== "nonExample", why = forPrint ? '<p class="lr-whytext"><b>' + ui("why", o) + "</b> " + esc(plain(e.why, o)) + "</p>" : '<details class="lr-whybox"><summary>' + ui("why", o) + "</summary>" + T("p", e.why, o) + "</details>";
       var label = e.label && plain(e.label, o) ? esc(plain(e.label, o)) : ui(yes ? "example" : "nonExample", o);
       return '<li class="lr-exitem ' + (yes ? "is-yes" : "is-no") + '"><p class="lr-exlabel"><span aria-hidden="true">' + (yes ? ICONS.yes : ICONS.no) + "</span> " + label + "</p>" + T("p", e.text, o, "lr-extext") + why + "</li>"; }).join("") + "</ul>" + (scen ? "</details>" : ""));
+    if (c.type === "practice" && c.symbolLab) out.push(symbolLabHtml(c.symbolLab, o, forPrint));
     if (c.type === "practice") out.push(practiceBody(c, o, forPrint, o.nextIndex));
     if (c.type === "check") out.push(forPrint || o.interactive === false ? checkPreview(c.check, o, forPrint) : checkInteractive(c.check, o));
     if (c.type === "takeaways") { var pt = pickT(c.points, o); out.push('<ul class="lr-take"' + langAttr(pt, o) + ">" + pt.t.map(function (s) { return '<li><span aria-hidden="true" class="lr-star">' + ICONS.star + "</span> " + fmt(s) + "</li>"; }).join("") + "</ul>"); }
+    // Finding 031 (Nov 29, candidate): optional "Explore the Theory" links to related Theory Library entries. Links only:
+    // nothing is recorded, nothing unlocks, and the entry offers "Back to your lesson" (page memory).
+    if (c.type === "takeaways" && !forPrint && root.SLTheory && L && L.id) out.push(root.SLTheory.exploreHtml(L.id, o.lang === "es" ? "es" : "en", "", o.path === "col" ? "col" : "hs"));
     if (c.type === "lab") out.push(forPrint ? '<ul class="lr-list">' + (c.links || []).map(function (l) { var x = linkHtml(l, o).replace(/<[^>]+>/g, " "); return "<li>" + norm(x) + "</li>"; }).join("") + "</ul>" : '<ul class="lr-links">' + (c.links || []).map(function (l) { return linkHtml(l, o); }).join("") + "</ul>");
     if (!(c.image && c.image.layout === "hero")) out.push(figure(c.image, o, forPrint)); // C9: a hero image is drawn before the heading
     out.push(mllBlock(c, o, vocab));
     if (!forPrint && c.readingIds) out.push(exploreBlock((L.readings || []).filter(function (x) { return c.readingIds.indexOf(x.id) >= 0 && x.role === "explore" && x.path === o.path; }), o, false, false));
+    // RC9: optional poster links and the recurring PVLEGS reference on rehearsal lessons (never in print; data: speaking-way.json placements).
+    if (root.SLSpeakingWay && root.SLSpeakingWay.asides && !forPrint) out.push(root.SLSpeakingWay.asides(L.id, c.id, o.lang === "es" ? "es" : "en"));
     return out.join("");
   }
   function chips(L, o, P) {
@@ -1239,7 +1306,7 @@
     var P = o.placement || { kind: "initial" }, cards = placementCards(L, P, o.path), n = cards.length;
     i = Math.max(0, Math.min(i, n));
     var mins = placementMinutes(L, P, o.path), end = i === n, c = cards[i];
-    var steps = '<nav class="lr-progress" aria-label="' + ui("cards", o) + '"><p class="lr-count" id="lr-count">' + (end ? ui("endTitle", o) : ui("card", o) + " " + (i + 1) + " " + ui("of", o) + " " + n) + '</p><ol class="lr-steps">' +
+    var steps = '<nav class="lr-progress" aria-label="' + ui("cards", o) + '"><p class="lr-count" id="lr-count">' + (end ? ui(o.endExtra ? "wrapTitle" : "endTitle", o) : ui("card", o) + " " + (i + 1) + " " + ui("of", o) + " " + n) + '</p><ol class="lr-steps">' +
       cards.map(function (k, j) { return '<li><button type="button" class="lr-dot' + (j < i ? " is-past" : "") + '" data-lr-go="' + j + '"' + (j === i ? ' aria-current="step"' : "") + ' aria-label="' + ui("goTo", o) + " " + (j + 1) + ": " + esc(plain(k.heading, o)) + '"></button></li>'; }).join("") +
       '</ol><div class="lr-bar" aria-hidden="true"><span style="width:' + Math.round(100 * Math.min(i + (end ? 0 : 1), n) / Math.max(n, 1)) + '%"></span></div></nav>';
     var reviewIntro = P.kind === "review" && i === 0 && L.reviewPlan && L.reviewPlan.intro ? T("p", L.reviewPlan.intro, o, "lr-reviewintro") : "";
@@ -1251,7 +1318,7 @@
     // Challenge, on first-time placements only (never on reviews or Extended Learning); never a step, never required.
     var recap = end && o.recap && P.kind !== "review" && P.kind !== "extended" ? o.recap : "";
     var body = end && o.endExtra
-      ? '<article class="lr-card lr-end lr-complete" aria-labelledby="lr-h"><h2 class="lr-h2" id="lr-h" tabindex="-1">' + ui("endTitle", o) + "</h2>" + recap + o.endExtra +
+      ? '<article class="lr-card lr-end lr-complete" aria-labelledby="lr-h"><h2 class="lr-h2" id="lr-h" tabindex="-1">' + ui("wrapTitle", o) + "</h2>" + recap + (o.lsEnd || "") + o.endExtra +
         '<details class="lr-endmore"><summary>' + ui("record", o) + " · " + ui("sources", o) + "</summary>" + recordHtml(o.record, o) + exploreBlock(exploreReadings(L, o.path), o, false, false) + sourcesBlock(L, o, false) + "</details></article>"
       : end
       ? '<article class="lr-card lr-end" aria-labelledby="lr-h"><h2 class="lr-h2" id="lr-h" tabindex="-1">' + ui("endTitle", o) + '</h2><p class="lr-text">' + ui("endBody", o) + "</p>" + recap +
@@ -1260,7 +1327,7 @@
         (c.image && c.image.layout === "hero" ? figure(c.image, o, false) : "") +
         (c.path === "col" ? '<p class="lr-kicker lr-colkick">' + ui("college", o) + "</p>" : "") + reviewIntro +
         T("h2", c.heading, o, "lr-h2", true).replace("<h2", '<h2 id="lr-h" tabindex="-1"') + narr(o, "concept:" + L.id + ":" + c.id, "card") +
-        '<div class="lr-content">' + cardBody(L, c, o, false) + "</div>" +
+        '<div class="lr-content">' + cardBody(L, c, o, false) + "</div>" + (o.lsBox || "") /* Finding 019: the student's learning supports (js/supports.js) */ +
         (o.teacher ? '<p class="lr-meta sl2-noprint">' + esc(c.id) + " · " + esc(c.type) + (c.path && c.path !== "all" ? " · " + esc(c.path) : "") + " · " + (c.sourceIds || []).map(esc).join(", ") + "</p>" : "") + "</article>";
     var nav = '<div class="lr-nav sl2-noprint"><button type="button" class="btn lr-back" data-lr-go="' + (i - 1) + '"' + (i === 0 ? " disabled" : "") + ">← " + ui("back", o) + "</button>" +
       (end ? "" : '<button type="button" class="btn primary lr-next" data-lr-go="' + (i + 1) + '">' + ui(i === n - 1 ? "finish" : "cont", o) + " →</button>") + "</div>";
@@ -1270,7 +1337,10 @@
       // C12 Phase E: the optional Speaking Lab Conversation (js/conversations.js fills the slot), first card of a first-time
       // placement only: never on review placements, later cards or the end panel, never a step and never required.
       (i === 0 && o.convo && P.kind !== "review" ? o.convo : "") +
-      steps + resume + '<div class="lr-stage">' + body + "</div>" + nav +
+      steps + resume +
+      // Finding 010: revisiting a card after the challenge started: one way back, and the score is never touched.
+      (!end && o.backToChallenge ? '<p class="lr-return sl2-noprint"><button type="button" class="linkbtn" data-lr-go="' + n + '">↩ ' + ui("backSk", o) + '</button> <span class="sl2-small">' + ui("backSkNote", o) + "</span></p>" : "") +
+      '<div class="lr-stage">' + body + "</div>" + nav +
       '<p class="sr" role="status" aria-live="polite" id="lr-live"></p>' + (end ? "" : sourcesBlock(L, o, false)) + "</div>";
   }
   /** The printable, accessible alternative: every card of the pathway in order; answer notes on the last page. */
@@ -1291,7 +1361,20 @@
   }
   var view = { UI: UI, esc: esc, fmt: fmt, pickT: pickT, cardBody: cardBody, guided: guided, printable: printable, chips: chips, checkInteractive: checkInteractive, feedbackHtml: feedbackHtml, recordHtml: recordHtml, linkHtml: linkHtml };
 
+  /* D-010-1 (Mr. Bennett, Nov 29, 2026): Teacher-Led Classroom Mode. The teacher projects a short class code for one date;
+     a student who types it follows the teacher's pace in today's class meeting on that device. The code is derived from
+     the date and the public teacher-code hash, so it is a classroom pacing convenience, never security. */
+  var CLASS_ALPHA = "ACDEFHJKLMNPRTUVWXY3479";
+  function classCode(day, salt) {
+    var str = String(salt || "") + "|" + String(day || ""), h = 0x811c9dc5;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul ? Math.imul(h, 16777619) >>> 0 : (h * 16777619) >>> 0; }
+    var out = ""; for (var j = 0; j < 4; j++) { out += CLASS_ALPHA[h % CLASS_ALPHA.length]; h = Math.floor(h / CLASS_ALPHA.length) ^ (j * 2654435761 >>> 0); h = h >>> 0; }
+    return out;
+  }
+  function classCodeMatch(typed, day, salt) { return String(typed || "").toUpperCase().replace(/[^A-Z0-9]/g, "") === classCode(day, salt); }
+
   var core = {
+    classCode: classCode, classCodeMatch: classCodeMatch,
     SCHEMA: SCHEMA, ROUTES: ROUTES, CARD_LIMITS: CARD_LIMITS, EXPECT: EXPECT, TITLES: TITLES,
     rev: rev, norm: norm, words: words, cardsFor: cardsFor,
     validateLesson: validateLesson, validateManifest: validateManifest, validateObjectiveChecks: validateObjectiveChecks, validateNarration: validateNarration,
@@ -1299,9 +1382,9 @@
     audioState: audioState, lessonNarrationIds: lessonNarrationIds, dailyNarrationIds: dailyNarrationIds, expectId: expectId, expectKey: expectKey,
     placementId: placementId, placementsFor: placementsFor, fallbacksFor: fallbacksFor, extendedCatalog: extendedCatalog,
     CORE_ID_RE: CORE_ID_RE, EXT_ID_RE: EXT_ID_RE, GROUP_KEYS: GROUP_KEYS, visible: visible, placementCards: placementCards, placementMinutes: placementMinutes,
-    objectiveChecksFor: objectiveChecksFor, stages: stages,
+    objectiveChecksFor: objectiveChecksFor, lessonChecksFor: lessonChecksFor, stages: stages,
     checkResult: checkResult, pacingText: pacingText, pacingChapters: pacingChapters, chapterLink: chapterLink, assignedReadings: assignedReadings,
-    placementAssigned: placementAssigned, onView: onView, stageTypes: stageTypes, meetingTiming: meetingTiming, exploreReadings: exploreReadings, emptyProgress: emptyProgress, readProgress: readProgress, onCard: onCard, onAnswer: onAnswer, onStage: onStage, summary: summary, history: history,
+    placementAssigned: placementAssigned, onView: onView, stageTypes: stageTypes, meetingTiming: meetingTiming, exploreReadings: exploreReadings, emptyProgress: emptyProgress, readProgress: readProgress, onCard: onCard, onAnswer: onAnswer, onStage: onStage, onGoal: onGoal, summary: summary, history: history,
     view: view
   };
 
@@ -1319,6 +1402,73 @@
       return { teacher: teacher, preview: !!(root.SLBuild && root.SLBuild.preview) };
     };
     api.ctx = ctx;
+    /* Finding 010 (Mr. Bennett, Nov 29, 2026): proficiency-based progression. A Module lesson is locked while the lesson
+       before it in the module (manifest order) has a SkillScore Challenge that is not complete on this pathway (80, or a
+       teacher's authorization). Never for teacher view, review placements, Extended Learning or a lesson file; never for a
+       lesson already complete (no relock); release dates still apply first. A classroom pacing control, not security. */
+    function lockOf(id, path) {
+      var S = root.SLSkill; if (!S || !S.gate || !S.core || !api.manifest || ctx().teacher || !/^u\d-/.test(id || "")) return null;
+      var own = S.gate(id, path); if (own.required && own.met) return null;
+      var nav = S.core.nextLesson(api.manifest, id); if (!nav.prev) return null;
+      var g = S.gate(nav.prev.lesson, path); if (!g.required || g.met) return null;
+      return { prev: nav.prev.lesson, key: nav.prev.key, best: g.best || 0, need: g.need || 80, error: !!g.error };   // error: the Challenge failed to load
+    }
+    api.lockOf = lockOf;
+    var SKREADY = false, SKWAIT = false;
+    function lockHtml(L, lk, path, goIndex) {
+      var es = lng() === "es", T2 = function (v) { return view.esc(isObj(v) ? (es ? v.es || v.en : v.en) : v || ""); };
+      var P = LCACHE[lk.prev], pt = P ? T2(P.title) : view.esc(lk.prev), lt = T2(L.title);
+      var go = goIndex >= 0 ? '<button type="button" class="btn primary" data-cm-goend="' + goIndex + '">' + (es ? "Ir al Desafío SkillScore" : "Go to the SkillScore Challenge") + "</button>"
+        : '<a class="btn primary" href="#/concept/' + view.esc(lk.prev) + '/challenge">' + (es ? "Ir al Desafío SkillScore" : "Go to the SkillScore Challenge") + "</a>";
+      return '<section class="lr-lock" aria-labelledby="lr-lock-h" data-lr-locked="' + view.esc(L.id) + '"><p class="lr-lockicon" aria-hidden="true">🔒</p>' +
+        '<h2 class="lr-h2" id="lr-lock-h" tabindex="-1">' + (es ? "Esta lección se desbloquea con SkillScore 80" : "This lesson unlocks at SkillScore 80") + "</h2>" +
+        "<p>" + (es ? "Llega a SkillScore 80 en «" + pt + "» para abrir «" + lt + "». Tu SkillScore más alto allí hasta ahora: " + lk.best + "."
+          : "Reach a SkillScore of 80 in “" + pt + "” to open “" + lt + ".” Your highest SkillScore there so far: " + lk.best + ".") + "</p>" +
+        "<p>" + (es ? "Tu práctica, tu puntaje y tu lugar guardado se conservan. Las lecciones que ya completaste siempre quedan abiertas para repasar. La práctica no es una calificación de Canvas."
+          : "Your practice, your score and your saved place are kept. Lessons you have completed always stay open for review. Practice is not a Canvas grade.") + "</p>" +
+        // Morning review (Nov 29): when the previous lesson's Challenge failed to load, say so and offer Try again; never a
+        // silent pass. The teacher's authorization below stays the explicit exception.
+        (lk.error ? '<p class="lr-lockerr" role="alert">' + (es ? "No se pudo cargar el Desafío SkillScore de esa lección. Es un problema de conexión; tu trabajo se guarda."
+          : "The SkillScore Challenge for that lesson didn't load. It's a connection problem; your work is saved.") + ' <button type="button" class="btn" data-sk-retry="' + view.esc(lk.prev) + '">' + (es ? "Intentar de nuevo" : "Try again") + "</button></p>" : "") +
+        '<p class="sl2-btns">' + go + "</p>" + (root.SLSkill && root.SLSkill.overrideHtml ? root.SLSkill.overrideHtml(lk.prev, path, lng()) : "") + "</section>";
+    }
+    api.lockHtml = lockHtml;
+    /* Finding 011 outside the class meeting: the same goal checks (the lesson's planned day), the same rule and record. */
+    var RGC = {};
+    function goalGateOf(L, r, o) {
+      if (ctx().teacher || !/^u1-/.test(L.id || "")) return null; // Module 1 only for now, as in the class meeting
+      var pid = placementOf(L, r), key = String(pid).split("@")[1] || ""; if (!/^w\d\dd[1-5]$/.test(key)) return null;
+      var D = root.SL_DATA || {}, own = lessonChecksFor(key, L, api.objchecks, o.path, ctx());
+      var checks = own.length ? own : objectiveChecksFor([key], api.objchecks, D.lessons && D.lessons.days, o.path, ctx());
+      if (!checks.length) return null;
+      var gid = key + (own.length ? "." + L.id : "") + (o.path === "col" ? ":col" : ""), P = loadP(); if (P.goals && P.goals[gid]) return null;
+      return { key: key, gid: gid, checks: checks, own: own.length > 0 };
+    }
+    function routeGoalHtml(L, g, o) {
+      var es = lng() === "es", D = root.SL_DATA || {}, d = ((D.lessons && D.lessons.days) || {})[g.key] || {}, pick2 = function (v) { return isObj(v) ? (es ? v.es || v.en : v.en) : v || ""; };
+      if (g.own && L.objectives) d = { learn: L.objectives.learn, lang: L.objectives.lang, col: L.objectives.college };
+      var col = o.path === "col" && d.col, learn = pick2(col ? d.col : d.learn), lang = pick2(d.lang), st = RGC[g.gid] || (RGC[g.gid] = {});
+      return '<section class="lr-goalgate" data-lr-goal="' + view.esc(g.gid) + '" aria-labelledby="lr-goal-h"><p class="app-eyebrow">' + view.esc(pick2(L.title)) + '</p>' +
+        '<h1 class="sl2-h1" id="lr-goal-h" tabindex="-1">' + (es ? "Revisa la meta" : "Check the Goal") + "</h1>" +
+        '<p class="cm-note">' + (es ? "Antes de la lección: demuestra que comprendes lo que vas a aprender. Responde bien para continuar; inténtalo las veces que necesites. Nunca se califica." : "Before the lesson: show that you understand what you will learn. Answer correctly to continue; try as many times as you need. It is never graded.") + "</p>" +
+        (learn ? "<p><b>" + (es ? "Objetivo de aprendizaje" : "Learning objective") + ":</b> " + view.esc(learn) + "</p>" : "") + (lang ? "<p><b>" + (es ? "Objetivo de lenguaje" : "Language objective") + ":</b> " + view.esc(lang) + "</p>" : "") +
+        g.checks.map(function (c) { var k = Object.assign({}, c, { id: c.key + c.id }); return '<div class="gl-objcheck cm-choices" data-gl-objcheck="' + view.esc(k.id) + '">' + view.checkInteractive(k, Object.assign({}, o, { gate: true, checks: st, lessonId: null })) + "</div>"; }).join("") + '<div class="lr-goalready"></div></section>';
+    }
+    function routeGoalCheck(box, id, fs) {
+      if (!CUR || !CUR.L || !fs) return;
+      var o = opts({ kind: CUR.r.kind }), g = goalGateOf(CUR.L, CUR.r, o); if (!g) { draw(); return; }
+      var c0 = g.checks.filter(function (c) { return c.key + c.id === id; })[0]; if (!c0) return;
+      var k = Object.assign({}, c0, { id: id }), sel = Array.prototype.map.call(fs.querySelectorAll("input:checked"), function (x) { return x.value; });
+      var res = checkResult(k, sel), st = RGC[g.gid] || (RGC[g.gid] = {}); st[id] = { sel: res.selected, result: res };
+      var fb = $("lr-fb-" + id); if (fb) fb.innerHTML = view.feedbackHtml(k, Object.assign({}, o, { gate: true }), res);
+      if (res.right && g.checks.every(function (c) { var x = st[c.key + c.id]; return x && x.result && x.result.right; })) {
+        saveP(onGoal(loadP(), g.gid, "check", todayIso()));
+        var es = lng() === "es";
+        var rb = box.querySelector(".lr-goalready"); if (rb) rb.innerHTML = ('<div class="cm-ready" role="status"><p class="cm-ready-h"><span aria-hidden="true">✓ </span>' + (es ? "¡Todo listo para aprender!" : "You're ready to learn!") + '</p><p><button type="button" class="btn primary" data-lr-go="0">' + (es ? "Empezar la lección" : "Start the lesson") + " →</button></p></div>") +
+          (root.SLDuke ? root.SLDuke.html("goalSuccess", { lang: es ? "es" : "en", context: CUR.L.id, compact: true }) : "");
+        var b = box.querySelector(".cm-ready .btn"); if (b) b.focus();
+      }
+    }
     /** Resolves once the manifest, the objective checks and the narration list are loaded (or found missing). */
     api.ready = Promise.all([
       get("data/learn/index.json", { schema: 1, placements: [] }),
@@ -1326,7 +1476,9 @@
       get("data/narration.json", { schema: 1, items: {} }),
       // Nov 28 (finding 003): scenario questions (draft: teacher view and preview only until approved; never in production).
       get("data/learn/scenarios/u1-meeting1.json", { schema: 1, scenarios: {} })
-    ]).then(function (v) { api.manifest = v[0]; api.objchecks = v[1]; api.narration = v[2]; api.scenarios = visible(v[3].status, ctx()) ? v[3].scenarios || {} : {}; return api; });
+    ]).then(function (v) { api.manifest = v[0]; api.objchecks = v[1]; api.narration = v[2]; api.scenarios = visible(v[3].status, ctx()) ? v[3].scenarios || {} : {}; return api; })
+      // Finding 031 (Nov 29, candidate): wait for the Theory Library's data too (theory.js loads first), never failing without it.
+      .then(function (a) { var t = root.SLTheory && root.SLTheory.ready; return t ? t.then(function () { return a; }, function () { return a; }) : a; });
     /** One concept lesson (cached), or null if it is missing, invalid, or not visible to this viewer. */
     api.lesson = function (id) {
       if (!ID_RE.test(id || "")) return Promise.resolve(null);
@@ -1334,7 +1486,9 @@
         if (!L) return null;
         var v = validateLesson(L, { file: id });
         if (v.errors.length) { if (ctx().teacher || ctx().preview) console.warn("Concept lesson " + id + " has errors:", v.errors); return null; }
-        return L;
+        // Finding 027: a lesson that shows The Bulldog Speaking Way waits for its words (never blocks: ready resolves either way).
+        var sw = true; /* RC9: any lesson may carry a Speaking Way aside (poster link or PVLEGS reference), so wait for its words */
+        return sw && root.SLSpeakingWay && root.SLSpeakingWay.ready ? root.SLSpeakingWay.ready.then(function () { return L; }) : L;
       });
       return cache[id].then(function (L) { var ok = L && visible(L.status, ctx()) ? L : null; if (ok) LCACHE[id] = ok; return ok; });
     };
@@ -1353,6 +1507,12 @@
       return (FIRST[k] = out);
     }
     api.firstMeetings = firstMeetings;
+    /** Finding 025: the first class date (this group's live schedule) whose planned days include a lesson key. */
+    api.keyFirstDate = function (key, g) {
+      g = g || (root.SL2 && root.SL2.group ? root.SL2.group() : null); var Xx = root.SL2, S = root.SLSchedule; if (!g || !Xx || !S || !Xx.opts || !Xx.dayParts) return null;
+      try { var ms = S.meetings(Xx.opts(g)); for (var i = 0; i < ms.length; i++) { if (ms[i].extendOf) continue; var dp = Xx.dayParts(null, ms[i].date, g); if (dp && dp.keys && dp.keys.indexOf(key) >= 0) return ms[i].date; } } catch (e) {}
+      return null;
+    };
     api.forMeeting = function (day, group) {
       return api.ready.then(function () {
         var SL2 = root.SL2, M = SL2 && SL2.lessonModel ? SL2.lessonModel(day, group) : null;
@@ -1418,6 +1578,7 @@
       // C8: an Extended Learning lesson has one fixed placement, <id>@extended (never a planned day).
       // C12 Phase C: ".../card/cNN" opens that card (the Unit Review's study plan links to the card to revisit).
       var ci = a.indexOf("card"), card = ci >= 0 && /^c\d{2}$/.test(String(a[ci + 1])) ? a[ci + 1] : null;
+      if (a.indexOf("challenge") > 0) card = "__end"; // Finding 010: …/challenge opens the lesson wrap-up (the SkillScore Challenge)
       return { page: a[a.length - 1] === "print" ? "print" : "lesson", id: m ? m[1] : a[0], key: m ? m[2] : null, kind: EXT_ID_RE.test(String(a[0])) ? "extended" : a[1] === "review" ? "review" : "initial", card: card };
     }
     /* ---------- L3: where practice is kept ---------- */
@@ -1465,6 +1626,19 @@
       return p ? L.id + "@" + p.key : L.id + "@preview";
     }
     var todayIso = function () { try { return X && X.today ? X.today() : new Date().toISOString().slice(0, 10); } catch (e) { return new Date().toISOString().slice(0, 10); } };
+    /* D-010-1: Teacher-Led Classroom Mode is stored for one date only ({ v, day }) and ends by itself the next day. It never
+       writes SkillScore, Check the Goal or badges. Independent learning (lesson routes, other days) keeps every requirement. */
+    var CLASS_KEY = "speakup-classmode-v1";
+    function classSalt() { var D = root.SL_DATA || {}; return (D.access && D.access.teacher && D.access.teacher.codeHash) || ""; }
+    function classModeOn(day) {
+      if (!day || day !== todayIso()) return false;
+      try { var r = JSON.parse(root.localStorage.getItem(CLASS_KEY) || "null"); return !!(r && r.day === day); } catch (e) { return false; }
+    }
+    api.classCode = function (day) { return classCode(day || todayIso(), classSalt()); };
+    api.classModeOn = function (day) { return classModeOn(day || todayIso()); };
+    api.classModeSet = function (on, day) {
+      try { root.localStorage.setItem(CLASS_KEY, JSON.stringify({ v: 1, day: on ? day || todayIso() : null })); } catch (e) {}   // ending the mode writes day: null (learn.js never removes keys)
+    };
     /** The saved-position key for the current view: placement and pathway (cards differ by pathway). */
     function posKey() { return placementOf(CUR.L, CUR.r) + "|" + opts({ kind: CUR.r.kind }).path; }
     function checkOf(L, id) { var k = null; (L.cards || []).forEach(function (c) { if (c.check && c.check.id === id) k = c.check; }); return k; }
@@ -1485,7 +1659,12 @@
     function load(id) {
       if (LOCAL[id]) return Promise.resolve({ L: LOCAL[id], src: "file" });
       if (!ID_RE.test(id || "")) return Promise.resolve(null);
-      return get("data/learn/" + id + ".json", null).then(function (L) { return L ? { L: L, src: "site" } : null; });
+      // Finding 027: the concept route also waits for The Bulldog Speaking Way's words when the lesson shows them.
+      return get("data/learn/" + id + ".json", null).then(function (L) {
+        if (!L) return null;
+        var sw = true; /* RC9: any lesson may carry a Speaking Way aside (poster link or PVLEGS reference), so wait for its words */
+        return sw && root.SLSpeakingWay && root.SLSpeakingWay.ready ? root.SLSpeakingWay.ready.then(function () { return { L: L, src: "site" }; }, function () { return { L: L, src: "site" }; }) : { L: L, src: "site" };
+      });
     }
     function draw() {
       var el = $("lr-root"); if (!el || !CUR) return;
@@ -1501,9 +1680,24 @@
       if (!CUR.L) { el.innerHTML = '<div class="sl2-card lr-msg"><h1 class="sl2-h1">' + Lx("Lesson not found", "Lección no encontrada") + "</h1><p>" + Lx("There is no concept lesson with that name on the site yet.", "Todavía no hay una lección de concepto con ese nombre en el sitio.") + ' <a href="#/concept">' + Lx("All concept lessons", "Todas las lecciones de concepto") + "</a></p></div>"; return; }
       if (CUR.v.errors.length) { el.innerHTML = toolbar(r, o) + '<div class="sl2-card lr-msg"><h1 class="sl2-h1">' + view.esc(CUR.L.id || r.id) + "</h1><p>" + Lx("This lesson has validation errors, so it isn't shown. Fix them (or report them to the content author) and open it again.", "Esta lección tiene errores de validación, por eso no se muestra. Corrígelos (o infórmalos al autor del contenido) y vuelve a abrirla.") + "</p></div>" + problems(CUR.v); return; }
       o.assigned = assignedFor(CUR.L, r, o.path);
+      // Finding 010: a lesson whose previous lesson is not complete yet (SkillScore 80 or a teacher's authorization) shows
+      // the lock panel instead of its cards or printable version, on every route (bookmarks, links, Full Lesson view).
+      // Until every SkillScore bank is known (js/skillscore.js loads last) a Module lesson waits, so a fresh load or a
+      // bookmark never shows a locked lesson's cards for a moment. A slow or missing skillscore.js never hangs it (8 s).
+      if (!SKREADY && CUR.src === "site" && /^u\d-/.test(CUR.L.id) && !ctx().teacher) {
+        el.innerHTML = '<p class="sl2-small">' + Lx("Loading…", "Cargando…") + "</p>";
+        if (!SKWAIT) { SKWAIT = true; var done = function () { if (SKREADY) return; SKREADY = true; if (CUR) draw(); };
+          var tryReady = function () { if (root.SLSkill && root.SLSkill.ready) root.SLSkill.ready.then(done); else root.setTimeout(tryReady, 100); }; tryReady(); root.setTimeout(done, 8000); }
+        return;
+      }
+      var lk = CUR.src === "site" && r.kind === "initial" ? lockOf(CUR.L.id, o.path) : null;
+      if (lk) { if (!LCACHE[lk.prev]) api.lesson(lk.prev).then(function () { if (CUR && CUR.L && CUR.L.id === r.id) draw(); }); el.innerHTML = toolbar(r, o) + lockHtml(CUR.L, lk, o.path, -1); return; }
+      // Finding 011: opened on its own (a link, a bookmark, Continue to Next Lesson), a lesson first asks its Check the Goal.
+      var gg = (!CUR.embedded || CUR.standalone) && CUR.src === "site" && r.kind === "initial" ? goalGateOf(CUR.L, r, o) : null;
+      if (gg) { el.innerHTML = toolbar(r, o) + routeGoalHtml(CUR.L, gg, o); return; }
       if (r.page === "print") { el.innerHTML = toolbar(r, o) + problems(CUR.v) + view.printable(CUR.L, o); return; }
       var L = CUR.L, pid = placementOf(L, r), cards = placementCards(L, o.placement, o.path), key = posKey(), P = loadP();
-      if (r.card) { var want = -1; cards.forEach(function (c, j) { if (c.id === r.card) want = j; }); if (want >= 0) { POS[key] = want; RESUMED[key] = false; } r.card = null; }
+      if (r.card) { var want = r.card === "__end" ? cards.length : -1; cards.forEach(function (c, j) { if (c.id === r.card) want = j; }); if (want >= 0) { POS[key] = want; RESUMED[key] = false; } r.card = null; }
       if (POS[key] == null) {
         // Resume at the saved card when it still exists (a MAJOR revision resets it: core.summary/entry).
         var saved = summary(P, pid, L, []).card, at = -1;
@@ -1520,12 +1714,18 @@
       CUR.pid = pid; CUR.key = key;
       // C12 Phase B: the completion screen (SkillScore Challenge, badge, what's next) on the end panel of a site lesson.
       var SK = root.SLSkill && root.SLSkill.ui && CUR.src === "site" && i >= cards.length ? root.SLSkill.ui : null;
-      o.endExtra = SK ? SK.end(L, { lang: o.lang, path: o.path, teacher: o.teacher, kind: r.kind, cards: cards.map(function (c) { return c.id; }) }) : "";
+      o.endExtra = SK ? SK.end(L, { lang: o.lang, path: o.path, teacher: o.teacher, kind: r.kind, cards: cards.map(function (c) { return c.id; }), headings: cards.map(function (c) { return plain(c.heading, o); }) }) : "";
+      // Finding 010: after the challenge has started, every card offers the way back to it (the record is untouched).
+      o.backToChallenge = CUR.src === "site" && i < cards.length && !!(root.SLSkill && root.SLSkill.bankNow && root.SLSkill.bankNow(L.id)) && !!(e && e.finished);
       // C12 Phase E: a slot for the lesson's optional Speaking Lab Conversation (site lessons only; js/conversations.js).
       var CV = root.SLConv && root.SLConv.slot && CUR.src === "site" ? root.SLConv : null;
       o.convo = CV ? CV.slot(L.id) : "";
       o.recap = CV && CV.recapSlot ? CV.recapSlot(L.id) : "";
+      // Finding 019: Learning Support Manager scaffolds (site lessons; nothing when no supports are active).
+      var LS = root.SLSupports && CUR.src === "site" ? root.SLSupports : null;
+      o.lsBox = LS && i < cards.length ? LS.cardHtml(L.id, cards[i].id) : ""; o.lsEnd = LS && i >= cards.length ? LS.endHtml(L.id) : "";
       el.innerHTML = toolbar(r, o) + problems(CUR.v) + view.guided(L, o, i);
+      if (LS && i < cards.length) LS.chunk(el);
       if (CV && (i === 0 || i >= cards.length)) CV.fill(el, { lang: o.lang, teacher: o.teacher, instructor: !!ctx().teacher, support: o.support, local: isLocal(), cards: L.cards.map(function (c) { return { id: c.id, heading: c.heading }; }) });
       if (SK) SK.after();
       if (root.SLNarration && root.SLNarration.sync) root.SLNarration.sync(); // keeps playing only if the same item is still shown
@@ -1563,7 +1763,9 @@
         api.ready.then(function () { return api.lesson(a.id); }).then(function (L) {
           var el = $("lr-root"); if (!el) return;
           if (!L) { el.innerHTML = '<div class="sl2-card lr-msg"><h1 class="sl2-h1">' + Lx("Coming soon", "Próximamente") + "</h1><p>" + (a.kind === "extended" ? Lx("This Extended Learning lesson is being prepared.", "Esta lección de Aprendizaje ampliado se está preparando.") + ' <a href="#/extended">' + Lx("Extended Learning", "Aprendizaje ampliado") + "</a>" : Lx("Concept lessons are being prepared. You'll find them in Today's Lesson when they are ready.", "Las lecciones de concepto se están preparando. Las encontrarás en la Lección de hoy cuando estén listas.")) + "</p></div>"; return; }
-          CUR = { r: a, L: L, src: "site", v: validateLesson(L, vctx()), embedded: true }; draw();
+          // RC10 (Nov 30): a student opening an approved lesson on its own route is "embedded" (no teacher toolbar) but NOT
+          // inside the class meeting, so its Check the Goal still comes first (Finding 011): standalone marks that.
+          CUR = { r: a, L: L, src: "site", v: validateLesson(L, vctx()), embedded: true, standalone: true }; draw();
         });
         return;
       }
@@ -1575,6 +1777,8 @@
         draw();
       });
     }
+    // Symbol Lab chips: a pressed state on the screen only (never stored).
+    root.document.addEventListener("click", function (e) { var t = e.target && e.target.closest ? e.target.closest("[data-lr-sym]") : null; if (t) t.setAttribute("aria-pressed", String(t.getAttribute("aria-pressed") !== "true")); });
     root.document.addEventListener("click", function (e) {
       var t = e.target && e.target.closest ? e.target.closest("[data-lr-go],[data-lr-pv],[data-lr-print-now],[data-lr-check-go]") : null; if (!t || !CUR) return;
       if (t.closest("[data-gl-objcheck]")) return; // L5: objective checks in Guided Learning have their own handler
@@ -1801,7 +2005,35 @@
       shareKick: ["Stand & Share · one partner", "Ponte de pie y comparte · una pareja"], agendaKick: ["Today", "Hoy"],
       applyKick: ["Apply · ungraded practice", "Aplica · práctica sin calificación"], draft: ["Preview: draft lessons and checks are shown here. Students see only approved content.", "Vista previa: aquí se muestran lecciones y preguntas en borrador. Los estudiantes solo ven contenido aprobado."],
       resumed: ["Welcome back: you're where you left off.", "Bienvenido de nuevo: estás donde te quedaste."], fromStart: ["Start from the beginning", "Empezar desde el principio"],
-      hint: ["One step at a time", "Un paso a la vez"], closeMap: ["Close the course map", "Cerrar el mapa del curso"]
+      hint: ["One step at a time", "Un paso a la vez"], closeMap: ["Close the course map", "Cerrar el mapa del curso"],
+      unlock80: ["Unlocks at SkillScore 80", "Se desbloquea con SkillScore 80"], wrapLink: ["Class wrap-up", "Cierre de la clase"], applyLink: ["Apply", "Aplica"],
+      complete: ["Complete", "Completa"],
+      ready: ["You're ready to learn!", "¡Todo listo para aprender!"], readyT: ["You understand today's learning goal. Continue to the lesson.", "Comprendes el objetivo de aprendizaje de hoy. Continúa con la lección."],
+      readyBefore: ["You already showed you understand this goal ({d}). Continue whenever you're ready.", "Ya demostraste que comprendes esta meta ({d}). Continúa cuando quieras."],
+      readyTeacher: ["Your teacher allowed you to continue ({d}).", "Tu profesor te permitió continuar ({d})."],
+      goalNeed: ["Answer the goal check correctly to continue.", "Responde bien la revisión de la meta para continuar."],
+      goalRule: ["Before the lesson: show that you understand what you will learn. Answer correctly to continue; try as many times as you need. It is never graded.", "Antes de la lección: demuestra que comprendes lo que vas a aprender. Responde bien para continuar; inténtalo las veces que necesites. Nunca se califica."],
+      goalObj: ["Today's objectives (look back any time)", "Objetivos de hoy (consúltalos cuando quieras)"],
+      goalOvr: ["Teacher: allow this student to continue", "Profesor: permitir que este estudiante continúe"],
+      goalOvrT: ["For accommodations, modifications, technical difficulties or class pacing. Only today's date is saved in this browser, never a reason.", "Para adaptaciones, modificaciones, problemas técnicos o el ritmo de la clase. Solo se guarda la fecha de hoy en este navegador, nunca un motivo."],
+      code: ["Teacher code", "Código del profesor"], allow: ["Allow advancement", "Permitir avanzar"], badCode: ["That code isn't right.", "Ese código no es correcto."],
+      // D-010-1: Teacher-Led Classroom Mode (today's class only; nothing is awarded or recorded as proficiency).
+      tlAsk: ["Is your teacher leading the class right now?", "¿Tu profesor está dirigiendo la clase ahora?"],
+      tlAskT: ["Type the class code your teacher shows to follow the class at your teacher's pace today. Your own SkillScore and Check the Goal stay open for you to finish.", "Escribe el código de la clase que muestra tu profesor para seguir la clase a su ritmo hoy. Tu SkillScore y tu Revisa la meta quedan abiertos para que los termines."],
+      tlCode: ["Class code", "Código de la clase"], tlJoin: ["Follow the class", "Seguir la clase"],
+      tlBad: ["That isn't today's class code. Check the board and try again.", "Ese no es el código de la clase de hoy. Revisa el pizarrón e inténtalo de nuevo."],
+      tlOn: ["Teacher-led class today", "Clase dirigida por tu profesor hoy"],
+      tlOnT: ["You're following your teacher's pace in today's class. Anything you haven't finished — Check the Goal or SkillScore 80 — stays pending, and nothing is awarded for following along.", "Sigues el ritmo de tu profesor en la clase de hoy. Lo que no hayas terminado (Revisa la meta o SkillScore 80) queda pendiente, y no se otorga nada por seguir la clase."],
+      tlOff: ["Return to working on my own", "Volver a trabajar a mi ritmo"],
+      tlPend: ["Proficiency pending: reach SkillScore 80 in “{p}” when you can. Following the class doesn't change that.", "Competencia pendiente: llega a SkillScore 80 en «{p}» cuando puedas. Seguir la clase no cambia eso."],
+      // RC7 (D-010-2): unfinished independent requirements, visible and one click from resuming; the code doesn't sync devices.
+      tlList: ["Still to finish on your own:", "Pendiente para terminar a tu ritmo:"],
+      tlNone: ["Nothing pending in today's lessons.", "No hay nada pendiente en las lecciones de hoy."],
+      tlGoalItem: ["Check the Goal: “{p}”", "Revisa la meta: «{p}»"],
+      tlSkillItem: ["SkillScore 80: “{p}” (best so far: {b})", "SkillScore 80: «{p}» (tu mejor resultado: {b})"],
+      tlResume: ["Resume", "Retomar"],
+      tlSync: ["The class code only lets you follow along on this device today. It doesn't connect to your teacher's screen or move your device for you.", "El código de la clase solo te permite seguir la clase en este dispositivo hoy. No se conecta con la pantalla de tu profesor ni mueve tu dispositivo por ti."],
+      tlGoal: ["Teacher-led class: you may continue with the class. This Check the Goal stays open for you to finish later.", "Clase dirigida por tu profesor: puedes continuar con la clase. Esta Revisa la meta queda abierta para que la termines después."]
     };
     var cmx = function (k, vars) { var s = CMUI[k][lng() === "es" ? 1 : 0]; Object.keys(vars || {}).forEach(function (v) { s = s.split("{" + v + "}").join(vars[v]); }); return s; };
     var keyOrder = function (k) { var m = /^w(\d\d)d([1-5])$/.exec(k || ""); return m ? +m[1] * 10 + +m[2] : 999; };
@@ -1813,6 +2045,17 @@
       if (has("share")) out.push(Object.assign({ screen: "share" }, has("share")));
       out.push(Object.assign({ screen: "agenda" }, has("agenda")));
       var goalsFor = function (key, n, lessonData) {
+        // A second lesson on the same planned day with its own objectives gets its own goals and Check the Goal.
+        // Combined RC8 (Nov 29): only a lesson written with its own Check the Goal (entries marked lesson: <id>, as the
+        // Symbols and Speaking Way candidates are) gets this second goals screen; other shared days (w13d1 …) keep the
+        // approved flow of one goals screen per planned day.
+        var lc = seenKey[key] && lessonData ? lessonChecksFor(key, lessonData, api.objchecks, F.path, ctx()) : [];
+        if (seenKey[key] && lessonData && lessonData.objectives && lessonData.objectives.learn && lc.length) {
+          var lid = lessonData.id;
+          out.push({ id: "goals:" + key + ":" + lid, screen: "goals", kind: "goals", key: key, own: true, lessonNo: n, lessonData: lessonData, title: TITLES.objectives, expect: EXPECT.objectives, expectKey: "objectives" });
+          if (lc.length) out.push({ id: "check:" + key + ":" + lid, screen: "check", kind: "check", key: key, own: true, checks: lc, gid: key + "." + lid, lessonNo: n, lessonData: lessonData, title: TITLES.objcheck, expect: EXPECT.objcheck, expectKey: "objcheck" });
+          return;
+        }
         if (seenKey[key] || !days[key]) return; seenKey[key] = 1;
         out.push({ id: "goals:" + key, screen: "goals", kind: "goals", key: key, lessonNo: n, lessonData: lessonData, title: TITLES.objectives, expect: EXPECT.objectives, expectKey: "objectives" });
         if ((F.checksByKey[key] || []).length) out.push({ id: "check:" + key, screen: "check", kind: "check", key: key, lessonNo: n, lessonData: lessonData, title: TITLES.objcheck, expect: EXPECT.objcheck, expectKey: "objcheck" });
@@ -1831,6 +2074,25 @@
     }
     function posKeyFor(pid) { return pid + "|" + opts({ kind: "initial" }).path; }
     function cmCards(s) { return s.place ? placementCards(s.place.lessonData, s.place, GL.F.path) : []; }
+    /* Finding 010: a lesson's screens (goals, check, cards) are locked while the lesson before it is not complete. Optional
+       reviews and short-week fallbacks are never locked. A locked lesson shows one lock panel (its first screen). */
+    function cmLock(s) {
+      if (!s || !s.lessonData || !s.lessonNo || ["goals", "check", "concept"].indexOf(s.screen) < 0 || s.optional || s.fallbackOf) return null;
+      if (s.screen === "concept" && s.place && s.place.kind !== "initial") return null;
+      if (cmTeacherLed()) return null;   // D-010-1: the teacher leads today's class; the lesson's own proficiency stays pending
+      return lockOf(s.lessonData.id, GL.F.path);
+    }
+    function cmTeacherLed() { return !!(GL && GL.day && classModeOn(GL.day)); }
+    /** D-010-1: what would lock this lesson without the teacher-led class (shown as "pending", never hidden). */
+    function cmPendingLock(s) { return s && s.lessonData && s.lessonNo && !s.optional && !s.fallbackOf && cmTeacherLed() ? lockOf(s.lessonData.id, GL.F.path) : null; }
+    function cmFirstOf(n) { var j = -1; GL.screens.forEach(function (x, k) { if (j < 0 && x.lessonNo === GL.screens[n].lessonNo && cmLock(x)) j = k; }); return j < 0 ? n : j; }
+    function cmTarget(n, d) {
+      var SC = GL.screens; n = Math.max(0, Math.min(n, SC.length - 1));
+      if (cmLock(SC[n])) return cmFirstOf(n);
+      // Finding 011: a lesson's cards open only after its Check the Goal (the course map and saved places included).
+      if (SC[n].screen === "concept" && SC[n].lessonNo) { var ck = -1; SC.forEach(function (x, j) { if (ck < 0 && x.screen === "check" && x.lessonNo === SC[n].lessonNo && j < n) ck = j; }); if (ck >= 0 && goalNeeded(gkey(SC[ck]))) return ck; }
+      return n;
+    }
     /** The course map: all six units; the current one expanded with its lessons (released by date for this class group,
         approved for this viewer), later ones collapsed and visibly locked. Text, not color alone, says what is locked. */
     function cmMap() {
@@ -1838,7 +2100,8 @@
       var first = api.firstMeetings ? api.firstMeetings(GL.group) : {}, here = {}; GL.F.placements.forEach(function (p) { here[p.id] = 1; });
       var fmt = function (d) { try { return X.fmtShort ? X.fmtShort(d) : d; } catch (e) { return d; } };
       var idx = function (scr) { var j = -1; GL.screens.forEach(function (s, n) { if (j < 0 && s.screen === scr) j = n; }); return j; };
-      var topItems = [["agenda", cmx("agendaLink")], ["journal", tl(TITLES.journal)]].filter(function (x) { return idx(x[0]) >= 0; }).map(function (x) {
+      // Finding 010: the class wrap-up (and Apply) stay one click away, so a student still working toward 80 can follow the class.
+      var topItems = [["agenda", cmx("agendaLink")], ["journal", tl(TITLES.journal)], ["apply", cmx("applyLink")], ["wrap", cmx("wrapLink")]].filter(function (x) { return idx(x[0]) >= 0; }).map(function (x) {
         var j = idx(x[0]); return '<li><button type="button" class="cm-maplink' + (GL.i === j ? " is-current" : "") + '" data-cm-go="' + j + '"' + (GL.i === j ? ' aria-current="step"' : "") + ">" + view.esc(x[1]) + "</button></li>"; }).join("");
       var unitHtml = units.map(function (u) {
         var info = X.unitInfo ? X.unitInfo(u) : { open: true }, isCur = u.id === cur, title = tlx(u.title), list = "";
@@ -1849,6 +2112,7 @@
           var pid = p.lesson + "@" + p.key, L = LCACHE_PUBLIC(p.lesson), name = L ? tl(L.title) : null, d = first[pid];
           if (here[pid]) { var j = -1; GL.screens.forEach(function (s, n) { if (j < 0 && (s.key === p.key && s.screen === "goals" || s.placement === pid)) j = n; });
             var on = GL.screens[GL.i] && (GL.screens[GL.i].key === p.key || GL.screens[GL.i].placement === pid);
+            if (j >= 0 && cmLock(GL.screens[j])) return '<li><span class="cm-maplink is-locked" data-cm-locked="' + view.esc(p.lesson) + '"><span aria-hidden="true">🔒</span> ' + view.esc(name || p.lesson) + ' <span class="cm-tag">' + cmx("unlock80") + "</span></span></li>";
             return '<li><button type="button" class="cm-maplink is-today' + (on ? " is-current" : "") + '" data-cm-go="' + j + '"' + (on ? ' aria-current="step"' : "") + ">" + view.esc(name || p.lesson) + ' <span class="cm-tag">' + cmx("today") + "</span></button></li>"; }
           if (!name) return '<li><span class="cm-maplink is-locked">' + cmx("soon") + "</span></li>";
           if (d && d <= t) return '<li><a class="cm-maplink" href="#/unit/' + u.id + "/day/" + view.esc(d) + '">' + view.esc(name) + ' <span class="cm-tag">' + cmx("done") + "</span></a></li>";
@@ -1875,20 +2139,101 @@
     function cmObjBox(label, text, nid, subj) {
       return '<div class="cm-obj"><p class="cm-objk">' + view.esc(label) + " " + narrDay(nid, "mini", { subject: subj }) + '</p><p class="cm-objt">' + view.esc(text) + "</p></div>";
     }
+    /** Consistency audit A-1 (Nov 29): when the day's objective is broader than this lesson's own learning objective, say which
+        part this lesson teaches (the lesson's objective, word for word). */
+    function cmFocus(s, dayLearn) {
+      var ob = s && s.lessonData && s.lessonData.objectives, own = ob ? tl(GL.F.path === "col" && ob.college ? ob.college : ob.learn) : "";
+      if (!own || !dayLearn || own.trim() === String(dayLearn).trim()) return "";
+      return '<p class="cm-focus"><b>' + view.esc(Lx("This lesson's focus:", "El enfoque de esta lección:")) + "</b> " + view.esc(own) + "</p>";
+    }
     function cmGoals(s) {
-      var D = root.SL_DATA || {}, d = ((D.lessons && D.lessons.days) || {})[s.key] || {}, col = GL.F.path === "col" && d.col;
+      var D = root.SL_DATA || {}, d = ((D.lessons && D.lessons.days) || {})[s.key] || {};
+      // A lesson with its own goals on a shared day (Symbols and Meaning candidate): the lesson's own objectives.
+      if (s.own && s.lessonData && s.lessonData.objectives) { var ob = s.lessonData.objectives; d = { learn: ob.learn, lang: ob.lang, col: ob.college }; }
+      var col = GL.F.path === "col" && d.col;
       var learn = col ? tl(d.col) : tl(d.learn), lang = tl(d.lang);
+      var pend = cmPendingLock(s), PL = pend && LCACHE[pend.prev];
       return '<p class="cm-kick">' + view.esc(cmx("getReady", { n: s.lessonNo || 1 })) + '</p><h2 class="cm-ch">' + view.esc(cmx("whatLearn")) + "</h2>" +
-        (learn ? cmObjBox(col ? cmx("colObj") : cmx("learnObj"), learn, "day:" + s.key + ":" + (col ? "col" : "learn"), Lx("the learning objective", "el objetivo de aprendizaje")) : "") +
-        (lang ? cmObjBox(cmx("langObj"), lang, "day:" + s.key + ":lang", Lx("the language objective", "el objetivo de lenguaje")) : "") +
+        (pend ? '<p class="cm-tl-note" role="note">' + view.esc(cmx("tlPend", { p: PL ? tl(PL.title) : pend.prev })) + "</p>" : "") +
+        (learn ? cmObjBox(col ? cmx("colObj") : cmx("learnObj"), learn, (s.own ? "goal:" + s.lessonData.id : "day:" + s.key) + ":" + (col ? "col" : "learn"), Lx("the learning objective", "el objetivo de aprendizaje")) : "") +
+        (lang ? cmObjBox(cmx("langObj"), lang, (s.own ? "goal:" + s.lessonData.id : "day:" + s.key) + ":lang", Lx("the language objective", "el objetivo de lenguaje")) : "") +
+        cmFocus(s, learn) +
         '<p class="cm-note">' + view.esc(cmx("noSubmit")) + "</p>" +
         '<details class="cm-fold"><summary>' + cmx("allGoals") + "</summary>" + (GL.pieces.objectives || "") + (GL.pieces.success ? '<h3 class="sl2-h3">' + gx("success") + "</h3>" + GL.pieces.success : "") + "</details>";
     }
+    /* Finding 011 (Mr. Bennett, Nov 29, 2026): Check the Goal = understanding what I will learn. Continue stays disabled
+       until every goal-check question of that planned day is answered correctly (unlimited attempts, never graded); the
+       answer is never shown before an attempt, and wrong answers get the choice's own feedback, not the answer. Success
+       says "You're ready to learn!" and is kept (speakup-learn-v1 goals: day id → date, never the answers). Teacher view
+       and a teacher's authorization (code on the student's device; date only) are never blocked. */
+    function goalId(key) { return key + (GL && GL.F && GL.F.path === "col" ? ":col" : ""); }
+    function goalRec(key) { var P = loadP(); return P.goals && P.goals[goalId(key)] || null; }
+    // Module 1 only for now (the overnight directive does not authorize expansion into Modules 2–6).
+    // A goal key is the planned day ("w01d1") or, for a lesson with its own goals on a shared day, "w01d1.<lesson id>".
+    function gkey(s) { return s.gid || s.key; }
+    function goalChecks(gk) { if (!GL || !GL.F) return []; if (gk.indexOf(".") < 0) return GL.F.checksByKey[gk] || []; var x = (GL.screens || []).filter(function (s) { return s.gid === gk; })[0]; return x ? x.checks || [] : []; }
+    function goalPending(key) { return !!(GL && GL.F && goalChecks(key).length) && (GL.pieces && GL.pieces.unit) === 1 && !ctx().teacher && !goalRec(key); }
+    function goalNeeded(key) { return goalPending(key) && !cmTeacherLed(); }   // D-010-1: in a teacher-led class the check stays pending, not blocking
+    /** D-010-1: the student's entry to Teacher-Led Classroom Mode (the class code the teacher shows today). */
+    function cmClassJoin() {
+      if (!GL || GL.day !== todayIso() || cmTeacherLed() || ctx().teacher) return "";
+      return '<details class="cm-classjoin sl2-noprint"><summary>' + view.esc(cmx("tlAsk")) + '</summary><p class="sl2-small">' + view.esc(cmx("tlAskT")) + "</p>" +
+        '<p><label>' + view.esc(cmx("tlCode")) + ' <input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" class="cm-class-code" id="cm-class-code"></label> ' +
+        '<button type="button" class="btn" data-cm-classjoin="1">' + view.esc(cmx("tlJoin")) + '</button></p><p class="sl2-small" role="status" aria-live="polite" id="cm-class-msg"></p></details>';
+    }
+    /** RC7 (D-010-2): what this student still has to finish on their own in today's lessons, each with a button that
+        resumes it (Check the Goal, or the lesson's SkillScore Challenge). Nothing here is awarded or recorded. */
+    function cmPending() {
+      if (!GL || !GL.screens || ctx().teacher) return [];
+      var out = [], seen = {}, S = root.SLSkill, SC = GL.screens;
+      SC.forEach(function (x, n) {
+        if (x.screen !== "concept" || !x.lessonData || !x.lessonNo || x.optional || x.fallbackOf || (x.place && x.place.kind !== "initial") || seen[x.lessonData.id]) return;
+        seen[x.lessonData.id] = 1;
+        var t = tl(x.lessonData.title), ck = -1; SC.forEach(function (y, k) { if (ck < 0 && y.screen === "check" && y.lessonNo === x.lessonNo) ck = k; });
+        if (ck >= 0 && goalPending(SC[ck].key)) out.push({ kind: "goal", title: t, go: ck });
+        try { var g = S && S.gate ? S.gate(x.lessonData.id, GL.F.path) : null; if (g && g.required && !g.met) out.push({ kind: "skill", title: t, end: n, best: g.best || 0 }); } catch (e) {}
+      });
+      return out;
+    }
+    function cmPendingHtml() {
+      var P = cmPending(); if (!P.length) return '<p class="cm-tl-none">' + view.esc(cmx("tlNone")) + "</p>";
+      return '<div class="cm-tl-pending"><p class="cm-tl-ph">' + view.esc(cmx("tlList")) + '</p><ul>' + P.map(function (x) {
+        return x.kind === "goal" ? '<li>' + view.esc(cmx("tlGoalItem", { p: x.title })) + ' <button type="button" class="linkbtn sl2-noprint" data-cm-go="' + x.go + '">' + view.esc(cmx("tlResume")) + "</button></li>"
+          : '<li>' + view.esc(cmx("tlSkillItem", { p: x.title, b: String(x.best) })) + ' <button type="button" class="linkbtn sl2-noprint" data-cm-goend="' + x.end + '">' + view.esc(cmx("tlResume")) + "</button></li>";
+      }).join("") + "</ul></div>";
+    }
+    function cmClassBanner() {
+      if (!cmTeacherLed()) return "";
+      return '<div class="cm-teacherled" role="note"><p class="cm-tl-h"><span aria-hidden="true">👩‍🏫 </span>' + view.esc(cmx("tlOn")) + "</p><p>" + view.esc(cmx("tlOnT")) +
+        ' <button type="button" class="linkbtn sl2-noprint" data-cm-classoff="1">' + view.esc(cmx("tlOff")) + "</button></p>" + cmPendingHtml() + '<p class="sl2-small">' + view.esc(cmx("tlSync")) + "</p></div>";
+    }
+    function cmGoalReady(key, fresh) {
+      var g = goalRec(key), fmt = function (d) { try { return X.fmtShort ? X.fmtShort(d) : d; } catch (e) { return d; } };
+      if (!g) return "";
+      return '<div class="cm-ready" role="status"><p class="cm-ready-h"><span aria-hidden="true">✓ </span>' + view.esc(cmx("ready")) + "</p><p>" +
+        view.esc(fresh ? cmx("readyT") : g.by === "teacher" ? cmx("readyTeacher", { d: fmt(g.on) }) : cmx("readyBefore", { d: fmt(g.on) })) + "</p></div>" +
+        // Finding 015: Duke celebrates a goal check the student answered (not a teacher's authorization).
+        (g.by === "check" && root.SLDuke ? root.SLDuke.html("goalSuccess", { lang: lng(), context: key, compact: true }) : "");
+    }
+    function cmGoalOvr(key) {
+      var k = view.esc(key);
+      return '<details class="sk-ovr sl2-noprint"><summary>' + cmx("goalOvr") + '</summary><p class="sl2-small">' + cmx("goalOvrT") + "</p>" +
+        (X && X.teacherOn && X.teacherOn() ? "" : '<p><label>' + cmx("code") + ' <input type="password" autocomplete="off" class="cm-goal-code" id="cm-goal-code-' + k + '"></label></p>') +
+        '<p><button type="button" class="btn" data-goal-ovr="' + k + '">' + cmx("allow") + '</button></p><p class="sl2-small" role="status" aria-live="polite" id="cm-goal-msg-' + k + '"></p></details>';
+    }
     function cmCheck(s) {
-      return '<p class="cm-kick">' + view.esc(cmx("quick")) + '</p><h2 class="cm-ch">' + view.esc(cmx("checkH")) + "</h2>" + '<p class="cm-note">' + view.esc(cmx("checkNote")) + "</p>" +
-        (GL.F.checksByKey[s.key] || []).map(function (c) {
+      var D = root.SL_DATA || {}, d = ((D.lessons && D.lessons.days) || {})[s.key] || {};
+      if (s.own && s.lessonData && s.lessonData.objectives) { var ob0 = s.lessonData.objectives; d = { learn: ob0.learn, lang: ob0.lang, col: ob0.college }; }
+      var col = GL.F.path === "col" && d.col, learn = col ? tl(d.col) : tl(d.learn), lang = tl(d.lang);
+      var need = goalNeeded(gkey(s));
+      return '<p class="cm-kick">' + view.esc(cmx("quick")) + '</p><h2 class="cm-ch">' + view.esc(cmx("checkH")) + "</h2>" + '<p class="cm-note">' + view.esc(cmx("goalRule")) + "</p>" +
+        // The objectives stay one click away while answering (Finding 011: keep them accessible for review).
+        ((learn || lang) ? '<details class="cm-fold cm-goalobj"><summary>' + view.esc(cmx("goalObj")) + "</summary>" + (learn ? "<p><b>" + view.esc(col ? cmx("colObj") : cmx("learnObj")) + ":</b> " + view.esc(learn) + "</p>" : "") +
+          (lang ? "<p><b>" + view.esc(cmx("langObj")) + ":</b> " + view.esc(lang) + "</p>" : "") + "</details>" : "") +
+        goalChecks(gkey(s)).map(function (c) {
           var k = Object.assign({}, c, { id: c.key + c.id });
-          return '<div class="gl-objcheck cm-choices" data-gl-objcheck="' + view.esc(k.id) + '">' + cmAudio([[c.nid, Lx("the question and choices", "la pregunta y las opciones")]]) + view.checkInteractive(k, glOpts()) + "</div>"; }).join("");
+          return '<div class="gl-objcheck cm-choices" data-gl-objcheck="' + view.esc(k.id) + '">' + cmAudio([[c.nid, Lx("the question and choices", "la pregunta y las opciones")]]) + view.checkInteractive(k, Object.assign(glOpts(), { gate: true })) + "</div>"; }).join("") +
+        '<div id="cm-ready-box">' + cmGoalReady(gkey(s), false) + "</div>" + (need ? cmClassJoin() + cmGoalOvr(gkey(s)) : cmTeacherLed() && goalPending(gkey(s)) ? '<p class="cm-tl-note" role="note">' + view.esc(cmx("tlGoal")) + "</p>" : "");
     }
     function cmAgenda() {
       var rows = [], P = GL.pieces;
@@ -1908,7 +2253,7 @@
        duration (10 minutes) or approved extended time, elapsed time measured from the clock (accurate after sleeping tabs),
        and the state kept for this class day in this browser (speakup-timer-v1: date, minutes, start time, elapsed, hidden). */
     var TKEY = "speakup-timer-v1", TT = null, CMSEEN = {};
-    function tLoad() { var t = null; try { t = JSON.parse(root.localStorage.getItem(TKEY) || "null"); } catch (e) {} return t && t.day === GL.day ? t : { day: GL.day, min: 10, startedAt: null, elapsed: 0, hidden: false }; }
+    function tLoad() { var t = null; try { t = JSON.parse(root.localStorage.getItem(TKEY) || "null"); } catch (e) {} return t && t.day === GL.day ? t : { day: GL.day, min: (root.SLSupports && root.SLSupports.journalMinutes && root.SLSupports.journalMinutes()) || 10 /* Finding 019: the teacher-set journal time */, startedAt: null, elapsed: 0, hidden: false }; }
     function tSave(t) { try { root.localStorage.setItem(TKEY, JSON.stringify({ day: t.day, min: t.min, startedAt: t.startedAt, elapsed: t.elapsed, hidden: !!t.hidden })); } catch (e) {} }
     function tLeft(t) { var el = t.elapsed + (t.startedAt ? Date.now() - t.startedAt : 0); return Math.max(0, t.min * 60000 - el); }
     function tFmt(ms) { var s = Math.ceil(ms / 1000), m = Math.floor(s / 60); return m + ":" + String(s % 60).padStart(2, "0"); }
@@ -1973,6 +2318,7 @@
         var total = pre + cards.length + 1, at;
         if (s.screen === "concept") { var pk = posKeyFor(s.placement), ci = POS[pk] == null ? 0 : POS[pk]; at = pre + ci + 1; right = ci >= cards.length ? cmx("endPanel") : cmx("cardOf", { n: ci + 1, t: cards.length }); }
         else { at = GL.screens.filter(function (x, n) { return n <= i && x.lessonNo === s.lessonNo; }).length; right = tl(s.title); }
+        if (cmLock(s)) { at = 0; right = cmx("unlock80"); sub = s.lessonData ? tl(s.lessonData.summary) : ""; } // Finding 010: a lock panel is not "today's goals"
         var mins = s.lessonData ? placementMinutes(s.lessonData, { kind: "initial" }, GL.F.path) : 0;
         if (mins) right += " · " + cmx("about", { m: mins });
         left = cmx("lessonOf", { n: s.lessonNo, t: s.lessonCount }); pct = Math.round(100 * at / total);
@@ -1980,13 +2326,30 @@
         var ms = GL.screens.filter(function (x) { return x.screen !== "goals" && x.screen !== "check" && x.screen !== "concept"; }), mi = ms.indexOf(s);
         left = cmx("meeting"); right = cmx("stepOf", { n: i + 1, t: GL.screens.length }); pct = Math.round(100 * (i + 1) / GL.screens.length); if (mi < 0) mi = 0;
       }
-      var ex = s.screen === "concept" && !special ? "" : narrDay("stage:" + expectId(s.screen === "agenda" && GL.pieces.speech ? "speech" : s.screen === "wrap" ? "reflect" : s.expectKey || s.kind || s.screen) + ":expect", "mini", { subject: gx("expect") });
+      var ex = (s.screen === "concept" && !special) || cmLock(s) ? "" : narrDay("stage:" + expectId(s.screen === "agenda" && GL.pieces.speech ? "speech" : s.screen === "wrap" ? "reflect" : s.expectKey || s.kind || s.screen) + ":expect", "mini", { subject: gx("expect") });
       return '<p class="cm-eyebrow">' + view.esc(eyebrow) + '</p><h1 class="cm-title" id="cm-h" tabindex="-1">' + view.esc(title) + "</h1>" +
         (sub ? '<p class="cm-sub">' + view.esc(sub) + (ex ? " " + ex : "") + "</p>" : "") +
         '<div class="cm-meta" id="cm-meta"><span>' + view.esc(left) + '</span><span class="cm-pill">' + view.esc(path) + "</span>" + (s.optional ? '<span class="cm-pill is-opt">' + view.esc(gx("optReview")) + "</span>" : "") + '<span class="cm-right">' + view.esc(right) + "</span></div>" +
         '<div class="cm-bar" role="progressbar" aria-label="' + view.esc(left) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>';
     }
-    function cmBody(s) {
+    /* Finding 015 (Nov 29): Duke appears inline at the end of a screen (never over content, never on a timer, no sound):
+       a welcome on the journal screen, a sharing/reflection line on Stand & Share and the class wrap-up, an optional tip
+       (closed) on each lesson's goals, and a confidence line on the Speech Anxiety goals. Nothing when Duke is off. */
+    function cmDuke(s) {
+      var D = root.SLDuke; if (!D || !D.html) return "";
+      var o = { lang: lng(), context: (GL && GL.day) || "" };
+      if (s.screen === "journal") return D.html("welcome", o);
+      if (s.screen === "share" || s.screen === "wrap") return D.html("journal", Object.assign({}, o, { context: s.screen + o.context }));
+      if (s.screen === "goals" && s.lessonData) return (s.lessonData.id === "u1-speech-anxiety" ? D.html("confidence", Object.assign({}, o, { compact: true })) : "") + D.html("tip", Object.assign({}, o, { lesson: s.lessonData.id }));
+      return "";
+    }
+    /** A-3 (Nov 29): where today's lessons are applied (lab, teacher-led discussion or speaking practice). */
+    function cmApplications() {
+      var ids = [], titles = {}; GL.screens.forEach(function (x) { if (x.screen === "concept" && x.lessonData && !x.optional && !x.fallbackOf && ids.indexOf(x.lessonData.id) < 0) { ids.push(x.lessonData.id); titles[x.lessonData.id] = tl(x.lessonData.title); } });
+      return root.SLApply && root.SLApply.applicationsHtml ? root.SLApply.applicationsHtml(ids, lng(), titles) : "";
+    }
+    function cmBody(s) { var b = cmBody0(s); return b + (b ? cmDuke(s) : ""); }
+    function cmBody0(s) {
       switch (s.screen) {
         case "journal": return cmJournal();
         case "share": return cmShare();
@@ -1994,7 +2357,8 @@
         case "goals": return cmGoals(s);
         case "check": return cmCheck(s);
         case "concept": return '<div id="lr-root" class="gl-concept cm-concept" data-notr><p class="sl2-small">' + Lx("Loading…", "Cargando…") + "</p></div>";
-        case "apply": return '<p class="cm-kick">' + view.esc(cmx("applyKick")) + '</p><h2 class="cm-ch">' + view.esc(tl(TITLES.apply)) + "</h2>" + glBody({ kind: "apply" });
+        // Finding 018 (Nov 29): an Apply activity connected to today's lessons (data/learn/apply.json) comes first.
+        case "apply": return '<p class="cm-kick">' + view.esc(cmx("applyKick")) + '</p><h2 class="cm-ch">' + view.esc(tl(TITLES.apply)) + "</h2>" + (root.SLApply ? root.SLApply.cardHtml(GL.F.keys, lng()) + cmApplications() : "") + glBody({ kind: "apply" });
         case "wrap": return cmWrap();
       }
       return "";
@@ -2003,23 +2367,20 @@
     function glRender(focus) {
       var el = $("gl-root"); if (!el || !GL || !GL.F) return;
       var SC = GL.screens, i = Math.max(0, Math.min(GL.i, SC.length - 1)), s = SC[i];
-      if (s.screen !== "concept" && CUR && CUR.embedded) CUR = null;
+      var lk = cmLock(s); if (lk && cmFirstOf(i) !== i) { i = GL.i = cmFirstOf(i); s = SC[i]; }
+      if (!lk && cmTarget(i, 0) !== i) { i = GL.i = cmTarget(i, 0); s = SC[i]; lk = cmLock(s); }
+      if ((s.screen !== "concept" || lk) && CUR && CUR.embedded) CUR = null;
       var drafts = allowed() && GL.F.placements.some(function (p) { return p.lessonData.status !== "approved"; });
-      var last = i === SC.length - 1, onEnd = false;
-      if (s.screen === "concept") { var pk = posKeyFor(s.placement); onEnd = POS[pk] != null && POS[pk] >= cmCards(s).length; }
-      var nxt = SC[i + 1], nextLabel = s.screen === "concept" && onEnd && nxt && nxt.screen === "goals" ? Lx("Continue to the next lesson", "Continuar con la siguiente lección") : cmx("cont");
-      var nav = '<div class="cm-nav sl2-noprint"><button type="button" class="btn cm-prev" data-cm-step="-1"' + (i === 0 && !(s.screen === "concept" && POS[posKeyFor(s.placement)] > 0) ? " disabled" : "") + ">← " + cmx("prev") + "</button>" +
-        '<span class="cm-hint">' + cmx("hint") + "</span>" +
-        (last ? '<button type="button" class="btn cm-again" data-cm-go="0">↺ ' + cmx("again") + "</button>" : '<button type="button" class="btn primary cm-next" data-cm-step="1">' + view.esc(nextLabel) + " →</button>") + "</div>";
+      var nav = cmNav(i);
       var resume = GL.resumed && i > 0 && s.screen !== "concept" ? '<p class="cm-resume" role="note">' + cmx("resumed") + ' <button type="button" class="linkbtn" data-cm-go="0">' + cmx("fromStart") + "</button></p>" : "";
       el.innerHTML = '<div class="cm-shell" data-cm-screen="' + view.esc(s.screen) + '">' + cmMap() +
         '<div class="cm-main" data-nr-seq-scope="' + view.esc(s.id) + '"><button type="button" class="btn cm-maptoggle sl2-noprint" data-cm-map="open" aria-controls="cm-map" aria-expanded="false">☰ ' + cmx("map") + "</button>" +
-        (drafts ? '<p class="cm-draftnote">' + cmx("draft") + "</p>" : "") + resume + cmHead(s, i) +
+        (drafts ? '<p class="cm-draftnote">' + cmx("draft") + "</p>" : "") + resume + cmClassBanner() + cmHead(s, i) +
         '<section class="cm-card cm-s-' + view.esc(s.screen) + '" id="cm-card" aria-labelledby="cm-h" data-gl-stage="' + view.esc(s.id) + '">' +
         // C10.4: "Listen to this entire step" (hidden until the screen has two or more playable recordings; js/narration.js).
-        (s.screen !== "concept" && root.SLNarration && root.SLNarration.seqHtml ? root.SLNarration.seqHtml(lng()) : "") + cmBody(s) + "</section>" +
+        (s.screen !== "concept" && !lk && root.SLNarration && root.SLNarration.seqHtml ? root.SLNarration.seqHtml(lng()) : "") + (lk ? cmLockBody(s, lk) : cmBody(s)) + "</section>" +
         nav + '<p class="sr" role="status" aria-live="polite" id="gl-live"></p></div></div>';
-      if (s.screen === "concept") glConcept(s);
+      if (s.screen === "concept" && !lk) glConcept(s);
       if (s.screen === "journal") tTick();
       if (root.SLNarration && root.SLNarration.sync) root.SLNarration.sync();
       if (focus) {
@@ -2030,6 +2391,35 @@
         var live = $("gl-live"), hd = $("cm-h"); if (live && hd) live.textContent = hd.textContent + (s.screen === "concept" && $("lr-h") ? ": " + $("lr-h").textContent : "");
       }
     }
+    /** One Previous/Continue pair. Finding 010: Continue on an incomplete lesson's wrap-up leads to the next lesson's lock
+        panel (never into it); from a lock panel it goes on to the next open screen (Apply or the class wrap-up). */
+    function cmNav(i) {
+      var SC = GL.screens, s = SC[i], last = i === SC.length - 1, onEnd = false;
+      if (s.screen === "concept") { var pk = posKeyFor(s.placement); onEnd = POS[pk] != null && POS[pk] >= cmCards(s).length; }
+      var nxt = SC[i + 1], nextLabel = s.screen === "concept" && onEnd && nxt && nxt.screen === "goals" && !cmLock(nxt) ? Lx("Continue to the next lesson", "Continuar con la siguiente lección") : cmx("cont");
+      var gate = s.screen === "check" && goalNeeded(gkey(s));
+      if (cmLock(s)) { var t = cmTarget(i + 1, 1); last = cmLock(SC[t]) && t === SC.length - 1; nextLabel = SC[t] && SC[t].screen === "wrap" ? Lx("Continue to the class wrap-up", "Continuar al cierre de la clase") : cmx("cont"); }
+      return '<div class="cm-nav sl2-noprint"><button type="button" class="btn cm-prev" data-cm-step="-1"' + (i === 0 && !(s.screen === "concept" && POS[posKeyFor(s.placement)] > 0) ? " disabled" : "") + ">← " + cmx("prev") + "</button>" +
+        '<span class="cm-hint" id="cm-hint">' + (gate ? view.esc(cmx("goalNeed")) : cmx("hint")) + "</span>" +
+        (last ? '<button type="button" class="btn cm-again" data-cm-go="0">↺ ' + cmx("again") + "</button>" : '<button type="button" class="btn primary cm-next" data-cm-step="1"' + (gate ? ' disabled aria-describedby="cm-hint"' : "") + ">" + view.esc(nextLabel) + " →</button>") + "</div>";
+    }
+    function cmLockBody(s, lk) {
+      var j = -1; GL.screens.forEach(function (x, n) { if (j < 0 && x.screen === "concept" && x.lessonData && x.lessonData.id === lk.prev && !cmLock(x)) j = n; });
+      return api.lockHtml(s.lessonData, lk, GL.F.path, j) + cmClassJoin();
+    }
+    /** Finding 010: after an answer reaches 80 (or a teacher authorizes advancement), refresh the nav and the map in place. */
+    function cmSkillSync() {
+      if (!GL || !GL.screens || !GL.F) return; var s = GL.screens[GL.i];
+      if (cmLock(s) || (s && s.screen !== "concept")) { glRender(false); return; }
+      var nv = root.document.querySelector(".cm-main > .cm-nav");
+      if (nv) nv.outerHTML = cmNav(GL.i);
+      cmSyncMap();
+    }
+    function cmSyncMap() { var mp = $("cm-map"); if (mp) { var open = mp.classList.contains("is-open"), tmp = root.document.createElement("div"); tmp.innerHTML = cmMap(); mp.replaceWith(tmp.firstChild); if (open) $("cm-map").classList.add("is-open"); } }
+    root.document.addEventListener("sl-supports-ready", function () { if (GL && GL.screens && GL.F && $("gl-root")) glRender(false); });
+    root.document.addEventListener("sl-apply-ready", function () { if (GL && GL.screens && GL.F && $("gl-root") && GL.screens[GL.i] && GL.screens[GL.i].screen === "apply") glRender(false); });
+    root.document.addEventListener("sl-duke-ready", function () { if (GL && GL.screens && GL.F && $("gl-root")) { var a = root.document.activeElement, id = a && a.id; glRender(false); if (id && $(id)) $(id).focus(); } });
+    root.document.addEventListener("sl-skill-change", function () { if (GL && GL.screens) { var a = root.document.activeElement, id = a && a.id; cmSkillSync(); if (id && $(id)) $(id).focus(); } });
     /** Keep the heading's card counter and bar in step when the card renderer redraws by itself (a "Revisit card" link). */
     function cmSyncHead() {
       if (!GL || !GL.screens) return; var s = GL.screens[GL.i]; if (!s || s.screen !== "concept") return;
@@ -2037,6 +2427,7 @@
       var tmp = root.document.createElement("div"); tmp.innerHTML = cmHead(s, GL.i);
       var m = $("cm-meta"), b = box.querySelector(".cm-bar"); if (m && tmp.querySelector("#cm-meta")) m.innerHTML = tmp.querySelector("#cm-meta").innerHTML;
       if (b && tmp.querySelector(".cm-bar")) b.outerHTML = tmp.querySelector(".cm-bar").outerHTML;
+      var nv = box.querySelector(":scope > .cm-nav"); if (nv) nv.outerHTML = cmNav(GL.i);
     }
     api.cmSyncHead = cmSyncHead;
     // L6: a checkbox in the task summary redraws the page (js/checklist.js); keep the summary open and the focus on it.
@@ -2049,7 +2440,7 @@
     root.document.addEventListener("toggle", function (e) { if (e.target && e.target.id === "gl-tasks" && GL) GL.tasksOpen = e.target.open; }, true);
     function glGo(n, dir) {
       if (!GL || !GL.F) return;
-      GL.i = Math.max(0, Math.min(n, GL.screens.length - 1)); GL.resumed = false; CMSEEN[GL.day] = 1;
+      GL.i = cmTarget(Math.max(0, Math.min(n, GL.screens.length - 1)), dir || 0); GL.resumed = false; CMSEEN[GL.day] = 1;
       var s = GL.screens[GL.i];
       // Coming back into a lesson from the next screen lands on its wrap-up (closing + SkillScore), not its first card.
       if (s.screen === "concept" && dir < 0) POS[posKeyFor(s.placement)] = cmCards(s).length;
@@ -2066,7 +2457,11 @@
         var pk = posKeyFor(s.placement), n = cmCards(s).length, ci = POS[pk] == null ? 0 : POS[pk];
         if ((d > 0 && ci < n) || (d < 0 && ci > 0)) { CMSEEN[GL.day] = 1; GL.resumed = false; POS[pk] = ci + d; RESUMED[pk] = false; if (root.SLNarration && root.SLNarration.stop) root.SLNarration.stop(); glRender(true); return; }
       }
-      glGo(GL.i + d, d);
+      var to = GL.i + d;
+      if (d > 0 && s.screen === "check" && goalNeeded(gkey(s))) return; // Finding 011: Continue waits for the goal check
+      if (d > 0 && cmLock(s)) while (to < GL.screens.length - 1 && cmLock(GL.screens[to])) to++; // from a lock panel, on past every locked screen
+      if (d < 0) while (to > 0 && cmLock(GL.screens[to]) && cmFirstOf(to) !== to) to--;
+      glGo(to, d);
     }
     function glMount(rootEl) {
       var w = rootEl && rootEl.querySelector ? rootEl.querySelector(".gl-wrap") : null, el = $("gl-root");
@@ -2101,7 +2496,26 @@
       });
     }
     root.document.addEventListener("click", function (e) {
-      var t = e.target && e.target.closest ? e.target.closest("[data-gl-go],[data-gl-mode],[data-cm-go],[data-cm-step],[data-cm-map],[data-cm-timer],[data-sk-continue],[data-gl-objcheck] [data-lr-check-go]") : null; if (!t) return;
+      var t = e.target && e.target.closest ? e.target.closest("[data-gl-go],[data-gl-mode],[data-cm-go],[data-cm-step],[data-cm-map],[data-cm-timer],[data-sk-continue],[data-cm-goend],[data-goal-ovr],[data-cm-classjoin],[data-cm-classoff],[data-gl-objcheck] [data-lr-check-go]") : null; if (!t) return;
+      if (t.hasAttribute("data-cm-classjoin")) {
+        // D-010-1: today's class code turns on Teacher-Led Classroom Mode for today's class on this device (date only).
+        var ci = $("cm-class-code"), cmsg = $("cm-class-msg"), typed = ci ? ci.value : "";
+        if (!GL || GL.day !== todayIso() || !classCodeMatch(typed, GL.day, classSalt())) { if (cmsg) cmsg.textContent = cmx("tlBad"); if (ci) ci.focus(); return; }
+        api.classModeSet(true, GL.day); glRender(false); cmSyncMap();
+        var bn = root.document.querySelector(".cm-teacherled"); if (bn) { bn.setAttribute("tabindex", "-1"); bn.focus(); }
+        return;
+      }
+      if (t.hasAttribute("data-cm-classoff")) { api.classModeSet(false); glRender(true); return; }
+      if (t.hasAttribute("data-goal-ovr")) {
+        // Finding 011: a teacher's authorization to continue past Check the Goal (the teacher code; only the date is kept).
+        var gk = t.getAttribute("data-goal-ovr"), inp = $("cm-goal-code-" + gk), gm = $("cm-goal-msg-" + gk);
+        var good = (X.teacherOn && X.teacherOn()) || (inp && X.teacherCodeOk && X.teacherCodeOk(inp.value)); if (inp) inp.value = "";
+        if (!good) { if (gm) gm.textContent = cmx("badCode"); if (inp) inp.focus(); return; }
+        saveP(onGoal(loadP(), goalId(gk), "teacher", todayIso())); glRender(false);
+        var rb = $("cm-ready-box"); if (rb) { rb.setAttribute("tabindex", "-1"); rb.focus(); }
+        return;
+      }
+      if (t.hasAttribute("data-cm-goend")) { var ge = Number(t.getAttribute("data-cm-goend")), gs = GL && GL.screens && GL.screens[ge]; if (gs) { POS[posKeyFor(gs.placement)] = cmCards(gs).length; glGo(ge, -1); } return; }
       if (t.hasAttribute("data-gl-mode")) {
         var v = t.getAttribute("data-gl-mode"); saveP(onView(loadP(), v));
         if (root.SLNarration && root.SLNarration.stop) root.SLNarration.stop();
@@ -2137,15 +2551,27 @@
       if (t.hasAttribute("data-cm-step")) { if (t.disabled) return; cmStep(Number(t.getAttribute("data-cm-step"))); return; }
       if (t.hasAttribute("data-cm-go")) { var mp = $("cm-map"); if (mp) mp.classList.remove("is-open"); glGo(Number(t.getAttribute("data-cm-go")) || 0, 1); return; }
       if (t.hasAttribute("data-gl-go")) { if (t.disabled) return; glGo(Number(t.getAttribute("data-gl-go")) || 0, 1); return; }
-      // An objective check (Check the Goal): practice only. Nothing is stored, the answer lives on the screen.
+      // An objective check (Check the Goal): answered on the screen; the answers are never stored. Finding 011 (Nov 29): only
+      // the pass of the whole day's check is kept (onGoal: day id and date).
       var wrap = t.closest("[data-gl-objcheck]"), id = wrap.getAttribute("data-gl-objcheck"), k = null, fs = t.closest("fieldset");
+      if (wrap.closest("[data-lr-goal]")) { routeGoalCheck(wrap.closest("[data-lr-goal]"), id, fs); return; }
       if (!GL || !GL.F || !fs) return;
       Object.keys(GL.F.checksByKey || {}).forEach(function (kk) { (GL.F.checksByKey[kk] || []).forEach(function (c) { if (c.key + c.id === id) k = Object.assign({}, c, { id: id }); }); });
       if (!k) GL.F.objchecks.forEach(function (c) { if (c.key + c.id === id) k = Object.assign({}, c, { id: id }); });
+      if (!k) (GL.screens || []).forEach(function (s0) { (s0.checks || []).forEach(function (c) { if (c.key + c.id === id) k = Object.assign({}, c, { id: id, gid: s0.gid }); }); });
       if (!k) return;
       var sel = Array.prototype.map.call(fs.querySelectorAll("input:checked"), function (x) { return x.value; });
       var res = checkResult(k, sel); GL.checks[id] = { sel: res.selected, result: res };
-      var fb = $("lr-fb-" + id); if (fb) fb.innerHTML = view.feedbackHtml(k, glOpts(), res);
+      var fb = $("lr-fb-" + id); if (fb) fb.innerHTML = view.feedbackHtml(k, Object.assign(glOpts(), { gate: true }), res);
+      // Finding 011: every question of this day right (in this visit) → passed, kept, announced; Continue unlocks.
+      var gk0 = k.gid || k.key, cs = goalChecks(gk0);
+      if (res.right && cs.length && goalNeeded(gk0) && cs.every(function (c) { var r0 = GL.checks[c.key + c.id]; return r0 && r0.result && r0.result.right; })) {
+        saveP(onGoal(loadP(), goalId(gk0), "check", todayIso()));
+        var rb = $("cm-ready-box"); if (rb) rb.innerHTML = cmGoalReady(gk0, true);
+        var ov = root.document.querySelector(".cm-card .sk-ovr"); if (ov) ov.remove();
+        var nv = root.document.querySelector(".cm-main > .cm-nav"); if (nv) nv.outerHTML = cmNav(GL.i);
+        cmSyncMap();
+      }
     });
     root.document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { var mp = $("cm-map"); if (mp && mp.classList.contains("is-open")) { mp.classList.remove("is-open"); var tg = root.document.querySelector(".cm-maptoggle"); if (tg) { tg.setAttribute("aria-expanded", "false"); tg.focus(); } } }
@@ -2177,7 +2603,12 @@
       });
     }
     /** The student's own record for a placement (read only), or null. */
-    function placementRecord(pid) { try { var e = loadP().placements[pid]; return e ? { viewed: e.viewed, finished: e.finished } : null; } catch (err) { return null; } }
+    // Finding 010: cards finished (finished) and lesson completion (gate: SkillScore 80 or a teacher's authorization) are kept apart.
+    function placementRecord(pid) {
+      try { var e = loadP().placements[pid]; if (!e) return null; var path = opts({ kind: "initial" }).path, S = root.SLSkill;
+        var g = S && S.gate ? S.gate(String(pid).split("@")[0], path) : null;
+        return { viewed: e.viewed, finished: e.finished, gate: g && g.required ? { met: g.met, on: g.on, by: g.by, best: g.best, proficient: g.proficient || null, authorized: g.authorized || null } : null };   // Finding 014: proficiency apart from advancement
+      } catch (err) { return null; } }
     /** Quick Teach: one line per concept placed on these keys (teacher view sees drafts, marked as drafts). */
     function quickLine(keys, printing) {
       var rows = placementsFor(keys || [], api.manifest).filter(function (p) { return LCACHE[p.lesson]; }).map(function (p) {

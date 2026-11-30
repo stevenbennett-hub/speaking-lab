@@ -123,7 +123,13 @@
       else if (task.auto === "listen" && src && src.listenFinal != null) rec = { best: src.listenFinal, mastered: src.listenFinal >= 80 };
       else if (task.auto === "aud" && src && src.audBest != null) rec = { best: src.audBest, of: 10 };
       else if (task.auto === "ai" && src && n(src.ai)) rec = { parts: n(src.ai), of: 3 };
-      else if (/^concept:/.test(task.auto || "") && window.SLLearn && SLLearn.placementRecord) { const r = SLLearn.placementRecord(task.auto.slice(8)); if (r && r.finished) rec = { concept: true, on: r.finished }; }
+      else if (/^concept:/.test(task.auto || "") && window.SLLearn && SLLearn.placementRecord) { const r = SLLearn.placementRecord(task.auto.slice(8));
+        // Finding 010: with a SkillScore Challenge the task is done when the lesson is complete (80 or the teacher's
+        // authorization), not when the last card is reached; cards finished alone is reported as progress.
+        // Finding 014: the task is done when the student may move on; whether that came from proficiency, a teacher's
+        // authorization or a high school result is kept (proficient is true only for SkillScore 80 on this pathway).
+        if (r && r.gate) { if (r.gate.met) rec = { concept: true, advanced: true, proficient: !!r.gate.proficient, by: r.gate.by, on: r.gate.proficient || r.gate.on || r.finished, best: r.gate.best }; else if (r.finished) return { done: false, how: "auto", cards: true, best: r.gate.best }; }
+        else if (r && r.finished) rec = { concept: true, on: r.finished }; }
       return rec ? { done: true, how: "auto", rec } : { done: false, how: "auto" };
     }
     if (task.report === "canvas") return store.canvas[task.id] ? { done: true, how: "canvas", on: store.canvas[task.id] } : { done: false, how: "canvas" };
@@ -203,7 +209,10 @@
 
   function stateLine(t, c) {
     if (c.how === "auto") {
+      if (!c.done && c.cards) return `<p class="ck-state">${ICO.open} <b>${L("Learning cards completed — practice remaining", "Tarjetas de aprendizaje completadas: falta la práctica")}</b> · ${L(`The lesson is complete at SkillScore 80 (your highest so far: ${c.best}). Practice is unlimited and never a grade.`, `La lección se completa con SkillScore 80 (tu puntaje más alto hasta ahora: ${c.best}). La práctica es ilimitada y nunca es una calificación.`)}</p>`;
       if (!c.done) return `<p class="ck-state">${ICO.open} ${L("Not recorded yet. Speaking Lab records this when you finish the activity.", "Aún no registrado. Speaking Lab lo registra cuando terminas la actividad.")}</p>`;
+      if (c.rec.concept && c.rec.proficient) return `<p class="ck-state is-auto">${ICO.auto} <b>${L("Lesson complete · proficiency demonstrated — SkillScore 80 or higher", "Lección completa · competencia demostrada: SkillScore 80 o más")}</b> · ${L("you reached SkillScore 80 on this device. A practice record, not a grade; Canvas holds grades.", "llegaste a SkillScore 80 en este dispositivo. Es un registro de práctica, no una calificación; las calificaciones están en Canvas.")}</p>`;
+      if (c.rec.concept && c.rec.advanced) return `<p class="ck-state is-auto">${ICO.auto} <b>${c.rec.by === "alternative" ? L("Alternative assessment completed", "Evaluación alternativa completada") : c.rec.by === "override" ? L("Teacher-authorized advancement — proficiency pending", "Avance autorizado por el profesor: competencia pendiente") : L("Moving on with your high school result", "Avanzas con tu resultado de preparatoria")}</b> · ${L(`proficiency not yet demonstrated${c.rec.by === "kept" ? " on the college pathway" : ""} (your highest SkillScore: ${c.rec.best || 0}). Practice stays open; reaching 80 shows proficiency. Not a grade; Canvas holds grades.`, `competencia aún no demostrada${c.rec.by === "kept" ? " en la ruta universitaria" : ""} (tu SkillScore más alto: ${c.rec.best || 0}). La práctica sigue abierta; llegar a 80 demuestra competencia. No es una calificación; las calificaciones están en Canvas.`)}</p>`;
       if (c.rec.concept) return `<p class="ck-state is-auto">${ICO.auto} <b>${L("Recorded by Speaking Lab", "Registrado por Speaking Lab")}</b> · ${L("you reached the last card on this device. A practice record, not a grade; Canvas holds grades.", "llegaste a la última tarjeta en este dispositivo. Es un registro de práctica, no una calificación; las calificaciones están en Canvas.")}</p>`;
       const r = c.rec, det = r.best != null ? (r.of ? L(`best ${r.best} of ${r.of}`, `mejor ${r.best} de ${r.of}`) : L(`best ${r.best}%`, `mejor ${r.best}%`)) : r.parts != null ? L(`${r.parts} of ${r.of} skills mastered`, `${r.parts} de ${r.of} habilidades dominadas`) : "";
       return `<p class="ck-state is-auto">${ICO.auto} <b>${L("Recorded by Speaking Lab", "Registrado por Speaking Lab")}</b>${det ? ` · ${h(det)}` : ""}${r.mastered === false ? ` · ${L("80% or higher counts as mastered; retakes are allowed.", "80% o más cuenta como dominado; puedes repetirlo.")}` : ""}</p>`;

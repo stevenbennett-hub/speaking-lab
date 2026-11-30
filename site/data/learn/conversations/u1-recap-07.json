@@ -14,10 +14,10 @@
   "en": "Less Paper, More Practice",
   "es": "Menos papel, más práctica"
  },
- "status": "draft",
+ "status": "approved",
  "review": {
-  "en": "draft",
-  "es": "draft"
+  "en": "approved",
+  "es": "approved"
  },
  "pilot": false,
  "cast": [
@@ -226,5 +226,10 @@
    "es": "Antes de una conversación importante esta semana, como pedir ayuda a un profesor, una plática familiar o una llamada sobre un trabajo, anota tres palabras clave que te recuerden tus ideas."
   }
  },
- "source": "docs/c12/conversations/unit1-recaps/unit1-recaps-draft.json"
+ "source": "docs/c12/conversations/unit1-recaps/unit1-recaps-draft.json",
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
 }
