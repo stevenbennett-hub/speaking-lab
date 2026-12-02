@@ -1,5 +1,5 @@
 {
-  "$comment": "Instructor Playbook, Unit 1 (teacher-facing, English). Extends lessons.json by lesson key: objectives, success criteria and journals are NOT copied here; the Lesson Manager shows them from lessons.json and journals.json. Loaded only by the Lesson Manager (never by the student pages). Schema: docs/playbook/LESSON_SCHEMA.md. Every item is a draft until Mr. Bennett approves it. Video segments and timestamps are blank until he previews them (verified: false); nothing here quotes a video.",
+  "$comment": "Instructor Playbook, Unit 1 (teacher-facing, English). Extends lessons.json by lesson key: objectives, success criteria and journals are NOT copied here; the Lesson Manager shows them from lessons.json and journals.json. Loaded only by the Lesson Manager (never by the student pages). Schema: docs/playbook/LESSON_SCHEMA.md. Every item is a draft until Mr. Bennett approves it. Video segments and timestamps are blank until he previews them (verified: false); nothing here quotes a video. Dec 1, 2026 (D-TA1-30, Option A): w02d2 gains the organizing lesson and an optional speech-preparation phase; draft for Mr. Bennett's review.",
   "schema": 1,
   "unit": 1,
   "status": "draft",
@@ -98,7 +98,7 @@
       "channel",
       "encode",
       "decode",
-      "noise (contextual, physical, psychological)",
+      "noise (physical, physiological, psychological, semantic; the textbook says contextual for physical and physical for physiological)",
       "feedback",
       "context",
       "transactional model",
@@ -286,12 +286,12 @@
       "before": "Where do misunderstandings happen most for you: texting, talking, or class?",
       "during": "For the example you see, name the channel and one kind of noise.",
       "pauses": [
-        "After the example: was the noise contextual, physical or psychological?"
+        "After the example: was the noise physical, physiological, psychological or semantic?"
       ],
       "after": "Predict: in back-to-back drawing, which part of the model will be missing?",
       "practice": "Write one sentence: 'Without feedback, ___.'",
       "check": "Hands-up vote on the noise type; listen to two explanations.",
-      "language": "Noise types with a symbol each (ear, body, brain).",
+      "language": "Noise types with a symbol each (ear, body, brain, speech bubble).",
       "college": "Is a text message transactional? Defend your answer with the model.",
       "captions": "Check when you preview.",
       "alternative": "Use the Communication Model Lab's 'Video call with Grandma' scenario as the example."
@@ -711,7 +711,7 @@
         },
         {
           "m": "Noise means sound.",
-          "fix": "Noise is anything that interferes: in the room (contextual), in the body (physical), or in the mind (psychological)."
+          "fix": "Noise is anything that interferes: in the environment (physical; the textbook says contextual), in the body (physiological; the textbook says physical), in the mind (psychological) or in the meaning of words (semantic)."
         },
         {
           "m": "The channel is the person.",
@@ -1304,14 +1304,17 @@
       }
     },
     "w02d2": {
-      "title": "Note cards and rehearsal",
+      "title": "Organizing, outlining and rehearsal",
       "status": "draft",
       "essential": "How do key words help you sound like yourself?",
       "vocab": [
+        "central idea",
+        "introduction, body, conclusion",
+        "transition",
         "key word",
         "note card",
-        "rehearsal",
-        "speaking outline (college)"
+        "speaking outline (college)",
+        "preparation outline (college)"
       ],
       "materials": [
         "Index cards",
@@ -1326,6 +1329,19 @@
       "phases": [
         {
           "phase": "learn",
+          "title": "Organize around a central idea",
+          "min": 22,
+          "short": 11,
+          "core": true,
+          "teacher": [
+            "Guided Learning: Organizing, Outlining and Rehearsing Your Speech (topic → central idea, introduction/body/conclusion, four patterns, transitions and signposts, note cards).",
+            "Use the guitar example in the diagrams; before moving on, have each student say their own central idea in one sentence.",
+            "When w02d2 shares a block with other planned days (fall odd: w02d1–w02d3), teach c09–c12 and the note-card card (about 11 minutes) and assign the rest as review."
+          ],
+          "students": "State their central idea in one sentence."
+        },
+        {
+          "phase": "learn",
           "title": "Key words, not sentences",
           "min": 5,
           "short": 3,
@@ -1335,6 +1351,18 @@
             "Rule: key words and short phrases only, one card (college: key-word speaking outline due today)."
           ],
           "students": "Turn their plan into key words."
+        },
+        {
+          "phase": "practice",
+          "title": "Speech preparation: outline, then note cards",
+          "min": 18,
+          "short": 12,
+          "core": false,
+          "teacher": [
+            "Option A: Speech Builder Lab, then Note Card Builder. Optional tools; students write every word; nothing is generated, stored on a server or graded.",
+            "College: condense the preparation outline into a key-word speaking outline."
+          ],
+          "students": "Outline the speech, then condense it into key-word notes."
         },
         {
           "phase": "practice",

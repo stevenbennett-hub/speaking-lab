@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "lesson": "u1-ethical-communication",
- "version": "0.1.0",
- "status": "approved",
+ "version": "0.1.1",
+ "status": "draft",
  "review": {
-  "en": "approved",
-  "es": "approved"
+  "en": "draft",
+  "es": "draft"
  },
  "authors": [
   "Claude (draft for Mr. Bennett's review, G1; independent review by ChatGPT planned)"
@@ -164,7 +164,7 @@
      "id": "b",
      "text": {
       "en": "Still too close to the source to count as their own",
-      "es": "Algo todavía demasiado parecido a la fuente para considerarse propio"
+      "es": "Un texto todavía demasiado parecido al original."
      },
      "correct": true
     },
@@ -983,5 +983,24 @@
   "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
   "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
   "date": "2026-11-30"
+ },
+ "revisedAfterApproval": {
+  "previous": {
+   "status": "approved",
+   "review": {
+    "en": "approved",
+    "es": "approved"
+   },
+   "version": "0.1.0",
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  "date": "2026-12-01",
+  "by": "Mr. Bennett, TA4 final acceptance decisions §2 (Dec 1, 2026, 23:46 CT): local draft implementation of P1–P7 (applied by Claude)",
+  "proposal": "P7",
+  "status": "awaiting Mr. Bennett's re-approval; returned to draft so the revised item cannot publish before he approves it"
  }
 }

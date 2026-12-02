@@ -2,10 +2,10 @@
  "schema": 1,
  "lesson": "u1-transactional-communication",
  "version": "0.1.0",
- "status": "approved",
+ "status": "draft",
  "review": {
-  "en": "approved",
-  "es": "approved"
+  "en": "draft",
+  "es": "draft"
  },
  "authors": [
   "Claude (draft for Mr. Bennett's review, G1; independent review by ChatGPT planned)"
@@ -977,11 +977,319 @@
    },
    "review": "c08",
    "path": "col"
+  },
+  {
+   "id": "q20",
+   "objective": "o1",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "Which situation best fits the linear model of communication?",
+    "es": "¿Qué situación corresponde mejor al modelo lineal de comunicación?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "A class discussion about a new rule",
+      "es": "Una discusión en clase sobre una regla nueva"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "A prerecorded morning announcement",
+      "es": "Un anuncio pregrabado por la mañana"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "A video call with a close friend",
+      "es": "Una videollamada con un buen amigo"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "A partner explaining directions to you",
+      "es": "Un compañero que te explica instrucciones"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A recording travels one way: listeners can't send feedback that reaches the announcer while it plays.",
+    "es": "Una grabación viaja en una sola dirección: quienes escuchan no pueden enviar retroalimentación que llegue a quien la grabó mientras suena."
+   },
+   "review": "c11"
+  },
+  {
+   "id": "q21",
+   "objective": "o2",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "A speaker turns her ideas into words before she speaks. What is this step called?",
+    "es": "Una oradora convierte sus ideas en palabras antes de hablar. ¿Cómo se llama este paso?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Decoding",
+      "es": "Decodificación"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Feedback",
+      "es": "Retroalimentación"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Encoding",
+      "es": "Codificación"
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Context",
+      "es": "Contexto"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Encoding puts thoughts into words or other symbols; decoding turns them back into meaning.",
+    "es": "Codificar convierte los pensamientos en palabras u otros símbolos; decodificar los convierte otra vez en significado."
+   },
+   "review": "c11"
+  },
+  {
+   "id": "q22",
+   "objective": "o1",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "Why can't a prerecorded announcement adjust when students look confused?",
+    "es": "¿Por qué un anuncio pregrabado no puede ajustarse cuando los estudiantes se ven confundidos?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "It uses the wrong channel for a school.",
+      "es": "Usa el canal equivocado para una escuela."
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "No feedback can reach the announcer.",
+      "es": "No le llega retroalimentación a quien envía."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Students aren't its receivers.",
+      "es": "Los estudiantes no son realmente sus receptores."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "It always contains far too much semantic noise.",
+      "es": "Siempre tiene muchísimo ruido semántico, sin excepción."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "That is the linear model's main limitation: no feedback path, so the message can't adapt.",
+    "es": "Esa es la principal limitación del modelo lineal: no hay camino para la retroalimentación, así que el mensaje no puede adaptarse."
+   },
+   "review": "c12"
+  },
+  {
+   "id": "q23",
+   "objective": "o1",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "Jordan hears \"speech\" and remembers cheering; Maya remembers everyone staring. What explains the difference?",
+    "es": "Jordan oye «discurso» y recuerda aplausos; Maya recuerda que todos la miraban. ¿Qué explica la diferencia?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "One of them misheard the word.",
+      "es": "Uno de los dos oyó mal la palabra."
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "The channel changed between them.",
+      "es": "El canal cambió entre los dos."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Only the sender creates meaning, not the listener.",
+      "es": "Solo quien envía crea el significado, no quien escucha, en ningún caso."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "They decode through different worldviews.",
+      "es": "Cada uno decodifica según su visión del mundo."
+     },
+     "correct": true
+    }
+   ],
+   "explain": {
+    "en": "Experiences, culture, values and beliefs shape how each person decodes a message, which is why the transactional model includes worldview.",
+    "es": "Las experiencias, la cultura, los valores y las creencias influyen en cómo cada persona decodifica un mensaje; por eso el modelo transaccional incluye la visión del mundo."
+   },
+   "review": "c13"
+  },
+  {
+   "id": "q24",
+   "objective": "o4",
+   "tier": 2,
+   "kind": "multi",
+   "path": "col",
+   "prompt": {
+    "en": "Select ALL the exchanges where messages and feedback take turns, one after the other (the interactional model).",
+    "es": "Selecciona TODOS los intercambios en los que los mensajes y la retroalimentación se turnan, uno después del otro (el modelo interaccional)."
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Two friends texting: one writes, waits, then the other replies",
+      "es": "Dos amigos se mandan mensajes: uno escribe, espera y el otro responde"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Two partners talking face to face, reacting while they listen",
+      "es": "Dos compañeros hablan cara a cara y reaccionan mientras escuchan"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "A student emails a question and the teacher answers the next day",
+      "es": "Un estudiante envía una pregunta por correo y el profesor responde al día siguiente"
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "A live speech while the audience nods, smiles and leans forward",
+      "es": "Un discurso en vivo mientras el público asiente, sonríe y se inclina hacia adelante"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Texting and email take turns: one message, then a reply, so they fit the interactional model. Face-to-face talk and a live speech are transactional: listeners send feedback while the speaker is still speaking.",
+    "es": "Los mensajes de texto y el correo se turnan: un mensaje y luego una respuesta, así que corresponden al modelo interaccional. Una conversación cara a cara y un discurso en vivo son transaccionales: quienes escuchan envían retroalimentación mientras la otra persona todavía habla."
+   },
+   "review": "c08"
+  },
+  {
+   "id": "q25",
+   "objective": "o4",
+   "tier": 3,
+   "kind": "multi",
+   "path": "col",
+   "prompt": {
+    "en": "Select ALL the statements that are true of the interactional model.",
+    "es": "Selecciona TODAS las afirmaciones verdaderas sobre el modelo interaccional."
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Messages and feedback take turns, one after the other",
+      "es": "Los mensajes y la retroalimentación se turnan, uno tras otro"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Sending and receiving always happen at the same moment",
+      "es": "Enviar y recibir siempre ocurren en el mismo momento"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "The receiver answers with feedback after the message ends",
+      "es": "El receptor responde con retroalimentación cuando termina el mensaje"
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Messages travel one way, and the receiver never responds",
+      "es": "Los mensajes van en una sola dirección y el receptor nunca responde"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "In the interactional model, messages and feedback alternate: the receiver responds after the message. Overlapping, simultaneous sending and receiving is the transactional model; one-way travel with no response is the linear model.",
+    "es": "En el modelo interaccional, los mensajes y la retroalimentación se alternan: el receptor responde después del mensaje. Enviar y recibir al mismo tiempo es el modelo transaccional; un mensaje en una sola dirección sin respuesta es el modelo lineal."
+   },
+   "review": "c08"
   }
  ],
- "reviewBasis": {
-  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
-  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
-  "date": "2026-11-30"
+ "revisedAfterApproval": {
+  "previous": {
+   "status": "approved",
+   "review": {
+    "en": "approved",
+    "es": "approved"
+   },
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  "date": "2026-11-30",
+  "by": "TA1-11 (Mr. Bennett, Nov 30, 2026): questions on the linear model, encoding and decoding, worldview and (college) the interactional model; written by Claude",
+  "status": "awaiting Mr. Bennett's review; returned to draft so the new questions cannot publish before he approves them"
  }
 }

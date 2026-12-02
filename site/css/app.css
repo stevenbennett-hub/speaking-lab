@@ -613,6 +613,14 @@ details.lr-read[open] > ul { margin-top: var(--sp-2); }
 .lr-say { font-size: var(--fs-sm); } .lr-say .lr-small { font-weight: 700; }
 .lr-cognate { display: inline-block; font-size: var(--fs-xs); font-weight: 800; letter-spacing: .04em; padding: 2px 8px; border: 1.5px solid var(--app-teal); border-radius: 999px; color: var(--app-teal); }
 .lr-cognatenote { margin-top: var(--sp-3); }
+/* TA1-04 (Nov 30): module cognate support on vocabulary cards */
+.lr-cog { margin-top: var(--sp-3); padding: var(--sp-3) var(--sp-4); border: 1.5px solid var(--app-line, #d7dce6); border-left: 4px solid var(--app-teal); border-radius: 10px; }
+.lr-cog .lr-h4 { margin: 0 0 var(--sp-1); }
+.lr-coglist { list-style: none; padding: 0; margin: var(--sp-2) 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--sp-1) var(--sp-4); }
+.lr-coglist li { line-height: 1.5; }
+.lr-cogkind { display: inline-block; font-size: var(--fs-xs); font-weight: 700; padding: 0 6px; border: 1px solid currentColor; border-radius: 999px; color: var(--app-muted, inherit); margin-left: 4px; }
+.lr-cogwatch { margin: var(--sp-2) 0; }
+.lr-cogsub { font-weight: 700; margin-bottom: 0; }
 .lr-practicekick { color: var(--app-teal); } .lr-practice-prompt { font-size: var(--fs-lg, 1.15rem); font-weight: 600; }
 .lr-type-practice .lr-content { border-left: 4px solid var(--app-teal); padding-left: var(--sp-4); }
 details.lr-tips summary { cursor: pointer; font-weight: 700; color: var(--app-teal); min-height: 32px; display: list-item; }
@@ -717,6 +725,15 @@ span.nr-note { margin: 0 0 0 6px; }
 .sk-bar > span { display: block; height: 100%; background: var(--app-teal); } .sk-bar > i { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--app-teal); }
 .sk-objs { list-style: none; padding: 0; margin: var(--sp-2) 0; } .sk-objs li { margin: 4px 0; } .sk-objs li.is-ok > span:first-child { color: var(--app-teal); font-weight: 800; }
 .sk-q { border: 0; padding: 0; margin: var(--sp-3) 0; } .sk-q legend { font-weight: 700; font-size: var(--fs-md); margin-bottom: var(--sp-2); }
+/* TA1-05 (Nov 30, Mr. Bennett): the SkillScore question is the primary focus. About 28px on a district MacBook (1280–1440px
+   wide), 24px+ from 900px up, never below 20px on a phone; long prompts one step smaller; lines kept readable (≤ 42ch). */
+.sk-q legend.sk-legend { display: block; width: 100%; padding: 0; margin: 0 0 var(--sp-4); font-weight: 400; font-size: 1rem; }
+.sk-qnum { display: block; margin: 0 0 6px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--app-muted); font-weight: 800; }
+.sk-prompt { display: block; max-width: 42ch; font-size: clamp(1.25rem, 0.9rem + 1.35vw, 1.75rem); line-height: 1.3; font-weight: 700; color: var(--app-ink); text-wrap: pretty; overflow-wrap: break-word; }
+.sk-prompt.is-long { font-size: clamp(1.2rem, 0.95rem + 0.95vw, 1.5rem); line-height: 1.35; max-width: 48ch; }
+.sk-q .pl-opts { margin-top: var(--sp-3); gap: 10px; }
+.sk-q .sk-opt { font-size: 1.0625rem; font-weight: 400; line-height: 1.45; color: var(--app-text); }
+@media (max-width: 600px) { .sk-q .sk-opt { font-size: 1rem; } }
 .sk-opt.is-right { outline: 2px solid var(--app-teal); } .sk-opt.is-wrong { outline: 2px dashed var(--app-teal); } .sk-tag { font-weight: 700; font-size: var(--fs-sm); }
 .sk-acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-3) 0 0; }
 .sk-earned { font-weight: 800; color: var(--app-teal); }
@@ -1304,3 +1321,421 @@ a.cm-maplink:hover, button.cm-maplink:hover { background: var(--app-surface-2); 
 .sw-plevel { font-size: .9em; opacity: .85; } .sw-palways { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--app-line); }
 :root[data-theme="dark"] .sw-aside, :root[data-theme="dark"] .sw-textposter { border-left-color: #E5485F; border-top-color: #E5485F; }
 @media print { .sw-textposter { border: 1px solid #000; box-shadow: none; } }
+
+/* TA1 follow-up (Nov 30): the course welcome's motto */
+.cw-motto { margin: 0 0 var(--sp-4); padding: var(--sp-3) var(--sp-4); border-left: 4px solid var(--app-teal); background: var(--app-surface-2); border-radius: 10px; }
+.cw-motto p { margin: 6px 0; } .cw-motto-h { font-size: 1.25rem; font-weight: 800; color: var(--app-ink); margin-top: 0 !important; }
+
+/* TA1 follow-up (Nov 30): optional checks for understanding after a conversation */
+.cv-checks { margin: var(--sp-3) 0; border: 1px solid var(--app-line); border-radius: 12px; padding: var(--sp-2) var(--sp-4); }
+.cv-checks > summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+.ck-q { border: 0; border-top: 1px solid var(--app-line); padding: var(--sp-3) 0 0; margin: var(--sp-3) 0 0; }
+.ck-q legend { padding: 0; } .ck-num { display: block; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; font-weight: 800; color: var(--app-muted); }
+.ck-prompt { display: block; font-size: 1.125rem; font-weight: 700; color: var(--app-ink); line-height: 1.35; margin: 2px 0 var(--sp-2); }
+.ck-opts { display: grid; gap: 8px; } .ck-opt { display: flex; gap: 10px; align-items: center; padding: 8px 12px; border: 1px solid var(--app-line); border-radius: 10px; cursor: pointer; background: var(--app-surface); }
+.ck-opt:focus-within { outline: 3px solid var(--app-teal); outline-offset: 2px; } .ck-opt.is-right { outline: 2px solid var(--app-teal); } .ck-opt.is-wrong { outline: 2px dashed var(--app-muted); }
+.ck-ok b { color: var(--app-teal); } .ck-fb:focus { outline: none; } .ck-done { color: var(--app-teal); font-weight: 800; }
+.linkish { background: none; border: 0; padding: 0; color: var(--app-teal); text-decoration: underline; cursor: pointer; font: inherit; }
+/* TA1 follow-up (Nov 30): discovery images revealed only after the student's own attempt */
+.lr-tryfirst { margin: var(--sp-3) 0; padding: var(--sp-3) var(--sp-4); border: 1.5px dashed var(--app-teal); border-radius: 12px; }
+.lr-tryfirst > p { margin: 0 0 var(--sp-2); }
+.lr-reveal > summary { display: inline-block; cursor: pointer; font-weight: 700; color: var(--app-teal); padding: 8px 14px; border: 1.5px solid var(--app-teal); border-radius: 999px; list-style: none; }
+.lr-reveal > summary::-webkit-details-marker { display: none; }
+.lr-reveal > summary:focus-visible { outline: 3px solid var(--app-teal); outline-offset: 3px; }
+.lr-reveal[open] > summary { margin-bottom: var(--sp-3); }
+
+/* TA1-13 (Nov 30, 2026): Check the Goal — the learning objective directly above its question, both prominent. */
+.cg-item { margin: 18px 0 26px; }
+.cg-item > .cm-obj { background: var(--app-teal-bg); border: 0; border-left: 6px solid var(--app-teal); border-radius: 10px; margin: 0 0 14px; }
+.cg-item > .cm-obj .cm-objt { font-size: 21px; font-weight: 600; line-height: 1.4; }
+.cg-item .lr-check > .lr-prompt { font-size: 22px; font-weight: 700; line-height: 1.35; color: var(--app-ink); margin-bottom: 10px; }
+@media (max-width: 600px) { .cg-item > .cm-obj .cm-objt { font-size: 18px; } .cg-item .lr-check > .lr-prompt { font-size: 19px; } }
+
+/* TA1-14 (Nov 30, 2026, prototype): Speaking Practice Reflection and My Speaking Portfolio. */
+.pr-card { margin: 18px 0 6px; padding: 16px 18px; border: 1px solid var(--app-line); border-radius: 12px; background: var(--app-card, #fff); }
+.pr-h { margin: 0 0 4px; font-size: 18px; }
+.pr-note, .pr-small { margin: 0 0 10px; font-size: 14px; color: var(--app-muted, #56627A); }
+.pr-alt { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0 12px; font-size: 15px; }
+.pr-q { margin: 0 0 12px; }
+.pr-q > label { display: block; font-weight: 700; margin-bottom: 4px; }
+.pr-q textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border: 1px solid var(--app-line); border-radius: 8px; resize: vertical; min-height: 3.2em; }
+.pr-starters { margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pr-starter { font: inherit; font-size: 14px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--app-teal); background: transparent; color: var(--app-teal); cursor: pointer; }
+.pr-starter:hover, .pr-starter:focus-visible { background: var(--app-teal-bg); }
+.pr-conf { border: 0; padding: 0; margin: 6px 0 10px; }
+.pr-conf legend { font-weight: 700; margin-bottom: 4px; }
+.pr-conf label { display: inline-flex; gap: 4px; align-items: center; margin: 0 12px 6px 0; }
+.pr-saved dt { font-weight: 700; margin-top: 8px; } .pr-saved dd { margin: 2px 0 0; }
+.pr-portfolio .pr-entry { border-top: 1px solid var(--app-line); padding: 12px 0; }
+.pr-portfolio .pr-entry h3 { margin: 0 0 4px; font-size: 18px; }
+.pr-growth { margin-top: 24px; padding: 14px 18px; border-radius: 12px; background: var(--app-teal-bg); }
+@media print { .no-print, .pr-acts { display: none !important; } }
+
+/* TA1-15 (Nov 30, 2026, prototype): Remember & Explore cards. */
+.ex-wrap { margin: 10px 0; }
+.ex-kick { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--app-teal); }
+.ex-lead { margin: 4px 0 8px; }
+.ex-grid { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.ex-card { border: 1px solid var(--app-line); border-radius: 14px; padding: 16px; background: var(--app-card, #fff); display: flex; flex-direction: column; min-height: 210px; }
+.ex-card.is-flipped { background: var(--app-teal-bg); border-color: var(--app-teal); }
+.ex-front, .ex-back { display: flex; flex-direction: column; gap: 8px; height: 100%; }
+.ex-front[hidden], .ex-back[hidden] { display: none; }
+.ex-icon { color: var(--app-teal); display: inline-flex; } .ex-icon.sm svg { width: 20px; height: 20px; vertical-align: -4px; }
+.ex-point { font-size: 19px; font-weight: 700; margin: 0; color: var(--app-ink); }
+.ex-invite { margin: 0; color: var(--app-muted, #56627A); }
+.ex-front .ex-flip, .ex-back .ex-flip { margin-top: auto; align-self: flex-start; }
+.ex-backpt { margin: 0; font-weight: 700; }
+.ex-back p { margin: 0; }
+.ex-k { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--app-teal); }
+.ex-more summary { cursor: pointer; font-weight: 600; }
+.ex-card.is-flipped .ex-back { animation: exFlip .35s ease-out; }
+@keyframes exFlip { from { transform: perspective(800px) rotateY(-80deg); opacity: .2; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ex-card.is-flipped .ex-back { animation: none; } }
+
+/* TA1-16 (Nov 30, 2026, prototype): Speaking Lab Word Coach. */
+.wc { margin: 6px 0 4px; }
+.wc > summary { cursor: pointer; font-weight: 700; color: var(--app-teal); }
+.wc-panel { margin: 8px 0; padding: 12px 14px; border-radius: 10px; background: var(--app-teal-bg); }
+.wc-panel p { margin: 0 0 6px; }
+.wc-word { font-size: 22px; font-weight: 800; color: var(--app-ink); }
+.wc-pos { font-size: 14px; font-weight: 600; color: var(--app-muted, #56627A); font-style: italic; }
+.wc-k { display: inline-block; min-width: 9.5em; font-size: 13px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: var(--app-teal); }
+.wc-syl { font-size: 20px; }
+.wc-stress { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.wc-dot { margin: 0 4px; color: var(--app-muted, #56627A); }
+.wc-small { font-size: 14px; }
+.wc-cog, .wc-note { font-size: 14px; }
+.wc-note { padding: 6px 10px; border-left: 4px solid var(--app-teal); background: var(--app-card, #fff); border-radius: 6px; }
+.wc-tip { font-size: 14px; color: var(--app-muted, #56627A); }
+.wc-audio { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 8px; }
+.wc-list { list-style: none; padding: 0; display: grid; gap: 14px; }
+.wc-reg { font-size: 13px; color: var(--app-muted, #56627A); margin: 0 0 4px; }
+
+/* TA1-17 (Nov 30, 2026, prototype): Speech Anxiety Toolkit. */
+.tk-care { padding: 10px 14px; border-left: 5px solid var(--app-teal); background: var(--app-teal-bg); border-radius: 8px; }
+.tk-toc ul { columns: 2 260px; padding-left: 18px; }
+.tk-sec { margin: 26px 0; padding-top: 6px; border-top: 1px solid var(--app-line); }
+.tk-k { font-size: 13px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--app-teal); margin: 8px 0 4px; }
+.tk-small { font-size: 14px; color: var(--app-muted, #56627A); }
+.tk-breathe { padding: 14px; border: 1px solid var(--app-line); border-radius: 14px; text-align: center; }
+.tk-orb-wrap { height: 150px; display: flex; align-items: center; justify-content: center; }
+.tk-orb { width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle, var(--app-teal-bg), var(--app-teal)); opacity: .85; transform: scale(1); transition: transform var(--tk-dur, 4s) ease-in-out; }
+.tk-breathe.is-in .tk-orb { transform: scale(2.2); } .tk-breathe.is-hold .tk-orb { transform: scale(2.2); } .tk-breathe.is-out .tk-orb { transform: scale(1); }
+.tk-phase { font-size: 20px; font-weight: 700; min-height: 1.5em; }
+@media (prefers-reduced-motion: reduce) { .tk-orb-wrap { display: none; } }
+.tk-flips { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.tk-flip { border: 1px solid var(--app-line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.tk-flip.is-flipped { background: var(--app-teal-bg); border-color: var(--app-teal); }
+.tk-thought { font-size: 17px; font-weight: 600; margin: 0; }
+.tk-flip .btn { margin-top: auto; align-self: flex-start; }
+.tk-ladder { list-style: none; padding: 0; margin: 8px 0; }
+.tk-rung { margin: 4px 0; padding: 8px 12px; border: 1px solid var(--app-line); border-radius: 10px; }
+.tk-rung:nth-child(1) { margin-left: 0; } .tk-rung:nth-child(2) { margin-left: 4%; } .tk-rung:nth-child(3) { margin-left: 8%; } .tk-rung:nth-child(4) { margin-left: 12%; } .tk-rung:nth-child(5) { margin-left: 16%; } .tk-rung:nth-child(6) { margin-left: 20%; }
+.tk-rung.is-goal { border: 2px solid var(--app-teal); background: var(--app-teal-bg); }
+.tk-rn { display: inline-block; width: 1.6em; height: 1.6em; line-height: 1.6em; text-align: center; border-radius: 50%; background: var(--app-teal); color: #fff; font-weight: 700; }
+.tk-goal { font-size: 13px; font-weight: 800; color: var(--app-teal); text-transform: uppercase; }
+.tk-plan fieldset { border: 0; padding: 0; } .tk-plan legend { font-weight: 700; margin-bottom: 6px; }
+.tk-opt { display: flex; gap: 8px; margin: 4px 0; } .tk-lbl { display: block; font-weight: 700; margin: 12px 0 4px; }
+.tk-plan textarea, .tk-plan select { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border: 1px solid var(--app-line); border-radius: 8px; }
+.tk-remind { margin: 12px 0 4px; padding: 8px 12px; border-radius: 10px; background: var(--app-teal-bg); font-size: 15px; }
+.pr-plan { margin: 16px 0; padding: 12px 16px; border: 1px solid var(--app-teal); border-radius: 12px; }
+.tk [hidden] { display: none !important; }
+
+/* TA1-18 (Nov 30, 2026, prototype): visual achievement recognition. Gold only for achievements (design-token rule). */
+.rc { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 2px solid var(--app-line); background: var(--app-card, #fff); color: var(--app-ink); font: inherit; text-align: left; }
+button.rc { cursor: pointer; } button.rc:focus-visible { outline: 3px solid var(--app-teal); outline-offset: 2px; }
+.rc-ico svg { width: 40px; height: 40px; display: block; } .rc.is-compact .rc-ico svg { width: 26px; height: 26px; } .rc.is-compact { padding: 2px 10px 2px 3px; }
+.rc-txt { display: flex; flex-direction: column; line-height: 1.2; } .rc-name { font-weight: 800; } .rc-range { font-size: 13px; color: var(--app-muted, #56627A); }
+.rc-mastery { border-color: #B8860B; background: #FFF6DB; } .rc-advanced { border-color: #2F5FC4; background: #E8EFFD; } .rc-proficient { border-color: #1E7B45; background: #E5F5EA; } .rc-growing { border-style: dashed; }
+:root[data-theme="dark"] .rc-mastery, :root[data-theme="dark"] .rc-advanced, :root[data-theme="dark"] .rc-proficient { color: #172238; }
+.rc-sum { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; justify-content: space-between; margin: 8px 0 12px; }
+.rc-sum p { margin: 0; } .rc-counts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rc-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.rc-card { border: 1px solid var(--app-line); border-left-width: 6px; border-radius: 14px; padding: 14px 16px; background: var(--app-card, #fff); display: flex; flex-direction: column; gap: 6px; }
+.rc-card-mastery { border-left-color: #B8860B; } .rc-card-advanced { border-left-color: #2F5FC4; } .rc-card-proficient { border-left-color: #1E7B45; } .rc-card-growing { border-left-color: var(--app-line); }
+.rc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.rc-scorebox { margin: 0; text-align: right; } .rc-k { display: block; font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--app-muted, #56627A); }
+.rc-score { font-size: 28px; } .rc-title { margin: 4px 0 0; font-size: 18px; } .rc-date { font-size: 14px; color: var(--app-muted, #56627A); } .rc-line { margin: 0; }
+.rc-table td, .rc-table th { vertical-align: middle; padding: 10px 12px; } .rc-row-mastery th { box-shadow: inset 5px 0 #B8860B; } .rc-row-advanced th { box-shadow: inset 5px 0 #2F5FC4; } .rc-row-proficient th { box-shadow: inset 5px 0 #1E7B45; }
+.rc-dialog { border: 0; border-radius: 16px; max-width: 560px; width: calc(100% - 32px); padding: 0; } .rc-dialog::backdrop { background: rgba(23, 34, 56, .5); }
+.rc-dbody { padding: 20px 22px; } .rc-dtop { display: flex; align-items: center; gap: 12px; } .rc-duke svg, .rc-duke img { width: 72px; height: auto; }
+.rc-wrapup, .rc-lab { margin: 8px 0; }
+
+/* TA1-19 / TA1-20 (Nov 30, 2026, prototype): vocal delivery tools, checks and practice. */
+.vd { margin: 14px 0 4px; }
+.vd-k { font-size: 13px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--app-teal); margin: 0 0 6px; }
+.vd-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.vd-btn { font: inherit; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--app-teal); background: var(--app-card, #fff); color: var(--app-ink); cursor: pointer; }
+.vd-btn.is-on { background: var(--app-teal); color: #fff; }
+.vd-btn:focus-visible { outline: 3px solid var(--app-teal); outline-offset: 2px; }
+.vd-panel { margin: 10px 0; padding: 12px 16px; border-left: 5px solid var(--app-teal); background: var(--app-teal-bg); border-radius: 8px; }
+.vd-panel p { margin: 0 0 6px; } .vd-term { font-weight: 800; font-size: 18px; } .vd-where, .vd-small { font-size: 14px; color: var(--app-muted, #56627A); }
+.vd-incl { font-size: 15px; padding: 8px 12px; border: 1px dashed var(--app-line); border-radius: 8px; }
+.vd-demo { margin: 10px 0; } .vd-demo summary { font-weight: 700; cursor: pointer; } .vd-how { font-family: inherit; }
+.vd-q { border: 1px solid var(--app-line); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+.vd-prompt { font-weight: 700; font-size: 18px; padding: 0 4px; }
+.vd-opt { display: flex; gap: 8px; margin: 6px 0; align-items: flex-start; }
+.vd-fb { margin: 6px 0 0; } .vd-fb.ok { color: var(--app-teal); font-weight: 700; } .vd-fb.no { font-weight: 600; }
+.vd-say { margin-top: 10px; padding: 10px 14px; background: var(--app-teal-bg); border-radius: 10px; }
+
+/* TA1-21 (Nov 30, 2026, prototype): the Theory Library pilot (Bulldog Speaking Way) and Pre-Speech Check goals. */
+.tp-sec { margin: 22px 0; } .tp-n { display: inline-flex; width: 1.7em; height: 1.7em; align-items: center; justify-content: center; border-radius: 50%; background: var(--app-teal); color: #fff; font-size: 15px; margin-right: 4px; }
+.tp-skills { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 760px) { .tp-skills { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tp-skill { font: inherit; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 14px; border: 2px solid var(--app-line); background: var(--app-card, #fff); color: var(--app-ink); cursor: pointer; }
+.tp-skill.is-on { border-color: #9B1C2E; background: #FBEDEF; } .tp-skill:focus-visible { outline: 3px solid var(--app-teal); outline-offset: 2px; }
+.tp-letter { font-size: 30px; font-weight: 900; color: #9B1C2E; line-height: 1; } .tp-sname { font-weight: 800; } .tp-ses { font-size: 13px; color: var(--app-muted, #56627A); text-align: center; }
+.tp-panel { display: grid; grid-template-columns: 120px 1fr; gap: 16px; margin-top: 12px; padding: 16px; border: 1px solid var(--app-line); border-radius: 14px; }
+@media (max-width: 640px) { .tp-panel { grid-template-columns: 1fr; } }
+.tp-ill { display: flex; align-items: center; justify-content: center; border-radius: 12px; background: linear-gradient(135deg, #9B1C2E, #172238); color: #fff; font-size: 64px; font-weight: 900; min-height: 120px; }
+.tp-h3 { margin: 0 0 6px; } .tp-body p { margin: 0 0 8px; } .tp-k { display: block; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--app-teal); }
+.tp-myth { padding: 6px 10px; border-left: 4px solid #B8860B; background: #FFF6DB; border-radius: 6px; color: #172238; }
+.sw-goals { margin-top: 16px; padding: 12px 14px; border: 1px solid var(--app-line); border-radius: 12px; } .sw-sg { border: 0; padding: 0; margin: 8px 0; } .sw-sg legend { font-weight: 700; }
+.sw-sgopts { display: flex; flex-wrap: wrap; gap: 6px 14px; } .sw-sgsum { font-weight: 600; }
+
+/* TA1-22 (Nov 30, 2026, prototype): Take It With You achievements. */
+.tw-ach { margin: 12px 0 4px; padding: 12px 14px; border: 1px solid var(--app-line); border-radius: 12px; }
+.tw-ach p { margin: 0 0 6px; } .tw-done { font-weight: 800; color: var(--app-teal); } .tw-unlock { font-size: 18px; }
+.tw-badge { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px; border: 2px dashed var(--tw-c); background: var(--app-card, #fff); color: var(--app-ink); margin: 2px 6px 2px 0; }
+.tw-badge.is-earned { border-style: solid; background: var(--tw-bg); color: #172238; } .tw-badge b { display: block; } .tw-bc { font-size: 13px; color: var(--app-muted, #56627A); } .tw-badge.is-earned .tw-bc { color: #3A4660; }
+.tw-bar { height: 10px; border-radius: 999px; background: var(--app-line); overflow: hidden; margin: 4px 0 8px; } .tw-bar span { display: block; height: 100%; background: var(--app-teal); }
+.tw-duke { padding: 6px 10px; background: var(--app-teal-bg); border-radius: 8px; }
+.tw-coll { margin: 10px 0 14px; } .tw-badges { display: flex; flex-wrap: wrap; }
+/* TA1-24 (Nov 30): Teacher Instructional Notes, one closed panel style everywhere (never shown to students). */
+.tnotes { margin-top: var(--sp-3); padding: var(--sp-2) var(--sp-3); border: 1px dashed var(--app-line); border-radius: var(--r-md); font-size: var(--fs-sm); background: color-mix(in srgb, var(--app-teal) 5%, transparent); }
+.tnotes > summary { cursor: pointer; font-weight: 700; color: var(--app-teal); min-height: 32px; display: list-item; }
+.tnotes > summary::before { content: "🔒 "; }
+.tnotes p { margin: var(--sp-1) 0; }
+.lr-chips-row:empty { display: none; }
+@media print { .tnotes { display: none; } }
+/* TA1-21 Supplement (Nov 30): PVLEGS symbols, one line style in currentColor (never color alone). */
+.sw-sym { display: inline-block; vertical-align: middle; flex: none; }
+.sw-badgerow { display: inline-flex; align-items: center; gap: 8px; }
+.sw-symb { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; border: 2px solid currentColor; color: var(--app-navy, #172238); }
+:root[data-theme="dark"] .sw-symb { color: #e8edf7; }
+.sw-medal { position: relative; }
+.sw-corner { position: absolute; right: -10px; bottom: -8px; display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 50%; background: var(--app-card, #fff); color: var(--app-navy, #172238); border: 2px solid currentColor; font-size: 0; }
+.sw-symname { display: block; font-size: var(--fs-sm); color: var(--app-muted, #4a5468); margin-top: 4px; }
+.sw-symgrid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.sw-symopt { margin-top: var(--sp-4); }
+.sw-pagedef .sw-sym { margin-right: 2px; }
+.tp-skill .sw-sym { margin-left: 4px; }
+.tp-ill { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.sw-symgrid .sw-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; }
+.sw-symgrid .sw-word { font-weight: 700; font-size: 1.15rem; }
+.sw-medal { margin: 0 12px 10px 0; }
+/* TA1-26 (Nov 30): interactive Bulldog Speaking Way takeaway. */
+.swt { margin-top: var(--sp-3); }
+.swt-banner { margin: 0 0 var(--sp-3); padding: 12px 16px; border-radius: var(--r-md); border-left: 6px solid #A8192E; background: color-mix(in srgb, #A8192E 7%, transparent); font-size: 1.15rem; }
+.swt-lead { font-weight: 600; margin: 0 0 var(--sp-2); }
+.swt-tiles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.swt-tile { width: 100%; height: 100%; text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: var(--r-md); border: 2px solid var(--app-line); background: var(--app-card, #fff); color: inherit; font: inherit; cursor: pointer; }
+.swt-tile:hover { border-color: var(--app-teal); }
+.swt-tile:focus-visible { outline: 3px solid var(--app-teal); outline-offset: 2px; }
+.swt-tile.is-on { border-color: var(--app-teal); box-shadow: 0 0 0 2px var(--app-teal) inset; }
+.swt-top { display: flex; align-items: center; gap: 10px; color: var(--app-navy, #172238); }
+:root[data-theme="dark"] .swt-top { color: #e8edf7; }
+.swt-name { font-weight: 700; font-size: 1.05rem; }
+.swt-line { font-size: var(--fs-sm); }
+.swt-pick { margin-top: auto; font-size: var(--fs-sm); font-weight: 700; color: var(--app-teal); }
+.swt-focus { margin-top: var(--sp-3); padding: 14px 16px; border-radius: var(--r-md); border: 2px dashed var(--app-teal); }
+.swt-h { margin: 0 0 6px; font-size: 1.15rem; }
+.swt-ftitle { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 1.1rem; }
+.swt-dl { display: grid; grid-template-columns: minmax(150px, max-content) 1fr; gap: 6px 14px; margin: 0; }
+.swt-dl dt { font-weight: 700; } .swt-dl dd { margin: 0; }
+@media (max-width: 640px) { .swt-dl { grid-template-columns: 1fr; } .swt-dl dd { margin-bottom: 6px; } }
+.swt-fb, .swt-uses { margin-top: var(--sp-3); }
+.swt-fb > summary, .swt-uses > summary { cursor: pointer; font-weight: 700; color: var(--app-teal); min-height: 32px; display: list-item; }
+.swt-fbrow { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0; }
+.swt-fbrow select { min-height: 36px; font: inherit; }
+.swt-starters { margin: 6px 0; }
+.swt-duke { display: flex; align-items: center; gap: 12px; margin-top: var(--sp-3); }
+.swt-dukeart img, .swt-dukeart svg { width: 64px; height: 64px; }
+.swt-tile, .swt-focus { transition: border-color .15s ease; }
+@media (prefers-reduced-motion: reduce) { .swt-tile, .swt-focus { transition: none; } }
+/* TA1-25 (Nov 30): small portraits (or the initial) beside each line; the name is always written. */
+.cv-sp { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.cv-av { width: 32px; height: 32px; flex: none; border-radius: 50%; border: 2px solid var(--app-line); } /* square portraits: never cropped */
+.cv-av-i { display: inline-flex; align-items: center; justify-content: center; background: var(--app-teal-bg); color: var(--app-ink); font-weight: 800; font-size: .95rem; }
+.cv-turn.is-now .cv-av { border-color: var(--app-teal); box-shadow: 0 0 0 2px var(--app-teal); }
+@media (prefers-reduced-motion: reduce) { .cv-av { transition: none; } }
+/* TA1-23 (Nov 30): SkillScore Challenge introduction and progress card (green 80, blue 90, gold 100 as in TA1-18). */
+.si { border: 1px solid var(--app-line); border-radius: var(--r-lg, 16px); padding: var(--sp-4); background: var(--app-surface, #fff); }
+.si-eyebrow { margin: 0; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--app-teal); }
+.si-h { margin: 4px 0 0; font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); line-height: 1.2; }
+.si-lesson { margin: 2px 0 var(--sp-3); color: var(--app-muted); font-weight: 600; }
+.si-sub { margin: var(--sp-3) 0 6px; font-size: 1rem; }
+.si-ach { display: flex; gap: 16px; align-items: center; padding: 12px 14px; border: 2px solid #1E7B45; border-radius: var(--r-md); background: color-mix(in srgb, #2E9B5A 7%, transparent); }
+.si-achimg .rc .rc-txt { display: none; } .si-achimg .rc-ico svg { width: 64px; height: 64px; }
+.si-lock { display: inline-flex; width: 64px; height: 64px; align-items: center; justify-content: center; border-radius: 50%; border: 3px dashed #1E7B45; color: #1E7B45; font-size: 2rem; }
+.si-k { margin: 0; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--app-muted); }
+.si-achn { margin: 2px 0; font-weight: 800; font-size: 1.15rem; }
+.si-req { margin: 4px 0 0; font-weight: 700; color: #1E7B45; }
+.si-mss { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 10px; }
+@media (max-width: 760px) { .si-mss { grid-template-columns: 1fr; } }
+.si-ms { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: var(--r-md); border: 2px solid var(--app-line); }
+.si-msn { flex: none; display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 50%; font-weight: 800; color: #fff; }
+.si-proficient .si-msn { background: #1E7B45; } .si-advanced .si-msn { background: #1F3F8F; } .si-mastery .si-msn { background: #7A5A00; }
+.si-proficient.is-req { border-color: #1E7B45; border-width: 3px; }
+.si-advanced.is-opt, .si-mastery.is-opt { border-style: dashed; }
+.si-ms.is-got { border-style: solid; background: color-mix(in srgb, #2E9B5A 6%, transparent); }
+.si-opt { font-size: .75rem; font-weight: 700; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--app-line); }
+.si-gotl { display: inline-block; font-weight: 700; color: #1E7B45; }
+.si-expect { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 4px 16px; margin: 0; padding-left: 1.2em; }
+.si-remind { display: flex; gap: 12px; align-items: center; margin: var(--sp-3) 0; padding: 10px 14px; border-radius: var(--r-md); background: var(--app-teal-bg); }
+.si-remind p { margin: 0; } .si-duke img, .si-duke svg { width: 64px; height: 64px; }
+.si-go { font-size: 1.1rem; padding: 12px 22px; }
+.si-disc { font-size: var(--fs-sm); color: var(--app-muted); margin: var(--sp-3) 0 0; }
+.si-now { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.si-score { display: flex; flex-direction: column; }
+.si-scorek { font-weight: 700; color: var(--app-muted); } .si-scoren { font-size: 3.4rem; font-weight: 800; line-height: 1; }
+.si-bar { position: relative; height: 16px; margin: 30px 0 10px; border-radius: 999px; background: var(--app-surface-2, #e8ecf3); border: 1px solid var(--app-line); }
+.si-fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--app-teal); }
+.si-mark { position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -1.5px; background: var(--app-ink, #172238); }
+.si-mark span { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: .8rem; font-weight: 800; font-style: normal; }
+.si-mark:last-child span { transform: translateX(-90%); }
+.si-next { margin: 6px 0 0; }
+.si-acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+/* TA1-27 (Nov 30): review flashcards (js/flashcards.js). */
+.ur-modes { display: flex; gap: 8px; flex-wrap: wrap; }
+.ur-modes .btn[aria-pressed="true"], .fc-sess .btn[aria-pressed="true"] { background: var(--app-teal); color: #fff; border-color: var(--app-teal); }
+.fc { margin-top: var(--sp-3); }
+.fc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.fc-count { margin: 0; font-weight: 700; }
+.fc-prog { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 12px; }
+.fc-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--app-line); }
+.fc-dot.is-ok { background: #2E9B5A; border-color: #1E7B45; } .fc-dot.is-again { background: #fff; border-color: #B0703A; border-style: dashed; }
+.fc-dot.is-now { outline: 3px solid var(--app-teal); outline-offset: 1px; }
+.fc-card { perspective: 1200px; max-width: 720px; margin: 0 auto; }
+.fc-inner { display: grid; transition: transform .45s ease; transform-style: preserve-3d; }
+.fc-card.is-flipped .fc-inner { transform: rotateY(180deg); }
+.fc-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; padding: 24px 26px; border: 2px solid var(--app-line); background: var(--app-surface, #fff); box-shadow: 0 8px 22px rgba(15, 23, 42, .10); min-height: 260px; }
+.fc-front { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: repeating-linear-gradient(180deg, transparent 0 31px, color-mix(in srgb, var(--app-teal) 10%, transparent) 31px 32px), var(--app-surface, #fff); border-top: 8px solid var(--app-teal); }
+.fc-back { transform: rotateY(180deg); border-top: 8px solid #1E7B45; }
+.fc-icon { font-size: 2.4rem; } .fc-title { margin: 8px 0 4px; font-size: 1.5rem; font-weight: 800; } .fc-q { margin: 0; font-size: 1.2rem; max-width: 34em; }
+.fc-k { margin: 0 0 6px; font-weight: 800; font-size: 1.15rem; }
+.fc-explain { margin: 0 0 8px; padding-left: 1.2em; } .fc-myth { border-left: 4px solid #B0703A; padding-left: 10px; }
+.fc-para { margin: 8px 0; padding: 10px 12px; border-radius: 10px; background: var(--app-surface-2, #f3f5f9); }
+.fc-para p { margin: 4px 0; } .fc-weak { color: #8A2E12; } .fc-strong { color: #1E6B3E; }
+:root[data-theme="dark"] .fc-weak { color: #f3b59c; } :root[data-theme="dark"] .fc-strong { color: #9fe0b7; }
+.fc-self { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 0; }
+.fc-self .btn[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--app-teal); }
+.fc-turn, .fc-nav { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fc-turn { margin: 14px 0 6px; } .fc-pos { font-weight: 700; } .fc-note { text-align: center; }
+.fc-empty { padding: 20px; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .fc-inner { transition: none; } }
+@media (max-width: 640px) { .fc-face { padding: 18px; min-height: 220px; } .fc-title { font-size: 1.25rem; } }
+/* TA1-29 / TA1-30 (Nov 30): note cards, the Note Card Builder and the Speech Builder Lab (js/speechbuilder.js). */
+.sb-hook { margin-top: var(--sp-3); }
+.sb-extitle { font-weight: 800; margin: 0 0 8px; }
+.nc-deck { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.nc-arrow { align-self: center; font-size: 1.6rem; color: var(--app-teal); }
+.nc-card { margin: 0; flex: 1 1 220px; min-width: 200px; max-width: 360px; padding: 12px 14px 14px; border-radius: 6px; border: 1px solid #c9bfa6; background: repeating-linear-gradient(180deg, #FFFDF5 0 27px, #D6E6F2 27px 28px); box-shadow: 0 3px 10px rgba(15, 23, 42, .12); color: #172238; }
+.nc-card .nc-lab { font-weight: 800; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: #A8192E; border-bottom: 2px solid #E3A0A8; padding-bottom: 4px; margin-bottom: 4px; }
+.nc-rows { list-style: none; margin: 0; padding: 0; line-height: 28px; font-size: 1.02rem; }
+.nc-l { font-weight: 800; color: #14666C; }
+.nc-trans { color: #4A5468; font-style: italic; } .nc-deliver { color: #7A5A00; } .nc-credit { color: #1F3F8F; }
+.sb-h3 { margin: var(--sp-4) 0 6px; font-size: 1.15rem; }
+.sb-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) { .sb-cmp { grid-template-columns: 1fr; } }
+.sb-cmp figure { margin: 0; padding: 12px; border-radius: 10px; border: 2px solid var(--app-line); }
+.sb-cmp figcaption { font-weight: 800; margin-bottom: 6px; }
+.sb-bad { border-style: dashed !important; } .sb-bad figcaption { color: #8A2E12; } .sb-good figcaption { color: #1E6B3E; }
+:root[data-theme="dark"] .sb-bad figcaption { color: #f3b59c; } :root[data-theme="dark"] .sb-good figcaption { color: #9fe0b7; }
+.sb-script { margin: 0; padding: 10px; background: #FFFDF5; color: #172238; border-radius: 6px; font-size: .9rem; line-height: 1.45; }
+.sb-accom { border-left: 4px solid var(--app-teal); padding-left: 10px; }
+.sb-outl pre, .sb-outline { white-space: pre-wrap; font: .95rem/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--app-surface-2, #f3f5f9); padding: 10px 12px; border-radius: 8px; margin: 0 0 6px; }
+.sb-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .sb-grid { grid-template-columns: 1fr; } }
+.sb-side { position: sticky; top: 76px; }
+@media (max-width: 900px) { .sb-side { position: static; } }
+.sb-step { border: 1px solid var(--app-line); border-radius: var(--r-md); padding: 12px 14px; margin-bottom: 12px; background: var(--app-surface, #fff); }
+.sb-h2 { font-size: 1.15rem; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+.sb-n { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; align-items: center; justify-content: center; background: var(--app-teal); color: #fff; font-size: .9rem; }
+.sb-f { margin: 6px 0 10px; } .sb-f label { display: block; margin-bottom: 3px; }
+.sb-f input, .sb-f textarea, .sb-f select { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--app-line); background: var(--app-surface, #fff); color: inherit; }
+.sb-pat { border: 0; padding: 0; margin: 0; } .sb-patopt { display: block; margin: 6px 0; }
+.sb-points { list-style: none; padding: 0; margin: 0; } .sb-point fieldset { border: 1px dashed var(--app-line); border-radius: 10px; margin: 0 0 10px; }
+.sb-move { display: flex; gap: 6px; flex-wrap: wrap; }
+.sb-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.sb-links a { white-space: nowrap; }
+.nb-rows { list-style: none; padding: 0; margin: 0; }
+.nb-row { border-left: 4px solid var(--app-line); padding: 6px 10px; margin-bottom: 8px; }
+.nb-open { border-left-color: #14666C; } .nb-body { border-left-color: #1F3F8F; } .nb-close { border-left-color: #A8192E; } .nb-credit { border-left-color: #7A5A00; border-left-style: dashed; }
+.nb-full { margin: 0 0 4px; line-height: 2; }
+.nb-w { font: inherit; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--app-line); background: transparent; color: inherit; cursor: pointer; }
+.nb-w.is-on { background: var(--app-teal); color: #fff; border-color: var(--app-teal); text-decoration: underline; }
+.nb-lay, .nb-pv { border: 1px solid var(--app-line); border-radius: 10px; margin: 10px 0; } .nb-lay label, .nb-pvl { margin-right: 12px; white-space: nowrap; }
+.nc-live .nc-card { max-width: none; }
+@media print { [data-sb-print] body * { visibility: hidden !important; } [data-sb-print] .sb-printarea, [data-sb-print] .sb-printarea * { visibility: visible !important; } [data-sb-print] .sb-printarea { position: absolute; left: 0; top: 0; width: 100%; } }
+/* TA1-32 (Nov 30): the Module Review on the Guided Learning layout (reuses .cm-shell, .cm-map, .cm-card, .cm-nav). */
+.ur-shell { margin-top: 8px; }
+.ur-card { min-height: 360px; }
+.ur-lede { font-size: 1.1rem; }
+.ur-road { list-style: none; padding: 0; margin: 16px 0; position: relative; }
+.ur-road::before { content: ""; position: absolute; left: 21px; top: 10px; bottom: 10px; width: 3px; background: var(--app-line); border-radius: 3px; }
+.ur-ms { position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; margin: 0 0 14px; }
+.ur-msdot { position: relative; z-index: 1; display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 50%; background: var(--app-surface, #fff); border: 3px solid var(--app-teal); font-size: 1.2rem; }
+.ur-msbody { padding: 8px 12px; border: 1px solid var(--app-line); border-radius: 12px; background: var(--app-surface, #fff); }
+.ur-mstitle { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .ur-mstake { margin: 4px 0; color: var(--app-muted); }
+.ur-msmore summary { cursor: pointer; color: var(--app-teal); font-weight: 700; font-size: .95rem; }
+.ur-msact { margin: 6px 0; } .ur-msbtn { padding: 6px 14px; min-height: 40px; font-size: .95rem; }   /* TA1-31: visible review action */
+.ur-scnk { margin: 0; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 800; color: var(--app-teal); }
+.ur-scnh { font-size: 1.5rem; margin: 6px 0 10px; }
+.ur-ill { margin: 0 0 12px; } .ur-ill img { max-width: 100%; height: auto; max-height: 300px; border-radius: 12px; }
+.ur-setup { font-size: 1.05rem; }
+.ur-qbox { border: 0; padding: 0; margin: 12px 0; }
+.ur-qtext { font-size: clamp(1.25rem, 1.05rem + .6vw, 1.6rem); font-weight: 800; line-height: 1.3; margin-bottom: 12px; padding: 0; }
+.ur-answers { display: grid; gap: 10px; }
+.ur-ans { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border: 2px solid var(--app-line); border-radius: 12px; background: var(--app-surface, #fff); cursor: pointer; font-size: 1.05rem; }
+.ur-ans:hover { border-color: var(--app-teal); }
+.ur-ans:has(input:checked) { border-color: var(--app-teal); background: var(--app-teal-bg); }
+.ur-ans:has(input:focus-visible) { outline: 3px solid var(--app-teal); outline-offset: 2px; }
+.ur-ans input { width: 20px; height: 20px; flex: none; }
+.ur-ansx { flex: 1; } .ur-mark { font-weight: 800; font-size: 1.2rem; }
+.ur-ans.is-right { border-color: #1E7B45; } .ur-ans.is-wrong { border-color: #B0703A; border-style: dashed; }
+.ur-words { margin-top: 12px; }
+.ur-ph { margin: 20px 0 8px; font-size: 1.1rem; }
+.ur-shown { list-style: none; padding: 0; display: grid; gap: 6px; }
+.ur-plancard { margin-bottom: 8px; }
+.ur-plan { padding-left: 1.2em; } .ur-planrow { margin-bottom: 8px; }
+.ur-acts { padding-left: 1.2em; }
+.ur-check { list-style: none; padding: 0; } .ur-check li { padding: 8px 0; border-bottom: 1px solid var(--app-line); } .ur-check input { width: 20px; height: 20px; vertical-align: middle; margin-right: 8px; }
+.ur-result { text-align: left; } .ur-misses li { margin-bottom: 10px; } .ur-missq { font-weight: 700; margin: 0; }
+/* TA1-32 (Nov 30): an open course/review drawer sits above the development preview bar (z-index 9999), so its first items are reachable. */
+@media (max-width: 1000px) { .cm-map.is-open { z-index: 10000; } }
+/* TA1-28: translations one tap away at Language Support Levels 3–4 (conversations.js termHelp). */
+.sl2-trfold { margin: var(--sp-2) 0; }
+.sl2-trfold > summary { cursor: pointer; color: var(--app-teal); font-size: var(--fs-sm); font-weight: 600; padding: var(--sp-1) 0; }
+.sl2-trfold > summary:focus-visible { outline: 3px solid var(--app-teal); outline-offset: 2px; border-radius: var(--r-sm); }
+.sl2-trlist { margin: var(--sp-1) 0 0; padding-left: 1.2em; font-size: var(--fs-sm); }
+.sl2-gloss { display: inline; margin: 0; }
+/* TA1-33 (Dec 1, 2026, prototype): Classroom Readiness Lab and the simulated email composer (js/orientation.js). */
+.or-lab, .or-comp { margin: 14px 0 4px; }
+.or-meta { font-size: var(--fs-sm); font-weight: 700; color: var(--app-teal); margin: 0 0 8px; }
+.or-title { color: var(--app-teal); }
+.or-nav, .or-acts, .or-link { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 10px 0; }
+.or-nav .btn, .or-acts .btn, .or-link .btn { min-height: 44px; }
+.or-ready { display: flex; gap: 12px; align-items: center; border: 2px solid var(--app-teal); border-radius: var(--r-md); padding: 10px 14px; margin: 10px 0; background: var(--app-teal-bg); }
+.or-ready img { flex: none; }
+.or-ready p { margin: 0; }
+/* TA3 decisions §4: the Classroom Ready emblem and Classroom Readiness state in My Learning Journey (the lab's own badge). */
+.or-emblem { display: inline-flex; gap: 8px; align-items: center; }
+.or-emblem img { flex: none; }
+.rc-readiness { border: 1px dashed var(--app-teal); }
+.or-safe, .or-note { border-left: 6px solid var(--app-teal); background: var(--app-surface-2); border-radius: var(--r-md); padding: 10px 14px; margin: 10px 0; }
+.or-sc, .or-checks { border: 0; padding: 0; margin: 12px 0; min-width: 0; display: grid; gap: 8px; }
+.or-sc legend, .or-checks legend, .or-k { font-weight: 800; color: var(--app-ink); margin: 0 0 6px; padding: 0; }
+.or-fields { display: grid; gap: 4px; margin: 12px 0; }
+.or-field { font-weight: 700; margin-top: 8px; }
+.or-fields input, .or-fields textarea { font: inherit; width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--app-line); border-radius: var(--r-md); background: var(--app-surface); color: var(--app-ink); }
+.or-fields input:focus-visible, .or-fields textarea:focus-visible { outline: var(--focus); outline-offset: 2px; }
+.or-tick { display: flex; gap: 10px; align-items: center; min-height: 40px; }
+.or-tick input { width: 20px; height: 20px; accent-color: var(--app-teal); }
+.or-mail { border: 1px solid var(--app-line); border-radius: var(--r-md); background: var(--app-surface); padding: 12px 16px; margin: 12px 0; }
+.or-mailhead { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--app-line); }
+.or-mailhead dt { font-weight: 700; } .or-mailhead dd { margin: 0; overflow-wrap: anywhere; }
+.or-mailbody p { margin: 0 0 10px; }
+.or-preview { border-style: dashed; }
+.or-more { margin: 12px 0; } .or-more summary { cursor: pointer; font-weight: 700; color: var(--app-teal); min-height: 32px; }
+.or-fig { margin: 10px 0 0; } .or-fig img { width: 100%; height: auto; border: 1px solid var(--app-line); border-radius: var(--r-md); }

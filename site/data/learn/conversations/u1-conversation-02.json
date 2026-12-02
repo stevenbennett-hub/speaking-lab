@@ -155,6 +155,36 @@
    "cognate": false
   },
   {
+   "id": "encoding",
+   "term": {
+    "en": "encoding",
+    "es": "codificación"
+   },
+   "def": {
+    "en": "Putting thoughts and feelings into words or other symbols.",
+    "es": "Convertir pensamientos y sentimientos en palabras u otros símbolos."
+   },
+   "pronounce": {
+    "en": "en-KOH-ding"
+   },
+   "cognate": true
+  },
+  {
+   "id": "decoding",
+   "term": {
+    "en": "decoding",
+    "es": "decodificación"
+   },
+   "def": {
+    "en": "Turning words and other symbols back into meaning.",
+    "es": "Convertir las palabras y otros símbolos otra vez en significado."
+   },
+   "pronounce": {
+    "en": "dee-KOH-ding"
+   },
+   "cognate": true
+  },
+  {
    "id": "noise",
    "term": {
     "en": "noise",
@@ -198,6 +228,21 @@
     "en": "KON-tekst"
    },
    "cognate": true
+  },
+  {
+   "id": "worldview",
+   "term": {
+    "en": "worldview",
+    "es": "visión del mundo"
+   },
+   "def": {
+    "en": "The experiences, culture, values and beliefs a person uses to interpret messages.",
+    "es": "Las experiencias, la cultura, los valores y las creencias con que una persona interpreta los mensajes."
+   },
+   "pronounce": {
+    "en": "WURLD-vyoo"
+   },
+   "cognate": false
   }
  ],
  "source": "docs/c12/characters/v0.3/unit1-conversations-draft.json",

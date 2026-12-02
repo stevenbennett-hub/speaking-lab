@@ -1,0 +1,75 @@
+{
+ "$comment": "TA1-17 (Mr. Bennett, Nov 30, 2026): the optional Speech Anxiety Toolkit (Claude draft for review; Spanish machine-reviewed). Linked from Speech Anxiety and Confidence; never a required lesson, step, check or score. Academic register: docs/c12/toolkit/ANXIETY_TOOLKIT_SOURCES.md. Plans are saved only in this browser (speakup-toolkit-v1), never sent or graded, never in backups; no anxiety level is ever asked for or stored. The production filter removes this file until it is approved.",
+ "schema": 1,
+ "status": "draft",
+ "review": { "en": "draft", "es": "draft" },
+ "care": { "en": "Speaking Lab is a speaking class, not a mental health service. If speaking anxiety feels severe or keeps getting in the way, talk with a trusted adult or your school counselor. Your approved accommodations always apply.", "es": "Speaking Lab es una clase de expresión oral, no un servicio de salud mental. Si la ansiedad al hablar se siente muy fuerte o sigue afectándote, habla con un adulto de confianza o con tu consejero escolar. Tus adaptaciones aprobadas siempre se aplican." },
+ "sections": [
+  { "id": "body", "icon": "heart", "title": { "en": "1. What your body is doing", "es": "1. Lo que hace tu cuerpo" },
+    "body": { "en": "Before a speech your body may speed up: a faster heartbeat, quicker breathing, warm hands or a dry mouth. This is a normal stress response that gets you ready to act. It can feel strong, but it is temporary, and listeners usually notice much less of it than you feel. Your textbook adds that nerves tend to go down with practice over a course.", "es": "Antes de un discurso tu cuerpo puede acelerarse: el corazón late más rápido, respiras más deprisa, sientes las manos calientes o la boca seca. Es una respuesta normal al estrés que te prepara para actuar. Puede sentirse fuerte, pero es pasajera, y el público suele notar mucho menos de lo que sientes. Tu libro agrega que los nervios suelen bajar con la práctica a lo largo del curso." },
+    "src": ["eps4e-1.2", "bodie2010"] },
+  { "id": "breathe", "icon": "wind", "title": { "en": "2. Breathe and ground yourself", "es": "2. Respira y conéctate con el presente" },
+    "body": { "en": "Slow breathing with a longer breath out is a simple way to settle your body. Grounding brings your attention back to the room. Both are optional: stop any time, breathe normally, and skip anything that feels uncomfortable.", "es": "Respirar despacio, con una exhalación más larga, es una forma sencilla de calmar el cuerpo. Conectarte con el presente devuelve tu atención al salón. Ambas son opcionales: detente cuando quieras, respira normalmente y omite lo que te resulte incómodo." },
+    "grounding": { "en": ["Press your feet gently into the floor.", "Notice three things you can see in the room.", "Notice two sounds you can hear.", "Take one slow breath and look at your first key word."], "es": ["Presiona suavemente los pies contra el piso.", "Nota tres cosas que puedes ver en el salón.", "Nota dos sonidos que puedes oír.", "Respira despacio una vez y mira tu primera palabra clave."] },
+    "src": ["zaccaro2018", "balban2023"] },
+  { "id": "reframe", "icon": "swap", "title": { "en": "3. Reframe the thought", "es": "3. Cambia el pensamiento" },
+    "body": { "en": "Worried thoughts often predict the worst. Noticing a thought and choosing a more helpful, realistic one is called reappraisal. Some students like calling the feeling excitement; research on that wording is mixed, so use it only if it feels true to you.", "es": "Los pensamientos preocupados a menudo predicen lo peor. Notar un pensamiento y elegir uno más útil y realista se llama reevaluación. A algunos estudiantes les gusta llamar a la sensación emoción; la investigación sobre esas palabras tiene resultados mixtos, así que úsalas solo si te parecen ciertas." },
+    "src": ["brooks2014", "poynter2025", "gross1998", "eps4e-1.2"] },
+  { "id": "ladder", "icon": "ladder", "title": { "en": "4. Climb the Speaking Confidence Ladder", "es": "4. Sube la escalera de la confianza al hablar" },
+    "body": { "en": "Confidence usually grows step by step. Each rung is a little more like a real speech. Start where you are comfortable, and move up when you are ready. Skipping rungs or staying on one for a while is fine.", "es": "La confianza suele crecer paso a paso. Cada peldaño se parece un poco más a un discurso real. Empieza donde te sientas cómodo y sube cuando estés listo. Saltar peldaños o quedarte un tiempo en uno está bien." },
+    "src": ["finn2009", "bandura1977"] },
+  { "id": "prepare", "icon": "card", "title": { "en": "5. Prepare strategically", "es": "5. Prepárate con estrategia" },
+    "body": { "en": "Prepare key words, not a memorized script: if you forget one sentence, a key word brings back the idea. Rehearse out loud, standing, at least twice, and know your first two sentences well.", "es": "Prepara palabras clave, no un guion memorizado: si olvidas una oración, una palabra clave te recuerda la idea. Ensaya en voz alta, de pie, al menos dos veces, y conoce bien tus dos primeras oraciones." },
+    "link": { "href": "#/concept/u1-keyword-rehearsal", "en": "Keyword Rehearsal lesson", "es": "Lección de ensayo con palabras clave" }, "src": ["eps4e-1.2"] },
+  { "id": "audience", "icon": "people", "title": { "en": "6. Focus on your audience", "es": "6. Enfócate en tu público" },
+    "body": { "en": "Move your attention from \"How do I look?\" to \"What do they need to understand?\" Find two or three friendly faces, and think of your speech as a gift of information or a story for them.", "es": "Pasa tu atención de \"¿Cómo me veo?\" a \"¿Qué necesitan entender?\". Busca dos o tres caras amables y piensa en tu discurso como un regalo de información o una historia para ellos." },
+    "src": ["eps4e-1.2"] },
+  { "id": "pause", "icon": "pause", "title": { "en": "7. Use pauses and a steady pace", "es": "7. Usa pausas y un ritmo constante" },
+    "body": { "en": "Nerves can make us rush. Plan one pause after your opening and one before your conclusion. A two-second pause feels long to you but sounds confident to listeners and gives you time to breathe.", "es": "Los nervios pueden hacernos hablar deprisa. Planea una pausa después de tu inicio y otra antes de tu conclusión. Una pausa de dos segundos te parece larga, pero al público le suena segura y te da tiempo para respirar." },
+    "link": { "href": "#/speaking-way", "en": "Bulldog Speaking Way: S for Speed", "es": "La manera Bulldog de hablar: S de velocidad" }, "src": ["eps4e-1.2"] },
+  { "id": "routine", "icon": "list", "title": { "en": "8. Build a pre-speaking routine", "es": "8. Crea una rutina antes de hablar" },
+    "body": { "en": "A short routine you repeat every time tells your body what comes next. For example: one slow breath, feet on the floor, look at your first key word, find a friendly face, begin.", "es": "Una rutina corta que repites cada vez le dice a tu cuerpo lo que viene. Por ejemplo: una respiración lenta, los pies en el piso, mira tu primera palabra clave, busca una cara amable y empieza." },
+    "src": ["bodie2010"] },
+  { "id": "reflect", "icon": "star", "title": { "en": "9. Reflect kindly afterward", "es": "9. Reflexiona con amabilidad después" },
+    "body": { "en": "After you speak, name one thing that went well before one thing to try next time. Talk to yourself the way you would talk to a friend who just gave a speech. Effort and growth count.", "es": "Después de hablar, nombra algo que salió bien antes de algo que intentarás la próxima vez. Háblate como le hablarías a un amigo que acaba de dar un discurso. El esfuerzo y el crecimiento cuentan." },
+    "link": { "href": "#/reflect", "en": "After the Podium", "es": "After the Podium" }, "src": ["neff2003"] }
+ ],
+ "breathing": {
+  "paced": { "in": 4, "out": 6, "rounds": 4, "label": { "en": "Slow breathing: in 4, out 6 (no holding)", "es": "Respiración lenta: inhala 4, exhala 6 (sin retener)" } },
+  "box": { "in": 4, "hold": 4, "out": 4, "rest": 4, "rounds": 3, "label": { "en": "Box breathing: in 4, hold 4, out 4, hold 4 (optional)", "es": "Respiración en caja: inhala 4, retén 4, exhala 4, retén 4 (opcional)" },
+    "note": { "en": "If holding your breath is uncomfortable, skip the holds and just breathe slowly.", "es": "Si retener la respiración te resulta incómodo, omite las pausas y respira despacio." } }
+ },
+ "reframes": [
+  { "a": { "en": "Everyone will notice I'm nervous.", "es": "Todos van a notar que estoy nervioso." }, "h": { "en": "Listeners notice much less than I feel. I can focus on my message.", "es": "El público nota mucho menos de lo que siento. Puedo concentrarme en mi mensaje." } },
+  { "a": { "en": "If I forget a line, it's over.", "es": "Si olvido una frase, se acabó." }, "h": { "en": "I can pause, look at my key word and continue. A pause is normal.", "es": "Puedo hacer una pausa, mirar mi palabra clave y seguir. Una pausa es normal." } },
+  { "a": { "en": "I'm just bad at speaking.", "es": "Simplemente soy malo para hablar." }, "h": { "en": "Speaking is a skill. Every practice makes it a little easier.", "es": "Hablar es una habilidad. Cada práctica lo hace un poco más fácil." } },
+  { "a": { "en": "My heart is pounding, so something is wrong.", "es": "El corazón me late fuerte, así que algo anda mal." }, "h": { "en": "My body is getting ready. I can breathe slowly and start.", "es": "Mi cuerpo se está preparando. Puedo respirar despacio y empezar." } },
+  { "a": { "en": "They're judging every word.", "es": "Están juzgando cada palabra." }, "h": { "en": "Most classmates want me to do well; we all speak this year.", "es": "La mayoría de mis compañeros quiere que me vaya bien; todos hablaremos este año." } },
+  { "a": { "en": "It has to be perfect.", "es": "Tiene que salir perfecto." }, "h": { "en": "It has to be clear, not perfect. One clear idea is a success.", "es": "Tiene que ser claro, no perfecto. Una idea clara es un éxito." } }
+ ],
+ "ladder": [
+  { "en": "Say your opening quietly to yourself.", "es": "Di tu inicio en voz baja para ti." },
+  { "en": "Say it out loud, standing, alone.", "es": "Dilo en voz alta, de pie y a solas." },
+  { "en": "Say it to one trusted partner.", "es": "Díselo a un compañero de confianza." },
+  { "en": "Share an idea in Stand & Share or a small group.", "es": "Comparte una idea en Stand & Share o en un grupo pequeño." },
+  { "en": "Practice your full speech with a partner.", "es": "Practica tu discurso completo con un compañero." },
+  { "en": "Give your speech to the class.", "es": "Da tu discurso ante la clase." }
+ ],
+ "plan": {
+  "options": [
+   { "id": "breathe", "en": "Slow breathing before I speak", "es": "Respirar despacio antes de hablar" },
+   { "id": "ground", "en": "Grounding: feet on the floor, notice the room", "es": "Conectarme: pies en el piso, notar el salón" },
+   { "id": "reframe", "en": "Replace one worried thought with a helpful one", "es": "Cambiar un pensamiento preocupado por uno útil" },
+   { "id": "opening", "en": "Know my first two sentences well", "es": "Conocer bien mis dos primeras oraciones" },
+   { "id": "keywords", "en": "Speak from key words, not a script", "es": "Hablar con palabras clave, no con un guion" },
+   { "id": "audience", "en": "Focus on what my audience needs", "es": "Enfocarme en lo que necesita mi público" },
+   { "id": "faces", "en": "Find two or three friendly faces", "es": "Buscar dos o tres caras amables" },
+   { "id": "pause", "en": "Plan pauses and a steady pace", "es": "Planear pausas y un ritmo constante" },
+   { "id": "kind", "en": "Reflect kindly afterward", "es": "Reflexionar con amabilidad después" }
+  ]
+ },
+ "reminders": {
+  "u1-speech-anxiety:c04": { "en": "Choosing your two strategies? The optional Speech Anxiety Toolkit has a breathing coach, thought cards and a plan builder.", "es": "¿Eliges tus dos estrategias? El Kit opcional para la ansiedad al hablar tiene un guía de respiración, tarjetas de pensamientos y un creador de planes." },
+  "u1-speech-anxiety:c07": { "en": "Before you speak: use one of your two strategies. Your plan is in the Speech Anxiety Toolkit.", "es": "Antes de hablar: usa una de tus dos estrategias. Tu plan está en el Kit para la ansiedad al hablar." }
+ }
+}

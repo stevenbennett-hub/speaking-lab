@@ -1,0 +1,1048 @@
+{
+ "$comment": "TA1-33 (Mr. Bennett, Dec 1, 2026): Classroom Readiness Lab scenarios and the simulated email composer. Draft prototype: shown on the development preview, a local copy or in teacher view until approved; the production filter removes it. Readiness completion is stored as dates only (speakup-orient-v1), never the choices; the composer keeps nothing (page memory only), never sends, never opens a mail program and never contacts the network.",
+ "schema": 1,
+ "status": "draft",
+ "review": {
+  "en": "draft",
+  "es": "draft"
+ },
+ "finding": "TA1-33",
+ "readiness": [
+  {
+   "id": "r01",
+   "card": "c04",
+   "title": {
+    "en": "Before the bell",
+    "es": "Antes del timbre"
+   },
+   "prompt": {
+    "en": "You arrive early and the teacher is helping someone. What should you do?",
+    "es": "Llegas temprano y el profesor está ayudando a alguien. ¿Qué debes hacer?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Wait for the teacher to announce the journal.",
+      "es": "Espera a que el profesor anuncie el diario."
+     },
+     "feedback": {
+      "en": "You already know the routine; waiting delays your start.",
+      "es": "Ya conoces la rutina; esperar retrasa tu comienzo."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Open Today’s Lesson and begin the journal.",
+      "es": "Abre la lección de hoy y comienza el diario."
+     },
+     "feedback": {
+      "en": "Yes. You are taking initiative and protecting learning time.",
+      "es": "Sí. Tomas la iniciativa y proteges el tiempo de aprendizaje."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Use the time to watch an unrelated video.",
+      "es": "Usa el tiempo para ver un video ajeno a la clase."
+     },
+     "feedback": {
+      "en": "Use the district computer for the learning agenda.",
+      "es": "Usa la computadora del distrito para la agenda de aprendizaje."
+     }
+    }
+   ],
+   "correct": "b"
+  },
+  {
+   "id": "r02",
+   "card": "c05",
+   "title": {
+    "en": "A missed entry",
+    "es": "Una entrada pendiente"
+   },
+   "prompt": {
+    "en": "You missed yesterday’s class. How can you catch up on the journal?",
+    "es": "Faltaste ayer a clase. ¿Cómo puedes recuperar la entrada del diario?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Find the prompt and write your own journal entry.",
+      "es": "Busca la pregunta y escribe tu propia entrada."
+     },
+     "feedback": {
+      "en": "Correct. Find the prompt in Speaking Lab or Canvas and write your own response.",
+      "es": "Correcto. Busca la pregunta en Speaking Lab o Canvas y escribe tu propia respuesta."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Copy a friend’s entry so your notebook is complete.",
+      "es": "Copia la entrada de un amigo para completar tu cuaderno."
+     },
+     "feedback": {
+      "en": "The journal should contain your own thinking.",
+      "es": "El diario debe contener tus propias ideas."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Wait for the next grading check before finding the prompt.",
+      "es": "Espera la próxima revisión de notas antes de buscar la pregunta."
+     },
+     "feedback": {
+      "en": "Keeping up now makes the next grading check easier.",
+      "es": "Ponerte al día ahora facilita la próxima revisión."
+     }
+    }
+   ],
+   "correct": "a"
+  },
+  {
+   "id": "r03",
+   "card": "c07",
+   "title": {
+    "en": "A classmate is speaking",
+    "es": "Un compañero está hablando"
+   },
+   "prompt": {
+    "en": "You have a nonurgent question while a classmate presents. What should you do?",
+    "es": "Tienes una pregunta no urgente mientras un compañero presenta. ¿Qué debes hacer?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Walk quietly to the teacher’s desk to ask right away.",
+      "es": "Camina en silencio hasta el escritorio para preguntar de inmediato."
+     },
+     "feedback": {
+      "en": "Movement can interrupt the speaker’s concentration.",
+      "es": "El movimiento puede interrumpir la concentración del orador."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Whisper it to a friend during the speech.",
+      "es": "Susúrrasela a un amigo durante el discurso."
+     },
+     "feedback": {
+      "en": "A side conversation can distract the audience.",
+      "es": "Una conversación aparte puede distraer al público."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Stay in your seat and wait for a suitable moment.",
+      "es": "Quédate en tu lugar y espera un momento adecuado."
+     },
+     "feedback": {
+      "en": "Correct. Give the speaker the attention you would want.",
+      "es": "Correcto. Presta al orador la atención que tú querrías."
+     }
+    }
+   ],
+   "correct": "c"
+  },
+  {
+   "id": "r04",
+   "card": "c02",
+   "title": {
+    "en": "A speech mistake",
+    "es": "Un error al presentar"
+   },
+   "prompt": {
+    "en": "A classmate loses their place and pauses. Which response shows kindness?",
+    "es": "Un compañero pierde el hilo y hace una pausa. ¿Qué respuesta muestra amabilidad?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Listen patiently and allow time to recover.",
+      "es": "Escucha con paciencia y dale tiempo para continuar."
+     },
+     "feedback": {
+      "en": "Yes. A pause is a normal part of learning.",
+      "es": "Sí. Una pausa es normal al aprender."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Laugh quietly so the student knows you noticed.",
+      "es": "Ríete en silencio para que sepa que lo notaste."
+     },
+     "feedback": {
+      "en": "Even quiet laughter may undermine confidence.",
+      "es": "Incluso una risa discreta puede afectar la confianza."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Call out the next idea without being asked.",
+      "es": "Di la siguiente idea en voz alta sin que te lo pidan."
+     },
+     "feedback": {
+      "en": "Unrequested interruption can make recovery harder.",
+      "es": "Una interrupción no solicitada puede dificultar que continúe."
+     }
+    }
+   ],
+   "correct": "a"
+  },
+  {
+   "id": "r05",
+   "card": "c08",
+   "title": {
+    "en": "A routine pass",
+    "es": "Un pase habitual"
+   },
+   "prompt": {
+    "en": "It is the first ten minutes of class and you have a routine restroom request. What applies?",
+    "es": "Han pasado diez minutos de clase y tienes una solicitud habitual para ir al baño. ¿Qué corresponde?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Sign out by the door and go without asking.",
+      "es": "Regístrate junto a la puerta y sal sin preguntar."
+     },
+     "feedback": {
+      "en": "Signing out is not the same as teacher approval.",
+      "es": "Registrar la salida no equivale al permiso del profesor."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Wait for a suitable time and ask permission.",
+      "es": "Espera un momento adecuado y pide permiso."
+     },
+     "feedback": {
+      "en": "Correct for a routine request. Urgent needs are different.",
+      "es": "Correcto para una solicitud habitual. Las necesidades urgentes son distintas."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Ask a classmate to approve the pass instead.",
+      "es": "Pide a un compañero que apruebe el pase."
+     },
+     "feedback": {
+      "en": "A classmate cannot authorize a classroom pass.",
+      "es": "Un compañero no puede autorizar un pase."
+     }
+    }
+   ],
+   "correct": "b"
+  },
+  {
+   "id": "r06",
+   "card": "c08",
+   "title": {
+    "en": "An urgent need",
+    "es": "Una necesidad urgente"
+   },
+   "prompt": {
+    "en": "You suddenly feel very ill during a restricted pass period. What is the best response?",
+    "es": "De repente te sientes muy mal durante un periodo con pases restringidos. ¿Qué es lo mejor?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Wait until the restricted time ends, no matter how you feel.",
+      "es": "Espera a que termine el tiempo restringido, te sientas como te sientas."
+     },
+     "feedback": {
+      "en": "Routine timing rules must not delay urgent help.",
+      "es": "Los horarios habituales no deben retrasar la ayuda urgente."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Leave quietly and tell the teacher when you get back.",
+      "es": "Sal en silencio y avisa al profesor cuando regreses."
+     },
+     "feedback": {
+      "en": "Tell the teacher right away when it is safe, so appropriate help can be arranged.",
+      "es": "Avisa al profesor de inmediato cuando sea seguro, para que se pueda organizar la ayuda adecuada."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Notify the teacher immediately and get appropriate help.",
+      "es": "Avisa al profesor de inmediato y recibe la ayuda adecuada."
+     },
+     "feedback": {
+      "en": "Yes. Urgent health needs take priority.",
+      "es": "Sí. Las necesidades urgentes de salud tienen prioridad."
+     }
+    }
+   ],
+   "correct": "c"
+  },
+  {
+   "id": "r07",
+   "card": "c09",
+   "title": {
+    "en": "A shared space",
+    "es": "Un espacio compartido"
+   },
+   "prompt": {
+    "en": "You notice trash at your table as class ends. What action reflects community responsibility?",
+    "es": "Ves basura en tu mesa al terminar la clase. ¿Qué acción refleja responsabilidad comunitaria?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Clean the area and put your chair in place.",
+      "es": "Limpia el área y coloca tu silla en su lugar."
+     },
+     "feedback": {
+      "en": "Correct. A clean space is everyone’s responsibility.",
+      "es": "Correcto. Un espacio limpio es responsabilidad de todos."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Leave the trash because another group will use the table next.",
+      "es": "Deja la basura porque otro grupo usará la mesa después."
+     },
+     "feedback": {
+      "en": "That transfers responsibility to the next group.",
+      "es": "Eso traslada la responsabilidad al siguiente grupo."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Push the trash under the table out of sight.",
+      "es": "Mete la basura debajo de la mesa para que no se vea."
+     },
+     "feedback": {
+      "en": "Hiding trash does not solve the problem.",
+      "es": "Esconder la basura no resuelve el problema."
+     }
+    }
+   ],
+   "correct": "a"
+  },
+  {
+   "id": "r08",
+   "card": "c10",
+   "title": {
+    "en": "A deadline problem",
+    "es": "Un problema con el plazo"
+   },
+   "prompt": {
+    "en": "You realize a problem may keep you from presenting on your assigned day. What should you do?",
+    "es": "Te das cuenta de que un problema podría impedir que presentes el día asignado. ¿Qué debes hacer?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Assume the assignment will disappear from your grade at the end of the term.",
+      "es": "Supón que la tarea desaparecerá de tu nota al final del periodo."
+     },
+     "feedback": {
+      "en": "The assignment remains important to demonstrating skills.",
+      "es": "La tarea sigue siendo importante para demostrar habilidades."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Wait until the quarter ends before asking how to make up the speech.",
+      "es": "Espera hasta que termine el trimestre para preguntar cómo recuperar el discurso."
+     },
+     "feedback": {
+      "en": "Waiting may limit available options.",
+      "es": "Esperar puede limitar las opciones disponibles."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Contact your teacher early to discuss your options.",
+      "es": "Habla pronto con tu profesor sobre tus opciones."
+     },
+     "feedback": {
+      "en": "Correct. Early communication helps you make a plan.",
+      "es": "Correcto. Comunicarte pronto ayuda a crear un plan."
+     }
+    }
+   ],
+   "correct": "c"
+  },
+  {
+   "id": "r09",
+   "card": "c11",
+   "title": {
+    "en": "Speaking nerves",
+    "es": "Nervios al hablar"
+   },
+   "prompt": {
+    "en": "Your first speech is approaching and your nerves feel overwhelming. Which step is helpful?",
+    "es": "Se acerca tu primer discurso y los nervios te abruman. ¿Qué paso te ayuda?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Put off preparing until you feel totally calm.",
+      "es": "Pospón la preparación hasta que te sientas en calma."
+     },
+     "feedback": {
+      "en": "Preparation can begin even when you feel nervous.",
+      "es": "Puedes comenzar a prepararte aunque sientas nervios."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Talk with your teacher and plan supported practice.",
+      "es": "Habla con tu profesor y planifica la práctica con apoyo."
+     },
+     "feedback": {
+      "en": "Yes. Supported practice and approved accommodations can help.",
+      "es": "Sí. La práctica con apoyo y las adaptaciones aprobadas pueden ayudar."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Decide that feeling nervous means you can’t learn to speak.",
+      "es": "Decide que sentir nervios significa que no puedes aprender a hablar."
+     },
+     "feedback": {
+      "en": "Nervousness does not determine your ability to grow.",
+      "es": "Los nervios no determinan tu capacidad de mejorar."
+     }
+    }
+   ],
+   "correct": "b"
+  },
+  {
+   "id": "r10",
+   "card": "c07",
+   "title": {
+    "en": "A substitute teacher",
+    "es": "Un profesor suplente"
+   },
+   "prompt": {
+    "en": "A substitute is unfamiliar with the class routine. What is the best way to help?",
+    "es": "Un suplente no conoce la rutina de clase. ¿Cuál es la mejor manera de ayudar?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Follow directions and offer appropriate help.",
+      "es": "Sigue las instrucciones y ofrece ayuda apropiada."
+     },
+     "feedback": {
+      "en": "Correct. Empathy and initiative support the whole class.",
+      "es": "Correcto. La empatía y la iniciativa apoyan a toda la clase."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Skip the assigned work and find an easier activity.",
+      "es": "Omite la tarea asignada y busca una actividad más fácil."
+     },
+     "feedback": {
+      "en": "The substitute is responsible for guiding the class.",
+      "es": "El suplente es responsable de guiar la clase."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Tell classmates that normal expectations do not apply today.",
+      "es": "Diles a tus compañeros que las expectativas habituales no se aplican hoy."
+     },
+     "feedback": {
+      "en": "Learning expectations continue when the regular teacher is away.",
+      "es": "Las expectativas continúan cuando el profesor habitual no está."
+     }
+    }
+   ],
+   "correct": "a"
+  },
+  {
+   "id": "r11",
+   "card": "c12",
+   "title": {
+    "en": "Technology choices",
+    "es": "Decisiones sobre tecnología"
+   },
+   "prompt": {
+    "en": "You finish an activity early. How should you use your district laptop?",
+    "es": "Terminas una actividad temprano. ¿Cómo debes usar tu computadora del distrito?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Play a game until the next direction is given.",
+      "es": "Juega un juego hasta la siguiente instrucción."
+     },
+     "feedback": {
+      "en": "Finishing early does not make unrelated games a learning activity.",
+      "es": "Terminar temprano no convierte los juegos ajenos en actividades de aprendizaje."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Watch videos with the sound off until the bell rings.",
+      "es": "Mira videos sin sonido hasta que suene el timbre."
+     },
+     "feedback": {
+      "en": "Muted entertainment can still take attention away from learning.",
+      "es": "El entretenimiento sin sonido también puede distraer del aprendizaje."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Check the agenda or ask for an approved activity.",
+      "es": "Consulta la agenda o pide una actividad aprobada."
+     },
+     "feedback": {
+      "en": "Correct. Take initiative within the approved learning agenda.",
+      "es": "Correcto. Toma la iniciativa dentro de la agenda aprobada."
+     }
+    }
+   ],
+   "correct": "c"
+  },
+  {
+   "id": "r12",
+   "card": "c13",
+   "title": {
+    "en": "AI and authorship",
+    "es": "IA y autoría"
+   },
+   "prompt": {
+    "en": "You wrote your speech draft. Which AI use fits the class rules?",
+    "es": "Escribiste el borrador de tu discurso. ¿Qué uso de IA cumple las reglas?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Ask AI to rewrite your whole speech so it sounds stronger.",
+      "es": "Pide a la IA que reescriba todo tu discurso para que suene más convincente."
+     },
+     "feedback": {
+      "en": "A replacement speech would not be your own work.",
+      "es": "Un discurso de reemplazo no sería tu propio trabajo."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Ask AI to correct spelling and grammar in your draft.",
+      "es": "Pide a la IA que corrija la ortografía y gramática de tu borrador."
+     },
+     "feedback": {
+      "en": "Correct. Your ideas and authorship remain yours.",
+      "es": "Correcto. Tus ideas y tu autoría siguen siendo tuyas."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Ask AI to add statistics that sound convincing.",
+      "es": "Pide a la IA que agregue datos que suenen convincentes."
+     },
+     "feedback": {
+      "en": "Evidence must be real and verified. AI must not invent facts or sources.",
+      "es": "La evidencia debe ser real y verificada. La IA no debe inventar datos ni fuentes."
+     }
+    }
+   ],
+   "correct": "b"
+  },
+  {
+   "id": "r13",
+   "card": "c13",
+   "title": {
+    "en": "A borrowed idea",
+    "es": "Una idea ajena"
+   },
+   "prompt": {
+    "en": "You explain an author’s idea in your own words. What should you do?",
+    "es": "Explicas la idea de un autor con tus propias palabras. ¿Qué debes hacer?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Credit the author orally and in your references.",
+      "es": "Atribuye la idea al autor oralmente y en tus referencias."
+     },
+     "feedback": {
+      "en": "Yes. Paraphrased ideas still belong to their source.",
+      "es": "Sí. Las ideas parafraseadas todavía pertenecen a su fuente."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Leave out the source because your explanation uses different words.",
+      "es": "Omite la fuente porque tu explicación usa palabras distintas."
+     },
+     "feedback": {
+      "en": "Changing words does not remove the need for credit.",
+      "es": "Cambiar palabras no elimina la necesidad de atribución."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Put the idea in quotation marks but name no author.",
+      "es": "Pon la idea entre comillas, pero sin nombrar a ningún autor."
+     },
+     "feedback": {
+      "en": "Quotation marks alone do not identify the source.",
+      "es": "Las comillas por sí solas no identifican la fuente."
+     }
+    }
+   ],
+   "correct": "a"
+  },
+  {
+   "id": "r14",
+   "card": "c06",
+   "title": {
+    "en": "Missed learning",
+    "es": "Aprendizaje pendiente"
+   },
+   "prompt": {
+    "en": "You return after an absence. Which plan helps you recover the missed learning?",
+    "es": "Regresas después de faltar. ¿Qué plan te ayuda a recuperar el aprendizaje?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Wait for the teacher to remind you personally of each task.",
+      "es": "Espera a que el profesor te recuerde personalmente cada tarea."
+     },
+     "feedback": {
+      "en": "You can take initiative in catching up.",
+      "es": "Puedes tomar la iniciativa para ponerte al día."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Read the slides and assume that they replace any practice you missed.",
+      "es": "Lee las diapositivas y supón que sustituyen cualquier práctica que perdiste."
+     },
+     "feedback": {
+      "en": "Speaking practice and feedback may need a separate plan.",
+      "es": "La práctica oral y los comentarios pueden requerir un plan aparte."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Check the agenda and ask about missed practice.",
+      "es": "Consulta la agenda y pregunta por la práctica pendiente."
+     },
+     "feedback": {
+      "en": "Correct. Recover both content and opportunities to practice.",
+      "es": "Correcto. Recupera tanto el contenido como las oportunidades de practicar."
+     }
+    }
+   ],
+   "correct": "c"
+  },
+  {
+   "id": "r15",
+   "card": "c14",
+   "title": {
+    "en": "An emergency announcement",
+    "es": "Un aviso de emergencia"
+   },
+   "prompt": {
+    "en": "An official emergency announcement is made. What should guide your response?",
+    "es": "Se emite un aviso oficial de emergencia. ¿Qué debe guiar tu respuesta?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Follow the first classmate who starts moving.",
+      "es": "Sigue al primer compañero que empiece a moverse."
+     },
+     "feedback": {
+      "en": "A classmate’s reaction may not match the approved plan.",
+      "es": "La reacción de un compañero puede no coincidir con el plan aprobado."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Follow the posted plan and official directions.",
+      "es": "Sigue el plan publicado y las instrucciones oficiales."
+     },
+     "feedback": {
+      "en": "Correct. Follow the current official instructions.",
+      "es": "Correcto. Sigue las instrucciones oficiales vigentes."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Take whatever route seems fastest to you at the moment.",
+      "es": "Toma la ruta que te parezca más rápida en ese momento."
+     },
+     "feedback": {
+      "en": "Improvising can create additional risk.",
+      "es": "Improvisar puede crear riesgos adicionales."
+     }
+    }
+   ],
+   "correct": "b"
+  },
+  {
+   "id": "r16",
+   "card": "c03",
+   "title": {
+    "en": "Choosing a topic",
+    "es": "Elegir un tema"
+   },
+   "prompt": {
+    "en": "You are choosing an approved speech topic. What is a productive approach?",
+    "es": "Estás eligiendo un tema aprobado para tu discurso. ¿Qué enfoque es productivo?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Choose an interesting approved topic and research it.",
+      "es": "Elige un tema aprobado que te interese e investígalo."
+     },
+     "feedback": {
+      "en": "Yes. Curiosity and research make speaking meaningful.",
+      "es": "Sí. La curiosidad y la investigación dan sentido a los discursos."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Pick the first topic and repeat another person’s conclusions.",
+      "es": "Elige el primer tema y repite las conclusiones de otra persona."
+     },
+     "feedback": {
+      "en": "Your research and conclusions should be your own work.",
+      "es": "Tu investigación y tus conclusiones deben ser tu propio trabajo."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Avoid topics that require you to investigate questions you do not know.",
+      "es": "Evita temas que exijan investigar preguntas que todavía no conoces."
+     },
+     "feedback": {
+      "en": "Learning often begins with unfamiliar questions.",
+      "es": "El aprendizaje suele comenzar con preguntas desconocidas."
+     }
+    }
+   ],
+   "correct": "a"
+  },
+  {
+   "id": "r17",
+   "card": "c16",
+   "title": {
+    "en": "Frustration",
+    "es": "Frustración"
+   },
+   "prompt": {
+    "en": "You are frustrated by a difficult assignment. What fits our expectations?",
+    "es": "Una tarea difícil te causa frustración. ¿Qué acción respeta nuestras expectativas?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Say, “I’m stuck on this part. Could you help me?”",
+      "es": "Di: «Me trabé en esta parte. ¿Me puede ayudar?»."
+     },
+     "feedback": {
+      "en": "Yes. You express your need without disrupting learning.",
+      "es": "Sí. Expresas lo que necesitas sin interrumpir el aprendizaje."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Use profanity to show how upset you are.",
+      "es": "Usa groserías para mostrar cuánto te molesta."
+     },
+     "feedback": {
+      "en": "You can express frustration without profanity.",
+      "es": "Puedes expresar frustración sin usar groserías."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Say the assignment is stupid and stop working.",
+      "es": "Di que la tarea es tonta y deja de trabajar."
+     },
+     "feedback": {
+      "en": "Calling work stupid and stopping doesn't get you help. Name what you need.",
+      "es": "Llamar tontería a la tarea y dejar de trabajar no te ayuda. Di lo que necesitas."
+     }
+    }
+   ],
+   "correct": "a"
+  },
+  {
+   "id": "r18",
+   "card": "c16",
+   "title": {
+    "en": "A word from a song",
+    "es": "Una palabra de una canción"
+   },
+   "prompt": {
+    "en": "A song contains a racial slur. What should you do in class?",
+    "es": "Una canción contiene un insulto racista. ¿Qué debes hacer en clase?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Repeat it, since the artist used it first.",
+      "es": "Repítelo, ya que el artista lo usó primero."
+     },
+     "feedback": {
+      "en": "A source does not make harmful language appropriate in class.",
+      "es": "Que aparezca en una fuente no hace apropiado ese lenguaje en clase."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Call it “a slur” without saying the word.",
+      "es": "Menciónalo como «un insulto» sin decir la palabra."
+     },
+     "feedback": {
+      "en": "Yes. You can discuss meaning without using the slur.",
+      "es": "Sí. Puedes analizar su significado sin usar el insulto."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Say it quietly so only friends can hear.",
+      "es": "Dilo en voz baja para que solo te oigan tus amigos."
+     },
+     "feedback": {
+      "en": "Quiet delivery does not change the classroom expectation.",
+      "es": "Decirlo en voz baja no cambia la expectativa del salón."
+     }
+    }
+   ],
+   "correct": "b"
+  },
+  {
+   "id": "r19",
+   "card": "c16",
+   "title": {
+    "en": "Repairing a mistake",
+    "es": "Corregir un error"
+   },
+   "prompt": {
+    "en": "A disrespectful expression slips out. What is your best next step?",
+    "es": "Se te escapa una expresión irrespetuosa. ¿Qué conviene hacer?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Say that it was a joke and keep talking.",
+      "es": "Di que era una broma y sigue hablando."
+     },
+     "feedback": {
+      "en": "Intent does not erase impact.",
+      "es": "La intención no borra el impacto."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Insist that everyone says it, so it’s fine.",
+      "es": "Insiste en que todos lo dicen, así que está bien."
+     },
+     "feedback": {
+      "en": "Frequency does not determine appropriateness.",
+      "es": "Que algo se diga con frecuencia no lo hace apropiado."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Stop, acknowledge it and restate respectfully.",
+      "es": "Detente, reconoce el error y reformula con respeto."
+     },
+     "feedback": {
+      "en": "Yes. Repair is a skill you can practice.",
+      "es": "Sí. Corregir el daño es una habilidad que puedes practicar."
+     }
+    }
+   ],
+   "correct": "c"
+  }
+ ],
+ "core": [
+  "r01",
+  "r03",
+  "r05",
+  "r06",
+  "r12",
+  "r15",
+  "r17",
+  "r18"
+ ],
+ "recognition": {
+  "title": {
+   "en": "Classroom Ready",
+   "es": "Listo para aprender"
+  },
+  "rule": "Proposed: awarded after the eight core situations. It recognizes participation in formative practice, not behavioral compliance; never a grade, lock, discipline record or behavioral profile.",
+  "target": 8,
+  "image": {
+   "en": "media/learn/u1-classroom-orientation/badge.en.svg",
+   "es": "media/learn/u1-classroom-orientation/badge.es.svg"
+  }
+ },
+ "email": {
+  "recipient": {
+   "en": "[your teacher's school email address]",
+   "es": "[dirección de correo escolar de tu profesor]"
+  },
+  "recipientConfirmed": false,
+  "recipientNote": "Mr. Bennett's school address is kept out of the site until he confirms its spelling (the pre-publication check blocks addresses); see the private review record.",
+  "fields": [
+   {
+    "en": "Subject",
+    "es": "Asunto"
+   },
+   {
+    "en": "Greeting",
+    "es": "Saludo"
+   },
+   {
+    "en": "Name and class period (fictional)",
+    "es": "Nombre y periodo (ficticios)"
+   },
+   {
+    "en": "Situation and what you tried",
+    "es": "Situación y lo que intentaste"
+   },
+   {
+    "en": "Specific request",
+    "es": "Petición concreta"
+   },
+   {
+    "en": "Closing and signature",
+    "es": "Despedida y firma"
+   }
+  ],
+  "scenarios": [
+   {
+    "en": "You missed a journal and cannot find its prompt.",
+    "es": "Faltaste a clase y no encuentras la consigna del diario."
+   },
+   {
+    "en": "You need to clarify the deadline for a speech outline.",
+    "es": "Necesitas aclarar la fecha de entrega de un esquema."
+   },
+   {
+    "en": "You want to ask for help rehearsing your speech.",
+    "es": "Quieres pedir ayuda para ensayar tu discurso."
+   }
+  ],
+  "checklist": [
+   {
+    "en": "Correct recipient and brief subject",
+    "es": "Destinatario correcto y asunto breve"
+   },
+   {
+    "en": "Greeting, name and class period",
+    "es": "Saludo, nombre y periodo"
+   },
+   {
+    "en": "Clear details and short paragraphs",
+    "es": "Detalles claros y párrafos breves"
+   },
+   {
+    "en": "Specific respectful request",
+    "es": "Petición concreta y respetuosa"
+   },
+   {
+    "en": "Closing, spelling, punctuation, attachment if needed",
+    "es": "Despedida, ortografía, puntuación y archivo adjunto si hace falta"
+   }
+  ],
+  "model": {
+   "en": {
+    "to": "[your teacher's school email address]",
+    "subject": "Speech P1 — Presentation Date",
+    "body": [
+     "Hello Mr. Bennett,",
+     "My name is Jordan [Last Name], and I am in your Period 1 Speech class. I was absent yesterday and checked Speaking Lab and Canvas. I am unsure whether I am still scheduled to present tomorrow.",
+     "Could you please confirm my presentation date?",
+     "Thank you,\nJordan [Last Name]"
+    ]
+   },
+   "es": {
+    "to": "[dirección de correo escolar de tu profesor]",
+    "subject": "Oratoria, periodo 1 — Fecha de presentación",
+    "body": [
+     "Hola, profesor Bennett:",
+     "Soy Jordan [apellido], de su clase de Oratoria del primer periodo. Ayer falté a clase y revisé Speaking Lab y Canvas. No tengo claro si todavía debo presentar mi discurso mañana.",
+     "¿Podría confirmarme la fecha de mi presentación, por favor?",
+     "Gracias,\nJordan [apellido]"
+    ]
+   }
+  }
+ },
+ "register": {
+  "image": {
+   "en": "media/learn/u1-classroom-orientation/language-register.en.svg",
+   "es": "media/learn/u1-classroom-orientation/language-register.es.svg"
+  },
+  "alt": {
+   "en": "Same person. Different settings. Adapt your language, not your identity. With friends: Casual words and humor can fit.; In class: Use respectful, school-appropriate words.; In an interview: Be clear, specific and professional.; Every setting: Respect people; do not use language to degrade them.",
+   "es": "La misma persona. Distintas situaciones. Adapta tu lenguaje, no tu identidad. Con amistades: Las expresiones informales y el humor pueden ser apropiados.; En clase: Usa palabras respetuosas y apropiadas para la escuela.; En una entrevista: Sé claro, concreto y profesional.; En toda situación: Respeta a las personas; no uses palabras para denigrarlas."
+  }
+ }
+}

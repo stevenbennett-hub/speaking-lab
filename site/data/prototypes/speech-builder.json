@@ -1,0 +1,61 @@
+{
+ "$comment": "TA1-29 (Mr. Bennett, Nov 30, 2026, 20:08 CT) and TA1-30 (20:12 CT): speaking note cards, the Note Card Builder and the Speech Builder Lab (one reusable component, js/speechbuilder.js). The guitar self-introduction continues the lesson's own example (u1-keyword-rehearsal c04). Terms follow Exploring Public Speaking 4e, Chapters 4, 6 and 8 (LibreTexts; checked Nov 30, 2026; see docs/c12/speech-builder/ALIGNMENT_REGISTER.md). Claude draft; Spanish machine-reviewed. Students write every word: the builders only organize, condense (with cues the student selects) and print. The production filter removes this file until it is approved.",
+ "schema": 1,
+ "status": "draft",
+ "review": { "en": "draft", "es": "draft" },
+ "hooks": { "u1-keyword-rehearsal:c03": "notecard", "u1-keyword-rehearsal:c07": "outlines" },
+ "example": {
+  "title": { "en": "Module 1 · Self-Introduction: “What the guitar taught me”", "es": "Módulo 1 · Presentación personal: «Lo que me enseñó la guitarra»" },
+  "cards": [
+   { "label": { "en": "Card 1 · Opening", "es": "Tarjeta 1 · Inicio" }, "rows": [
+     { "k": "open", "en": "OPEN: hold up pick · “first chord = 2 weeks”", "es": "INICIO: mostrar la púa · «primer acorde = 2 semanas»" },
+     { "k": "idea", "en": "IDEA: guitar → patience", "es": "IDEA: guitarra → paciencia" },
+     { "k": "preview", "en": "PREVIEW: first lesson · practice · what it taught me", "es": "ADELANTO: primera clase · práctica · lo que aprendí" },
+     { "k": "deliver", "en": "S: pause after the hook", "es": "S: pausa después del gancho" } ] },
+   { "label": { "en": "Card 2 · Body", "es": "Tarjeta 2 · Desarrollo" }, "rows": [
+     { "k": "point", "en": "1. First lesson — grandpa's guitar · sore fingers", "es": "1. Primera clase — guitarra del abuelo · dedos adoloridos" },
+     { "k": "trans", "en": "→ “But I didn't quit…”", "es": "→ «Pero no me rendí…»" },
+     { "k": "point", "en": "2. Practice — 15 min/day · wrong notes OK", "es": "2. Práctica — 15 min/día · notas falsas OK" },
+     { "k": "trans", "en": "→ “That's when I noticed…”", "es": "→ «Ahí me di cuenta…»" },
+     { "k": "point", "en": "3. What it taught me — patience at school too", "es": "3. Lo que aprendí — paciencia también en la escuela" } ] },
+   { "label": { "en": "Card 3 · Closing", "es": "Tarjeta 3 · Cierre" }, "rows": [
+     { "k": "signal", "en": "END: “So, two years later…”", "es": "FINAL: «Así que, dos años después…»" },
+     { "k": "restate", "en": "RESTATE: lesson · practice · patience", "es": "REPASO: clase · práctica · paciencia" },
+     { "k": "close", "en": "CLINCHER: “one chord at a time”", "es": "FRASE FINAL: «un acorde a la vez»" },
+     { "k": "deliver", "en": "E: look up · V: last line slow", "es": "E: levantar la vista · V: última línea despacio" } ] }
+  ],
+  "script": { "en": "Hi, my name is Jordan, and today I'm going to tell you about my guitar, which has been a really important part of my life for the past two years. When I first picked up my grandfather's guitar, I didn't know how to play a single chord, and it took me almost two weeks to learn my first one, which was G major. My fingers were sore and I wanted to quit many times, but I kept practicing for fifteen minutes every day…", "es": "Hola, me llamo Jordan y hoy les voy a hablar de mi guitarra, que ha sido una parte muy importante de mi vida durante los últimos dos años. Cuando tomé por primera vez la guitarra de mi abuelo, no sabía tocar ni un acorde, y me tomó casi dos semanas aprender el primero, que fue sol mayor. Me dolían los dedos y quise rendirme muchas veces, pero seguí practicando quince minutos cada día…" },
+  "why": [
+   { "en": "Keyword notes keep your eyes up, so you can connect with listeners in a way that works for you.", "es": "Las notas con palabras clave te permiten levantar la vista y conectar con el público de la forma que te funcione." },
+   { "en": "They support extemporaneous delivery: prepared ideas, flexible wording, a natural voice.", "es": "Apoyan la expresión extemporánea: ideas preparadas, palabras flexibles y una voz natural." },
+   { "en": "If you lose your place, one glance finds the next cue. In a script, you have to find the sentence.", "es": "Si te pierdes, un vistazo encuentra la siguiente pista. En un guion, tienes que encontrar la oración." }
+  ],
+  "accom": { "en": "Your accommodations come first: if your plan allows a fuller script, larger print, more cards or a device, use them. Follow each assignment's note-card requirements.", "es": "Tus adaptaciones van primero: si tu plan permite un guion más completo, letra más grande, más tarjetas o un dispositivo, úsalos. Sigue los requisitos de notas de cada tarea." }
+ },
+ "outlines": {
+  "prep": { "en": "Preparation outline: the complete plan in full sentences: specific purpose, introduction, central idea and preview, main points with subpoints and evidence, connectives, conclusion and references. You build it before you rehearse (and may turn it in).", "es": "Esquema de preparación: el plan completo en oraciones completas: propósito específico, introducción, idea central y adelanto, puntos principales con subpuntos y evidencia, conectores, conclusión y referencias. Lo construyes antes de ensayar (y puedes entregarlo)." },
+  "speak": { "en": "Speaking outline: the same structure condensed to key words and short phrases, plus citation and delivery cues. You speak from it.", "es": "Esquema para hablar: la misma estructura reducida a palabras clave y frases cortas, más pistas de citas y de expresión. Hablas a partir de él." },
+  "prepEx": { "en": "I. Learning guitar taught me patience.\n   A. My first lesson on my grandfather's guitar took two weeks to master one chord.\n   B. Fifteen minutes of daily practice mattered more than perfect notes.\nII. …", "es": "I. Aprender guitarra me enseñó paciencia.\n   A. En mi primera clase con la guitarra de mi abuelo tardé dos semanas en dominar un acorde.\n   B. Quince minutos de práctica diaria importaron más que las notas perfectas.\nII. …" },
+  "speakEx": { "en": "I. Guitar → patience\n   A. 1st lesson · 2 weeks · 1 chord\n   B. 15 min/day > perfect\nII. …", "es": "I. Guitarra → paciencia\n   A. 1.ª clase · 2 semanas · 1 acorde\n   B. 15 min/día > perfecto\nII. …" }
+ },
+ "patterns": [
+  { "id": "chronological", "name": { "en": "Chronological", "es": "Cronológico" }, "what": { "en": "In time order: first, then, finally.", "es": "En orden de tiempo: primero, después, al final." }, "ex": { "en": "The guitar story: first lesson → daily practice → today.", "es": "La historia de la guitarra: primera clase → práctica diaria → hoy." } },
+  { "id": "topical", "name": { "en": "Topical (parts of the whole)", "es": "Temático (partes del todo)" }, "what": { "en": "Separate categories of one topic.", "es": "Categorías separadas de un mismo tema." }, "ex": { "en": "Three things music gives me: focus, friends, confidence.", "es": "Tres cosas que me da la música: concentración, amigos y confianza." } },
+  { "id": "spatial", "name": { "en": "Spatial", "es": "Espacial" }, "what": { "en": "By location or direction: a tour from one place to the next.", "es": "Por ubicación o dirección: un recorrido de un lugar a otro." }, "ex": { "en": "A tour of the music room: entrance, practice rooms, stage.", "es": "Un recorrido por el salón de música: entrada, salas de práctica, escenario." } },
+  { "id": "problem-solution", "name": { "en": "Problem–solution", "es": "Problema–solución" }, "what": { "en": "Show a problem, then a workable solution.", "es": "Muestra un problema y luego una solución posible." }, "ex": { "en": "Students can't practice at home → open the band room after school.", "es": "Los estudiantes no pueden practicar en casa → abrir el salón de banda después de clases." } }
+ ],
+ "later": { "en": "Cause–effect, problem–cause–solution and persuasive patterns come in later modules.", "es": "Los patrones causa–efecto, problema–causa–solución y los persuasivos llegan en módulos posteriores." },
+ "speeches": [
+  { "id": "self-intro", "en": "Self-Introduction Speech", "es": "Discurso de presentación personal", "pattern": "chronological", "points": 3, "sources": false },
+  { "id": "narrative", "en": "Narrative Speech", "es": "Discurso narrativo", "pattern": "chronological", "points": 3, "sources": false },
+  { "id": "informative", "en": "Informative Speech", "es": "Discurso informativo", "pattern": "topical", "points": 3, "sources": true },
+  { "id": "persuasive", "en": "Persuasive Speech", "es": "Discurso persuasivo", "pattern": "problem-solution", "points": 2, "sources": true },
+  { "id": "other", "en": "Other speaking task", "es": "Otra tarea oral", "pattern": "topical", "points": 2, "sources": false }
+ ],
+ "links": [
+  { "href": "#/speaking-way", "en": "Bulldog Speaking Way (delivery reminders)", "es": "La manera Bulldog de hablar (recordatorios de expresión)" },
+  { "href": "#/anxiety-toolkit", "en": "Speech Anxiety Toolkit", "es": "Kit para la ansiedad al hablar" },
+  { "href": "#/speaking-way/check", "en": "Duke's Pre-Speech Check", "es": "Revisión de Duke antes de hablar" },
+  { "href": "#/speaking-portfolio", "en": "My Speaking Portfolio", "es": "Mi portafolio de expresión oral" }
+ ]
+}

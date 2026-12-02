@@ -35,6 +35,37 @@
   function duke(pose, size) { try { return root.SLDuke && root.SLDuke.art ? root.SLDuke.art(pose, size) : ""; } catch (e) { return ""; } }
   function dukeOn() { try { return !root.SLDuke || !root.SLDuke.visibility || root.SLDuke.visibility() === "on"; } catch (e) { return true; } }
   function letter(id) { return D ? D.letters.filter(function (x) { return x.id === id; })[0] || null : null; }
+  /* TA1-21 Supplement (Nov 30): one original line symbol per skill, drawn on one 24-unit grid with the same stroke, in
+     currentColor (themes and high contrast follow the text; meaning is always in the words). Decorative next to the visible
+     name (aria-hidden); the symbol's name is offered to screen readers once in the legend and on the review page. Shown only
+     while data/prototypes/pvlegs-symbols.json is on (approved, or staff: preview, teacher view, local copy). */
+  var SYM = null;
+  if (root.fetch) root.fetch("data/prototypes/pvlegs-symbols.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    .then(function (d) { SYM = d && d.schema === 1 && d.symbols ? d : null; });
+  var PATHS = {
+    P: '<path d="M12 3l7 3v5.5c0 4.3-2.9 7.7-7 9.5-4.1-1.8-7-5.2-7-9.5V6z"/><path d="M9 12.5l2 2 4-4.5"/>',
+    V: '<path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M15 9.5a3.5 3.5 0 0 1 0 5"/><path d="M17.8 7a7 7 0 0 1 0 10"/>',
+    L: '<path d="M12 3.5l1.9 5 5.1.6-3.9 3.4 1.2 5L12 14.8 7.7 17.5l1.2-5L5 9.1l5.1-.6z"/><path d="M19.5 3.5v3M18 5h3M4.5 17v3M3 18.5h3"/>',
+    E: '<circle cx="6.5" cy="10" r="2.3"/><circle cx="17.5" cy="10" r="2.3"/><path d="M2.5 19c.4-2.6 2-4 4-4s3.6 1.4 4 4M13.5 19c.4-2.6 2-4 4-4s3.6 1.4 4 4"/><path d="M8.5 5.5c2-1.8 5-1.8 7 0" stroke-dasharray="2 2"/>',
+    G: '<path d="M8 12.5V6.2a1.4 1.4 0 0 1 2.8 0V11"/><path d="M10.8 10.5V4.6a1.4 1.4 0 0 1 2.8 0V11"/><path d="M13.6 11V6a1.4 1.4 0 0 1 2.8 0v6.5c0 4.1-2.8 7.5-6.6 7.5-2.9 0-4.6-1.6-5.6-4l-1.3-3a1.4 1.4 0 0 1 2.4-1.4L8 13.5"/>',
+    S: '<path d="M7 20.5h10L14.2 4h-4.4z"/><path d="M12 16.5l4.2-8.5"/><circle cx="15" cy="10.3" r="1.3"/><path d="M5.5 20.5h13"/>'
+  };
+  function symOn() { try { if (!SYM) return false; if (SYM.status === "approved") return true; if (root.SLBuild && root.SLBuild.preview) return true; if (root.SL2 && root.SL2.teacherOn && root.SL2.teacherOn()) return true; var h = root.location.hostname; return root.location.protocol === "file:" || h === "localhost" || h === "127.0.0.1"; } catch (e) { return false; } }
+  /** The symbol for a letter as inline SVG (decorative), or "" when the prototype is off. size in px. */
+  function symbol(id, size, force) {
+    if ((!force && !symOn()) || !PATHS[id]) return "";
+    var n = size || 22;
+    return '<svg class="sw-sym" data-sw-sym="' + esc(id) + '" viewBox="0 0 24 24" width="' + n + '" height="' + n + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + PATHS[id] + "</svg>";
+  }
+  function symName(id, l) { return SYM && SYM.symbols[id] ? tx(SYM.symbols[id], l) : ""; }
+  function layout() { return SYM && SYM.layout === "b" ? "b" : "a"; }
+  /** The letter badge with its symbol in the chosen layout (a: beside; b: corner medallion). The badge letter stays. */
+  function badge(id, cls, lay) {
+    lay = lay || layout(); var s = symbol(id, lay === "b" ? 16 : 22);
+    if (!s) return '<span class="' + cls + '" aria-hidden="true">' + esc(id) + "</span>";
+    return lay === "b" ? '<span class="' + cls + ' sw-medal" aria-hidden="true">' + esc(id) + '<span class="sw-corner">' + symbol(id, 16) + "</span></span>"
+      : '<span class="' + cls + '" aria-hidden="true">' + esc(id) + "</span>" + '<span class="sw-symb" aria-hidden="true">' + s + "</span>";
+  }
   /** The English word for the skill, shown with the letter (the letters stay English; Spanish glosses follow). */
   function word(x, l) { return tx(x.word, l); }
 
@@ -42,7 +73,7 @@
   function graphic(l, o) {
     if (!D) return ""; l = l || curLang(); o = o || {};
     var tiles = D.letters.map(function (x) {
-      return '<li class="sw-tile" data-sw-letter="' + esc(x.id) + '"><span class="sw-big" aria-hidden="true">' + esc(x.id) + '</span><span class="sw-word">' + esc(word(x, l)) +
+      return '<li class="sw-tile" data-sw-letter="' + esc(x.id) + '"><span class="sw-badgerow">' + badge(x.id, "sw-big") + '</span><span class="sw-word">' + esc(word(x, l)) +
         '</span><span class="sw-line">' + esc(tx(x.line, l)) + "</span></li>";
     }).join("");
     var d = dukeOn() && !o.noDuke ? '<div class="sw-duke"><span class="sw-dukeart">' + duke("tip", "small") + '</span><p class="sw-dukesays"><b>' + esc(root.SLDuke && root.SLDuke.name ? root.SLDuke.name() || "Duke" : "Duke") + ":</b> " + esc(tx(D.duke, l)) + "</p></div>" : "";
@@ -81,13 +112,25 @@
     if (!D) return ""; l = l || curLang();
     var rows = D.letters.map(function (x) {
       var v = CHK[x.id] || "", name = "sw-pc-" + x.id;
-      return '<fieldset class="sw-pcrow" data-sw-pc="' + esc(x.id) + '"><legend><span class="sw-big" aria-hidden="true">' + esc(x.id) + "</span> " + esc(word(x, l)) + ' <span class="sw-line">' + esc(tx(x.line, l)) + "</span></legend>" +
+      return '<fieldset class="sw-pcrow" data-sw-pc="' + esc(x.id) + '"><legend>' + badge(x.id, "sw-big") + " " + esc(word(x, l)) + ' <span class="sw-line">' + esc(tx(x.line, l)) + "</span></legend>" +
         LV.map(function (o) { return '<label class="sw-pcopt"><input type="radio" name="' + name + '" value="' + o[0] + '"' + (v === o[0] ? " checked" : "") + "> " + esc(l === "es" ? o[2] : o[1]) + "</label>"; }).join("") +
         '<div class="sw-pcsugg" aria-live="polite">' + suggestion(x, v, l) + "</div></fieldset>";
     }).join("");
     return '<section class="sw-precheck"' + langAttr(l) + ' aria-labelledby="sw-pc-h"><h2 class="sl2-h2" id="sw-pc-h">' + esc(l === "es" ? "Revisión de Duke antes de hablar" : "Duke's Pre-Speech Check") + "</h2>" +
       '<p class="sl2-small">' + esc(l === "es" ? "Una autoevaluación rápida antes de hablar. Nada se guarda, se califica ni se comparte. Elige \"No es parte de mi plan\" para cualquier habilidad que tu plan de presentación no incluya." : "A quick self-check before you speak. Nothing is saved, scored or shared. Choose \"Not part of my presentation plan\" for any skill your plan doesn't include.") + "</p>" + rows +
-      '<p class="sw-yours">' + esc(tx(D.yourWay, l)) + '</p><p class="sw-credit">' + esc(tx(D.credit, l)) + "</p></section>";
+      goalsHtml(l) + '<p class="sw-yours">' + esc(tx(D.yourWay, l)) + '</p><p class="sw-credit">' + esc(tx(D.credit, l)) + "</p></section>";
+  }
+  /* TA1-21 (Nov 30, prototype): after the six-skill check, students name one strength and one goal letter (page memory, like
+     the check). A finished check is preparation, never evidence of speaking proficiency. */
+  function goalsHtml(l) {
+    var es = l === "es", pick = function (k, legend) {
+      return '<fieldset class="sw-sg" data-sw-sg="' + k + '"><legend>' + legend + '</legend><div class="sw-sgopts">' + D.letters.map(function (x) {
+        return '<label class="sw-sgopt"><input type="radio" name="sw-sg-' + k + '" value="' + esc(x.id) + '"' + (CHK["_" + k] === x.id ? " checked" : "") + '> <b aria-hidden="true">' + esc(x.id) + "</b> " + esc(word(x, l)) + "</label>"; }).join("") + "</div></fieldset>"; };
+    var s1 = CHK._strength && letter(CHK._strength), g1 = CHK._goal && letter(CHK._goal);
+    return '<section class="sw-goals" aria-labelledby="sw-sg-h"><h3 class="sl2-h3" id="sw-sg-h">' + (es ? "Tu fortaleza y tu meta" : "Your strength and your goal") + "</h3>" +
+      pick("strength", es ? "Una letra que ya es una fortaleza para ti" : "One letter that is already a strength for you") + pick("goal", es ? "Una letra para mejorar en este discurso" : "One letter to grow in this speech") +
+      '<p class="sw-sgsum" aria-live="polite">' + (s1 && g1 ? esc(es ? "Fortaleza: " + word(s1, l) + ". Meta: " + word(g1, l) + ". Una idea: " + tx(g1["try"], l) : "Strength: " + word(s1, l) + ". Goal: " + word(g1, l) + ". One idea: " + tx(g1["try"], l)) : "") + "</p>" +
+      '<p class="sl2-small">' + (es ? "Usa esta revisión con tu discurso de presentación, el improvisado, el narrativo, el informativo y el persuasivo, la retroalimentación entre compañeros, After the Podium y tu portafolio. Completarla te prepara; no demuestra competencia al hablar." : "Use this check with your Self-Introduction, Impromptu, Narrative, Informative and Persuasive speeches, peer feedback, After the Podium and your portfolio. Completing it helps you prepare; it does not show speaking proficiency.") + "</p></section>";
   }
   function checkView() {
     var l = curLang();
@@ -95,7 +138,8 @@
     return '<div class="wrap sl2 app-view sw-page" id="sl2-main" data-notr><nav class="sl2-back app-crumbs" aria-label="' + (l === "es" ? "Ruta" : "Breadcrumb") + '"><a href="#/speaking-way">' + esc(tx(D.title, l)) + "</a></nav>" + precheck(l) + "</div>";
   }
   if (root.document) root.document.addEventListener("change", function (e) {
-    var t = e.target, f = t && t.closest ? t.closest("[data-sw-pc]") : null; if (!f || t.type !== "radio") return;
+    var t = e.target, f = t && t.closest ? (t.closest("[data-sw-pc]") || t.closest("[data-sw-sg]")) : null; if (!f || t.type !== "radio") return;
+    var g = t.closest("[data-sw-sg]"); if (g) { CHK["_" + g.getAttribute("data-sw-sg")] = t.value; var sec = t.closest(".sw-goals"), l2 = t.closest("[lang]") && t.closest("[lang]").getAttribute("lang") === "es" ? "es" : "en", tmp = root.document.createElement("div"); tmp.innerHTML = goalsHtml(l2); sec.querySelector(".sw-sgsum").innerHTML = tmp.querySelector(".sw-sgsum").innerHTML; return; }
     var id = f.getAttribute("data-sw-pc"), x = letter(id); CHK[id] = t.value;
     var box = f.querySelector(".sw-pcsugg"); if (box && x) box.innerHTML = suggestion(x, t.value, f.closest("[lang]") && f.closest("[lang]").getAttribute("lang") === "es" ? "es" : "en");
   });
@@ -106,7 +150,7 @@
     return '<div class="wrap sl2 app-view sw-page" id="sl2-main" data-notr><h1 class="sl2-h1">' + esc(tx(D.title, l)) + ' <span class="sw-tagh">· ' + esc(tx(D.tagline, l)) + "</span></h1>" +
       '<p class="sl2-small no-print"><button type="button" class="btn" data-sw-print>' + (l === "es" ? "Imprimir" : "Print") + "</button> " + (l === "es" ? "Una guía rápida para cada discurso del semestre." : "A quick reference for every speech this semester.") + ' <a href="#/speaking-way/check">' + (l === "es" ? "Revisión de Duke antes de hablar" : "Duke's Pre-Speech Check") + "</a></p>" +
       graphic(l, { idx: 1 }) + '<h2 class="sl2-h2">' + (l === "es" ? "El entrenamiento de Duke, habilidad por habilidad" : "Duke's coaching, skill by skill") + "</h2>" +
-      D.letters.map(function (x) { return '<div class="sw-pagecard"><p class="sw-pagedef"><b>' + esc(x.id + " · " + word(x, l)) + ":</b> " + esc(tx(x.line, l)) + "</p>" + coach(x.id, l, { forPrint: false }) + "</div>"; }).join("") +
+      D.letters.map(function (x) { return '<div class="sw-pagecard"><p class="sw-pagedef">' + symbol(x.id, 20) + ' <b>' + esc(x.id + " · " + word(x, l)) + ":</b> " + esc(tx(x.line, l)) + "</p>" + coach(x.id, l, { forPrint: false }) + "</div>"; }).join("") +
       '<h2 class="sl2-h2">' + (l === "es" ? "Dónde la usarás" : "Where you'll use it") + '</h2><ul class="sw-sem">' + (D.semester || []).map(function (s) { return "<li><b>" + esc(tx(s.where, l)) + ":</b> " + esc(tx(s.use, l)) + "</li>"; }).join("") + "</ul></div>";
   }
   /* RC9 (Nov 29 night; Mr. Bennett approved the real-text poster placements for local development). Posters are optional
@@ -143,8 +187,80 @@
   if (root.document) root.document.addEventListener("click", function (e) { var t = e.target && e.target.closest ? e.target.closest("[data-sw-print]") : null; if (t) root.print(); });
   var X = root.SL2;
   if (X && X.addRoute) {
-    X.addRoute("speaking-way", { view: function (r) { var a = r && r.args || []; return a[0] === "check" ? checkView() : a[0] === "poster" ? posterView(a[1]) : view(); } });
+    X.addRoute("speaking-way", { view: function (r) { var a = r && r.args || []; return a[0] === "check" ? checkView() : a[0] === "symbols" ? symbolsView() : a[0] === "poster" ? posterView(a[1]) : view(); } });
     ready.then(function () { try { var r = X.route && X.route(); if (r && r.name === "speaking-way" && X.refresh) X.refresh(); } catch (e) {} });
   }
-  root.SLSpeakingWay = { ready: ready, graphic: graphic, coach: coach, strip: strip, view: view, precheck: precheck, letter: letter, asides: asides, poster: poster, posterView: posterView, data: function () { return D; } };
+
+  /* TA1-26 (Mr. Bennett, Nov 30, 2026): the interactive takeaway on "Take the Bulldog Speaking Way with you" (u1-speaking-way
+     c06). Six symbol tiles (buttons), a personal speaking focus (meaning, strategy, exercise, reflection question, peer
+     starter: the approved speaking-way.json texts plus data/prototypes/sw-takeaway.json), an optional peer-feedback helper
+     (one strength, one thing to try, by letter), real-world uses and the emphasized "Your way counts". Page memory only:
+     nothing is saved, scored or required, and nothing locks. Off (the card keeps its list) until the prototype is approved,
+     except on the preview, in teacher view or on a local copy. */
+  var TK = null, TKF = { focus: null, strong: "", next: "" };
+  if (root.fetch) root.fetch("data/prototypes/sw-takeaway.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    .then(function (d) { TK = d && d.schema === 1 && d.letters ? d : null; var b = root.document && root.document.querySelector("[data-swt]"); if (b) redrawTake(b); });
+  function takeOn() { try { if (!TK || !D) return false; if (TK.status === "approved") return true; if (root.SLBuild && root.SLBuild.preview) return true; if (root.SL2 && root.SL2.teacherOn && root.SL2.teacherOn()) return true; var h = root.location.hostname; return root.location.protocol === "file:" || h === "localhost" || h === "127.0.0.1"; } catch (e) { return false; } }
+  function takeawayHtml(lessonId, cardId, l) {
+    if (!takeOn() || TK.card !== lessonId + ":" + cardId) return "";
+    l = l === "es" ? "es" : "en"; var es = l === "es", qo = es ? "«" : "“", qc = es ? "»" : "”", F = TKF.focus ? letter(TKF.focus) : null, T = F ? TK.letters[F.id] || {} : {};
+    var tiles = '<ul class="swt-tiles" role="list">' + D.letters.map(function (x) {
+      var on = TKF.focus === x.id;
+      return '<li><button type="button" class="swt-tile' + (on ? " is-on" : "") + '" data-swt-letter="' + esc(x.id) + '" aria-pressed="' + on + '">' +
+        '<span class="swt-top"><span class="sw-big" aria-hidden="true">' + esc(x.id) + "</span>" + symbol(x.id, 26, true) + "</span>" +
+        '<span class="swt-name">' + esc(word(x, l)) + '</span><span class="swt-line">' + esc(tx(x.line, l)) + "</span>" +
+        '<span class="swt-pick">' + (on ? (es ? "✓ Mi enfoque" : "✓ My focus") : (es ? "Elegir como mi enfoque" : "Choose as my focus")) + "</span></button></li>"; }).join("") + "</ul>";
+    var focus = '<section class="swt-focus" aria-labelledby="swt-fh" role="region" aria-live="polite"><h3 class="swt-h" id="swt-fh">' + (es ? "Mi enfoque al hablar" : "My speaking focus") + "</h3>" +
+      (F ? '<p class="swt-ftitle">' + symbol(F.id, 22, true) + " <b>" + esc(F.id + " · " + word(F, l)) + "</b></p><dl class=\"swt-dl\">" +
+        "<dt>" + (es ? "Qué significa" : "What it means") + "</dt><dd>" + esc(tx(F.line, l)) + "</dd>" +
+        "<dt>" + (es ? "Una estrategia para probar" : "One strategy to try") + "</dt><dd>" + esc(tx(F.try, l)) + "</dd>" +
+        "<dt>" + (es ? "Ejercicio breve" : "A short exercise") + "</dt><dd>" + esc(tx(F.practice, l)) + "</dd>" +
+        "<dt>" + (es ? "Pregunta para reflexionar" : "Reflect") + "</dt><dd>" + esc(tx(T.reflect, l)) + "</dd>" +
+        "<dt>" + (es ? "Para tu compañero" : "For your partner") + "</dt><dd>" + qo + esc(tx(T.peer, l)) + qc + "</dd></dl>" +
+        '<p class="swt-way"><b>' + (es ? "Tu manera cuenta: " : "Your way counts: ") + "</b>" + esc(tx(F.your, l)) + "</p>" +
+        '<p class="swt-links"><a href="#/speaking-way/check">' + (es ? "Usa este enfoque en la revisión de Duke antes de hablar" : "Use this focus in Duke's Pre-Speech Check") + '</a> · <a href="#/speaking-portfolio">' + (es ? "Mi portafolio de expresión oral" : "My Speaking Portfolio") + "</a></p>"
+        : '<p class="sl2-small">' + (es ? "Elige una letra arriba para ver una estrategia, un ejercicio breve y una pregunta para reflexionar. Puedes cambiarla cuando quieras." : "Choose one letter above to see a strategy, a short exercise and a reflection question. You can change it any time.") + "</p>") + "</section>";
+    var opt = function (sel) { return '<option value="">' + (es ? "Elige una letra" : "Choose a letter") + "</option>" + D.letters.map(function (x) { return '<option value="' + x.id + '"' + (sel === x.id ? " selected" : "") + ">" + esc(x.id + " · " + word(x, l)) + "</option>"; }).join(""); };
+    var fb = '<details class="swt-fb"' + (TKF.strong || TKF.next ? " open" : "") + '><summary>' + (es ? "Retroalimentación entre compañeros: una fortaleza, algo para intentar (opcional)" : "Peer feedback: one strength, one thing to try (optional)") + "</summary>" +
+      '<div class="swt-fbrow"><label>' + (es ? "Una fortaleza (letra)" : "One strength (letter)") + ' <select data-swt-fb="strong">' + opt(TKF.strong) + '</select></label><label>' + (es ? "Algo para intentar (letra)" : "One thing to try (letter)") + ' <select data-swt-fb="next">' + opt(TKF.next || TKF.focus || "") + "</select></label></div>" +
+      '<ul class="swt-starters">' + TK.starters.map(function (x) { return "<li>" + qo + esc(tx(x, l)) + qc + "</li>"; }).join("") + "</ul>" +
+      (TKF.strong ? '<p class="swt-tip"><b>' + esc(TKF.strong) + ":</b> " + qo + esc(tx((TK.letters[TKF.strong] || {}).peer, l)) + qc + "</p>" : "") +
+      (TKF.next ? '<p class="swt-tip"><b>' + esc(TKF.next) + ":</b> " + qo + (es ? "Algo para intentar la próxima vez es… " : "One thing to try next time is… ") + esc(tx((letter(TKF.next) || {}).try, l)) + qc + "</p>" : "") +
+      '<p class="sl2-small">' + (es ? "Sé concreto y amable, y habla de la letra elegida. Nada se guarda ni se califica; puedes decirlo en voz alta o escribirlo a mano." : "Be specific and kind, and talk about the chosen letter. Nothing is saved or graded; say it aloud or write it by hand.") + "</p></details>";
+    var uses = '<details class="swt-uses"><summary>' + (es ? "Dónde usarla" : "Where to use it") + '</summary><ul class="swt-usel">' + TK.uses.map(function (u) { return "<li><b>" + esc(tx(u.where, l)) + ":</b> " + esc(tx(u.how, l)) + "</li>"; }).join("") + "</ul></details>";
+    var dk = dukeOn() && TK.duke ? '<p class="swt-duke">' + '<span class="swt-dukeart">' + duke("tip", "small") + "</span><span><b>Duke:</b> " + esc(tx(TK.duke, l)) + "</span></p>" : "";
+    return '<div class="swt" data-swt="' + esc(lessonId + ":" + cardId) + '" data-swt-lang="' + l + '"><p class="swt-way swt-banner"><b>' + (es ? "Tu manera cuenta:" : "Your way counts:") + "</b> " + (es ? "cada letra tiene más de una forma correcta." : "every letter has more than one right way.") + "</p>" +
+      '<p class="swt-lead">' + (es ? "P-V-L-E-G-S. Toca una letra para elegir tu enfoque de práctica." : "P-V-L-E-G-S. Tap a letter to choose your practice focus.") + "</p>" + tiles + focus + fb + uses + dk +
+      '<p class="sl2-small swt-credit">' + esc(tx(D.credit, l)) + "</p></div>";
+  }
+  function redrawTake(box, focusSel) {
+    var k = box.getAttribute("data-swt").split(":"), h = takeawayHtml(k[0], k[1], box.getAttribute("data-swt-lang"));
+    if (!h) return; var t = root.document.createElement("div"); t.innerHTML = h; box.replaceWith(t.firstChild);
+    if (focusSel) { var f = root.document.querySelector("[data-swt] " + focusSel); if (f) f.focus(); }
+  }
+  if (root.document) {
+    root.document.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("[data-swt-letter]") : null; if (!b) return;
+      var id = b.getAttribute("data-swt-letter"); TKF.focus = TKF.focus === id ? null : id; redrawTake(b.closest("[data-swt]"), '[data-swt-letter="' + id + '"]');
+    });
+    root.document.addEventListener("change", function (ev) {
+      var s = ev.target && ev.target.closest ? ev.target.closest("[data-swt-fb]") : null; if (!s) return;
+      TKF[s.getAttribute("data-swt-fb")] = s.value; redrawTake(s.closest("[data-swt]"), '[data-swt-fb="' + s.getAttribute("data-swt-fb") + '"]');
+    });
+  }
+  /** TA1-21 Supplement: the review page for Mr. Bennett (#/speaking-way/symbols): both layouts with all six symbols. */
+  function symbolsView() {
+    var l = curLang(), es = l === "es";
+    if (!D || !SYM || !symOn()) return '<div class="wrap sl2 app-view" id="sl2-main" data-notr><h1 class="sl2-h1">PVLEGS</h1><p>' + (es ? "Próximamente." : "Coming soon.") + "</p></div>";
+    var opt = function (lay, title, note) {
+      return '<section class="sl2-card sw-symopt" aria-labelledby="sw-opt-' + lay + '"><h2 class="sl2-h2" id="sw-opt-' + lay + '">' + title + '</h2><p class="sl2-small">' + note + '</p><ul class="sw-tiles sw-symgrid">' + D.letters.map(function (x) {
+        return '<li class="sw-tile" data-sw-letter="' + esc(x.id) + '"><span class="sw-badgerow">' + badge(x.id, "sw-big", lay) + '</span><span class="sw-word">' + esc(word(x, l)) + '</span><span class="sw-line">' + esc(tx(x.line, l)) + '</span><span class="sw-symname">' + (es ? "Símbolo: " : "Symbol: ") + esc(symName(x.id, l)) + "</span></li>"; }).join("") + "</ul></section>";
+    };
+    return '<div class="wrap sl2 app-view sw-symview" id="sl2-main" data-notr><p class="app-eyebrow">' + (es ? "Para revisión del profesor · borrador" : "For instructor review · draft") + '</p><h1 class="sl2-h1" tabindex="-1">' + (es ? "Símbolos de la manera Bulldog de hablar" : "Bulldog Speaking Way symbols") + "</h1>" +
+      "<p>" + (es ? "Un símbolo sencillo por habilidad, siempre junto a la letra, el nombre y la explicación. Los símbolos usan el color del texto: el significado nunca depende del color. Contacto visual usa dos personas conectadas (conexión, no mirar fijamente)." : "One simple symbol per skill, always with the letter, the name and the explanation. The symbols use the text color, so meaning never depends on color. Eye contact shows two people connected (connection, not staring).") + "</p>" +
+      opt("a", es ? "Opción A · símbolo junto a la letra" : "Option A · symbol beside the letter", es ? "Más fácil de leer en una MacBook; el símbolo y la letra tienen el mismo peso." : "Easiest to read on a MacBook; the symbol and the letter carry equal weight.") +
+      opt("b", es ? "Opción B · medalla en la esquina de la letra" : "Option B · medallion on the letter's corner", es ? "Más compacta; la letra sigue siendo lo principal." : "More compact; the letter stays the main mark.") +
+      "</div>";
+  }
+  root.SLSpeakingWay = { takeawayHtml: takeawayHtml, symbol: symbol, symName: symName, symOn: symOn, badge: badge, symbolsView: symbolsView, ready: ready, graphic: graphic, coach: coach, strip: strip, view: view, precheck: precheck, letter: letter, asides: asides, poster: poster, posterView: posterView, data: function () { return D; } };
 })(typeof window !== "undefined" ? window : this);

@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "id": "u1-transactional-communication",
- "version": "0.1.3",
- "status": "approved",
+ "version": "0.2.1",
+ "status": "draft",
  "review": {
-  "en": "approved",
-  "es": "approved"
+  "en": "draft",
+  "es": "draft"
  },
  "updated": "2026-11-25",
  "changes": [
@@ -32,6 +32,18 @@
    "date": "2026-11-26",
    "by": "Claude (directed by Mr. Bennett, Nov 26, 2026)",
    "note": "C9.1 visual integration: a corrected bilingual infographic (English and Spanish files, AI-assisted, fictional people) on c05, replacing a held C9 asset that never reached the site, with a short alt text, the full text version and a caption. Draft: human Spanish review and VoiceOver review outstanding. No lesson text, objective, check or narration changed."
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-11-30",
+   "by": "Claude, directed by Mr. Bennett (TA1-11)",
+   "note": "Expanded to teach the linear model (c11), its limits (c12), the transactional model with verbal and nonverbal feedback (c04), worldview and the link to Symbols and Meaning (c13), a live-speech example (c05), a model comparison (c14), a model check (c15) and the interactional model as the college extension (c08). New vocabulary card c16: encoding, decoding, worldview. Draft for review."
+  },
+  {
+   "version": "0.2.1",
+   "date": "2026-11-30",
+   "by": "Claude, placing ChatGPT's TA1 graphics as directed by Mr. Bennett (TA1 follow-up §5, TA1-11)",
+   "note": "TA1 graphics: ChatGPT's original bilingual SVGs placed on c11, c04, c14, unchanged (hashes in ta1-visual-integrity.sha256). Candidate assets for review; Spanish machine-reviewed."
   }
  ],
  "authors": [
@@ -42,6 +54,10 @@
   {
    "role": "translation",
    "name": "ChatGPT"
+  },
+  {
+   "role": "expansion (TA1-11)",
+   "name": "Claude"
   }
  ],
  "title": {
@@ -49,16 +65,16 @@
   "es": "Comunicación transaccional"
  },
  "summary": {
-  "en": "Trace how people create meaning together.",
-  "es": "Explora cómo las personas construyen significado juntas."
+  "en": "Compare one-way and transactional models of how people create meaning.",
+  "es": "Compara los modelos unidireccional y transaccional de cómo las personas construyen significado."
  },
  "essentialQuestion": {
   "en": "How can two people send and receive messages at the same time?",
   "es": "¿Cómo pueden dos personas enviar y recibir mensajes al mismo tiempo?"
  },
  "minutes": {
-  "hs": 9,
-  "col": 11
+  "hs": 14,
+  "col": 16
  },
  "path": "all",
  "alignment": {
@@ -82,8 +98,8 @@
    "es": "Puedo definir emisor, receptor, mensaje, canal, ruido, retroalimentación y contexto con mis propias palabras."
   },
   "college": {
-   "en": "I can distinguish a transactional model from a one-way model and explain the role of context.",
-   "es": "Puedo distinguir un modelo transaccional de uno unidireccional y explicar el papel del contexto."
+   "en": "I can distinguish the linear, interactional and transactional models and explain the roles of context and worldview.",
+   "es": "Puedo distinguir los modelos lineal, interaccional y transaccional y explicar el papel del contexto y de la visión del mundo."
   }
  },
  "sources": [
@@ -104,7 +120,7 @@
    "license": "CC BY-NC-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
    "use": "aligned",
-   "notes": "Chapter-level alignment from the existing registry; section-level comparison pending."
+   "notes": "Section 1.3 compared Nov 30, 2026 (TA1-11): names Shannon and Weaver's linear model and the transactional model, encoding and decoding, channel, feedback and context; noise as contextual, physical and psychological."
   },
   {
    "id": "s3",
@@ -114,7 +130,7 @@
    "license": "CC BY-NC-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
    "use": "aligned",
-   "notes": "Chapter-level alignment from the existing registry; section-level comparison pending."
+   "notes": "Section 1.3 compared Nov 30, 2026 (TA1-11): names Shannon and Weaver's linear model and the transactional model, encoding and decoding, channel, feedback and context; noise as contextual, physical and psychological, plus semantic in edition 4.2."
   }
  ],
  "readings": [
@@ -164,16 +180,59 @@
    ],
    "body": {
     "en": [
-     "Imagine explaining an assignment to a classmate. While you speak, they raise an eyebrow or ask a question. You notice and adjust your explanation. Both people contribute to meaning. This is **transactional communication**, not simply sending information in one direction."
+     "Imagine explaining an assignment to a classmate. While you speak, they raise an eyebrow or ask a question. You notice and adjust your explanation. Both people contribute to meaning. Today you will compare two ways of picturing communication: a **linear model**, where a message travels one way, and a **transactional model**, where people send and receive at the same time."
     ],
     "es": [
-     "Imagina que explicas una tarea a un compañero de clase. Mientras hablas, levanta una ceja o hace una pregunta. Lo notas y ajustas tu explicación. Ambas personas contribuyen al significado. Esto es **comunicación transaccional**, no solo enviar información en una dirección."
+     "Imagina que le explicas una tarea a un compañero de clase. Mientras hablas, levanta una ceja o hace una pregunta. Lo notas y ajustas tu explicación. Ambas personas contribuyen al significado. Hoy compararás dos formas de representar la comunicación: un **modelo lineal**, en el que el mensaje viaja en una sola dirección, y un **modelo transaccional**, en el que las personas envían y reciben al mismo tiempo."
     ]
    },
    "readingIds": [
     "r1",
     "r2"
    ]
+  },
+  {
+   "id": "c11",
+   "type": "concept",
+   "heading": {
+    "en": "The linear model: one way",
+    "es": "El modelo lineal: en una sola dirección"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "The **linear model** pictures communication as a one-way transmission. A **sender** **encodes** an idea into words or other symbols, the **message** travels through a **channel**, and a **receiver** **decodes** it, turning the symbols back into meaning.",
+     "Think of a prerecorded morning announcement played over the school speakers. The announcer recorded it earlier, the speakers are the channel, and students decode it in every classroom. Nothing travels back to the announcer while it plays."
+    ],
+    "es": [
+     "El **modelo lineal** representa la comunicación como una transmisión en una sola dirección. Un **emisor** **codifica** una idea en palabras u otros símbolos, el **mensaje** viaja por un **canal** y un **receptor** lo **decodifica**, es decir, convierte los símbolos otra vez en significado.",
+     "Piensa en un anuncio matutino pregrabado que se escucha por los altavoces de la escuela. La persona lo grabó antes, los altavoces son el canal y los estudiantes lo decodifican en cada salón. Mientras suena, nada regresa a quien lo grabó."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-transactional-communication/linear-model.en.svg",
+     "es": "media/learn/u1-transactional-communication/linear-model.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "ai": true,
+    "alt": {
+     "en": "A sender sends a message through a channel to a receiver; no feedback loop is represented.",
+     "es": "Un emisor envía un mensaje por un canal a un receptor; no se representa un ciclo de retroalimentación."
+    },
+    "text": {
+     "en": "Linear model of communication. Sender. Channel. Receiver. The message travels in one direction. Feedback is not represented in this model.",
+     "es": "Modelo lineal de comunicación. Emisor. Canal. Receptor. El mensaje viaja en una dirección. El modelo no representa la retroalimentación."
+    },
+    "credit": "Original bilingual SVG diagram composed with ChatGPT (AI-assisted) for The Speaking Lab; TA1 graphics package, Nov 30, 2026",
+    "license": "original",
+    "width": 1200,
+    "height": 455
+   }
   },
   {
    "id": "c02",
@@ -193,6 +252,70 @@
    ]
   },
   {
+   "id": "c12",
+   "type": "concept",
+   "heading": {
+    "en": "What the linear model leaves out",
+    "es": "Lo que el modelo lineal deja fuera"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "The linear model is useful for tracing a message from start to finish, but it leaves out a lot. It shows no **feedback**: the recorded announcer can't see a confused face or hear a question. It treats the sender and receiver as fixed roles. It also ignores how the **context** and each person's experiences shape what a message means.",
+     "So when the announcement says \"Report to the gym after lunch,\" some students may wonder which lunch, and nobody can ask in the moment."
+    ],
+    "es": [
+     "El modelo lineal sirve para seguir un mensaje de principio a fin, pero deja mucho fuera. No muestra **retroalimentación**: quien grabó el anuncio no puede ver una cara confundida ni escuchar una pregunta. Trata al emisor y al receptor como papeles fijos. Además, ignora cómo el **contexto** y las experiencias de cada persona influyen en lo que significa un mensaje.",
+     "Por eso, cuando el anuncio dice «Preséntense en el gimnasio después del almuerzo», algunos estudiantes pueden preguntarse a cuál almuerzo se refiere, y nadie puede preguntarlo en ese momento."
+    ]
+   }
+  },
+  {
+   "id": "c04",
+   "type": "concept",
+   "heading": {
+    "en": "Both people communicate",
+    "es": "Ambas personas se comunican"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "The **transactional model** pictures communication as an ongoing process. Both people send and receive at the same time, and together they construct meaning. While you speak, your listener is already sending **feedback**: verbal feedback such as a question, and nonverbal feedback such as a nod, a frown or a pause.",
+     "The roles are not fixed. **Context** surrounds the exchange, **noise** can affect either person, and each person's experiences shape how they decode the message. Feedback provides clues, not proof of understanding."
+    ],
+    "es": [
+     "El **modelo transaccional** representa la comunicación como un proceso continuo. Ambas personas envían y reciben al mismo tiempo y, juntas, construyen el significado. Mientras hablas, quien te escucha ya está enviando **retroalimentación**: verbal, como una pregunta, y no verbal, como un gesto de asentir, un ceño fruncido o una pausa.",
+     "Los papeles no son fijos. El **contexto** rodea el intercambio, el **ruido** puede afectar a cualquiera de las dos personas y las experiencias de cada una influyen en cómo decodifica el mensaje. La retroalimentación ofrece pistas, no pruebas de comprensión."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-transactional-communication/transactional-model.en.svg",
+     "es": "media/learn/u1-transactional-communication/transactional-model.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "ai": true,
+    "alt": {
+     "en": "Both communicators send and receive messages simultaneously; experiences, beliefs, context and noise influence how meaning develops.",
+     "es": "Ambos comunicadores envían y reciben mensajes al mismo tiempo; las experiencias, las creencias, el contexto y el ruido influyen en el significado."
+    },
+    "text": {
+     "en": "Transactional model of communication. Shared context. Experience and culture. Values and beliefs. Communicator A. Sends and receives. Experience and culture. Values and beliefs. Communicator B. Sends and receives. Verbal and nonverbal channels. Messages. Messages and feedback. Noise can affect interpretation. Both shape meaning. Both send and receive signals at the same time.",
+     "es": "Modelo transaccional de comunicación. Contexto compartido. Experiencias y cultura. Valores y creencias. Comunicador A. Envía y recibe. Experiencias y cultura. Valores y creencias. Comunicador B. Envía y recibe. Canales verbales y no verbales. Mensajes. Mensajes y retroalimentación. Ruido: puede afectar la interpretación. Ambos construyen significado. Envían y reciben señales al mismo tiempo."
+    },
+    "credit": "Original bilingual SVG diagram composed with ChatGPT (AI-assisted) for The Speaking Lab; TA1 graphics package, Nov 30, 2026",
+    "license": "original",
+    "width": 1200,
+    "height": 590
+   }
+  },
+  {
    "id": "c03",
    "type": "vocabulary",
    "heading": {
@@ -209,36 +332,41 @@
    ]
   },
   {
-   "id": "c04",
+   "id": "c16",
+   "type": "vocabulary",
+   "heading": {
+    "en": "Making and reading meaning",
+    "es": "Crear e interpretar el significado"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "terms": [
+    "encoding",
+    "decoding",
+    "worldview"
+   ]
+  },
+  {
+   "id": "c13",
    "type": "concept",
    "heading": {
-    "en": "Both people communicate",
-    "es": "Ambas personas se comunican"
+    "en": "Experience shapes interpretation",
+    "es": "La experiencia influye en la interpretación"
    },
    "sourceIds": [
     "s1"
    ],
    "body": {
     "en": [
-     "A speaker sends words and receives feedback at the same time. A listener receives words and sends signals, such as a question or a gesture. The roles are not fixed. **Context** surrounds the exchange, and **noise** can affect either person. Feedback provides clues, not proof of understanding."
+     "Each person decodes a message through their **worldview**: the experiences, culture, values and beliefs they bring with them. Remember Symbols and Meaning: Jordan heard \"speech\" and thought of a cheering room, while Maya thought of everyone staring at her. Same word, different meaning, because they brought different experiences.",
+     "In the transactional model, meaning isn't simply handed over. It is built between people, so good communicators watch for feedback and check what the other person understood."
     ],
     "es": [
-     "Quien habla envía palabras y recibe retroalimentación al mismo tiempo. Quien escucha recibe palabras y envía señales, como una pregunta o un gesto. Los papeles no son fijos. El **contexto** rodea el intercambio y el **ruido** puede afectar a cualquiera de las dos personas. La retroalimentación ofrece pistas, no pruebas de comprensión."
+     "Cada persona decodifica un mensaje a través de su **visión del mundo**: las experiencias, la cultura, los valores y las creencias que trae consigo. Recuerda la lección Símbolos y significado: Jordan oyó «discurso» y pensó en un salón que aplaudía, mientras que Maya pensó en que todos la miraban. La misma palabra tuvo un significado distinto porque traían experiencias distintas.",
+     "En el modelo transaccional, el significado no se entrega sin más. Se construye entre las personas, así que quien se comunica bien observa la retroalimentación y comprueba qué entendió la otra persona."
     ]
-   },
-   "image": {
-    "src": {
-     "en": "media/learn/u1-transactional-communication/model.en.svg",
-     "es": "media/learn/u1-transactional-communication/model.es.svg"
-    },
-    "present": true,
-    "kind": "diagram",
-    "alt": {
-     "en": "Two communicators exchange messages and feedback in both directions through channels, within a shared context; noise may interfere in either direction.",
-     "es": "Dos interlocutores intercambian mensajes y retroalimentación en ambas direcciones mediante canales, dentro de un contexto compartido; el ruido puede interferir en ambas direcciones."
-    },
-    "credit": "Original diagram by ChatGPT for The Speaking Lab",
-    "license": "original"
    }
   },
   {
@@ -281,6 +409,21 @@
       "en": "Listeners can send verbal and nonverbal signals even while listening.",
       "es": "Quienes escuchan pueden enviar señales verbales y no verbales incluso mientras escuchan."
      }
+    },
+    {
+     "kind": "example",
+     "label": {
+      "en": "A live speech",
+      "es": "Un discurso en vivo"
+     },
+     "text": {
+      "en": "During a classmate's speech, several listeners tilt their heads at a new term. The speaker pauses and gives an example before moving on.",
+      "es": "Durante el discurso de un compañero de clase, varias personas inclinan la cabeza al oír un término nuevo. Quien habla hace una pausa y da un ejemplo antes de continuar."
+     },
+     "why": {
+      "en": "Even in a speech, listeners send nonverbal feedback while they listen, and the speaker adapts in the moment.",
+      "es": "Incluso en un discurso, el público envía retroalimentación no verbal mientras escucha, y quien habla se adapta en el momento."
+     }
     }
    ],
    "image": {
@@ -321,15 +464,15 @@
     "id": "k1",
     "kind": "single",
     "prompt": {
-     "en": "A listener asks for clarification while a partner explains an assignment. What is the question?",
-     "es": "Una persona pide una aclaración mientras su compañero explica una tarea. ¿Qué es la pregunta?"
+     "en": "A listener asks for clarification while a partner explains an assignment. In the transactional model, what is the listener’s clarifying question?",
+     "es": "Una persona pide una aclaración mientras su compañero explica una tarea. En el modelo transaccional, ¿qué es la pregunta aclaratoria de quien escucha?"
     },
     "options": [
      {
       "id": "a",
       "text": {
-       "en": "The physical channel",
-       "es": "El canal físico"
+       "en": "Part of the channel for the message",
+       "es": "Parte del canal que lleva el mensaje"
       },
       "correct": false,
       "feedback": {
@@ -340,8 +483,8 @@
      {
       "id": "b",
       "text": {
-       "en": "Feedback and a new message",
-       "es": "Retroalimentación y un mensaje nuevo"
+       "en": "Feedback that also sends a new message",
+       "es": "Retroalimentación que envía un mensaje nuevo"
       },
       "correct": true,
       "feedback": {
@@ -352,19 +495,127 @@
      {
       "id": "c",
       "text": {
-       "en": "Always a source of noise",
-       "es": "Siempre una fuente de ruido"
+       "en": "Noise that gets in the way of the message",
+       "es": "Ruido que se interpone en el camino del mensaje"
       },
       "correct": false,
       "feedback": {
-       "en": "A clarifying question can reduce confusion rather than create it.",
-       "es": "Una pregunta aclaratoria puede reducir la confusión en vez de causarla."
+       "en": "A clarifying question usually reduces confusion. It responds to the message and sends a new one.",
+       "es": "Una pregunta aclaratoria suele reducir la confusión. Responde al mensaje y envía uno nuevo."
       }
      }
     ],
     "explanation": {
      "en": "The same person can receive and send messages during an exchange.",
      "es": "Una misma persona puede recibir y enviar mensajes durante un intercambio."
+    }
+   }
+  },
+  {
+   "id": "c14",
+   "type": "concept",
+   "heading": {
+    "en": "Compare the models",
+    "es": "Compara los modelos"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**Linear:** one direction, from sender to receiver, with no feedback, like a prerecorded announcement. **Transactional:** a continuous, simultaneous exchange within a shared context, like a classroom conversation or a live speech in which the speaker reads the audience.",
+     "The graphic also shows the **interactional** model, which college students explore: messages and feedback take turns, one after the other."
+    ],
+    "es": [
+     "**Lineal:** una sola dirección, del emisor al receptor, sin retroalimentación, como un anuncio pregrabado. **Transaccional:** un intercambio continuo y simultáneo dentro de un contexto compartido, como una conversación en clase o un discurso en vivo en el que quien habla observa al público.",
+     "El gráfico también muestra el modelo **interaccional**, que estudian los estudiantes universitarios: los mensajes y la retroalimentación se turnan, uno después del otro."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-transactional-communication/communication-models-comparison.en.svg",
+     "es": "media/learn/u1-transactional-communication/communication-models-comparison.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "ai": true,
+    "alt": {
+     "en": "Linear moves one way, interactional alternates messages and feedback, transactional exchanges signals simultaneously in context.",
+     "es": "El modelo lineal va en una dirección, el interaccional alterna mensajes y respuestas, y el transaccional intercambia señales simultáneamente en un contexto."
+    },
+    "text": {
+     "en": "Three models of communication. Linear. One direction. Recorded announcement. Interactional. Alternating turns and feedback. A back-and-forth message exchange. Transactional. Simultaneous exchange. Live speech. Context and noise.",
+     "es": "Tres modelos de comunicación. Lineal. Una dirección. Anuncio grabado. Interaccional. Turnos y retroalimentación. Intercambio de mensajes. Transaccional. Intercambio simultáneo. Discurso en vivo. Contexto y ruido."
+    },
+    "credit": "Original bilingual SVG diagram composed with ChatGPT (AI-assisted) for The Speaking Lab; TA1 graphics package, Nov 30, 2026",
+    "license": "original",
+    "width": 1200,
+    "height": 640,
+    "caption": {
+     "en": "High school focuses on linear and transactional; the interactional model is the college extension.",
+     "es": "En preparatoria nos enfocamos en los modelos lineal y transaccional; el interaccional es la ampliación universitaria."
+    }
+   }
+  },
+  {
+   "id": "c15",
+   "type": "check",
+   "heading": {
+    "en": "Which model fits?",
+    "es": "¿Qué modelo corresponde?"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "check": {
+    "id": "k2",
+    "kind": "single",
+    "prompt": {
+     "en": "A prerecorded announcement plays in every classroom. Which model describes it best?",
+     "es": "Un anuncio pregrabado se escucha en todos los salones. ¿Qué modelo lo describe mejor?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Linear: the message travels one way, and no feedback reaches the announcer.",
+       "es": "Lineal: el mensaje viaja en una dirección y ninguna retroalimentación llega a quien lo grabó."
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Yes. The recording can't see or hear its listeners while it plays.",
+       "es": "Sí. La grabación no puede ver ni oír a quienes la escuchan mientras suena."
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Transactional: the announcer and the students send and receive at the same time.",
+       "es": "Transaccional: quien anuncia y los estudiantes envían y reciben al mismo tiempo."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The announcer recorded it earlier, so students' reactions can't reach them or change the message.",
+       "es": "La persona lo grabó antes, así que las reacciones de los estudiantes no le llegan ni cambian el mensaje."
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Neither: a recording isn't really communication.",
+       "es": "Ninguno: una grabación no es realmente comunicación."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "It is communication: a sender's message reaches receivers. It just travels one way.",
+       "es": "Sí es comunicación: el mensaje de un emisor llega a los receptores. Solo que viaja en una dirección."
+      }
+     }
+    ],
+    "explanation": {
+     "en": "A recording can't adapt to its listeners, which is exactly what the linear model shows and its main limitation.",
+     "es": "Una grabación no puede adaptarse a quienes la escuchan; eso es justo lo que muestra el modelo lineal y su principal limitación."
     }
    }
   },
@@ -399,18 +650,20 @@
    "id": "c08",
    "type": "concept",
    "heading": {
-    "en": "College: compare models",
-    "es": "Universidad: compara modelos"
+    "en": "College: the interactional model",
+    "es": "Universidad: el modelo interaccional"
    },
    "sourceIds": [
     "s1"
    ],
    "body": {
     "en": [
-     "A one-way model is useful for tracing a message from a source to a destination, but it does not show how communicators influence each other in real time. A transactional model emphasizes mutual influence and context. Even a formal speech includes audience feedback, though the speaker may not receive a spoken response."
+     "Between the linear and transactional models sits the **interactional model**: messages and feedback alternate, like taking turns in a text conversation or on a walkie-talkie. At any moment, each person is either sending or receiving.",
+     "The transactional model goes further: people send and receive at the same time, so a speaker's words and a listener's nonverbal feedback overlap and influence each other in real time. Even a formal speech includes audience feedback, though the speaker may not receive a spoken response."
     ],
     "es": [
-     "Un modelo unidireccional sirve para seguir un mensaje desde una fuente hasta un destino, pero no muestra cómo los interlocutores se influyen en tiempo real. Un modelo transaccional destaca la influencia mutua y el contexto. Incluso un discurso formal incluye retroalimentación del público, aunque no haya una respuesta oral."
+     "Entre los modelos lineal y transaccional está el **modelo interaccional**: los mensajes y la retroalimentación se alternan, como al turnarse en una conversación por mensajes de texto o con un radio portátil. En cada momento, cada persona está enviando o recibiendo.",
+     "El modelo transaccional va más allá: las personas envían y reciben al mismo tiempo, así que las palabras de quien habla y la retroalimentación no verbal de quien escucha se superponen y se influyen en tiempo real. Incluso un discurso formal incluye retroalimentación del público, aunque quien habla no reciba una respuesta oral."
     ]
    },
    "path": "col"
@@ -447,13 +700,15 @@
    ],
    "points": {
     "en": [
-     "Both people can send and receive.",
-     "Messages travel through channels.",
+     "The linear model shows a one-way transmission: sender, message, channel, receiver.",
+     "The transactional model shows people sending and receiving at the same time, building meaning together.",
+     "Feedback can be verbal or nonverbal, and each person's experiences shape how they decode a message.",
      "Noise, feedback and context shape understanding."
     ],
     "es": [
-     "Ambas personas pueden enviar y recibir mensajes.",
-     "Los mensajes se transmiten mediante canales.",
+     "El modelo lineal muestra una transmisión en una sola dirección: emisor, mensaje, canal, receptor.",
+     "El modelo transaccional muestra a las personas enviando y recibiendo al mismo tiempo, construyendo juntas el significado.",
+     "La retroalimentación puede ser verbal o no verbal, y las experiencias de cada persona influyen en cómo decodifica un mensaje.",
      "El ruido, la retroalimentación y el contexto influyen en la comprensión."
     ]
    }
@@ -518,6 +773,36 @@
    }
   },
   {
+   "id": "encoding",
+   "term": {
+    "en": "encoding",
+    "es": "codificación"
+   },
+   "pronounce": {
+    "en": "en-KOH-ding"
+   },
+   "def": {
+    "en": "Putting thoughts and feelings into words or other symbols.",
+    "es": "Convertir pensamientos y sentimientos en palabras u otros símbolos."
+   },
+   "cognate": true
+  },
+  {
+   "id": "decoding",
+   "term": {
+    "en": "decoding",
+    "es": "decodificación"
+   },
+   "pronounce": {
+    "en": "dee-KOH-ding"
+   },
+   "def": {
+    "en": "Turning words and other symbols back into meaning.",
+    "es": "Convertir las palabras y otros símbolos otra vez en significado."
+   },
+   "cognate": true
+  },
+  {
    "id": "noise",
    "term": {
     "en": "noise",
@@ -559,11 +844,37 @@
     "en": "The circumstances surrounding communication.",
     "es": "Circunstancias que rodean la comunicación."
    }
+  },
+  {
+   "id": "worldview",
+   "term": {
+    "en": "worldview",
+    "es": "visión del mundo"
+   },
+   "pronounce": {
+    "en": "WURLD-vyoo"
+   },
+   "def": {
+    "en": "The experiences, culture, values and beliefs a person uses to interpret messages.",
+    "es": "Las experiencias, la cultura, los valores y las creencias con que una persona interpreta los mensajes."
+   }
   }
  ],
- "reviewBasis": {
-  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
-  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
-  "date": "2026-11-30"
+ "revisedAfterApproval": {
+  "previous": {
+   "status": "approved",
+   "review": {
+    "en": "approved",
+    "es": "approved"
+   },
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  "date": "2026-11-30",
+  "by": "TA1-11 (Mr. Bennett, Nov 30, 2026): expand this lesson to teach the linear and transactional models (interactional as a college extension); written by Claude",
+  "status": "awaiting Mr. Bennett's review; returned to draft so the new text cannot publish before he approves it"
  }
 }

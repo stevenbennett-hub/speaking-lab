@@ -61,8 +61,20 @@
       never followed, so testing can't open or submit a real graded assignment. Production is unchanged. */
   var CANVAS = /^https?:\/\/([a-z0-9-]+\.)*(instructure\.com|canvas\.[a-z0-9.-]+)(:\d+)?(\/|$)/i;
   function isCanvas(href) { return typeof href === "string" && CANVAS.test(href); }
-  var B = { PREFIX: PREFIX, previewPlace: previewPlace, decide: decide, namespaceStorage: namespaceStorage, adHref: adHref, AD_LIVE: AD_LIVE, AD_PREVIEW: AD_PREVIEW, buildInfo: buildInfo, isCanvas: isCanvas, preview: false, build: null };
+  /* TA1-12 (Mr. Bennett, Nov 30, 2026): Master Tester Mode, preview and private review builds only. Its flag is a raw key
+     outside every namespace (TESTER_KEY), read here before saved progress is namespaced, so a tester's progress lives under
+     TESTER_PREFIX, apart from preview progress (slpreview:) and from real student progress. The code check, the bypasses and
+     the navigator are in js/tester.js, which only a preview build loads (js/boot.js) and the production filter removes. A
+     development convenience, never security. */
+  var TESTER_KEY = "sl-master-tester-v1", TESTER_PREFIX = "sltester:";
+  function testerFlag(raw) { try { var t = JSON.parse(raw || "null"); return t && t.v === 1 && t.on === true ? { v: 1, on: true, restrict: t.restrict === true, notes: t.notes === true, since: /^\d{4}-\d{2}-\d{2}$/.test(t.since || "") ? t.since : null, setup: t.setup && typeof t.setup === "object" ? t.setup : null } : null; } catch (e) { return null; } }
+  var B = { PREFIX: PREFIX, TESTER_KEY: TESTER_KEY, TESTER_PREFIX: TESTER_PREFIX, testerFlag: testerFlag, tester: null, previewPlace: previewPlace, decide: decide, namespaceStorage: namespaceStorage, adHref: adHref, AD_LIVE: AD_LIVE, AD_PREVIEW: AD_PREVIEW, buildInfo: buildInfo, isCanvas: isCanvas, preview: false, build: null };
   B.activate = function (file) {
+    // TA1-12: read the Master Tester flag (raw, before namespacing) and, when it is on, keep this page's progress under sltester:.
+    try { var proto0 = root.Storage && root.Storage.prototype; B.tester = proto0 && !proto0.__slpreview ? testerFlag(proto0.getItem.call(root.localStorage, TESTER_KEY)) : null;
+      var g0 = proto0.getItem, s0 = proto0.setItem, r0 = proto0.removeItem; B.rawGet = function (k) { return g0.call(root.localStorage, k); }; B.rawSet = function (k, v) { return s0.call(root.localStorage, k, v); }; B.rawRemove = function (k) { return r0.call(root.localStorage, k); };
+    } catch (e) { B.tester = null; }
+    if (B.tester) { PREFIX = TESTER_PREFIX; B.PREFIX = PREFIX; }
     try { namespaceStorage(root.localStorage, root.Storage && root.Storage.prototype); } catch (e) {}
     B.preview = true; B.build = buildInfo(file);
     if (root.document) {

@@ -112,7 +112,7 @@ export const C106_PLACEMENTS = existsSync(join(ROOT, "docs/learn/visuals/c106-un
 export const C106_LESSONS = new Set(C106_PLACEMENTS.map(p => p.lesson));
 // C10.7: lessons that received C10.7 artwork (one patch, however many cards); a held review_gate row changes nothing.
 // Updated (C10.8): every replace/add specification applied with visual-apply.py (C10.7 Unit 3, C10.8 Unit 4, …).
-export const APPLY_SPECS = ["c107-unit3", "c108-unit4", "c108r-unit4", "c107r-unit3", "c109-unit5", "c1010-unit6", "c1011-extended"].map(n => `docs/learn/visuals/${n}-placements.json`).filter(f => existsSync(join(ROOT, f))).map(f => JSON.parse(readFileSync(join(ROOT, f), "utf8")).placements);
+export const APPLY_SPECS = ["c107-unit3", "c108-unit4", "c108r-unit4", "c107r-unit3", "c109-unit5", "c1010-unit6", "c1011-extended", "ta1"].map(n => `docs/learn/visuals/${n}-placements.json`).filter(f => existsSync(join(ROOT, f))).map(f => JSON.parse(readFileSync(join(ROOT, f), "utf8")).placements);
 const APPLY_LESSONS = APPLY_SPECS.map(P => new Set(P.filter(p => !p.review_gate).map(p => p.lesson)));
 export const C107_LESSONS = APPLY_LESSONS[0] || new Set();
 // Updated (C10.7): Unit 3 cinematic artwork (c107-unit3-placements.json, new_image.src) counts as a scene too.

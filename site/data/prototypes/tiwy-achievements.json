@@ -1,0 +1,18 @@
+{
+ "$comment": "TA1-22 (Mr. Bennett, Nov 30, 2026): Take It With You achievements, a progressive series (Claude draft; Spanish machine-reviewed). An activity is complete when every situation in it has been answered with the best choice, after its feedback, within two tries per situation (a situation needing more tries is simply tried again later). Each activity counts once. Stored: completion ids and dates only (speakup-tiwy-v1), never choices. Optional, ungraded, no locks. The production filter removes this file until it is approved. Docs: docs/c12/transfer/TAKE_IT_WITH_YOU_ACHIEVEMENTS.md.",
+ "schema": 1,
+ "status": "draft",
+ "review": { "en": "draft", "es": "draft" },
+ "maxTries": 2,
+ "levels": [
+  { "id": "explorer", "count": 1, "tone": "bronze", "name": { "en": "Real-World Explorer", "es": "Explorador del mundo real" }, "what": { "en": "You applied a lesson's idea to a real-world situation.", "es": "Aplicaste la idea de una lección a una situación del mundo real." } },
+  { "id": "action", "count": 5, "tone": "silver", "name": { "en": "Communication in Action", "es": "Comunicación en acción" }, "what": { "en": "Five lessons, five ideas carried into everyday situations.", "es": "Cinco lecciones, cinco ideas llevadas a situaciones cotidianas." } },
+  { "id": "beyond", "count": 10, "tone": "gold", "name": { "en": "Beyond the Classroom", "es": "Más allá del salón" }, "what": { "en": "Ten activities: you keep connecting class to life outside school.", "es": "Diez actividades: sigues conectando la clase con la vida fuera de la escuela." } },
+  { "id": "everyday", "count": 20, "tone": "teal", "name": { "en": "Everyday Communicator", "es": "Comunicador de todos los días" }, "what": { "en": "Twenty activities across the course: communication skills for every part of life.", "es": "Veinte actividades en el curso: habilidades de comunicación para todos los ámbitos de la vida." } }
+ ],
+ "duke": [
+  { "en": "Nice transfer! Ideas from class work at home, at work and in your community too.", "es": "¡Buena transferencia! Las ideas de clase también funcionan en casa, en el trabajo y en tu comunidad." },
+  { "en": "That's how skills grow: one real situation at a time.", "es": "Así crecen las habilidades: una situación real a la vez." }
+ ],
+ "privacy": { "en": "Your choices are never saved or graded. Only which activities you finished, and the date, are kept in this browser to show your achievement progress.", "es": "Tus respuestas nunca se guardan ni se califican. Solo se guarda en este navegador qué actividades terminaste, y la fecha, para mostrar tu progreso en los logros." }
+}

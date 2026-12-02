@@ -233,6 +233,10 @@
    "portrait": null,
    "width": 112,
    "height": 112,
+   "style": {
+    "accent": "#14666C",
+    "edge": "solid"
+   },
    "status": {
     "likeness": "reference crop; instructor likeness approval pending",
     "voice": "selected by instructor; pronunciation, suitability and license verification pending"
@@ -251,6 +255,10 @@
    "portrait": null,
    "width": 112,
    "height": 112,
+   "style": {
+    "accent": "#5B7BB8",
+    "edge": "double"
+   },
    "status": {
     "likeness": "reference crop; instructor likeness approval pending",
     "voice": "selected by instructor; pronunciation, suitability and license verification pending"
@@ -269,6 +277,10 @@
    "portrait": null,
    "width": 112,
    "height": 112,
+   "style": {
+    "accent": "#8A5A12",
+    "edge": "dashed"
+   },
    "status": {
     "likeness": "reference crop; instructor likeness approval pending",
     "voice": "selected by instructor; pronunciation, suitability and license verification pending"
@@ -287,6 +299,10 @@
    "portrait": null,
    "width": 112,
    "height": 112,
+   "style": {
+    "accent": "#4A5468",
+    "edge": "dotted"
+   },
    "status": {
     "likeness": "reference crop; instructor likeness approval pending",
     "voice": "selected by instructor; pronunciation, suitability and license verification pending"
@@ -471,8 +487,8 @@
    "unit": 1,
    "key": "w02d2",
    "lessonTitle": {
-    "en": "Rehearsing from Keywords",
-    "es": "Ensayar con palabras clave"
+    "en": "Organizing, Outlining and Rehearsing Your Speech",
+    "es": "Organizar, esquematizar y ensayar tu discurso"
    },
    "status": "drafted",
    "episode": "u1-conversation-07",

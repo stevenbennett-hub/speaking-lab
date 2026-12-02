@@ -1,0 +1,769 @@
+{
+ "schema": 1,
+ "id": "x-interview-skills",
+ "version": "0.1.0",
+ "status": "draft",
+ "review": {
+  "en": "draft",
+  "es": "draft"
+ },
+ "updated": "2026-12-01",
+ "changes": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-01",
+   "by": "ChatGPT",
+   "note": "TA1-33 expansion: six interview cards, six checks with feedback, a proposed character conversation and mock interview prompts."
+  },
+  {
+   "version": "0.1.0",
+   "date": "2026-12-01",
+   "by": "Claude",
+   "note": "Mapped into the Guided Learning schema as an Extended Learning lesson (revisit any time): each check after its card; explanations taken from each correct choice's feedback; the conversation as text with the registry names; the Mock Interview Lab as a partner practice card. Essential question and language objective assembled from the package text for review."
+  }
+ ],
+ "authors": [
+  {
+   "role": "curriculum",
+   "name": "ChatGPT"
+  },
+  {
+   "role": "translation",
+   "name": "ChatGPT"
+  },
+  {
+   "role": "visual design",
+   "name": "ChatGPT"
+  }
+ ],
+ "title": {
+  "en": "Presenting Your Best Self: Interview Skills",
+  "es": "Presenta lo mejor de ti: habilidades para entrevistas"
+ },
+ "summary": {
+  "en": "Prepare for an interview, adapt your language and presentation to the setting, and answer with relevant examples.",
+  "es": "Prepárate para una entrevista, adapta tu lenguaje y presentación a la situación y responde con ejemplos pertinentes."
+ },
+ "essentialQuestion": {
+  "en": "How can I present my best self in an interview while remaining true to who I am?",
+  "es": "¿Cómo puedo mostrar lo mejor de mí en una entrevista sin dejar de ser quien soy?"
+ },
+ "minutes": {
+  "hs": 30,
+  "col": 30
+ },
+ "path": "all",
+ "alignment": {
+  "area": "professional-communication",
+  "module": "extended-learning",
+  "topic": "interview-skills",
+  "textbook": [],
+  "related": [
+   "u1-classroom-orientation",
+   "x-professional-email"
+  ],
+  "standards": []
+ },
+ "objectives": {
+  "learn": {
+   "en": "I can prepare for an interview, adapt my language and presentation to the setting, and answer questions with relevant examples.",
+   "es": "Puedo prepararme para una entrevista, adaptar mi lenguaje y presentación a la situación y responder con ejemplos pertinentes."
+  },
+  "lang": {
+   "en": "I can use a respectful greeting, complete answers with a specific example, and a polite closing.",
+   "es": "Puedo usar un saludo respetuoso, respuestas completas con un ejemplo concreto y una despedida cortés."
+  }
+ },
+ "sources": [
+  {
+   "id": "s1",
+   "type": "original",
+   "title": "Original bilingual interview-skills lesson, checks, character conversation and mock interview prompts for The Speaking Lab (TA1-33 expansion)",
+   "author": "ChatGPT",
+   "license": "original",
+   "use": "written",
+   "notes": "Fictional roles and examples; no personal details collected; no appearance ratings, cost-based dress expectations, or required eye contact or handshake."
+  }
+ ],
+ "vocabulary": [],
+ "cards": [
+  {
+   "id": "c01",
+   "type": "intro",
+   "heading": {
+    "en": "Know the opportunity",
+    "es": "Conoce la oportunidad"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "**Preparation reduces uncertainty.**",
+     "Research what the organization does, what the role requires and how you can contribute. Read the invitation, confirm the time and place, plan travel or check the video link. Aim to arrive 10–15 minutes early when appropriate; contact the interviewer if delayed.",
+     "Prepare two examples of your skills from school, volunteering, activities, family responsibilities or work. You do not need prior paid experience.",
+     "**Try it:** List two strengths and one example for each."
+    ],
+    "es": [
+     "**La preparación reduce la incertidumbre.**",
+     "Investiga qué hace la organización, qué exige el puesto y cómo puedes contribuir. Lee la invitación, confirma la hora y el lugar, planifica el viaje o comprueba el enlace de video. Procura llegar de 10 a 15 minutos antes cuando sea apropiado; avisa si te retrasas.",
+     "Prepara dos ejemplos de tus habilidades en la escuela, el voluntariado, las actividades, las responsabilidades familiares o el trabajo. No necesitas experiencia laboral remunerada.",
+     "**Inténtalo:** Anota dos fortalezas y un ejemplo de cada una."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/x-interview-skills/interview-journey.en.svg",
+     "es": "media/learn/x-interview-skills/interview-journey.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Your interview journey. Prepare. Listen. Respond. Prepare: Research, plan, gather examples.; Arrive ready: Be early; dress for the setting.; Connect: Greet, listen, answer clearly.; Close: Ask a question and say thank you.",
+     "es": "Tu camino hacia la entrevista. Prepárate. Escucha. Responde. Prepárate: Investiga, planifica y reúne ejemplos.; Llega preparado: Llega con tiempo; viste para la ocasión.; Conecta: Saluda, escucha y responde con claridad.; Despídete: Haz una pregunta y da las gracias."
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c02",
+   "type": "check",
+   "heading": {
+    "en": "Preparation",
+    "es": "Preparación"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "check": {
+    "id": "iq01",
+    "kind": "single",
+    "prompt": {
+     "en": "What is a useful way to prepare for a first job interview?",
+     "es": "¿Qué conviene hacer antes de una primera entrevista laboral?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Research the role and prepare examples.",
+       "es": "Investiga el puesto y prepara ejemplos."
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Yes. Connect your skills to the opportunity.",
+       "es": "Sí. Relaciona tus habilidades con la oportunidad."
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Memorize a long speech about your entire life.",
+       "es": "Memoriza un discurso largo sobre toda tu vida."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A memorized speech may not answer the actual question.",
+       "es": "Un discurso memorizado puede no responder a la pregunta."
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Learn about the job when you get there.",
+       "es": "Infórmate sobre el puesto al llegar."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Preparation helps you ask and answer relevant questions.",
+       "es": "Prepararte te ayuda a hacer y responder preguntas pertinentes."
+      }
+     }
+    ],
+    "explanation": {
+     "en": "Yes. Connect your skills to the opportunity.",
+     "es": "Sí. Relaciona tus habilidades con la oportunidad."
+    }
+   }
+  },
+  {
+   "id": "c03",
+   "type": "concept",
+   "heading": {
+    "en": "Dress for the setting",
+    "es": "Viste de acuerdo con la situación"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "**Clean, neat and appropriate matters more than expensive.**",
+     "Ask about expectations when unsure. For many entry-level or school interviews, clean trousers or a skirt with a neat shirt, blouse or sweater and suitable shoes are reasonable options. Some formal settings call for a blazer or suit; some trades and roles require practical clothing.",
+     "Choose clothes that fit comfortably, are clean and appropriate to the role. Avoid distracting slogans when possible. Respect cultural and religious clothing, gender expression and disability-related needs. A suit, makeup, heels or a handshake are not universal requirements. Borrowing clothing or asking a trusted adult about school resources is fine.",
+     "**Try it:** Choose an outfit from what you already have for a fictional interview. Explain why."
+    ],
+    "es": [
+     "**La limpieza y el cuidado importan más que el precio.**",
+     "Pregunta cuáles son las expectativas si tienes dudas. Para muchas entrevistas escolares o de primer empleo, unos pantalones o una falda limpios, con una camisa, blusa o suéter cuidado y calzado adecuado, son opciones razonables. Algunas situaciones formales requieren un saco o traje; algunos oficios requieren ropa práctica.",
+     "Elige ropa cómoda, limpia y adecuada al puesto. Evita mensajes que distraigan cuando sea posible. Respeta la vestimenta cultural y religiosa, la expresión de género y las necesidades relacionadas con la discapacidad. Un traje, maquillaje, tacones o un apretón de manos no son requisitos universales. Puedes pedir ropa prestada o consultar a una persona adulta de confianza sobre los recursos escolares.",
+     "**Inténtalo:** Elige un conjunto de la ropa que ya tienes para una entrevista ficticia. Explica por qué."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/x-interview-skills/dress-context.en.svg",
+     "es": "media/learn/x-interview-skills/dress-context.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Dress for the opportunity. Professional does not mean expensive. Entry-level: Neat shirt, trousers or skirt, suitable shoes.; More formal: A blazer or suit if the setting calls for it.; Practical role: Follow job-specific clothing and safety guidance.; All settings: Clean, comfortable, accessible; respect cultural attire.",
+     "es": "Viste para la oportunidad. Profesional no significa caro. Primer empleo: Camisa cuidada, pantalones o falda, calzado adecuado.; Más formal: Un saco o traje si la situación lo requiere.; Trabajo práctico: Sigue las indicaciones de vestimenta y seguridad del puesto.; Toda situación: Ropa limpia, cómoda y accesible; respeta la vestimenta cultural."
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c04",
+   "type": "check",
+   "heading": {
+    "en": "Clothing",
+    "es": "Vestimenta"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "check": {
+    "id": "iq02",
+    "kind": "single",
+    "prompt": {
+     "en": "You have no suit for an entry-level interview. What is a reasonable plan?",
+     "es": "No tienes traje para una entrevista de primer empleo. ¿Qué plan es razonable?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Skip the interview until you can buy a suit.",
+       "es": "No vayas a la entrevista hasta comprar un traje."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Price is not a measure of readiness.",
+       "es": "El precio no mide tu preparación."
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Choose clean clothes suited to the role.",
+       "es": "Elige ropa limpia y adecuada al puesto."
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Yes. Check the setting and use what you have.",
+       "es": "Sí. Considera la situación y usa lo que tienes."
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Wear what you’d wear to hang out with friends.",
+       "es": "Ponte lo que usarías para salir con tus amigos."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Choose clothing that fits the setting; casual outings and interviews differ.",
+       "es": "Elige ropa adecuada a la situación; salir con amigos y una entrevista son distintos."
+      }
+     }
+    ],
+    "explanation": {
+     "en": "Yes. Check the setting and use what you have.",
+     "es": "Sí. Considera la situación y usa lo que tienes."
+    }
+   }
+  },
+  {
+   "id": "c05",
+   "type": "concept",
+   "heading": {
+    "en": "Make a respectful first impression",
+    "es": "Causa una primera impresión respetuosa"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "**A greeting and attentive listening start the conversation.**",
+     "Greet the interviewer, introduce yourself and thank them for meeting with you. Put away distractions. A handshake is optional and should follow mutual comfort and context.",
+     "Use the Bulldog Speaking Way: poise, clear voice, appropriate expression, connection, purposeful gestures and manageable pace. Looking toward a listener when comfortable is one way to show attention; eye contact is not required to show respect. Ask for a question to be repeated or take a moment to think.",
+     "**Try it:** Practice a greeting with a partner."
+    ],
+    "es": [
+     "**Un saludo y la escucha atenta inician la conversación.**",
+     "Saluda a quien te entrevista, preséntate y agradece su tiempo. Guarda las distracciones. Un apretón de manos es opcional y depende de la comodidad mutua y la situación.",
+     "Aplica el Bulldog Speaking Way: serenidad, voz clara, expresividad adecuada, conexión, gestos intencionales y ritmo manejable. Mirar hacia quien escucha, si te resulta cómodo, es una manera de mostrar atención; el contacto visual no es obligatorio para mostrar respeto. Puedes pedir que repitan una pregunta o tomarte un momento para pensar.",
+     "**Inténtalo:** Practica un saludo con un compañero."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/x-interview-skills/interview-journey.en.svg",
+     "es": "media/learn/x-interview-skills/interview-journey.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Your interview journey. Prepare. Listen. Respond. Prepare: Research, plan, gather examples.; Arrive ready: Be early; dress for the setting.; Connect: Greet, listen, answer clearly.; Close: Ask a question and say thank you.",
+     "es": "Tu camino hacia la entrevista. Prepárate. Escucha. Responde. Prepárate: Investiga, planifica y reúne ejemplos.; Llega preparado: Llega con tiempo; viste para la ocasión.; Conecta: Saluda, escucha y responde con claridad.; Despídete: Haz una pregunta y da las gracias."
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c06",
+   "type": "check",
+   "heading": {
+    "en": "Listening",
+    "es": "Escucha"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "check": {
+    "id": "iq03",
+    "kind": "single",
+    "prompt": {
+     "en": "You do not understand an interview question. What should you do?",
+     "es": "No entiendes una pregunta de la entrevista. ¿Qué debes hacer?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Answer a different question to fill the silence.",
+       "es": "Responde otra pregunta para llenar el silencio."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "An unrelated answer can create confusion.",
+       "es": "Una respuesta no relacionada puede causar confusión."
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Pretend you understood and guess.",
+       "es": "Finge que entendiste y adivina."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Honesty and clarification are more helpful.",
+       "es": "La honestidad y la aclaración son más útiles."
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Politely ask them to repeat or rephrase it.",
+       "es": "Pide con respeto que te repitan la pregunta."
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Yes. Clarification supports understanding.",
+       "es": "Sí. Aclarar facilita la comprensión."
+      }
+     }
+    ],
+    "explanation": {
+     "en": "Yes. Clarification supports understanding.",
+     "es": "Sí. Aclarar facilita la comprensión."
+    }
+   }
+  },
+  {
+   "id": "c07",
+   "type": "concept",
+   "heading": {
+    "en": "Answer with evidence: STAR",
+    "es": "Responde con ejemplos: STAR"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "**Show your skills with a specific example.**",
+     "For questions about past experiences, use STAR: Situation (what was happening), Task (what you needed to do), Action (what you did), Result (what happened or what you learned). Keep it brief, truthful and relevant. Not every interview question needs STAR.",
+     "Example: Our group project was behind schedule. I needed to organize our slides. I made a checklist and asked each teammate to confirm their part. We finished on time, and I learned how to communicate clearly with a team.",
+     "**Try it:** Outline a STAR response about a challenge, using a real or fictional example."
+    ],
+    "es": [
+     "**Demuestra tus habilidades con un ejemplo concreto.**",
+     "Para preguntas sobre experiencias anteriores, usa STAR: Situación (qué ocurría), Tarea (qué necesitabas hacer), Acción (qué hiciste), Resultado (qué pasó o qué aprendiste). Sé breve, honesto y pertinente. No todas las preguntas requieren STAR.",
+     "Ejemplo: Nuestro proyecto de grupo estaba atrasado. Yo debía organizar las diapositivas. Preparé una lista y pedí a cada integrante que confirmara su parte. Terminamos a tiempo y aprendí a comunicarme claramente con un equipo.",
+     "**Inténtalo:** Prepara una respuesta STAR sobre un reto con un ejemplo real o ficticio."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/x-interview-skills/star-response.en.svg",
+     "es": "media/learn/x-interview-skills/star-response.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Answer with STAR. Use a truthful, specific example. S · Situation: Our group project was behind.; T · Task: I needed to organize the slides.; A · Action: I made a checklist and coordinated tasks.; R · Result: We finished on time; I learned teamwork.",
+     "es": "Responde con STAR. Usa un ejemplo verdadero y concreto. S · Situación: Nuestro proyecto de grupo estaba atrasado.; T · Tarea: Debía organizar las diapositivas.; A · Acción: Hice una lista y coordiné las tareas.; R · Resultado: Terminamos a tiempo; aprendí a trabajar en equipo."
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c08",
+   "type": "check",
+   "heading": {
+    "en": "STAR",
+    "es": "STAR"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "check": {
+    "id": "iq04",
+    "kind": "single",
+    "prompt": {
+     "en": "Which part of STAR explains what YOU did?",
+     "es": "¿Qué parte de STAR explica lo que TÚ hiciste?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Action: the specific steps you took.",
+       "es": "Acción: los pasos concretos que diste."
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Yes. Describe your own contribution.",
+       "es": "Sí. Describe tu propia contribución."
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Situation: the background of the challenge.",
+       "es": "Situación: el contexto del reto."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "This sets the scene rather than describing your contribution.",
+       "es": "Esto establece el contexto en lugar de describir tu contribución."
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Result: what happened afterward.",
+       "es": "Resultado: lo que pasó después de tus acciones."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "This describes the outcome.",
+       "es": "Esto describe el resultado."
+      }
+     }
+    ],
+    "explanation": {
+     "en": "Yes. Describe your own contribution.",
+     "es": "Sí. Describe tu propia contribución."
+    }
+   }
+  },
+  {
+   "id": "c09",
+   "type": "concept",
+   "heading": {
+    "en": "Ask, listen and close",
+    "es": "Pregunta, escucha y despídete"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "**An interview is a conversation, not a memorized speech.**",
+     "Listen to the entire question, pause, and respond to what was asked. If you do not know an answer, be honest and describe how you would learn. Avoid profanity, degrading language, vague one-word answers and interrupting.",
+     "Prepare a question such as “What does a successful new employee learn in the first month?” Thank the interviewer and ask about next steps. A brief thank-you email may be appropriate; follow the instructions provided.",
+     "**Try it:** Write one thoughtful question you could ask an interviewer."
+    ],
+    "es": [
+     "**Una entrevista es una conversación, no un discurso memorizado.**",
+     "Escucha toda la pregunta, haz una pausa y responde a lo que te preguntaron. Si no sabes una respuesta, sé honesto y explica cómo aprenderías. Evita las groserías, el lenguaje denigrante, las respuestas vagas de una sola palabra y las interrupciones.",
+     "Prepara una pregunta como «¿Qué aprende una persona recién contratada durante el primer mes?». Agradece el tiempo de quien te entrevista y pregunta por los próximos pasos. Puede ser apropiado enviar un breve correo de agradecimiento; sigue las instrucciones que recibas.",
+     "**Inténtalo:** Escribe una pregunta bien pensada que podrías hacer en una entrevista."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/x-interview-skills/interview-journey.en.svg",
+     "es": "media/learn/x-interview-skills/interview-journey.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Your interview journey. Prepare. Listen. Respond. Prepare: Research, plan, gather examples.; Arrive ready: Be early; dress for the setting.; Connect: Greet, listen, answer clearly.; Close: Ask a question and say thank you.",
+     "es": "Tu camino hacia la entrevista. Prepárate. Escucha. Responde. Prepárate: Investiga, planifica y reúne ejemplos.; Llega preparado: Llega con tiempo; viste para la ocasión.; Conecta: Saluda, escucha y responde con claridad.; Despídete: Haz una pregunta y da las gracias."
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c10",
+   "type": "check",
+   "heading": {
+    "en": "Closing",
+    "es": "Despedida"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "check": {
+    "id": "iq05",
+    "kind": "single",
+    "prompt": {
+     "en": "Which closing is most professional?",
+     "es": "¿Qué despedida es más profesional?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Leave without speaking when the questions end.",
+       "es": "Vete sin hablar cuando terminen las preguntas."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A closing helps conclude the interaction.",
+       "es": "Una despedida ayuda a cerrar la interacción."
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Thank the interviewer and ask about next steps.",
+       "es": "Agradece el tiempo y pregunta por los próximos pasos."
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Yes. This is respectful and useful.",
+       "es": "Sí. Es respetuoso y útil."
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Demand an immediate hiring decision before you leave the interview.",
+       "es": "Exige que te comuniquen la decisión de contratación antes de salir."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Respect the decision process and timeline.",
+       "es": "Respeta el proceso y los plazos de decisión."
+      }
+     }
+    ],
+    "explanation": {
+     "en": "Yes. This is respectful and useful.",
+     "es": "Sí. Es respetuoso y útil."
+    }
+   }
+  },
+  {
+   "id": "c11",
+   "type": "concept",
+   "heading": {
+    "en": "A conversation: being yourself, prepared",
+    "es": "Una conversación: ser tú, con preparación"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "Jordan, Maya, Imani and Mateo talk about getting ready for an interview. (A proposed character conversation; text only.)"
+    ],
+    "es": [
+     "Jordan, Maya, Imani y Mateo conversan sobre cómo prepararse para una entrevista. (Conversación propuesta con los personajes; solo texto.)"
+    ]
+   },
+   "list": {
+    "en": [
+     "**Jordan:** I have an interview for a part-time job. Do I have to sound like a completely different person?",
+     "**Maya:** No. Be yourself, but think about who is listening and why you are there.",
+     "**Imani:** You can prepare a real example of teamwork. Remember our group project?",
+     "**Mateo:** And if you get nervous, pause. You can ask them to repeat a question.",
+     "**Jordan:** So I can still be me, just prepared and respectful. Let’s practice."
+    ],
+    "es": [
+     "**Jordan:** Tengo una entrevista para un trabajo de medio tiempo. ¿Tengo que sonar como otra persona?",
+     "**Maya:** No. Sé tú mismo, pero piensa en quién te escucha y por qué estás allí.",
+     "**Imani:** Puedes preparar un ejemplo real de trabajo en equipo. ¿Recuerdas nuestro proyecto de grupo?",
+     "**Mateo:** Y si te pones nervioso, haz una pausa. Puedes pedir que repitan una pregunta.",
+     "**Jordan:** Entonces puedo seguir siendo yo mismo, pero preparado y respetuoso. Practiquemos."
+    ]
+   }
+  },
+  {
+   "id": "c12",
+   "type": "concept",
+   "heading": {
+    "en": "Practice, reflect and improve",
+    "es": "Practica, reflexiona y mejora"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "**Confidence grows through preparation and practice.**",
+     "Work with a partner or your teacher. Choose a fictional job, scholarship or leadership role. Take turns as interviewer and applicant. Practice a greeting, two questions, one STAR answer and a closing.",
+     "Give feedback on clarity, relevance, listening, respectful language and one next step. Do not rate appearance, accent, disability, eye contact, clothing cost or nervousness. Accommodations and alternative practice formats are available.",
+     "**Try it:** Write one strength and one improvement in your composition notebook."
+    ],
+    "es": [
+     "**La confianza crece con la preparación y la práctica.**",
+     "Trabaja con un compañero o con tu profesor. Elige un empleo, una beca o un cargo de liderazgo ficticio. Alternen los papeles de entrevistador y candidato. Practiquen un saludo, dos preguntas, una respuesta STAR y una despedida.",
+     "Ofrece comentarios sobre claridad, pertinencia, escucha, lenguaje respetuoso y un siguiente paso. No evalúes la apariencia, el acento, la discapacidad, el contacto visual, el costo de la ropa ni los nervios. Hay adaptaciones y formatos alternativos de práctica.",
+     "**Inténtalo:** Anota una fortaleza y una mejora en tu cuaderno."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/x-interview-skills/star-response.en.svg",
+     "es": "media/learn/x-interview-skills/star-response.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Answer with STAR. Use a truthful, specific example. S · Situation: Our group project was behind.; T · Task: I needed to organize the slides.; A · Action: I made a checklist and coordinated tasks.; R · Result: We finished on time; I learned teamwork.",
+     "es": "Responde con STAR. Usa un ejemplo verdadero y concreto. S · Situación: Nuestro proyecto de grupo estaba atrasado.; T · Tarea: Debía organizar las diapositivas.; A · Acción: Hice una lista y coordiné las tareas.; R · Resultado: Terminamos a tiempo; aprendí a trabajar en equipo."
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c13",
+   "type": "check",
+   "heading": {
+    "en": "Feedback",
+    "es": "Retroalimentación"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "check": {
+    "id": "iq06",
+    "kind": "single",
+    "prompt": {
+     "en": "What feedback helps a partner improve an interview answer?",
+     "es": "¿Qué comentario ayuda a mejorar una respuesta de entrevista?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Your clothes should look more expensive.",
+       "es": "Tu ropa debería verse más cara."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Cost is not a communication skill.",
+       "es": "El costo no es una habilidad comunicativa."
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Change your accent so you sound more professional.",
+       "es": "Cambia tu acento para que suenes más profesional."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Respect accents and focus on message clarity.",
+       "es": "Respeta los acentos y enfócate en la claridad del mensaje."
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Add a specific example of your teamwork.",
+       "es": "Añade un ejemplo concreto de trabajo en equipo."
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Yes. Specific, actionable feedback supports growth.",
+       "es": "Sí. Un comentario concreto y práctico favorece el aprendizaje."
+      }
+     }
+    ],
+    "explanation": {
+     "en": "Yes. Specific, actionable feedback supports growth.",
+     "es": "Sí. Un comentario concreto y práctico favorece el aprendizaje."
+    }
+   }
+  },
+  {
+   "id": "c14",
+   "type": "practice",
+   "heading": {
+    "en": "Mock Interview Lab",
+    "es": "Laboratorio de entrevista simulada"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "mode": "partner",
+   "minutes": 10,
+   "body": {
+    "en": [
+     "Questions an interviewer might ask (choose two):"
+    ],
+    "es": [
+     "Preguntas que podría hacer quien entrevista (elige dos):"
+    ]
+   },
+   "list": {
+    "en": [
+     "Tell me about yourself.",
+     "Why are you interested in this opportunity?",
+     "Tell me about a time you worked through a challenge.",
+     "Describe a time you worked with a team.",
+     "What is one skill you are working to improve?",
+     "What questions do you have for us?"
+    ],
+    "es": [
+     "Háblame de ti.",
+     "¿Por qué te interesa esta oportunidad?",
+     "Cuéntame de una ocasión en que superaste un reto.",
+     "Describe una ocasión en que trabajaste en equipo.",
+     "¿Qué habilidad estás intentando mejorar?",
+     "¿Qué preguntas tienes para nosotros?"
+    ]
+   },
+   "prompt": {
+    "en": "Choose a fictional role: Part-time job applicant; Scholarship applicant; Student leadership candidate. Take turns as interviewer and applicant: a greeting, two questions, one STAR answer and a closing. Then give each other feedback on: clear and relevant answer; specific example; listening and respectful language; one strength and one next step. Nothing is recorded or rated; accommodations and a teacher-supported or written alternative are always welcome.",
+    "es": "Elige un papel ficticio: Candidato a un empleo de medio tiempo; Candidato a una beca; Candidato a un cargo de liderazgo. Túrnense como entrevistador y candidato: un saludo, dos preguntas, una respuesta STAR y una despedida. Después, dense retroalimentación sobre: respuesta clara y pertinente; ejemplo concreto; escucha y lenguaje respetuoso; una fortaleza y un siguiente paso. Nada se graba ni se califica; las adaptaciones y una alternativa por escrito o con apoyo del profesor siempre son bienvenidas."
+   }
+  }
+ ]
+}

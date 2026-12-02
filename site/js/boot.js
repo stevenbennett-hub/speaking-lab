@@ -24,7 +24,7 @@
     textbooks: "data/textbooks.json"
   };
   // Loaded in order after the page's own scripts (they use the page's functions).
-  var AFTER = ["js/progress.js", "js/achievements.js", "js/sound.js", "js/celebrate.js", "js/manage.js", "js/student.js", "js/teacher.js", "js/btp.js", "js/aistudio.js", "js/research.js", "js/playbook.js", "js/app.js", "js/certificates.js", "js/checklist.js", "js/course.js", "js/narration.js", "js/conversations.js", "js/theory.js", "js/calendar.js", "js/speakingway.js", "js/learn.js", "js/health.js", "js/skillscore.js", "js/companion.js", "js/apply.js", "js/teachguide.js", "js/supports.js", "js/reflect.js", "js/unitreview.js"];
+  var AFTER = ["js/progress.js", "js/achievements.js", "js/sound.js", "js/celebrate.js", "js/manage.js", "js/student.js", "js/teacher.js", "js/btp.js", "js/aistudio.js", "js/research.js", "js/playbook.js", "js/app.js", "js/certificates.js", "js/checklist.js", "js/course.js", "js/narration.js", "js/conversations.js", "js/theory.js", "js/calendar.js", "js/speakingway.js", "js/practice.js", "js/explore.js", "js/wordcoach.js", "js/toolkit.js", "js/vocal.js", "js/orientation.js", "js/tiwy.js", "js/speechbuilder.js", "js/learn.js", "js/health.js", "js/recognition.js", "js/skillscore.js", "js/companion.js", "js/apply.js", "js/teachguide.js", "js/supports.js", "js/reflect.js", "js/flashcards.js", "js/unitreview.js"];
 
   var params = new URLSearchParams(location.search);
   var preview = null;
@@ -39,6 +39,14 @@
   }
 
   function runPageScripts() {
+    // TA1-12: Master Tester Mode (js/tester.js) loads only on a preview build, before the page's scripts (the classic page's
+    // college check reads it). The production address never asks for it, and the production filter removes the file.
+    if (B && B.preview && !window.SLTester && !runPageScripts.tester) {
+      runPageScripts.tester = true;
+      var t = document.createElement("script"); t.src = "js/tester.js";
+      t.onload = t.onerror = function () { runPageScripts(); };
+      document.body.appendChild(t); return;
+    }
     var waiting = document.querySelectorAll('script[type="text/x-speakup"]');
     for (var i = 0; i < waiting.length; i++) {
       var s = document.createElement("script");

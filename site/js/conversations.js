@@ -27,28 +27,41 @@
     note: ["Read it now, later, or skip it. It never affects your SkillScore or your progress.", "Léela ahora, después o sáltala. Nunca afecta tu SkillScore ni tu progreso."],
     goal: ["Connects to today's goal:", "Se relaciona con la meta de hoy:"], cont: ["Continues from Episode", "Continúa del episodio"],
     with: ["with", "con"], and: ["and", "y"], listen: ["this conversation", "esta conversación"],
-    tDraft: ["Teacher note: draft conversation (ChatGPT script, Claude integration). Not shown on the student site until you approve it in both languages.", "Nota para el profesor: conversación en borrador (guion de ChatGPT, integración de Claude). No aparece en el sitio de los estudiantes hasta que la apruebes en ambos idiomas."],
-    tAudio: ["Audio: not recorded. Students see the transcript only (no player).", "Audio: sin grabar. Los estudiantes ven solo la transcripción (sin reproductor)."],
+    // TA1-24 (Nov 30): teacher information sits in one closed "Teacher Instructional Notes" panel, and its status lines are
+    // read from the data (content approval per language, narration per language), never fixed draft wording.
+    tNotes: ["Teacher Instructional Notes", "Notas de instrucción para el profesor"],
+    tStatus: ["Content:", "Contenido:"], tApproved: ["approved", "aprobado"], tDraftS: ["draft, not shown to students until approved", "borrador, no se muestra a los estudiantes hasta que se apruebe"],
+    tNarr: ["Narration:", "Narración:"], aNone: ["not recorded (students read the transcript; no player)", "sin grabar (los estudiantes leen la transcripción; sin reproductor)"],
+    aMissing: ["listed but the file is missing", "registrada, pero falta el archivo"], aStale: ["recorded for an earlier script (blocked)", "grabada para un guion anterior (bloqueada)"],
+    aUnrev: ["recorded, awaiting your listening review (plays on a local copy only)", "grabada, pendiente de tu revisión (solo se reproduce en una copia local)"], aOk: ["recorded and reviewed", "grabada y revisada"],
     tCont: ["Continuity:", "Continuidad:"], tCards: ["Aligned cards:", "Tarjetas alineadas:"], tLang: ["Language objective:", "Objetivo de lenguaje:"], tCol: ["College objective (metadata):", "Objetivo universitario (metadatos):"],
-    tRefl: ["Reflection questions: Claude's draft for your review.", "Preguntas de reflexión: borrador de Claude para tu revisión."],
-    tMore: ["More reflection questions (instructor only):", "Más preguntas de reflexión (solo para el profesor):"],
+    tRefl: ["Reflection questions: draft for your review.", "Preguntas de reflexión: borrador para tu revisión."],
+    tMore: ["Suggested discussion prompts (more reflection questions for class):", "Preguntas sugeridas para comentar (más preguntas de reflexión para la clase):"],
     card: ["card", "tarjeta"],
     // Beyond the Lesson (closing conversations) and Take It With You (Nov 28).
     closing: ["Beyond the Lesson", "Más allá de la lección"], returns: ["Returns to Episode", "Regresa al episodio"],
     closeNote: ["An optional look back with the same characters. Read it now, later, or skip it. It never affects your SkillScore or your progress.", "Un repaso opcional con los mismos personajes. Léelo ahora, después o sáltalo. Nunca afecta tu SkillScore ni tu progreso."],
     take: ["Take It With You (optional)", "Llévalo contigo (opcional)"],
-    takeIntro: ["Try today's idea in a new situation. These situations are made up, so you don't need to share anything about your own life. Your choices aren't saved or graded.", "Prueba la idea de hoy en una situación nueva. Estas situaciones son inventadas, así que no necesitas compartir nada sobre tu vida. Tus respuestas no se guardan ni se califican."],
+    takeIntro: ["Try today's idea in a new situation. These situations are made up, so you don't need to share anything about your own life. Your choices aren't saved or graded; only which activities you finish (and the date) may be kept in this browser for achievements.", "Prueba la idea de hoy en una situación nueva. Estas situaciones son inventadas, así que no necesitas compartir nada sobre tu vida. Tus respuestas no se guardan ni se califican; solo se puede guardar en este navegador qué actividades terminas (y la fecha) para los logros."],
     situation: ["Situation", "Situación"], choose: ["Choose the best response", "Elige la mejor respuesta"],
     best: ["Best choice.", "La mejor opción."], notBest: ["Not the best choice.", "No es la mejor opción."], tryAnother: ["Try another one if you like.", "Puedes probar otra si quieres."],
     challenge: ["Optional challenge", "Reto opcional"],
     challengeNote: ["Imagining the situation counts too. You never need to report back or share anything personal.", "Imaginar la situación también cuenta. Nunca necesitas informar ni compartir nada personal."],
     otherLang: ["Leer en español", "Read in English"],
-    tClosing: ["Teacher note: draft closing conversation (ChatGPT script, Claude integration). Optional, shown after the last card and before the SkillScore Challenge; never a step.", "Nota para el profesor: conversación de cierre en borrador (guion de ChatGPT, integración de Claude). Opcional, aparece después de la última tarjeta y antes del Desafío SkillScore; nunca es un paso."],
+    tClosing: ["Closing conversation. Optional, shown after the last card and before the SkillScore Challenge; never a step.", "Conversación de cierre. Opcional, aparece después de la última tarjeta y antes del Desafío SkillScore; nunca es un paso."],
     tPilot: ["Shown to students in the pilot (Episode 1 first).", "Se muestra a los estudiantes en el piloto (primero el episodio 1)."],
     tNotPilot: ["Not shown to students yet: the pilot enables Episode 1 first. You see it in teacher view only.", "Todavía no se muestra a los estudiantes: el piloto habilita primero el episodio 1. Solo lo ves en la vista del profesor."],
     tTransfer: ["Optional transfer prompt for class discussion (instructor only, never a required student question):", "Pregunta opcional de transferencia para comentar en clase (solo para el profesor, nunca una pregunta obligatoria):"],
     tObjs: ["Related practice objectives (related instruction, not assessment evidence):", "Objetivos de práctica relacionados (instrucción relacionada, no evidencia de evaluación):"],
-    tTake: ["Take It With You: Claude's draft; the Spanish needs a fluent reviewer. Choices are hypothetical and never evidence of what a student does outside class. Nothing is stored.", "Llévalo contigo: borrador de Claude; el español necesita revisión de una persona con fluidez. Las respuestas son hipotéticas y nunca son evidencia de lo que hace un estudiante fuera de clase. No se guarda nada."]
+    tTake: ["Take It With You: Choices are hypothetical and never evidence of what a student does outside class. Nothing is stored.", "Llévalo contigo: Las respuestas son hipotéticas y nunca son evidencia de lo que hace un estudiante fuera de clase. No se guarda nada."],
+    // TA1 follow-up (Nov 30, Mr. Bennett): optional checks for understanding after each conversation.
+    ckH: ["Check your understanding (optional)", "Comprueba tu comprensión (opcional)"],
+    ckIntro: ["A few questions about the conversation. Try as many times as you like; nothing is saved or graded, and it never affects your progress.", "Unas preguntas sobre la conversación. Inténtalo las veces que quieras; nada se guarda ni se califica, y nunca afecta tu progreso."],
+    ckReread: ["Reread the conversation", "Volver a leer la conversación"], ckCheck: ["Check", "Comprobar"], ckPick: ["Choose an answer first.", "Primero elige una respuesta."],
+    ckRight: ["Correct.", "Correcto."], ckWrong: ["Not quite.", "Todavía no."], ckRetry: ["Look back at the conversation and try another answer.", "Vuelve a mirar la conversación y prueba otra respuesta."],
+    ckTypes: [{ comprehension: "What happened", principle: "The idea behind it", application: "Use it somewhere else" }, { comprehension: "Lo que pasó", principle: "La idea detrás", application: "Úsalo en otra situación" }],
+    ckDone: ["Conversation explored", "Conversación explorada"], ckOf: ["{a} of {n} answered correctly", "{a} de {n} respondidas correctamente"],
+    ckDoneNote: ["You answered every question about this conversation. This mark lasts until you leave the page; it isn't saved or graded.", "Respondiste todas las preguntas sobre esta conversación. Esta marca dura hasta que salgas de la página; no se guarda ni se califica."],
   };
   var ui = function (k, lang) { return UI[k][lang === "es" ? 1 : 0]; };
   /** Audio tags in the scripts ([pause], [laughs]) are performance directions for a future recording; on screen they read as
@@ -102,20 +115,62 @@
     return (out + plain(str.slice(last))).replace(/ {2,}/g, " ").trim();
   }
   function wordsHtml(text, ti) { return sayHtml(text, ti, { words: true, seen: {} }); }
-  function turnsHtml(ep, lang, cued, worded) {
+  /* TA1-25 (Nov 30): one character registry (registry.json characters, built from docs/c12/characters/v0.3) drives every
+     portrait, initial and dialogue style in all six modules. A portrait appears only once its likeness is approved (G8);
+     until then, or if the image fails to load, the initial badge takes its place. Portraits beside lines are small (32 px)
+     and decorative: the speaker's name is always written. Styling = accent color AND edge pattern (never color alone). */
+  function charOf(R, name) { var n = String(name || "").toLowerCase(); return arr(R && R.characters).filter(function (c) { return c.id === n || String(c.name).toLowerCase() === n; })[0] || null; }
+  var FALLBACK = "var s=document.createElement('span');s.className=this.getAttribute('data-fb');s.setAttribute('aria-hidden','true');s.textContent=this.getAttribute('data-initial');this.replaceWith(s)";
+  function avatar(c, name) {
+    var ini = esc(String((c && c.name) || name || "?").charAt(0));
+    if (c && c.portrait) return '<img class="cv-av" src="' + esc(c.portrait) + '" alt="" width="32" height="32" loading="lazy" decoding="async" data-initial="' + ini + '" data-fb="cv-av cv-av-i" onerror="' + FALLBACK + '">';
+    return '<span class="cv-av cv-av-i" aria-hidden="true">' + ini + "</span>";
+  }
+  function turnStyle(c) { var st = c && c.style; return st && /^#[0-9a-f]{6}$/i.test(st.accent || "") && /^(solid|double|dashed|dotted)$/.test(st.edge || "") ? ' style="border-left-color:' + st.accent + ";border-left-style:" + st.edge + '"' : ""; }
+  function turnsHtml(ep, lang, cued, worded, R) {
     var vm = vocabMatcher(ep.vocab, lang), o = { words: !!worded, vm: vm, seen: {}, lang: lang, idp: "cv-d-" + esc(ep.id) + "-" + lang };
     var marked = worded || Object.keys(vm).length > 0;
     return '<ol class="cv-turns" lang="' + lang + '">' + arr(ep.turns).map(function (t, i) {
-      return '<li class="cv-turn cv-' + esc(String(t.speaker).toLowerCase()) + '"' + (cued ? ' data-nr-cue="' + i + '"' : "") + '><span class="cv-sp">' + esc(t.speaker) + '</span> <span class="cv-said">' + (marked ? sayHtml(t[lang], i, o) : lineHtml(t[lang])) + "</span></li>"; }).join("") + "</ol>";
+      var c = charOf(R, t.speaker);
+      return '<li class="cv-turn cv-' + esc(String(t.speaker).toLowerCase()) + '"' + turnStyle(c) + (cued ? ' data-nr-cue="' + i + '"' : "") + '><span class="cv-sp">' + (R ? avatar(c, t.speaker) : "") + esc(t.speaker) + '</span> <span class="cv-said">' + (marked ? sayHtml(t[lang], i, o) : lineHtml(t[lang])) + "</span></li>"; }).join("") + "</ol>";
+  }
+  /* TA1-28 (Mr. Bennett, Nov 30, 23:41): one rule for vocabulary language support, shared by every vocabulary renderer
+     (conversations, Guided Learning vocabulary cards, Remember & Explore, the Module Review), from the student's own global
+     preference (never a separate setting; presentation only):
+       Level 1 Guided and Level 2 Supported: the other language's term beside each term;
+       Level 3 Growing and Level 4 Independent: primary language only, with the translations one tap away in a folded list.
+     So translation stays reachable at every level and is never shown automatically at Levels 3–4. Cognates are marked only
+     where the data says so (never inferred from a translation). Pure. */
+  var termHelp = {
+    shows: function (support) { return support === "guided" || support === "supported"; },
+    gloss: function (term, lang, support) {
+      var other = lang === "es" ? "en" : "es";
+      return termHelp.shows(support) && term && term[other] ? ' <span class="cv-small sl2-gloss" lang="' + other + '">(' + esc(term[other]) + ")</span>" : "";
+    },
+    fold: function (terms, lang, support) {
+      var other = lang === "es" ? "en" : "es", T = (terms || []).filter(function (t) { return t && t[lang === "es" ? "es" : "en"] && t[other]; });
+      if (termHelp.shows(support) || !T.length) return "";
+      var head = lang === "es" ? "Ver estos términos en inglés (" + T.length + ")" : "Show these terms in Spanish (" + T.length + ")";
+      return '<details class="sl2-trfold" data-trfold="' + esc(support || "") + '"><summary>' + head + '</summary><ul class="sl2-trlist">' + T.map(function (t) {
+        return '<li><span lang="' + lang + '">' + esc(t[lang === "es" ? "es" : "en"]) + '</span> <span aria-hidden="true">→</span><span class="sr">' + (lang === "es" ? " en inglés: " : " in Spanish: ") + '</span> <span lang="' + other + '">' + esc(t[other]) + "</span></li>"; }).join("") + "</ul></details>";
+    }
+  };
+  /** TA1-28: a single word is labelled "cognate"; in a phrase, the label names the cognate word(s) (cognateWords, from the
+      module's word-level data), so "physical noise" reads "cognate: physical / físico" and never calls "noise/ruido" a cognate. */
+  function cogLabel(x, lang) {
+    if (!x || !x.cognate) return "";
+    var W = arr(x.cognateWords);
+    if (!W.length) return ' <span class="cv-cog">' + ui("cognate", lang) + "</span>";
+    return ' <span class="cv-cog">' + ui("cognate", lang) + ": " + W.map(function (w) { return esc(lang === "es" ? w.es : w.en) + " / " + '<span lang="' + (lang === "es" ? "en" : "es") + '">' + esc(lang === "es" ? w.en : w.es) + "</span>"; }).join(", ") + "</span>";
   }
   /** "Words to know": an optional preview of the lesson's vocabulary, folded (open at Language Support Level 1). The other
-      language's term is shown beside it at Levels 1 and 2; cognates are marked. Definitions are the lesson's own. */
+      language's term follows termHelp (above); cognates are marked from the data. Definitions are the lesson's own. */
   function wordsToKnow(ep, lang, support) {
     var v = arr(ep.vocab); if (!v.length) return "";
-    var other = lang === "es" ? "en" : "es", both = support === "guided" || support === "supported";
     return '<details class="cv-words"' + (support === "guided" ? " open" : "") + "><summary>" + ui("words", lang) + " (" + v.length + ")</summary><dl>" + v.map(function (x) {
-      return "<div><dt>" + esc(pick(x.term, lang)) + (both && x.term && x.term[other] ? ' <span class="cv-small" lang="' + other + '">(' + esc(x.term[other]) + ")</span>" : "") +
-        (x.cognate ? ' <span class="cv-cog">' + ui("cognate", lang) + "</span>" : "") + "</dt><dd>" + esc(pick(x.def, lang)) + "</dd></div>"; }).join("") + "</dl></details>";
+      return "<div><dt>" + esc(pick(x.term, lang)) + termHelp.gloss(x.term, lang, support) +
+        cogLabel(x, lang) + "</dt><dd>" + esc(pick(x.def, lang)) + "</dd></div>"; }).join("") + "</dl>" +
+      termHelp.fold(v.map(function (x) { return x.term; }), lang, support) + "</details>";
   }
   /** Cues for one track: ep.audio[lang].cues = [{ turn, start, end }] (seconds, from tests/tools/conversation-assemble.py),
       plus the speaking character's id from the script, so the player can mark the turn and the portrait. */
@@ -131,6 +186,14 @@
       complete Spanish track per episode), the card shows one podcast-style player (js/narration.js, kind "episode"), an
       English/Español track choice, and the transcript of the chosen track, whose turns and portraits the player marks
       while it plays. Students never advance line by line. */
+  /** TA1-24: the status lines of the teacher notes, read from the data (pure). */
+  function statusHtml(ep, lang, o) {
+    var rv = ep.review || {}, ok = function (l) { return ep.status === "approved" && rv[l] === "approved"; };
+    var A = { none: "aNone", missing: "aMissing", stale: "aStale", unreviewed: "aUnrev", ok: "aOk" };
+    return "<p><b>" + ui("tStatus", lang) + "</b> English " + ui(ok("en") ? "tApproved" : "tDraftS", lang) + " · Español " + ui(ok("es") ? "tApproved" : "tDraftS", lang) + "</p>" +
+      "<p><b>" + ui("tNarr", lang) + "</b> English " + ui(A[audioState(ep, "en", o).state], lang) + " · Español " + ui(A[audioState(ep, "es", o).state], lang) + "</p>";
+  }
+  function notesBox(inner, lang) { return '<details class="cv-teacher tnotes sl2-noprint" data-tnotes><summary>' + ui("tNotes", lang) + "</summary>" + inner + "</details>"; }
   function card(ep, R, o) {
     o = o || {}; var lang = o.lang === "es" ? "es" : "en", other = lang === "es" ? "en" : "es";
     var audioOn = hasAudio(ep), track = audioOn && (o.track === "en" || o.track === "es") ? o.track : lang;
@@ -148,7 +211,7 @@
       // Until likeness approval (G8), there is no portrait: a name badge (initial + name) takes its place and is still
       // marked while that character speaks. The name is in the caption, so the initial is hidden from screen readers.
       if (!c.portrait) return '<figure class="cv-person cv-badge" data-nr-speaker="' + esc(c.id) + '"><span class="cv-initial" aria-hidden="true">' + esc(String(c.name).charAt(0)) + "</span><figcaption>" + esc(c.name) + "</figcaption></figure>";
-      return '<figure class="cv-person" data-nr-speaker="' + esc(c.id) + '"><img src="' + esc(c.portrait) + '" alt="' + esc(pick(c.alt, lang)) + '" width="' + (c.width || 627) + '" height="' + (c.height || 627) + '" loading="lazy" decoding="async"><figcaption>' + esc(c.name) + "</figcaption></figure>"; }).join("");
+      return '<figure class="cv-person" data-nr-speaker="' + esc(c.id) + '"><img src="' + esc(c.portrait) + '" alt="' + esc(pick(c.alt, lang)) + '" width="' + (c.width || 627) + '" height="' + (c.height || 627) + '" loading="lazy" decoding="async" data-initial="' + esc(String(c.name).charAt(0)) + '" data-fb="cv-initial" onerror="' + FALLBACK + '"><figcaption>' + esc(c.name) + "</figcaption></figure>"; }).join("");
     var st = audioState(ep, track, { local: !!o.local });
     var tracks = audioOn ? '<div class="cv-tracks" role="group" aria-label="' + ui("track", lang) + '">' + ["en", "es"].map(function (l) {
       return '<button type="button" class="btn cv-trackbtn" data-cv-track="' + l + '" aria-pressed="' + (l === track) + '" lang="' + l + '">' + (l === "en" ? "English" : "Español") + "</button>"; }).join("") + "</div>" : "";
@@ -173,22 +236,22 @@
     var teacher = "";
     if (o.teacher && closing) {
       var heads2 = {}; arr(o.lessonCards).forEach(function (c, i) { heads2[c.id] = (i + 1) + ". " + pick(c.heading, lang); });
-      teacher = '<div class="cv-teacher sl2-noprint"><p>' + ui("tClosing", lang) + " " + ui(ep.pilot ? "tPilot" : "tNotPilot", lang) + "</p>" + (st.state === "none" ? "<p>" + ui("tAudio", lang) + "</p>" : "") +
+      teacher = notesBox("<p>" + ui("tClosing", lang) + " " + ui(ep.pilot ? "tPilot" : "tNotPilot", lang) + "</p>" + statusHtml(ep, lang, { local: !!o.local }) +
         "<p><b>" + ui("tCont", lang) + "</b> " + esc(ep.continuity) + "</p>" +
         "<p><b>" + ui("tCards", lang) + "</b> " + arr(ep.cards).map(function (c) { return '<a href="#/concept/' + esc(ep.lesson) + "/card/" + esc(c) + '">' + esc(heads2[c] || ui("card", lang) + " " + c) + "</a>"; }).join(" · ") + "</p>" +
         "<p><b>" + ui("tObjs", lang) + "</b> " + arr(ep.objectiveRefs).map(esc).join(", ") + "</p>" +
         (ep.transfer ? "<p><b>" + ui("tTransfer", lang) + "</b> " + esc(pick(ep.transfer, lang)) + "</p>" : "") +
         (ep.take ? "<p>" + ui("tTake", lang) + "</p>" : "") +
-        '<p class="cv-small"><code>' + esc(ep.id) + "</code> · " + esc(ep.plannedDay || "") + " · " + esc(ep.opening) + "</p></div>";
+        '<p class="cv-small"><code>' + esc(ep.id) + "</code> · " + esc(ep.plannedDay || "") + " · " + esc(ep.opening) + "</p>", lang);
     } else if (o.teacher) {
       var heads = {}; arr(o.lessonCards).forEach(function (c, i) { heads[c.id] = (i + 1) + ". " + pick(c.heading, lang); });
-      teacher = '<div class="cv-teacher sl2-noprint"><p>' + ui("tDraft", lang) + "</p>" + (st.state === "none" ? "<p>" + ui("tAudio", lang) + "</p>" : "") +
+      teacher = notesBox(statusHtml(ep, lang, { local: !!o.local }) +
         "<p><b>" + ui("tCont", lang) + "</b> " + esc(ep.continuity) + "</p>" +
         "<p><b>" + ui("tCards", lang) + "</b> " + arr(ep.cards).map(function (c) { return '<a href="#/concept/' + esc(ep.lesson) + "/card/" + esc(c) + '">' + esc(heads[c] || ui("card", lang) + " " + c) + "</a>"; }).join(" · ") + "</p>" +
         (ep.objectives && ep.objectives.lang ? "<p><b>" + ui("tLang", lang) + "</b> " + esc(pick(ep.objectives.lang, lang)) + "</p>" : "") +
         (ep.objectives && ep.objectives.college ? "<p><b>" + ui("tCol", lang) + "</b> " + esc(pick(ep.objectives.college, lang)) + "</p>" : "") +
-        (refl && ep.reflection.author === "claude" ? "<p>" + ui("tRefl", lang) + "</p>" : "") +
-        (more.length ? "<p><b>" + ui("tMore", lang) + "</b></p><ul>" + more.map(function (q) { return "<li>" + esc(pick(q, lang)) + "</li>"; }).join("") + "</ul>" : "") + '<p class="cv-small"><code>' + esc(ep.id) + "</code> · " + esc(entry.key || "") + "</p></div>";
+        (refl && ep.reflection.status !== "approved" ? "<p>" + ui("tRefl", lang) + "</p>" : "") +
+        (more.length ? "<p><b>" + ui("tMore", lang) + "</b></p><ul>" + more.map(function (q) { return "<li>" + esc(pick(q, lang)) + "</li>"; }).join("") + "</ul>" : "") + '<p class="cv-small"><code>' + esc(ep.id) + "</code> · " + esc(entry.key || "") + "</p>", lang);
     }
     return '<section class="cv-card sl2-card" aria-labelledby="' + hid + '" data-cv="' + esc(ep.id) + '" data-nr-cue-scope data-nr-follow="' + (audioOn ? follow : "none") + '" data-nr-autoscroll="' + (audioOn && autoscroll ? "on" : "off") + '">' +
       '<p class="cv-kicker">' + ui(closing ? "closing" : "series", lang) + " · " + (found ? ui("foundational", lang) : ui("episode", lang) + " " + num) + ' · <span class="cv-opt">' + ui("optional", lang) + "</span></p>" +
@@ -198,10 +261,38 @@
       (ep.objectives && ep.objectives.learn ? '<p class="cv-goal"><b>' + ui("goal", lang) + "</b> " + esc(pick(ep.objectives.learn, lang)) + "</p>" : "") + "</div></div>" +
       player +
       wordsToKnow(ep, lang, o.support) +
-      '<details class="cv-read"><summary>' + ui("read", lang) + ' <span class="cv-small">(' + ui("about", lang) + ")</span></summary>" + turnsHtml(ep, first, audioOn, worded) +
-      '<details class="cv-other"' + (sideBySide ? " open" : "") + "><summary>" + ui(first === "es" ? "toEn" : "toEs", lang) + "</summary>" + turnsHtml(ep, second, false) + "</details>" + refl + "</details>" +
+      '<details class="cv-read"><summary>' + ui("read", lang) + ' <span class="cv-small">(' + ui("about", lang) + ")</span></summary>" + turnsHtml(ep, first, audioOn, worded, R) +
+      '<details class="cv-other"' + (sideBySide ? " open" : "") + "><summary>" + ui(first === "es" ? "toEn" : "toEs", lang) + "</summary>" + turnsHtml(ep, second, false, false, R) + "</details>" + refl + "</details>" +
+      checksHtml(ep, o.checks, lang, o.checkState) +
       (closing ? takeHtml(ep, lang, o.support) : "") +
       '<p class="cv-small cv-note">' + ui(closing ? "closeNote" : "note", lang) + "</p>" + teacher + "</section>";
+  }
+  /** TA1 follow-up: the optional checks for understanding (pure). set = { rev, questions }, st = page-memory answers
+      { qid: { chosen, right } }. Shown only when the set was written for this transcript revision. Each question keeps its
+      own feedback; a wrong answer can be retried at once; the explanation appears with a correct answer. */
+  function checksHtml(ep, set, lang, st) {
+    if (!set || !arr(set.questions).length || !set.rev || !ep.rev || set.rev.en !== ep.rev.en || set.rev.es !== ep.rev.es) return "";
+    st = st || {}; var qs = arr(set.questions), done = qs.filter(function (q) { return st[q.id] && st[q.id].right; }).length, all = done === qs.length;
+    var T = UI.ckTypes[lang === "es" ? 1 : 0];
+    var body = qs.map(function (q, n) {
+      var a = st[q.id] || {}, id = "ck-" + esc(q.id.replace(/[^a-z0-9-]/gi, "-")), opt = arr(q.options).filter(function (o) { return o.id === a.chosen; })[0];
+      return '<fieldset class="ck-q" data-ck-q="' + esc(q.id) + '"><legend><span class="ck-num">' + (n + 1) + ". " + esc(T[q.type] || "") + '</span> <span class="ck-prompt">' + esc(pick(q.prompt, lang)) + "</span></legend>" +
+        '<div class="ck-opts">' + arr(q.options).map(function (o, k) {
+          return '<label class="ck-opt' + (a.chosen === o.id ? (a.right ? " is-right" : " is-wrong") : "") + '"><input type="radio" name="' + id + '" value="' + esc(o.id) + '"' + (a.chosen === o.id ? " checked" : "") + (a.right ? " disabled" : "") + '> <span class="lr-letter" aria-hidden="true">' + String.fromCharCode(65 + k) + "</span> <span>" + esc(pick(o.text, lang)) + "</span></label>"; }).join("") + "</div>" +
+        (a.right ? "" : '<p><button type="button" class="btn sm" data-ck-check="' + esc(q.id) + '">' + ui("ckCheck", lang) + "</button></p>") +
+        '<div class="ck-fb" role="status" aria-live="polite">' + (a.pick ? '<p class="ck-no">' + ui("ckPick", lang) + "</p>" : opt ? '<p class="' + (a.right ? "ck-ok" : "ck-no") + '"><b>' + ui(a.right ? "ckRight" : "ckWrong", lang) + "</b> " + esc(pick(opt.feedback, lang)) + "</p>" +
+          (a.right ? '<p class="cv-small">' + esc(pick(q.explain, lang)) + "</p>" : '<p class="cv-small">' + ui("ckRetry", lang) + ' <button type="button" class="linkish" data-ck-reread>' + ui("ckReread", lang) + "</button></p>") : "") + "</div></fieldset>";
+    }).join("");
+    return '<details class="cv-checks"' + (Object.keys(st).length ? " open" : "") + "><summary>" + ui("ckH", lang) + ' <span class="cv-small ck-count">' + (all ? '<span class="ck-done">✓ ' + ui("ckDone", lang) + "</span>" : ui("ckOf", lang).replace("{a}", done).replace("{n}", qs.length)) + "</span></summary>" +
+      '<p class="cv-small">' + ui("ckIntro", lang) + ' <button type="button" class="linkish" data-ck-reread>' + ui("ckReread", lang) + "</button></p>" + body +
+      (all ? '<p class="ck-done-note" role="status"><span class="ck-done">✓ ' + ui("ckDone", lang) + "</span> " + ui("ckDoneNote", lang) + "</p>" : "") + "</details>";
+  }
+  /** Pure answer step (used by the click handler and the tests): returns the new state for one question. */
+  function checkAnswer(set, qid, chosen) {
+    var q = set ? arr(set.questions).filter(function (x) { return x.id === qid; })[0] : null; if (!q) return null;
+    if (!chosen) return { pick: true };
+    var o = arr(q.options).filter(function (x) { return x.id === chosen; })[0]; if (!o) return null;
+    return { chosen: chosen, right: !!o.correct };
   }
   /** Take It With You (transfer of learning, Nov 28): folded inside a closing conversation, never a step. Each made-up
       situation is a choice with immediate feedback (data-tw-opt); nothing is stored, scored or sent. The optional challenge
@@ -248,12 +339,19 @@
         '</tbody></table></div><p class="cv-small">' + (lang === "es" ? "Aparecen al final de la lección, antes del Desafío SkillScore, con «Llévalo contigo»." : "They appear at the end of the lesson, before the SkillScore Challenge, with Take It With You.") + "</p></section>" : "") +
       '<section class="sl2-card"><div class="sl2-tablewrap"><table class="sl2-table"><thead><tr><th scope="col">#</th><th scope="col">' + (lang === "es" ? "Módulo" : "Module") + '</th><th scope="col">' + (lang === "es" ? "Lección" : "Lesson") + '</th><th scope="col">' + (lang === "es" ? "Primera clase" : "First class") + '</th><th scope="col">' + (lang === "es" ? "Estado" : "Status") + '</th><th scope="col">' + (lang === "es" ? "Conversación" : "Conversation") + '</th><th scope="col">' + (lang === "es" ? "Personajes" : "Cast") + '</th><th scope="col">' + (lang === "es" ? "En el sitio" : "On site") + "</th></tr></thead><tbody>" + rows + "</tbody></table></div></section></div>";
   }
-  var core = { UI: UI, takeHtml: takeHtml, takeFeedback: takeFeedback, tokens: tokens, wordsHtml: wordsHtml, sayHtml: sayHtml, vocabMatcher: vocabMatcher, wordsToKnow: wordsToKnow, wordsFor: wordsFor, lineHtml: lineHtml, audioState: audioState, card: card, registryHtml: registryHtml, turnsHtml: turnsHtml };
+  var core = { termHelp: termHelp, UI: UI, checksHtml: checksHtml, checkAnswer: checkAnswer, takeHtml: takeHtml, takeFeedback: takeFeedback, tokens: tokens, wordsHtml: wordsHtml, sayHtml: sayHtml, vocabMatcher: vocabMatcher, wordsToKnow: wordsToKnow, wordsFor: wordsFor, lineHtml: lineHtml, audioState: audioState, card: card, registryHtml: registryHtml, turnsHtml: turnsHtml };
   var api = root.SLConv = { core: core };
+  root.SLTermHelp = termHelp;   // TA1-28: the shared vocabulary language-support rule (see termHelp)
   if (typeof document === "undefined") return;
 
   // ---- Browser part ----
   var REG = null, REGP = null, EPS = {}, TRACK = {}, FOLLOW = null, AUTOSCROLL = true;   // read-along choices: page memory   // TRACK: the chosen audio language per episode (page memory only)
+  var CKS = null, CKP = null, CKST = {};   // TA1 follow-up: conversation checks (CKST = answers, page memory only)
+  /** TA1 follow-up: the checks file (shown to students only when approved; teacher view and a local copy see the draft). */
+  function checksFor(id, ctx) {
+    var go = function () { return CKS && (CKS.status === "approved" || ctx.teacher || ctx.local) ? (CKS.sets || {})[id] || null : null; };
+    return CKS ? Promise.resolve(go()) : (CKP || (CKP = getJ("data/learn/convo-checks/u1.json").then(function (d) { CKS = d && d.schema === 1 ? d : { sets: {} }; return CKS; }))).then(go);
+  }   // read-along choices: page memory   // TRACK: the chosen audio language per episode (page memory only)
   var getJ = function (u) { return root.fetch(u, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
   function registry() { return REG ? Promise.resolve(REG) : REGP || (REGP = getJ("data/learn/conversations/registry.json").then(function (R) { REG = R && R.schema === 1 ? R : null; REGP = null; return REG; })); }
   function episode(id) { return EPS[id] ? Promise.resolve(EPS[id]) : getJ("data/learn/conversations/" + id + ".json").then(function (E) { if (E && E.id === id && arr(E.turns).length) EPS[id] = E; return EPS[id] || null; }); }
@@ -271,7 +369,7 @@
       registry().then(function (R) {
         var r = R && arr(R.recaps).filter(function (x) { return x.lesson === id && (x.pilot || ctx.instructor); })[0];
         if (!r) return null;
-        return episode(r.id).then(function (E) { if (!E || !s.isConnected) return; s._cv = { E: E, R: R, ctx: ctx }; render(s); });
+        return episode(r.id).then(function (E) { if (!E) return; return checksFor(E.id, ctx).then(function (C) { if (!s.isConnected) return; s._cv = { E: E, R: R, ctx: ctx, checks: C }; render(s); }); });
       });
     });
     var slots = el && el.querySelectorAll ? el.querySelectorAll("[data-cv-slot]") : [];
@@ -281,8 +379,8 @@
         var l = R && arr(R.lessons).filter(function (x) { return x.lesson === id && x.site && x.episode; })[0];
         if (!l) return null;
         return episode(l.episode).then(function (E) {
-          if (!E || !s.isConnected) return;
-          s._cv = { E: E, R: R, ctx: ctx }; render(s);
+          if (!E) return;
+          return checksFor(E.id, ctx).then(function (C) { if (!s.isConnected) return; s._cv = { E: E, R: R, ctx: ctx, checks: C }; render(s); });
         });
       });
     });
@@ -291,7 +389,7 @@
     var d = s._cv; if (!d) return;
     // Keep what the student opened (the transcript, the other language) when the card redraws for a new track.
     var keep = {}; Array.prototype.forEach.call(s.querySelectorAll("details[class^='cv-']"), function (x) { keep[x.className] = x.open; });
-    s.innerHTML = card(d.E, d.R, { lang: d.ctx.lang, track: TRACK[d.E.id], follow: FOLLOW, autoscroll: AUTOSCROLL, teacher: d.ctx.teacher, support: d.ctx.support, local: d.ctx.local, lessonCards: d.ctx.cards,
+    s.innerHTML = card(d.E, d.R, { checks: d.checks, checkState: CKST[d.E.id] || (CKST[d.E.id] = {}), lang: d.ctx.lang, track: TRACK[d.E.id], follow: FOLLOW, autoscroll: AUTOSCROLL, teacher: d.ctx.teacher, support: d.ctx.support, local: d.ctx.local, lessonCards: d.ctx.cards,
       player: root.SLNarration && root.SLNarration.html ? function (st, op) { return root.SLNarration.html(st, op); } : null });
     Array.prototype.forEach.call(s.querySelectorAll("details[class^='cv-']"), function (x) { if (x.className in keep) x.open = keep[x.className]; });
     if (root.SLNarration && root.SLNarration.sync) root.SLNarration.sync();   // a different track stops the old one
@@ -311,6 +409,19 @@
     Array.prototype.forEach.call(f.querySelectorAll("[data-tw-opt]"), function (x) { x.setAttribute("aria-pressed", String(x === b)); x.classList.remove("is-best", "is-not"); });
     b.classList.add(r.correct ? "is-best" : "is-not");
     var fb = f.querySelector(".tw-fb"); if (fb) { fb.textContent = r.text; fb.className = "tw-fb " + (r.correct ? "is-best" : "is-not"); }
+    // TA1-22: announce the choice (this file stays storage-free; js/tiwy.js counts completed activities, ids and dates only).
+    try { document.dispatchEvent(new CustomEvent("sl:tiwy", { detail: { activity: s._cv.E.id, scenario: f.getAttribute("data-tw"), correct: r.correct, lang: s._cv.ctx.lang, el: f,
+      scenarios: arr(s._cv.E.take && s._cv.E.take.scenarios).map(function (x) { return x.id; }) } })); } catch (err) {}
+  });
+  // TA1 follow-up: check an answer (page memory only); "Reread the conversation" opens the transcript and moves focus to it.
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-ck-check],[data-ck-reread]") : null; if (!b) return;
+    var s = b.closest("[data-cv-slot],[data-cv-recap]"); if (!s || !s._cv) return;
+    if (b.hasAttribute("data-ck-reread")) { var rd = s.querySelector("details.cv-read"); if (rd) { rd.open = true; var sm = rd.querySelector("summary"); if (sm) sm.focus(); } return; }
+    var qid = b.getAttribute("data-ck-check"), f = b.closest("[data-ck-q]"), r = f && f.querySelector("input:checked");
+    var res = checkAnswer(s._cv.checks, qid, r ? r.value : null); if (!res) return;
+    CKST[s._cv.E.id][qid] = res; render(s);
+    var nf = s.querySelector('[data-ck-q="' + qid + '"] .ck-fb'); if (nf) { nf.setAttribute("tabindex", "-1"); nf.focus(); }
   });
   // Vocabulary in the transcript: the button opens or closes its definition right after it (Escape closes it again).
   document.addEventListener("click", function (e) {

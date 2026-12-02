@@ -2,10 +2,10 @@
  "schema": 1,
  "id": "u1-speaking-way",
  "version": "0.2.0",
- "status": "approved",
+ "status": "draft",
  "review": {
-  "en": "approved",
-  "es": "approved"
+  "en": "draft",
+  "es": "draft"
  },
  "updated": "2026-11-29",
  "changes": [
@@ -158,18 +158,6 @@
     },
     "options": [
      {
-      "id": "a",
-      "text": {
-       "en": "L · Life: change your tone on the important part",
-       "es": "L · Life: cambiar el tono en la parte importante"
-      },
-      "correct": true,
-      "feedback": {
-       "en": "Yes. Changing tone and emphasis tells listeners which idea matters.",
-       "es": "Sí. Cambiar el tono y el énfasis le dice al público qué idea importa."
-      }
-     },
-     {
       "id": "b",
       "text": {
        "en": "P · Poise: stand perfectly still the whole time",
@@ -191,6 +179,18 @@
       "feedback": {
        "en": "Gestures on every sentence make everything look equally important.",
        "es": "Gestos en cada oración hacen que todo parezca igual de importante."
+      }
+     },
+     {
+      "id": "a",
+      "text": {
+       "en": "L · Life: change your tone on the important part",
+       "es": "L · Life: cambiar el tono en la parte importante"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Yes. Changing tone and emphasis tells listeners which idea matters.",
+       "es": "Sí. Cambiar el tono y el énfasis le dice al público qué idea importa."
       }
      }
     ],
@@ -288,5 +288,24 @@
   "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
   "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
   "date": "2026-11-30"
+ },
+ "revisedAfterApproval": {
+  "previous": {
+   "status": "approved",
+   "review": {
+    "en": "approved",
+    "es": "approved"
+   },
+   "version": "0.2.0",
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  "date": "2026-12-01",
+  "by": "Mr. Bennett, TA4 final acceptance decisions §2 (Dec 1, 2026, 23:46 CT): local draft implementation of P1–P7 (applied by Claude)",
+  "proposal": "P4",
+  "status": "awaiting Mr. Bennett's re-approval; returned to draft so the revised item cannot publish before he approves it"
  }
 }

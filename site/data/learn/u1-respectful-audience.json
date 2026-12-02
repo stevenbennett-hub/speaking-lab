@@ -2,10 +2,10 @@
  "schema": 1,
  "id": "u1-respectful-audience",
  "version": "0.1.4",
- "status": "approved",
+ "status": "draft",
  "review": {
-  "en": "approved",
-  "es": "approved"
+  "en": "draft",
+  "es": "draft"
  },
  "updated": "2026-11-28",
  "changes": [
@@ -157,10 +157,12 @@
    ],
    "body": {
     "en": [
-     "Speaking in front of others takes effort. **Respect is something we practice**, whether we are speaking or listening. Your choices as an audience member can help classmates focus and feel comfortable sharing their ideas."
+     "Speaking in front of others takes effort. **Respect is something we practice**, whether we are speaking or listening. Your choices as an audience member can help classmates focus and feel comfortable sharing their ideas.",
+     "At Wyandotte, Dr. G often reminds us of our motto: **\"We are here to Learn.\"** Respect in this room is how we make that true for every speaker and every listener."
     ],
     "es": [
-     "Hablar frente a otras personas requiere esfuerzo. **El respeto se practica**, tanto al hablar como al escuchar. Tus decisiones como parte del público pueden ayudar a tus compañeros de clase a concentrarse y sentirse cómodos al compartir sus ideas."
+     "Hablar frente a otras personas requiere esfuerzo. **El respeto se practica**, tanto al hablar como al escuchar. Tus decisiones como parte del público pueden ayudar a tus compañeros de clase a concentrarse y sentirse cómodos al compartir sus ideas.",
+     "En Wyandotte, el Dr. G nos recuerda a menudo nuestro lema: **«Estamos aquí para aprender»** («We are here to Learn»). El respeto en este salón es la forma de hacerlo realidad para cada persona que habla y cada persona que escucha."
     ]
    },
    "image": {
@@ -209,8 +211,8 @@
    "id": "c03",
    "type": "concept",
    "heading": {
-    "en": "Get ready to listen",
-    "es": "Prepárate para escuchar"
+    "en": "Audience and Speaker Expectations",
+    "es": "Expectativas para el público y para quien habla"
    },
    "sourceIds": [
     "s1"
@@ -238,10 +240,12 @@
    ],
    "body": {
     "en": [
-     "Stay seated during a speech unless you have an approved accommodation or an urgent need. Save unrelated questions until the speaker finishes. Avoid side conversations, mocking expressions and deliberate distractions. **Support the person even if you disagree with the message.**"
+     "Stay seated during a speech unless you have an approved accommodation or an urgent need. Save unrelated questions until the speaker finishes. Avoid side conversations, mocking expressions and deliberate distractions. **Support the person even if you disagree with the message.**",
+     "**Feeling ill or need to leave?** Tell the teacher, get a nurse pass and sign out by the classroom door before you leave. Other authorized departures need the appropriate pass and the same sign-out. Routine passes are not given during the first or last 15 minutes of class, or after 2 p.m. during the final block. **In an urgent medical situation, such as vomiting, significant bleeding or other serious symptoms, get help right away; the routine steps can wait.** Necessary medical assistance, emergencies and individual accommodations always come first."
     ],
     "es": [
-     "Permanece en tu asiento durante un discurso, salvo que tengas una adaptación autorizada o una necesidad urgente. Espera a que termine la presentación para hacer preguntas sobre otros temas. Evita conversaciones paralelas, gestos de burla y distracciones intencionales. **Apoya a la persona aunque no estés de acuerdo con su mensaje.**"
+     "Permanece en tu asiento durante un discurso, salvo que tengas una adaptación autorizada o una necesidad urgente. Espera a que termine la presentación para hacer preguntas sobre otros temas. Evita conversaciones paralelas, gestos de burla y distracciones intencionales. **Apoya a la persona aunque no estés de acuerdo con su mensaje.**",
+     "**¿Te sientes mal o necesitas salir?** Avísale al profesor, pide un pase para la enfermería y firma la hoja de salida junto a la puerta del salón antes de salir. Para otras salidas autorizadas, usa el pase correspondiente y firma la salida de la misma manera. No se dan pases de rutina durante los primeros ni los últimos 15 minutos de clase, ni después de las 2 p. m. durante el último bloque. **En una situación médica urgente, como vómito, sangrado considerable u otros síntomas graves, busca ayuda de inmediato; los pasos de rutina pueden esperar.** La atención médica necesaria, las emergencias y las adaptaciones individuales siempre tienen prioridad."
     ]
    }
   },
@@ -418,12 +422,14 @@
     "en": [
      "During speeches, close laptops and put away earbuds unless an approved accommodation requires them.",
      "Protect the speaker’s time and space.",
-     "Respect every speaker; urgent needs and approved accommodations are honored."
+     "Respect every speaker; urgent needs and approved accommodations are honored.",
+     "To leave class: tell the teacher, get a pass and sign out; emergencies come first."
     ],
     "es": [
      "Durante las presentaciones, cierra la computadora y guarda los audífonos salvo cuando una adaptación autorizada requiera su uso.",
      "Cuida el tiempo y el espacio de quien habla.",
-     "Respeta a todas las personas que presentan; se atienden las necesidades urgentes y las adaptaciones autorizadas."
+     "Respeta a todas las personas que presentan; se atienden las necesidades urgentes y las adaptaciones autorizadas.",
+     "Para salir de clase: avísale al profesor, pide un pase y firma la salida; las emergencias van primero."
     ]
    }
   }
@@ -437,9 +443,21 @@
    }
   }
  ],
- "reviewBasis": {
-  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
-  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
-  "date": "2026-11-30"
+ "revisedAfterApproval": {
+  "previous": {
+   "status": "approved",
+   "review": {
+    "en": "approved",
+    "es": "approved"
+   },
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  "date": "2026-11-30",
+  "by": "Teacher Acceptance Round 1 (Mr. Bennett's walkthrough, Nov 30): instructor-directed corrections TA1-01/TA1-02, applied by Claude",
+  "status": "awaiting Mr. Bennett's review; returned to draft so the corrected text cannot publish before he approves it"
  }
 }

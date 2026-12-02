@@ -1,0 +1,542 @@
+{
+ "schema": 1,
+ "id": "x-professional-email",
+ "version": "0.1.0",
+ "status": "draft",
+ "review": {
+  "en": "draft",
+  "es": "draft"
+ },
+ "updated": "2026-12-01",
+ "changes": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-01",
+   "by": "ChatGPT",
+   "note": "TA1-33 email supplement (mini-lesson, four questions, three scenarios, checklist)."
+  },
+  {
+   "version": "0.1.0",
+   "date": "2026-12-01",
+   "by": "Claude",
+   "note": "Mapped into the Guided Learning schema as an Extended Learning lesson (revisit any time); explanations taken from each correct choice's feedback; essential question, language objective and takeaways assembled from the package text for review."
+  }
+ ],
+ "authors": [
+  {
+   "role": "curriculum",
+   "name": "ChatGPT"
+  },
+  {
+   "role": "translation",
+   "name": "ChatGPT"
+  }
+ ],
+ "title": {
+  "en": "Communicating Professionally: Emailing Your Teacher",
+  "es": "Comunicación profesional: Cómo escribirle un correo a tu profesor"
+ },
+ "summary": {
+  "en": "Write a clear, respectful email with a concise subject, an organized message and a specific request.",
+  "es": "Escribe un correo claro y respetuoso, con un asunto breve, un mensaje organizado y una petición específica."
+ },
+ "essentialQuestion": {
+  "en": "How can a clear email help someone help you?",
+  "es": "¿Cómo puede un correo claro ayudar a que alguien te ayude?"
+ },
+ "minutes": {
+  "hs": 15,
+  "col": 15
+ },
+ "path": "all",
+ "alignment": {
+  "area": "professional-communication",
+  "module": "extended-learning",
+  "topic": "professional-email",
+  "textbook": [],
+  "related": [
+   "u1-classroom-orientation",
+   "x-interview-skills"
+  ],
+  "standards": []
+ },
+ "objectives": {
+  "learn": {
+   "en": "I can compose a clear, respectful email with a concise subject, organized message and specific request.",
+   "es": "Puedo redactar un correo respetuoso y claro, con un asunto breve, un mensaje organizado y una petición específica."
+  },
+  "lang": {
+   "en": "I can use a greeting, a polite request and a closing in a short message.",
+   "es": "Puedo usar un saludo, una petición cortés y una despedida en un mensaje breve."
+  }
+ },
+ "sources": [
+  {
+   "id": "s1",
+   "type": "original",
+   "title": "Original bilingual professional email mini-lesson for The Speaking Lab (TA1-33 supplement)",
+   "author": "ChatGPT",
+   "license": "original",
+   "use": "written",
+   "notes": "Fictional student model; no real personal information. The teacher's address is to be confirmed before release."
+  }
+ ],
+ "vocabulary": [],
+ "cards": [
+  {
+   "id": "c01",
+   "type": "intro",
+   "heading": {
+    "en": "Before you write",
+    "es": "Antes de escribir"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "Use your school email account. For routine questions about missed work, first check Today's Lesson in Speaking Lab and Canvas. If you still need help, email your teacher.",
+     "You can always ask for help. Never wait to send an email about an urgent safety or medical concern: use the school's procedure for immediate help."
+    ],
+    "es": [
+     "Usa tu cuenta de correo escolar. Para preguntas habituales sobre tareas pendientes, revisa primero la lección del día en Speaking Lab y Canvas. Si todavía necesitas ayuda, escríbele a tu profesor.",
+     "Siempre puedes pedir ayuda. No esperes a enviar un correo para comunicar una situación urgente de seguridad o salud: sigue el procedimiento escolar para pedir ayuda inmediata."
+    ]
+   }
+  },
+  {
+   "id": "c02",
+   "type": "concept",
+   "heading": {
+    "en": "The subject is a title, not a paragraph",
+    "es": "El asunto es un título, no un párrafo"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "A short, specific subject helps the teacher recognize your class and question. Put the details in the message body.",
+     "Avoid all caps, vague subjects like “help,” and long run-on sentences. Include the class period and topic when useful."
+    ],
+    "es": [
+     "Un asunto breve y específico ayuda al profesor a identificar tu clase y tu pregunta. Escribe los detalles en el cuerpo del mensaje.",
+     "Evita escribir todo en mayúsculas, usar asuntos vagos como «ayuda» o escribir oraciones largas sin puntuación. Incluye el periodo de clase y el tema cuando sea útil."
+    ]
+   }
+  },
+  {
+   "id": "c03",
+   "type": "example",
+   "heading": {
+    "en": "Compare two subject lines",
+    "es": "Compara dos asuntos"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "examples": [
+    {
+     "kind": "nonExample",
+     "label": {
+      "en": "Unclear",
+      "es": "Poco claro"
+     },
+     "text": {
+      "en": "hey i wasnt here yesterday and i dont know what we did and i need to know if i have to give my speech tomorrow or if i can do it next week",
+      "es": "hey i wasnt here yesterday and i dont know what we did and i need to know if i have to give my speech tomorrow or if i can do it next week"
+     },
+     "why": {
+      "en": "The whole message is in the subject, with no capital letters or punctuation.",
+      "es": "Todo el mensaje está en el asunto, sin mayúsculas ni puntuación."
+     }
+    },
+    {
+     "kind": "example",
+     "label": {
+      "en": "Better",
+      "es": "Mejor"
+     },
+     "text": {
+      "en": "Speech P1 — Presentation Date",
+      "es": "Oratoria, periodo 1 — Fecha de presentación"
+     },
+     "why": {
+      "en": "It names the class, the period and the topic; the details go in the message.",
+      "es": "Nombra la clase, el periodo y el tema; los detalles van en el mensaje."
+     }
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "type": "concept",
+   "heading": {
+    "en": "Build a professional email",
+    "es": "Redacta un correo profesional"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "A clear email has seven parts, in this order."
+    ],
+    "es": [
+     "Un correo claro tiene siete partes, en este orden."
+    ]
+   },
+   "list": {
+    "en": [
+     "**Recipient:** double-check the school email address.",
+     "**Subject:** short and specific.",
+     "**Greeting:** “Hello Mr. Bennett,”",
+     "**Identify yourself:** your name and class period.",
+     "**Explain:** give the relevant details and what you have already tried; use short paragraphs.",
+     "**Request:** ask a specific, polite question.",
+     "**Closing:** thank the teacher and sign your name."
+    ],
+    "es": [
+     "**Destinatario:** comprueba la dirección de correo escolar.",
+     "**Asunto:** breve y específico.",
+     "**Saludo:** «Hola, profesor Bennett:»",
+     "**Identifícate:** tu nombre y periodo de clase.",
+     "**Explica:** los detalles necesarios y lo que ya intentaste; usa párrafos breves.",
+     "**Petición:** haz una pregunta concreta y respetuosa.",
+     "**Despedida:** da las gracias y firma con tu nombre."
+    ]
+   }
+  },
+  {
+   "id": "c05",
+   "type": "concept",
+   "heading": {
+    "en": "A model email",
+    "es": "Un correo de ejemplo"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "orient": "model",
+   "body": {
+    "en": [
+     "Read the model. Notice each of the seven parts. Jordan is a fictional student; this message is never sent."
+    ],
+    "es": [
+     "Lee el ejemplo. Observa cada una de las siete partes. Jordan es un estudiante ficticio; este mensaje nunca se envía."
+    ]
+   }
+  },
+  {
+   "id": "c06",
+   "type": "check",
+   "heading": {
+    "en": "Check your understanding",
+    "es": "Comprueba tu comprensión"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "check": {
+    "id": "eq1",
+    "kind": "single",
+    "prompt": {
+     "en": "Which subject best identifies your question about a missed journal?",
+     "es": "¿Qué asunto identifica mejor tu duda sobre una entrada del diario pendiente?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Speech P1 — Missed Journal",
+       "es": "Oratoria, periodo 1 — Diario pendiente"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Yes. It identifies the class and topic.",
+       "es": "Sí. Identifica la clase y el tema."
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Question About Speech Class",
+       "es": "Una pregunta sobre la clase de Oratoria"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Concise, but it doesn't name the period or the specific topic.",
+       "es": "Es breve, pero no indica el periodo ni el tema concreto."
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Missed Journal Help",
+       "es": "Ayuda con el diario pendiente"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Concise, but it doesn't identify your class and period.",
+       "es": "Es breve, pero no identifica tu clase ni tu periodo."
+      }
+     }
+    ],
+    "explanation": {
+     "en": "Yes. It identifies the class and topic.",
+     "es": "Sí. Identifica la clase y el tema."
+    }
+   }
+  },
+  {
+   "id": "c07",
+   "type": "check",
+   "heading": {
+    "en": "Check your understanding",
+    "es": "Comprueba tu comprensión"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "check": {
+    "id": "eq2",
+    "kind": "single",
+    "prompt": {
+     "en": "You missed class and need routine assignment information. What should you do first?",
+     "es": "Faltaste a clase y necesitas información habitual sobre las tareas. ¿Qué haces primero?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Send several messages asking for every assignment from the day.",
+       "es": "Envía varios mensajes pidiendo todas las tareas que se hicieron durante el día."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Repeated messages do not help you locate the posted work.",
+       "es": "Los mensajes repetidos no te ayudan a encontrar las tareas publicadas."
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Check Speaking Lab and Canvas for the assignment.",
+       "es": "Revisa Speaking Lab y Canvas para encontrar la tarea."
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Yes. Check the available information, then ask a specific question.",
+       "es": "Sí. Revisa la información disponible y luego haz una pregunta concreta."
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Wait for someone else to explain the assignment.",
+       "es": "Espera a que otra persona te explique la tarea."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Take initiative instead of waiting.",
+       "es": "Toma la iniciativa en lugar de esperar."
+      }
+     }
+    ],
+    "explanation": {
+     "en": "Yes. Check the available information, then ask a specific question.",
+     "es": "Sí. Revisa la información disponible y luego haz una pregunta concreta."
+    }
+   }
+  },
+  {
+   "id": "c08",
+   "type": "check",
+   "heading": {
+    "en": "Check your understanding",
+    "es": "Comprueba tu comprensión"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "check": {
+    "id": "eq3",
+    "kind": "single",
+    "prompt": {
+     "en": "Which request is most specific and respectful?",
+     "es": "¿Qué petición es más concreta y respetuosa?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Could you tell me everything I missed yesterday?",
+       "es": "¿Podría decirme todo lo que me perdí ayer en clase?"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Polite, but too broad. Name the particular information you need.",
+       "es": "Es cortés, pero demasiado general. Indica la información concreta que necesitas."
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Why didn’t you tell me about it?",
+       "es": "¿Por qué no me avisó sobre el esquema?"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Focus on the question rather than assigning blame.",
+       "es": "Concéntrate en la pregunta en lugar de culpar."
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Could you clarify the outline due date?",
+       "es": "¿Podría aclararme la fecha de entrega del esquema?"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Yes. The teacher knows exactly what to clarify.",
+       "es": "Sí. El profesor sabe exactamente qué debe aclarar."
+      }
+     }
+    ],
+    "explanation": {
+     "en": "Yes. The teacher knows exactly what to clarify.",
+     "es": "Sí. El profesor sabe exactamente qué debe aclarar."
+    }
+   }
+  },
+  {
+   "id": "c09",
+   "type": "check",
+   "heading": {
+    "en": "Check your understanding",
+    "es": "Comprueba tu comprensión"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "check": {
+    "id": "eq4",
+    "kind": "single",
+    "prompt": {
+     "en": "Your teacher asked you to attach an outline. What should you check?",
+     "es": "Tu profesor te pidió que adjuntaras un esquema. ¿Qué debes comprobar?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "That the file is correct and your teacher can open it.",
+       "es": "Que el archivo sea correcto y que tu profesor pueda abrirlo."
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Yes. Verify the attachment and access before sending.",
+       "es": "Sí. Comprueba el archivo y el acceso antes de enviarlo."
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "That your email signature uses a large font and includes your class period.",
+       "es": "Que tu firma use una letra grande y que incluya también tu periodo de clase."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The signature does not establish file access.",
+       "es": "La firma no garantiza el acceso al archivo."
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "That the subject line contains the entire outline.",
+       "es": "Que el asunto del correo contenga todo el esquema."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Use the attachment for the outline, not the subject.",
+       "es": "Usa el archivo adjunto para el esquema, no el asunto."
+      }
+     }
+    ],
+    "explanation": {
+     "en": "Yes. Verify the attachment and access before sending.",
+     "es": "Sí. Comprueba el archivo y el acceso antes de enviarlo."
+    }
+   }
+  },
+  {
+   "id": "c10",
+   "type": "concept",
+   "heading": {
+    "en": "Review before sending",
+    "es": "Revisa antes de enviar"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "Check your recipient, subject, greeting, name and class period, punctuation, paragraphs, clear request and closing. Attach the requested file if necessary; check that it is the correct file and that the recipient can open it.",
+     "Do not send passwords, unnecessary private details or someone else's information. Use respectful language even if you are frustrated. Give your teacher reasonable time to respond, and follow up politely rather than sending repeated messages. Email is not an emergency channel."
+    ],
+    "es": [
+     "Revisa el destinatario, el asunto, el saludo, tu nombre y periodo, la puntuación, los párrafos, la petición y la despedida. Adjunta el archivo solicitado si hace falta; comprueba que sea el correcto y que el destinatario pueda abrirlo.",
+     "No envíes contraseñas, datos privados innecesarios ni información de otras personas. Usa un lenguaje respetuoso incluso si estás frustrado. Dale a tu profesor un tiempo razonable para responder y, si es necesario, envía un recordatorio cortés en lugar de muchos mensajes. El correo no es un medio para emergencias."
+    ]
+   }
+  },
+  {
+   "id": "c11",
+   "type": "concept",
+   "heading": {
+    "en": "Practice: write it yourself",
+    "es": "Práctica: escríbelo tú"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "minutes": 10,
+   "orient": "composer",
+   "body": {
+    "en": [
+     "Choose a fictional situation and write a practice email in the practice space. You write every word. Use fictional names. Nothing is sent or saved. You may write in your composition notebook instead. Review your message with the checklist before you compare it with the model."
+    ],
+    "es": [
+     "Elige una situación ficticia y escribe un correo de práctica en el espacio de práctica. Tú escribes cada palabra. Usa nombres ficticios. No se envía ni se guarda nada. También puedes escribir en tu cuaderno de composición. Revisa tu mensaje con la lista de comprobación antes de compararlo con el ejemplo."
+    ]
+   }
+  },
+  {
+   "id": "c12",
+   "type": "takeaways",
+   "heading": {
+    "en": "Remember these ideas",
+    "es": "Recuerda estas ideas"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "points": {
+    "en": [
+     "The subject tells what the email is about. The message explains what you need.",
+     "Greet, say who you are and your class period, explain briefly, ask a specific question and close respectfully.",
+     "Check Speaking Lab and Canvas first, and review before sending.",
+     "Email is for nonurgent questions, never for emergencies."
+    ],
+    "es": [
+     "El asunto indica de qué trata el correo. El mensaje explica lo que necesitas.",
+     "Saluda, di quién eres y tu periodo, explica brevemente, haz una pregunta concreta y despídete con respeto.",
+     "Revisa primero Speaking Lab y Canvas, y revisa tu mensaje antes de enviarlo.",
+     "El correo es para preguntas no urgentes, nunca para emergencias."
+    ]
+   }
+  }
+ ]
+}

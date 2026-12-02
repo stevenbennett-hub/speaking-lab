@@ -2,10 +2,10 @@
  "schema": 1,
  "lesson": "u1-respectful-audience",
  "version": "0.1.0",
- "status": "approved",
+ "status": "draft",
  "review": {
-  "en": "approved",
-  "es": "approved"
+  "en": "draft",
+  "es": "draft"
  },
  "authors": [
   "Claude (draft for Mr. Bennett's review; C12 Phase B sample, G1)"
@@ -638,22 +638,22 @@
    "tier": 3,
    "kind": "single",
    "prompt": {
-    "en": "During a speech, you suddenly feel ill and need to leave. What is the best choice?",
-    "es": "Durante un discurso, de repente te sientes mal y necesitas salir. ¿Cuál es la mejor opción?"
+    "en": "During a classmate's speech, you suddenly feel ill and need to leave. It is not an emergency. What is the best choice?",
+    "es": "Durante el discurso de un compañero de clase, de repente te sientes mal y necesitas salir. No es una emergencia. ¿Cuál es la mejor opción?"
    },
    "options": [
     {
      "id": "a",
      "text": {
-      "en": "Leave as quietly as you can; urgent needs are an exception.",
-      "es": "Salir con el mayor silencio posible; las urgencias son una excepción."
+      "en": "Quietly tell the teacher, get a nurse pass and sign out by the door.",
+      "es": "Avisar al profesor en voz baja, pedir pase a enfermería y firmar al salir."
      },
      "correct": true
     },
     {
      "id": "b",
      "text": {
-      "en": "Stay seated until the speech ends, no matter how sick you feel.",
+      "en": "Stay seated until the speech is completely over, no matter how sick you feel.",
       "es": "Quedarte sentado hasta que termine el discurso, sin importar cómo te sientas."
      },
      "correct": false
@@ -669,15 +669,15 @@
     {
      "id": "d",
      "text": {
-      "en": "Ask the speaker to stop until you come back.",
-      "es": "Pedirle a quien habla que se detenga hasta que regreses."
+      "en": "Slip out without telling anyone so the speech is not interrupted.",
+      "es": "Salir sin avisarle a nadie para no interrumpir a quien está hablando."
      },
      "correct": false
     }
    ],
    "explain": {
-    "en": "Staying seated is the ordinary expectation, but urgent needs are an exception. Leaving quietly protects both you and the speaker.",
-    "es": "Permanecer sentado es lo normal, pero las necesidades urgentes son una excepción. Salir en silencio te cuida a ti y a quien habla."
+    "en": "Staying seated is the ordinary expectation. When you must leave, tell the teacher, get a nurse pass and sign out by the door, so the school knows where you are. In an emergency, such as vomiting or significant bleeding, get help right away; the routine steps come second.",
+    "es": "Permanecer sentado es lo normal. Si necesitas salir, avísale al profesor, pide un pase para la enfermería y firma la salida junto a la puerta, para que la escuela sepa dónde estás. En una emergencia, como vómito o sangrado considerable, busca ayuda de inmediato; los pasos de rutina van después."
    },
    "review": "c04"
   },
@@ -929,9 +929,21 @@
    "path": "col"
   }
  ],
- "reviewBasis": {
-  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
-  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
-  "date": "2026-11-30"
+ "revisedAfterApproval": {
+  "previous": {
+   "status": "approved",
+   "review": {
+    "en": "approved",
+    "es": "approved"
+   },
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  "date": "2026-11-30",
+  "by": "Teacher Acceptance Round 1 (Mr. Bennett's walkthrough, Nov 30): instructor-directed corrections TA1-01/TA1-02, applied by Claude",
+  "status": "awaiting Mr. Bennett's review; returned to draft so the corrected text cannot publish before he approves it"
  }
 }

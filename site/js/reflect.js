@@ -30,6 +30,7 @@
   function opensOn() { var L = root.SLLearn; return D && L && L.keyFirstDate ? L.keyFirstDate(D.opensAt.key) : null; }
   function isOpen() {
     if (!D) return false; if (teacher() || OPEN[today()]) return true;
+    try { if (root.SLTester && root.SLTester.free()) return true; } catch (e) {}   // TA1-12: Master Tester Mode (preview only)
     try { if (root.SLLearn && root.SLLearn.classModeOn && root.SLLearn.classModeOn(today())) return true; } catch (e) {}
     var o = opensOn(); return !!(o && today() >= o);
   }

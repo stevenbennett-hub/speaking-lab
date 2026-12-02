@@ -1,16 +1,16 @@
 {
  "schema": 1,
  "lesson": "u1-keyword-rehearsal",
- "version": "0.1.0",
- "status": "approved",
+ "version": "0.2.0",
+ "status": "draft",
  "review": {
-  "en": "approved",
-  "es": "approved"
+  "en": "draft",
+  "es": "draft"
  },
  "authors": [
   "Claude (draft for Mr. Bennett's review, G1; independent review by ChatGPT planned)"
  ],
- "updated": "2026-11-27",
+ "updated": "2026-12-01",
  "note": "Practice questions only (SkillScore). Drawn from this lesson's own cards; each question names the card to revisit. Not graded; never a formal assessment. Human Spanish review required.",
  "objectives": [
   {
@@ -41,6 +41,13 @@
    "from": "col",
    "en": "Use a brief speaking outline to rehearse extemporaneously.",
    "es": "Usar un esquema breve para ensayar de forma improvisada pero preparada."
+  },
+  {
+   "id": "o5",
+   "essential": true,
+   "from": "learn",
+   "en": "Organize a speech around a central idea with an introduction, body and conclusion.",
+   "es": "Organizar un discurso en torno a una idea central, con introducción, desarrollo y conclusión."
   }
  ],
  "questions": [
@@ -928,11 +935,409 @@
    },
    "review": "c07",
    "path": "col"
+  },
+  {
+   "id": "q19",
+   "objective": "o5",
+   "tier": 2,
+   "kind": "single",
+   "review": "c10",
+   "prompt": {
+    "en": "Which opening does the most of an introduction's job?",
+    "es": "¿Qué inicio cumple mejor la función de una introducción?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "“Hi, I'm going to talk about guitar now,” then straight into my first point.",
+      "es": "«Hola, ahora voy a hablar de la guitarra», y luego directo a mi primer punto."
+     },
+     "correct": false,
+     "feedback": {
+      "en": "This names the topic, but nothing gets attention, and listeners never hear your central idea or what's coming.",
+      "es": "Esto nombra el tema, pero nada capta la atención, y el público nunca oye tu idea central ni lo que viene."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "A short story about my first chord, then my central idea and a preview of three points.",
+      "es": "Una historia breve sobre mi primer acorde, luego mi idea central y un adelanto de tres puntos."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "A surprising fact about guitars, then a pause before the body of the speech.",
+      "es": "Un dato sorprendente sobre guitarras y luego una pausa antes del desarrollo."
+     },
+     "correct": false,
+     "feedback": {
+      "en": "A surprising fact can get attention, but this opening stops there: no central idea and no preview.",
+      "es": "Un dato sorprendente puede captar la atención, pero este inicio se queda ahí: sin idea central y sin adelanto."
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "A list of every detail and example I'll mention, so nothing in my speech is a surprise later.",
+      "es": "Una lista de cada detalle y ejemplo que mencionaré, para que nada de mi discurso sorprenda después."
+     },
+     "correct": false,
+     "feedback": {
+      "en": "A preview names the main points briefly. Listing every detail turns the introduction into the whole speech.",
+      "es": "Un adelanto nombra brevemente los puntos principales. Enumerar cada detalle convierte la introducción en todo el discurso."
+     }
+    }
+   ],
+   "explain": {
+    "en": "An introduction gets attention, connects with listeners, states the central idea and previews the main points. The story does all four jobs before the body begins.",
+    "es": "Una introducción capta la atención, conecta con el público, dice la idea central y adelanta los puntos principales. La historia cumple las cuatro funciones antes del desarrollo."
+   }
+  },
+  {
+   "id": "q20",
+   "objective": "o5",
+   "tier": 2,
+   "kind": "single",
+   "review": "c09",
+   "prompt": {
+    "en": "Which sentence is a central idea for a self-introduction about learning guitar?",
+    "es": "¿Qué oración es una idea central para una presentación personal sobre aprender guitarra?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "I'm going to talk to you today about my guitar and my music.",
+      "es": "Hoy les voy a hablar de mi guitarra y de mi música."
+     },
+     "correct": false,
+     "feedback": {
+      "en": "This announces the topic, but it doesn't say what you want listeners to understand about it.",
+      "es": "Esto anuncia el tema, pero no dice qué quieres que el público entienda sobre él."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "My speech covers my first lesson, my practice and my first song.",
+      "es": "Mi discurso trata de mi primera clase, mi práctica y mi primera canción."
+     },
+     "correct": false,
+     "feedback": {
+      "en": "This previews possible main points. A central idea is the one message those points support.",
+      "es": "Esto adelanta posibles puntos principales. La idea central es el mensaje que esos puntos apoyan."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Learning guitar taught me to be patient with myself.",
+      "es": "Aprender guitarra me enseñó a tener paciencia conmigo mismo."
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Many people around the world enjoy playing guitar.",
+      "es": "Mucha gente en todo el mundo disfruta tocar la guitarra."
+     },
+     "correct": false,
+     "feedback": {
+      "en": "This is a general fact about guitar, not your message about yourself.",
+      "es": "Este es un dato general sobre la guitarra, no tu mensaje sobre ti."
+     }
+    }
+   ],
+   "explain": {
+    "en": "A central idea is one sentence that says something about the topic. “Learning guitar taught me to be patient with myself” makes a point the main points can support; the others announce, list or state a general fact.",
+    "es": "La idea central es una oración que dice algo sobre el tema. «Aprender guitarra me enseñó a tener paciencia conmigo mismo» presenta una idea que los puntos principales pueden apoyar; las otras anuncian, enumeran o dan un dato general."
+   }
+  },
+  {
+   "id": "q21",
+   "objective": "o5",
+   "tier": 1,
+   "kind": "single",
+   "review": "c11",
+   "prompt": {
+    "en": "In chronological order, from earliest to latest, which order fits these main points?",
+    "es": "En orden cronológico, del más antiguo al más reciente, ¿qué orden corresponde a estos puntos principales?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Playing for my family → daily practice → first lesson",
+      "es": "Tocar para mi familia → práctica diaria → primera clase"
+     },
+     "correct": false,
+     "feedback": {
+      "en": "That's reverse chronological order, latest first. It can work in a speech, but this question asks for earliest to latest.",
+      "es": "Ese es el orden cronológico inverso, de lo más reciente a lo más antiguo. Puede funcionar en un discurso, pero esta pregunta pide del más antiguo al más reciente."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Daily practice → first lesson → playing for my family",
+      "es": "Práctica diaria → primera clase → tocar para mi familia"
+     },
+     "correct": false,
+     "feedback": {
+      "en": "Daily practice came after the first lesson. Look for what happened first.",
+      "es": "La práctica diaria vino después de la primera clase. Busca lo que pasó primero."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "First lesson → daily practice → playing for my family",
+      "es": "Primera clase → práctica diaria → tocar para mi familia"
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "First lesson → playing for my family → daily practice",
+      "es": "Primera clase → tocar para mi familia → práctica diaria"
+     },
+     "correct": false,
+     "feedback": {
+      "en": "Close: it starts at the right point, but playing for family came after the practice.",
+      "es": "¡Casi! Empieza en el punto correcto, pero tocar para la familia vino después de la práctica."
+     }
+    }
+   ],
+   "explain": {
+    "en": "Chronological order follows time. From earliest to latest: the first lesson, then daily practice, then playing for family.",
+    "es": "El orden cronológico sigue el tiempo. Del más antiguo al más reciente: la primera clase, luego la práctica diaria y después tocar para la familia."
+   }
+  },
+  {
+   "id": "q22",
+   "objective": "o5",
+   "tier": 2,
+   "kind": "single",
+   "review": "c11",
+   "prompt": {
+    "en": "Your speech explains why the band room is too crowded after school and what the school could do. Which pattern fits?",
+    "es": "Tu discurso explica por qué el salón de banda está demasiado lleno después de clases y qué podría hacer la escuela. ¿Qué patrón encaja?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Problem–solution",
+      "es": "Problema–solución"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Spatial (by place)",
+      "es": "Espacial (por lugar)"
+     },
+     "correct": false,
+     "feedback": {
+      "en": "A spatial pattern moves from place to place. The band room is the setting here, not the organizing idea.",
+      "es": "Un patrón espacial va de un lugar a otro. Aquí el salón de banda es el lugar, no la idea que organiza el discurso."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Chronological",
+      "es": "Cronológico"
+     },
+     "correct": false,
+     "feedback": {
+      "en": "Time order would tell when things happened, but this speech has to explain a problem and an answer.",
+      "es": "El orden de tiempo contaría cuándo pasaron las cosas, pero este discurso debe explicar un problema y una respuesta."
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Topical (by category)",
+      "es": "Temático (por categoría)"
+     },
+     "correct": false,
+     "feedback": {
+      "en": "Topics by category could describe the room, but they wouldn't build toward what the school could do.",
+      "es": "Los temas por categoría podrían describir el salón, pero no llevarían a lo que la escuela podría hacer."
+     }
+    }
+   ],
+   "explain": {
+    "en": "The speech names a problem (a crowded band room) and then proposes what the school could do: the problem–solution pattern.",
+    "es": "El discurso presenta un problema (un salón de banda demasiado lleno) y luego propone qué podría hacer la escuela: el patrón problema–solución."
+   }
+  },
+  {
+   "id": "q23",
+   "objective": "o5",
+   "tier": 1,
+   "kind": "single",
+   "review": "c12",
+   "prompt": {
+    "en": "Which line is the clearest transition between two main points?",
+    "es": "¿Qué línea es la transición más clara entre dos puntos principales?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "“That's all I wanted to say for my first point, and I hope you liked it.”",
+      "es": "«Eso es todo lo que quería decir de mi primer punto y espero que les haya gustado»."
+     },
+     "correct": false,
+     "feedback": {
+      "en": "This closes the first point, but it doesn't connect it to the next one.",
+      "es": "Esto cierra el primer punto, pero no lo conecta con el siguiente."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "“Um, so, yeah… anyway, moving on to the next thing.”",
+      "es": "«Este, bueno, sí… en fin, sigo con lo siguiente»."
+     },
+     "correct": false,
+     "feedback": {
+      "en": "Filler words fill silence without telling listeners what they just heard or what comes next.",
+      "es": "Las muletillas llenan el silencio sin decir al público qué acaba de oír ni qué viene."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "“Next slide, please.”",
+      "es": "«Siguiente diapositiva, por favor»."
+     },
+     "correct": false,
+     "feedback": {
+      "en": "This talks to the person running the slides, not to the audience about your ideas.",
+      "es": "Esto le habla a quien maneja las diapositivas, no al público sobre tus ideas."
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "“Now that you know how I started, let's look at how I practiced.”",
+      "es": "«Ahora que saben cómo empecé, veamos cómo practiqué»."
+     },
+     "correct": true
+    }
+   ],
+   "explain": {
+    "en": "A clear transition looks back at the point you finished and ahead to the next one, so listeners know where they are.",
+    "es": "Una transición clara mira hacia el punto que terminaste y hacia el siguiente, para que el público sepa dónde está."
+   }
+  },
+  {
+   "id": "q24",
+   "objective": "o4",
+   "tier": 3,
+   "kind": "single",
+   "path": "col",
+   "review": "c07",
+   "prompt": {
+    "en": "What is the main difference between a preparation outline and a speaking outline?",
+    "es": "¿Cuál es la diferencia principal entre un esquema de preparación y uno de exposición?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "They are the same outline, printed in two different sizes for speaking.",
+      "es": "Son el mismo esquema, impreso en dos tamaños distintos para hablar."
+     },
+     "correct": false,
+     "feedback": {
+      "en": "The difference is the content, not the print size: full sentences for planning, cues for speaking.",
+      "es": "La diferencia está en el contenido, no en el tamaño de la letra: oraciones completas para planear, recordatorios para hablar."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "The speaking outline adds more main points and details than the preparation outline.",
+      "es": "El esquema de exposición agrega más puntos principales y detalles que el de preparación."
+     },
+     "correct": false,
+     "feedback": {
+      "en": "It works the other way: the speaking outline is shorter, with cues for the points you already planned.",
+      "es": "Es al revés: el esquema de exposición es más breve, con recordatorios de los puntos que ya planeaste."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Only the preparation outline needs the central idea and transitions.",
+      "es": "Solo el esquema de preparación necesita la idea central y las transiciones."
+     },
+     "correct": false,
+     "feedback": {
+      "en": "Both outlines keep the central idea and the transitions; the speaking outline just shortens them to cues.",
+      "es": "Los dos esquemas conservan la idea central y las transiciones; el esquema de exposición solo las reduce a recordatorios."
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "The preparation outline is complete; the speaking outline condenses it into cues.",
+      "es": "El de preparación está completo; el esquema de exposición lo reduce a recordatorios."
+     },
+     "correct": true
+    }
+   ],
+   "explain": {
+    "en": "You write the preparation outline in full to plan the speech; the speaking outline condenses that same plan into brief cues you speak from.",
+    "es": "El esquema de preparación se escribe completo para planear el discurso; el esquema de exposición reduce ese mismo plan a recordatorios breves para hablar."
+   }
   }
  ],
- "reviewBasis": {
-  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
-  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
-  "date": "2026-11-30"
+ "expanded": {
+  "date": "2026-12-01",
+  "objectives": [
+   "o5"
+  ],
+  "questions": [
+   "q19",
+   "q20",
+   "q21",
+   "q22",
+   "q23",
+   "q24"
+  ],
+  "note": {
+   "en": "New in this lesson: organizing your speech (central idea, introduction, body and conclusion, patterns and transitions). Your earlier badge, completion and progress stay exactly as they are; practice the new questions any time.",
+   "es": "Novedad en esta lección: organizar tu discurso (idea central, introducción, desarrollo y conclusión, patrones y transiciones). Tu insignia, tu lección completada y tu progreso anteriores se quedan igual; practica las preguntas nuevas cuando quieras."
+  }
+ },
+ "revisedAfterApproval": {
+  "by": "Claude (G3, Mr. Bennett, Dec 1, 2026, 07:34 CT: 'Authorize local draft implementation of new essential objective o5 … n1–n5 under o5 … n6 under college objective o4')",
+  "date": "2026-12-01",
+  "previous": {
+   "status": "approved",
+   "review": {
+    "en": "approved",
+    "es": "approved"
+   },
+   "version": "0.1.0",
+   "questions": 18,
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  }
  }
 }

@@ -1,0 +1,45 @@
+{
+ "$comment": "TA1-15 (Mr. Bennett, Nov 30, 2026): Remember & Explore, interactive key-idea review cards on a lesson's takeaways card (Claude draft for review; Spanish machine-reviewed). The front is the lesson's own takeaway, word for word (the lesson file is never changed); the back deepens it: a student-friendly explanation, an example, a strategy, an optional college extension, related vocabulary and Theory Library entries. Never a check, never required, never a SkillScore answer; nothing is stored. Narration ids explore:<lesson>:<n>:front|back are listed in docs/learn/narration/narration-explore-proposed.csv (proposed; nothing generated). The production filter removes this file until it is approved. Docs: docs/c12/explore/REMEMBER_AND_EXPLORE.md.",
+ "schema": 1,
+ "status": "draft",
+ "review": { "en": "draft", "es": "draft" },
+ "lessons": {
+  "u1-speech-anxiety": {
+   "card": "c09",
+   "cards": [
+    {
+     "icon": "shield",
+     "point": 0,
+     "invite": { "en": "Why don't nerves decide how well you speak?", "es": "¿Por qué los nervios no deciden qué tan bien hablas?" },
+     "explain": { "en": "Nerves are your body getting ready: a faster heartbeat and extra energy are the same reactions you feel before a game or a test. They tell you the moment matters to you. They do not measure your skill, and most listeners never notice them.", "es": "Los nervios son tu cuerpo preparándose: el corazón rápido y la energía extra son las mismas reacciones que sientes antes de un partido o un examen. Te dicen que el momento te importa. No miden tu habilidad, y la mayoría del público ni siquiera los nota." },
+     "example": { "en": "A starting point guard feels her heart racing before tip-off, and she still runs the plays she practiced. The nerves came along; they didn't take over.", "es": "Una base titular siente el corazón acelerado antes del salto inicial y aun así ejecuta las jugadas que practicó. Los nervios la acompañaron; no tomaron el control." },
+     "strategy": { "en": "When you notice nerves, name them to yourself (\"This is my body getting ready\") instead of \"I'm bad at this.\"", "es": "Cuando notes los nervios, nómbralos para ti (\"Es mi cuerpo preparándose\") en lugar de \"Soy malo para esto\"." },
+     "college": { "en": "Researchers call this communication apprehension. How you interpret arousal, as threat or as readiness, shapes how it affects your performance.", "es": "Los investigadores lo llaman aprensión comunicativa. La forma en que interpretas la activación, como amenaza o como preparación, influye en cómo afecta tu desempeño." },
+     "vocab": ["speech-anxiety"],
+     "theory": ["apprehension", "self-concept"]
+    },
+    {
+     "icon": "list",
+     "point": 1,
+     "invite": { "en": "What makes a strategy \"manageable\"?", "es": "¿Qué hace que una estrategia sea \"manejable\"?" },
+     "explain": { "en": "A manageable strategy is one you can actually do in the minutes before you speak, without special equipment or a big change. Two is enough: one to calm your body and one to steady your message.", "es": "Una estrategia manejable es una que de verdad puedes hacer en los minutos antes de hablar, sin equipo especial ni grandes cambios. Dos son suficientes: una para calmar el cuerpo y otra para afianzar tu mensaje." },
+     "example": { "en": "Before his turn, Mateo takes three slow breaths (body) and reads his first sentence once from his key-word card (message).", "es": "Antes de su turno, Mateo respira lento tres veces (cuerpo) y lee una vez su primera oración en su tarjeta de palabras clave (mensaje)." },
+     "strategy": { "en": "Pick your two now and write them as \"When I feel ___, I can ___.\" Use the same two every time so they become automatic.", "es": "Elige tus dos ahora y escríbelas como \"Cuando me siento ___, puedo ___\". Usa las mismas dos cada vez para que se vuelvan automáticas." },
+     "college": { "en": "Pairing a physiological strategy (breathing) with a cognitive one (a clear thesis to focus on) addresses both sides of apprehension.", "es": "Combinar una estrategia fisiológica (la respiración) con una cognitiva (una tesis clara en la cual enfocarte) atiende los dos lados de la aprensión." },
+     "vocab": ["strategy"],
+     "theory": ["apprehension"]
+    },
+    {
+     "icon": "mic",
+     "point": 2,
+     "invite": { "en": "Why practice the opening first?", "es": "¿Por qué ensayar primero el inicio?" },
+     "explain": { "en": "Nerves are usually strongest in the first moments. If your opening is ready, you start with something you know well, and your confidence grows as you keep going. A meaningful opening also tells listeners why your message matters.", "es": "Los nervios suelen ser más fuertes en los primeros momentos. Si tu inicio está listo, empiezas con algo que conoces bien y tu confianza crece mientras avanzas. Un inicio significativo también le dice al público por qué tu mensaje importa." },
+     "example": { "en": "Imani practices her first two sentences about her grandmother's sewing kit out loud three times, so the start of her artifact speech feels familiar.", "es": "Imani ensaya en voz alta tres veces sus dos primeras oraciones sobre el costurero de su abuela, para que el inicio de su discurso del objeto significativo le resulte familiar." },
+     "strategy": { "en": "Rehearse your opening out loud, not just in your head, and stop to breathe for one second after it.", "es": "Ensaya tu inicio en voz alta, no solo en tu mente, y haz una pausa de un segundo para respirar después." },
+     "vocab": ["rehearsal"],
+     "theory": []
+    }
+   ]
+  }
+ }
+}

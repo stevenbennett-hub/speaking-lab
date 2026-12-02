@@ -1,0 +1,31 @@
+{
+ "$comment": "TA1-23 (Mr. Bennett, Nov 30, 2026, 19:01 and 19:03 CT, with mockups): the SkillScore Challenge introduction and the personalized progress card, one reusable design for every lesson with a SkillScore bank in all six modules. Wording is Mr. Bennett's (Spanish machine-reviewed); emblems are the TA1-18 recognition emblems; Duke lines at 80/90/100 are the approved companion.json messages. The SkillScore logic (scores, steady guard, gate, rounds) is unchanged: this file only changes what the summary screen looks like. The production filter removes it until approved; the earlier summary is shown then.",
+ "schema": 1,
+ "status": "draft",
+ "review": { "en": "draft", "es": "draft" },
+ "headings": {
+  "new": { "en": "Ready to show what you've learned?", "es": "¿Listo para demostrar lo que aprendiste?" },
+  "growing": { "en": "Keep building your skills!", "es": "¡Sigue desarrollando tus habilidades!" },
+  "proficient": { "en": "You reached your goal!", "es": "¡Alcanzaste tu meta!" },
+  "advanced": { "en": "Look at you go!", "es": "¡Mira cuánto has avanzado!" },
+  "mastery": { "en": "A perfect SkillScore!", "es": "¡Un SkillScore perfecto!" }
+ },
+ "goal": { "en": "Complete this lesson and unlock your next learning experience.", "es": "Completa esta lección y desbloquea tu siguiente experiencia de aprendizaje." },
+ "extra": {
+  "advanced": { "en": "Deepen your understanding.", "es": "Profundiza tu comprensión." },
+  "mastery": { "en": "Reach the highest SkillScore.", "es": "Alcanza el SkillScore más alto." }
+ },
+ "expect": [
+  { "en": "About 5 questions to start", "es": "Unas 5 preguntas para empezar" },
+  { "en": "No time limit", "es": "Sin límite de tiempo" },
+  { "en": "Unlimited practice", "es": "Práctica ilimitada" },
+  { "en": "Learn from missed answers", "es": "Aprende de las respuestas incorrectas" },
+  { "en": "Missed answers don't count against you", "es": "Las respuestas incorrectas no cuentan en tu contra" }
+ ],
+ "reminder": { "en": "Mistakes are part of learning. Take your time, think through each question and keep growing.", "es": "Los errores son parte del aprendizaje. Tómate tu tiempo, piensa cada pregunta y sigue creciendo." },
+ "encourage": {
+  "growing": { "en": "Every question you answer builds your understanding. Review the ideas you missed, then keep going.", "es": "Cada pregunta que respondes construye tu comprensión. Repasa las ideas que fallaste y sigue adelante." },
+  "mastery": { "en": "Now take it beyond the screen: use this lesson's idea in your next conversation or speech.", "es": "Ahora llévalo más allá de la pantalla: usa la idea de esta lección en tu próxima conversación o discurso." }
+ },
+ "disclaimer": { "en": "SkillScore measures conceptual understanding. It is not a percentage, Canvas grade or assessment of actual speaking performance.", "es": "SkillScore mide la comprensión de conceptos. No es un porcentaje, una calificación de Canvas ni una evaluación de tu desempeño real al hablar." }
+}

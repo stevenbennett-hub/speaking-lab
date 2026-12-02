@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "unit": 1,
- "version": "0.1.0",
- "status": "approved",
+ "version": "0.3.0",
+ "status": "draft",
  "review": {
-  "en": "approved",
-  "es": "approved"
+  "en": "draft",
+  "es": "draft"
  },
  "updated": "2026-11-27",
  "authors": [
@@ -224,6 +224,9 @@
      }
     }
    ]
+  },
+  "takeawayPoint": {
+   "u1-transactional-communication": 1
   }
  },
  "connections": [
@@ -244,46 +247,58 @@
       "u1-communication-barriers"
      ],
      "prompt": {
-      "en": "In terms of the communication process, what is happening?",
-      "es": "Según el proceso de comunicación, ¿qué está pasando?"
+      "en": "In transactional terms, what is happening while you speak?",
+      "es": "En términos del modelo transaccional, ¿qué está pasando mientras hablas?"
      },
      "options": [
       {
        "id": "a",
        "text": {
-        "en": "The frown is feedback, and the chime is physical noise.",
-        "es": "El ceño fruncido es retroalimentación y el sonido es ruido físico."
+        "en": "The frown is nonverbal feedback to check; the chime is physical noise.",
+        "es": "El ceño fruncido es retroalimentación no verbal que hay que comprobar; el sonido es ruido físico."
        },
        "correct": true
       },
       {
        "id": "b",
        "text": {
-        "en": "The frown is noise, and the chime is feedback.",
-        "es": "El ceño fruncido es ruido y el sonido es retroalimentación."
+        "en": "The frown proves the listener disagrees, and the chime is feedback.",
+        "es": "El ceño fruncido demuestra que la persona no está de acuerdo, y el sonido es retroalimentación del grupo."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "A frown is a clue, not proof: it could mean confusion, disagreement or a headache. And a sound that competes with your message doesn't come from your listeners as feedback.",
+        "es": "Un ceño fruncido es una pista, no una prueba: puede significar confusión, desacuerdo o un dolor de cabeza. Y un sonido que compite con tu mensaje no es retroalimentación de quienes te escuchan."
+       }
       },
       {
        "id": "c",
        "text": {
-        "en": "Only you are communicating; the listeners are receivers.",
-        "es": "Solo tú comunicas; quienes escuchan son receptores."
+        "en": "Only you are communicating right now; the listeners are just receivers.",
+        "es": "Solo tú te estás comunicando ahora mismo; todas las personas del público solamente reciben."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "In the transactional model, everyone sends and receives at the same time. Your listeners are communicating with you even while you speak.",
+        "es": "En el modelo transaccional, todas las personas envían y reciben al mismo tiempo. Quienes te escuchan se comunican contigo incluso mientras hablas."
+       }
       },
       {
        "id": "d",
        "text": {
-        "en": "The chime is the channel that carries your message.",
-        "es": "El sonido es el canal que transmite tu mensaje."
+        "en": "The chime is the channel that carries your message to the group.",
+        "es": "El sonido es el canal que lleva tu mensaje a todas las personas del grupo que te escucha."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "The channel is the means that carries your message, such as your voice in the room. A chime that competes with your message is something else.",
+        "es": "El canal es el medio que lleva tu mensaje, como tu voz en el salón. Un sonido que compite con tu mensaje es otra cosa."
+       }
       }
      ],
      "explain": {
-      "en": "Listeners send feedback while they receive, and a sound that competes with the message is physical noise.",
-      "es": "Quien escucha envía retroalimentación mientras recibe, y un sonido que compite con el mensaje es ruido físico."
+      "en": "In the transactional model, speakers and listeners send and receive at the same time. A frown is nonverbal feedback, but it could mean confusion, disagreement or simply a headache, so treat it as a clue to check, not proof of what someone thinks. A sound that competes with your message is physical noise.",
+      "es": "En el modelo transaccional, quien habla y quien escucha envían y reciben al mismo tiempo. Un ceño fruncido es retroalimentación no verbal, pero puede significar confusión, desacuerdo o simplemente un dolor de cabeza: tómalo como una pista que hay que comprobar, no como prueba de lo que alguien piensa. Un sonido que compite con tu mensaje es ruido físico."
      },
      "review": [
       {
@@ -321,15 +336,23 @@
         "en": "Speak faster to finish before another sound.",
         "es": "Hablar más rápido para terminar antes de otro sonido."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "Speeding up makes your message harder to follow, and it doesn't check whether the listener understood.",
+        "es": "Hablar más rápido hace que tu mensaje sea más difícil de seguir, y no comprueba si la persona entendió."
+       }
       },
       {
        "id": "c",
        "text": {
         "en": "Ignore the frown, since a frown proves nothing.",
-        "es": "Ignorar el ceño, porque un ceño no demuestra nada."
+        "es": "Ignorar el ceño fruncido, porque un ceño no demuestra nada."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "A frown doesn't prove anything, but it is still feedback worth checking, not something to ignore.",
+        "es": "Un ceño fruncido no demuestra nada, pero sigue siendo retroalimentación que vale la pena comprobar, no algo que ignorar."
+       }
       },
       {
        "id": "d",
@@ -337,7 +360,11 @@
         "en": "Stop until everyone in the group looks interested.",
         "es": "Detenerte hasta que todo el grupo se vea interesado."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "Waiting for everyone to look interested could take the whole speech. Think of a small move that checks understanding and lets the noise pass.",
+        "es": "Esperar a que todo el grupo se vea interesado podría tomar todo el discurso. Piensa en algo breve que compruebe la comprensión y deje pasar el ruido."
+       }
       }
      ],
      "explain": {
@@ -355,7 +382,11 @@
       }
      ]
     }
-   ]
+   ],
+   "image": {
+    "lesson": "u1-communication-barriers",
+    "card": "c03"
+   }
   },
   {
    "id": "s2",
@@ -381,34 +412,46 @@
       {
        "id": "a",
        "text": {
-        "en": "Cut the cards to key words and practice the opening aloud twice.",
-        "es": "Reducir las tarjetas a palabras clave y practicar la apertura en voz alta dos veces."
+        "en": "Trim the cards to key words; say the opening aloud twice.",
+        "es": "Dejar solo palabras clave y decir la apertura en voz alta dos veces."
        },
        "correct": true
       },
       {
        "id": "b",
        "text": {
-        "en": "Memorize the cards word for word before class.",
-        "es": "Memorizar las tarjetas palabra por palabra antes de clase."
+        "en": "Memorize all three cards word for word so you can't forget.",
+        "es": "Memorizar las tres tarjetas palabra por palabra para no olvidar nada."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "Memorizing every word tends to make you sound like you are reading, and one forgotten word can make you lose your place.",
+        "es": "Memorizar cada palabra suele hacer que suenes como si leyeras, y una palabra olvidada puede hacerte perder el hilo."
+       }
       },
       {
        "id": "c",
        "text": {
-        "en": "Wait to rehearse until the shakiness is gone.",
-        "es": "Esperar a ensayar hasta que se te quite el temblor."
+        "en": "Skip rehearsal until the shaky feeling has gone away.",
+        "es": "No ensayar hasta que el temblor se te haya quitado por completo."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "Nervous feelings often don't go away on their own. Rehearsal is one of the ways to make them manageable.",
+        "es": "Los nervios muchas veces no desaparecen solos. Ensayar es una de las maneras de hacerlos manejables."
+       }
       },
       {
        "id": "d",
        "text": {
-        "en": "Read the cards silently a few more times.",
-        "es": "Leer las tarjetas en silencio unas cuantas veces más."
+        "en": "Reread the full sentences silently a few more times.",
+        "es": "Releer en silencio las oraciones completas unas cuantas veces más."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "Silent reading doesn't prepare your voice, and full sentences pull you toward reading the cards to your audience.",
+        "es": "Leer en silencio no prepara tu voz, y las oraciones completas te llevan a leerle las tarjetas al público."
+       }
       }
      ],
      "explain": {
@@ -439,34 +482,46 @@
       {
        "id": "a",
        "text": {
-        "en": "Hold the card with both hands, pause, then stress the key word.",
-        "es": "Sostener la tarjeta con ambas manos, hacer una pausa y enfatizar la palabra clave."
+        "en": "Hold the card in both hands, pause and stress the key word.",
+        "es": "Tomar la tarjeta con ambas manos, pausar y enfatizar la palabra clave."
        },
        "correct": true
       },
       {
        "id": "b",
        "text": {
-        "en": "Apologize for being nervous before you say it.",
-        "es": "Disculparte por estar nervioso antes de decirla."
+        "en": "Stop and apologize for being nervous before you say the point.",
+        "es": "Detenerte y pedir disculpas por los nervios antes de decir la idea."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "An apology points the audience to your nerves instead of your idea. Most listeners can't see how nervous you feel.",
+        "es": "Una disculpa dirige la atención del público a tus nervios en lugar de a tu idea. La mayoría del público no nota tus nervios tanto como tú los sientes."
+       }
       },
       {
        "id": "c",
        "text": {
-        "en": "Rush past the key point so no one notices.",
-        "es": "Pasar rápido la idea clave para que nadie lo note."
+        "en": "Rush past the key point so the audience won't see you shaking.",
+        "es": "Pasar rápido por la idea clave para que el público no note el temblor."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "Rushing hides the most important part of your speech. Your key point needs more time, not less.",
+        "es": "Apresurarte esconde la parte más importante de tu discurso. Tu idea clave necesita más tiempo, no menos."
+       }
       },
       {
        "id": "d",
        "text": {
-        "en": "Look only at your card until the end.",
-        "es": "Mirar solo tu tarjeta hasta el final."
+        "en": "Look only at your card until the end so you won't lose your place.",
+        "es": "Mirar solo tu tarjeta hasta el final para no perder el lugar donde vas."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "Looking only at your card cuts your connection with the audience. Key words are there to remind you, not to be read.",
+        "es": "Mirar solo tu tarjeta corta la conexión con el público. Las palabras clave están para recordarte, no para leerlas."
+       }
       }
      ],
      "explain": {
@@ -484,7 +539,11 @@
       }
      ]
     }
-   ]
+   ],
+   "image": {
+    "lesson": "u1-speech-anxiety",
+    "card": "c01"
+   }
   },
   {
    "id": "s3",
@@ -511,33 +570,45 @@
        "id": "a",
        "text": {
         "en": "Name the source and year aloud, then pause after the number.",
-        "es": "Decir en voz alta la fuente y el año, y hacer una pausa después del número."
+        "es": "Nombrar en voz alta la fuente y el año, y pausar tras el número."
        },
        "correct": true
       },
       {
        "id": "b",
        "text": {
-        "en": "Put the source on your final slide only.",
-        "es": "Poner la fuente solo en tu última diapositiva."
+        "en": "Show the source on your final slide instead of saying it.",
+        "es": "Mostrar la fuente en tu última diapositiva en lugar de decirla."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "Listeners need to hear the credit when you use the evidence. A final slide comes too late, and some listeners may never read it.",
+        "es": "El público necesita oír el crédito cuando usas la evidencia. Una última diapositiva llega demasiado tarde, y algunas personas quizá nunca la lean."
+       }
       },
       {
        "id": "c",
        "text": {
-        "en": "Say “studies show” so it sounds more general.",
-        "es": "Decir «los estudios muestran» para que suene más general."
+        "en": "Say “studies show” so the number sounds more widely accepted.",
+        "es": "Decir «los estudios muestran» para que el dato suene más aceptado."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "“Studies show” hides where the number came from, so listeners can't judge whether it is trustworthy.",
+        "es": "«Los estudios muestran» oculta de dónde viene el número, así que el público no puede juzgar si es confiable."
+       }
       },
       {
        "id": "d",
        "text": {
-        "en": "Round the number up so it is easier to remember.",
-        "es": "Redondear el número hacia arriba para recordarlo mejor."
+        "en": "Round the number up so it is easier for listeners to remember.",
+        "es": "Redondear el número hacia arriba para que el público lo recuerde mejor."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "Changing a statistic, even by rounding it up, misrepresents the evidence. Ethical speakers report numbers accurately.",
+        "es": "Cambiar una estadística, aunque solo sea redondearla hacia arriba, distorsiona la evidencia. Quien habla con ética informa los números con exactitud."
+       }
       }
      ],
      "explain": {
@@ -569,7 +640,7 @@
        "id": "a",
        "text": {
         "en": "Grammar and spelling feedback on your own draft",
-        "es": "Retroalimentación de gramática y ortografía sobre tu propio borrador"
+        "es": "Comentarios de gramática y ortografía en tu propio borrador"
        },
        "correct": true
       },
@@ -577,25 +648,37 @@
        "id": "b",
        "text": {
         "en": "Writing the introduction, as long as you disclose it",
-        "es": "Escribir la introducción, siempre que lo divulgues"
+        "es": "Escribir la introducción, siempre que declares que usaste IA"
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "Disclosure is required, but it doesn't make AI drafting acceptable. Under the class default, AI may not draft your speech or major parts of it.",
+        "es": "Declarar el uso es obligatorio, pero no hace aceptable que la IA redacte. Con el permiso predeterminado de la clase, la IA no puede redactar tu discurso ni partes importantes de él."
+       }
       },
       {
        "id": "c",
        "text": {
         "en": "Writing your key-word card for you",
-        "es": "Escribir tu tarjeta de palabras clave por ti"
+        "es": "Escribir por ti tu tarjeta de palabras clave"
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "Your key-word card is part of your own preparation. Choosing the words yourself is how you learn your speech.",
+        "es": "Tu tarjeta de palabras clave es parte de tu propia preparación. Elegir tú las palabras es como aprendes tu discurso."
+       }
       },
       {
        "id": "d",
        "text": {
         "en": "Choosing your statistic for you",
-        "es": "Elegir tu estadística por ti"
+        "es": "Elegir por ti la estadística que vas a citar"
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "Finding and choosing evidence is part of your own research and thinking, and the class default doesn't give AI that job.",
+        "es": "Buscar y elegir la evidencia es parte de tu propia investigación y razonamiento, y el permiso predeterminado de la clase no le da esa tarea a la IA."
+       }
       }
      ],
      "explain": {
@@ -609,7 +692,11 @@
       }
      ]
     }
-   ]
+   ],
+   "image": {
+    "lesson": "u1-ethical-communication",
+    "card": "c01"
+   }
   },
   {
    "id": "s4",
@@ -642,18 +729,26 @@
       {
        "id": "b",
        "text": {
-        "en": "Keep working quietly and listen with one ear.",
-        "es": "Seguir trabajando en silencio y escuchar a medias."
+        "en": "Keep working quietly and listen to the speech with one ear.",
+        "es": "Seguir trabajando en silencio y escuchar el discurso a medias."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "Listening with one ear divides your attention, and the speaker can see that you are not fully listening.",
+        "es": "Escuchar a medias divide tu atención, y quien habla puede ver que no estás escuchando por completo."
+       }
       },
       {
        "id": "c",
        "text": {
-        "en": "Whisper to your group to plan your next step.",
+        "en": "Whisper to your group so you can plan your next step.",
         "es": "Susurrarle a tu grupo para planear el siguiente paso."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "Whispering competes with the speaker and distracts other listeners. Your group's plan can wait until the speech ends.",
+        "es": "Susurrar compite con quien habla y distrae a las demás personas. El plan de tu grupo puede esperar a que termine el discurso."
+       }
       },
       {
        "id": "d",
@@ -661,7 +756,11 @@
         "en": "Put in one earbud to block out background noise.",
         "es": "Ponerte un audífono para bloquear el ruido de fondo."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "Earbuds stay away during speeches, even to block noise, unless an approved accommodation requires them.",
+        "es": "Los audífonos se guardan durante los discursos, incluso para bloquear ruido, salvo que una adaptación aprobada los requiera."
+       }
       }
      ],
      "explain": {
@@ -697,18 +796,26 @@
       {
        "id": "b",
        "text": {
-        "en": "“Good job, it was fine.”",
-        "es": "«Buen trabajo, estuvo bien»."
+        "en": "“Good job! It was fine, and I liked all of it.”",
+        "es": "«¡Buen trabajo! Estuvo bien y me gustó todo»."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "Kind, but too general: the speaker can't tell what to repeat next time.",
+        "es": "Es amable, pero demasiado general: quien habló no sabe qué repetir la próxima vez."
+       }
       },
       {
        "id": "c",
        "text": {
-        "en": "“You looked nervous the whole time.”",
-        "es": "«Te viste nervioso todo el tiempo»."
+        "en": "“You looked nervous the whole time you were up there.”",
+        "es": "«Te viste nervioso todo el tiempo que estuviste al frente»."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "This judges how the speaker seemed instead of naming something specific they can use.",
+        "es": "Esto juzga cómo se veía quien habló en lugar de nombrar algo específico que pueda usar."
+       }
       },
       {
        "id": "d",
@@ -716,7 +823,11 @@
         "en": "“Next time, talk like the last speaker did.”",
         "es": "«La próxima vez, habla como el orador anterior»."
        },
-       "correct": false
+       "correct": false,
+       "feedback": {
+        "en": "Comparing speakers doesn't tell this speaker what worked or what to try. Feedback should be about their own speech.",
+        "es": "Comparar a oradores no le dice a esta persona qué funcionó ni qué probar. La retroalimentación debe tratar sobre su propio discurso."
+       }
       }
      ],
      "explain": {
@@ -734,7 +845,11 @@
       }
      ]
     }
-   ]
+   ],
+   "image": {
+    "lesson": "u1-respectful-audience",
+    "card": "c01"
+   }
   }
  ],
  "quiz": {
@@ -3322,6 +3437,18 @@
  "reviewBasis": {
   "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
   "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ },
+ "revisedAfterApproval": {
+  "by": "Claude, TA1-32 (Mr. Bennett, Nov 30, 2026, 20:26 CT): accurate transactional wording in scenario s1 step 1 (a facial expression is feedback to check, never proof of intent); each scenario references an approved lesson image; Mr. Bennett, Nov 30, 23:41 CT: the 12 answer-length cues revised, choice-specific feedback for every distractor, choices shown in a deterministic order (choiceOrder); TA1-31 (Dec 1): the roadmap's transactional milestone shows the lesson's own transactional takeaway (journey.takeawayPoint)",
+  "previous": {
+   "status": "approved",
+   "review": {
+    "en": "approved",
+    "es": "approved"
+   },
+   "version": "0.1.0"
+  },
   "date": "2026-11-30"
  }
 }

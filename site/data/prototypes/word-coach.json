@@ -1,0 +1,617 @@
+{
+ "$comment": "TA1-16 (Mr. Bennett, Nov 30, 2026): Speaking Lab Word Coach, ten-word bilingual pilot (Claude draft for review). English pronunciation, syllables, stress and part of speech checked against Merriam-Webster (sources.en; fetched Nov 30, 2026); IPA is General American transcribed from those respellings. Spanish: stress and syllables follow RAE orthography and syllabification rules; IPA shows Latin American seseo (Spain uses [θ] for c/z). Written syllables are the dictionary's word divisions; the respelling shows how it sounds. Not yet reviewed by a linguist or fluent Spanish speaker. Audio: the existing approved pronunciation recordings (pron:<lesson>:<vocab>) are reused; slow = the same recording at a slower rate with pitch preserved; nothing new is generated. The production filter removes this file until approved. Docs: docs/c12/wordcoach/WORD_COACH.md.",
+ "schema": 1,
+ "status": "draft",
+ "review": {
+  "en": "draft",
+  "es": "draft"
+ },
+ "accent": {
+  "en": "General American",
+  "es": "Latin American (seseo)"
+ },
+ "words": [
+  {
+   "id": "rehearsal",
+   "word": {
+    "en": "rehearsal",
+    "es": "ensayo"
+   },
+   "pos": {
+    "en": "noun",
+    "es": "sustantivo"
+   },
+   "say": {
+    "en": "ri-HUR-sul"
+   },
+   "ipa": {
+    "en": "rɪˈhɝːsəl",
+    "es": "enˈsaʝo"
+   },
+   "syllables": {
+    "en": [
+     "re",
+     "hears",
+     "al"
+    ],
+    "es": [
+     "en",
+     "sa",
+     "yo"
+    ]
+   },
+   "stress": {
+    "en": 1,
+    "es": 1
+   },
+   "def": {
+    "en": "Practicing a speech before presenting it.",
+    "es": "Practicar un discurso antes de presentarlo."
+   },
+   "example": {
+    "en": "One rehearsal out loud with a partner can make your opening feel familiar.",
+    "es": "Un ensayo en voz alta con un compañero puede hacer que tu inicio te resulte familiar."
+   },
+   "links": [
+    {
+     "lesson": "u1-speech-anxiety",
+     "vocab": "rehearsal"
+    }
+   ],
+   "registry": "lesson vocabulary (Speech Anxiety)",
+   "connection": {
+    "en": "Speech Anxiety: rehearsing your opening is one of your two strategies.",
+    "es": "Ansiedad al hablar: ensayar tu inicio es una de tus dos estrategias."
+   },
+   "cognate": "translation",
+   "sources": {
+    "en": "ri-ˈhər-səl; re·hears·al (noun)"
+   }
+  },
+  {
+   "id": "communication",
+   "word": {
+    "en": "communication",
+    "es": "comunicación"
+   },
+   "pos": {
+    "en": "noun",
+    "es": "sustantivo"
+   },
+   "say": {
+    "en": "kuh-myoo-nih-KAY-shun"
+   },
+   "ipa": {
+    "en": "kəˌmjuːnɪˈkeɪʃən",
+    "es": "komunikaˈsjon"
+   },
+   "syllables": {
+    "en": [
+     "com",
+     "mu",
+     "ni",
+     "ca",
+     "tion"
+    ],
+    "es": [
+     "co",
+     "mu",
+     "ni",
+     "ca",
+     "ción"
+    ]
+   },
+   "stress": {
+    "en": 3,
+    "es": 4
+   },
+   "def": {
+    "en": "Sharing and building meaning with other people through words, sounds, gestures and other symbols.",
+    "es": "Compartir y construir significado con otras personas mediante palabras, sonidos, gestos y otros símbolos."
+   },
+   "example": {
+    "en": "Communication happens in both directions when your partner nods while you explain.",
+    "es": "La comunicación ocurre en ambas direcciones cuando tu compañero asiente mientras explicas."
+   },
+   "links": [],
+   "registry": "not a vocabulary term in Module 1 (it is in the lesson titles and the module cognate list)",
+   "connection": {
+    "en": "Module 1: Talk to Me: The Communication Process.",
+    "es": "Módulo 1: Habla conmigo: el proceso de comunicación."
+   },
+   "cognate": "true",
+   "sources": {
+    "en": "kə-ˌmyü-nə-ˈkā-shən; com·mu·ni·ca·tion (noun)"
+   },
+   "note": {
+    "en": "Proposed: add as a Transactional Communication vocabulary term, or keep it in Word Coach only.",
+    "es": "Propuesta: agregarla como término de vocabulario en Comunicación transaccional o mantenerla solo en Word Coach."
+   }
+  },
+  {
+   "id": "transactional",
+   "word": {
+    "en": "transactional",
+    "es": "transaccional"
+   },
+   "pos": {
+    "en": "adjective",
+    "es": "adjetivo"
+   },
+   "say": {
+    "en": "tran-ZAK-shuh-nul"
+   },
+   "ipa": {
+    "en": "trænˈzækʃənəl",
+    "es": "tɾansaksjoˈnal"
+   },
+   "syllables": {
+    "en": [
+     "trans",
+     "ac",
+     "tion",
+     "al"
+    ],
+    "es": [
+     "tran",
+     "sac",
+     "cio",
+     "nal"
+    ]
+   },
+   "stress": {
+    "en": 1,
+    "es": 3
+   },
+   "def": {
+    "en": "Describes communication where both people send and receive messages at the same time.",
+    "es": "Describe la comunicación en la que ambas personas envían y reciben mensajes al mismo tiempo."
+   },
+   "example": {
+    "en": "A face-to-face conversation is transactional: you react while your partner is still talking.",
+    "es": "Una conversación cara a cara es transaccional: reaccionas mientras tu compañero todavía habla."
+   },
+   "links": [],
+   "registry": "not a vocabulary term in Module 1 (lesson title and cognate list)",
+   "connection": {
+    "en": "Transactional Communication: the model of communication you compare with the linear model.",
+    "es": "Comunicación transaccional: el modelo que comparas con el modelo lineal."
+   },
+   "cognate": "true",
+   "sources": {
+    "en": "tran(t)-ˈsak-shən / -ˈzak-; trans·ac·tion·al (adjective)"
+   },
+   "note": {
+    "en": "Proposed: add as a Transactional Communication vocabulary term (the lesson defines it on card c04).",
+    "es": "Propuesta: agregarla como término de vocabulario en Comunicación transaccional (la lección la define en la tarjeta c04)."
+   }
+  },
+  {
+   "id": "physiological",
+   "word": {
+    "en": "physiological",
+    "es": "fisiológico"
+   },
+   "pos": {
+    "en": "adjective",
+    "es": "adjetivo"
+   },
+   "say": {
+    "en": "fiz-ee-uh-LOJ-ih-kuhl"
+   },
+   "ipa": {
+    "en": "ˌfɪziəˈlɑːdʒɪkəl",
+    "es": "fisjoˈloxiko"
+   },
+   "syllables": {
+    "en": [
+     "phys",
+     "i",
+     "o",
+     "log",
+     "i",
+     "cal"
+    ],
+    "es": [
+     "fi",
+     "sio",
+     "ló",
+     "gi",
+     "co"
+    ]
+   },
+   "stress": {
+    "en": 3,
+    "es": 2
+   },
+   "def": {
+    "en": "Having to do with how the body works.",
+    "es": "Relacionado con el funcionamiento del cuerpo."
+   },
+   "example": {
+    "en": "Hunger before lunch is physiological noise: it comes from your body.",
+    "es": "El hambre antes del almuerzo es ruido fisiológico: viene de tu cuerpo."
+   },
+   "links": [
+    {
+     "lesson": "u1-communication-barriers",
+     "vocab": "physiological-noise"
+    }
+   ],
+   "registry": "in Module 1 as \"physiological noise\"",
+   "connection": {
+    "en": "Communication Barriers: physiological noise is interference from the body.",
+    "es": "Barreras de la comunicación: el ruido fisiológico es interferencia del cuerpo."
+   },
+   "cognate": "true",
+   "sources": {
+    "en": "ˌfi-zē-ə-ˈlä-ji-kəl; phys·i·o·log·i·cal (adjective)"
+   }
+  },
+  {
+   "id": "psychological",
+   "word": {
+    "en": "psychological",
+    "es": "psicológico"
+   },
+   "pos": {
+    "en": "adjective",
+    "es": "adjetivo"
+   },
+   "say": {
+    "en": "sy-kuh-LOJ-ih-kuhl"
+   },
+   "ipa": {
+    "en": "ˌsaɪkəˈlɑːdʒɪkəl",
+    "es": "sikoˈloxiko"
+   },
+   "syllables": {
+    "en": [
+     "psy",
+     "cho",
+     "log",
+     "i",
+     "cal"
+    ],
+    "es": [
+     "psi",
+     "co",
+     "ló",
+     "gi",
+     "co"
+    ]
+   },
+   "stress": {
+    "en": 2,
+    "es": 2
+   },
+   "def": {
+    "en": "Having to do with thoughts and feelings.",
+    "es": "Relacionado con los pensamientos y los sentimientos."
+   },
+   "example": {
+    "en": "Worrying about a test while a classmate speaks is psychological noise.",
+    "es": "Preocuparte por un examen mientras un compañero habla es ruido psicológico."
+   },
+   "links": [
+    {
+     "lesson": "u1-communication-barriers",
+     "vocab": "psychological-noise"
+    }
+   ],
+   "registry": "in Module 1 as \"psychological noise\"",
+   "connection": {
+    "en": "Communication Barriers: psychological noise comes from thoughts and feelings.",
+    "es": "Barreras de la comunicación: el ruido psicológico viene de los pensamientos y sentimientos."
+   },
+   "cognate": "true",
+   "sources": {
+    "en": "ˌsī-kə-ˈlä-ji-kəl; psy·cho·log·i·cal (adjective)"
+   },
+   "note": {
+    "en": "The p is silent in English. In Spanish, many speakers also drop it ([sikoˈloxiko]); the RAE accepts the spelling «sicológico».",
+    "es": "La p no se pronuncia en inglés. En español muchas personas tampoco la pronuncian ([sikoˈloxiko]); la RAE acepta la grafía «sicológico»."
+   }
+  },
+  {
+   "id": "semantic",
+   "word": {
+    "en": "semantic",
+    "es": "semántico"
+   },
+   "pos": {
+    "en": "adjective",
+    "es": "adjetivo"
+   },
+   "say": {
+    "en": "sih-MAN-tik"
+   },
+   "ipa": {
+    "en": "sɪˈmæntɪk",
+    "es": "seˈmantiko"
+   },
+   "syllables": {
+    "en": [
+     "se",
+     "man",
+     "tic"
+    ],
+    "es": [
+     "se",
+     "mán",
+     "ti",
+     "co"
+    ]
+   },
+   "stress": {
+    "en": 1,
+    "es": 1
+   },
+   "def": {
+    "en": "Having to do with the meaning of words and symbols.",
+    "es": "Relacionado con el significado de las palabras y los símbolos."
+   },
+   "example": {
+    "en": "When \"Put it over there\" means a different place to each partner, that is semantic noise.",
+    "es": "Cuando «Ponlo allí» significa un lugar distinto para cada compañero, eso es ruido semántico."
+   },
+   "links": [
+    {
+     "lesson": "u1-communication-barriers",
+     "vocab": "semantic-noise"
+    }
+   ],
+   "registry": "in Module 1 as \"semantic noise\"",
+   "connection": {
+    "en": "Communication Barriers: semantic noise is confusion about meaning.",
+    "es": "Barreras de la comunicación: el ruido semántico es confusión sobre el significado."
+   },
+   "cognate": "true",
+   "sources": {
+    "en": "si-ˈman-tik; se·man·tic (adjective)"
+   }
+  },
+  {
+   "id": "apprehension",
+   "word": {
+    "en": "apprehension",
+    "es": "aprensión"
+   },
+   "pos": {
+    "en": "noun",
+    "es": "sustantivo"
+   },
+   "say": {
+    "en": "ap-rih-HEN-shun"
+   },
+   "ipa": {
+    "en": "ˌæprɪˈhɛnʃən",
+    "es": "apɾenˈsjon"
+   },
+   "syllables": {
+    "en": [
+     "ap",
+     "pre",
+     "hen",
+     "sion"
+    ],
+    "es": [
+     "a",
+     "pren",
+     "sión"
+    ]
+   },
+   "stress": {
+    "en": 2,
+    "es": 2
+   },
+   "def": {
+    "en": "A feeling of worry or fear about something that might happen. Communication apprehension is worry about speaking with others.",
+    "es": "Sensación de preocupación o temor por algo que podría pasar. La aprensión comunicativa es la preocupación por hablar con otras personas."
+   },
+   "example": {
+    "en": "Feeling apprehension before your artifact speech is common, and a plan can help.",
+    "es": "Sentir aprensión antes de tu discurso del objeto significativo es común, y un plan puede ayudar."
+   },
+   "links": [],
+   "registry": "not a vocabulary term in Module 1 (Theory Library: Communication Apprehension; Speech Anxiety uses \"speech anxiety\")",
+   "connection": {
+    "en": "Speech Anxiety (college pathway) and the Theory Library entry Communication Apprehension.",
+    "es": "Ansiedad al hablar (ruta universitaria) y la entrada Aprensión comunicativa de la Biblioteca de teoría."
+   },
+   "cognate": "partial",
+   "sources": {
+    "en": "ˌa-pri-ˈhen(t)-shən; ap·pre·hen·sion (noun)"
+   },
+   "note": {
+    "en": "Watch out: Spanish «aprehensión» means catching or grasping; the worry meaning is «aprensión» (no h).",
+    "es": "Cuidado: en español «aprehensión» significa capturar o comprender; el sentido de preocupación es «aprensión» (sin h)."
+   }
+  },
+  {
+   "id": "audience",
+   "word": {
+    "en": "audience",
+    "es": "público"
+   },
+   "pos": {
+    "en": "noun",
+    "es": "sustantivo"
+   },
+   "say": {
+    "en": "AW-dee-uhns"
+   },
+   "ipa": {
+    "en": "ˈɔːdiəns",
+    "es": "ˈpuβliko"
+   },
+   "syllables": {
+    "en": [
+     "au",
+     "di",
+     "ence"
+    ],
+    "es": [
+     "pú",
+     "bli",
+     "co"
+    ]
+   },
+   "stress": {
+    "en": 0,
+    "es": 0
+   },
+   "def": {
+    "en": "The people receiving a message.",
+    "es": "Las personas que reciben un mensaje."
+   },
+   "example": {
+    "en": "A respectful audience closes laptops and listens during speeches.",
+    "es": "Un público respetuoso cierra las computadoras y escucha durante los discursos."
+   },
+   "links": [
+    {
+     "lesson": "u1-respectful-audience",
+     "vocab": "audience"
+    }
+   ],
+   "registry": "lesson vocabulary (Respectful Classroom Communication)",
+   "connection": {
+    "en": "Respectful Classroom Communication: how an audience supports a speaker.",
+    "es": "Comunicación respetuosa en el aula: cómo el público apoya a quien habla."
+   },
+   "cognate": "partial",
+   "sources": {
+    "en": "ˈȯ-dē-ən(t)s; au·di·ence (noun)"
+   },
+   "note": {
+    "en": "«Audiencia» exists in Spanish but often means a hearing or the listeners of a broadcast; for people at a speech, «público» is more natural.",
+    "es": "«Audiencia» existe en español, pero a menudo significa una audiencia judicial o quienes escuchan una transmisión; para las personas en un discurso, «público» es más natural."
+   }
+  },
+  {
+   "id": "feedback",
+   "word": {
+    "en": "feedback",
+    "es": "retroalimentación"
+   },
+   "pos": {
+    "en": "noun",
+    "es": "sustantivo"
+   },
+   "say": {
+    "en": "FEED-bak"
+   },
+   "ipa": {
+    "en": "ˈfiːdˌbæk",
+    "es": "retɾoalimentaˈsjon"
+   },
+   "syllables": {
+    "en": [
+     "feed",
+     "back"
+    ],
+    "es": [
+     "re",
+     "tro",
+     "a",
+     "li",
+     "men",
+     "ta",
+     "ción"
+    ]
+   },
+   "stress": {
+    "en": 0,
+    "es": 6
+   },
+   "def": {
+    "en": "A response that provides information about how a message is received.",
+    "es": "Respuesta que ofrece información sobre cómo se recibe un mensaje."
+   },
+   "example": {
+    "en": "A puzzled look is nonverbal feedback: it tells you to explain again.",
+    "es": "Una mirada confundida es retroalimentación no verbal: te dice que expliques otra vez."
+   },
+   "links": [
+    {
+     "lesson": "u1-transactional-communication",
+     "vocab": "feedback"
+    }
+   ],
+   "registry": "lesson vocabulary (Transactional Communication)",
+   "connection": {
+    "en": "Transactional Communication: verbal and nonverbal feedback.",
+    "es": "Comunicación transaccional: retroalimentación verbal y no verbal."
+   },
+   "cognate": "translation",
+   "sources": {
+    "en": "ˈfēd-ˌbak; feed·back (noun)"
+   }
+  },
+  {
+   "id": "context",
+   "word": {
+    "en": "context",
+    "es": "contexto"
+   },
+   "pos": {
+    "en": "noun",
+    "es": "sustantivo"
+   },
+   "say": {
+    "en": "KON-tekst"
+   },
+   "ipa": {
+    "en": "ˈkɑːnˌtɛkst",
+    "es": "konˈteksto"
+   },
+   "syllables": {
+    "en": [
+     "con",
+     "text"
+    ],
+    "es": [
+     "con",
+     "tex",
+     "to"
+    ]
+   },
+   "stress": {
+    "en": 0,
+    "es": 1
+   },
+   "def": {
+    "en": "The circumstances surrounding communication.",
+    "es": "Circunstancias que rodean la comunicación."
+   },
+   "example": {
+    "en": "A joke that works at lunch may not fit the context of a formal speech.",
+    "es": "Un chiste que funciona en el almuerzo puede no encajar en el contexto de un discurso formal."
+   },
+   "links": [
+    {
+     "lesson": "u1-transactional-communication",
+     "vocab": "context"
+    },
+    {
+     "lesson": "u1-symbols-and-meaning",
+     "vocab": "context"
+    }
+   ],
+   "registry": "lesson vocabulary (Transactional Communication; Symbols and Meaning)",
+   "connection": {
+    "en": "Transactional Communication and Symbols and Meaning: context shapes meaning.",
+    "es": "Comunicación transaccional y Símbolos y significado: el contexto influye en el significado."
+   },
+   "cognate": "true",
+   "sources": {
+    "en": "ˈkän-ˌtekst; con·text (noun)"
+   },
+   "note": {
+    "en": "Stress moves: English CON-text, Spanish con-TEX-to.",
+    "es": "El acento cambia: en inglés CON-text, en español con-TEX-to."
+   }
+  }
+ ]
+}

@@ -1,0 +1,1005 @@
+{
+ "schema": 1,
+ "id": "u1-classroom-orientation",
+ "version": "0.1.0",
+ "status": "draft",
+ "review": {
+  "en": "draft",
+  "es": "draft"
+ },
+ "updated": "2026-12-01",
+ "changes": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-01",
+   "by": "ChatGPT",
+   "note": "TA1-33 expanded classroom orientation (17 cards incl. c16 Words Matter and c17 interview introduction, 19 readiness scenarios, 40 SVGs); supersedes the consolidated package; instructor review draft."
+  },
+  {
+   "version": "0.1.0",
+   "date": "2026-12-01",
+   "by": "Claude",
+   "note": "Mapped into the Guided Learning schema in the package's order: c01–c17 kept; vocabulary (c18, c19) after c01; the integrity before/after examples as a list on c13; the Readiness Lab with the notebook reflection (c20) after c14. No placement on the calendar."
+  }
+ ],
+ "authors": [
+  {
+   "role": "curriculum",
+   "name": "ChatGPT"
+  },
+  {
+   "role": "translation",
+   "name": "ChatGPT"
+  },
+  {
+   "role": "visual design",
+   "name": "ChatGPT"
+  },
+  {
+   "role": "classroom expectations",
+   "name": "Mr. Bennett"
+  }
+ ],
+ "title": {
+  "en": "We Are Here to Learn",
+  "es": "Estamos aquí para aprender"
+ },
+ "summary": {
+  "en": "Building Our Classroom Community",
+  "es": "Construimos nuestra comunidad de aprendizaje"
+ },
+ "essentialQuestion": {
+  "en": "How can my choices help everyone learn?",
+  "es": "¿Cómo pueden mis decisiones ayudar a todos a aprender?"
+ },
+ "minutes": {
+  "hs": 45,
+  "col": 45
+ },
+ "path": "all",
+ "alignment": {
+  "unit": 1,
+  "module": "communication",
+  "topic": "classroom-orientation",
+  "textbook": [],
+  "related": [
+   "u1-respectful-audience",
+   "u1-ethical-communication",
+   "u1-speech-anxiety",
+   "x-professional-email",
+   "x-interview-skills"
+  ]
+ },
+ "objectives": {
+  "learn": {
+   "en": "I can explain our classroom expectations, demonstrate responsible learning habits and make decisions that protect everyone’s right to learn.",
+   "es": "Puedo explicar las expectativas de nuestra clase, demostrar hábitos responsables de aprendizaje y tomar decisiones que protejan el derecho de todos a aprender."
+  },
+  "lang": {
+   "en": "I can use words such as responsibility, respect and accommodation to describe how we learn together.",
+   "es": "Puedo usar palabras como responsabilidad, respeto y adaptación para describir cómo aprendemos juntos."
+  },
+  "success": {
+   "en": [
+    "I can explain the Golden Principle and our four guiding classroom principles.",
+    "I can identify habits that help me take responsibility for my learning.",
+    "I can recognize choices that support a respectful and safe learning environment."
+   ],
+   "es": [
+    "Puedo explicar el principio de oro y nuestros cuatro principios rectores del salón.",
+    "Puedo identificar hábitos que me ayudan a asumir la responsabilidad de mi aprendizaje.",
+    "Puedo reconocer decisiones que favorecen un ambiente de aprendizaje respetuoso y seguro."
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "s1",
+   "type": "original",
+   "title": "Original bilingual classroom orientation, readiness scenarios and diagrams for The Speaking Lab (TA1-33)",
+   "author": "ChatGPT",
+   "license": "original",
+   "use": "written",
+   "notes": "Consolidated TA1-33 package, Dec 1, 2026. Fictional examples. Policy consequences not yet verified are held in the private verification record and are not stated as policy."
+  },
+  {
+   "id": "s2",
+   "type": "original",
+   "title": "Mr. Bennett's classroom expectations (instructor notes)",
+   "author": "Mr. Bennett",
+   "license": "original",
+   "use": "adapted",
+   "notes": "Golden Principle, four habits, journal routine, passes, shared space, performance and technology expectations as stated by the instructor; school and district policy verification pending."
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "initiative",
+   "term": {
+    "en": "initiative",
+    "es": "iniciativa"
+   },
+   "def": {
+    "en": "Starting useful work without waiting to be told.",
+    "es": "Comenzar un trabajo útil sin esperar instrucciones."
+   }
+  },
+  {
+   "id": "responsibility",
+   "term": {
+    "en": "responsibility",
+    "es": "responsabilidad"
+   },
+   "def": {
+    "en": "Taking ownership of your choices and work.",
+    "es": "Asumir tus decisiones y tu trabajo."
+   }
+  },
+  {
+   "id": "respect",
+   "term": {
+    "en": "respect",
+    "es": "respeto"
+   },
+   "def": {
+    "en": "Treating people and their ideas with dignity.",
+    "es": "Tratar a las personas y sus ideas con dignidad."
+   }
+  },
+  {
+   "id": "accommodation",
+   "term": {
+    "en": "accommodation",
+    "es": "adaptación"
+   },
+   "def": {
+    "en": "An approved support that helps a learner access instruction.",
+    "es": "Un apoyo aprobado que facilita el acceso al aprendizaje."
+   }
+  },
+  {
+   "id": "academic-integrity",
+   "term": {
+    "en": "academic integrity",
+    "es": "integridad académica"
+   },
+   "def": {
+    "en": "Honest work and credit for sources.",
+    "es": "Trabajo honesto y atribución de las fuentes."
+   }
+  },
+  {
+   "id": "paraphrase",
+   "term": {
+    "en": "paraphrase",
+    "es": "paráfrasis"
+   },
+   "def": {
+    "en": "Restate an idea in your own words and credit it.",
+    "es": "Expresar una idea con tus propias palabras y atribuirla."
+   }
+  },
+  {
+   "id": "oral-citation",
+   "term": {
+    "en": "oral citation",
+    "es": "cita oral"
+   },
+   "def": {
+    "en": "Name your source while speaking.",
+    "es": "Nombrar tu fuente al hablar."
+   }
+  },
+  {
+   "id": "deadline",
+   "term": {
+    "en": "deadline",
+    "es": "plazo"
+   },
+   "def": {
+    "en": "The date or time work is due.",
+    "es": "La fecha u hora de entrega de un trabajo."
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "c01",
+   "type": "intro",
+   "heading": {
+    "en": "We Are Here to Learn",
+    "es": "Estamos aquí para aprender"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**Teachers have the right to teach. Students have the right to learn. Protect both.**",
+     "This is our Golden Principle: don’t do anything that interferes with either right. Everyone belongs in our learning community.",
+     "Be kind. Be respectful. Be present. Do your best. These are habits, not a demand for perfection.",
+     "**Try it:** Think of one action that protects someone else’s right to learn."
+    ],
+    "es": [
+     "**El profesorado tiene derecho a enseñar. El alumnado tiene derecho a aprender. Protejamos ambos derechos.**",
+     "Este es nuestro principio de oro: no hagas nada que interfiera con ninguno de esos derechos. Todas las personas pertenecen a nuestra comunidad de aprendizaje.",
+     "Sé amable. Sé respetuoso. Mantente presente. Da lo mejor de ti. Son hábitos, no una exigencia de perfección.",
+     "**Inténtalo:** Piensa en una acción que proteja el derecho de otra persona a aprender."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-classroom-orientation/golden.en.svg",
+     "es": "media/learn/u1-classroom-orientation/golden.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Two rights, one shared responsibility. Teachers: Have the right to teach; Students: Have the right to learn; Together: Protect both rights",
+     "es": "Dos derechos, una responsabilidad compartida. Profesorado: Tiene derecho a enseñar; Alumnado: Tiene derecho a aprender; Juntos: Protejamos ambos derechos"
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c18",
+   "type": "vocabulary",
+   "heading": {
+    "en": "Words for our classroom",
+    "es": "Palabras para nuestro salón"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "terms": [
+    "initiative",
+    "responsibility",
+    "respect",
+    "accommodation"
+   ]
+  },
+  {
+   "id": "c19",
+   "type": "vocabulary",
+   "heading": {
+    "en": "Words for honest work",
+    "es": "Palabras para el trabajo honesto"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "terms": [
+    "academic-integrity",
+    "paraphrase",
+    "oral-citation",
+    "deadline"
+   ]
+  },
+  {
+   "id": "c02",
+   "type": "concept",
+   "heading": {
+    "en": "Be Kind. Be Respectful.",
+    "es": "Sé amable. Sé respetuoso."
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**Treat others the way you want to be treated when you speak.**",
+     "Kindness means noticing how your choices affect others. Respect means listening, allowing others to finish, and responding to ideas without putting people down.",
+     "We all make mistakes while learning. Encourage others rather than laugh at their mistakes. You can disagree respectfully.",
+     "**Try it:** Tell a partner one way to show respect without saying a word."
+    ],
+    "es": [
+     "**Trata a los demás como quieres que te traten cuando hablas.**",
+     "La amabilidad significa tener en cuenta cómo tus decisiones afectan a los demás. El respeto significa escuchar, dejar que otros terminen y responder a sus ideas sin menospreciarlos.",
+     "Todos cometemos errores al aprender. Anima a los demás en vez de burlarte de sus errores. Puedes estar en desacuerdo con respeto.",
+     "**Inténtalo:** Dile a un compañero una forma de mostrar respeto sin decir una palabra."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-classroom-orientation/values.en.svg",
+     "es": "media/learn/u1-classroom-orientation/values.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Four everyday commitments. Be Kind: Consider others; Be Respectful: Honor every voice; Be Present: Focus on learning; Do Your Best: Practice and grow",
+     "es": "Cuatro compromisos diarios. Sé amable: Ten en cuenta a los demás; Sé respetuoso: Valora cada voz; Mantente presente: Concéntrate en aprender; Da lo mejor de ti: Practica y mejora"
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c16",
+   "type": "concept",
+   "heading": {
+    "en": "Words Matter: Professional and Respectful Language",
+    "es": "Las palabras importan: lenguaje profesional y respetuoso"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**Choose words that respect people and fit the learning environment.**",
+     "Our classroom is a professional learning environment. Use appropriate language.",
+     "**Try it:** Rewrite “This assignment is stupid” as a respectful request for help."
+    ],
+    "es": [
+     "**Elige palabras que respeten a las personas y sean adecuadas para el ambiente de aprendizaje.**",
+     "Nuestro salón es un ambiente de aprendizaje profesional. Usa un lenguaje apropiado.",
+     "**Inténtalo:** Reformula «Esta tarea es una tontería» como una petición respetuosa de ayuda."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-classroom-orientation/words-matter.en.svg",
+     "es": "media/learn/u1-classroom-orientation/words-matter.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Words Matter. Think before you speak. Think: Pause and choose words.; Audience: Consider who can hear you.; Setting: Use school-appropriate language.; Respect: No profanity, slurs or degrading remarks in class.",
+     "es": "Las palabras importan. Piensa antes de hablar. Piensa: Haz una pausa y elige tus palabras.; Público: Considera quién te puede escuchar.; Situación: Usa lenguaje apropiado para la escuela.; Respeto: Sin groserías, insultos racistas ni expresiones denigrantes en clase."
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   },
+   "orient": "words",
+   "list": {
+    "en": [
+     "**Our expectation:** profanity, racial slurs, discriminatory insults and degrading remarks are not acceptable in class, even when joking, quoting a song or talking with friends.",
+     "**Register:** adapt your language to the audience, purpose and setting. Casual language isn't automatically wrong; here, choose school-appropriate words.",
+     "**Your identity:** your accent, dialect, home language and cultural identity deserve respect.",
+     "**Hearing it often doesn't make it okay:** a racial slur carries a history of harm. Familiarity, intent or group membership doesn't make its use acceptable here.",
+     "**In academic discussion:** refer to a slur without repeating it. No student must say or write one to complete an activity.",
+     "**When you're frustrated:** pause and choose words that explain what you need.",
+     "**If you slip:** stop, acknowledge the impact, restate respectfully and move forward.",
+     "**If someone targets you or another student:** seek help from a trusted adult. You are not responsible for confronting the person."
+    ],
+    "es": [
+     "**Nuestra expectativa:** las groserías, los insultos racistas, los comentarios discriminatorios y las expresiones denigrantes no son aceptables en clase, ni siquiera en broma, al citar una canción o al hablar con amistades.",
+     "**Registro:** adapta tu lenguaje al público, al propósito y a la situación. Las expresiones informales no son necesariamente incorrectas; aquí, elige palabras apropiadas para la escuela.",
+     "**Tu identidad:** tu acento, dialecto, lengua familiar e identidad cultural merecen respeto.",
+     "**Escucharla a menudo no la hace aceptable:** un insulto racista tiene una historia de daño. La familiaridad, la intención o la pertenencia a un grupo no hacen aceptable su uso aquí.",
+     "**En una conversación académica:** refiérete al insulto sin repetirlo. Nadie necesita decir ni escribir insultos para completar una actividad.",
+     "**Cuando sientas frustración:** haz una pausa y elige palabras que expliquen lo que necesitas.",
+     "**Si te equivocas:** detente, reconoce el impacto, reformula con respeto y sigue adelante.",
+     "**Si alguien te agrede verbalmente a ti o a otro estudiante:** busca ayuda de una persona adulta de confianza. No tienes la obligación de confrontar a quien lo hizo."
+    ]
+   }
+  },
+  {
+   "id": "c03",
+   "type": "concept",
+   "heading": {
+    "en": "Be Present. Do Your Best.",
+    "es": "Mantente presente. Da lo mejor de ti."
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**Curiosity and effort help you find your voice.**",
+     "Focus on the learning agenda and ask questions when you need help. Doing your best means making an honest effort, practicing and improving—not comparing yourself with everyone else.",
+     "Explore approved speech topics that genuinely interest you. Research can teach you ideas you may remember for the rest of your life.",
+     "**Try it:** What is one approved topic you would enjoy learning more about?"
+    ],
+    "es": [
+     "**La curiosidad y el esfuerzo te ayudan a encontrar tu voz.**",
+     "Concéntrate en la agenda de aprendizaje y pregunta cuando necesites ayuda. Dar lo mejor de ti significa esforzarte de verdad, practicar y mejorar, no compararte con todos los demás.",
+     "Explora temas de discurso aprobados que de verdad te interesen. La investigación puede enseñarte ideas que recordarás toda la vida.",
+     "**Inténtalo:** ¿Sobre qué tema aprobado te gustaría aprender más?"
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-classroom-orientation/values.en.svg",
+     "es": "media/learn/u1-classroom-orientation/values.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Four everyday commitments. Be Kind: Consider others; Be Respectful: Honor every voice; Be Present: Focus on learning; Do Your Best: Practice and grow",
+     "es": "Cuatro compromisos diarios. Sé amable: Ten en cuenta a los demás; Sé respetuoso: Valora cada voz; Mantente presente: Concéntrate en aprender; Da lo mejor de ti: Practica y mejora"
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c04",
+   "type": "concept",
+   "heading": {
+    "en": "Students Start the Class",
+    "es": "Los estudiantes comienzan la clase"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**Early is on time. On time is late.**",
+     "Arrive before the bell when possible, get settled and take out your laptop, charger and composition notebook. Open Today’s Lesson in Speaking Lab and start your journal without waiting for directions.",
+     "This is a planning habit for class, college and work. If a delay is outside your control, follow school procedures and get started when you can.",
+     "**Try it:** Practice opening Today’s Lesson and locating the journal prompt."
+    ],
+    "es": [
+     "**Llegar temprano es llegar a tiempo. Llegar justo a tiempo es llegar tarde.**",
+     "Llega antes del timbre cuando sea posible, prepárate y saca tu computadora, cargador y cuaderno de composición. Abre la lección de hoy en Speaking Lab y comienza tu diario sin esperar instrucciones.",
+     "Este hábito de planificación sirve para la clase, la universidad y el trabajo. Si un retraso está fuera de tu control, sigue los procedimientos escolares y comienza cuando puedas.",
+     "**Inténtalo:** Practica cómo abrir la lección de hoy y encontrar la pregunta del diario."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-classroom-orientation/routine.en.svg",
+     "es": "media/learn/u1-classroom-orientation/routine.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Early is on time. On time is late. Arrive: Before the bell; Get ready: Laptop • charger • notebook; Open: Today’s Lesson; Begin: Write your journal; Participate: Stand & Share",
+     "es": "Llegar temprano es llegar a tiempo. Llega: Antes del timbre; Prepárate: Computadora • cargador • cuaderno; Abre: La lección de hoy; Comienza: Escribe en tu diario; Participa: Stand & Share (comparte)"
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c05",
+   "type": "concept",
+   "heading": {
+    "en": "Your Learning Journal",
+    "es": "Tu diario de aprendizaje"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**Keep your own composition notebook and write every class day.**",
+     "Write the date, journal number and your response. Keep your notebook organized; it is your responsibility to bring and maintain it.",
+     "If you miss a class, find the prompt in Speaking Lab or Canvas and complete the missed entry. Every ten entries are graded together for a total of 100 points. Follow the teacher’s instructions for submission.",
+     "**Try it:** Set up your first notebook entry using the model."
+    ],
+    "es": [
+     "**Mantén tu propio cuaderno de composición y escribe cada día de clase.**",
+     "Escribe la fecha, el número de la entrada y tu respuesta. Mantén tu cuaderno organizado; es tu responsabilidad traerlo y cuidarlo.",
+     "Si faltas a clase, busca la pregunta en Speaking Lab o Canvas y completa la entrada pendiente. Cada diez entradas se califican juntas por un total de 100 puntos. Sigue las instrucciones del profesor para entregarlas.",
+     "**Inténtalo:** Prepara la primera entrada de tu cuaderno siguiendo el ejemplo."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-classroom-orientation/journal.en.svg",
+     "es": "media/learn/u1-classroom-orientation/journal.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Example format — use your own words. Date: Jan 6: Entry 1; Prompt: How can I help others learn?; My response: I can listen when others speak and ask questions at a good time.; Keep it organized: 10 entries = 100 points",
+     "es": "Formato de ejemplo: usa tus propias palabras. Fecha: 6 de enero: Entrada 1; Pregunta: ¿Cómo puedo ayudar a otros a aprender?; Mi respuesta: Puedo escuchar a los demás y preguntar en un momento adecuado.; Mantén el orden: 10 entradas = 100 puntos"
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c06",
+   "type": "concept",
+   "heading": {
+    "en": "Every Class Matters",
+    "es": "Cada clase cuenta"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**Attendance gives you opportunities to practice, receive feedback and grow.**",
+     "A speech course depends on being present for instruction, rehearsal and classmates’ presentations. If you miss class, check Speaking Lab and Canvas and communicate with your teacher about missed work and speaking opportunities.",
+     "Follow school attendance procedures and provide required documentation. Ask your teacher or counselor for help if attendance becomes difficult.",
+     "**Try it:** Name one thing you miss in a speech class that is hard to replace by reading slides."
+    ],
+    "es": [
+     "**La asistencia te da oportunidades de practicar, recibir comentarios y crecer.**",
+     "Un curso de expresión oral depende de estar presente para la instrucción, los ensayos y las presentaciones de tus compañeros. Si faltas, consulta Speaking Lab y Canvas y habla con tu profesor sobre el trabajo y las oportunidades de presentar que perdiste.",
+     "Sigue los procedimientos de asistencia de la escuela y entrega la documentación requerida. Pide ayuda a tu profesor u orientador si te resulta difícil asistir.",
+     "**Inténtalo:** Nombra algo que pierdes al faltar a una clase de expresión oral y que es difícil recuperar leyendo diapositivas."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-classroom-orientation/attendance.en.svg",
+     "es": "media/learn/u1-classroom-orientation/attendance.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Learning is more than reading slides. Be present: Instruction; Practice: Speaking and listening; Get feedback: Improve your next attempt; Catch up: Check agenda; ask for help",
+     "es": "Aprender es más que leer diapositivas. Asiste: Instrucción; Practica: Hablar y escuchar; Recibe comentarios: Mejora tu próximo intento; Ponte al día: Consulta la agenda y pide ayuda"
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c07",
+   "type": "concept",
+   "heading": {
+    "en": "Respect Every Speaker",
+    "es": "Respeta a cada orador"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**Give the teacher, classmates and substitutes the attention you would want.**",
+     "During direct instruction, listen rather than talk over the teacher. During speeches, stay seated, close computers, avoid side conversations and distracting expressions, and wait for a suitable moment to ask a nonurgent question. No gum while speaking. Earbuds stay away during speeches unless an accommodation applies.",
+     "Follow substitute teachers’ directions, be courteous and complete the assigned work. Imagine how it feels to learn an unfamiliar job. Help rather than make their work harder.",
+     "**Try it:** Show what a respectful audience looks like; discuss accessible alternatives to eye contact or sitting still."
+    ],
+    "es": [
+     "**Presta al profesor, a tus compañeros y a los suplentes la atención que tú querrías recibir.**",
+     "Durante la instrucción directa, escucha en vez de hablar mientras el profesor explica. Durante los discursos, permanece sentado, cierra la computadora, evita conversaciones y expresiones que distraigan y espera un momento adecuado para hacer una pregunta no urgente. No mastiques chicle al presentar. Guarda los auriculares durante los discursos, salvo si corresponde una adaptación.",
+     "Sigue las instrucciones de los profesores suplentes, sé cortés y completa el trabajo asignado. Imagina cómo se siente aprender un trabajo desconocido. Ayuda en vez de dificultar su tarea.",
+     "**Inténtalo:** Demuestra cómo actúa un público respetuoso; comenta alternativas accesibles al contacto visual o a permanecer inmóvil."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-classroom-orientation/audience.en.svg",
+     "es": "media/learn/u1-classroom-orientation/audience.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Give the attention you would want. Listen: No side conversations; Stay ready: Remain seated as appropriate; Reduce distractions: Close laptops; put earbuds away; Wait: Ask nonurgent questions later",
+     "es": "Presta la atención que tú querrías. Escucha: Sin conversaciones aparte; Mantente atento: Permanece sentado según corresponda; Reduce distracciones: Cierra la computadora; guarda auriculares; Espera: Pregunta después si no es urgente"
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c08",
+   "type": "concept",
+   "heading": {
+    "en": "Leaving the Classroom",
+    "es": "Salir del salón"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**Use passes responsibly and protect instructional time.**",
+     "For routine restroom requests, wait for an appropriate moment, raise your hand or ask the teacher, receive permission and sign out by the door. Use the third-floor restrooms unless directed otherwise; aim to return within about five minutes. Avoid unnecessary requests every class.",
+     "No routine passes during the first or last 15 minutes, or after 2 p.m. during the final block. If you are ill, notify the teacher and follow the nurse-pass and sign-out procedure when appropriate. Urgent medical needs and approved accommodations take priority.",
+     "**Try it:** Ask yourself: Is this a routine request, or do I need immediate help?"
+    ],
+    "es": [
+     "**Usa los pases de manera responsable y protege el tiempo de aprendizaje.**",
+     "Para ir al baño de forma habitual, espera un momento adecuado, levanta la mano o pregunta al profesor, recibe permiso y registra tu salida junto a la puerta. Usa los baños del tercer piso salvo que te indiquen otra cosa; procura regresar en unos cinco minutos. Evita pedir pases innecesarios en cada clase.",
+     "No se dan pases habituales durante los primeros ni los últimos 15 minutos, ni después de las 2 p. m. en el último bloque. Si te sientes enfermo, avisa al profesor y sigue el procedimiento del pase a enfermería y del registro de salida cuando corresponda. Las necesidades médicas urgentes y las adaptaciones aprobadas tienen prioridad.",
+     "**Inténtalo:** Pregúntate: ¿es una solicitud habitual o necesito ayuda inmediata?"
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-classroom-orientation/passes.en.svg",
+     "es": "media/learn/u1-classroom-orientation/passes.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Urgent medical needs and accommodations come first. Wait: Appropriate time; Ask: Teacher permission; Sign out: By the door; Return: About five minutes",
+     "es": "Las necesidades médicas urgentes y las adaptaciones tienen prioridad. Espera: Momento adecuado; Pregunta: Permiso del profesor; Registra: La salida junto a la puerta; Regresa: En unos cinco minutos"
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c09",
+   "type": "concept",
+   "heading": {
+    "en": "Take Care of Our Space",
+    "es": "Cuida nuestro espacio"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**Leave our shared classroom ready for the next group.**",
+     "Food and snacks require permission. Drinks need lids. The teacher does not normally provide snacks except on special occasions. Follow any approved medical arrangements.",
+     "Keep tables clean, throw away trash, and never write or draw on furniture. Push your chair in before leaving. During the last block, stack chairs on the tables as directed, with safe alternatives when needed.",
+     "**Try it:** Do a ten-second check of your space before leaving."
+    ],
+    "es": [
+     "**Deja nuestro salón compartido listo para el siguiente grupo.**",
+     "La comida y los bocadillos requieren permiso. Las bebidas deben tener tapa. El profesor normalmente no ofrece bocadillos, salvo en ocasiones especiales. Sigue los acuerdos médicos aprobados.",
+     "Mantén las mesas limpias, tira la basura y nunca escribas ni dibujes sobre los muebles. Coloca tu silla debajo de la mesa antes de salir. Durante el último bloque, coloca las sillas sobre las mesas según las instrucciones, con alternativas seguras cuando sean necesarias.",
+     "**Inténtalo:** Revisa tu espacio durante diez segundos antes de salir."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-classroom-orientation/space.en.svg",
+     "es": "media/learn/u1-classroom-orientation/space.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Our classroom is a shared space. Food: Permission first; Drinks: Keep a lid on; Tables: Clean; no writing; Chairs: Push in; last block as directed",
+     "es": "Nuestro salón es un espacio compartido. Comida: Primero pide permiso; Bebidas: Con tapa; Mesas: Limpias; no escribas; Sillas: En su lugar; último bloque según indicaciones"
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c10",
+   "type": "concept",
+   "heading": {
+    "en": "Own Your Responsibilities",
+    "es": "Asume tus responsabilidades"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**Deadlines help us practice reliability for the future.**",
+     "Plan ahead so your work and speeches are ready on the assigned date. Being ready to present on time is one of the habits this class develops. If something interferes, communicate early and ask about approved arrangements.",
+     "Follow the course’s confirmed late-work and grading policies, including quarter and semester deadlines. The teacher will explain any reductions and approved exceptions.",
+     "**Try it:** Write one plan for being ready before your next deadline."
+    ],
+    "es": [
+     "**Los plazos nos ayudan a practicar la responsabilidad para el futuro.**",
+     "Planifica con anticipación para tener tus trabajos y discursos listos en la fecha asignada. Estar preparado para presentar a tiempo es uno de los hábitos que desarrolla esta clase. Si surge un impedimento, comunícate con anticipación y pregunta por los acuerdos aprobados.",
+     "Sigue las políticas confirmadas del curso sobre trabajos atrasados y calificaciones, incluidos los plazos del trimestre y semestre. El profesor explicará las reducciones y excepciones aprobadas.",
+     "**Inténtalo:** Escribe un plan para estar listo antes de tu próximo plazo."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-classroom-orientation/deadlines.en.svg",
+     "es": "media/learn/u1-classroom-orientation/deadlines.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Plan ahead. Communicate early. Plan: Know the due date; Prepare: Break work into steps; Practice: Rehearse before class; Communicate: Ask early if a problem arises",
+     "es": "Planifica con anticipación. Comunícate pronto. Planifica: Conoce la fecha de entrega; Prepárate: Divide el trabajo en pasos; Practica: Ensaya antes de clase; Comunícate: Pregunta pronto si surge un problema"
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c11",
+   "type": "concept",
+   "heading": {
+    "en": "Everyone Has a Voice",
+    "es": "Todas las personas tienen voz"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**We learn by speaking, listening, making mistakes and improving together.**",
+     "Each major speech is worth 100 performance points. Normally, present during your assigned class period with your peers. Small-group practice is welcome; it does not normally replace the classroom performance. Approved accommodations and alternate arrangements are honored.",
+     "Speaking anxiety is common. If nerves feel overwhelming, talk privately with your teacher. Together you can plan smaller practice steps and supports. Completing speaking assignments is essential to demonstrating the course skills.",
+     "**Try it:** Choose a preparation step you could use before a speech: rehearse, make cue cards, or ask for feedback."
+    ],
+    "es": [
+     "**Aprendemos al hablar, escuchar, cometer errores y mejorar juntos.**",
+     "Cada discurso importante vale 100 puntos de desempeño. Normalmente, presenta durante tu periodo de clase asignado ante tus compañeros. Puedes practicar en grupos pequeños; normalmente eso no sustituye la presentación en clase. Se respetan las adaptaciones y los acuerdos alternativos aprobados.",
+     "La ansiedad al hablar en público es común. Si los nervios te abruman, habla en privado con tu profesor. Juntos pueden planificar pasos de práctica más pequeños y apoyos. Completar las presentaciones es esencial para demostrar las habilidades del curso.",
+     "**Inténtalo:** Elige un paso de preparación para antes de un discurso: ensayar, preparar tarjetas o pedir comentarios."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-classroom-orientation/speech.en.svg",
+     "es": "media/learn/u1-classroom-orientation/speech.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Confidence develops through supported practice. Prepare: Organize your ideas; Rehearse: Try a smaller setting; Present: Share with your class; Reflect: Learn and improve",
+     "es": "La confianza se desarrolla con práctica y apoyo. Prepárate: Organiza tus ideas; Ensaya: Prueba en un grupo pequeño; Presenta: Comparte con tu clase; Reflexiona: Aprende y mejora"
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c12",
+   "type": "concept",
+   "heading": {
+    "en": "Technology with Purpose",
+    "es": "Tecnología con propósito"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**Your district computer is a learning tool.**",
+     "Bring your district laptop and charger every day. Use Speaking Lab, Canvas and approved resources; avoid games, unrelated videos and other off-task activity. Close your computer when directed, especially during speeches.",
+     "Follow the school’s personal-device storage procedure and current Kansas restrictions. Use approved headphones with district learning modules or accommodations as directed. Medical and educational device exceptions must follow approved arrangements.",
+     "**Try it:** Identify the materials you will bring to every class."
+    ],
+    "es": [
+     "**Tu computadora del distrito es una herramienta de aprendizaje.**",
+     "Trae tu computadora del distrito y tu cargador todos los días. Usa Speaking Lab, Canvas y los recursos aprobados; evita juegos, videos no relacionados y otras actividades ajenas a la clase. Cierra tu computadora cuando se indique, especialmente durante los discursos.",
+     "Sigue el procedimiento escolar para guardar dispositivos personales y las restricciones vigentes de Kansas. Usa auriculares aprobados con los módulos de aprendizaje del distrito o las adaptaciones según se indique. Las excepciones médicas y educativas para dispositivos deben seguir los acuerdos aprobados.",
+     "**Inténtalo:** Identifica los materiales que traerás a cada clase."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-classroom-orientation/tech.en.svg",
+     "es": "media/learn/u1-classroom-orientation/tech.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Bring your district laptop and charger. Use for learning: Speaking Lab • Canvas • research; Stay focused: Avoid games and unrelated media; Respect the speaker: Close your laptop as directed; Follow device rules: Approved devices and accommodations",
+     "es": "Trae tu computadora del distrito y cargador. Usa para aprender: Speaking Lab • Canvas • investigación; Concéntrate: Evita juegos y contenido ajeno; Respeta al orador: Cierra la computadora según se indique; Sigue las reglas: Dispositivos y adaptaciones aprobados"
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   }
+  },
+  {
+   "id": "c15",
+   "type": "concept",
+   "heading": {
+    "en": "Communicating Professionally: Emailing Your Teacher",
+    "es": "Comunicación profesional: Cómo escribirle un correo a tu profesor"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**The subject tells what the email is about. The message explains what you need.**",
+     "Use your school email account. For routine assignment questions, check Speaking Lab and Canvas first. Keep the subject short and specific.",
+     "Start with a greeting, identify yourself and your class period, explain your situation in short paragraphs, ask a clear question and close respectfully. Review before sending. Email is not for emergencies.",
+     "**Try it:** Open the email mini-lesson and practice writing a message without sending it."
+    ],
+    "es": [
+     "**El asunto indica de qué trata el correo. El mensaje explica lo que necesitas.**",
+     "Usa tu cuenta de correo escolar. Para preguntas habituales sobre tareas, revisa primero Speaking Lab y Canvas. Escribe un asunto breve y específico.",
+     "Comienza con un saludo, indica tu nombre y periodo, explica tu situación en párrafos breves, haz una pregunta concreta y despídete con respeto. Revisa antes de enviar. El correo no es para emergencias.",
+     "**Inténtalo:** Abre la minilección de correo y practica redactar un mensaje sin enviarlo."
+    ]
+   },
+   "orient": "email-link"
+  },
+  {
+   "id": "c17",
+   "type": "concept",
+   "heading": {
+    "en": "Presenting Your Best Self: Interview Skills",
+    "es": "Presenta lo mejor de ti: habilidades para entrevistas"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**Prepare, listen, answer clearly and act respectfully.**",
+     "An interview is a two-way conversation about an opportunity. You can use skills from Speech class to explain your strengths, listen carefully and ask useful questions.",
+     "Arrive early, research the opportunity and choose clean, neat clothing appropriate for the setting. Professional dress does not require expensive clothes; cultural clothing, religious attire and accessibility needs are respected.",
+     "Use a respectful greeting, complete thoughts and specific examples. Practice the extended Interview Skills mini-lesson when preparing for a job, scholarship, college or leadership opportunity.",
+     "**Try it:** Name one communication habit that could help you in an interview."
+    ],
+    "es": [
+     "**Prepárate, escucha, responde con claridad y actúa con respeto.**",
+     "Una entrevista es una conversación en ambas direcciones sobre una oportunidad. Puedes usar las habilidades de oratoria para explicar tus fortalezas, escuchar con atención y hacer preguntas útiles.",
+     "Llega con tiempo, investiga la oportunidad y elige ropa limpia, cuidada y adecuada para la situación. Vestir de manera profesional no exige ropa cara; se respetan la vestimenta cultural o religiosa y las necesidades de accesibilidad.",
+     "Usa un saludo respetuoso, expresa ideas completas y ofrece ejemplos concretos. Practica la minilección ampliada de entrevistas cuando te prepares para un empleo, una beca, la universidad o una oportunidad de liderazgo.",
+     "**Inténtalo:** Menciona un hábito de comunicación que podría ayudarte en una entrevista."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-classroom-orientation/interview-journey.en.svg",
+     "es": "media/learn/u1-classroom-orientation/interview-journey.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Your interview journey. Prepare. Listen. Respond. Prepare: Research, plan, gather examples.; Arrive ready: Be early; dress for the setting.; Connect: Greet, listen, answer clearly.; Close: Ask a question and say thank you.",
+     "es": "Tu camino hacia la entrevista. Prepárate. Escucha. Responde. Prepárate: Investiga, planifica y reúne ejemplos.; Llega preparado: Llega con tiempo; viste para la ocasión.; Conecta: Saluda, escucha y responde con claridad.; Despídete: Haz una pregunta y da las gracias."
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   },
+   "orient": "interview-link"
+  },
+  {
+   "id": "c13",
+   "type": "concept",
+   "heading": {
+    "en": "Academic Integrity",
+    "es": "Integridad académica"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**You do the thinking. Your speech stays yours.**",
+     "Write your own speech. AI may identify and correct spelling or grammar within assignment instructions; it must not write your speech or replace your ideas. Verify research yourself. Never invent evidence or sources.",
+     "Credit borrowed ideas even when you paraphrase. In written work use quotation marks for exact words, and include required references. In your speech, give oral credit for quotations, paraphrases and evidence.",
+     "**Try it:** Explain the difference between using AI to correct spelling and asking AI to write your speech."
+    ],
+    "es": [
+     "**Tú haces el trabajo intelectual. Tu discurso sigue siendo tuyo.**",
+     "Escribe tu propio discurso. La IA puede identificar y corregir errores de ortografía o gramática según las instrucciones de la tarea; no debe escribir tu discurso ni sustituir tus ideas. Verifica la investigación tú mismo. Nunca inventes pruebas ni fuentes.",
+     "Reconoce las ideas ajenas incluso cuando las expreses con tus propias palabras. En el trabajo escrito usa comillas para las palabras exactas e incluye las referencias requeridas. En tu discurso, atribuye oralmente las citas, paráfrasis y pruebas.",
+     "**Inténtalo:** Explica la diferencia entre usar IA para corregir la ortografía y pedirle que escriba tu discurso."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-classroom-orientation/integrity.en.svg",
+     "es": "media/learn/u1-classroom-orientation/integrity.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "AI can refine grammar; it cannot replace your thinking. Write: Your own speech; Refine: Spelling and grammar only; Verify: Real research and evidence; Credit: Oral citations and references",
+     "es": "La IA puede corregir la gramática, no sustituir tus ideas. Escribe: Tu propio discurso; Corrige: Solo ortografía y gramática; Verifica: Investigación y pruebas reales; Atribuye: Citas orales y referencias"
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   },
+   "list": {
+    "en": [
+     "**Grammar correction:** Before: My brother play guitar every day. → After: My brother plays guitar every day. Same idea; grammar only.",
+     "**Direct quote — fictional example:** Before: Fictional author Lee: “Practice makes familiar tasks easier.” → After: Lee writes, “Practice makes familiar tasks easier.” Add the source in your reference list. Exact words: quote and credit. This is a fictional teaching example, not research.",
+     "**Paraphrase — fictional example:** Before: Lee’s idea: “Practice makes familiar tasks easier.” → After: Lee suggests that repeating a task can make it easier to perform. Add the source to your references. New wording; still credit the idea.",
+     "**Plagiarism:** Before: Repeat the author’s claim as your own. → After: Name the author and use quotation marks for exact wording. Credit is required even when you change the wording."
+    ],
+    "es": [
+     "**Corrección gramatical:** Antes: Mi hermano tocar la guitarra todos los días. → Después: Mi hermano toca la guitarra todos los días. La misma idea; solo se corrige la gramática.",
+     "**Cita directa — ejemplo ficticio:** Antes: Autor ficticio Lee: «La práctica facilita las tareas conocidas». → Después: Lee escribe: «La práctica facilita las tareas conocidas». Añade la fuente a tus referencias. Palabras exactas: cita y atribuye. Este es un ejemplo ficticio, no una investigación.",
+     "**Paráfrasis — ejemplo ficticio:** Antes: Idea de Lee: «La práctica facilita las tareas conocidas». → Después: Lee sugiere que repetir una tarea puede facilitar su realización. Añade la fuente a tus referencias. Palabras nuevas; aun así atribuye la idea.",
+     "**Plagio:** Antes: Repite la afirmación del autor como si fuera tuya. → Después: Nombra al autor y usa comillas para las palabras exactas. Debes atribuir la idea incluso cuando cambias las palabras."
+    ]
+   }
+  },
+  {
+   "id": "c14",
+   "type": "concept",
+   "heading": {
+    "en": "A Safe Classroom",
+    "es": "Un salón seguro"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "**Follow the posted emergency procedures and official directions.**",
+     "Your teacher will review the posted instructions for Hold, Secure, Lockdown, Evacuate and Shelter, including the approved procedures for fire, tornado and earthquake. Follow official announcements and the teacher’s directions.",
+     "Our classroom has a telephone, intercom and emergency communication equipment. Learn their approved use in person. Never activate actual alerts for practice or a joke. If immediate help is needed, alert staff and follow emergency procedures; do not rely on email.",
+     "Stay with the group as directed and be ready for attendance checks. Ask privately about your individual assistance plan. Do not improvise routes or actions.",
+     "**Try it:** With your teacher, locate the posted procedures and listen to the in-person safety briefing."
+    ],
+    "es": [
+     "**Sigue los procedimientos de emergencia publicados y las instrucciones oficiales.**",
+     "Tu profesor repasará las instrucciones publicadas para Hold, Secure, Lockdown, Evacuate y Shelter, incluidos los procedimientos aprobados para incendios, tornados y terremotos. Sigue los avisos oficiales y las indicaciones del profesor.",
+     "Nuestro salón cuenta con teléfono, intercomunicador y equipos de comunicación de emergencia. Aprende su uso autorizado en persona. Nunca actives alertas reales para practicar ni como broma. Si necesitas ayuda inmediata, avisa al personal y sigue los procedimientos de emergencia; no dependas del correo electrónico.",
+     "Permanece con el grupo según las indicaciones y prepárate para los controles de asistencia. Pregunta en privado sobre tu plan individual de asistencia. No improvises rutas ni acciones.",
+     "**Inténtalo:** Con tu profesor, localiza los procedimientos publicados y escucha la explicación de seguridad en persona."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-classroom-orientation/safety.en.svg",
+     "es": "media/learn/u1-classroom-orientation/safety.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Learn the posted procedures with your teacher. Fire: Follow evacuation directions; Tornado: Follow shelter directions; Earthquake: Follow protective instructions; Hold / Lockdown: Follow the official announcement",
+     "es": "Aprende los procedimientos publicados con tu profesor. Incendio: Sigue las instrucciones de evacuación; Tornado: Sigue las instrucciones de refugio; Terremoto: Sigue las instrucciones de protección; Hold / Lockdown: Sigue el aviso oficial"
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
+    "license": "original"
+   },
+   "list": {
+    "en": [
+     "**Hold:** stay in the assigned area and follow directions until the all clear.",
+     "**Secure:** go inside and follow school directions.",
+     "**Lockdown:** follow official instructions immediately; stay quiet as directed.",
+     "**Evacuate:** follow the approved evacuation instructions; stay with the group as directed.",
+     "**Shelter:** use the approved protective action for the hazard."
+    ],
+    "es": [
+     "**Hold (¡Esperen!):** permanece en el área asignada y sigue las indicaciones hasta que se anuncie el fin de la situación.",
+     "**Secure (¡Protejan!):** entra al edificio y sigue las indicaciones de la escuela.",
+     "**Lockdown (¡Cierre de emergencia!):** sigue de inmediato las instrucciones oficiales y guarda silencio según las indicaciones.",
+     "**Evacuate (¡Evacúen!):** sigue las instrucciones de evacuación aprobadas y permanece con el grupo según las indicaciones.",
+     "**Shelter (¡Buscar resguardo!):** sigue la medida de protección aprobada para el peligro."
+    ]
+   },
+   "orient": "safety"
+  },
+  {
+   "id": "c20",
+   "type": "concept",
+   "heading": {
+    "en": "Classroom Readiness Lab",
+    "es": "Laboratorio: listos para aprender"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "minutes": 15,
+   "orient": "readiness",
+   "body": {
+    "en": [
+     "Work through real classroom situations one at a time. Choose a response, read the feedback, and try again if you like. On the first day, start with the eight core situations. The others are additional practice you can return to any time, and you can finish the core situations later if you run out of time.",
+     "Then, in your composition notebook, answer one or more of these questions in your own words."
+    ],
+    "es": [
+     "Resuelve situaciones reales del salón, una a la vez. Elige una respuesta, lee la retroalimentación y vuelve a intentarlo si quieres. El primer día, empieza con las ocho situaciones principales. Las demás son práctica adicional a la que puedes volver cuando quieras, y puedes terminar las principales más tarde si se acaba el tiempo.",
+     "Después, en tu cuaderno de composición, responde una o más de estas preguntas con tus propias palabras."
+    ]
+   },
+   "list": {
+    "en": [
+     "What does the Golden Principle mean to you?",
+     "Which habit will help you become a stronger learner?",
+     "Which habit might be difficult for you?",
+     "What is one action you can take to improve?",
+     "How can you protect another student’s right to learn?"
+    ],
+    "es": [
+     "¿Qué significa para ti el principio de oro?",
+     "¿Qué hábito te ayudará a aprender mejor?",
+     "¿Qué hábito podría resultarte difícil?",
+     "¿Qué acción puedes tomar para mejorar?",
+     "¿Cómo puedes proteger el derecho de otro estudiante a aprender?"
+    ]
+   }
+  }
+ ]
+}

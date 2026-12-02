@@ -1,0 +1,130 @@
+{
+ "$comment": "TA1-14 (Mr. Bennett, Nov 30, 2026): Speaking Practice Reflections, an isolated prototype (Claude draft; Spanish machine-reviewed). One entry per practice card (lesson:card). Prompts are specific to that lesson's objectives and never repeated word for word elsewhere. Answers are kept only in this browser (speakup-practice-v1), never sent, never graded, never in backups; nothing is required and nothing locks. The production filter removes this file until it is approved. Docs: docs/c12/practice/SPEAKING_PRACTICE_REFLECTIONS.md.",
+ "schema": 1,
+ "status": "draft",
+ "review": {
+  "en": "draft",
+  "es": "draft"
+ },
+ "confidence": {
+  "label": {
+   "en": "How confident did you feel while speaking? (optional)",
+   "es": "¿Qué tan seguro te sentiste al hablar? (opcional)"
+  },
+  "levels": [
+   {
+    "en": "Not yet",
+    "es": "Todavía no"
+   },
+   {
+    "en": "A little",
+    "es": "Un poco"
+   },
+   {
+    "en": "Somewhat",
+    "es": "Más o menos"
+   },
+   {
+    "en": "Mostly",
+    "es": "Bastante"
+   },
+   {
+    "en": "Very",
+    "es": "Mucho"
+   }
+  ],
+  "note": {
+   "en": "This is your own feeling, not a measure of your speaking.",
+   "es": "Es tu propia sensación, no una medida de cómo hablas."
+  }
+ },
+ "items": {
+  "u1-speech-anxiety:c07": {
+   "module": 1,
+   "lesson": {
+    "en": "Speech Anxiety and Confidence",
+    "es": "Ansiedad al hablar y confianza"
+   },
+   "activity": {
+    "en": "Try a short opening (partner)",
+    "es": "Ensaya un inicio breve (en pareja)"
+   },
+   "purposes": [
+    "active listening",
+    "communication apprehension",
+    "self-awareness",
+    "goal setting"
+   ],
+   "prompts": [
+    {
+     "id": "heard",
+     "purpose": "active listening",
+     "q": {
+      "en": "What did your partner's object represent to them? (No names needed.)",
+      "es": "¿Qué representaba el objeto de tu compañero para esa persona? (No hace falta escribir nombres.)"
+     },
+     "alt": {
+      "en": "What did you practice, and what did you notice about your own message?",
+      "es": "¿Qué practicaste y qué notaste sobre tu propio mensaje?"
+     },
+     "starters": {
+      "en": [
+       "My partner's object represents ___.",
+       "One detail I remember is ___."
+      ],
+      "es": [
+       "El objeto de mi compañero representa ___.",
+       "Un detalle que recuerdo es ___."
+      ]
+     },
+     "altStarters": {
+      "en": [
+       "I practiced ___.",
+       "I noticed that my message ___."
+      ],
+      "es": [
+       "Practiqué ___.",
+       "Noté que mi mensaje ___."
+      ]
+     }
+    },
+    {
+     "id": "felt",
+     "purpose": "communication apprehension",
+     "q": {
+      "en": "How did you feel while speaking, and did one of your two strategies help?",
+      "es": "¿Cómo te sentiste al hablar y te ayudó alguna de tus dos estrategias?"
+     },
+     "starters": {
+      "en": [
+       "While I spoke, I noticed ___.",
+       "The strategy ___ helped me ___."
+      ],
+      "es": [
+       "Mientras hablaba, noté ___.",
+       "La estrategia ___ me ayudó a ___."
+      ]
+     }
+    },
+    {
+     "id": "next",
+     "purpose": "goal setting",
+     "q": {
+      "en": "What is one thing you could improve next time you speak?",
+      "es": "¿Qué es una cosa que podrías mejorar la próxima vez que hables?"
+     },
+     "starters": {
+      "en": [
+       "Next time, I will ___.",
+       "One strategy I want to keep practicing is ___."
+      ],
+      "es": [
+       "La próxima vez, voy a ___.",
+       "Una estrategia que quiero seguir practicando es ___."
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

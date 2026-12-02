@@ -104,7 +104,13 @@
    "pronounce": {
     "en": "sih-MAN-tik NOYZ"
    },
-   "cognate": true
+   "cognate": true,
+   "cognateWords": [
+    {
+     "en": "semantic",
+     "es": "semántico"
+    }
+   ]
   },
   {
    "id": "physical-noise",
@@ -113,13 +119,61 @@
     "es": "ruido físico"
    },
    "def": {
-    "en": "External interference such as competing sounds.",
-    "es": "Interferencia externa, como sonidos que compiten entre sí."
+    "en": "Interference from the environment, such as competing sounds or construction outside.",
+    "es": "Interferencia del entorno, como sonidos que compiten o una obra afuera."
    },
    "pronounce": {
     "en": "FIZ-ih-kuhl NOYZ"
    },
-   "cognate": true
+   "cognate": true,
+   "cognateWords": [
+    {
+     "en": "physical",
+     "es": "físico"
+    }
+   ]
+  },
+  {
+   "id": "physiological-noise",
+   "term": {
+    "en": "physiological noise",
+    "es": "ruido fisiológico"
+   },
+   "def": {
+    "en": "Interference from the body, such as hunger, tiredness or a headache.",
+    "es": "Interferencia del cuerpo, como el hambre, el cansancio o un dolor de cabeza."
+   },
+   "pronounce": {
+    "en": "fiz-ee-uh-LOJ-ih-kuhl NOYZ"
+   },
+   "cognate": true,
+   "cognateWords": [
+    {
+     "en": "physiological",
+     "es": "fisiológico"
+    }
+   ]
+  },
+  {
+   "id": "psychological-noise",
+   "term": {
+    "en": "psychological noise",
+    "es": "ruido psicológico"
+   },
+   "def": {
+    "en": "Interference from thoughts and feelings, such as worry or a strong opinion.",
+    "es": "Interferencia de los pensamientos y sentimientos, como la preocupación o una opinión muy firme."
+   },
+   "pronounce": {
+    "en": "sy-kuh-LOJ-ih-kuhl NOYZ"
+   },
+   "cognate": true,
+   "cognateWords": [
+    {
+     "en": "psychological",
+     "es": "psicológico"
+    }
+   ]
   }
  ],
  "take": {

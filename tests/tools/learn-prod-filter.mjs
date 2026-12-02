@@ -72,7 +72,19 @@ export function filterArtifact(out) {
       report.extended.push(...xa.filter(a => !ak.includes(a)).map(a => "area " + (a && a.id || "?")));
       if (report.extended.length) { changed = true; X = ak.length ? Object.assign({}, X, { areas: ak, lessons: xk }) : undefined; }
     }
-    if (changed) { const out2 = Object.assign({}, M, { placements: kept }); if (X === undefined) delete out2.extended; else out2.extended = X; wj(join(learnDir, "index.json"), out2); }
+    // TA1-04 (Nov 30): module language support files (data/learn/language/mN.json) ship only when approved in both languages;
+    // an unapproved file is removed with its manifest entry, so the site never asks for it.
+    let LG = M.language;
+    if (LG && typeof LG === "object") { const k2 = {};
+      for (const [k, f] of Object.entries(LG)) { if (k.startsWith("$")) { k2[k] = f; continue; }
+        let Q = null; const fp = join(out, String(f)); try { Q = JSON.parse(readFileSync(fp, "utf8")); } catch (e) {}
+        if (Q && Q.status === "approved" && Q.review && Q.review.en === "approved" && Q.review.es === "approved") k2[k] = f;
+        else { if (existsSync(fp)) rmSync(fp); report.files.push(String(f)); changed = true; } }
+      LG = Object.keys(k2).some(k => !k.startsWith("$")) ? k2 : undefined; if (LG === undefined) changed = true; }
+    const lgDir = join(learnDir, "language");
+    if (existsSync(lgDir)) for (const f of readdirSync(lgDir)) if (!LG || !Object.values(LG).includes("data/learn/language/" + f)) { rmSync(join(lgDir, f)); report.files.push("data/learn/language/" + f); }
+    if (existsSync(lgDir) && !readdirSync(lgDir).length) rmSync(lgDir, { recursive: true });
+    if (changed) { const out2 = Object.assign({}, M, { placements: kept }); if (X === undefined) delete out2.extended; else out2.extended = X; if (LG === undefined) delete out2.language; else out2.language = LG; wj(join(learnDir, "index.json"), out2); }
   }
   // 3. Objective checks
   const OC = D.objchecks, days = {};
@@ -105,6 +117,13 @@ export function filterArtifact(out) {
   }
   // 6. L6.1: proposed lesson revisions are for the teacher's review only; they never ship.
   if (existsSync(join(out, "data", "lesson-proposals.json"))) { rmSync(join(out, "data", "lesson-proposals.json")); report.files.push("data/lesson-proposals.json"); }
+  // TA1-12 (Nov 30, 2026): Master Tester Mode is for the development preview and private review builds only; its code check
+  //    and bypasses never reach the official student website.
+  if (existsSync(join(out, "js", "tester.js"))) { rmSync(join(out, "js", "tester.js")); report.files.push("js/tester.js"); }
+  // TA1-14 / TA1-15 (Nov 30, 2026): the reflection and Remember & Explore prototypes ship only once Mr. Bennett approves them.
+  for (const f of ["practice-reflections.json", "explore-cards.json", "word-coach.json", "anxiety-toolkit.json", "recognition.json", "vocal-delivery.json", "pvlegs-symbols.json", "sw-takeaway.json", "skillscore-intro.json", "review-flashcards.json", "speech-builder.json", "theory-pilot.json", "tiwy-achievements.json", "orientation.json"]) { const fp = join(out, "data", "prototypes", f);
+    if (existsSync(fp)) { let ok = false; try { const X = JSON.parse(readFileSync(fp, "utf8")); ok = X.status === "approved" && X.review && X.review.en === "approved" && X.review.es === "approved"; } catch (e) {}
+      if (!ok) { rmSync(fp); report.files.push("data/prototypes/" + f); } } }
   // 7. C12 (Nov 27, 2026): SkillScore question banks ship only when approved in both languages and their lesson ships;
   //    the lesson-badge list only when approved. Drafts never reach students.
   const skills = join(out, "data", "learn", "skills");
@@ -120,6 +139,17 @@ export function filterArtifact(out) {
     if (!(R && R.status === "approved" && R.review && R.review.en === "approved" && R.review.es === "approved")) { rmSync(join(reviews, f)); report.files.push("data/learn/review/" + f); }
   }
   if (existsSync(reviews) && !readdirSync(reviews).length) rmSync(reviews, { recursive: true });
+  // TA1 follow-up (Nov 30): achievement emblems (media/achievements/) ship only when an active badge names them (emblem).
+  const emd = join(out, "media", "achievements");
+  if (existsSync(emd)) { let A = null; try { A = JSON.parse(readFileSync(join(out, "data", "achievements.json"), "utf8")); } catch (e) {}
+    const used = new Set(((A && A.badges) || []).filter(b => b.status === "active" && b.emblem).map(b => b.emblem));
+    for (const f of readdirSync(emd)) if (!used.has("media/achievements/" + f)) { rmSync(join(emd, f)); report.files.push("media/achievements/" + f); }
+    if (!readdirSync(emd).length) rmSync(emd, { recursive: true }); }
+  // TA1 follow-up (Nov 30): conversation checks for understanding ship only when approved in both languages.
+  const ckd = join(out, "data", "learn", "convo-checks");
+  if (existsSync(ckd)) { for (const f of readdirSync(ckd)) { let Q = null; try { Q = JSON.parse(readFileSync(join(ckd, f), "utf8")); } catch (e) {}
+    if (!(Q && Q.status === "approved" && Q.review && Q.review.en === "approved" && Q.review.es === "approved")) { rmSync(join(ckd, f)); report.files.push("data/learn/convo-checks/" + f); } }
+    if (!readdirSync(ckd).length) rmSync(ckd, { recursive: true }); }
   // Nov 28, 2026 (finding 003): scenario questions ship only when approved in both languages.
   const scens = join(out, "data", "learn", "scenarios");
   if (existsSync(scens)) for (const f of readdirSync(scens)) {
@@ -175,7 +205,10 @@ export function filterArtifact(out) {
   rewrite(thy, T => { const before = T.entries.length; T.entries = T.entries.filter(e => e.status === "approved"); return before !== T.entries.length ? "data/theory-library.json: " + (before - T.entries.length) + " unapproved entries" : null; });
   rewrite(join(out, "data", "speaking-way.json"), S => { const held = new Set((S.posters || []).filter(p => p.status === "held").map(p => p.id)); if (!held.size) return null;
     S.posters = S.posters.filter(p => !held.has(p.id)); S.placements = (S.placements || []).filter(p => !(p.kind === "poster" && held.has(p.poster))); return "data/speaking-way.json: held posters " + [...held].join(", "); });
-  rewrite(duke, C => { let n = 0; for (const k of Object.keys(C.categories || {})) for (const x of ["proposed", "withdrawn", "currentReview"]) if (x in C.categories[k]) { delete C.categories[k][x]; n++; } return n ? "data/companion.json: " + n + " draft blocks" : null; });
+  rewrite(duke, C => { let n = 0; for (const k of Object.keys(C.categories || {})) for (const x of ["proposed", "withdrawn", "currentReview"]) if (x in C.categories[k]) { delete C.categories[k][x]; n++; }
+    // TA3 decisions (Dec 1, 21:28, §6): proposed lesson tips (the orientation tip) never ship until approved into tips.
+    if ("proposedTips" in C) { delete C.proposedTips; n++; }
+    return n ? "data/companion.json: " + n + " draft blocks" : null; });
   rewrite(sup, S => { let n = 0; for (const a of S.assignments || []) { if (a.draftRubrics) { n += a.draftRubrics.length; delete a.draftRubrics; } a.rubrics = (a.rubrics || []).filter(r => r.status === "approved" || (n++, false)); } return n ? "data/supports.json: " + n + " unapproved rubrics" : null; });
   // Folders left empty by the removals go too.
   const prune = d => { if (!existsSync(d)) return; for (const e of readdirSync(d, { withFileTypes: true })) if (e.isDirectory()) prune(join(d, e.name)); if (!readdirSync(d).length && d !== join(out, "media", "narration")) rmSync(d, { recursive: true }); };
@@ -190,6 +223,9 @@ export function verifyArtifact(dir) {
   // C10.4: an instructor review build marks its index.html; production must never carry the mark.
   if (existsSync(join(dir, "index.html")) && /<html[^>]*\bdata-sl-review=/.test(readFileSync(join(dir, "index.html"), "utf8"))) bad.push("index.html is marked as an instructor review build (data-sl-review)");
   if (existsSync(join(dir, "data", "lesson-proposals.json"))) bad.push("data/lesson-proposals.json is in the artifact (teacher review only)");
+  for (const f of ["practice-reflections.json", "explore-cards.json", "word-coach.json", "anxiety-toolkit.json", "recognition.json", "vocal-delivery.json", "pvlegs-symbols.json", "sw-takeaway.json", "skillscore-intro.json", "review-flashcards.json", "speech-builder.json", "theory-pilot.json", "tiwy-achievements.json", "orientation.json"]) { const fp = join(dir, "data", "prototypes", f); if (existsSync(fp)) { try { const X = JSON.parse(readFileSync(fp, "utf8")); if (X.status !== "approved") bad.push("data/prototypes/" + f + " is a draft prototype (TA1-14 to TA1-18)"); } catch (e) { bad.push("data/prototypes/" + f + " unreadable"); } } }
+  if (existsSync(join(dir, "js", "tester.js"))) bad.push("js/tester.js is in the artifact (Master Tester Mode is preview-only, TA1-12)");
+  for (const f of ["js/boot.js", "js/build.js", "index.html"]) if (existsSync(join(dir, f)) && /91b89196|BULLDOG-TEST/.test(readFileSync(join(dir, f), "utf8"))) bad.push(f + " carries the Master Tester code (TA1-12)");
   // C12 Phase E: no draft conversation, registry or portrait in production.
   const cdir = join(dir, "data", "learn", "conversations");
   if (existsSync(cdir)) for (const f of readdirSync(cdir)) { let E = null; try { E = JSON.parse(readFileSync(join(cdir, f), "utf8")); } catch (e) {} if (!(E && E.status === "approved" && E.review && E.review.en === "approved" && E.review.es === "approved")) bad.push("data/learn/conversations/" + f + " is not approved"); }
@@ -240,6 +276,12 @@ export function verifyArtifact(dir) {
   const rv = join(dir, "data", "learn", "review");
   if (existsSync(rv)) for (const f of readdirSync(rv)) { let R = null; try { R = JSON.parse(readFileSync(join(rv, f), "utf8")); } catch (e) {}
     if (!(R && R.status === "approved" && R.review && R.review.en === "approved" && R.review.es === "approved")) bad.push("data/learn/review/" + f + " is not an approved unit review"); }
+  const ckv = join(dir, "data", "learn", "convo-checks");  // TA1 follow-up: conversation checks ship only when approved
+  if (existsSync(ckv)) for (const f of readdirSync(ckv)) { let Q = null; try { Q = JSON.parse(readFileSync(join(ckv, f), "utf8")); } catch (e) {}
+    if (!(Q && Q.status === "approved" && Q.review && Q.review.en === "approved" && Q.review.es === "approved")) bad.push("data/learn/convo-checks/" + f + " is not approved"); }
+  const lgv = join(dir, "data", "learn", "language");  // TA1-04: module language support ships only when approved
+  if (existsSync(lgv)) for (const f of readdirSync(lgv)) { let Q = null; try { Q = JSON.parse(readFileSync(join(lgv, f), "utf8")); } catch (e) {}
+    if (!(Q && Q.status === "approved" && Q.review && Q.review.en === "approved" && Q.review.es === "approved")) bad.push("data/learn/language/" + f + " is not approved"); }
   const scv = join(dir, "data", "learn", "scenarios");
   if (existsSync(scv)) for (const f of readdirSync(scv)) { let Q = null; try { Q = JSON.parse(readFileSync(join(scv, f), "utf8")); } catch (e) {}
     if (!(Q && Q.status === "approved" && Q.review && Q.review.en === "approved" && Q.review.es === "approved")) bad.push("data/learn/scenarios/" + f + " is not approved"); }
@@ -260,6 +302,7 @@ export function verifyArtifact(dir) {
     const T = r("theory-library.json"); if (T) for (const e of T.entries || []) if (e.status !== "approved") bad.push("theory entry " + e.id + " is not approved");
     const S = r("speaking-way.json"); if (S) for (const p of S.posters || []) if (p.status === "held") bad.push("poster " + p.id + " is held");
     const C = r("companion.json"); if (C) for (const k of Object.keys(C.categories || {})) for (const x of ["proposed", "withdrawn"]) if (C.categories[k][x]) bad.push("companion.json " + k + "." + x + " is a draft");
+    if (C && C.proposedTips) bad.push("companion.json proposedTips is a draft");
     const P = r("supports.json"); if (P) for (const a of P.assignments || []) { if (a.draftRubrics) bad.push("supports.json draftRubrics in " + a.id); for (const x of a.rubrics || []) if (x.status !== "approved") bad.push("supports.json rubric " + x.id + " is not approved"); } }
   const lm = join(dir, "media", "learn");
   if (existsSync(lm)) for (const e of readdirSync(lm, { withFileTypes: true })) if (e.isDirectory() && e.name !== "shared" && !keep[e.name]) bad.push("media/learn/" + e.name + "/ belongs to content that is not approved");

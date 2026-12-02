@@ -2,10 +2,10 @@
  "schema": 1,
  "lesson": "u1-communication-barriers",
  "version": "0.1.0",
- "status": "approved",
+ "status": "draft",
  "review": {
-  "en": "approved",
-  "es": "approved"
+  "en": "draft",
+  "es": "draft"
  },
  "authors": [
   "Claude (draft for Mr. Bennett's review, G1; independent review by ChatGPT planned)"
@@ -137,8 +137,8 @@
     }
    ],
    "explain": {
-    "en": "Physical noise is external interference, such as competing sounds.",
-    "es": "El ruido físico es una interferencia externa, como los sonidos que compiten."
+    "en": "Physical noise comes from the environment, such as competing sounds.",
+    "es": "El ruido físico viene del entorno, como los sonidos que compiten entre sí."
    },
    "review": "c03"
   },
@@ -171,23 +171,23 @@
     {
      "id": "c",
      "text": {
-      "en": "An internal distraction",
-      "es": "Una distracción interna"
+      "en": "Psychological noise",
+      "es": "Ruido psicológico"
      },
      "correct": true
     },
     {
      "id": "d",
      "text": {
-      "en": "A vague direction",
-      "es": "Una instrucción vaga"
+      "en": "A partner's vague direction",
+      "es": "Una instrucción vaga de tu compañero"
      },
      "correct": false
     }
    ],
    "explain": {
-    "en": "Internal distractions, such as worry, can interfere with communication even in a quiet room.",
-    "es": "Las distracciones internas, como la preocupación, pueden interferir en la comunicación incluso en un salón silencioso."
+    "en": "Psychological noise, such as worry, can interfere with communication even in a quiet room.",
+    "es": "El ruido psicológico, como la preocupación, puede interferir en la comunicación incluso en un salón silencioso."
    },
    "review": "c03"
   },
@@ -928,11 +928,121 @@
    },
    "review": "c07",
    "path": "col"
+  },
+  {
+   "id": "q19",
+   "objective": "o1",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "You skipped breakfast, and your stomach keeps growling during the lesson. What kind of noise is this?",
+    "es": "Te saltaste el desayuno y el estómago te suena durante la lección. ¿Qué tipo de ruido es este?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Physical noise",
+      "es": "Ruido físico"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Psychological noise",
+      "es": "Ruido psicológico"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Physiological noise",
+      "es": "Ruido fisiológico"
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Semantic noise",
+      "es": "Ruido semántico"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Hunger comes from the body, so it is physiological noise. Your textbook calls this kind of noise physical noise.",
+    "es": "El hambre viene del cuerpo, así que es ruido fisiológico. Tu libro de texto llama a este tipo de ruido ruido físico."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q20",
+   "objective": "o1",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "Your textbook calls interference from the environment \"contextual noise.\" Which Speaking Lab term means the same thing?",
+    "es": "Tu libro de texto llama «ruido contextual» a la interferencia del entorno. ¿Qué término de Speaking Lab significa lo mismo?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Physical noise",
+      "es": "Ruido físico"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Physiological noise",
+      "es": "Ruido fisiológico"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Psychological noise",
+      "es": "Ruido psicológico"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Semantic noise",
+      "es": "Ruido semántico"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "In Speaking Lab, physical noise is environmental interference, which your textbook calls contextual noise. Bodily interference is physiological noise.",
+    "es": "En Speaking Lab, el ruido físico es la interferencia del entorno, que tu libro de texto llama ruido contextual. La interferencia del cuerpo es ruido fisiológico."
+   },
+   "review": "c03"
   }
  ],
- "reviewBasis": {
-  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
-  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
-  "date": "2026-11-30"
+ "revisedAfterApproval": {
+  "previous": {
+   "status": "approved",
+   "review": {
+    "en": "approved",
+    "es": "approved"
+   },
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  "date": "2026-11-30",
+  "by": "TA1 follow-up §4 (Mr. Bennett, Nov 30, 2026): standardize physical, physiological, psychological and semantic noise; written by Claude",
+  "status": "awaiting Mr. Bennett's review; returned to draft so the new text cannot publish before he approves it"
  }
 }

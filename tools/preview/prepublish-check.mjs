@@ -33,9 +33,16 @@ const SECRETS = [
   [/Bearer\s+[A-Za-z0-9._-]{30,}/, "bearer token"], [/["']?api[_-]?key["']?\s*[:=]\s*["'][A-Za-z0-9_-]{20,}["']/i, "API key value"]
 ];
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(?:com|org|net|edu|gov|us|io|k12\.[a-z]{2}\.us)\b/;
+// TA1-33 (Dec 1, 12:51, Q3): a narrowly scoped allowlist (tools/preview/contact-allowlist.json). An address passes only when
+// an entry names that exact address (case-insensitive) AND the exact site file, AND records the instructor's confirmation.
+export function contactAllowed(list, file, address) {
+  return (list || []).some(e => e && e.confirmedBy && /^\d{4}-\d{2}-\d{2}$/.test(e.confirmed || "") && String(e.address || "").toLowerCase() === address.toLowerCase()
+    && Array.isArray(e.files) && e.files.includes(file));
+}
+const ALLOW = () => { const f = join(ROOT, "tools/preview/contact-allowlist.json"); return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")).entries : []; };
 const PHONE = /\(?\b[2-9][0-9]{2}\)?[-. ][0-9]{3}[-. ][0-9]{4}\b/;
 
-export function check(site, { preview = false } = {}) {
+export function check(site, { preview = false, allow = ALLOW() } = {}) {
   const fails = [], files = walk(site), rel = f => relative(site, f).split("\\").join("/");
   const likeness = existsSync(join(ROOT, "docs/c12/characters/PRIVATE_LIKENESS_ASSETS.sha256"))
     ? new Set(readFileSync(join(ROOT, "docs/c12/characters/PRIVATE_LIKENESS_ASSETS.sha256"), "utf8").split("\n").filter(l => /^[0-9a-f]{64}  /.test(l)).map(l => l.slice(0, 64))) : new Set();
@@ -46,7 +53,7 @@ export function check(site, { preview = false } = {}) {
     const t = buf.toString("utf8");
     for (const [re, what] of SECRETS) if (re.test(t)) fails.push(r + ": " + what);
     if (!/\.svg$/i.test(f)) {
-      const e = t.match(EMAIL); if (e) fails.push(r + ": email address " + e[0]);
+      for (const e of t.match(new RegExp(EMAIL.source, "g")) || []) if (!contactAllowed(allow, r, e)) { fails.push(r + ": email address " + e); break; }
       if (!/\.css$/i.test(f)) { const p = t.match(PHONE); if (p) fails.push(r + ": phone number " + p[0]); }
     }
     if (/"id"\s*:\s*"byg-[^"]*"[\s\S]{0,400}"options"/.test(t)) fails.push(r + ": a graded exit-ticket item");

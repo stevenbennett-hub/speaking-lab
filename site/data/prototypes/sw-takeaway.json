@@ -1,0 +1,176 @@
+{
+ "$comment": "TA1-26 (Mr. Bennett, Nov 30, 2026, 19:35 CT): the interactive Bulldog Speaking Way takeaway (u1-speaking-way c06). The six tiles, meanings, strategies (try) and exercises (practice) reuse the approved data/speaking-way.json texts word for word; this file adds only what is new: a self-reflection question and a peer-feedback starter per letter, the four feedback starters Mr. Bennett gave, the real-world uses and a Duke line. Claude draft; Spanish machine-reviewed. Nothing is saved, scored or required; no lock. The production filter removes this file until it is approved; the card then shows its original list.",
+ "schema": 1,
+ "status": "draft",
+ "review": {
+  "en": "draft",
+  "es": "draft"
+ },
+ "card": "u1-speaking-way:c06",
+ "letters": {
+  "P": {
+   "reflect": {
+    "en": "What helps you feel settled before your first word?",
+    "es": "¿Qué te ayuda a sentirte listo antes de tu primera palabra?"
+   },
+   "peer": {
+    "en": "You looked ready when you…",
+    "es": "Te viste listo cuando…"
+   }
+  },
+  "V": {
+   "reflect": {
+    "en": "Could the back row hear the ends of your words?",
+    "es": "¿La última fila pudo oír el final de tus palabras?"
+   },
+   "peer": {
+    "en": "I could hear you clearly when you…",
+    "es": "Te oí con claridad cuando…"
+   }
+  },
+  "L": {
+   "reflect": {
+    "en": "Where did your voice show that something mattered?",
+    "es": "¿En qué momento tu voz mostró que algo importaba?"
+   },
+   "peer": {
+    "en": "Your voice showed it mattered when you said…",
+    "es": "Tu voz mostró que importaba cuando dijiste…"
+   }
+  },
+  "E": {
+   "reflect": {
+    "en": "How did you connect with your listeners, in a way that works for you?",
+    "es": "¿Cómo conectaste con tu público, de una manera que funciona para ti?"
+   },
+   "peer": {
+    "en": "I felt included when you…",
+    "es": "Me sentí incluido cuando…"
+   }
+  },
+  "G": {
+   "reflect": {
+    "en": "Which movement or expression matched your main point?",
+    "es": "¿Qué movimiento o expresión coincidió con tu idea principal?"
+   },
+   "peer": {
+    "en": "Your gesture or expression helped me understand…",
+    "es": "Tu gesto o expresión me ayudó a entender…"
+   }
+  },
+  "S": {
+   "reflect": {
+    "en": "Where did a pause help your listeners keep up?",
+    "es": "¿Dónde ayudó una pausa a que tu público te siguiera?"
+   },
+   "peer": {
+    "en": "The pause before … helped me notice it.",
+    "es": "La pausa antes de … me ayudó a notarlo."
+   }
+  }
+ },
+ "starters": [
+  {
+   "en": "A strength I noticed was…",
+   "es": "Una fortaleza que noté fue…"
+  },
+  {
+   "en": "One thing to try next time is…",
+   "es": "Algo para intentar la próxima vez es…"
+  },
+  {
+   "en": "Your use of ______ helped me understand…",
+   "es": "Tu uso de ______ me ayudó a entender…"
+  },
+  {
+   "en": "During my next speech, I want to improve…",
+   "es": "En mi próximo discurso, quiero mejorar…"
+  }
+ ],
+ "uses": [
+  {
+   "where": {
+    "en": "Stand & Share",
+    "es": "Ponte de pie y comparte"
+   },
+   "how": {
+    "en": "Pick your focus letter before you stand.",
+    "es": "Elige tu letra de enfoque antes de ponerte de pie."
+   }
+  },
+  {
+   "where": {
+    "en": "Partner rehearsal",
+    "es": "Ensayo en pareja"
+   },
+   "how": {
+    "en": "Ask your partner to watch only your focus letter.",
+    "es": "Pide a tu compañero que observe solo tu letra de enfoque."
+   }
+  },
+  {
+   "where": {
+    "en": "Classroom presentations",
+    "es": "Presentaciones en clase"
+   },
+   "how": {
+    "en": "Run the six letters once, then trust your practice.",
+    "es": "Repasa las seis letras una vez y luego confía en tu práctica."
+   }
+  },
+  {
+   "where": {
+    "en": "Impromptu speaking",
+    "es": "Discurso improvisado"
+   },
+   "how": {
+    "en": "Poise and Speed carry the first ten seconds.",
+    "es": "La serenidad y el ritmo sostienen los primeros diez segundos."
+   }
+  },
+  {
+   "where": {
+    "en": "Major speaking assignments",
+    "es": "Discursos principales"
+   },
+   "how": {
+    "en": "One focus letter per rehearsal, a new one when it feels solid.",
+    "es": "Una letra de enfoque por ensayo; cambia cuando se sienta firme."
+   }
+  },
+  {
+   "where": {
+    "en": "Peer feedback",
+    "es": "Retroalimentación entre compañeros"
+   },
+   "how": {
+    "en": "One strength. One thing to try. Both by letter.",
+    "es": "Una fortaleza. Algo para intentar. Las dos por letra."
+   }
+  },
+  {
+   "where": {
+    "en": "Post-speech reflection",
+    "es": "Reflexión después del discurso"
+   },
+   "how": {
+    "en": "Name the letter that grew and the one you'll grow next.",
+    "es": "Nombra la letra que creció y la que vas a desarrollar."
+   }
+  },
+  {
+   "where": {
+    "en": "Outside the classroom",
+    "es": "Fuera del salón"
+   },
+   "how": {
+    "en": "Interviews, work, team huddles, family: the same six skills.",
+    "es": "Entrevistas, trabajo, reuniones de equipo, familia: las mismas seis habilidades."
+   }
+  }
+ ],
+ "duke": {
+  "en": "You don't need all six to be perfect. Pick one, practice it on purpose, and it will be better than last time.",
+  "es": "No necesitas que las seis sean perfectas. Elige una, practícala con intención y saldrá mejor que la vez pasada."
+ }
+}

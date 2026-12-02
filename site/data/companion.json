@@ -216,7 +216,19 @@
      "en": "Ready? Every speaker you admire started exactly where you are.",
      "es": "¿Listo? Todo orador que admiras empezó justo donde estás tú."
     }
-   ]
+   ],
+   "proposed": {
+    "status": "for tone review (Teacher Acceptance Round 1, Nov 30): Dr. G's school motto, used once in Duke's welcome rotation",
+    "note": "Not shown to students until Mr. Bennett approves it; then it joins messages. Spanish needs a fluent review.",
+    "messages": [
+     {
+      "en": "We are here to Learn. Start with your journal, and take today one step at a time.",
+      "es": "Estamos aquí para aprender. Empieza con tu diario y avanza paso a paso.",
+      "by": "Claude (draft for TA1-01)",
+      "review": "Uses the motto exactly once in the rotation; no claim about mastery; Spanish keeps the motto's meaning."
+     }
+    ]
+   }
   },
   "goalSuccess": {
    "pose": "encourage",
@@ -611,5 +623,19 @@
   "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
   "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
   "date": "2026-11-30"
+ },
+ "proposedTips": {
+  "u1-classroom-orientation": {
+   "status": "approval candidate (TA3 decisions, Dec 1, 21:28, §6): Mr. Bennett's wording",
+   "note": "Not shown to students until Mr. Bennett approves it; then it moves into tips. Until then Duke shows no tip on the orientation's goals screen (never another lesson's). Uses the approved Duke artwork. No narration. Spanish needs a fluent review.",
+   "messages": [
+    {
+     "en": "Every great communicator starts by being a great learner. Be kind, be respectful, be present and do your best. You don't have to be perfect today. Just be willing to learn.",
+     "es": "Todo gran comunicador empieza por aprender. Sé amable, muestra respeto, presta atención y da lo mejor de ti. No tienes que hacerlo todo perfectamente hoy. Solo necesitas tener ganas de aprender.",
+     "by": "Mr. Bennett (TA3 decisions §6; Spanish proposed)",
+     "review": "Encouraging; no claim about mastery or behavior; one tip for the orientation only."
+    }
+   ]
+  }
  }
 }

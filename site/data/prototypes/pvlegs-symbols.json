@@ -1,0 +1,42 @@
+{
+ "$comment": "TA1-21 Supplement (Mr. Bennett, Nov 30, 2026, 19:20 CT): one symbol per PVLEGS skill, beside the letter badge and the skill name (both kept). Original line icons drawn in js/speakingway.js (one 24-unit grid, 2-unit round strokes, currentColor, so they follow the text color and themes; meaning never by color). Eye contact uses two people and a connecting arc (connection, not staring). Two layout options for review: a = symbol beside the letter, b = symbol in a small medallion on the badge's corner. Claude draft; Spanish machine-reviewed. The production filter removes this file until it is approved; without it nothing changes.",
+ "schema": 1,
+ "status": "draft",
+ "review": {
+  "en": "draft",
+  "es": "draft"
+ },
+ "layout": "a",
+ "symbols": {
+  "P": {
+   "en": "shield (calm, steady composure)",
+   "es": "escudo (calma y compostura)"
+  },
+  "V": {
+   "en": "speaker with sound waves",
+   "es": "altavoz con ondas de sonido"
+  },
+  "L": {
+   "en": "spark (expressive energy)",
+   "es": "chispa (energía expresiva)"
+  },
+  "E": {
+   "en": "two people connected (connection, not staring)",
+   "es": "dos personas conectadas (conexión, no mirar fijamente)"
+  },
+  "G": {
+   "en": "open hand",
+   "es": "mano abierta"
+  },
+  "S": {
+   "en": "metronome (pace)",
+   "es": "metrónomo (ritmo)"
+  }
+ },
+ "layoutDecision": {
+  "preferred": "a",
+  "keep": "b",
+  "by": "Mr. Bennett, Nov 30, 2026, 23:41 CT",
+  "note": "Option A (the symbol beside the letter) is the preferred developmental layout; the letter, skill name and accessible explanation stay. Option B stays on #/speaking-way/symbols for comparison until visual acceptance."
+ }
+}

@@ -31,7 +31,9 @@
      (Central Time) has passed; released units stay open for review. Teacher view opens future units too. */
   const releasedAt = id => S.unitReleaseAt(id, opts(group() || "odd"));
   const devPreview = () => !!(window.SLBuild && window.SLBuild.preview); // development preview build only (js/build.js)
-  const released = id => devPreview() || S.isOpen(releasedAt(id), now());
+  // TA1-12: in Master Tester Mode with "normal student restrictions" on, the preview follows the real release dates.
+  const testerRestricted = () => !!(window.SLTester && window.SLTester.on() && window.SLTester.restricted());
+  const released = id => (devPreview() && !testerRestricted()) || S.isOpen(releasedAt(id), now());
   const unitOpen = id => released(id) || teacherOn();
 
   /* ---------- pathway and supports ---------- */

@@ -68,7 +68,10 @@
     }
     var subject = o.subject || ui("card", lang), verb = o.verb === "say" ? "say" : o.verb === "play" ? "play" : "listen";
     var label = o.label || ui("listenTo", lang) + " " + subject;
-    var attrs = ' data-nr="' + esc(st.id) + '" data-nr-lang="' + lang + '" data-nr-src="' + esc(st.src) + '" data-nr-state="' + esc(st.state) + '" data-nr-verb="' + verb + '"';
+    var attrs = ' data-nr="' + esc(st.id) + '" data-nr-lang="' + lang + '" data-nr-src="' + esc(st.src) + '" data-nr-state="' + esc(st.state) + '" data-nr-verb="' + verb + '"' +
+      // TA1-16 (Word Coach): a mini control may play the same approved recording more slowly (pitch preserved), so no
+      // separate slow recording is needed. Only fixed, safe rates.
+      (o.kind === "mini" && (o.rate === 0.6 || o.rate === 0.75) ? ' data-nr-rate="' + o.rate + '"' : "");
     var play = '<button type="button" class="btn nr-play" data-nr-act="toggle"><span class="nr-ico" aria-hidden="true">▶</span> <span class="nr-txt">' + ui(verb === "say" ? "sayIt" : verb === "play" ? "playEp" : "listen", lang) + '</span><span class="sr"> (' + esc(subject) + ")</span></button>";
     // C10.2: a mini control also offers "Replay from the start", shown only once that item has started (so a student can
     // hear an instruction again without waiting for it to end; before it starts there is just one button).
@@ -242,11 +245,14 @@
     var id = b.getAttribute("data-nr"), lang = b.getAttribute("data-nr-lang"), src = b.getAttribute("data-nr-src");
     if (!/^media\/narration\/[a-z0-9/._-]+\.(en|es)\.mp3$/.test(src || "")) return false; // same-site recordings only
     if (!inSeq) seqEnd(false);
-    var a = el(), same = cur && cur.id === id && cur.lang === lang;
-    if (!same) { stop(true); cur = { id: id, lang: lang, src: src }; a.src = src; }
+    var rate0 = Number(b.getAttribute("data-nr-rate")) || 0;   // TA1-16: normal and slow controls for the same recording are separate
+    var a = el(), same = cur && cur.id === id && cur.lang === lang && (cur.rate || 0) === rate0;
+    if (!same) { stop(true); cur = { id: id, lang: lang, src: src, rate: rate0 }; a.src = src; }
     if (fromStart) a.currentTime = 0;
     if (pendingSeek != null) { var ps = pendingSeek; pendingSeek = null; if (isFinite(a.duration) && a.duration > 0) a.currentTime = ps * a.duration; else a.addEventListener("loadedmetadata", function once() { a.removeEventListener("loadedmetadata", once); a.currentTime = ps * a.duration; time(); }); }
-    a.playbackRate = speed; a.volume = volume;
+    var fixed = Number(b.getAttribute("data-nr-rate"));
+    a.playbackRate = fixed === 0.6 || fixed === 0.75 ? fixed : speed; a.volume = volume;
+    try { a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true; } catch (e) {}   // TA1-16: slow, same voice pitch
     quietOthers();
     // A rejected play() is a failure only when the file can't be loaded (NotSupportedError). AbortError (paused or
     // replaced before it started) and NotAllowedError (the browser refused) just leave it paused.
@@ -290,7 +296,7 @@
     seqShow(true); seqNext();
   }
   function toggle(b) {
-    var same = cur && cur.id === b.getAttribute("data-nr") && cur.lang === b.getAttribute("data-nr-lang");
+    var same = cur && cur.id === b.getAttribute("data-nr") && cur.lang === b.getAttribute("data-nr-lang") && (cur.rate || 0) === (Number(b.getAttribute("data-nr-rate")) || 0);
     if (same && audio && !audio.paused) { audio.pause(); return; }
     start(b, same && audio && audio.ended);
   }

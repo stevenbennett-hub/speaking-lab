@@ -1,0 +1,74 @@
+{
+ "$comment": "TA1-19 and TA1-20 (Mr. Bennett, Nov 30, 2026): interactive vocal-delivery content for Vocal and Nonverbal Delivery (Claude draft; Mr. Bennett's concept texts used as given; Spanish machine-reviewed). c03: the five vocal tools as text buttons tied to the illustration, connections, an accommodation note and a proposed audio comparison. c05: the clear / hard-to-follow examples are kept; two formative application questions (feedback for every choice, unlimited retries, ungraded, no lock), a proposed listening comparison and a say-it-aloud practice. Audio is proposed only (scripts and estimate in docs/c12/vocal/VOCAL_DELIVERY_AUDIO.md); nothing is generated, no microphone, no scoring. The production filter removes this file until it is approved.",
+ "schema": 1,
+ "status": "draft",
+ "review": { "en": "draft", "es": "draft" },
+ "cards": {
+  "u1-delivery-fundamentals:c03": {
+   "tools": [
+    { "id": "volume", "icon": "🔊", "where": { "en": "first row of the panel: the speaker and rising bars", "es": "primera fila del panel: el altavoz y las barras" }, "term": { "en": "Volume", "es": "Volumen" },
+      "text": { "en": "Speak loudly enough for your audience to hear without shouting or straining your voice.", "es": "Habla con un volumen suficiente para que el público te oiga, sin gritar ni forzar la voz." } },
+    { "id": "pace", "icon": "🐢", "where": { "en": "second row: the turtle on a steady line", "es": "segunda fila: la tortuga sobre una línea constante" }, "term": { "en": "Pace", "es": "Ritmo" },
+      "text": { "en": "Adjust your speaking speed to help your audience process important information.", "es": "Ajusta la velocidad al hablar para ayudar al público a procesar la información importante." } },
+    { "id": "pauses", "icon": "⏸️", "where": { "en": "third row: the pause symbol and the gap between lines", "es": "tercera fila: el símbolo de pausa y el espacio entre líneas" }, "term": { "en": "Pauses", "es": "Pausas" },
+      "text": { "en": "Give listeners time to think and help separate important ideas.", "es": "Da tiempo al público para pensar y ayuda a separar las ideas importantes." } },
+    { "id": "emphasis", "icon": "✨", "where": { "en": "fourth row: the highlighted word", "es": "cuarta fila: la palabra resaltada" }, "term": { "en": "Emphasis", "es": "Énfasis" },
+      "text": { "en": "Change your vocal delivery to draw attention to meaningful words and ideas.", "es": "Cambia tu forma de hablar para llamar la atención sobre las palabras e ideas importantes." } },
+    { "id": "notes", "icon": "🗂️", "where": { "en": "last row, and the card in the student's hand", "es": "última fila, y la tarjeta en la mano de la estudiante" }, "term": { "en": "Speaking notes", "es": "Notas de apoyo" },
+      "text": { "en": "Use brief reminders to support natural, expressive delivery rather than reading every word.", "es": "Usa recordatorios breves para apoyar una expresión natural en lugar de leer cada palabra." } }
+   ],
+   "inclusive": { "en": "Effective vocal delivery doesn't mean everyone sounds the same. Accents, speech patterns, disabilities and communication needs are part of who we are. Amplification, assistive technology and your approved accommodations are always welcome.", "es": "Una buena expresión vocal no significa que todos suenen igual. Los acentos, las formas de hablar, las discapacidades y las necesidades de comunicación son parte de quienes somos. La amplificación, la tecnología de apoyo y tus adaptaciones aprobadas siempre son bienvenidas." },
+   "links": [
+    { "href": "#/speaking-way", "en": "Bulldog Speaking Way: V for Voice and S for Speed (PVLEGS, Erik Palmer)", "es": "La manera Bulldog de hablar: V de voz y S de velocidad (PVLEGS, Erik Palmer)" },
+    { "href": "#/anxiety-toolkit/pause", "en": "Speech Anxiety Toolkit: pauses and a steady pace", "es": "Kit para la ansiedad al hablar: pausas y un ritmo constante" },
+    { "href": "#/concept/u1-keyword-rehearsal", "en": "Keyword Rehearsal: speaking notes", "es": "Ensayo con palabras clave: notas de apoyo" },
+    { "href": "#/concept/u1-delivery-fundamentals/card/c02", "en": "Word Coach: pace and vocal delivery", "es": "Word Coach: ritmo y expresión vocal" }
+   ],
+   "demo": {
+    "sentence": { "en": "Communication is not just about speaking. It is about helping others understand.", "es": "La comunicación no se trata solo de hablar. Se trata de ayudar a los demás a comprender." },
+    "pairs": [
+     { "id": "volume", "a": { "en": "Too quiet", "es": "Demasiado bajo" }, "b": { "en": "Easy to hear", "es": "Fácil de oír" } },
+     { "id": "pace", "a": { "en": "Too fast", "es": "Demasiado rápido" }, "b": { "en": "Manageable pace", "es": "Ritmo manejable" } },
+     { "id": "pauses", "a": { "en": "No pauses", "es": "Sin pausas" }, "b": { "en": "Intentional pauses", "es": "Pausas intencionales" } },
+     { "id": "emphasis", "a": { "en": "Monotone", "es": "Monótono" }, "b": { "en": "Meaningful emphasis", "es": "Énfasis con sentido" } }
+    ]
+   }
+  },
+  "u1-delivery-fundamentals:c05": {
+   "checks": [
+    { "id": "v1", "prompt": { "en": "Your key idea is \"Practice builds confidence.\" Which delivery choice helps listeners notice it?", "es": "Tu idea clave es «La práctica genera confianza». ¿Qué decisión ayuda al público a notarla?" },
+      "options": [
+       { "id": "a", "correct": false, "text": { "en": "Say the whole talk faster so there is time to repeat it.", "es": "Decir toda la charla más rápido para tener tiempo de repetirla." }, "fb": { "en": "Speed leaves less time to process. Try slowing down at the key idea instead.", "es": "La velocidad deja menos tiempo para procesar. Mejor reduce la velocidad en la idea clave." } },
+       { "id": "b", "correct": true, "text": { "en": "Pause before it, then stress the word \"practice.\"", "es": "Hacer una pausa antes y luego enfatizar la palabra «práctica»." }, "fb": { "en": "Yes! The pause signals \"listen,\" and the emphasis marks what matters.", "es": "¡Sí! La pausa indica «escucha» y el énfasis marca lo importante." } },
+       { "id": "c", "correct": false, "text": { "en": "Keep every word at the same volume and tone.", "es": "Mantener cada palabra con el mismo volumen y tono." }, "fb": { "en": "Even delivery can make every word sound equally important. Vary your voice on the key word.", "es": "Una voz uniforme hace que todas las palabras parezcan igual de importantes. Varía la voz en la palabra clave." } },
+       { "id": "d", "correct": false, "text": { "en": "Read it word for word from your notes so it's exact.", "es": "Leerla palabra por palabra de tus notas para que sea exacta." }, "fb": { "en": "Reading can flatten your voice. A key word on your card is enough; look up and say it.", "es": "Leer puede aplanar la voz. Basta una palabra clave en tu tarjeta; levanta la vista y dila." } }
+      ] },
+    { "id": "v2", "prompt": { "en": "A classmate says, \"You were clear, but I lost the main point.\" What would you change first?", "es": "Un compañero de clase dice: «Fuiste claro, pero perdí la idea principal». ¿Qué cambiarías primero?" },
+      "options": [
+       { "id": "a", "correct": false, "text": { "en": "Speak louder for the entire speech.", "es": "Hablar más fuerte durante todo el discurso." }, "fb": { "en": "They could hear you. The issue is noticing the main point, not volume.", "es": "Sí te oyeron. El problema es notar la idea principal, no el volumen." } },
+       { "id": "b", "correct": false, "text": { "en": "Add more details around the main point.", "es": "Agregar más detalles alrededor de la idea principal." }, "fb": { "en": "More details can bury the point. Try making the point itself stand out.", "es": "Más detalles pueden ocultar la idea. Intenta que la idea misma se destaque." } },
+       { "id": "c", "correct": false, "text": { "en": "Speed up a little so the whole speech feels more energetic.", "es": "Acelerar un poco para que todo el discurso parezca más enérgico." }, "fb": { "en": "Faster delivery makes the main point easier to miss.", "es": "Hablar más rápido hace que sea más fácil perder la idea principal." } },
+       { "id": "d", "correct": true, "text": { "en": "Pause and emphasize the main point when you reach it.", "es": "Hacer una pausa y enfatizar la idea principal al llegar a ella." }, "fb": { "en": "Exactly. A pause and emphasis tell listeners \"this is the point.\"", "es": "Exacto. Una pausa y el énfasis le dicen al público «esta es la idea»." } }
+      ] }
+   ],
+   "demo": {
+    "sentence": { "en": "Confidence grows through practice, not perfection.", "es": "La confianza crece con la práctica, no con la perfección." },
+    "versions": [
+     { "id": "clear", "label": { "en": "Purposeful pauses and emphasis", "es": "Pausas y énfasis con intención" }, "how": { "en": "Confidence grows… [pause] through PRACTICE… [pause] not perfection.", "es": "La confianza crece… [pausa] con la PRÁCTICA… [pausa] no con la perfección." } },
+     { "id": "rushed", "label": { "en": "Rushed, no pauses", "es": "Apresurado, sin pausas" }, "how": { "en": "Confidencegrowsthroughpracticenotperfection (fast, no breaks)", "es": "Laconfianzacrececonlaprácticanoconlaperfección (rápido, sin pausas)" } },
+     { "id": "flat", "label": { "en": "Even, no vocal variation", "es": "Uniforme, sin variación" }, "how": { "en": "Confidence grows through practice, not perfection. (every word the same)", "es": "La confianza crece con la práctica, no con la perfección. (todas las palabras iguales)" } }
+    ],
+    "question": { "en": "Which version makes the central idea easiest to understand, and why?", "es": "¿Qué versión hace que la idea central sea más fácil de entender y por qué?" }
+   },
+   "practice": {
+    "lead": { "en": "Say it aloud three ways (quietly to yourself or to a partner). How does the meaning shift?", "es": "Dila en voz alta de tres maneras (en voz baja para ti o a un compañero). ¿Cómo cambia el significado?" },
+    "ways": [
+     { "en": "CONFIDENCE grows through practice, not perfection.", "es": "La CONFIANZA crece con la práctica, no con la perfección." },
+     { "en": "Confidence grows through PRACTICE, not perfection.", "es": "La confianza crece con la PRÁCTICA, no con la perfección." },
+     { "en": "Confidence grows through practice, NOT PERFECTION.", "es": "La confianza crece con la práctica, NO CON LA PERFECCIÓN." }
+    ],
+    "note": { "en": "Nothing is recorded. Your own voice, accent and accommodations are welcome.", "es": "No se graba nada. Tu propia voz, tu acento y tus adaptaciones son bienvenidos." }
+   }
+  }
+ }
+}

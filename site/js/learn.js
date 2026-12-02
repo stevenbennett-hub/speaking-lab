@@ -288,6 +288,8 @@
           if (im.caption != null) pair(r, w + ".image.caption", im.caption, o);
           // C9.1: a graphic with words may carry its full text version (shown folded under the figure; never narrated).
           if (im.text != null) pair(r, w + ".image.text", im.text, o);
+          // TA1 follow-up (Nov 30): a discovery image shown only after the student's own attempt (reveal.prompt = the task).
+          if (im.reveal != null) { if (!isObj(im.reveal)) r.err(w + ".image.reveal", "{ prompt: { en, es } }"); else pair(r, w + ".image.reveal.prompt", im.reveal.prompt, o); }
           if (!str(im.credit) || !im.credit) r.err(w + ".image.credit", "required");
           if (!str(im.license) || !im.license) r.err(w + ".image.license", "required");
           if (im.sourceId != null && !src[im.sourceId]) r.err(w + ".image.sourceId", "not in sources");
@@ -495,7 +497,12 @@
       else if (day && e.objectivesRev !== objectivesRev(day)) (e.status === "approved" ? r.err : r.warn)(w + ".objectivesRev", "the day's objectives in lessons.json have changed since these checks were written (now " + objectivesRev(day) + "); re-check the alignment. Until then students don't see these checks.");
       var o = { esApproved: rv.es === "approved", missingEs: [], placeholderSeen: { hit: false } };
       var list = Array.isArray(e.checks) ? e.checks : (r.err(w + ".checks", "required list"), []);
-      if (list.length < 1 || list.length > 2) r.err(w + ".checks", "1 or 2 quick checks per day (about a minute each)");
+      // TA3 decisions (Dec 1, 21:28, §3): "at most 2 per lesson" — the day's own checks (1 or 2) and, separately, each lesson
+      // that has its own Check the Goal on that day (entries marked lesson: <id>; 1 or 2 each). Before: 1–2 in all.
+      var dayList = list.filter(function (c) { return !(c && c.lesson); }), byLesson = {};
+      list.forEach(function (c) { if (c && c.lesson) byLesson[c.lesson] = (byLesson[c.lesson] || 0) + 1; });
+      if (dayList.length < 1 || dayList.length > 2) r.err(w + ".checks", "1 or 2 quick checks per day (about a minute each)");
+      Object.keys(byLesson).forEach(function (l) { if (byLesson[l] > 2) r.err(w + ".checks", "1 or 2 quick checks for " + l + "'s own Check the Goal"); });
       list.forEach(function (c, i) {
         var cw = w + ".checks[" + i + "]";
         if (!isObj(c)) { r.err(cw, "must be an object"); return; }
@@ -951,7 +958,7 @@
     words: ["Words to know", "Palabras clave"], exampleOf: ["Example:", "Ejemplo:"], college: ["College extension", "Extensión universitaria"],
     review: ["Review", "Repaso"], extended: ["Extended Learning · Optional", "Aprendizaje ampliado · Opcional"], extChip: ["Optional · not graded", "Opcional · sin calificación"], esSoon: ["Spanish coming soon", "Español próximamente"], sources: ["Sources and credits", "Fuentes y créditos"],
     practiceSoon: ["Practice question. Answering it here arrives in the next build; nothing is graded.", "Pregunta de práctica. Poder responderla aquí llega en la próxima versión; nada se califica."],
-    answerNotes: ["Answer notes (teacher preview)", "Notas de respuestas (vista del maestro)"], correct: ["Correct", "Correcta"], notCorrect: ["Not correct", "No es correcta"],
+    answerNotes: ["Teacher Instructional Notes: answers", "Notas de instrucción para el profesor: respuestas"], tnotes: ["Teacher Instructional Notes", "Notas de instrucción para el profesor"], correct: ["Correct", "Correcta"], notCorrect: ["Not correct", "No es correcta"],
     explanation: ["Explanation", "Explicación"], visualPlanned: ["Planned visual, not added yet", "Imagen prevista, aún no agregada"], image: ["Image", "Imagen"], enlarge: ["Enlarge diagram", "Ampliar diagrama"], textVersion: ["Text version of this graphic", "Versión en texto de este gráfico"],
     endTitle: ["You reached the end of this lesson", "Llegaste al final de esta lección"],
     // Finding 010: with the SkillScore Challenge the end panel is the lesson wrap-up; "complete" is said only after it.
@@ -986,7 +993,14 @@
     nrSay: ["Hear how to say", "Escuchar cómo se dice"], nrDef: ["Listen to the definition of", "Escuchar la definición de"],
     nrQuestion: ["Listen to the question", "Escuchar la pregunta"], nrExpl: ["Listen to the explanation", "Escuchar la explicación"],
     nrDefOf: ["the definition of", "la definición de"], nrQ: ["the question", "la pregunta"], nrE: ["the explanation", "la explicación"],
-    cognateNote: ["Cognates look and mean almost the same in English and Spanish, like persuasion and persuasión. Use them to connect new words to words you know.", "Los cognados se parecen y significan casi lo mismo en inglés y español, como persuasion y persuasión. Úsalos para conectar palabras nuevas con palabras que ya conoces."],
+    // TA1-04 (Nov 30, Mr. Bennett): the general note no longer uses a Module 6 word, and it warns about false cognates. When
+    // the module's language file is visible (data/learn/language/mN.json), cognateHtml shows module-specific examples instead.
+    tryFirst: ["Try it first.", "Inténtalo primero."], revealBtn: ["I made my attempt: show the examples", "Ya lo intenté: mostrar los ejemplos"],
+    revealPrint: ["The example drawings are in the answer notes at the end, so you can try first.", "Los dibujos de ejemplo están en las notas de respuestas al final, para que puedas intentarlo primero."],
+    revealNotes: ["Examples to compare with your attempt", "Ejemplos para comparar con tu intento"],
+    cognateNote: ["Cognates look alike and share a meaning in English and Spanish, like communication and comunicación. Some look-alikes are false cognates, so check the meaning in context.", "Los cognados se parecen y comparten un significado en inglés y en español, como communication y comunicación. Algunas palabras parecidas son cognados falsos, así que comprueba el significado en contexto."],
+    cogHead: ["Cognate connections", "Conexiones con cognados"], cogThis: ["From this lesson and module", "De esta lección y este módulo"],
+    cogWatch: ["Watch out", "Cuidado"], cogTrans: ["Not every word is a cognate", "No todas las palabras son cognados"],
     modePartner: ["With a partner", "Con un compañero"], modeSolo: ["On your own", "Por tu cuenta"], modeGroup: ["In a small group", "En un grupo pequeño"],
     practiceKick: ["Speaking practice", "Práctica oral"], tips: ["Tips", "Consejos"], skip: ["Skip for now", "Omitir por ahora"],
     speakNote: ["Ungraded speaking practice with real people. Nothing is recorded or collected. If your class can't do it right now, skip it: you can come back anytime.", "Práctica oral sin calificación, con personas reales. No se graba ni se recoge nada. Si tu clase no puede hacerla ahora, omítela: puedes volver cuando quieras."],
@@ -1024,7 +1038,7 @@
     if (!im.present) {
       // Missing visuals never leave a gap for students; teachers see what is planned. Print gives the description.
       if (forPrint) return '<p class="lr-imgtext">[' + ui("image", o) + ": " + esc(alt) + "]</p>";
-      return o.teacher ? '<p class="lr-visual-missing" role="note"><span aria-hidden="true">' + ICONS.pic + "</span> <b>" + ui("visualPlanned", o) + ":</b> " + esc(alt) + "</p>" : "";
+      return o.teacher ? tnotes(o, '<p class="lr-visual-missing" role="note"><span aria-hidden="true">' + ICONS.pic + "</span> <b>" + ui("visualPlanned", o) + ":</b> " + esc(alt) + "</p>") : "";
     }
     // Refinement D: { en, es } files for visuals with words; the reader's language, falling back to English.
     var pickSrc = function (v) { return isObj(v) ? v[o.lang === "es" ? "es" : "en"] || v.en : v; };
@@ -1041,7 +1055,11 @@
     // C9.1: the full text of an infographic, one click away (screen readers get a short alt, then this). Not in print: the
     // printed picture carries the same words. Never narrated (narration reads the card text only; tested).
     var txt = im.text && !forPrint ? '<details class="lr-figtext"><summary>' + ui("textVersion", o) + "</summary>" + T("p", im.text, o) + "</details>" : "";
-    return '<figure class="' + fc + '"' + (im.size === "small" && im.width ? ' style="--lr-imgw:' + im.width + 'px"' : "") + ">" + pics + '<figcaption>' + zoom + cap + (im.credit ? ' <span class="lr-credit">' + esc(im.credit) + "</span>" : "") + "</figcaption>" + txt + "</figure>";
+    var fig = '<figure class="' + fc + '"' + (im.size === "small" && im.width ? ' style="--lr-imgw:' + im.width + 'px"' : "") + ">" + pics + '<figcaption>' + zoom + cap + (im.credit ? ' <span class="lr-credit"' + (!o.teacher && o.lang === "es" ? ' lang="es"' : "") + ">" + esc(o.teacher ? im.credit : creditFor(studentCredit(im.credit), o)) + "</span>" : "") + "</figcaption>" + txt + "</figure>";
+    // TA1 follow-up: a discovery image stays folded until the student has tried the task; print moves it to the answer notes.
+    if (im.reveal && !o.revealNow) return '<div class="lr-tryfirst"><p><b>' + ui("tryFirst", o) + "</b> " + esc(plain(im.reveal.prompt, o)) + "</p>" +
+      (forPrint ? '<p class="lr-small">' + ui("revealPrint", o) + "</p>" : '<details class="lr-reveal"><summary>' + ui("revealBtn", o) + "</summary>" + fig + "</details>") + "</div>";
+    return fig;
   }
   function mllBlock(c, o, vocab) {
     var m = c.mll; if (!m) return "";
@@ -1070,7 +1088,7 @@
     var opts = (k.options || []).map(function (op, i) { return '<li><span class="lr-letter" aria-hidden="true">' + String.fromCharCode(65 + i) + "</span> " + esc(plain(op.text, o)) + "</li>"; }).join("");
     var head = T("p", k.prompt, o, "lr-prompt", true);
     if (forPrint) return head + '<p class="lr-small">' + ui(k.kind === "multi" ? "circleAll" : "circle", o) + '</p><ol class="lr-opts lr-opts-print" type="A">' + opts + "</ol>";
-    var notes = o.teacher ? '<details class="lr-notes"><summary>' + ui("answerNotes", o) + '</summary><ul class="lr-notelist">' + (k.options || []).map(function (op, i) {
+    var notes = o.teacher ? '<details class="lr-notes tnotes sl2-noprint" data-tnotes><summary>' + ui("answerNotes", o) + '</summary><ul class="lr-notelist">' + (k.options || []).map(function (op, i) {
       return '<li class="' + (op.correct ? "is-ok" : "is-no") + '"><b><span aria-hidden="true">' + (op.correct ? ICONS.yes : ICONS.no) + "</span> " + String.fromCharCode(65 + i) + " · " + ui(op.correct ? "correct" : "notCorrect", o) + ":</b> " + esc(plain(op.feedback, o)) + "</li>"; }).join("") +
       "</ul><p><b>" + ui("explanation", o) + ":</b> " + esc(plain(k.explanation, o)) + "</p></details>" : "";
     return head + '<ol class="lr-opts" aria-label="' + esc(plain(k.prompt, o)) + '">' + opts + '</ol><p class="lr-small lr-practice">' + ui("practiceSoon", o) + "</p>" + notes;
@@ -1106,7 +1124,10 @@
       the day's assignment (two concepts on one day never repeat it). */
   function placementAssigned(p, manifest, pacing, textbooks, path) {
     if (!p || p.kind !== "initial" || !p.key) return [];
-    var first = ((manifest && manifest.placements) || []).filter(function (x) { return x.key === p.key && x.kind === "initial" && !x.awaiting; })
+    // TA3 decisions (Dec 1, 21:28, §3): a placement marked assignedReading: false (the TA1-33 orientation) never carries the
+    // day's textbook reading; it stays with the day's first academic lesson (Respectful Classroom Communication on w01d1).
+    if (p.assignedReading === false) return [];
+    var first = ((manifest && manifest.placements) || []).filter(function (x) { return x.key === p.key && x.kind === "initial" && !x.awaiting && x.assignedReading !== false; })
       .sort(function (a, b) { return a.order - b.order; })[0];
     return first && first.lesson === p.lesson ? assignedReadings([p.key], pacing, textbooks, path) : [];
   }
@@ -1143,9 +1164,10 @@
   function checkInteractive(k, o) {
     if (!k) return "";
     var st = (o.checks && o.checks[k.id]) || {}, sel = st.sel || [], multi = k.kind === "multi", id = esc(k.id);
-    var notes = checkPreview(k, o, false).split('<details class="lr-notes">');
+    var notes = checkPreview(k, o, false).split('<details class="lr-notes tnotes sl2-noprint" data-tnotes>');
     return '<fieldset class="lr-check" data-lr-check="' + id + '" aria-describedby="lr-hint-' + id + '"><legend class="lr-prompt">' + T("span", k.prompt, o, "", false).replace(/^<span>|<\/span>$/g, "") + "</legend>" +
-      '<p class="lr-small" id="lr-hint-' + id + '">' + ui(multi ? "chooseAll" : "chooseOne", o) + " " + ui("practiceNote", o) + "</p>" +
+      // TA1-13: Check the Goal already says "try as many times … never graded" once, above the objective; no repeat here.
+      '<p class="lr-small" id="lr-hint-' + id + '">' + ui(multi ? "chooseAll" : "chooseOne", o) + (o.gate ? "" : " " + ui("practiceNote", o)) + "</p>" +
       (o.lessonId ? narr(o, "check:" + o.lessonId + ":" + k.id, "mini", { subject: ui("nrQ", o), label: ui("nrQuestion", o) }) : "") +
       '<ul class="lr-choices">' + (k.options || []).map(function (op, i) {
         return '<li><label class="lr-choice"><input type="' + (multi ? "checkbox" : "radio") + '" name="lr-' + id + '" value="' + esc(op.id) + '"' + (sel.indexOf(op.id) >= 0 ? " checked" : "") +
@@ -1153,7 +1175,7 @@
       '<p class="lr-checkrow"><button type="button" class="btn primary lr-checkbtn" data-lr-check-go="' + id + '">' + ui("checkBtn", o) + "</button>" +
       (o.prior && o.prior[k.id] ? ' <span class="lr-prior"><span aria-hidden="true">' + ICONS.yes + "</span> " + ui("priorRight", o) + "</span>" : "") + "</p>" +
       '<div class="lr-fb" id="lr-fb-' + id + '" role="status" aria-live="polite">' + feedbackHtml(k, o, st.result) + "</div></fieldset>" +
-      (notes[1] ? '<details class="lr-notes">' + notes[1] : "");
+      (notes[1] ? '<details class="lr-notes tnotes sl2-noprint" data-tnotes>' + notes[1] : "");
   }
   /** The student's own practice record, in plain words (never a grade, mastery or submission). rec = { summary, history, mode }. */
   function recordHtml(rec, o) {
@@ -1221,7 +1243,11 @@
      narration script and revision are unchanged, so existing recordings stay valid. */
   var CHUNK_WORDS = 60;
   function splitMid(t) {
-    var parts = String(t).match(/[^.!?]+[.!?]+["”»)]*\s*/g); if (!parts || parts.length < 2 || parts.join("") !== String(t)) return null;
+    var parts = String(t).match(/[^.!?]+[.!?]+["”»)]*\s*/g); if (!parts || parts.join("") !== String(t)) return null;
+    // TA1 (Nov 30): an abbreviation is not a sentence end ("2 p.m. during", "2 p. m. durante"): a piece that starts with a
+    // lowercase letter joins the one before it, so a paragraph never breaks mid-sentence.
+    parts = parts.reduce(function (a, x) { if (a.length && /^\s*[a-záéíóúñü]/.test(x)) a[a.length - 1] += x; else a.push(x); return a; }, []);
+    if (parts.length < 2) return null;
     var total = String(t).length, run = 0, best = -1, bestD = Infinity;
     for (var i = 0; i < parts.length - 1; i++) { run += parts[i].length; var d = Math.abs(run - total / 2); if (d < bestD) { bestD = d; best = i; } }
     return [parts.slice(0, best + 1).join("").trim(), parts.slice(best + 1).join("").trim()];
@@ -1235,6 +1261,40 @@
       else { en.push(p); if (Array.isArray(b.es) && ps != null) es.push(ps); }
     });
     return changed ? Object.assign({}, b, { en: en, es: es }) : b;
+  }
+  /** TA1-28 (Dec 1): the cognate tag on a vocabulary term. A single word keeps "Cognate". In a phrase, only the words the
+      module's word-level data lists as true cognates are named ("Cognate: physical / físico"); without that data a phrase
+      gets no tag, so a phrase is never called a cognate as a whole and nothing is inferred from spelling. */
+  function cogTag(L, v, o) {
+    var en = String(v.term && v.term.en || ""), esT = String(v.term && v.term.es || "");
+    if (!/\s/.test(en.trim())) return '<span class="lr-cognate">' + ui("cognate", o) + "</span>";
+    var m = /^u(\d)-/.exec(L && L.id || ""), D = m && o.language && o.language[m[1]], low = function (x) { return x.toLowerCase().split(/[\s,;()\/]+/); };
+    var W = D && Array.isArray(D.words) ? D.words.filter(function (w) { return w && w.kind === "true" && low(en).indexOf(String(w.en).toLowerCase()) >= 0 && low(esT).indexOf(String(w.es).toLowerCase()) >= 0; }) : [];
+    if (!W.length) return "";
+    var es = o.lang === "es";
+    return '<span class="lr-cognate">' + ui("cognate", o) + ": " + W.map(function (w) { return esc(es ? w.es : w.en) + ' / <span lang="' + (es ? "en" : "es") + '">' + esc(es ? w.en : w.es) + "</span>"; }).join(", ") + "</span>";
+  }
+  /** TA1-04: module-specific cognate support on a vocabulary card, from data/learn/language/mN.json (o.language[N], present
+      only when that file is visible to this viewer). True cognates from this card, then this lesson, then the module; one
+      partial or false cognate to watch for; one ordinary translation for contrast. "" when there is no module data. */
+  function cognateHtml(L, terms, o) {
+    var m = /^u(\d)-/.exec(L && L.id || ""), D = m && o.language && o.language[m[1]];
+    if (!D || !Array.isArray(D.words)) return "";
+    var es = o.lang === "es", W = D.words.filter(function (w) { return w && w.en && w.es && D.kinds && D.kinds[w.kind]; });
+    var card = terms.map(function (v) { return String(v.term && v.term.en || "").toLowerCase(); });
+    var here = function (w) { return (w.lessons || []).indexOf(L.id) >= 0; };
+    var rank = function (w) { return card.indexOf(w.en.toLowerCase()) >= 0 ? 0 : here(w) ? 1 : 2; };
+    var pick = function (kinds) { return W.filter(function (w) { return kinds.indexOf(w.kind) >= 0; }).map(function (w, i) { return [rank(w), i, w]; })
+      .sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; }); };
+    var trues = pick(["true"]).slice(0, 6), watch = pick(["false", "partial"])[0], trans = pick(["translation"])[0];
+    var kind = function (k) { return '<span class="lr-cogkind">' + esc(D.kinds[k][es ? "es" : "en"]) + "</span>"; };
+    var pair = function (w, sep) { return '<span lang="en">' + esc(w.en) + '</span> <span aria-hidden="true">' + sep + '</span><span class="sr">' + (sep === "≠" ? (es ? " no es " : " is not ") : (es ? " y " : " and ")) + '</span> <span lang="es">' + esc(w.es) + "</span>"; };
+    var h = '<aside class="lr-cog" aria-label="' + esc(ui("cogHead", o)) + '"><h3 class="lr-h4">' + esc(ui("cogHead", o)) + "</h3>" +
+      (D.intro ? '<p class="lr-small">' + esc(D.intro[es ? "es" : "en"]) + "</p>" : "") +
+      '<p class="lr-small lr-cogsub">' + esc(ui("cogThis", o)) + '</p><ul class="lr-coglist">' + trues.map(function (w) { return "<li>" + pair(w, "→") + " " + kind(w.kind) + "</li>"; }).join("") + "</ul>";
+    if (watch) h += '<p class="lr-cogwatch"><b>' + esc(ui("cogWatch", o)) + ":</b> " + pair(watch, watch.kind === "false" ? "≠" : "≈") + " " + kind(watch.kind) + (watch.note ? " " + esc(watch.note[es ? "es" : "en"]) : "") + "</p>";
+    if (trans) h += '<p class="lr-small"><b>' + esc(ui("cogTrans", o)) + ":</b> " + pair(trans, "→") + " " + kind(trans.kind) + "</p>";
+    return h + "</aside>";
   }
   function cardBody(L, c, o, forPrint) {
     var vocab = {}; (L.vocabulary || []).forEach(function (v) { vocab[v.id] = v; });
@@ -1256,9 +1316,16 @@
         var say = v.pronounce && (v.pronounce[o.lang === "es" ? "es" : "en"] || ""), cog = v.cognate === true; anyCognate = anyCognate || cog;
         var term = plain(v.term, o), nm = forPrint ? "" : narr(o, "pron:" + L.id + ":" + v.id, "mini", { verb: "say", subject: term, label: ui("nrSay", o) + " " + term }) +
           narr(o, "vocab:" + L.id + ":" + v.id, "mini", { subject: ui("nrDefOf", o) + " " + term, label: ui("nrDef", o) + " " + term });
-        var extra = (say ? '<span class="lr-say"><span class="lr-small">' + ui("say", o) + "</span> " + esc(say) + "</span>" : "") + (cog ? '<span class="lr-cognate">' + ui("cognate", o) + "</span>" : "") + nm;
-        return '<div class="lr-term">' + T("dt", v.term, o) + (extra ? '<dd class="lr-termmeta">' + extra + "</dd>" : "") + "<dd>" + T("p", v.def, o, "lr-def") + (v.example ? '<p class="lr-ex"><b>' + ui("exampleOf", o) + "</b> " + esc(plain(v.example, o)) + "</p>" : "") + "</dd></div>"; }).join("") + "</dl>");
-      if (anyCognate) out.push('<p class="lr-small lr-cognatenote"><span class="lr-cognate">' + ui("cognate", o) + "</span> " + ui("cognateNote", o) + "</p>");
+        var extra = (say ? '<span class="lr-say"><span class="lr-small">' + ui("say", o) + "</span> " + esc(say) + "</span>" : "") + (cog ? cogTag(L, v, o) : "") + nm;
+        // TA1-28: Level 2 shows the other language's term beside the term (Level 1 already shows it underneath, via T).
+        var gl2 = !forPrint && o.support === "supported" && root.SLTermHelp ? root.SLTermHelp.gloss(v.term, o.lang === "es" ? "es" : "en", o.support) : "";
+        return '<div class="lr-term">' + (gl2 ? T("dt", v.term, o).replace(/<\/dt>$/, gl2 + "</dt>") : T("dt", v.term, o)) + (extra ? '<dd class="lr-termmeta">' + extra + "</dd>" : "") + "<dd>" + T("p", v.def, o, "lr-def") + (v.example ? '<p class="lr-ex"><b>' + ui("exampleOf", o) + "</b> " + esc(plain(v.example, o)) + "</p>" : "") +
+          // TA1-16 (prototype): Word Coach folded under the term (js/wordcoach.js), using this card's narration hook.
+          (!forPrint && root.SLWordCoach ? root.SLWordCoach.forTerm(L.id, v.id, o, function (nid, kind, extra) { return narr(o, nid, kind, extra); }) : "") + "</dd></div>"; }).join("") + "</dl>");
+      // TA1-28: Levels 3–4: the translations stay one tap away (folded), never shown automatically.
+      if (!forPrint && root.SLTermHelp) out.push(root.SLTermHelp.fold((c.terms || []).map(function (id) { return vocab[id] && vocab[id].term; }).filter(Boolean), o.lang === "es" ? "es" : "en", o.support));
+      var cg = cognateHtml(L, (c.terms || []).map(function (id) { return vocab[id]; }).filter(Boolean), o);
+      if (cg) out.push(cg); else if (anyCognate) out.push('<p class="lr-small lr-cognatenote"><span class="lr-cognate">' + ui("cognate", o) + "</span> " + ui("cognateNote", o) + "</p>");
     }
     // Nov 28 (finding 003): a scenario question first (choose, then "Check my response"); the card's own labelled examples
     // follow, folded, so no label gives the answer away before the student responds.
@@ -1270,34 +1337,86 @@
       return '<li class="lr-exitem ' + (yes ? "is-yes" : "is-no") + '"><p class="lr-exlabel"><span aria-hidden="true">' + (yes ? ICONS.yes : ICONS.no) + "</span> " + label + "</p>" + T("p", e.text, o, "lr-extext") + why + "</li>"; }).join("") + "</ul>" + (scen ? "</details>" : ""));
     if (c.type === "practice" && c.symbolLab) out.push(symbolLabHtml(c.symbolLab, o, forPrint));
     if (c.type === "practice") out.push(practiceBody(c, o, forPrint, o.nextIndex));
+    // TA1-14 (Nov 30, prototype): an optional Speaking Practice Reflection after the practice (js/practice.js); never required.
+    if (c.type === "practice" && !forPrint && root.SLPractice && L && L.id) out.push(root.SLPractice.slotHtml(L.id, c.id, o));
+    // TA1-17 (Nov 30, prototype): a brief reminder linking to the optional Speech Anxiety Toolkit on chosen cards.
+    if (!forPrint && root.SLToolkit && L && L.id) out.push(root.SLToolkit.reminderHtml(L.id, c.id, o));
     if (c.type === "check") out.push(forPrint || o.interactive === false ? checkPreview(c.check, o, forPrint) : checkInteractive(c.check, o));
-    if (c.type === "takeaways") { var pt = pickT(c.points, o); out.push('<ul class="lr-take"' + langAttr(pt, o) + ">" + pt.t.map(function (s) { return '<li><span aria-hidden="true" class="lr-star">' + ICONS.star + "</span> " + fmt(s) + "</li>"; }).join("") + "</ul>"); }
+    // TA1-15 (Nov 30, prototype): Remember & Explore flip cards (js/explore.js) replace the list on screen when they exist;
+    // print and lessons without cards keep the original takeaways list.
+    var exh = c.type === "takeaways" && !forPrint && root.SLExplore && L ? root.SLExplore.html(L, c, o) : "";
+    // TA1-26 (Nov 30, prototype): the interactive Bulldog Speaking Way takeaway replaces its card's list on screen (print keeps it).
+    if (!exh && c.type === "takeaways" && !forPrint && L && root.SLSpeakingWay && root.SLSpeakingWay.takeawayHtml) exh = root.SLSpeakingWay.takeawayHtml(L.id, c.id, o.lang);
+    if (exh) out.push(exh);
+    else if (c.type === "takeaways") { var pt = pickT(c.points, o); out.push('<ul class="lr-take"' + langAttr(pt, o) + ">" + pt.t.map(function (s) { return '<li><span aria-hidden="true" class="lr-star">' + ICONS.star + "</span> " + fmt(s) + "</li>"; }).join("") + "</ul>"); }
     // Finding 031 (Nov 29, candidate): optional "Explore the Theory" links to related Theory Library entries. Links only:
     // nothing is recorded, nothing unlocks, and the entry offers "Back to your lesson" (page memory).
     if (c.type === "takeaways" && !forPrint && root.SLTheory && L && L.id) out.push(root.SLTheory.exploreHtml(L.id, o.lang === "es" ? "es" : "en", "", o.path === "col" ? "col" : "hs"));
     if (c.type === "lab") out.push(forPrint ? '<ul class="lr-list">' + (c.links || []).map(function (l) { var x = linkHtml(l, o).replace(/<[^>]+>/g, " "); return "<li>" + norm(x) + "</li>"; }).join("") + "</ul>" : '<ul class="lr-links">' + (c.links || []).map(function (l) { return linkHtml(l, o); }).join("") + "</ul>");
-    if (!(c.image && c.image.layout === "hero")) out.push(figure(c.image, o, forPrint)); // C9: a hero image is drawn before the heading
+    // TA1-29 (Nov 30, prototype): the realistic note-card example replaces this card's old graphic on screen (print keeps it).
+    var sbSwap = !forPrint && root.SLSpeech && L && root.SLSpeech.replacesImage(L.id, c.id);
+    if (!(c.image && c.image.layout === "hero") && !sbSwap) out.push(figure(c.image, o, forPrint)); // C9: a hero image is drawn before the heading
+    // TA1-19 / TA1-20 (Nov 30, prototype): vocal-delivery tools, checks and practice after the card's text and picture (js/vocal.js).
+    if (!forPrint && root.SLVocal && L) out.push(root.SLVocal.html(L, c, o));
+    if (!forPrint && root.SLOrient && L) out.push(root.SLOrient.html(L, c, o));   // TA1-33 (Dec 1, prototype): readiness lab, email composer (js/orientation.js)
+    if (!forPrint && root.SLSpeech && L) out.push(root.SLSpeech.lessonHtml(L, c));   // TA1-29/30 (Nov 30, prototype): note cards and outlines
     out.push(mllBlock(c, o, vocab));
     if (!forPrint && c.readingIds) out.push(exploreBlock((L.readings || []).filter(function (x) { return c.readingIds.indexOf(x.id) >= 0 && x.role === "explore" && x.path === o.path; }), o, false, false));
     // RC9: optional poster links and the recurring PVLEGS reference on rehearsal lessons (never in print; data: speaking-way.json placements).
     if (root.SLSpeakingWay && root.SLSpeakingWay.asides && !forPrint) out.push(root.SLSpeakingWay.asides(L.id, c.id, o.lang === "es" ? "es" : "en"));
     return out.join("");
   }
+  /** TA1-24: teacher information is always inside one closed "Teacher Instructional Notes" panel (o.teacher = notesOn()). */
+  function tnotes(o, inner) { return '<details class="tnotes sl2-noprint" data-tnotes><summary>' + ui("tnotes", o) + "</summary>" + inner + "</details>"; }
   function chips(L, o, P) {
-    var c = [];
-    if (L.status === "placeholder") c.push('<span class="lr-chip is-warn">' + ui("placeholder", o) + "</span>");
-    else if (L.status === "draft") c.push('<span class="lr-chip is-draft">' + ui("draft", o) + "</span>");
-    else c.push('<span class="lr-chip is-ok">' + ui("approved", o) + "</span>");
+    var c = [], t = [];
+    // TA1-24: content status (draft / approved / language review / version) is teacher information: it sits in the closed
+    // Teacher Instructional Notes panel, never as a student label.
+    if (L.status === "placeholder") t.push('<span class="lr-chip is-warn">' + ui("placeholder", o) + "</span>");
+    else if (L.status === "draft") t.push('<span class="lr-chip is-draft">' + ui("draft", o) + "</span>");
+    else t.push('<span class="lr-chip is-ok">' + ui("approved", o) + "</span>");
     var rv = L.review || {}, r = function (x) { return ui(x === "approved" ? "reviewOk" : "reviewDraft", o); };
-    if (o.teacher) c.push('<span class="lr-chip">' + ui("langReview", o) + ": " + ui("english", o) + " " + r(rv.en) + " · " + ui("spanish", o) + " " + r(rv.es) + "</span>", '<span class="lr-chip">v' + esc(L.version) + "</span>");
+    t.push('<span class="lr-chip">' + ui("langReview", o) + ": " + ui("english", o) + " " + r(rv.en) + " · " + ui("spanish", o) + " " + r(rv.es) + "</span>", '<span class="lr-chip">v' + esc(L.version) + "</span>");
     if (P && P.kind === "review") c.push('<span class="lr-chip is-review">' + ui("review", o) + "</span>");
     if (P && P.kind === "extended") c.push('<span class="lr-chip is-ext">' + ui("extChip", o) + "</span>");
     if (o.path === "col") c.push('<span class="lr-chip">' + ui("colPath", o) + "</span>");
-    return '<p class="lr-chips-row">' + c.join(" ") + "</p>";
+    return '<p class="lr-chips-row">' + c.join(" ") + "</p>" + (o.teacher ? tnotes(o, '<p class="lr-chips-row">' + t.join(" ") + "</p>") : "");
   }
+  /* TA1-24: what a student reads in a credit. The AI disclosure and the tool stay (the validator requires both); development
+     history (handoff and package dates, draft or placement notes, finding numbers, who integrated it) is teacher information. */
+  var DEVBIT = /handoff|package|\bTA\d|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d|\b20\d\d\b|draft|placed|generating tool|full size|cropped|no written language|integration|for review/i;
+  function studentCredit(t) {
+    var segs = String(t || "").replace(/\s*\(([^()]*)\)/g, function (m, x) { return DEVBIT.test(x) || /^(Claude|ChatGPT)$/.test(x) ? "" : m; })
+      .replace(/\s+for TA\d-\d+/g, "").replace(/,\s*draft for review/i, "").split(/;\s*/), first = segs.shift();
+    return [first].concat(segs.filter(function (x) { return !DEVBIT.test(x); })).join("; ").replace(/\s*\.?\s*$/, ".").replace(/\.\.$/, ".");
+  }
+  /* D-24-1 (Mr. Bennett, approved Nov 30, 2026, 23:41 CT): transparent, tool-specific AI disclosure, in the student's language.
+     Confirmed ChatGPT image generation: "AI-generated illustration (ChatGPT image generation)" / «Ilustración generada por IA
+     (generación de imágenes de ChatGPT)». Code-drawn SVGs, AI-assisted vector work and human or textbook sources keep their own
+     accurate labels; an original SVG diagram is never called an AI-generated image. Development history stays teacher-only. */
+  var CREDIT_ES = [
+    [/AI-generated illustration \(ChatGPT image generation\)/g, "Ilustración generada por IA (generación de imágenes de ChatGPT)"],
+    [/Original AI-assisted vector illustration by ChatGPT/g, "Ilustración vectorial original creada con ayuda de IA (ChatGPT)"],
+    [/Original bilingual SVG diagram composed with ChatGPT \(AI-assisted\)/g, "Diagrama SVG bilingüe original compuesto con ChatGPT (con ayuda de IA)"],
+    [/Original bilingual infographic composed by ChatGPT/g, "Infografía bilingüe original compuesta con ChatGPT"],
+    [/Original bilingual diagram by ChatGPT/g, "Diagrama bilingüe original hecho con ChatGPT"],
+    [/Original vector artwork by ChatGPT/g, "Ilustración vectorial original hecha con ChatGPT"],
+    [/Original vector diagram by ChatGPT/g, "Diagrama vectorial original hecho con ChatGPT"],
+    [/Original diagram for The Speaking Lab, drawn with code/g, "Diagrama original de The Speaking Lab, dibujado con código"],
+    [/AI-assisted illustration supplied by Mr\. Bennett/g, "Ilustración creada con ayuda de IA, aportada por el Sr. Bennett"],
+    [/AI-assisted illustration/g, "ilustración creada con ayuda de IA"],
+    [/fictional people and settings where depicted/g, "personas y lugares ficticios cuando aparecen"],
+    [/fictional people and settings?, not Wyandotte students/g, "personas y lugares ficticios, no estudiantes de Wyandotte"],
+    [/fictional people/g, "personas ficticias"],
+    [/ for The Speaking Lab/g, " para The Speaking Lab"]
+  ];
+  function creditFor(t, o) { if (!o || o.lang !== "es") return t; CREDIT_ES.forEach(function (r) { t = t.replace(r[0], r[1]); }); return t; }
+  /* TA1-24: an "original" source names the AI assistance once for students, not who wrote or adapted what (teacher notes do). */
+  function studentAuthor(s, o) { return s.type === "original" && /ChatGPT|Claude/.test(s.author || "") ? (o.lang === "es" ? "creado con ayuda de IA" : "created with AI assistance") : s.author; }
   function sourcesBlock(L, o, open) {
     var items = (L.sources || []).map(function (s) {
-      var bits = [esc(s.title), s.author ? esc(s.author) : "", s.publisher ? esc(s.publisher) : "", s.license && s.license !== "original" ? esc(s.license) : ""].filter(Boolean).join(" · ");
+      var au = o.teacher ? s.author : studentAuthor(s, o);
+      var bits = [esc(s.title), au ? esc(au) : "", s.publisher ? esc(s.publisher) : "", s.license && s.license !== "original" ? esc(s.license) : ""].filter(Boolean).join(" · ");
       return "<li>" + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + bits + ' <span class="sr">' + ui("opensNew", o) + "</span></a>" : bits) + "</li>"; }).join("");
     return open ? '<section class="lr-sources"><h2 class="lr-h3">' + ui("sources", o) + "</h2><ul>" + items + "</ul></section>" : '<details class="lr-sources"><summary>' + ui("sources", o) + "</summary><ul>" + items + "</ul></details>";
   }
@@ -1328,7 +1447,7 @@
         (c.path === "col" ? '<p class="lr-kicker lr-colkick">' + ui("college", o) + "</p>" : "") + reviewIntro +
         T("h2", c.heading, o, "lr-h2", true).replace("<h2", '<h2 id="lr-h" tabindex="-1"') + narr(o, "concept:" + L.id + ":" + c.id, "card") +
         '<div class="lr-content">' + cardBody(L, c, o, false) + "</div>" + (o.lsBox || "") /* Finding 019: the student's learning supports (js/supports.js) */ +
-        (o.teacher ? '<p class="lr-meta sl2-noprint">' + esc(c.id) + " · " + esc(c.type) + (c.path && c.path !== "all" ? " · " + esc(c.path) : "") + " · " + (c.sourceIds || []).map(esc).join(", ") + "</p>" : "") + "</article>";
+        (o.teacher ? tnotes(o, '<p class="lr-meta">' + esc(c.id) + " · " + esc(c.type) + (c.path && c.path !== "all" ? " · " + esc(c.path) : "") + " · " + (c.sourceIds || []).map(esc).join(", ") + "</p>") : "") + "</article>";
     var nav = '<div class="lr-nav sl2-noprint"><button type="button" class="btn lr-back" data-lr-go="' + (i - 1) + '"' + (i === 0 ? " disabled" : "") + ">← " + ui("back", o) + "</button>" +
       (end ? "" : '<button type="button" class="btn primary lr-next" data-lr-go="' + (i + 1) + '">' + ui(i === n - 1 ? "finish" : "cont", o) + " →</button>") + "</div>";
     return '<div class="lr-lesson" data-notr data-lr-lesson="' + esc(L.id) + '" data-lr-index="' + i + '">' +
@@ -1350,16 +1469,18 @@
     var body = cards.map(function (c, i) {
       return '<section class="lr-pcard' + (c.path === "col" ? " is-col" : "") + '">' + (c.image && c.image.layout === "hero" ? figure(c.image, o, true) : "") + '<h2 class="lr-h3"><span class="lr-pnum">' + (i + 1) + ".</span> " + esc(plain(c.heading, o)) + (c.path === "col" ? " <small>(" + ui("college", o) + ")</small>" : "") + "</h2>" + cardBody(L, c, o, true) + "</section>";
     }).join("");
-    var notes = checks.length ? '<section class="lr-answers"><h2 class="lr-h2">' + ui("answerPage", o) + "</h2>" + checks.map(function (c) { var k = c.check;
+    // TA1 follow-up: discovery images (image.reveal) are printed with the answer notes, after the student's attempt.
+    var reveals = cards.filter(function (c) { return c.image && c.image.reveal && c.image.present; }).map(function (c) { return '<div class="lr-ans"><p><b>' + esc(plain(c.heading, o)) + "</b></p>" + figure(c.image, Object.assign({}, o, { revealNow: true }), true) + "</div>"; }).join("");
+    var notes = checks.length || reveals ? '<section class="lr-answers"><h2 class="lr-h2">' + ui("answerPage", o) + "</h2>" + checks.map(function (c) { var k = c.check;
       return '<div class="lr-ans"><p><b>' + esc(plain(c.heading, o)) + "</b>: " + esc(plain(k.prompt, o)) + "</p><ul>" + (k.options || []).map(function (op, i) {
-        return "<li><b>" + String.fromCharCode(65 + i) + " · " + ui(op.correct ? "correct" : "notCorrect", o) + ".</b> " + esc(plain(op.feedback, o)) + "</li>"; }).join("") + "</ul><p><b>" + ui("explanation", o) + ":</b> " + esc(plain(k.explanation, o)) + "</p></div>"; }).join("") + "</section>" : "";
+        return "<li><b>" + String.fromCharCode(65 + i) + " · " + ui(op.correct ? "correct" : "notCorrect", o) + ".</b> " + esc(plain(op.feedback, o)) + "</li>"; }).join("") + "</ul><p><b>" + ui("explanation", o) + ":</b> " + esc(plain(k.explanation, o)) + "</p></div>"; }).join("") + (reveals ? '<h3 class="lr-h3">' + ui("revealNotes", o) + "</h3>" + reveals : "") + "</section>" : "";
     return '<div class="lr-print" data-notr data-lr-print="' + esc(L.id) + '">' +
       '<p class="sl2-noprint lr-printbar"><button type="button" class="btn primary" data-lr-print-now>' + ui("printNow", o) + '</button> <a class="btn" href="#/concept/' + esc(L.id) + (P.kind === "review" ? "/review" : "") + '">← ' + ui("back", o) + "</a></p>" +
       '<div class="lr-phead"><h1 class="sl2-h1">' + esc(plain(L.title, o)) + "</h1><p>" + esc(plain(L.summary, o)) + "</p>" + chips(L, Object.assign({}, o, { teacher: false }), P) +
       '<p class="lr-small">' + (mins ? ui("about", o) + " " + mins + " " + ui("min", o) + " · " : "") + ui(o.path === "col" ? "colPath" : "hsPath", o) + (checks.length ? " · " + ui("noteAnswers", o) : "") + "</p></div>" +
       assignedBlock(o.assigned, o, true) + body + exploreBlock(exploreReadings(L, o.path), o, true, true) + notes + sourcesBlock(L, o, true) + "</div>";
   }
-  var view = { UI: UI, esc: esc, fmt: fmt, pickT: pickT, cardBody: cardBody, guided: guided, printable: printable, chips: chips, checkInteractive: checkInteractive, feedbackHtml: feedbackHtml, recordHtml: recordHtml, linkHtml: linkHtml };
+  var view = { UI: UI, esc: esc, fmt: fmt, pickT: pickT, cardBody: cardBody, guided: guided, printable: printable, chips: chips, checkInteractive: checkInteractive, feedbackHtml: feedbackHtml, recordHtml: recordHtml, linkHtml: linkHtml, studentCredit: studentCredit, tnotes: tnotes };
 
   /* D-010-1 (Mr. Bennett, Nov 29, 2026): Teacher-Led Classroom Mode. The teacher projects a short class code for one date;
      a student who types it follows the teacher's pace in today's class meeting on that device. The code is derived from
@@ -1402,12 +1523,20 @@
       return { teacher: teacher, preview: !!(root.SLBuild && root.SLBuild.preview) };
     };
     api.ctx = ctx;
+    /* TA1-24 (Mr. Bennett, Nov 30, 2026): teacher instructional notes (status, ids, answer notes, planned visuals, conversation
+       alignment) show only with the teacher code, or in Master Tester Mode when "Show teacher notes" is on. The development
+       preview alone is a student's view: it may still open draft content (allowed()), but never shows teacher notes. */
+    var notesOn = function () { if (ctx().teacher) return true; try { return !!(root.SLTester && root.SLTester.notes && root.SLTester.notes()); } catch (e) { return false; } };
+    api.notesOn = notesOn;
     /* Finding 010 (Mr. Bennett, Nov 29, 2026): proficiency-based progression. A Module lesson is locked while the lesson
        before it in the module (manifest order) has a SkillScore Challenge that is not complete on this pathway (80, or a
        teacher's authorization). Never for teacher view, review placements, Extended Learning or a lesson file; never for a
        lesson already complete (no relock); release dates still apply first. A classroom pacing control, not security. */
+    // TA1-12: Master Tester Mode (preview builds only, js/tester.js) lifts the locks without recording anything as complete.
+    var testerFree = function () { try { return !!(root.SLTester && root.SLTester.free()); } catch (e) { return false; } };
+    api.testerFree = testerFree;
     function lockOf(id, path) {
-      var S = root.SLSkill; if (!S || !S.gate || !S.core || !api.manifest || ctx().teacher || !/^u\d-/.test(id || "")) return null;
+      var S = root.SLSkill; if (!S || !S.gate || !S.core || !api.manifest || ctx().teacher || testerFree() || !/^u\d-/.test(id || "")) return null;
       var own = S.gate(id, path); if (own.required && own.met) return null;
       var nav = S.core.nextLesson(api.manifest, id); if (!nav.prev) return null;
       var g = S.gate(nav.prev.lesson, path); if (!g.required || g.met) return null;
@@ -1436,7 +1565,7 @@
     /* Finding 011 outside the class meeting: the same goal checks (the lesson's planned day), the same rule and record. */
     var RGC = {};
     function goalGateOf(L, r, o) {
-      if (ctx().teacher || !/^u1-/.test(L.id || "")) return null; // Module 1 only for now, as in the class meeting
+      if (ctx().teacher || testerFree() || !/^u1-/.test(L.id || "")) return null; // Module 1 only for now, as in the class meeting (TA1-12: Master Tester Mode skips it, recording nothing)
       var pid = placementOf(L, r), key = String(pid).split("@")[1] || ""; if (!/^w\d\dd[1-5]$/.test(key)) return null;
       var D = root.SL_DATA || {}, own = lessonChecksFor(key, L, api.objchecks, o.path, ctx());
       var checks = own.length ? own : objectiveChecksFor([key], api.objchecks, D.lessons && D.lessons.days, o.path, ctx());
@@ -1450,9 +1579,15 @@
       var col = o.path === "col" && d.col, learn = pick2(col ? d.col : d.learn), lang = pick2(d.lang), st = RGC[g.gid] || (RGC[g.gid] = {});
       return '<section class="lr-goalgate" data-lr-goal="' + view.esc(g.gid) + '" aria-labelledby="lr-goal-h"><p class="app-eyebrow">' + view.esc(pick2(L.title)) + '</p>' +
         '<h1 class="sl2-h1" id="lr-goal-h" tabindex="-1">' + (es ? "Revisa la meta" : "Check the Goal") + "</h1>" +
-        '<p class="cm-note">' + (es ? "Antes de la lección: demuestra que comprendes lo que vas a aprender. Responde bien para continuar; inténtalo las veces que necesites. Nunca se califica." : "Before the lesson: show that you understand what you will learn. Answer correctly to continue; try as many times as you need. It is never graded.") + "</p>" +
-        (learn ? "<p><b>" + (es ? "Objetivo de aprendizaje" : "Learning objective") + ":</b> " + view.esc(learn) + "</p>" : "") + (lang ? "<p><b>" + (es ? "Objetivo de lenguaje" : "Language objective") + ":</b> " + view.esc(lang) + "</p>" : "") +
-        g.checks.map(function (c) { var k = Object.assign({}, c, { id: c.key + c.id }); return '<div class="gl-objcheck cm-choices" data-gl-objcheck="' + view.esc(k.id) + '">' + view.checkInteractive(k, Object.assign({}, o, { gate: true, checks: st, lessonId: null })) + "</div>"; }).join("") + '<div class="lr-goalready"></div></section>';
+        // TA1-13 (Nov 30): one short direction, and each question directly under the objective it asks about.
+        '<p class="cm-note">' + (es ? "Lee el objetivo y elige la respuesta que coincide con él. Inténtalo las veces que necesites. Nunca se califica." : "Read the objective, then choose the answer that matches it. Try as many times as you need. It is never graded.") + "</p>" +
+        g.checks.map(function (c) {
+          var k = Object.assign({}, c, { id: c.key + c.id }), dd = d;
+          if (c.lesson && LCACHE[c.lesson] && LCACHE[c.lesson].objectives) { var o2 = LCACHE[c.lesson].objectives; dd = { learn: o2.learn, lang: o2.lang, col: o2.college }; }
+          var f = c.aligns === "col" && dd.col ? "col" : c.aligns === "lang" && dd.lang ? "lang" : "learn", txt = pick2(dd[f]);
+          var lab = f === "lang" ? (es ? "Objetivo de lenguaje" : "Language objective") : f === "col" ? (es ? "Objetivo de aprendizaje (universidad)" : "College learning objective") : (es ? "Objetivo de aprendizaje" : "Learning objective");
+          return '<div class="gl-objcheck cm-choices cg-item" data-gl-objcheck="' + view.esc(k.id) + '">' + (txt ? '<div class="cm-obj"><p class="cm-objk">' + lab + '</p><p class="cm-objt">' + view.esc(txt) + "</p></div>" : "") +
+            view.checkInteractive(k, Object.assign({}, o, { gate: true, checks: st, lessonId: null })) + "</div>"; }).join("") + '<div class="lr-goalready"></div></section>';
     }
     function routeGoalCheck(box, id, fs) {
       if (!CUR || !CUR.L || !fs) return;
@@ -1477,6 +1612,10 @@
       // Nov 28 (finding 003): scenario questions (draft: teacher view and preview only until approved; never in production).
       get("data/learn/scenarios/u1-meeting1.json", { schema: 1, scenarios: {} })
     ]).then(function (v) { api.manifest = v[0]; api.objchecks = v[1]; api.narration = v[2]; api.scenarios = visible(v[3].status, ctx()) ? v[3].scenarios || {} : {}; return api; })
+      // TA1-04: module language support (cognates), only the files the manifest lists; drafts stay hidden from students.
+      .then(function (a) { var Lm = isObj(a.manifest.language) ? a.manifest.language : {}; a.language = {};
+        return Promise.all(Object.keys(Lm).filter(function (k) { return /^\d$/.test(k) && /^data\/learn\/language\/m\d\.json$/.test(Lm[k]); }).map(function (k) {
+          return get(Lm[k], null).then(function (d) { if (d && visible(d.status, ctx())) a.language[k] = d; }); })).then(function () { return a; }); })
       // Finding 031 (Nov 29, candidate): wait for the Theory Library's data too (theory.js loads first), never failing without it.
       .then(function (a) { var t = root.SLTheory && root.SLTheory.ready; return t ? t.then(function () { return a; }, function () { return a; }) : a; });
     /** One concept lesson (cached), or null if it is missing, invalid, or not visible to this viewer. */
@@ -1555,7 +1694,7 @@
     var studioMap = function () { var m = {}; ((root.SL_DATA || {}).studios || { experiences: [] }).experiences.forEach(function (s) { m[s.id] = s; }); return m; };
     function vctx() { var D = root.SL_DATA || {}, M = api.manifest || { placements: [] };
       return { labs: D.units && D.units.labNames, studios: studioMap(), file: null, textbooks: D.textbooks,
-        assignedChapters: function (id, path) { var out = []; M.placements.forEach(function (p) { if (p.lesson === id && p.kind === "initial") pacingChapters(pacingText(D.pacing, p.key, path)).forEach(function (n) { if (out.indexOf(n) < 0) out.push(n); }); }); return out; } }; }
+        assignedChapters: function (id, path) { var out = []; M.placements.forEach(function (p) { if (p.lesson === id && p.kind === "initial" && p.assignedReading !== false) pacingChapters(pacingText(D.pacing, p.key, path)).forEach(function (n) { if (out.indexOf(n) < 0) out.push(n); }); }); return out; } }; }
     /** The assigned reading this view shows: from pacing, only on the lesson's first placement for that day, never on a review
         or a file preview (core.placementAssigned). */
     function assignedFor(L, r, path) {
@@ -1566,9 +1705,9 @@
     }
     function opts(P) {
       var lv = typeof level !== "undefined" && level === "col" && X && X.colUnlocked && X.colUnlocked() ? "col" : "hs";
-      return { lang: lng(), path: PREV.path || lv, support: PREV.support || (X && X.supportLevel ? X.supportLevel() : "supported"), teacher: allowed(),
+      return { lang: lng(), path: PREV.path || lv, support: PREV.support || (X && X.supportLevel ? X.supportLevel() : "supported"), teacher: notesOn(),
         placement: P || { kind: "initial" }, labs: vctx().labs, studios: studioMap(), adHref: root.SLBuild && root.SLBuild.preview ? root.SLBuild.adHref : null,
-        lessonId: CUR && CUR.L && CUR.L.id, narr: narrHook, scenarios: api.scenarios || {} };
+        lessonId: CUR && CUR.L && CUR.L.id, narr: narrHook, scenarios: api.scenarios || {}, language: api.language || {} };
     }
     var $ = function (id) { return root.document.getElementById(id); };
     function parseArgs(a) {
@@ -1652,7 +1791,7 @@
         '<span class="lr-toollinks"><a href="#/concept/' + view.esc(r.id) + (r.kind === "review" ? "/review" : "") + (r.page === "print" ? "" : "/print") + '">' + (r.page === "print" ? Lx("Card view", "Vista de tarjetas") : Lx("Printable version", "Versión para imprimir")) + '</a> · <a href="#/concept">' + Lx("All concept lessons", "Todas las lecciones de concepto") + "</a></span></div>";
     }
     function problems(v) {
-      if (!v || (!v.errors.length && !v.warnings.length)) return "";
+      if (!v || (!v.errors.length && !v.warnings.length) || !notesOn()) return "";
       var li = function (a, cls) { return a.map(function (x) { return '<li class="' + cls + '">' + view.esc(x) + "</li>"; }).join(""); };
       return '<details class="lr-valid sl2-noprint"' + (v.errors.length ? " open" : "") + "><summary>" + Lx("Validator", "Validador") + ": " + v.errors.length + " " + Lx("errors", "errores") + ", " + v.warnings.length + " " + Lx("warnings", "advertencias") + "</summary><ul>" + li(v.errors, "is-err") + li(v.warnings, "is-warn") + "</ul></details>";
     }
@@ -1670,10 +1809,10 @@
       var el = $("lr-root"); if (!el || !CUR) return;
       var r = CUR.r, o = opts({ kind: r.kind }), toolbar0 = toolbar;
       // L5: inside Today's Lesson (Guided Learning) there is no teacher toolbar, and students never see validator notes.
-      if (CUR.embedded) toolbar = function () { return ""; };
+      if (CUR.embedded || !notesOn()) toolbar = function () { return ""; };  // TA1-24: no teacher toolbar without teacher notes
       // Nov 28 (display hygiene): inside the class meeting, card ids and teacher notes appear only with the teacher code,
       // never on a student's or a reviewer's preview screen.
-      if (CUR.embedded) o.teacher = !!(allowed() && ctx().teacher);
+      if (CUR.embedded) o.teacher = !!(allowed() && notesOn());
       try { drawInner(el, r, o); } finally { toolbar = toolbar0; }
     }
     function drawInner(el, r, o) {
@@ -2012,7 +2151,8 @@
       readyBefore: ["You already showed you understand this goal ({d}). Continue whenever you're ready.", "Ya demostraste que comprendes esta meta ({d}). Continúa cuando quieras."],
       readyTeacher: ["Your teacher allowed you to continue ({d}).", "Tu profesor te permitió continuar ({d})."],
       goalNeed: ["Answer the goal check correctly to continue.", "Responde bien la revisión de la meta para continuar."],
-      goalRule: ["Before the lesson: show that you understand what you will learn. Answer correctly to continue; try as many times as you need. It is never graded.", "Antes de la lección: demuestra que comprendes lo que vas a aprender. Responde bien para continuar; inténtalo las veces que necesites. Nunca se califica."],
+      // TA1-13 (Nov 30): one short direction; the objective sits directly above each question.
+      goalRule: ["Read the objective, then choose the answer that matches it. Try as many times as you need. It is never graded.", "Lee el objetivo y elige la respuesta que coincide con él. Inténtalo las veces que necesites. Nunca se califica."],
       goalObj: ["Today's objectives (look back any time)", "Objetivos de hoy (consúltalos cuando quieras)"],
       goalOvr: ["Teacher: allow this student to continue", "Profesor: permitir que este estudiante continúe"],
       goalOvrT: ["For accommodations, modifications, technical difficulties or class pacing. Only today's date is saved in this browser, never a reason.", "Para adaptaciones, modificaciones, problemas técnicos o el ritmo de la clase. Solo se guarda la fecha de hoy en este navegador, nunca un motivo."],
@@ -2049,8 +2189,12 @@
         // Combined RC8 (Nov 29): only a lesson written with its own Check the Goal (entries marked lesson: <id>, as the
         // Symbols and Speaking Way candidates are) gets this second goals screen; other shared days (w13d1 …) keep the
         // approved flow of one goals screen per planned day.
-        var lc = seenKey[key] && lessonData ? lessonChecksFor(key, lessonData, api.objchecks, F.path, ctx()) : [];
-        if (seenKey[key] && lessonData && lessonData.objectives && lessonData.objectives.learn && lc.length) {
+        // TA3 decisions (Dec 1, 21:28, §3): a lesson with its own Check the Goal that OPENS a shared day (the TA1-33
+        // orientation on w01d1) also gets its own goals and check, and the day's goals then introduce the next lesson
+        // (Respectful Classroom Communication). Only when a later lesson on the same day can carry the day's goals.
+        var later = !seenKey[key] && lessonData && concepts.slice(n).some(function (c) { return c.placement.split("@")[1] === key && !c.optional && !c.fallbackOf; });
+        var lc = (seenKey[key] || later) && lessonData ? lessonChecksFor(key, lessonData, api.objchecks, F.path, ctx()) : [];
+        if ((seenKey[key] || later) && lessonData && lessonData.objectives && lessonData.objectives.learn && lc.length) {
           var lid = lessonData.id;
           out.push({ id: "goals:" + key + ":" + lid, screen: "goals", kind: "goals", key: key, own: true, lessonNo: n, lessonData: lessonData, title: TITLES.objectives, expect: EXPECT.objectives, expectKey: "objectives" });
           if (lc.length) out.push({ id: "check:" + key + ":" + lid, screen: "check", kind: "check", key: key, own: true, checks: lc, gid: key + "." + lid, lessonNo: n, lessonData: lessonData, title: TITLES.objcheck, expect: EXPECT.objcheck, expectKey: "objcheck" });
@@ -2080,6 +2224,7 @@
       if (!s || !s.lessonData || !s.lessonNo || ["goals", "check", "concept"].indexOf(s.screen) < 0 || s.optional || s.fallbackOf) return null;
       if (s.screen === "concept" && s.place && s.place.kind !== "initial") return null;
       if (cmTeacherLed()) return null;   // D-010-1: the teacher leads today's class; the lesson's own proficiency stays pending
+      if (testerFree()) return null;     // TA1-12: Master Tester Mode (preview only); nothing is recorded as complete
       return lockOf(s.lessonData.id, GL.F.path);
     }
     function cmTeacherLed() { return !!(GL && GL.day && classModeOn(GL.day)); }
@@ -2146,6 +2291,12 @@
       if (!own || !dayLearn || own.trim() === String(dayLearn).trim()) return "";
       return '<p class="cm-focus"><b>' + view.esc(Lx("This lesson's focus:", "El enfoque de esta lección:")) + "</b> " + view.esc(own) + "</p>";
     }
+    /** TA3 decisions (§3): a lesson with its own goals may carry its own success criteria (objectives.success, EN/ES lists). */
+    function cmOwnSuccess(s) {
+      var sc = s && s.own && s.lessonData && s.lessonData.objectives && s.lessonData.objectives.success, items = sc ? (sc[lng()] || sc.en || []) : [];
+      if (!items.length) return "";
+      return '<h3 class="sl2-h3">' + view.esc(gx("success")) + '</h3><ul class="cm-success">' + items.map(function (x) { return "<li>" + view.esc(x) + "</li>"; }).join("") + "</ul>";
+    }
     function cmGoals(s) {
       var D = root.SL_DATA || {}, d = ((D.lessons && D.lessons.days) || {})[s.key] || {};
       // A lesson with its own goals on a shared day (Symbols and Meaning candidate): the lesson's own objectives.
@@ -2159,6 +2310,7 @@
         (lang ? cmObjBox(cmx("langObj"), lang, (s.own ? "goal:" + s.lessonData.id : "day:" + s.key) + ":lang", Lx("the language objective", "el objetivo de lenguaje")) : "") +
         cmFocus(s, learn) +
         '<p class="cm-note">' + view.esc(cmx("noSubmit")) + "</p>" +
+        cmOwnSuccess(s) +
         '<details class="cm-fold"><summary>' + cmx("allGoals") + "</summary>" + (GL.pieces.objectives || "") + (GL.pieces.success ? '<h3 class="sl2-h3">' + gx("success") + "</h3>" + GL.pieces.success : "") + "</details>";
     }
     /* Finding 011 (Mr. Bennett, Nov 29, 2026): Check the Goal = understanding what I will learn. Continue stays disabled
@@ -2172,7 +2324,7 @@
     // A goal key is the planned day ("w01d1") or, for a lesson with its own goals on a shared day, "w01d1.<lesson id>".
     function gkey(s) { return s.gid || s.key; }
     function goalChecks(gk) { if (!GL || !GL.F) return []; if (gk.indexOf(".") < 0) return GL.F.checksByKey[gk] || []; var x = (GL.screens || []).filter(function (s) { return s.gid === gk; })[0]; return x ? x.checks || [] : []; }
-    function goalPending(key) { return !!(GL && GL.F && goalChecks(key).length) && (GL.pieces && GL.pieces.unit) === 1 && !ctx().teacher && !goalRec(key); }
+    function goalPending(key) { return !!(GL && GL.F && goalChecks(key).length) && (GL.pieces && GL.pieces.unit) === 1 && !ctx().teacher && !testerFree() && !goalRec(key); }
     function goalNeeded(key) { return goalPending(key) && !cmTeacherLed(); }   // D-010-1: in a teacher-led class the check stays pending, not blocking
     /** D-010-1: the student's entry to Teacher-Led Classroom Mode (the class code the teacher shows today). */
     function cmClassJoin() {
@@ -2226,13 +2378,20 @@
       if (s.own && s.lessonData && s.lessonData.objectives) { var ob0 = s.lessonData.objectives; d = { learn: ob0.learn, lang: ob0.lang, col: ob0.college }; }
       var col = GL.F.path === "col" && d.col, learn = col ? tl(d.col) : tl(d.learn), lang = tl(d.lang);
       var need = goalNeeded(gkey(s));
+      // TA1-13 (Mr. Bennett, Nov 30): each question sits directly under the objective it asks about (aligns: learn, lang or col;
+      // a lesson's own check uses that lesson's objectives), with the objective's narration when an approved recording exists.
+      var objOf = function (c) {
+        var dd = d, own = !!s.own;
+        if (!own && c.lesson && LCACHE[c.lesson] && LCACHE[c.lesson].objectives) { var o2 = LCACHE[c.lesson].objectives; dd = { learn: o2.learn, lang: o2.lang, col: o2.college }; own = true; }
+        var f = c.aligns === "col" && dd.col ? "col" : c.aligns === "lang" && dd.lang ? "lang" : "learn";
+        return { label: f === "col" ? cmx("colObj") : f === "lang" ? cmx("langObj") : cmx("learnObj"), text: tl(dd[f]), nid: (own ? "goal:" + (c.lesson || s.lessonData.id) : "day:" + s.key) + ":" + f,
+          subj: f === "lang" ? Lx("the language objective", "el objetivo de lenguaje") : Lx("the learning objective", "el objetivo de aprendizaje") };
+      };
       return '<p class="cm-kick">' + view.esc(cmx("quick")) + '</p><h2 class="cm-ch">' + view.esc(cmx("checkH")) + "</h2>" + '<p class="cm-note">' + view.esc(cmx("goalRule")) + "</p>" +
-        // The objectives stay one click away while answering (Finding 011: keep them accessible for review).
-        ((learn || lang) ? '<details class="cm-fold cm-goalobj"><summary>' + view.esc(cmx("goalObj")) + "</summary>" + (learn ? "<p><b>" + view.esc(col ? cmx("colObj") : cmx("learnObj")) + ":</b> " + view.esc(learn) + "</p>" : "") +
-          (lang ? "<p><b>" + view.esc(cmx("langObj")) + ":</b> " + view.esc(lang) + "</p>" : "") + "</details>" : "") +
         goalChecks(gkey(s)).map(function (c) {
-          var k = Object.assign({}, c, { id: c.key + c.id });
-          return '<div class="gl-objcheck cm-choices" data-gl-objcheck="' + view.esc(k.id) + '">' + cmAudio([[c.nid, Lx("the question and choices", "la pregunta y las opciones")]]) + view.checkInteractive(k, Object.assign(glOpts(), { gate: true })) + "</div>"; }).join("") +
+          var k = Object.assign({}, c, { id: c.key + c.id }), ob = objOf(c);
+          return '<div class="gl-objcheck cm-choices cg-item" data-gl-objcheck="' + view.esc(k.id) + '">' + (ob.text ? cmObjBox(ob.label, ob.text, ob.nid, ob.subj) : "") +
+            cmAudio([[c.nid, Lx("the question and choices", "la pregunta y las opciones")]]) + view.checkInteractive(k, Object.assign(glOpts(), { gate: true })) + "</div>"; }).join("") +
         '<div id="cm-ready-box">' + cmGoalReady(gkey(s), false) + "</div>" + (need ? cmClassJoin() + cmGoalOvr(gkey(s)) : cmTeacherLed() && goalPending(gkey(s)) ? '<p class="cm-tl-note" role="note">' + view.esc(cmx("tlGoal")) + "</p>" : "");
     }
     function cmAgenda() {
@@ -2340,7 +2499,12 @@
       var o = { lang: lng(), context: (GL && GL.day) || "" };
       if (s.screen === "journal") return D.html("welcome", o);
       if (s.screen === "share" || s.screen === "wrap") return D.html("journal", Object.assign({}, o, { context: s.screen + o.context }));
-      if (s.screen === "goals" && s.lessonData) return (s.lessonData.id === "u1-speech-anxiety" ? D.html("confidence", Object.assign({}, o, { compact: true })) : "") + D.html("tip", Object.assign({}, o, { lesson: s.lessonData.id }));
+      if (s.screen === "goals" && s.lessonData) {
+        // TA3 decisions (Dec 1, 21:28, §6): never another lesson's tip on a lesson's goals screen. A lesson without an approved
+        // tip (the TA1-33 orientation, whose tip is only proposed in companion.json proposedTips) shows none.
+        var tip = D.html("tip", Object.assign({}, o, { lesson: s.lessonData.id }));
+        return (s.lessonData.id === "u1-speech-anxiety" ? D.html("confidence", Object.assign({}, o, { compact: true })) : "") + tip;
+      }
       return "";
     }
     /** A-3 (Nov 29): where today's lessons are applied (lab, teacher-led discussion or speaking practice). */
@@ -2370,7 +2534,7 @@
       var lk = cmLock(s); if (lk && cmFirstOf(i) !== i) { i = GL.i = cmFirstOf(i); s = SC[i]; }
       if (!lk && cmTarget(i, 0) !== i) { i = GL.i = cmTarget(i, 0); s = SC[i]; lk = cmLock(s); }
       if ((s.screen !== "concept" || lk) && CUR && CUR.embedded) CUR = null;
-      var drafts = allowed() && GL.F.placements.some(function (p) { return p.lessonData.status !== "approved"; });
+      var drafts = notesOn() && GL.F.placements.some(function (p) { return p.lessonData.status !== "approved"; });
       var nav = cmNav(i);
       var resume = GL.resumed && i > 0 && s.screen !== "concept" ? '<p class="cm-resume" role="note">' + cmx("resumed") + ' <button type="button" class="linkbtn" data-cm-go="0">' + cmx("fromStart") + "</button></p>" : "";
       el.innerHTML = '<div class="cm-shell" data-cm-screen="' + view.esc(s.screen) + '">' + cmMap() +

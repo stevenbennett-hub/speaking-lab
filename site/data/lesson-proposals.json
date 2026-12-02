@@ -70,6 +70,23 @@
         "date": "2026-11-25",
         "by": "Claude, authorized by Mr. Bennett (objectives and both success criteria)"
       }
+    },
+    {
+      "id": "w01d2-models",
+      "key": "w01d2",
+      "status": "proposed",
+      "date": "2026-11-30",
+      "from": "TA1-11 (Mr. Bennett's direction to teach the linear and transactional models); wording by Claude; Spanish draft by Claude",
+      "why": {
+        "en": "The expanded Transactional lesson now teaches the linear model and compares it with the transactional model (TA1-11). This wording would name the comparison in the day's objective. Applying it changes the lesson's objective and makes the w01d2 Check the Goal questions need review (objectivesRev).",
+        "es": "La lección Transaccional ampliada ahora enseña el modelo lineal y lo compara con el modelo transaccional (TA1-11). Esta redacción nombraría la comparación en el objetivo del día. Aplicarla cambia el objetivo de la lección y hace que las preguntas de Comprueba la meta de w01d2 necesiten revisión (objectivesRev)."
+      },
+      "fields": {
+        "learn": {
+          "en": "I can compare the linear and transactional models, label their parts and explain how both people send and receive at the same time.",
+          "es": "Puedo comparar los modelos lineal y transaccional, identificar sus partes y explicar cómo ambas personas envían y reciben al mismo tiempo."
+        }
+      }
     }
   ]
 }

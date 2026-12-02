@@ -32,9 +32,13 @@
       ai: aiParts(parse(env.get("speakup-ai-v1"))),
       research: researchParts(parse(env.get("speakup-research-v1"))),
       ad: adCases(parse(env.get("addetective-mastery-v1"))),
+      mlab: mlabDone(parse(env.get("speakup-mlab-v1"))),   // TA1 follow-up: Communication Model Lab completion dates only
     };
   }
 
+  /** The Model Lab writes { done: { hs|col: "YYYY-MM-DD" } } when every required situation and the Model check are done. */
+  function mlabDone(M) { const d = M && M.done && typeof M.done === "object" ? M.done : {}, ok = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+    return { hs: ok(d.hs) ? d.hs : null, col: ok(d.col) ? d.col : null }; }
   /** Beyond the Podium (js/btp.js, key speakup-btp-v1): only mastery that js/btp.js recorded after checking
       the student's answers counts. Anything malformed (wrong shape, not a real date) is ignored, never fatal.
       A browser record is a motivational learning record, not a secure or official grade. */
@@ -115,6 +119,8 @@
       case "listenFinal": return { label, done: src.listenFinal != null && src.listenFinal >= c.min, have: src.listenFinal, need: c.min, kind: "score" };
       case "audCheck": return { label, done: src.audBest != null && src.audBest >= c.min, have: src.audBest, need: c.min, kind: "of10" };
       case "btp": { const e = (src.btp || {})[c.episode] || {}; return { label, done: !!e[c.part], have: e[c.part] ? 1 : 0, need: 1, kind: "step" }; }
+      // TA1 follow-up (Nov 30, proposed Communication Architect): the Model Lab's completion date on either pathway.
+      case "mlab": { const d = (src.mlab || {})[c.path || "hs"] || (c.path ? null : (src.mlab || {}).col); return { label, done: !!d, have: d ? 1 : 0, need: 1, kind: "step" }; }
       case "research": { const v = !!(src.research || {})[c.part]; return { label, done: v, have: v ? 1 : 0, need: 1, kind: "step" }; }
       case "adcase": { const have = c.cases.filter(n => (src.ad || {})[n]).length; return { label, done: have === c.cases.length, have, need: c.cases.length, kind: "count" }; }
       case "ai": { const v = !!(src.ai || {})[c.part]; return { label, done: v, have: v ? 1 : 0, need: 1, kind: "step" }; }

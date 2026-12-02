@@ -26,6 +26,15 @@
     return order(out, seed + "order").map(function (q) { return q.id; });
   }
   function optionOrder(q, attempt) { return order(arr(q.options), q.id + "|" + attempt).map(function (o) { return o.id; }); }
+  /** Make the Connections (Mr. Bennett, Nov 30, 23:41): the order of a scenario decision's choices. Deterministic from the
+      unit, scenario and decision ids only (never the attempt, the language, the support level or which choice is correct), so
+      the order is the same while a student answers, retries, switches language or changes language support, and the stored
+      choice ids (and anything saved under them) never change. Authors may store the correct choice first; the shown position
+      does not reveal it. Scoring and selection are untouched (scenarios are never scored). */
+  function choiceOrder(R, sid, i) {
+    var s = arr(R && R.connections).filter(function (x) { return x.id === sid; })[0], st = s && arr(s.steps)[i];
+    return st ? order(arr(st.options), "scenario|u" + R.unit + "|" + sid + "-" + i).map(function (o) { return o.id; }) : [];
+  }
   /** Score an attempt: answers = { qid: optionId }. An empty answer is wrong (the form asks before submitting). */
   function grade(R, ids, answers) {
     var Q = {}; arr(R.quiz && R.quiz.pool).forEach(function (q) { Q[q.id] = q; });
@@ -90,7 +99,7 @@
     if (lessonIds) arr(R.lessons).forEach(function (l) { if (lessonIds.indexOf(l) < 0) e.push("lesson " + l + " missing"); });
     return e;
   }
-  var core = { readUnits: readUnits, pickQuiz: pickQuiz, optionOrder: optionOrder, grade: grade, emptyUnit: emptyUnit, readUnit: readUnit, recordAttempt: recordAttempt, achievement: achievement, studyPlan: studyPlan, validate: validate };
+  var core = { readUnits: readUnits, pickQuiz: pickQuiz, optionOrder: optionOrder, choiceOrder: choiceOrder, grade: grade, emptyUnit: emptyUnit, readUnit: readUnit, recordAttempt: recordAttempt, achievement: achievement, studyPlan: studyPlan, validate: validate };
   root.SLUnitReview = { core: core };
 
   /* ---------- the student interface (browser only) ---------- */
@@ -131,77 +140,52 @@
     })).then(function () { return out; });
   }
 
-  function viewJourney() {
-    var J = R.journey || {};
-    return '<p class="sl2-lede">' + esc(tx(J.paragraphs[0])) + "</p>" + arr(J.paragraphs).slice(1).map(function (p, i) {
-      var l = arr(J.lessons)[i + 1];
-      return '<div class="ur-beat"><span class="ur-num" aria-hidden="true">' + (i + 1) + "</span><div><p>" + esc(tx(p)) + "</p>" + (l ? '<p class="sl2-small"><a href="#/concept/' + esc(l) + '">' + L2("Revisit: ", "Repasa: ") + esc(lessonTitle(l)) + "</a></p>" : "") + "</div></div>";
-    }).join("") + '<p class="ur-q"><b>' + esc(tx(J.question)) + "</b> " + L2("Think about it, or share your answer with a partner. Nothing here is saved.", "Piénsalo o comparte tu respuesta con un compañero. Aquí no se guarda nada.") + "</p>";
+  /* TA1-27 (Nov 30, prototype): two review modes for the Big Ideas, Read & Review (this view) and Flashcard Practice
+     (js/flashcards.js, the reusable component). Switching keeps both places (page memory): the open lessons here and the
+     card, side and marks there. No lock, no score. */
+  function flashResolve(c, l) {
+    var L = LESSONS[c.lesson]; if (!L) return {};
+    var V = {}; arr(L.vocabulary).forEach(function (v) { V[v.id] = v; });
+    var C = {}; L.cards.forEach(function (x) { C[x.id] = x; });
+    var g = function (v) { return v ? (l === "es" ? v.es || v.en : v.en) : ""; }, first = null;
+    var explain = arr(c.explain).map(function (e) {
+      if (e.vocab && V[e.vocab]) return g(V[e.vocab].term) + ": " + g(V[e.vocab].def);
+      if (e.point && C[e.point[0]]) { first = first || e.point[0]; var pts = C[e.point[0]].points[l] || C[e.point[0]].points.en; return String(pts[e.point[1]] || "").replace(/\*\*/g, ""); }
+      return "";
+    }).filter(Boolean);
+    var T = root.SLTheory && root.SLTheory.data ? root.SLTheory.data() : null, TE = {}; if (T && T.entries) T.entries.forEach(function (e) { TE[e.id] = e; });
+    return { explain: explain, href: "#/concept/" + c.lesson + (first ? "/card/" + first : ""), theory: arr(c.theory).filter(function (id) { return TE[id]; }).map(function (id) { return { href: "#/theory/" + id, title: g(TE[id].title) }; }) };
+  }
+  function bigModes(deck) {
+    var m = ST.big === "cards" && deck ? "cards" : "read";
+    return deck ? '<p class="ur-modes" role="group" aria-label="' + L2("Review mode", "Modo de repaso") + '"><button type="button" class="btn sm" data-ur-act="big-read" aria-pressed="' + (m === "read") + '">📖 ' + L2("Read & Review", "Leer y repasar") + '</button> <button type="button" class="btn sm" data-ur-act="big-cards" aria-pressed="' + (m === "cards") + '">🃏 ' + L2("Flashcard Practice", "Práctica con tarjetas") + "</button></p>" : "";
   }
   function viewBigIdeas() {
-    var p = path();
+    var F = root.SLFlash, deck = F && F.deck ? F.deck("u" + ST.unit) : null;
+    if (deck && ST.big === "cards") {
+      F.bind("u" + ST.unit, function (sel) { return draw().then(function () { var b = document.querySelector("#ur-root .fc " + sel) || document.querySelector("#ur-root .fc [data-fc=flip]"); if (b && !b.disabled) b.focus(); }); });
+      return bigModes(deck) + "<p>" + L2("Try to answer each question in your head (or aloud) before you show the answer.", "Intenta responder cada pregunta mentalmente (o en voz alta) antes de mostrar la respuesta.") + "</p>" + F.html("u" + ST.unit, deck, es() ? "es" : "en", flashResolve);
+    }
+    return bigModes(deck) + viewRead();
+  }
+  function viewRead() {
+    var p = path(), opened = ST.open || {};
     return "<p>" + L2("Open a lesson to see its key terms, the ideas to remember and its diagrams. Every item comes from the lesson itself.", "Abre una lección para ver sus términos clave, las ideas para recordar y sus diagramas. Todo viene de la propia lección.") + "</p>" +
       arr(R.lessons).map(function (l) {
         var L = LESSONS[l]; if (!L) return "";
         var cards = L.cards.filter(function (c) { return !c.path || c.path === p; });
-        var terms = arr(L.vocabulary).map(function (v) { return "<li><b>" + esc(tx(v.term)) + "</b>: " + esc(tx(v.def)) + "</li>"; }).join("");
+        var lv = supportLv(), H = root.SLTermHelp, lg = es() ? "es" : "en";   // D-32-1: presentation only; TA1-28 shared rule
+        var terms = arr(L.vocabulary).map(function (v) { return "<li><b>" + esc(tx(v.term)) + "</b>" + (H ? H.gloss(v.term, lg, lv) : "") + ": " + esc(tx(v.def)) + "</li>"; }).join("");
+        var tfold = terms && H ? H.fold(arr(L.vocabulary).map(function (v) { return v.term; }), lg, lv) : "";
         var take = cards.filter(function (c) { return c.type === "takeaways"; }).map(function (c) { return (es() ? c.points.es : c.points.en).map(function (x) { return "<li>" + esc(x.replace(/\*\*/g, "")) + "</li>"; }).join(""); }).join("");
         var diag = cards.filter(function (c) { return c.image && (c.image.kind === "diagram" || c.image.kind === "comparison"); }).map(function (c) {
           var src = typeof c.image.src === "string" ? c.image.src : (es() ? c.image.src.es : c.image.src.en);
           return '<figure class="ur-fig"><img src="' + esc(src) + '" alt="' + esc(tx(c.image.alt)) + '" loading="lazy"><figcaption>' + cardLink(l, c.id) + "</figcaption></figure>";
         }).join("");
-        return '<details class="ur-lesson"><summary>' + esc(tx(L.title)) + "</summary>" + (terms ? "<h4>" + L2("Key terms", "Términos clave") + '</h4><ul class="ur-terms">' + terms + "</ul>" : "") +
+        return '<details class="ur-lesson" data-ur-lesson="' + esc(l) + '"' + (opened[l] ? " open" : "") + "><summary>" + esc(tx(L.title)) + "</summary>" + (terms ? "<h4>" + L2("Key terms", "Términos clave") + '</h4><ul class="ur-terms">' + terms + "</ul>" + tfold : "") +
           (take ? "<h4>" + L2("Remember", "Recuerda") + "</h4><ul>" + take + "</ul>" : "") + (diag ? "<h4>" + L2("Diagrams", "Diagramas") + '</h4><div class="ur-figs">' + diag + "</div>" : "") +
           '<p class="sl2-small"><a href="#/concept/' + esc(l) + '">' + L2("Open the whole lesson", "Abrir toda la lección") + "</a></p></details>";
       }).join("");
-  }
-  function viewConnections() {
-    return "<p>" + L2("Real situations use several skills at once. Choose the best answer for each step; your choices aren't saved.", "Las situaciones reales usan varias habilidades a la vez. Elige la mejor respuesta en cada paso; tus elecciones no se guardan.") + "</p>" +
-      arr(R.connections).map(function (s) {
-        return '<section class="ur-scn" aria-labelledby="ur-' + s.id + '"><h3 id="ur-' + s.id + '">' + esc(tx(s.title)) + "</h3><p>" + esc(tx(s.setup)) + "</p>" + arr(s.steps).map(function (st, i) {
-          var k = s.id + "-" + i, done = ST.conn[k], name = "urc-" + k;
-          var opts = arr(st.options).map(function (o) { return '<label class="lr-opt"><input type="radio" name="' + name + '" value="' + o.id + '"' + (done && done.choice === o.id ? " checked" : "") + "> " + esc(tx(o.text)) + "</label>"; }).join("");
-          var fb = done ? '<div class="lr-fbbox"><p><b>' + (done.right ? "✓ " + L2("Yes.", "Sí.") : "✗ " + L2("Not quite.", "Todavía no.")) + "</b> " + esc(tx(st.explain)) + '</p><p class="sl2-small">' + L2("Skills: ", "Habilidades: ") + st.skills.map(lessonTitle).map(esc).join(" · ") + "<br>" + arr(st.review).map(function (r) { return cardLink(r.lesson, r.card); }).join("<br>") + "</p></div>" : "";
-          return '<fieldset class="ur-step"><legend>' + L2("Step ", "Paso ") + (i + 1) + ": " + esc(tx(st.prompt)) + "</legend>" + opts +
-            '<p><button type="button" class="btn" data-ur-conn="' + k + '">' + L2("Check", "Comprobar") + '</button></p><div aria-live="polite" id="urfb-' + k + '">' + fb + "</div></fieldset>";
-        }).join("") + "</section>";
-      }).join("");
-  }
-  function viewQuiz() {
-    var u = unitRec(), p = path(), Q = {}, pass = (R.quiz && R.quiz.pass) || 80; arr(R.quiz.pool).forEach(function (q) { Q[q.id] = q; });
-    var head = "<p>" + L2("About 25 practice questions drawn from all seven lessons, separate from each lesson's SkillScore Challenge. Practice only: never a grade. Score " + pass + "% or higher (with every lesson badge) to earn Communication Essentials.",
-      "Unas 25 preguntas de práctica de las siete lecciones, distintas del Desafío SkillScore de cada lección. Solo práctica: nunca una calificación. Obtén " + pass + " % o más (con todas las insignias de las lecciones) para ganar Fundamentos de la comunicación.") + "</p>" +
-      (u.attempts ? '<p class="sl2-small">' + L2("Attempts: ", "Intentos: ") + u.attempts + " · " + L2("Best: ", "Mejor: ") + "<b>" + u.best + "%</b>" + (u.last ? " · " + L2("Last: ", "Último: ") + u.last.pct + "%" : "") + "</p>" : "");
-    var Z = ST.quiz;
-    // A quiz belongs to the pathway it started on; if the pathway changed, it is set aside (nothing recorded).
-    if (Z && Z.path !== p && !Z.result) { ST.quiz = Z = null; head += '<p class="lr-chip" role="status">' + L2("Your pathway changed, so that unfinished set was set aside. Start a new set for this pathway.", "Cambió tu nivel, así que ese grupo sin terminar se dejó de lado. Empieza un grupo nuevo para este nivel.") + "</p>"; }
-    if (!Z) return head + '<p><button type="button" class="btn primary" data-ur-act="quiz">' + (u.attempts ? L2("Try a new set of questions", "Intentar un nuevo grupo de preguntas") : L2("Start the practice quiz", "Empezar la prueba de práctica")) + "</button></p>";
-    var items = Z.ids.map(function (id, n) {
-      var q = Q[id], name = "urq-" + id, g = Z.result, ok = g && g.missed.indexOf(id) < 0;
-      var opts = optionOrder(q, Z.attempt).map(function (oid) { var o = q.options.filter(function (x) { return x.id === oid; })[0];
-        return '<label class="lr-opt"><input type="radio" name="' + name + '" value="' + o.id + '"' + (Z.answers[id] === o.id ? " checked" : "") + (g ? " disabled" : "") + "> " + esc(tx(o.text)) + "</label>"; }).join("");
-      var fb = g ? '<div class="lr-fbbox"><p><b>' + (ok ? "✓ " + L2("Correct.", "Correcto.") : "✗ " + L2("Not quite.", "Todavía no.")) + "</b> " + esc(tx(q.explain)) + "</p>" + (ok ? "" : '<p class="sl2-small">' + L2("Review: ", "Repasa: ") + cardLink(q.review.lesson, q.review.card) + "</p>") + "</div>" : "";
-      return '<fieldset class="ur-qq" data-ur-q="' + id + '"><legend>' + (n + 1) + ". " + esc(tx(q.prompt)) + "</legend>" + opts + fb + "</fieldset>";
-    }).join("");
-    var res = Z.result ? '<div class="sl2-card ur-result" tabindex="-1" id="ur-result"><p class="sk-score"><b>' + Z.result.right + " / " + Z.result.total + " · " + Z.result.pct + "%</b> " + L2("on this practice set.", "en este grupo de práctica.") + "</p><p>" +
-      (Z.result.pct >= pass ? L2("You reached the practice goal for this module.", "Alcanzaste la meta de práctica de este módulo.") : L2("Your study plan now lists the cards behind the questions you missed.", "Tu plan de estudio ahora indica las tarjetas de las preguntas que fallaste.")) +
-      '</p><p><button type="button" class="btn primary" data-ur-go="4">' + L2("See my study plan", "Ver mi plan de estudio") + '</button> <button type="button" class="btn" data-ur-act="quiz">' + L2("Try a new set", "Intentar un nuevo grupo") + "</button></p></div>" : "";
-    return head + res + '<form id="ur-quiz">' + items + (Z.result ? "" : '<p id="ur-qmsg" role="status" aria-live="polite"></p><p><button type="submit" class="btn primary">' + L2("Submit my answers", "Enviar mis respuestas") + "</button></p>") + "</form>";
-  }
-  function viewPlan(info) {
-    var u = unitRec(), a = achievement(R, info, u), plan = studyPlan(R, info, u), G = ST.badges, UA = G && arr(G.unitAchievements).filter(function (x) { return x.unit === ST.unit; })[0];
-    var ach = UA ? '<div class="sk-badge' + (a.earned ? " is-earned" : "") + '"><span class="sk-glyph" aria-hidden="true">' + (a.earned ? "★" : "☆") + '</span><div><p class="sk-bname">' + esc(tx(UA.name)) +
-      (a.earned ? ' <span class="lr-chip is-ok">' + L2("Earned", "Obtenido") + (u.achieved ? " · " + esc(X.fmtLong ? X.fmtLong(u.achieved) : u.achieved) : "") + "</span>" : "") + '</p><p class="sl2-small">' + esc(tx(UA.claim)) + " " + esc(tx(UA.note)) + "</p>" +
-      (a.earned ? "" : "<ul>" + (a.lessonsNeeded.length ? "<li>" + L2("Lesson badges still needed: ", "Insignias de lección que faltan: ") + a.lessonsNeeded.map(function (l) { return '<a href="#/concept/' + esc(l) + '">' + esc(lessonTitle(l)) + "</a>"; }).join(", ") + "</li>" : '<li class="is-ok">✓ ' + L2("Every lesson badge earned", "Todas las insignias de lección obtenidas") + "</li>") +
-        (a.quizOk ? '<li class="is-ok">✓ ' + L2("Practice quiz goal reached", "Meta de la prueba de práctica alcanzada") + "</li>" : "<li>" + L2("Practice quiz: best ", "Prueba de práctica: mejor ") + u.best + "% · " + L2("goal ", "meta ") + ((R.quiz && R.quiz.pass) || 80) + "%</li>") + "</ul>") + "</div></div>" : "";
-    var rows = plan.length ? '<ol class="ur-plan">' + plan.map(function (p) {
-      var why = !p.proficient ? (p.started ? L2("SkillScore ", "SkillScore ") + p.score + " · " + L2("not yet proficient", "aún no competente") : L2("Challenge not started", "Desafío sin empezar")) : L2("Proficient; missed on the last quiz", "Competente; con fallos en la última prueba");
-      if (info[p.lesson] && info[p.lesson].hsKept) why += " · " + L2("badge kept from the high school pathway; the college pathway needs its objective", "insignia conservada del nivel de preparatoria; el nivel universitario necesita su objetivo");
-      return "<li><p><b>" + esc(lessonTitle(p.lesson)) + "</b> <span class=\"sl2-small\">(" + esc(why) + ")</span></p>" + (p.cards.length ? "<ul>" + p.cards.map(function (c) { return "<li>" + cardLink(p.lesson, c) + "</li>"; }).join("") + "</ul>" : "") +
-        (!p.proficient ? '<p class="sl2-small"><a href="#/concept/' + esc(p.lesson) + '">' + L2("Then try its SkillScore Challenge (on the lesson's last card)", "Luego intenta su Desafío SkillScore (en la última tarjeta de la lección)") + "</a></p>" : "") + "</li>";
-    }).join("") + "</ol>" : '<p class="is-ok">✓ ' + L2("Nothing to review right now: every lesson is proficient and your last quiz had no misses.", "Nada que repasar por ahora: todas las lecciones son competentes y tu última prueba no tuvo fallos.") + "</p>";
-    return ach + completionHtml() + "<h3>" + L2("What to review next", "Qué repasar a continuación") + "</h3>" + rows +
-      '<p class="sl2-small">' + L2("Based on your SkillScore practice and your last practice quiz. Practice records, not grades.", "Según tu práctica de SkillScore y tu última prueba de práctica. Son registros de práctica, no calificaciones.") + "</p>";
   }
   /** RC7: normal Module 1 completion = every lesson complete (SkillScore 80 or a teacher's authorization) and the After the
       Podium reflection (or a teacher-recorded alternative format or exception). Separate from the conceptual badge above;
@@ -216,50 +200,214 @@
       "<li" + (m.met ? ' class="is-ok"' : "") + ">" + (m.met ? "✓ " : "") + '<a href="#/reflect/u' + ST.unit + '">' + L2("After the Podium: post-speech reflection", "After the Podium: reflexión después del discurso") + "</a> · " + (m.met ? esc(by) : L2("after your Self-Introduction Speech", "después de tu discurso de presentación")) + "</li></ul>" +
       '<p class="sl2-small">' + L2("The reflection is required but never graded, and it doesn't add to SkillScore or badges.", "La reflexión es obligatoria, pero nunca se califica y no suma a SkillScore ni a las insignias.") + "</p></section>";
   }
-  function viewAssessment() {
-    var A = R.assessment || {};
-    return "<ul class=\"ur-prep\">" + arr(A.points).map(function (p) { return "<li>" + esc(tx(p)) + "</li>"; }).join("") + "</ul>";
+  /* ---------- TA1-32 (Mr. Bennett, Nov 30, 2026): the Module Review on the Guided Learning layout ----------
+     One reusable architecture for every module (data/learn/review/u<N>.json): the class meeting's sidebar (cm-map, with the
+     six stages and the language-support control), its header, progress bar, card and Previous/Continue bar, one activity or
+     question at a time. Stage places are page memory (ST.sub per stage), so revisiting a stage returns to the same screen.
+     Reused components: SLFlash (TA1-27), SLRecognition emblems (TA1-18), the TA1-23 progress-card visual language, Theory
+     Library links, lesson vocabulary. Nothing new is stored: the practice-quiz record (speakup-unitquiz-v1) is unchanged, and
+     no proficiency is inferred from flashcard ratings or scenario answers. No locks. */
+  var PURPOSE = [["See how the module's lessons build on one another.", "Mira cómo se conectan las lecciones del módulo."], ["Recall each big idea before you check it.", "Recuerda cada gran idea antes de comprobarla."],
+    ["Use several skills at once in real situations, one decision at a time.", "Usa varias habilidades a la vez en situaciones reales, una decisión a la vez."], ["Practice questions from every lesson. Practice only, never a grade.", "Preguntas de práctica de todas las lecciones. Solo práctica, nunca una calificación."],
+    ["What you've shown, what to practice next, and how to get there.", "Lo que ya demostraste, qué practicar y cómo lograrlo."], ["A checklist to get ready, with the right resources one click away.", "Una lista para prepararte, con los recursos a un clic."]];
+  var LICON = { "u1-respectful-audience": "👂", "u1-symbols-and-meaning": "🌹", "u1-transactional-communication": "🔄", "u1-communication-barriers": "📢", "u1-speech-anxiety": "🌱", "u1-delivery-fundamentals": "🔊", "u1-ethical-communication": "⚖️", "u1-keyword-rehearsal": "🗂️", "u1-speaking-way": "🐾" };
+  function sub(i) { ST.sub = ST.sub || {}; return ST.sub[i] || 0; }
+  function setSub(i, v) { ST.sub = ST.sub || {}; ST.sub[i] = v; }
+  function connSteps() { var out = []; arr(R.connections).forEach(function (s) { arr(s.steps).forEach(function (st, i) { out.push({ s: s, st: st, i: i, n: s.steps.length }); }); }); return out; }
+  /** How many screens a stage has (Connections: one per decision; Challenge: one per question while a set is open). */
+  function screens(i) { if (i === 2) return Math.max(1, connSteps().length); if (i === 3 && ST.quiz && !ST.quiz.result) return ST.quiz.ids.length; return 1; }
+  /* D-32-1 (Mr. Bennett, Nov 30, 2026, 22:01 CT): the review may read the student's own language-support level (the global
+     preference, changed in the sidebar at any time; refresh() redraws without touching ST, so places are kept) for
+     PRESENTATION ONLY: which vocabulary help opens and whether the other language's term is shown beside it. It never
+     touches scores, proficiency, achievements, question choice or difficulty, progression or expectations, and nothing
+     about it is stored or sent. Language support is an accessibility tool, not a measure of ability. */
+  function supportLv() { try { return X.supportLevel ? X.supportLevel() : "supported"; } catch (e) { return "supported"; } }
+  function emblemFor(level) { try { return root.SLRecognition && root.SLRecognition.emblem ? root.SLRecognition.emblem(level, es() ? "es" : "en", { compact: true }) : ""; } catch (e) { return ""; } }
+  function lessonImg(ref) {
+    var L = ref && LESSONS[ref.lesson], c = L && L.cards.filter(function (x) { return x.id === ref.card; })[0], im = c && c.image; if (!im || !im.present) return "";
+    var src = typeof im.src === "string" ? im.src : (es() ? im.src.es || im.src.en : im.src.en);
+    return '<figure class="ur-ill"><img src="' + esc(src) + '" alt="' + esc(tx(im.alt)) + '" loading="lazy"' + (im.width ? ' width="' + im.width + '" height="' + im.height + '"' : "") + "></figure>";
+  }
+  function wordsFor(lessons) {
+    var seen = {}, items = [];
+    lessons.forEach(function (l) { var L = LESSONS[l]; arr(L && L.vocabulary).forEach(function (v) { if (!seen[v.id]) { seen[v.id] = 1; items.push({ v: v, l: l }); } }); });
+    if (!items.length) return ""; items = items.slice(0, 8);
+    var lv = supportLv(), H = root.SLTermHelp, lg = es() ? "es" : "en";   // TA1-28: the shared rule (conversations.js termHelp)
+    var WC = root.SLWordCoach && root.SLWordCoach.forTerm ? root.SLWordCoach : null;
+    return '<details class="cv-words ur-words" data-ur-support="' + esc(lv) + '"' + (lv === "guided" ? " open" : "") + "><summary>" + L2("Words to know", "Palabras clave") + " (" + items.length + ")</summary><dl>" + items.map(function (it) {
+      var v = it.v, wc = WC ? WC.forTerm(it.l, v.id, { lang: es() ? "es" : "en", support: lv }, null) : "";
+      return "<div><dt>" + esc(tx(v.term)) + (H ? H.gloss(v.term, lg, lv) : "") + "</dt><dd>" + esc(tx(v.def)) + wc + "</dd></div>"; }).join("") + "</dl>" +
+      (H ? H.fold(items.map(function (it) { return it.v.term; }), lg, lv) : "") + "</details>";
   }
 
-  function stepper() {
-    return '<ol class="ur-steps" role="list">' + STEPS.map(function (s, i) { return '<li><button type="button" class="ur-stepbtn' + (i === ST.step ? " is-current" : "") + '" data-ur-go="' + i + '"' + (i === ST.step ? ' aria-current="step"' : "") + "><span aria-hidden=\"true\">" + (i + 1) + "</span> " + esc(L2(s[0], s[1])) + "</button></li>"; }).join("") + "</ol>";
+  /* 1. Remember the Journey: a visual roadmap (milestones, icons, one takeaway, an expandable explanation, the TA1-18 emblem). */
+  function viewJourney(info) {
+    var J = R.journey || {}, P = arr(J.paragraphs), Ls = arr(J.lessons);
+    var steps = P.slice(1).map(function (p, i) {
+      var l = Ls[i + 1], L = l && LESSONS[l], tk = L && L.cards.filter(function (c) { return c.type === "takeaways"; })[0];
+      // TA1-31 (Dec 1): the milestone's one takeaway is the lesson's own takeaway point named in journey.takeawayPoint
+      // (default: the first), so a lesson whose first point is a contrast (the linear model) shows its central idea.
+      var ti = (J.takeawayPoint && J.takeawayPoint[l]) || 0;
+      var first = tk ? String((es() ? tk.points.es : tk.points.en)[ti] || "").replace(/\*\*/g, "") : "", t = info && l ? info[l] : null;
+      // TA1-31: an emblem appears only for a saved accomplishment (a SkillScore badge on this pathway), never for viewing.
+      var lvl = t && t.badge ? (t.score >= 100 ? "mastery" : t.score >= 90 ? "advanced" : "proficient") : null;
+      return '<li class="ur-ms"><span class="ur-msdot" aria-hidden="true">' + (LICON[l] || "★") + '</span><div class="ur-msbody"><p class="ur-mstitle"><b>' + (i + 1) + ". " + esc(l ? lessonTitle(l) : "") + "</b> " + (lvl ? emblemFor(lvl) : "") + "</p>" +
+        (first ? '<p class="ur-mstake">' + esc(first) + "</p>" : "") +
+        // TA1-31: the review action is visible on every milestone; only the longer explanation stays folded.
+        (l ? '<p class="ur-msact"><a class="btn ur-msbtn" href="#/concept/' + esc(l) + '">' + L2("Revisit the lesson", "Repasar la lección") + '<span class="sr"> · ' + esc(lessonTitle(l)) + "</span></a></p>" : "") +
+        '<details class="ur-msmore"><summary>' + L2("More about this step", "Más sobre este paso") + "</summary><p>" + esc(tx(p)) + "</p></details></div></li>";
+    }).join("");
+    return '<p class="ur-lede">' + esc(tx(P[0])) + '</p><ol class="ur-road">' + steps + '</ol><p class="ur-q"><b>' + esc(tx(J.question)) + "</b> " + L2("Think about it, or share your answer with a partner. Nothing here is saved.", "Piénsalo o comparte tu respuesta con un compañero. Aquí no se guarda nada.") + "</p>";
+  }
+
+  /* 3. Make the Connections: one decision per screen, stacked answer cards, feedback for the choice, concept links. */
+  function viewConnection() {
+    var all = connSteps(), k = Math.min(sub(2), all.length - 1), x = all[k]; if (!x) return "";
+    var key = x.s.id + "-" + x.i, done = ST.conn[key], name = "urc-" + key, T = root.SLTheory && root.SLTheory.data ? root.SLTheory.data() : null;
+    var opts = choiceOrder(R, x.s.id, x.i).map(function (oid) { return arr(x.st.options).filter(function (o) { return o.id === oid; })[0]; }).map(function (o) {
+      var pick = done && done.choice === o.id, cls = pick ? (o.correct ? " is-right" : " is-wrong") : "";
+      return '<label class="ur-ans' + cls + '"><input type="radio" name="' + name + '" value="' + o.id + '"' + (pick ? " checked" : "") + '><span class="ur-ansx">' + esc(tx(o.text)) + "</span>" + (pick ? '<span class="ur-mark" aria-hidden="true">' + (o.correct ? "✓" : "✗") + "</span>" : "") + "</label>"; }).join("");
+    var chosen = done && arr(x.st.options).filter(function (o) { return o.id === done.choice; })[0];
+    var fb = done ? '<div class="lr-fbbox ' + (done.right ? "is-ok" : "is-no") + '"><p><b>' + (done.right ? "✓ " + L2("Yes.", "Sí.") : "✗ " + L2("Not quite. Try another answer.", "Todavía no. Prueba otra respuesta.")) + "</b></p>" +
+      (done.right ? "<p>" + esc(tx(x.st.explain)) + "</p>" : (chosen && chosen.feedback ? "<p>" + esc(tx(chosen.feedback)) + "</p>" : "<p>" + L2("Look back at the situation and the lesson ideas below.", "Vuelve a mirar la situación y las ideas de las lecciones abajo.") + "</p>")) +
+      '<p class="sl2-small">' + L2("Connects: ", "Conecta: ") + x.st.skills.map(lessonTitle).map(esc).join(" · ") + "</p><p class=\"sl2-small\">" + arr(x.st.review).map(function (r) { return cardLink(r.lesson, r.card); }).join("<br>") + "</p></div>" : "";
+    return '<p class="ur-scnk">' + L2("Situation ", "Situación ") + (arr(R.connections).indexOf(x.s) + 1) + " " + L2("of ", "de ") + arr(R.connections).length + " · " + L2("decision ", "decisión ") + (x.i + 1) + " " + L2("of ", "de ") + x.n + "</p>" +
+      '<h3 class="ur-scnh">' + esc(tx(x.s.title)) + "</h3>" + (x.i === 0 ? lessonImg(x.s.image) : "") + '<p class="ur-setup">' + esc(tx(x.s.setup)) + "</p>" +
+      '<fieldset class="ur-qbox"><legend class="ur-qtext">' + esc(tx(x.st.prompt)) + '</legend><div class="ur-answers">' + opts + "</div>" +
+      '<p><button type="button" class="btn primary" data-ur-conn="' + key + '">' + L2("Check my answer", "Revisar mi respuesta") + '</button></p><div aria-live="polite" id="urfb-' + key + '">' + fb + "</div></fieldset>" +
+      wordsFor(x.st.skills) + (T ? '<p class="sl2-small"><a href="#/theory">' + L2("Theory Library", "Biblioteca de teorías") + "</a></p>" : "");
+  }
+
+  /* 4. Challenge Yourself: the existing practice set (same pool, same scoring), shown one question at a time in the SkillScore
+     layout; feedback after the whole set is submitted, exactly as before. */
+  function viewQuiz() {
+    var u = unitRec(), p = path(), Q = {}, pass = (R.quiz && R.quiz.pass) || 80; arr(R.quiz.pool).forEach(function (q) { Q[q.id] = q; });
+    var head = (u.attempts ? '<p class="sl2-small">' + L2("Attempts: ", "Intentos: ") + u.attempts + " · " + L2("Best: ", "Mejor: ") + "<b>" + u.best + "%</b>" + (u.last ? " · " + L2("Last: ", "Último: ") + u.last.pct + "%" : "") + "</p>" : "");
+    var Z = ST.quiz;
+    if (Z && Z.path !== p && !Z.result) { ST.quiz = Z = null; head += '<p class="lr-chip" role="status">' + L2("Your pathway changed, so that unfinished set was set aside. Start a new set for this pathway.", "Cambió tu nivel, así que ese grupo sin terminar se dejó de lado. Empieza un grupo nuevo para este nivel.") + "</p>"; }
+    if (!Z) return "<p>" + L2("About 25 practice questions drawn from every lesson, separate from each lesson's SkillScore Challenge. Answer one at a time, then submit the set to see feedback for each question. Score " + pass + "% or higher (with every lesson badge) to earn Communication Essentials.",
+      "Unas 25 preguntas de práctica de todas las lecciones, distintas del Desafío SkillScore de cada lección. Responde una por una y luego envía el grupo para ver la retroalimentación de cada pregunta. Obtén " + pass + " % o más (con todas las insignias de las lecciones) para ganar Fundamentos de la comunicación.") + "</p>" + head +
+      '<p><button type="button" class="btn primary" data-ur-act="quiz">' + (u.attempts ? L2("Try a new set of questions", "Intentar un nuevo grupo de preguntas") : L2("Start the practice set", "Empezar el grupo de práctica")) + "</button></p>";
+    if (Z.result) {
+      var miss = Z.result.missed.map(function (id) { var q = Q[id]; return q ? '<li><p class="ur-missq">' + esc(tx(q.prompt)) + "</p><p>" + esc(tx(q.explain)) + '</p><p class="sl2-small">' + L2("Review: ", "Repasa: ") + cardLink(q.review.lesson, q.review.card) + "</p></li>" : ""; }).join("");
+      return '<div class="ur-result" tabindex="-1" id="ur-result"><p class="si-scorek">' + L2("This practice set", "Este grupo de práctica") + '</p><p class="si-scoren">' + Z.result.right + " / " + Z.result.total + '</p><p class="sl2-small">' + Z.result.pct + "% · " + L2("practice only, never a grade", "solo práctica, nunca una calificación") + "</p><p>" +
+        (Z.result.pct >= pass ? L2("You reached the practice goal for this module.", "Alcanzaste la meta de práctica de este módulo.") : L2("Your study plan now lists the cards behind the questions you missed.", "Tu plan de estudio ahora indica las tarjetas de las preguntas que fallaste.")) + "</p></div>" +
+        (miss ? "<h3>" + L2("Questions to look at again", "Preguntas para volver a mirar") + '</h3><ol class="ur-misses">' + miss + "</ol>" : '<p class="is-ok">✓ ' + L2("Every answer was correct.", "Todas las respuestas fueron correctas.") + "</p>") +
+        '<p><button type="button" class="btn primary" data-ur-go="4">' + L2("See my study plan", "Ver mi plan de estudio") + '</button> <button type="button" class="btn" data-ur-act="quiz">' + L2("Try a new set", "Intentar un nuevo grupo") + "</button></p>";
+    }
+    var n = Math.min(sub(3), Z.ids.length - 1), id = Z.ids[n], q = Q[id], answered = Z.ids.filter(function (x) { return Z.answers[x]; }).length;
+    var opts = optionOrder(q, Z.attempt).map(function (oid) { var o = q.options.filter(function (x) { return x.id === oid; })[0];
+      return '<label class="ur-ans"><input type="radio" name="urq-' + id + '" value="' + o.id + '" data-urq="' + id + '"' + (Z.answers[id] === o.id ? " checked" : "") + '><span class="ur-ansx">' + esc(tx(o.text)) + "</span></label>"; }).join("");
+    return '<p class="ur-scnk">' + L2("Question ", "Pregunta ") + (n + 1) + " " + L2("of ", "de ") + Z.ids.length + " · " + answered + " " + L2("answered", "respondidas") + "</p>" +
+      '<fieldset class="ur-qbox sk-q"><legend class="ur-qtext sk-prompt">' + esc(tx(q.prompt)) + '</legend><div class="ur-answers">' + opts + "</div></fieldset>" +
+      (n === Z.ids.length - 1 || answered === Z.ids.length ? '<p id="ur-qmsg" role="status" aria-live="polite"></p><p><button type="button" class="btn primary" data-ur-act="submit">' + L2("Submit my answers", "Enviar mis respuestas") + "</button></p>" : '<p class="sl2-small">' + L2("Use Continue to go to the next question; you can come back to any question before you submit.", "Usa Continuar para ir a la siguiente pregunta; puedes volver a cualquier pregunta antes de enviar.") + "</p>");
+  }
+
+  /* 5. Your Personalized Study Plan: the Keep Building Your Skills design (TA1-23). Demonstrated = SkillScore badge on this
+     pathway (never flashcard ratings or scenario answers). */
+  function viewPlan(info) {
+    var u = unitRec(), a = achievement(R, info, u), plan = studyPlan(R, info, u), G = ST.badges, UA = G && arr(G.unitAchievements).filter(function (x) { return x.unit === ST.unit; })[0];
+    var shown = arr(R.lessons).filter(function (l) { return info[l] && info[l].badge; }), total = arr(R.lessons).length;
+    var lvl = function (l) { var t = info[l] || {}; return t.badge ? (t.score >= 100 ? "mastery" : t.score >= 90 ? "advanced" : "proficient") : "growing"; };
+    var head = '<div class="si si-progress ur-plancard"><p class="si-eyebrow">' + L2("Your study plan", "Tu plan de estudio") + '</p><h3 class="si-h">' + (shown.length === total ? L2("You've shown every lesson's ideas!", "¡Demostraste las ideas de todas las lecciones!") : L2("Keep building your skills!", "¡Sigue desarrollando tus habilidades!")) + "</h3>" +
+      '<div class="si-now"><div class="si-score"><span class="si-scorek">' + L2("Lessons demonstrated", "Lecciones demostradas") + '</span><span class="si-scoren">' + shown.length + " / " + total + '</span><span class="sl2-small">' + L2("SkillScore 80 or higher on your pathway", "SkillScore 80 o más en tu nivel") + "</span></div></div>" +
+      '<div class="si-bar" role="img" aria-label="' + esc(shown.length + " / " + total) + '"><span class="si-fill" style="width:' + Math.round(100 * shown.length / Math.max(1, total)) + '%"></span></div></div>';
+    var demo = shown.length ? '<h3 class="ur-ph">' + L2("Understanding you've shown", "Comprensión que ya demostraste") + '</h3><ul class="ur-shown">' + shown.map(function (l) { return "<li>" + emblemFor(lvl(l)) + " " + esc(lessonTitle(l)) + "</li>"; }).join("") + "</ul>" : "";
+    var rows = plan.length ? '<h3 class="ur-ph">' + L2("Recommended for more practice", "Recomendado para practicar más") + '</h3><ol class="ur-plan">' + plan.map(function (p) {
+      var why = !p.proficient ? (p.started ? L2("SkillScore ", "SkillScore ") + p.score + " · " + L2("next goal 80", "próxima meta 80") : L2("Challenge not started", "Desafío sin empezar")) : L2("Shown; missed on the last practice set", "Demostrada; con fallos en el último grupo de práctica");
+      return '<li class="ur-planrow"><p><b>' + esc(lessonTitle(p.lesson)) + '</b> <span class="sl2-small">(' + esc(why) + ")</span></p>" + (p.cards.length ? "<ul>" + p.cards.map(function (c) { return "<li>" + cardLink(p.lesson, c) + "</li>"; }).join("") + "</ul>" : "") +
+        (!p.proficient ? '<p class="sl2-small"><a href="#/concept/' + esc(p.lesson) + '">' + L2("Then try its SkillScore Challenge (on the lesson's last card)", "Luego intenta su Desafío SkillScore (en la última tarjeta de la lección)") + "</a></p>" : "") + "</li>"; }).join("") + "</ol>"
+      : '<p class="is-ok">✓ ' + L2("Nothing to review right now: every lesson is demonstrated and your last practice set had no misses.", "Nada que repasar por ahora: todas las lecciones están demostradas y tu último grupo de práctica no tuvo fallos.") + "</p>";
+    var F = root.SLFlash, fs = F && F.state ? F.state("u" + ST.unit) : null, again = fs ? Object.keys(fs.marks || {}).filter(function (k) { return fs.marks[k] === "again"; }).length : 0;
+    var acts = '<h3 class="ur-ph">' + L2("Review activities", "Actividades de repaso") + '</h3><ul class="ur-acts"><li><button type="button" class="linkbtn" data-ur-go="1">' + L2("Flashcard practice", "Práctica con tarjetas") + "</button>" + (again ? " · " + L2(again + " card(s) you marked to practice again (your own rating, not a score)", again + " tarjeta(s) que marcaste para practicar otra vez (tu propia valoración, no una puntuación)") : "") + "</li>" +
+      '<li><button type="button" class="linkbtn" data-ur-go="2">' + L2("Make the Connections", "Haz las conexiones") + '</button></li><li><button type="button" class="linkbtn" data-ur-go="3">' + L2("Another practice set", "Otro grupo de práctica") + "</button></li></ul>";
+    var ach = UA ? '<h3 class="ur-ph">' + L2("Achievements available", "Logros disponibles") + '</h3><div class="sk-badge' + (a.earned ? " is-earned" : "") + '"><span class="sk-glyph" aria-hidden="true">' + (a.earned ? "★" : "☆") + '</span><div><p class="sk-bname">' + esc(tx(UA.name)) +
+      (a.earned ? ' <span class="lr-chip is-ok">' + L2("Earned", "Obtenido") + (u.achieved ? " · " + esc(X.fmtLong ? X.fmtLong(u.achieved) : u.achieved) : "") + "</span>" : "") + '</p><p class="sl2-small">' + esc(tx(UA.claim)) + " " + esc(tx(UA.note)) + "</p>" +
+      (a.earned ? "" : "<ul>" + (a.lessonsNeeded.length ? "<li>" + L2("Lesson badges still needed: ", "Insignias de lección que faltan: ") + a.lessonsNeeded.map(function (l) { return '<a href="#/concept/' + esc(l) + '">' + esc(lessonTitle(l)) + "</a>"; }).join(", ") + "</li>" : '<li class="is-ok">✓ ' + L2("Every lesson badge earned", "Todas las insignias de las lecciones obtenidas") + "</li>") +
+        (a.quizOk ? '<li class="is-ok">✓ ' + L2("Practice set goal reached", "Meta del grupo de práctica alcanzada") + "</li>" : "<li>" + L2("Practice set: best ", "Grupo de práctica: mejor ") + u.best + "% · " + L2("goal ", "meta ") + ((R.quiz && R.quiz.pass) || 80) + "%</li>") + "</ul>") + "</div></div>" +
+      (root.SLTiwy && root.SLTiwy.collectionHtml ? root.SLTiwy.collectionHtml(es() ? "es" : "en") : "") : "";
+    var next = plan.length ? plan[0] : null;
+    var nx = '<h3 class="ur-ph">' + L2("Your next step", "Tu siguiente paso") + "</h3><p>" + (next ? (next.cards.length ? L2("Start with ", "Empieza con ") + cardLink(next.lesson, next.cards[0]) + "." : '<a href="#/concept/' + esc(next.lesson) + '">' + esc(lessonTitle(next.lesson)) + "</a>") : L2("Prepare for your assessment: open the checklist in the last step.", "Prepárate para tu evaluación: abre la lista del último paso.")) + "</p>";
+    return head + demo + rows + acts + ach + completionHtml() + nx + '<p class="sl2-small">' + L2("Based on your SkillScore and your last practice set. Flashcard ratings and scenario answers are for practice and never count as demonstrated understanding.", "Según tu SkillScore y tu último grupo de práctica. Las valoraciones de las tarjetas y las respuestas de las situaciones son práctica y nunca cuentan como comprensión demostrada.") + "</p>";
+  }
+
+  /* 6. Prepare for Your Assessment: the approved points, plus an interactive checklist with direct links (page memory only). */
+  function viewAssessment() {
+    var A = R.assessment || {}, C = ST.check || (ST.check = {});
+    var items = [["flash", L2("Review the big ideas with flashcards", "Repasa las grandes ideas con tarjetas"), 1], ["conn", L2("Work through the real-world connections", "Resuelve las conexiones con situaciones reales"), 2],
+      ["quiz", L2("Take a practice set and read the feedback", "Haz un grupo de práctica y lee la retroalimentación"), 3], ["plan", L2("Follow your study plan's recommendations", "Sigue las recomendaciones de tu plan de estudio"), 4], ["canvas", L2("Check Canvas for the date, time and instructions", "Revisa en Canvas la fecha, la hora y las instrucciones"), null]];
+    return '<ul class="ur-prep">' + arr(A.points).map(function (p) { return "<li>" + esc(tx(p)) + "</li>"; }).join("") + "</ul>" +
+      '<h3 class="ur-ph">' + L2("Your preparation checklist", "Tu lista de preparación") + '</h3><ul class="ur-check">' + items.map(function (x) {
+        return '<li><label><input type="checkbox" data-ur-check="' + x[0] + '"' + (C[x[0]] ? " checked" : "") + "> " + x[1] + "</label>" + (x[2] != null ? ' <button type="button" class="linkbtn" data-ur-go="' + x[2] + '">' + L2("Go", "Ir") + " →</button>" : "") + "</li>"; }).join("") + "</ul>" +
+      '<p class="sl2-small">' + L2("Your checkmarks stay on this page only; they are a study aid, never a grade.", "Tus marcas se quedan solo en esta página; son una ayuda de estudio, nunca una calificación.") + "</p>";
+  }
+
+  function sidebar() {
+    var done = ST.seen || {};
+    return '<nav class="cm-map ur-map" id="ur-map" aria-label="' + L2("Module review steps", "Pasos del repaso del módulo") + '"><div class="cm-mapin"><button type="button" class="cm-mapclose" data-ur-map="close" aria-label="' + L2("Close the steps", "Cerrar los pasos") + '">×</button>' +
+      '<p class="cm-maph">' + esc(tx(R.title)) + '</p><p class="cm-mapsub">' + L2("Six steps · go in any order", "Seis pasos · en el orden que quieras") + '</p><ul class="cm-maptop">' + STEPS.map(function (s, i) {
+        return '<li><button type="button" class="cm-maplink' + (i === ST.step ? " is-current" : "") + '" data-ur-go="' + i + '"' + (i === ST.step ? ' aria-current="step"' : "") + '><span class="cm-tag">' + L2("Step ", "Paso ") + (i + 1) + (done[i] && i !== ST.step ? " · ✓ " + L2("visited", "visitado") : "") + "</span>" + esc(L2(s[0], s[1])) + "</button></li>"; }).join("") + "</ul>" +
+      '<div class="cm-mapfoot"><ul><li><a href="#/concept">' + L2("Module lessons", "Lecciones del módulo") + '</a></li><li><a href="#/theory">' + L2("Theory Library", "Biblioteca de teorías") + '</a></li><li><a href="#/achievements">' + L2("My Learning Journey", "Mi recorrido de aprendizaje") + "</a></li></ul>" +
+      (X.supportToggle ? '<div class="cm-support" data-notr>' + X.supportToggle(true) + "</div>" : "") + "</div></div></nav>";
+  }
+  function navBar() {
+    var i = ST.step, k = sub(i), n = screens(i), first = i === 0 && k === 0, last = i === STEPS.length - 1;
+    var nextLabel = k < n - 1 ? L2("Continue", "Continuar") : last ? "" : esc(L2(STEPS[i + 1][0], STEPS[i + 1][1]));
+    return '<div class="cm-nav sl2-noprint"><button type="button" class="btn cm-prev" data-ur-step="-1"' + (first ? " disabled" : "") + ">← " + L2("Previous", "Anterior") + "</button>" +
+      '<span class="cm-hint">' + L2("One step at a time", "Un paso a la vez") + "</span>" + (nextLabel ? '<button type="button" class="btn primary cm-next" data-ur-step="1">' + nextLabel + " →</button>" : '<button type="button" class="btn cm-again" data-ur-go="0">↺ ' + L2("Back to the start", "Volver al inicio") + "</button>") + "</div>";
   }
   function draw(focusId) {
     var el = document.getElementById("ur-root"); if (!el || !R) return Promise.resolve();
-    var i = ST.step, body = Promise.resolve(i === 0 ? viewJourney() : i === 1 ? viewBigIdeas() : i === 2 ? viewConnections() : i === 3 ? viewQuiz() : i === 4 ? lessonInfo().then(viewPlan) : viewAssessment());
+    var i = ST.step; ST.seen = ST.seen || {}; ST.seen[i] = true;
+    var body = (i === 0 || i === 4 ? lessonInfo() : Promise.resolve(null)).then(function (info) { return i === 0 ? viewJourney(info) : i === 1 ? viewBigIdeas() : i === 2 ? viewConnection() : i === 3 ? viewQuiz() : i === 4 ? viewPlan(info) : viewAssessment(); });
     return body.then(function (html) {
-      el.innerHTML = '<h1 class="sl2-h1">' + esc(tx(R.title)) + "</h1>" + (R.status !== "approved" ? '<p class="lr-chip">' + L2("Draft for instructor review", "Borrador para revisión del profesor") + "</p>" : "") +
-        '<nav aria-label="' + L2("Review sections", "Secciones del repaso") + '">' + stepper() + "</nav>" +
-        '<section class="sl2-card ur-panel" aria-labelledby="ur-h"><h2 class="sl2-h2" id="ur-h" tabindex="-1">' + (i + 1) + ". " + esc(L2(STEPS[i][0], STEPS[i][1])) + "</h2>" + html + "</section>" +
-        '<p class="ur-nav">' + (i > 0 ? '<button type="button" class="btn" data-ur-go="' + (i - 1) + '">← ' + L2("Back", "Atrás") + "</button> " : "") + (i < STEPS.length - 1 ? '<button type="button" class="btn primary" data-ur-go="' + (i + 1) + '">' + esc(L2(STEPS[i + 1][0], STEPS[i + 1][1])) + " →</button>" : "") + "</p>";
-      var f = focusId && document.getElementById(focusId); if (f) f.focus();
+      var k = sub(i), n = screens(i), pct = Math.round(100 * (i + (n > 1 ? (k + 1) / n : 1)) / STEPS.length);
+      el.innerHTML = '<div class="cm-shell ur-shell" data-ur-step-now="' + i + '">' + sidebar() + '<div class="cm-main"><button type="button" class="btn cm-maptoggle sl2-noprint" data-ur-map="open" aria-controls="ur-map" aria-expanded="false">☰ ' + L2("Review steps", "Pasos del repaso") + "</button>" +
+        (R.status !== "approved" && root.SLLearn && root.SLLearn.notesOn && root.SLLearn.notesOn() ? '<p class="cm-draftnote">' + L2("Draft for instructor review", "Borrador para revisión del profesor") + "</p>" : "") +
+        '<p class="cm-eyebrow">' + esc(tx(R.title)) + " · " + L2("Step ", "Paso ") + (i + 1) + " " + L2("of ", "de ") + STEPS.length + '</p><h1 class="cm-title" id="ur-h" tabindex="-1">' + esc(L2(STEPS[i][0], STEPS[i][1])) + '</h1><p class="cm-sub">' + esc(L2(PURPOSE[i][0], PURPOSE[i][1])) + "</p>" +
+        '<div class="cm-meta"><span class="cm-pill">' + L2("Practice · never a grade", "Práctica · nunca una calificación") + '</span><span class="cm-right">' + (n > 1 ? (k + 1) + " / " + n : "") + '</span></div><div class="cm-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' +
+        '<section class="cm-card ur-card" aria-labelledby="ur-h">' + html + "</section>" + navBar() + '<p class="sr" role="status" aria-live="polite" id="ur-live"></p></div></div>';
+      var f = focusId && (document.getElementById(focusId) || document.querySelector(focusId)); if (f) f.focus();
     });
   }
+  function go(step, k) { if (step !== ST.step) { ST.step = step; } if (k != null) setSub(step, k); var mp = document.getElementById("ur-map"); if (mp) mp.classList.remove("is-open"); return draw("ur-h"); }
   function onClick(e) {
-    var t = e.target.closest("[data-ur-go],[data-ur-act],[data-ur-conn]"); if (!t || !document.getElementById("ur-root").contains(t)) return;
-    if (t.hasAttribute("data-ur-go")) { ST.step = Number(t.getAttribute("data-ur-go")); return draw("ur-h"); }
-    if (t.getAttribute("data-ur-act") === "quiz") { var u = unitRec(), at = u.attempts + 1; ST.quiz = { attempt: at, path: path(), ids: pickQuiz(R, path(), at), answers: {}, result: null }; return draw("ur-h"); }
-    var k = t.getAttribute("data-ur-conn");
-    if (k) {
-      var parts = k.split("-"), s = arr(R.connections).filter(function (x) { return x.id === parts[0]; })[0], st = s && s.steps[Number(parts[1])];
-      var ch = document.querySelector('input[name="urc-' + k + '"]:checked'); if (!st) return;
-      if (!ch) { document.getElementById("urfb-" + k).innerHTML = "<p>" + L2("Choose an answer first.", "Primero elige una respuesta.") + "</p>"; return; }
+    var t = e.target.closest("[data-ur-go],[data-ur-act],[data-ur-conn],[data-ur-step],[data-ur-map]"); if (!t || !document.getElementById("ur-root").contains(t)) return;
+    if (t.hasAttribute("data-ur-map")) { var mp = document.getElementById("ur-map"), open = t.getAttribute("data-ur-map") === "open"; if (mp) mp.classList.toggle("is-open", open); var tg = document.querySelector("[data-ur-map=open]"); if (tg) tg.setAttribute("aria-expanded", String(open)); if (open) { var c0 = mp && mp.querySelector(".cm-maplink.is-current"); if (c0) c0.focus(); } else if (tg) tg.focus(); return; }
+    if (t.hasAttribute("data-ur-go")) return go(Number(t.getAttribute("data-ur-go")));
+    if (t.hasAttribute("data-ur-step")) {
+      var d = Number(t.getAttribute("data-ur-step")), i = ST.step, k = sub(i), n = screens(i);
+      if (d > 0) { if (k < n - 1) { setSub(i, k + 1); return draw("ur-h"); } if (i < STEPS.length - 1) return go(i + 1); return; }
+      if (k > 0) { setSub(i, k - 1); return draw("ur-h"); } if (i > 0) { ST.step = i - 1; setSub(i - 1, Math.max(0, screens(i - 1) - 1)); return draw("ur-h"); } return;
+    }
+    if (t.getAttribute("data-ur-act") === "big-read" || t.getAttribute("data-ur-act") === "big-cards") { ST.big = t.getAttribute("data-ur-act") === "big-cards" ? "cards" : "read"; var a0 = t.getAttribute("data-ur-act"); return draw().then(function () { var b = document.querySelector('[data-ur-act="' + a0 + '"]'); if (b) b.focus(); }); }
+    if (t.getAttribute("data-ur-act") === "quiz") { var u = unitRec(), at = u.attempts + 1; ST.quiz = { attempt: at, path: path(), ids: pickQuiz(R, path(), at), answers: {}, result: null }; setSub(3, 0); return draw("ur-h"); }
+    if (t.getAttribute("data-ur-act") === "submit") return submitQuiz();
+    var k2 = t.getAttribute("data-ur-conn");
+    if (k2) {
+      var parts = k2.split("-"), s = arr(R.connections).filter(function (x) { return x.id === parts[0]; })[0], st = s && s.steps[Number(parts[1])];
+      var ch = document.querySelector('input[name="urc-' + k2 + '"]:checked'); if (!st) return;
+      if (!ch) { document.getElementById("urfb-" + k2).innerHTML = "<p>" + L2("Choose an answer first.", "Primero elige una respuesta.") + "</p>"; return; }
       var c = arr(st.options).filter(function (o) { return o.correct; })[0];
-      ST.conn[k] = { choice: ch.value, right: c && ch.value === c.id }; return draw().then(function () { var f = document.getElementById("urfb-" + k); if (f) { f.setAttribute("tabindex", "-1"); f.focus(); } });
+      ST.conn[k2] = { choice: ch.value, right: c && ch.value === c.id }; return draw().then(function () { var f = document.getElementById("urfb-" + k2); if (f) { f.setAttribute("tabindex", "-1"); f.focus(); } });
     }
   }
-  function onSubmit(e) {
-    if (!e.target || e.target.id !== "ur-quiz") return; e.preventDefault();
+  function submitQuiz() {
     var Z = ST.quiz; if (!Z) return;
-    if (Z.path !== path()) { ST.quiz = null; return draw("ur-h"); }   // pathway changed mid-quiz: nothing is recorded
-    Z.ids.forEach(function (id) { var c = document.querySelector('input[name="urq-' + id + '"]:checked'); if (c) Z.answers[id] = c.value; });
-    var left = Z.ids.filter(function (id) { return !Z.answers[id]; }).length;
-    if (left) { document.getElementById("ur-qmsg").textContent = L2("Answer every question first (" + left + " left).", "Primero responde todas las preguntas (faltan " + left + ")."); return; }
+    if (Z.path !== path()) { ST.quiz = null; return draw("ur-h"); }   // pathway changed mid-set: nothing is recorded
+    var left = Z.ids.filter(function (id) { return !Z.answers[id]; });
+    if (left.length) { var m = document.getElementById("ur-qmsg"); if (m) m.textContent = L2("Answer every question first (" + left.length + " left). Question " + (Z.ids.indexOf(left[0]) + 1) + " is the first one left.", "Primero responde todas las preguntas (faltan " + left.length + "). La primera que falta es la " + (Z.ids.indexOf(left[0]) + 1) + "."); return; }
     Z.result = grade(R, Z.ids, Z.answers);
     var u = recordAttempt(unitRec(Z.path), Z.result, today());
-    lessonInfo().then(function (info) { if (!u.achieved && achievement(R, info, u).earned) u.achieved = today(); putUnit(u, Z.path); return draw("ur-result"); });
+    return lessonInfo().then(function (info) { if (!u.achieved && achievement(R, info, u).earned) u.achieved = today(); putUnit(u, Z.path); return draw("ur-result"); });
   }
-  function view() { return '<div class="wrap sl2 app-view ur-wrap" id="sl2-main"><div id="ur-root" data-notr><p class="sl2-small">' + L2("Loading…", "Cargando…") + "</p></div></div>"; }
+  function onChange(e) {
+    var t = e.target; if (!t || !t.closest || !t.closest("#ur-root")) return;
+    if (t.hasAttribute("data-urq") && ST.quiz && !ST.quiz.result) { ST.quiz.answers[t.getAttribute("data-urq")] = t.value; var nv = document.querySelector("#ur-root .cm-nav"); if (nv) nv.outerHTML = navBar(); return; }
+    if (t.hasAttribute("data-ur-check")) { ST.check = ST.check || {}; ST.check[t.getAttribute("data-ur-check")] = t.checked; }
+  }
+  function onSubmit(e) { if (e.target && e.target.id === "ur-quiz") { e.preventDefault(); submitQuiz(); } }
+  function view() { return '<div class="wrap sl2 app-view ur-wrap cm-wide" id="sl2-main"><div id="ur-root" data-notr><p class="sl2-small">' + L2("Loading…", "Cargando…") + "</p></div></div>"; }
   function after(r) {
     var a = r && r.args && r.args[0], m = /^u(\d)$/.exec(a || "u1"), n = m ? Number(m[1]) : 1;
     if (n !== ST.unit) { ST = { step: 0, unit: n, quiz: null, conn: {} }; }
@@ -271,7 +419,11 @@
     });
   }
   document.addEventListener("click", function (e) { if (document.getElementById("ur-root")) onClick(e); });
+  // TA1-27: remember which lessons are open in Read & Review (page memory), so switching modes keeps the place.
+  document.addEventListener("toggle", function (e) { var d = e.target; if (d && d.matches && d.matches("details[data-ur-lesson]")) { ST.open = ST.open || {}; ST.open[d.getAttribute("data-ur-lesson")] = d.open; } }, true);
   document.addEventListener("submit", function (e) { if (document.getElementById("ur-root")) onSubmit(e); });
+  document.addEventListener("change", function (e) { if (document.getElementById("ur-root")) onChange(e); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { var mp = document.getElementById("ur-map"); if (mp && mp.classList.contains("is-open")) { mp.classList.remove("is-open"); var tg = document.querySelector("[data-ur-map=open]"); if (tg) { tg.setAttribute("aria-expanded", "false"); tg.focus(); } } } });
   X.addRoute("review", { view: view, after: after });
   root.SLUnitReview.ui = { records: loadAll };
 })(typeof window !== "undefined" ? window : globalThis);

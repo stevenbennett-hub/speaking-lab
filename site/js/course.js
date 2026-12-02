@@ -41,6 +41,12 @@
     [["Turn in graded work in <b>Canvas</b>, the official gradebook.", "Entrega el trabajo calificado en <b>Canvas</b>, el registro oficial de calificaciones."]],
     [["Your progress is saved only in this browser. Back it up in <b>Preferences</b>; see your badges in <b>My Achievements</b>.", "Tu progreso se guarda solo en este navegador. Haz una copia en <b>Preferencias</b>; mira tus insignias en <b>Mis logros</b>."]],
   ];
+  /** TA1 follow-up (Nov 30, 2026): Mr. Bennett's own words for the course welcome, with Dr. G's motto. English is his;
+      the Spanish is machine-reviewed (fluent review pending). */
+  const motto = () => `<div class="cw-motto" role="note"><p class="cw-motto-h">${L("We are here to Learn.", "Estamos aquí para aprender.")}</p>
+      <p>${L("At Wyandotte, Dr. G regularly reminds us that we are here to learn. In Speaking Lab, that means challenging ourselves, encouraging one another, learning from mistakes and creating an environment where everyone deserves to be heard.",
+        "En Wyandotte, el Dr. G nos recuerda con frecuencia que estamos aquí para aprender. En Speaking Lab, eso significa desafiarnos, animarnos unos a otros, aprender de los errores y crear un ambiente donde todos merecen ser escuchados.")}</p>
+      <p><b>${L("You do not have to arrive as a confident speaker. You are here to grow into one.", "No tienes que llegar con confianza al hablar en público. Estás aquí para crecer y lograrlo.")}</b></p></div>`;
   /** The collapsible welcome. Open until the student collapses it (remembered in this browser only). */
   function welcome(opts) {
     opts = opts || {};
@@ -53,6 +59,7 @@
         <div class="cw-grid">
           <div class="cw-video" id="cw-slot-video"></div>
           <div class="cw-text">
+            ${motto()}
             <h3>${L("Why this course", "Por qué este curso")}</h3><div id="cw-slot-why"></div>
             <h3>${L("Meet Mr. Bennett", "Conoce al Sr. Bennett")}</h3><div id="cw-slot-bio"></div>
             <details class="cw-philo"><summary>${L("Mr. Bennett’s educational philosophy", "La filosofía educativa del Sr. Bennett")}</summary><div id="cw-slot-philo"></div></details>

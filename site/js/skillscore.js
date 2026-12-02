@@ -344,9 +344,22 @@
     return { unit: Number(unit), index: i, total: list.length, lessons: list.map(function (p) { return p.lesson; }), next: nx, prev: pv, unitEnd: i >= 0 && !nx };
   }
 
-  var core = { CONFIG: CONFIG, validateBank: validateBank, emptyRecord: emptyRecord, readRecord: readRecord, startRun: startRun,
+  /** G3 (Mr. Bennett, Dec 1, 2026): when a bank gains objectives after a student's badge (B.expanded), the new objectives are
+      additional practice: the earlier badge, completion and progress never change and the lesson is never relocked (gate() reads
+      the stored badge date). Shown only to a student whose badge predates the expansion and who has not yet shown every new
+      objective. Pure; stores nothing. */
+  function expandedHtml(B, s, lang) {
+    var X = B && B.expanded, badge = s && (s.badge || (s.hsKept && s.hsKept.badge));
+    if (!X || !badge || !X.date || badge >= X.date || !X.note) return "";
+    var pending = arr(s.objectives).filter(function (o) { return arr(X.objectives).indexOf(o.id) >= 0 && !o.shown; });
+    if (!pending.length) return "";
+    var t = String(lang === "es" ? X.note.es : X.note.en).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+    return '<p class="sl2-small sk-expanded" role="note">' + t + "</p>";
+  }
+  var core = { expandedHtml: expandedHtml, CONFIG: CONFIG, validateBank: validateBank, emptyRecord: emptyRecord, readRecord: readRecord, startRun: startRun,
     nextQuestion: nextQuestion, answer: answer, isRight: isRight, status: status, levelOf: levelOf, cap: cap, evidenceCap: evidenceCap, track: track, nextLesson: nextLesson, optionOrder: optionOrder, essentials: essentials, gate: gate, withOverride: withOverride, withAlternative: withAlternative, standing: standing, standingLabel: standingLabel };
   root.SLSkill = { core: core };
+  core.cardState = cardState;   // TA1-23 (hoisted function declaration below; pure)
 
   /* ---------- the student interface (browser only): Challenge, completion and "what's next" ----------
      Drawn by learn.js inside a concept lesson's end panel (view.guided end: o.endExtra), then hydrated by ui.after().
@@ -426,12 +439,16 @@
   function badgeOf(id, G) { return arr(G && G.badges).filter(function (b) { return b.lesson === id; })[0] || null; }
   // r = a status() object (this pathway's track). Phase C: a badge earned on the high school pathway stays earned and is
   // shown as such on the college pathway, which asks for its own evidence (s.hsKept).
+  /** Phase C: the note that a high school badge is kept on the college pathway (also used by the TA1-23 card). */
+  function keptHtml(r) { return r && r.hsKept ? '<p class="sl2-small sk-kept">' + L2("Earned on the high school pathway (" + esc(fmtDate(r.hsKept.badge)) + ") and kept. The college pathway adds an objective: show it to earn your college score of 80.",
+      "Obtenida en el nivel de preparatoria (" + esc(fmtDate(r.hsKept.badge)) + ") y conservada. El nivel universitario agrega un objetivo: demuéstralo para llegar a 80 en ese nivel.") + "</p>" : ""; }
   function badgeHtml(b, r) {
     if (!b) return "";
     var kept = r.hsKept ? '<p class="sl2-small sk-kept">' + L2("Earned on the high school pathway (" + esc(fmtDate(r.hsKept.badge)) + ") and kept. The college pathway adds an objective: show it to earn your college score of 80.",
       "Obtenida en el nivel de preparatoria (" + esc(fmtDate(r.hsKept.badge)) + ") y conservada. El nivel universitario agrega un objetivo: demuéstralo para llegar a 80 en ese nivel.") + "</p>" : "";
     var marks = [r.advanced ? L2("Advanced", "Nivel avanzado") : "", r.mastery ? L2("Conceptual Mastery", "Dominio conceptual") : ""].filter(Boolean);
-    return kept + '<div class="sk-badge' + (r.badge ? " is-earned" : "") + '"><span class="sk-glyph" aria-hidden="true">' + (r.badge ? "★" : "☆") + "</span><div><p class=\"sk-bname\">" + esc(tx(b.name)) +
+    var rcm = root.SLRecognition && root.SLRecognition.on() ? '<div class="rc-wrapup">' + root.SLRecognition.emblem(root.SLRecognition.levelOf(r), ENV && ENV.lang) + "</div>" : "";   // TA1-18 prototype
+    return kept + rcm + '<div class="sk-badge' + (r.badge ? " is-earned" : "") + '"><span class="sk-glyph" aria-hidden="true">' + (r.badge ? "★" : "☆") + "</span><div><p class=\"sk-bname\">" + esc(tx(b.name)) +
       (r.badge ? ' <span class="lr-chip is-ok">' + L2("Earned", "Obtenida") + " · " + esc(fmtDate(r.badge)) + "</span>" : ' <span class="lr-chip">' + L2("Earn it at SkillScore 80", "Se obtiene con SkillScore 80") + "</span>") +
       (marks.length ? ' <span class="lr-chip is-review">' + esc(marks.join(" · ")) + "</span>" : "") + '</p><p class="sl2-small">' + esc(tx(b.claim)) + " " +
       L2("It shows understanding of the concepts, not a graded speaking performance.", "Muestra comprensión de los conceptos, no una presentación oral calificada.") + "</p></div></div>";
@@ -602,6 +619,58 @@
     return '<p class="sl2-small sk-deferred" data-sk-deferred>' + L2("Your celebration is ready. It will appear when the recording stops.", "Tu celebración está lista. Aparecerá cuando termine la grabación.") +
       ' <button type="button" class="linkbtn" data-sk-act="showdeferred">' + L2("Show it now", "Mostrarla ahora") + "</button></p>";
   }
+
+  /* TA1-23 (Mr. Bennett, Nov 30, 2026): the SkillScore Challenge introduction and the personalized progress card. One
+     design for every lesson with a bank (all six modules), drawn from the real record: not started → the introduction (next
+     achievement, the 80 goal, optional 90/100, what to expect, Duke's reminder, Start); started → the progress card (heading
+     by saved score, score, bar with 80/90/100 markers, TA1-18 emblem, encouragement, next milestone, Resume, Review, and
+     Continue to Next Lesson as the primary action at 80+). The scoring logic is untouched. Teacher-led mode, Master Tester
+     Mode and accommodations are unaffected (this is the same summary screen). Shown while data/prototypes/skillscore-intro.json
+     is on (approved, or staff: preview, teacher view, local copy). */
+  var SI = null;
+  if (root.fetch) root.fetch("data/prototypes/skillscore-intro.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    .then(function (d) { SI = d && d.schema === 1 && d.headings ? d : null; });
+  function siOn() { try { if (!SI) return false; if (SI.status === "approved") return true; if (root.SLBuild && root.SLBuild.preview) return true; if (root.SL2 && root.SL2.teacherOn && root.SL2.teacherOn()) return true; var h = root.location.hostname; return root.location.protocol === "file:" || h === "localhost" || h === "127.0.0.1"; } catch (e) { return false; } }
+  /** The state of the card from the saved record (pure; tested): new | growing | proficient | advanced | mastery. */
+  function cardState(started, score) { if (!started) return "new"; return score >= CONFIG.mastery ? "mastery" : score >= CONFIG.advanced ? "advanced" : score >= CONFIG.proficient ? "proficient" : "growing"; }
+  function emb(level) { try { return root.SLRecognition && root.SLRecognition.emblem ? root.SLRecognition.emblem(level, ENV.lang) : ""; } catch (e) { return ""; } }
+  function dukeArt(pose) { try { return root.SLDuke && root.SLDuke.art && (!root.SLDuke.visibility || root.SLDuke.visibility() === "on") ? '<span class="si-duke" aria-hidden="true">' + root.SLDuke.art(pose) + "</span>" : ""; } catch (e) { return ""; } }
+  function siText(v) { return v ? tx(v) : ""; }
+  function introCard(L, b, s, r, g) {
+    var started = r.seen.length > 0, st = cardState(started, s.score), resumable = started && r.run && r.run.path === (ENV.path === "col" ? "col" : "hs") && r.run.asked.length > 0;
+    var milestone = function (n, level, title, line, req) {
+      var got = level === "proficient" ? !!(s.badge || s.hsKept) : level === "advanced" ? !!s.advanced : !!s.mastery;
+      return '<li class="si-ms si-' + level + (req ? " is-req" : " is-opt") + (got ? " is-got" : "") + '"><span class="si-msn">' + n + "</span><span class=\"si-mst\"><b>" + title + "</b>" + (req ? "" : ' <span class="si-opt">' + L2("Optional", "Opcional") + "</span>") +
+        "<br>" + line + (got ? ' <span class="si-gotl"><span aria-hidden="true">✓ </span>' + L2("Unlocked", "Desbloqueado") + "</span>" : "") + "</span></li>"; };
+    var ms = '<ol class="si-mss" aria-label="' + L2("SkillScore milestones", "Metas de SkillScore") + '">' +
+      milestone(80, "proficient", L2("80 — Proficient", "80 — Nivel competente"), esc(siText(SI.goal)), true) +
+      milestone(90, "advanced", L2("90 — Advanced", "90 — Nivel avanzado"), esc(siText(SI.extra.advanced))) +
+      milestone(100, "mastery", L2("100 — Conceptual Mastery", "100 — Dominio conceptual"), esc(siText(SI.extra.mastery))) + "</ol>";
+    var achievement = b ? '<div class="si-ach"><div class="si-achimg">' + (s.badge ? emb(s.mastery ? "mastery" : s.advanced ? "advanced" : "proficient") : '<span class="si-lock" aria-hidden="true">★</span>') + '</div><div><p class="si-k">' + (s.badge ? L2("Your achievement", "Tu logro") : L2("Your next achievement", "Tu próximo logro")) + '</p><p class="si-achn">' + esc(tx(b.name)) + "</p><p class=\"sl2-small\">" + esc(tx(b.claim)) + '</p><p class="si-req">' +
+      (s.badge ? '<span aria-hidden="true">✓ </span>' + L2("Unlocked", "Desbloqueado") + " · " + esc(fmtDate(s.badge)) : L2("Unlock at SkillScore 80", "Se desbloquea con SkillScore 80")) + "</p></div></div>" : "";
+    var disc = '<p class="si-disc">' + esc(siText(SI.disclaimer)) + "</p>";
+    if (st === "new") {
+      return '<div class="si" data-si-state="new"><p class="si-eyebrow" id="sk-h" tabindex="-1">' + L2("SkillScore Challenge", "Desafío SkillScore") + '</p><h3 class="si-h">' + esc(siText(SI.headings["new"])) + '</h3><p class="si-lesson">' + esc(tx(L.title)) + "</p>" + achievement +
+        '<h4 class="si-sub">' + L2("Your learning goal", "Tu meta de aprendizaje") + "</h4>" + ms +
+        '<h4 class="si-sub">' + L2("What to expect", "Qué esperar") + '</h4><ul class="si-expect">' + SI.expect.map(function (x) { return "<li>" + esc(siText(x)) + "</li>"; }).join("") + "</ul>" +
+        '<div class="si-remind">' + dukeArt("encourage") + "<p><b>" + L2("A reminder from Duke", "Un recordatorio de Duke") + "</b><br>" + esc(siText(SI.reminder)) + "</p></div>" +
+        '<p class="sk-acts"><button type="button" class="btn primary si-go" data-sk-act="start">' + L2("Start the Challenge", "Empezar el desafío") + "</button></p>" + disc + "</div>";
+    }
+    var level = st === "growing" ? "growing" : st, next = s.score < CONFIG.proficient ? [CONFIG.proficient, L2("80 — Proficient", "80 — Nivel competente")] : s.score < CONFIG.advanced ? [CONFIG.advanced, L2("90 — Advanced (optional)", "90 — Nivel avanzado (opcional)")] : s.score < CONFIG.mastery ? [CONFIG.mastery, L2("100 — Conceptual Mastery (optional)", "100 — Dominio conceptual (opcional)")] : null;
+    var bar = '<div class="si-bar" role="img" aria-label="' + L2("SkillScore " + s.score + " of 100; goal 80, optional 90 and 100", "SkillScore " + s.score + " de 100; meta 80, opcionales 90 y 100") + '"><span class="si-fill" style="width:' + Math.max(0, Math.min(100, s.score)) + '%"></span>' +
+      [80, 90, 100].map(function (n) { return '<i class="si-mark' + (s.score >= n ? " is-past" : "") + '" style="left:' + n + '%"><span>' + n + "</span></i>"; }).join("") + "</div>";
+    var dk = st === "growing" ? "<p>" + esc(siText(SI.encourage.growing)) + "</p>" : (root.SLDuke && root.SLDuke.say ? "<p>" + esc(root.SLDuke.say(st === "proficient" ? "skill80" : st === "advanced" ? "skill90" : "skill100", { lang: ENV.lang, context: L.id }) || "") + "</p>" : "") + (st === "mastery" ? "<p>" + esc(siText(SI.encourage.mastery)) + "</p>" : "");
+    var acts = [];
+    var cont = g.met && ENV.nextOpen && ENV.nextHref ? '<a class="btn primary si-go" href="' + esc(ENV.nextHref) + '">' + L2("Continue to Next Lesson", "Continuar a la siguiente lección") + " →</a>" : "";
+    if (cont) acts.push(cont);
+    if (st !== "mastery" || !cont) acts.push('<button type="button" class="btn' + (cont ? "" : " primary si-go") + '" data-sk-act="' + (resumable ? "next" : "start") + '">' + (st === "growing" || st === "new" ? (resumable ? L2("Resume Challenge", "Continuar el desafío") : L2("Practice again", "Practicar de nuevo")) : L2("Keep practicing (optional)", "Seguir practicando (opcional)")) + "</button>");
+    acts.push('<button type="button" class="btn" data-lr-go="0">' + L2("Review Lesson Concepts", "Repasar los conceptos de la lección") + "</button>");
+    return '<div class="si si-progress" data-si-state="' + st + '"><p class="si-eyebrow">' + L2("SkillScore Challenge", "Desafío SkillScore") + '</p><h3 class="si-h" id="sk-h" tabindex="-1">' + esc(siText(SI.headings[st])) + '</h3><p class="si-lesson">' + esc(tx(L.title)) + "</p>" +
+      '<div class="si-now"><div class="si-score"><span class="si-scorek">' + L2("Your SkillScore", "Tu SkillScore") + '</span><span class="si-scoren">' + s.score + '</span><span class="sl2-small">' + L2("out of 100 points of understanding", "de 100 puntos de comprensión") + "</span></div><div class=\"si-emb\">" + emb(level) + "</div></div>" + bar +
+      (next ? '<p class="si-next"><b>' + L2("Your next goal: ", "Tu próxima meta: ") + "</b>" + next[1] + "</p>" : '<p class="si-next"><b>' + L2("Every milestone reached.", "Alcanzaste todas las metas.") + "</b></p>") +
+      '<div class="si-remind">' + dukeArt(st === "mastery" ? "mastery" : st === "advanced" ? "advanced" : st === "proficient" ? "badge" : "encourage") + '<div><b>Duke</b>' + dk + "</div></div>" + ms + achievement +
+      '<p class="sk-acts si-acts">' + acts.join(" ") + "</p>" + disc + "</div>";
+  }
   function challengeHtml(L, B, G) {
     var id = L.id, r = rec(id), s = status(B, r, ENV.path), b = badgeOf(id, G), st = UI[id] || (UI[id] = { mode: "summary" });
     var head = '<h2 class="lr-h3" id="sk-h">' + L2("SkillScore Challenge", "Desafío SkillScore") + "</h2>";
@@ -617,7 +686,10 @@
           (st.mode === "fb" && o.correct ? ' <span class="sk-tag">✓ ' + L2("correct answer", "respuesta correcta") + "</span>" : st.mode === "fb" && chosen ? ' <span class="sk-tag">✗ ' + L2("your choice", "tu elección") + "</span>" : "") + "</span></label>" +
           nr(nid + ":opt-" + o.id, L2("choice ", "opción ") + letter) + "</div>";
       }).join("");
-      var body = '<fieldset class="sk-q" data-sk-q="' + esc(q.id) + '" data-nr-seq-scope="sk-' + esc(q.id) + '"><legend><span class="pl-count">' + L2("Question ", "Pregunta ") + n + "</span> " + esc(tx(q.prompt)) +
+      // TA1-05 (Nov 30, Mr. Bennett): the question is the primary visual focus: a small "Question N" label, then the prompt in
+      // its own large element (24–28px on a laptop, scaling down on phones; long prompts a step smaller), answers below it.
+      var ptxt = tx(q.prompt);
+      var body = '<fieldset class="sk-q" data-sk-q="' + esc(q.id) + '" data-nr-seq-scope="sk-' + esc(q.id) + '"><legend class="sk-legend"><span class="pl-count sk-qnum">' + L2("Question ", "Pregunta ") + n + '</span> <span class="sk-prompt' + (ptxt.length > 150 ? " is-long" : "") + '">' + esc(ptxt) + "</span>" +
         (multi ? ' <span class="sl2-small">' + L2("(Select all that apply.)", "(Selecciona todas las que correspondan).") + "</span>" : "") + "</legend>" + nr(nid, L2("the question", "la pregunta")) +
         (root.SLNarration && root.SLNarration.seqHtml ? root.SLNarration.seqHtml(ENV.lang) : "") + '<div class="pl-opts">' + opts + "</div></fieldset>";
       var fb = "";
@@ -683,7 +755,9 @@
     var reached = [["badge", s.badge || (s.hsKept && s.hsKept.badge), "80"], ["advanced", s.advanced, "90"], ["mastery", s.mastery, "100"]].filter(function (x) { return x[1]; });
     var replayRow = reached.length ? '<p class="sk-replay sl2-small">' + L2("Replay a celebration: ", "Repetir una celebración: ") + reached.map(function (x) { return '<button type="button" class="linkbtn" data-sk-replay="' + x[0] + '">' + x[2] + "</button>"; }).join(" · ") + "</p>" : "";
     var again = st.replay ? milestoneHtml([st.replay], b, true) : "";
-    return head + again + badgeHtml(b, s) + (r.seen.length ? scoreLine(s) : "") + ladderHtml(s) + replayRow + intro + rev + (r.seen.length && !rev ? coverageList(B, s) : "") + rec2 + '<p class="sk-acts">' + btn + "</p>";
+    // TA1-23: the redesigned introduction / progress card (same record, same actions, same review below).
+    if (siOn()) return again + keptHtml(s) + expandedHtml(B, s, ENV.lang) + introCard(L, b, s, r, g) + replayRow + rev + (r.seen.length && !rev ? coverageList(B, s) : "") + rec2;
+    return head + again + expandedHtml(B, s, ENV.lang) + badgeHtml(b, s) + (r.seen.length ? scoreLine(s) : "") + ladderHtml(s) + replayRow + intro + rev + (r.seen.length && !rev ? coverageList(B, s) : "") + rec2 + '<p class="sk-acts">' + btn + "</p>";
   }
 
   function nextHtml(L, G, nav, nextL, opens) {
@@ -780,7 +854,7 @@
         try { if (nav.next && NL && root.SL2 && api.firstMeetings && !(api.ctx && (api.ctx().teacher || api.ctx().preview))) { var d = api.firstMeetings(root.SL2.group())[nav.next.lesson + "@" + nav.next.key]; if (d && d > today()) opens = d; } } catch (e) {}
         el = root.document.getElementById("sk-root"); nx = root.document.getElementById("sk-next");
         if (!el || el.getAttribute("data-sk-lesson") !== L.id) return;
-        ENV.nextOpen = !!(NL && !opens);
+        ENV.nextOpen = !!(NL && !opens); ENV.nextHref = nav.next ? "#/concept/" + nav.next.lesson : null;
         // A lesson without a SkillScore bank: finishing its cards completes it (no challenge to show).
         if (B) el.innerHTML = challengeHtml(L, B, G);
         else if (ERR[L.id] || BADGES_ERR) el.innerHTML = loadErrorHtml(L.id);   // recoverable, never a silent pass
@@ -895,15 +969,32 @@
         var seen = {}; list = list.filter(function (p) { if (seen[p.lesson]) return false; seen[p.lesson] = 1; return true; });
         rows = rows.concat(list.map(function (p) { return { u: u, p: p }; }));
       });
-      return Promise.all([badges()].concat(rows.map(function (x) { return api.lesson(x.p.lesson); })).concat(rows.map(function (x) { return bank(x.p.lesson); }))).then(function (v) {
+      var OR = root.SLOrient, orWait = OR && OR.loaded ? OR.loaded() : null;   // TA3 decisions §4: the orientation's Classroom Readiness state
+      return Promise.all([badges()].concat(rows.map(function (x) { return api.lesson(x.p.lesson); })).concat(rows.map(function (x) { return bank(x.p.lesson); })).concat([orWait])).then(function (v) {
+        v = v.slice(0, 1 + 2 * rows.length);
         var G = v[0], Ls = v.slice(1, 1 + rows.length), Bs = v.slice(1 + rows.length);
         var shown = rows.map(function (x, i) { return { u: x.u, p: x.p, L: Ls[i], B: Bs[i] }; }).filter(function (x) { return x.L; });
         if (!shown.length) { el.hidden = true; el.innerHTML = ""; return; }
         // Combined RC8 (Nov 29): badges are counted over lessons that have one (a bankless overview has none).
-        var nBadge = shown.filter(function (x) { return badgeOf(x.L.id, G); }).length;
-        var earned = 0, tr = shown.map(function (x) {
+        var nBadge = shown.filter(function (x) { return badgeOf(x.L.id, G); }).length;   // the orientation has no lesson badge, so it is not counted
+        var earned = 0, RC = [], tr = shown.map(function (x) {
+          // TA3 decisions (Dec 1, 21:28, §4): the orientation has no SkillScore. Its row shows Classroom Readiness (before the
+          // core eight) or the Classroom Ready emblem and completed formative practice (after), never "Challenge coming".
+          var OS = OR && x.L.id === OR.LESSON ? OR.journey(ENV.lang === "es") : null;
+          if (OS) {
+            var prO = api.placementRecord ? api.placementRecord(x.L.id + "@" + x.p.key) : null;
+            if (root.SLRecognition) RC.push({ id: x.L.id, title: tx(x.L.title), href: "#/concept/" + x.L.id, level: "readiness", readiness: OS, score: null, best: 0, date: "", finished: !!(prO && prO.finished), viewed: !!(prO && prO.viewed), standing: OS.standing, badge: "" });
+            return "<tr><th scope=\"row\"><a href=\"#/concept/" + esc(x.L.id) + "\">" + esc(tx(x.L.title)) + "</a></th>" +
+              "<td>" + (OS.ready ? "✓ " : "") + esc(OS.standing) + "</td><td>" + esc(OS.practice) + '<br><span class="sl2-small">' + esc(OS.note) + "</span></td>" +
+              "<td>—</td><td>" + (prO && prO.finished ? "✓ " + L2("Cards finished", "Tarjetas terminadas") : "—") + "</td><td>" + (OS.emblem || "—") + "</td><td></td></tr>";
+          }
           var r = rec(x.L.id), s = x.B ? status(x.B, r, ENV.path) : null, b = badgeOf(x.L.id, G), pr = api.placementRecord ? api.placementRecord(x.L.id + "@" + x.p.key) : null;
           var tk = s || track(null, r, ENV.path); if (tk.badge) earned++;
+          // TA1-18 (prototype): the same facts for the recognition layout (js/recognition.js); nothing new is computed or stored.
+          if (root.SLRecognition) { var lvRC = root.SLRecognition.levelOf(tk), g1 = x.B ? gate(x.B, r, ENV.path) : null;
+            RC.push({ id: x.L.id, title: tx(x.L.title), href: "#/concept/" + x.L.id, level: lvRC, score: x.B && r.seen.length ? s.score : null, best: x.B && r.seen.length ? s.best : 0,
+              date: (function (dt) { return dt ? fmtDate(dt) : ""; })(lvRC === "mastery" ? tk.mastery : lvRC === "advanced" ? tk.advanced : lvRC === "proficient" ? tk.badge : ""), finished: !!(pr && pr.finished), viewed: !!(pr && pr.viewed),
+              standing: standingLabel(standing(g1, !!(pr && pr.finished), !!(pr && pr.viewed)), ENV.lang), badge: b && tk.badge ? tx(b.name) : "" }); }
           var miss = s && r.seen.length ? s.objectives.filter(function (o) { return o.essential && !o.shown; }).length : 0;
           return "<tr><th scope=\"row\"><a href=\"#/concept/" + esc(x.L.id) + "\">" + esc(tx(x.L.title)) + "</a></th>" +
             // D-014: one student-centered description of where the student is (Ready to learn … Proficiency demonstrated).
@@ -923,6 +1014,14 @@
             "<td>" + (miss ? '<a href="#/concept/' + esc(x.L.id) + '">' + L2("Review: " + miss + " idea(s) not shown yet", "Repaso: " + miss + " idea(s) aún sin demostrar") + "</a>" : "") + "</td></tr>";
         }).join("");
         el.hidden = false;
+        if (root.SLRecognition && root.SLRecognition.on()) {   // TA1-18 prototype layout (preview, local copy or teacher view until approved)
+          el.innerHTML = '<h2 class="sl2-h2" id="sk-journey-h">' + L2("My Learning Journey", "Mi recorrido de aprendizaje") + "</h2>" +
+            '<p class="sl2-small">' + L2("Recognition shows how well you understand each lesson's concepts (SkillScore). Speaking performances are assessed by your teacher in class and in Canvas.", "El reconocimiento muestra qué tan bien comprendes los conceptos de cada lección (SkillScore). Tus presentaciones orales las evalúa tu profesor en clase y en Canvas.") + "</p>" +
+            '<p><b>' + L2("Module 1 lesson badges: " + earned + " of " + nBadge, "Insignias de lección del módulo 1: " + earned + " de " + nBadge) + "</b> · " + unitLine(earned, nBadge) + "</p>" +   // kept in both layouts (Phase C; restored in the TA1-18 layout, Nov 30)
+            root.SLRecognition.journeyHtml(RC, ENV.lang, root.SLRecognition.mode()) +
+            '<p class="sl2-small">' + L2("SkillScore is practice, not a grade. It is saved only in this browser.", "SkillScore es práctica, no una calificación. Se guarda solo en este navegador.") + "</p>";
+          return;
+        }
         el.innerHTML = '<h2 class="sl2-h2" id="sk-journey-h">' + L2("My Learning Journey", "Mi recorrido de aprendizaje") + "</h2>" +
           '<p class="sl2-small">' + L2("Different things, kept apart: finishing a lesson's cards, moving on to the next lesson (SkillScore 80, or your teacher's authorization), proficiency (SkillScore 80 on your pathway), badges for understanding its concepts, and speaking performances, which your teacher assesses in class and in Canvas, not here.",
             "Cosas distintas, por separado: terminar las tarjetas de una lección, pasar a la siguiente lección (SkillScore 80 o la autorización de tu profesor), la competencia (SkillScore 80 en tu ruta), las insignias por comprender sus conceptos y las presentaciones orales, que tu profesor evalúa en clase y en Canvas, no aquí.") + "</p>" +
@@ -951,6 +1050,8 @@
       return { required: true, met: !!by, by: by, on: by === "score" ? t.badge : by === "kept" ? hs.badge : ov || null, score: t.score, best: t.best, need: CONFIG.proficient,
         proficient: t.badge || null, authorized: ov || null, hsEarned: p === "col" ? hs.badge || null : null, error: true };
     }
+    // Nov 30 (package smoke): once the badge list is known, a lesson with no listed Challenge has no bank to fetch (no 404s).
+    if (LISTED && !LISTED[id] && !NOW[id]) return { required: false, met: true, by: null };
     if (!Object.prototype.hasOwnProperty.call(NOW, id)) { bank(id); return { required: null, met: true, by: null, unknown: true }; }
     return gate(NOW[id], rec(id), path);
   };

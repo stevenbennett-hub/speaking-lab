@@ -1,0 +1,564 @@
+{
+ "$comment": "Module 1 language support: cognates (Teacher Acceptance Round 1, TA1-04, Nov 30, 2026). Claude draft for Mr. Bennett's review; Spanish machine-reviewed only. Shown with a lesson's vocabulary card (learn.js cognateHtml): words from that lesson first, then the rest of the module; one partial or false cognate caution; one ordinary translation for contrast. Draft: teacher view and preview only; the production filter leaves it out until approved. One file per module (data/learn/language/mN.json), so the system is reusable. TA1 follow-up (Nov 30): the four noise terms added (Mr. Bennett); TA1-11: linear, interactional, encoding, decoding. Dec 1 (TA1-30/TA1-28): the organizing words of the expanded keyword lesson added at word level (seven true cognates, four translations); a phrase is never labelled a cognate as a whole: conversations show which word in it is the cognate (conversations-build cognateWords).",
+ "schema": 1,
+ "module": 1,
+ "status": "draft",
+ "review": {
+  "en": "draft",
+  "es": "draft"
+ },
+ "kinds": {
+  "true": {
+   "en": "True cognate",
+   "es": "Cognado verdadero",
+   "explain": {
+    "en": "Looks alike and means the same.",
+    "es": "Se parece y significa lo mismo."
+   }
+  },
+  "partial": {
+   "en": "Partial cognate",
+   "es": "Cognado parcial",
+   "explain": {
+    "en": "Looks alike, but only some meanings match.",
+    "es": "Se parece, pero solo coinciden algunos significados."
+   }
+  },
+  "false": {
+   "en": "False cognate",
+   "es": "Cognado falso",
+   "explain": {
+    "en": "Looks alike but means something different.",
+    "es": "Se parece, pero significa otra cosa."
+   }
+  },
+  "translation": {
+   "en": "Translation",
+   "es": "Traducción",
+   "explain": {
+    "en": "Not a look-alike: a different word with the same meaning.",
+    "es": "No se parece: es otra palabra con el mismo significado."
+   }
+  }
+ },
+ "intro": {
+  "en": "Many Module 1 words are cognates: they look alike and mean the same in English and Spanish. Use them as a bridge, and watch for look-alikes that mean something else.",
+  "es": "Muchas palabras del Módulo 1 son cognados: se parecen y significan lo mismo en inglés y en español. Úsalos como puente y ten cuidado con las palabras parecidas que significan otra cosa."
+ },
+ "words": [
+  {
+   "en": "communication",
+   "es": "comunicación",
+   "kind": "true",
+   "lessons": [
+    "u1-transactional-communication",
+    "u1-respectful-audience",
+    "u1-communication-barriers",
+    "u1-symbols-and-meaning",
+    "u1-speech-anxiety",
+    "u1-delivery-fundamentals",
+    "u1-ethical-communication",
+    "u1-keyword-rehearsal"
+   ]
+  },
+  {
+   "en": "transactional",
+   "es": "transaccional",
+   "kind": "true",
+   "lessons": [
+    "u1-transactional-communication"
+   ]
+  },
+  {
+   "en": "interactional",
+   "es": "interaccional",
+   "kind": "true",
+   "lessons": [
+    "u1-transactional-communication"
+   ]
+  },
+  {
+   "en": "linear",
+   "es": "lineal",
+   "kind": "true",
+   "lessons": [
+    "u1-transactional-communication"
+   ]
+  },
+  {
+   "en": "decoding",
+   "es": "decodificación",
+   "kind": "true",
+   "lessons": [
+    "u1-transactional-communication"
+   ]
+  },
+  {
+   "en": "encoding",
+   "es": "codificación",
+   "kind": "true",
+   "lessons": [
+    "u1-transactional-communication"
+   ]
+  },
+  {
+   "en": "message",
+   "es": "mensaje",
+   "kind": "true",
+   "lessons": [
+    "u1-transactional-communication",
+    "u1-delivery-fundamentals"
+   ]
+  },
+  {
+   "en": "receiver",
+   "es": "receptor",
+   "kind": "true",
+   "lessons": [
+    "u1-transactional-communication"
+   ]
+  },
+  {
+   "en": "channel",
+   "es": "canal",
+   "kind": "true",
+   "lessons": [
+    "u1-transactional-communication"
+   ]
+  },
+  {
+   "en": "context",
+   "es": "contexto",
+   "kind": "true",
+   "lessons": [
+    "u1-transactional-communication",
+    "u1-symbols-and-meaning"
+   ]
+  },
+  {
+   "en": "symbol",
+   "es": "símbolo",
+   "kind": "true",
+   "lessons": [
+    "u1-symbols-and-meaning"
+   ]
+  },
+  {
+   "en": "convention",
+   "es": "convención",
+   "kind": "true",
+   "lessons": [
+    "u1-symbols-and-meaning"
+   ]
+  },
+  {
+   "en": "denotation",
+   "es": "denotación",
+   "kind": "true",
+   "lessons": [
+    "u1-symbols-and-meaning"
+   ]
+  },
+  {
+   "en": "connotation",
+   "es": "connotación",
+   "kind": "true",
+   "lessons": [
+    "u1-symbols-and-meaning"
+   ]
+  },
+  {
+   "en": "referent",
+   "es": "referente",
+   "kind": "true",
+   "lessons": [
+    "u1-symbols-and-meaning"
+   ]
+  },
+  {
+   "en": "respect",
+   "es": "respeto",
+   "kind": "true",
+   "lessons": [
+    "u1-respectful-audience"
+   ]
+  },
+  {
+   "en": "distraction",
+   "es": "distracción",
+   "kind": "true",
+   "lessons": [
+    "u1-respectful-audience",
+    "u1-communication-barriers"
+   ]
+  },
+  {
+   "en": "clarification",
+   "es": "aclaración",
+   "kind": "true",
+   "lessons": [
+    "u1-communication-barriers"
+   ]
+  },
+  {
+   "en": "semantic",
+   "es": "semántico",
+   "kind": "true",
+   "lessons": [
+    "u1-communication-barriers"
+   ]
+  },
+  {
+   "en": "physical",
+   "es": "físico",
+   "kind": "true",
+   "lessons": [
+    "u1-communication-barriers",
+    "u1-transactional-communication"
+   ]
+  },
+  {
+   "en": "physiological",
+   "es": "fisiológico",
+   "kind": "true",
+   "lessons": [
+    "u1-communication-barriers"
+   ]
+  },
+  {
+   "en": "psychological",
+   "es": "psicológico",
+   "kind": "true",
+   "lessons": [
+    "u1-communication-barriers"
+   ]
+  },
+  {
+   "en": "anxiety",
+   "es": "ansiedad",
+   "kind": "true",
+   "lessons": [
+    "u1-speech-anxiety"
+   ]
+  },
+  {
+   "en": "strategy",
+   "es": "estrategia",
+   "kind": "true",
+   "lessons": [
+    "u1-speech-anxiety"
+   ]
+  },
+  {
+   "en": "posture",
+   "es": "postura",
+   "kind": "true",
+   "lessons": [
+    "u1-delivery-fundamentals"
+   ]
+  },
+  {
+   "en": "pause",
+   "es": "pausa",
+   "kind": "true",
+   "lessons": [
+    "u1-delivery-fundamentals"
+   ]
+  },
+  {
+   "en": "emphasis",
+   "es": "énfasis",
+   "kind": "true",
+   "lessons": [
+    "u1-delivery-fundamentals"
+   ]
+  },
+  {
+   "en": "plagiarism",
+   "es": "plagio",
+   "kind": "true",
+   "lessons": [
+    "u1-ethical-communication"
+   ]
+  },
+  {
+   "en": "attribution",
+   "es": "atribución",
+   "kind": "true",
+   "lessons": [
+    "u1-ethical-communication"
+   ]
+  },
+  {
+   "en": "paraphrase",
+   "es": "paráfrasis",
+   "kind": "true",
+   "lessons": [
+    "u1-ethical-communication"
+   ]
+  },
+  {
+   "en": "extemporaneous",
+   "es": "extemporáneo",
+   "kind": "true",
+   "lessons": [
+    "u1-keyword-rehearsal"
+   ]
+  },
+  {
+   "en": "purpose",
+   "es": "propósito",
+   "kind": "true",
+   "lessons": [
+    "u1-keyword-rehearsal"
+   ]
+  },
+  {
+   "en": "specific",
+   "es": "específico",
+   "kind": "true",
+   "lessons": [
+    "u1-keyword-rehearsal"
+   ]
+  },
+  {
+   "en": "central",
+   "es": "central",
+   "kind": "true",
+   "lessons": [
+    "u1-keyword-rehearsal"
+   ]
+  },
+  {
+   "en": "transition",
+   "es": "transición",
+   "kind": "true",
+   "lessons": [
+    "u1-keyword-rehearsal"
+   ]
+  },
+  {
+   "en": "preparation",
+   "es": "preparación",
+   "kind": "true",
+   "lessons": [
+    "u1-keyword-rehearsal"
+   ]
+  },
+  {
+   "en": "introduction",
+   "es": "introducción",
+   "kind": "true",
+   "lessons": [
+    "u1-keyword-rehearsal"
+   ]
+  },
+  {
+   "en": "conclusion",
+   "es": "conclusión",
+   "kind": "true",
+   "lessons": [
+    "u1-keyword-rehearsal"
+   ]
+  },
+  {
+   "en": "audience",
+   "es": "audiencia",
+   "kind": "partial",
+   "lessons": [
+    "u1-respectful-audience",
+    "u1-delivery-fundamentals"
+   ],
+   "note": {
+    "en": "In Spanish, «audiencia» usually means the audience of a broadcast, or a court hearing. For the people listening to a speech in class, we say «público».",
+    "es": "En español, «audiencia» suele referirse al público de un programa o a una sesión en un tribunal. Para las personas que escuchan un discurso en clase decimos «público»."
+   }
+  },
+  {
+   "en": "argument",
+   "es": "argumento",
+   "kind": "partial",
+   "lessons": [
+    "u1-ethical-communication",
+    "u1-symbols-and-meaning"
+   ],
+   "note": {
+    "en": "«Argumento» means a line of reasoning (or a story's plot). An argument in the sense of a fight is «discusión» or «pelea».",
+    "es": "«Argumento» es un razonamiento (o la trama de una historia). Un argument en el sentido de pelea es una «discusión» o una «pelea»."
+   }
+  },
+  {
+   "en": "discussion",
+   "es": "discusión",
+   "kind": "partial",
+   "lessons": [
+    "u1-respectful-audience",
+    "u1-communication-barriers"
+   ],
+   "note": {
+    "en": "«Discusión» can mean a calm discussion, but it often means a heated argument. A class discussion is also «conversación» or «debate en clase».",
+    "es": "«Discusión» puede ser una conversación tranquila, pero a menudo significa un desacuerdo fuerte. Una discussion de clase también es una «conversación» o un «debate en clase»."
+   }
+  },
+  {
+   "en": "embarrassed",
+   "es": "embarazada",
+   "kind": "false",
+   "lessons": [
+    "u1-speech-anxiety"
+   ],
+   "note": {
+    "en": "«Embarazada» means pregnant. Embarrassed is «avergonzado» or «avergonzada».",
+    "es": "Embarrassed no significa «embarazada» (pregnant). Significa «avergonzado» o «avergonzada»."
+   }
+  },
+  {
+   "en": "actually",
+   "es": "actualmente",
+   "kind": "false",
+   "lessons": [
+    "u1-respectful-audience",
+    "u1-transactional-communication",
+    "u1-symbols-and-meaning",
+    "u1-keyword-rehearsal"
+   ],
+   "note": {
+    "en": "«Actualmente» means currently. Actually is «en realidad».",
+    "es": "Actually no significa «actualmente» (currently). Significa «en realidad»."
+   }
+  },
+  {
+   "en": "assist",
+   "es": "asistir",
+   "kind": "false",
+   "lessons": [
+    "u1-respectful-audience"
+   ],
+   "note": {
+    "en": "«Asistir a clase» means to attend class. To assist someone is «ayudar».",
+    "es": "Assist no significa «asistir a clase» (attend). Significa «ayudar»."
+   }
+  },
+  {
+   "en": "lecture",
+   "es": "lectura",
+   "kind": "false",
+   "lessons": [
+    "u1-keyword-rehearsal"
+   ],
+   "note": {
+    "en": "«Lectura» means a reading. A lecture is «conferencia» or «charla».",
+    "es": "Lecture no significa «lectura» (reading). Significa «conferencia» o «charla»."
+   }
+  },
+  {
+   "en": "realize",
+   "es": "realizar",
+   "kind": "false",
+   "lessons": [
+    "u1-symbols-and-meaning",
+    "u1-communication-barriers"
+   ],
+   "note": {
+    "en": "«Realizar» means to carry out or make. To realize something is «darse cuenta».",
+    "es": "Realize no significa «realizar» (carry out). Significa «darse cuenta»."
+   }
+  },
+  {
+   "en": "sensible",
+   "es": "sensible",
+   "kind": "false",
+   "lessons": [
+    "u1-respectful-audience"
+   ],
+   "note": {
+    "en": "Spanish «sensible» means sensitive. Sensible in English is «sensato» or «razonable».",
+    "es": "Sensible en inglés no significa «sensible» (sensitive). Significa «sensato» o «razonable»."
+   }
+  },
+  {
+   "en": "feedback",
+   "es": "retroalimentación",
+   "kind": "translation",
+   "lessons": [
+    "u1-transactional-communication",
+    "u1-communication-barriers"
+   ]
+  },
+  {
+   "en": "noise",
+   "es": "ruido",
+   "kind": "translation",
+   "lessons": [
+    "u1-transactional-communication",
+    "u1-communication-barriers"
+   ]
+  },
+  {
+   "en": "sender",
+   "es": "emisor",
+   "kind": "translation",
+   "lessons": [
+    "u1-transactional-communication"
+   ]
+  },
+  {
+   "en": "speaker",
+   "es": "orador / quien habla",
+   "kind": "translation",
+   "lessons": [
+    "u1-respectful-audience",
+    "u1-delivery-fundamentals"
+   ]
+  },
+  {
+   "en": "rehearsal",
+   "es": "ensayo",
+   "kind": "translation",
+   "lessons": [
+    "u1-speech-anxiety",
+    "u1-keyword-rehearsal"
+   ]
+  },
+  {
+   "en": "pace",
+   "es": "ritmo",
+   "kind": "translation",
+   "lessons": [
+    "u1-delivery-fundamentals"
+   ]
+  },
+  {
+   "en": "topic",
+   "es": "tema",
+   "kind": "translation",
+   "lessons": [
+    "u1-keyword-rehearsal"
+   ]
+  },
+  {
+   "en": "outline",
+   "es": "esquema",
+   "kind": "translation",
+   "lessons": [
+    "u1-keyword-rehearsal"
+   ]
+  },
+  {
+   "en": "signpost",
+   "es": "indicador verbal",
+   "kind": "translation",
+   "lessons": [
+    "u1-keyword-rehearsal"
+   ]
+  },
+  {
+   "en": "preview",
+   "es": "adelanto",
+   "kind": "translation",
+   "lessons": [
+    "u1-keyword-rehearsal"
+   ]
+  }
+ ]
+}

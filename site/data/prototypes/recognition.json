@@ -1,0 +1,107 @@
+{
+ "$comment": "TA1-18 (Mr. Bennett, Nov 30, 2026): visual achievement recognition, prototype data (Claude draft; Spanish machine-reviewed): for each Module 1 lesson, a real-world connection and a suggested next learning opportunity shown when a student opens an earned emblem. Levels come from the existing SkillScore record; thresholds unchanged. The production filter removes this file until it is approved. Docs: docs/c12/recognition/VISUAL_RECOGNITION.md.",
+ "schema": 1,
+ "status": "draft",
+ "review": {
+  "en": "draft",
+  "es": "draft"
+ },
+ "lessons": {
+  "u1-respectful-audience": {
+   "connect": {
+    "en": "Listening respectfully helps in every team meeting, job interview and family conversation.",
+    "es": "Escuchar con respeto ayuda en cada reunión de equipo, entrevista de trabajo y conversación familiar."
+   },
+   "next": {
+    "en": "Notice how symbols and words carry different meanings in What's in a Name?",
+    "es": "Observa cómo los símbolos y las palabras tienen distintos significados en ¿Qué hay en un nombre?"
+   }
+  },
+  "u1-symbols-and-meaning": {
+   "connect": {
+    "en": "Choosing words carefully avoids misunderstandings with friends, coworkers and people from other backgrounds.",
+    "es": "Elegir bien las palabras evita malentendidos con amigos, compañeros de trabajo y personas de otros orígenes."
+   },
+   "next": {
+    "en": "See how meaning is built in both directions in Transactional Communication.",
+    "es": "Mira cómo se construye el significado en ambas direcciones en Comunicación transaccional."
+   }
+  },
+  "u1-transactional-communication": {
+   "connect": {
+    "en": "Watching for feedback while you talk helps in class discussions, customer service and conversations at home.",
+    "es": "Prestar atención a la retroalimentación mientras hablas ayuda en las discusiones de clase, la atención al cliente y en casa."
+   },
+   "next": {
+    "en": "Practice repairing misunderstandings in Communication Barriers and Feedback.",
+    "es": "Practica cómo resolver malentendidos en Barreras de la comunicación y retroalimentación."
+   }
+  },
+  "u1-communication-barriers": {
+   "connect": {
+    "en": "Giving precise directions and asking clarifying questions matters at work, in sports and in group projects.",
+    "es": "Dar instrucciones precisas y hacer preguntas aclaratorias importa en el trabajo, en los deportes y en los proyectos de grupo."
+   },
+   "next": {
+    "en": "Build your plan for speaking nerves in Speech Anxiety and Confidence.",
+    "es": "Crea tu plan para los nervios en Ansiedad al hablar y confianza."
+   }
+  },
+  "u1-speech-anxiety": {
+   "connect": {
+    "en": "A plan for nerves helps before presentations, auditions, interviews and big games.",
+    "es": "Un plan para los nervios ayuda antes de presentaciones, audiciones, entrevistas y partidos importantes."
+   },
+   "next": {
+    "en": "Try your strategies with voice, eye contact and posture in Vocal and Nonverbal Delivery.",
+    "es": "Prueba tus estrategias con la voz, la mirada y la postura en Presentación vocal y no verbal."
+   }
+  },
+  "u1-delivery-fundamentals": {
+   "connect": {
+    "en": "Clear voice and confident posture help anytime you explain an idea to a group.",
+    "es": "Una voz clara y una postura segura ayudan cada vez que explicas una idea a un grupo."
+   },
+   "next": {
+    "en": "Choose one PVLEGS letter to strengthen in the Bulldog Speaking Way.",
+    "es": "Elige una letra de PVLEGS para fortalecer en la manera Bulldog de hablar."
+   }
+  },
+  "u1-speaking-way": {
+   "connect": {
+    "en": "Knowing what to work on, one skill at a time, is how speakers improve in any field.",
+    "es": "Saber qué mejorar, una habilidad a la vez, es como mejoran los oradores en cualquier campo."
+   },
+   "next": {
+    "en": "Give credit out loud in Ethical Communication.",
+    "es": "Da crédito en voz alta en Comunicación ética."
+   }
+  },
+  "u1-ethical-communication": {
+   "connect": {
+    "en": "Giving credit and using AI honestly builds trust in school, at work and online.",
+    "es": "Dar crédito y usar la IA con honestidad genera confianza en la escuela, el trabajo y en línea."
+   },
+   "next": {
+    "en": "Speak from key words, not a script, in Keyword Rehearsal.",
+    "es": "Habla con palabras clave, no con un guion, en Ensayo con palabras clave."
+   }
+  },
+  "u1-keyword-rehearsal": {
+   "connect": {
+    "en": "Speaking from brief notes is how people give toasts, pitches and reports without reading.",
+    "es": "Hablar con notas breves es como las personas dan brindis, propuestas e informes sin leer."
+   },
+   "next": {
+    "en": "Use your key-word card in your Self-Introduction Speech.",
+    "es": "Usa tu tarjeta de palabras clave en tu discurso de presentación personal."
+   }
+  }
+ },
+ "layoutDecision": {
+  "preferred": "cards",
+  "alternative": "table",
+  "by": "Mr. Bennett, Nov 30, 2026, 23:41 CT",
+  "note": "The visual card layout is the developmental default; the table stays as an accessible alternative one tap away. Conceptual understanding, activity completion and demonstrated speaking proficiency stay distinct."
+ }
+}

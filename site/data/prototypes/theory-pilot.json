@@ -1,0 +1,39 @@
+{
+ "$comment": "TA1-21 (Mr. Bennett, Nov 30, 2026): Theory Library redesign pilot, The Bulldog Speaking Way (PVLEGS). The interactive entry reuses the approved speaking-way.json texts (line, example, challenge, try, practice, your) word for word and adds what the redesign asks for: why it matters, a real-world example and a common misconception per skill, the original-versus-adaptation note and the reusable section order. Claude draft; Spanish machine-reviewed; Spanish skill names as Mr. Bennett listed them. The production filter removes this file until it is approved. Docs: docs/c12/theory/THEORY_ENTRY_TEMPLATE.md.",
+ "schema": 1,
+ "status": "draft",
+ "review": { "en": "draft", "es": "draft" },
+ "template": ["visual", "means", "why", "examples", "misconceptions", "try", "related", "college", "sources"],
+ "entries": {
+  "pvlegs": {
+   "names": { "P": "Serenidad y presencia", "V": "Voz", "L": "Expresividad", "E": "Contacto visual y conexión", "G": "Gestos", "S": "Ritmo" },
+   "why": { "en": "How you deliver a message changes whether people hear it, follow it and trust it. PVLEGS gives you six specific things to practice instead of a vague \"be confident,\" so every rehearsal has a clear focus.", "es": "La forma en que presentas un mensaje cambia si la gente lo escucha, lo sigue y confía en él. PVLEGS te da seis cosas concretas para practicar en lugar de un vago «ten confianza», así cada ensayo tiene un enfoque claro." },
+   "skills": {
+    "P": { "world": { "en": "A server greets a busy table calmly before taking the order.", "es": "Un mesero saluda con calma a una mesa ocupada antes de tomar la orden." }, "myth": { "en": "Myth: poise means you never feel nervous. Poise is choosing calm actions while nerves are there.", "es": "Mito: tener serenidad es no sentir nervios. La serenidad es elegir acciones tranquilas aunque haya nervios." } },
+    "V": { "world": { "en": "A coach explains a play so the whole team can hear it across the gym.", "es": "Un entrenador explica una jugada para que todo el equipo la oiga en el gimnasio." }, "myth": { "en": "Myth: a good voice is a loud or deep voice. A good voice is clear and easy to hear for this room.", "es": "Mito: una buena voz es fuerte o grave. Una buena voz es clara y fácil de oír en este lugar." } },
+    "L": { "world": { "en": "A tour guide sounds genuinely interested, so the group stays interested too.", "es": "Una guía turística suena interesada de verdad, así el grupo también se interesa." }, "myth": { "en": "Myth: life means acting dramatic. It means your voice and face match what your words mean.", "es": "Mito: tener expresividad es exagerar. Significa que tu voz y tu cara coinciden con lo que dicen tus palabras." } },
+    "E": { "world": { "en": "A cashier looks up to confirm an order, and the customer feels heard.", "es": "Un cajero levanta la vista para confirmar el pedido, y el cliente se siente escuchado." }, "myth": { "en": "Myth: you must stare into every eye. Connection can mean looking toward areas of the room, in ways that fit your culture and needs.", "es": "Mito: debes mirar fijamente a cada persona. La conexión puede ser mirar hacia zonas del salón, de maneras que se ajusten a tu cultura y tus necesidades." } },
+    "G": { "world": { "en": "Someone giving directions points the way and shows \"two blocks\" with two fingers.", "es": "Alguien que da indicaciones señala el camino y muestra «dos cuadras» con dos dedos." }, "myth": { "en": "Myth: more gestures are better. One purposeful gesture beats constant movement.", "es": "Mito: más gestos es mejor. Un gesto con intención vale más que el movimiento constante." } },
+    "S": { "world": { "en": "A news anchor slows down and pauses before an important update.", "es": "Una presentadora de noticias habla más despacio y hace una pausa antes de una noticia importante." }, "myth": { "en": "Myth: slower is always better. Good speed changes: slower for key ideas, steady elsewhere, with pauses.", "es": "Mito: más lento siempre es mejor. Un buen ritmo cambia: más lento en las ideas clave, constante en lo demás, con pausas." } }
+   },
+   "original": { "en": "Original framework: Erik Palmer's PVLEGS (Poise, Voice, Life, Eye contact, Gestures, Speed), from Well Spoken: Teaching Speaking to All Students (Stenhouse, 2011) and pvlegs.com, a way to teach and assess speaking performance.", "es": "Marco original: PVLEGS de Erik Palmer (Poise, Voice, Life, Eye contact, Gestures, Speed), de Well Spoken: Teaching Speaking to All Students (Stenhouse, 2011) y pvlegs.com, una forma de enseñar y evaluar la expresión oral." },
+   "adaptation": { "en": "Our local adaptation: the Bulldog Speaking Way keeps the English acronym and Palmer's six skills, and adds Spanish names, Duke's coaching, \"every letter has more than one right way,\" and accommodation-aware guidance. In Speaking Lab, PVLEGS is for practice and feedback; your teacher assesses actual speeches with the course rubrics.", "es": "Nuestra adaptación local: la manera Bulldog de hablar conserva el acrónimo en inglés y las seis habilidades de Palmer, y agrega nombres en español, el entrenamiento de Duke, «cada letra tiene más de una forma correcta» y orientación que respeta las adaptaciones. En Speaking Lab, PVLEGS sirve para practicar y dar retroalimentación; tu profesor evalúa los discursos reales con las rúbricas del curso." },
+   "related": [
+    { "href": "#/concept/u1-speaking-way", "en": "The Bulldog Speaking Way (Module 1)", "es": "La manera Bulldog de hablar (Módulo 1)" },
+    { "href": "#/concept/u1-delivery-fundamentals", "en": "Vocal and Nonverbal Delivery", "es": "Expresión vocal y no verbal" },
+    { "href": "#/speaking-way/check", "en": "Duke's Pre-Speech Check", "es": "Revisión de Duke antes de hablar" },
+    { "href": "#/apply/impromptu", "en": "Impromptu Speaking", "es": "Discurso improvisado" },
+    { "href": "#/anxiety-toolkit", "en": "Speech Anxiety Toolkit", "es": "Kit para la ansiedad al hablar" }
+   ],
+   "uses": [
+    { "en": "Self-Introduction Speech: pick one letter for your rehearsal.", "es": "Discurso de presentación personal: elige una letra para tu ensayo." },
+    { "en": "Impromptu Speaking: Poise and Speed for the first 10 seconds.", "es": "Discurso improvisado: serenidad y ritmo en los primeros 10 segundos." },
+    { "en": "Narrative Speech: Life and Speed at the turning point.", "es": "Discurso narrativo: expresividad y ritmo en el momento clave." },
+    { "en": "Informative Speech: Voice and Gestures for steps and numbers.", "es": "Discurso informativo: voz y gestos para pasos y cifras." },
+    { "en": "Persuasive Speech: Eye contact and Life for your call to action.", "es": "Discurso persuasivo: contacto visual y expresividad para tu llamado a la acción." },
+    { "en": "Peer feedback: one strength letter and one letter to try.", "es": "Retroalimentación entre compañeros: una letra fuerte y una letra para intentar." },
+    { "en": "After the Podium and My Speaking Portfolio: name the letter you'll grow next.", "es": "After the Podium y Mi portafolio: nombra la letra que vas a desarrollar." }
+   ]
+  }
+ }
+}
