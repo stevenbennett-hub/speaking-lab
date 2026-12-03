@@ -402,20 +402,6 @@
      "Explora temas de discurso aprobados que de verdad te interesen. La investigación puede enseñarte ideas que recordarás toda la vida.",
      "**Inténtalo:** ¿Sobre qué tema aprobado te gustaría aprender más?"
     ]
-   },
-   "image": {
-    "src": {
-     "en": "media/learn/u1-classroom-orientation/values.en.svg",
-     "es": "media/learn/u1-classroom-orientation/values.es.svg"
-    },
-    "present": true,
-    "kind": "diagram",
-    "alt": {
-     "en": "Four everyday commitments. Be Kind: Consider others; Be Respectful: Honor every voice; Be Present: Focus on learning; Do Your Best: Practice and grow",
-     "es": "Cuatro compromisos diarios. Sé amable: Ten en cuenta a los demás; Sé respetuoso: Valora cada voz; Mantente presente: Concéntrate en aprender; Da lo mejor de ti: Practica y mejora"
-    },
-    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
-    "license": "original"
    }
   },
   {
@@ -782,8 +768,8 @@
    "id": "c15",
    "type": "concept",
    "heading": {
-    "en": "Communicating Professionally: Emailing Your Teacher",
-    "es": "Comunicación profesional: Cómo escribirle un correo a tu profesor"
+    "en": "Emailing Your Teacher",
+    "es": "Escribirle un correo a tu profesor"
    },
    "sourceIds": [
     "s1",
@@ -791,16 +777,12 @@
    ],
    "body": {
     "en": [
-     "**The subject tells what the email is about. The message explains what you need.**",
-     "Use your school email account. For routine assignment questions, check Speaking Lab and Canvas first. Keep the subject short and specific.",
-     "Start with a greeting, identify yourself and your class period, explain your situation in short paragraphs, ask a clear question and close respectfully. Review before sending. Email is not for emergencies.",
-     "**Try it:** Open the email mini-lesson and practice writing a message without sending it."
+     "**Need to email your teacher?**",
+     "See “Communicating Professionally” in Professional Communication and Life Skills. It shows how to write a clear, respectful message, and you can practice without sending anything. Email is not for emergencies."
     ],
     "es": [
-     "**El asunto indica de qué trata el correo. El mensaje explica lo que necesitas.**",
-     "Usa tu cuenta de correo escolar. Para preguntas habituales sobre tareas, revisa primero Speaking Lab y Canvas. Escribe un asunto breve y específico.",
-     "Comienza con un saludo, indica tu nombre y periodo, explica tu situación en párrafos breves, haz una pregunta concreta y despídete con respeto. Revisa antes de enviar. El correo no es para emergencias.",
-     "**Inténtalo:** Abre la minilección de correo y practica redactar un mensaje sin enviarlo."
+     "**¿Necesitas escribirle un correo a tu profesor?**",
+     "Consulta «Comunicación profesional» en Comunicación profesional y habilidades para la vida. Muestra cómo escribir un mensaje claro y respetuoso, y puedes practicar sin enviar nada. El correo no es para emergencias."
     ]
    },
    "orient": "email-link"
@@ -846,7 +828,8 @@
     "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
     "license": "original"
    },
-   "orient": "interview-link"
+   "orient": "interview-link",
+   "sequence": false
   },
   {
    "id": "c13",
@@ -928,20 +911,6 @@
      "Permanece con el grupo según las indicaciones y prepárate para los controles de asistencia. Pregunta en privado sobre tu plan individual de asistencia. No improvises rutas ni acciones.",
      "**Inténtalo:** Con tu profesor, localiza los procedimientos publicados y escucha la explicación de seguridad en persona."
     ]
-   },
-   "image": {
-    "src": {
-     "en": "media/learn/u1-classroom-orientation/safety.en.svg",
-     "es": "media/learn/u1-classroom-orientation/safety.es.svg"
-    },
-    "present": true,
-    "kind": "diagram",
-    "alt": {
-     "en": "Learn the posted procedures with your teacher. Fire: Follow evacuation directions; Tornado: Follow shelter directions; Earthquake: Follow protective instructions; Hold / Lockdown: Follow the official announcement",
-     "es": "Aprende los procedimientos publicados con tu profesor. Incendio: Sigue las instrucciones de evacuación; Tornado: Sigue las instrucciones de refugio; Terremoto: Sigue las instrucciones de protección; Hold / Lockdown: Sigue el aviso oficial"
-    },
-    "credit": "Original diagram for The Speaking Lab, drawn with code (ChatGPT, TA1-33 package), draft for review",
-    "license": "original"
    },
    "list": {
     "en": [

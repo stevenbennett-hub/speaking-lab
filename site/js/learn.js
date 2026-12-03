@@ -49,7 +49,9 @@
   function words(s) { return (norm(s).match(/\S+/g) || []).length; }
   /** Every text inside a {en, es} pair or an {en: [...], es: [...]} list. */
   function textsOf(v) { return Array.isArray(v) ? v.map(String) : str(v) ? [v] : []; }
-  function cardsFor(lesson, path) { return (lesson.cards || []).filter(function (c) { var p = c.path || "all"; return p === "all" || p === path; }); }
+  // TA6.2 (Mr. Bennett, Dec 2, 15:29): a card with sequence: false stays in the file (its id, records and links stay valid)
+  // but is no longer part of the lesson's sequence (orientation c17 moved to the interview lesson).
+  function cardsFor(lesson, path) { return (lesson.cards || []).filter(function (c) { var p = c.path || "all"; return c.sequence !== false && (p === "all" || p === path); }); }
 
   /* ---------- validation ---------- */
   /** A collector: errors block publishing; warnings are for review. Each entry is "where: what". */
@@ -1395,6 +1397,7 @@
      (generación de imágenes de ChatGPT)». Code-drawn SVGs, AI-assisted vector work and human or textbook sources keep their own
      accurate labels; an original SVG diagram is never called an AI-generated image. Development history stays teacher-only. */
   var CREDIT_ES = [
+    [/Original AI-generated instructional illustration created for The Speaking Lab using OpenAI's ChatGPT image generation/g, "Ilustración didáctica original generada por IA para The Speaking Lab con la generación de imágenes de ChatGPT de OpenAI"],   // TA6 (Dec 2, 16:51): Mr. Bennett's credit wording (D-24-1); Spanish for fluent review
     [/AI-generated illustration \(ChatGPT image generation\)/g, "Ilustración generada por IA (generación de imágenes de ChatGPT)"],
     [/Original AI-assisted vector illustration by ChatGPT/g, "Ilustración vectorial original creada con ayuda de IA (ChatGPT)"],
     [/Original bilingual SVG diagram composed with ChatGPT \(AI-assisted\)/g, "Diagrama SVG bilingüe original compuesto con ChatGPT (con ayuda de IA)"],
@@ -1535,14 +1538,60 @@
     // TA1-12: Master Tester Mode (preview builds only, js/tester.js) lifts the locks without recording anything as complete.
     var testerFree = function () { try { return !!(root.SLTester && root.SLTester.free()); } catch (e) { return false; } };
     api.testerFree = testerFree;
-    function lockOf(id, path) {
+    /* TA6.1 (Mr. Bennett, Dec 2, 2026, D1): the SkillScore 80 lock between lessons is RETIRED as an access gate. Access is
+       cumulative by module (an open module's approved lessons are all open; earlier modules never relock). lockOf now
+       always returns null, so every former lock path (lock panel, skips, course-map tag) is inert. SkillScore 80 still
+       defines lesson completion, badges and My Learning Journey. The old rule lives on as a non-blocking recommendation:
+       nudgeOf (the previous lesson in module order whose Challenge is not yet at 80), shown as "Recommended next". */
+    function lockOf() { return null; }
+    function nudgeOf(id, path) {
       var S = root.SLSkill; if (!S || !S.gate || !S.core || !api.manifest || ctx().teacher || testerFree() || !/^u\d-/.test(id || "")) return null;
       var own = S.gate(id, path); if (own.required && own.met) return null;
       var nav = S.core.nextLesson(api.manifest, id); if (!nav.prev) return null;
       var g = S.gate(nav.prev.lesson, path); if (!g.required || g.met) return null;
       return { prev: nav.prev.lesson, key: nav.prev.key, best: g.best || 0, need: g.need || 80, error: !!g.error };   // error: the Challenge failed to load
     }
-    api.lockOf = lockOf;
+    api.lockOf = lockOf; api.nudgeOf = nudgeOf;
+    /* TA6.2 (Mr. Bennett, Dec 2, 14:56 D4, authorized 16:51): the Classroom Orientation comes first. Until it is complete (the
+       eight core situations, or a teacher's accommodation date), a core module lesson or Module Review shows a short panel
+       that links to the orientation. Never the orientation itself, Extended Learning, Resources or the teacher view; in the
+       development preview only with Master Tester "Normal student restrictions". */
+    function studentRules() { var c = ctx(); if (c.teacher) return false; if (!c.preview) return true; try { return !!(root.SLTester && root.SLTester.restricted && root.SLTester.restricted()); } catch (e) { return false; } }
+    function orientOf(id) {
+      var O = root.SLOrient; if (!O || !O.required || !O.required() || !studentRules() || !/^u\d-/.test(id || "") || id === O.LESSON) return null;
+      return O.complete() ? null : { orient: true, prev: O.LESSON };
+    }
+    function orientLoaded() { return root.SLOrient && root.SLOrient.loaded ? root.SLOrient.loaded() : Promise.resolve(); }
+    function orientHtml(L) {
+      var es = lng() === "es", O = root.SLOrient;
+      return '<section class="lr-lock or-first" aria-labelledby="lr-lock-h" data-lr-orient="' + view.esc(L && L.id || "") + '"><p class="lr-lockicon" aria-hidden="true">🧭</p>' +
+        '<h2 class="lr-h2" id="lr-lock-h" tabindex="-1">' + (es ? "Primero, la Orientación de la clase" : "Classroom Orientation comes first") + "</h2>" +
+        "<p>" + (es ? "Antes de las lecciones, completa la Orientación de la clase: cómo funciona nuestra clase y las ocho situaciones principales de Preparación para la clase. No es una calificación; puedes intentarlo cuantas veces quieras."
+          : "Before the lessons, complete the Classroom Orientation: how our class works and the eight core Classroom Readiness situations. It is not a grade, and you can try as often as you like.") + "</p>" +
+        '<p><a class="btn primary" href="#/concept/' + view.esc(O ? O.LESSON : "u1-classroom-orientation") + '">' + (es ? "Ir a la Orientación de la clase" : "Go to the Classroom Orientation") + " →</a></p>" +
+        (O && O.excuseHtml ? O.excuseHtml(es) : "") + "</section>";
+    }
+    api.orientOf = orientOf; api.orientHtml = orientHtml; api.orientLoaded = orientLoaded;
+    /** TA6.1: the module of a core lesson id (u3-… → 3), or null for Extended Learning and other files. */
+    function moduleOf(id) { var m = /^u(\d)-/.exec(String(id || "")); return m ? +m[1] : null; }
+    /** TA6.1 route guard (closes the gap found in TA5-W02): a core lesson of a module that is not open yet shows its
+        calendar-derived opening date instead of the lesson. Teacher view, the development preview (unless Master Tester
+        "Normal student restrictions" is on) and teacher-opened modules behave as before, through SL2.unitOpen. */
+    function moduleClosed(id) {
+      var n = moduleOf(id); if (!n || !X || !X.unitOpen || X.unitOpen(n)) return null;
+      var u = X.unitById ? X.unitById(n) : null, info = u && X.unitInfo ? X.unitInfo(u) : null;
+      return { unit: n, at: info && info.at ? info.at : null };
+    }
+    api.moduleOf = moduleOf; api.moduleClosed = moduleClosed;
+    /** TA6.2 dashboard: the saved place (screen id) of a class meeting on this device, or null. Reads only. */
+    api.dayPlace = function (day) { try { var P = loadP(), d = P && P.days && P.days[day]; return d && d.stage || null; } catch (e) { return null; } };
+    function closedHtml(mc) {
+      var es = lng() === "es", d = mc.at && X && X.fmtAt ? X.fmtAt(mc.at) : null;
+      return '<div class="sl2-card lr-msg lr-closed" data-lr-closed="' + mc.unit + '"><h1 class="sl2-h1" tabindex="-1">' + (es ? "Módulo " : "Module ") + mc.unit + (d ? (es ? " · Se abre el " + view.esc(d) : " · Opens " + view.esc(d)) : (es ? " · Todavía no está abierto" : " · Not open yet")) + "</h1><p>" +
+        (es ? "Esta lección se abrirá con su módulo. Los módulos que ya están abiertos siguen disponibles para aprender y repasar." : "This lesson opens with its module. Modules that are already open stay available for learning and review.") +
+        '</p><p><a class="btn primary" href="#/today">' + (es ? "Ir al aprendizaje de hoy" : "Go to Today's Learning") + "</a></p></div>";
+    }
+    api.closedHtml = closedHtml;
     var SKREADY = false, SKWAIT = false;
     function lockHtml(L, lk, path, goIndex) {
       var es = lng() === "es", T2 = function (v) { return view.esc(isObj(v) ? (es ? v.es || v.en : v.en) : v || ""); };
@@ -1829,6 +1878,8 @@
           var tryReady = function () { if (root.SLSkill && root.SLSkill.ready) root.SLSkill.ready.then(done); else root.setTimeout(tryReady, 100); }; tryReady(); root.setTimeout(done, 8000); }
         return;
       }
+      var ok0 = CUR.src === "site" && r.kind === "initial" ? orientOf(CUR.L.id) : null;   // TA6.2 (D4)
+      if (ok0) { el.innerHTML = toolbar(r, o) + orientHtml(CUR.L); var hh = el.querySelector("#lr-lock-h"); if (hh) hh.focus(); return; }
       var lk = CUR.src === "site" && r.kind === "initial" ? lockOf(CUR.L.id, o.path) : null;
       if (lk) { if (!LCACHE[lk.prev]) api.lesson(lk.prev).then(function () { if (CUR && CUR.L && CUR.L.id === r.id) draw(); }); el.innerHTML = toolbar(r, o) + lockHtml(CUR.L, lk, o.path, -1); return; }
       // Finding 011: opened on its own (a link, a bookmark, Continue to Next Lesson), a lesson first asks its Check the Goal.
@@ -1899,9 +1950,10 @@
       if (!allowed()) {
         if (a.page === "index") return;
         // api.lesson only returns lessons students may see (approved); anything else is "Coming soon".
-        api.ready.then(function () { return api.lesson(a.id); }).then(function (L) {
+        Promise.all([api.ready, orientLoaded()]).then(function () { return api.lesson(a.id); }).then(function (L) {
           var el = $("lr-root"); if (!el) return;
           if (!L) { el.innerHTML = '<div class="sl2-card lr-msg"><h1 class="sl2-h1">' + Lx("Coming soon", "Próximamente") + "</h1><p>" + (a.kind === "extended" ? Lx("This Extended Learning lesson is being prepared.", "Esta lección de Aprendizaje ampliado se está preparando.") + ' <a href="#/extended">' + Lx("Extended Learning", "Aprendizaje ampliado") + "</a>" : Lx("Concept lessons are being prepared. You'll find them in Today's Lesson when they are ready.", "Las lecciones de concepto se están preparando. Las encontrarás en la Lección de hoy cuando estén listas.")) + "</p></div>"; return; }
+          var mc = moduleClosed(L.id); if (mc) { el.innerHTML = closedHtml(mc); var h0 = el.querySelector("h1"); if (h0) h0.focus(); return; }   // TA6.1 route guard
           // RC10 (Nov 30): a student opening an approved lesson on its own route is "embedded" (no teacher toolbar) but NOT
           // inside the class meeting, so its Check the Goal still comes first (Finding 011): standalone marks that.
           CUR = { r: a, L: L, src: "site", v: validateLesson(L, vctx()), embedded: true, standalone: true }; draw();
@@ -1910,7 +1962,11 @@
       }
       if (a.page === "index") { api.ready.then(function () { var el = $("lr-root"); if (el) el.innerHTML = indexHtml(); }); return; }
       // Wait for the manifest: the placement (and so the saved record) depends on it.
-      api.ready.then(function () { return load(a.id); }).then(function (got) {
+      Promise.all([api.ready, orientLoaded()]).then(function () { return load(a.id); }).then(function (got) {
+        // TA6.1: the module guard also applies in the development preview when Master Tester "Normal student restrictions"
+        // is on (SL2.unitOpen follows the real dates then). Never in teacher view; otherwise the preview opens all modules.
+        var mc0 = !ctx().teacher && got && got.L ? moduleClosed(got.L.id) : null;
+        if (mc0) { var el = $("lr-root"); if (el) { el.innerHTML = closedHtml(mc0); var h1 = el.querySelector("h1"); if (h1) h1.focus(); } return; }
         var c = vctx(); c.file = a.id;
         CUR = { r: a, L: got && got.L, src: got && got.src, v: got ? validateLesson(got.L, c) : null };
         draw();
@@ -2145,7 +2201,7 @@
       applyKick: ["Apply · ungraded practice", "Aplica · práctica sin calificación"], draft: ["Preview: draft lessons and checks are shown here. Students see only approved content.", "Vista previa: aquí se muestran lecciones y preguntas en borrador. Los estudiantes solo ven contenido aprobado."],
       resumed: ["Welcome back: you're where you left off.", "Bienvenido de nuevo: estás donde te quedaste."], fromStart: ["Start from the beginning", "Empezar desde el principio"],
       hint: ["One step at a time", "Un paso a la vez"], closeMap: ["Close the course map", "Cerrar el mapa del curso"],
-      unlock80: ["Unlocks at SkillScore 80", "Se desbloquea con SkillScore 80"], wrapLink: ["Class wrap-up", "Cierre de la clase"], applyLink: ["Apply", "Aplica"],
+      unlock80: ["Unlocks at SkillScore 80", "Se desbloquea con SkillScore 80"], completed: ["Completed", "Completada"], openLearn: ["Open for Learning and Review", "Disponible para aprender y repasar"], wrapLink: ["Class wrap-up", "Cierre de la clase"], applyLink: ["Apply", "Aplica"],
       complete: ["Complete", "Completa"],
       ready: ["You're ready to learn!", "¡Todo listo para aprender!"], readyT: ["You understand today's learning goal. Continue to the lesson.", "Comprendes el objetivo de aprendizaje de hoy. Continúa con la lección."],
       readyBefore: ["You already showed you understand this goal ({d}). Continue whenever you're ready.", "Ya demostraste que comprendes esta meta ({d}). Continúa cuando quieras."],
@@ -2225,11 +2281,13 @@
       if (s.screen === "concept" && s.place && s.place.kind !== "initial") return null;
       if (cmTeacherLed()) return null;   // D-010-1: the teacher leads today's class; the lesson's own proficiency stays pending
       if (testerFree()) return null;     // TA1-12: Master Tester Mode (preview only); nothing is recorded as complete
-      return lockOf(s.lessonData.id, GL.F.path);
+      return orientOf(s.lessonData.id) || lockOf(s.lessonData.id, GL.F.path);   // TA6.2 (D4): orientation first
     }
     function cmTeacherLed() { return !!(GL && GL.day && classModeOn(GL.day)); }
     /** D-010-1: what would lock this lesson without the teacher-led class (shown as "pending", never hidden). */
-    function cmPendingLock(s) { return s && s.lessonData && s.lessonNo && !s.optional && !s.fallbackOf && cmTeacherLed() ? lockOf(s.lessonData.id, GL.F.path) : null; }
+    // TA6.1 (D1): the teacher-led banner's "Proficiency pending" note now reads the non-blocking recommendation (nudgeOf),
+    // because lockOf no longer locks anything.
+    function cmPendingLock(s) { return s && s.lessonData && s.lessonNo && !s.optional && !s.fallbackOf && cmTeacherLed() ? nudgeOf(s.lessonData.id, GL.F.path) : null; }
     function cmFirstOf(n) { var j = -1; GL.screens.forEach(function (x, k) { if (j < 0 && x.lessonNo === GL.screens[n].lessonNo && cmLock(x)) j = k; }); return j < 0 ? n : j; }
     function cmTarget(n, d) {
       var SC = GL.screens; n = Math.max(0, Math.min(n, SC.length - 1));
@@ -2258,14 +2316,17 @@
           if (here[pid]) { var j = -1; GL.screens.forEach(function (s, n) { if (j < 0 && (s.key === p.key && s.screen === "goals" || s.placement === pid)) j = n; });
             var on = GL.screens[GL.i] && (GL.screens[GL.i].key === p.key || GL.screens[GL.i].placement === pid);
             if (j >= 0 && cmLock(GL.screens[j])) return '<li><span class="cm-maplink is-locked" data-cm-locked="' + view.esc(p.lesson) + '"><span aria-hidden="true">🔒</span> ' + view.esc(name || p.lesson) + ' <span class="cm-tag">' + cmx("unlock80") + "</span></span></li>";
-            return '<li><button type="button" class="cm-maplink is-today' + (on ? " is-current" : "") + '" data-cm-go="' + j + '"' + (on ? ' aria-current="step"' : "") + ">" + view.esc(name || p.lesson) + ' <span class="cm-tag">' + cmx("today") + "</span></button></li>"; }
+            return '<li><button type="button" class="cm-maplink is-today' + (on ? " is-current" : "") + '" data-cm-go="' + j + '"' + (on ? ' aria-current="step"' : "") + ">" + view.esc(name || p.lesson) + ' <span class="cm-tag">' + cmx("today") + "</span>" + (function () { try { var g0 = root.SLSkill && root.SLSkill.gate ? root.SLSkill.gate(p.lesson, GL.F.path) : null; return g0 && g0.required && g0.met ? ' <span class="cm-tag">' + cmx("completed") + "</span>" : ""; } catch (e0) { return ""; } })() + "</button></li>"; }   // TA6.1: today's lesson also shows Completed
           if (!name) return '<li><span class="cm-maplink is-locked">' + cmx("soon") + "</span></li>";
-          if (d && d <= t) return '<li><a class="cm-maplink" href="#/unit/' + u.id + "/day/" + view.esc(d) + '">' + view.esc(name) + ' <span class="cm-tag">' + cmx("done") + "</span></a></li>";
-          return '<li><span class="cm-maplink is-locked"><span aria-hidden="true">🔒</span> ' + view.esc(name) + ' <span class="cm-tag">' + (d ? cmx("opens", { d: fmt(d) }) : cmx("locked")) + "</span></span></li>";
+          // TA6.1 (D3): every approved lesson of an open module is open for learning and review (no per-lesson date lock;
+          // dated class pages keep their schedule). "Completed" = SkillScore 80 or a teacher's authorization (the gate).
+          var SG = root.SLSkill, gg = null; try { gg = SG && SG.gate ? SG.gate(p.lesson, GL.F.path) : null; } catch (eg) { gg = null; }
+          return '<li><a class="cm-maplink" href="#/concept/' + view.esc(p.lesson) + '">' + view.esc(name) + (gg && gg.required && gg.met ? ' <span class="cm-tag">' + cmx("completed") + "</span>" : "") + "</a></li>";
         }).join("") + "</ul>";
-        var state = isCur ? cmx("current") : info.open ? "" : (info.at ? cmx("opens", { d: fmt(String(info.at).slice(0, 10)) }) : cmx("locked"));
+        // TA6.1 labels (D8, Spanish for fluent review): Current Module / Open for Learning and Review / Opens [date].
+        var state = isCur ? cmx("current") : info.open ? cmx("openLearn") : (info.at ? cmx("opens", { d: X.fmtAt ? X.fmtAt(info.at) : fmt(String(info.at).slice(0, 10)) }) : cmx("locked"));   // TA6.1 acceptance: one complete date format everywhere (weekday, date, release time)
         var body = isCur ? list : info.open ? '<p class="cm-mapnote"><a href="#/unit/' + u.id + '">' + cmx("openUnit") + "</a></p>" : "";
-        return '<li class="cm-unit' + (isCur ? " is-current" : "") + (info.open ? "" : " is-locked") + '"><details' + (isCur ? " open" : "") + "><summary>" + (info.open ? "" : '<span aria-hidden="true">🔒 </span>') +
+        return '<li class="cm-unit' + (isCur ? " is-current" : "") + (info.open ? "" : " is-locked") + '" data-module="' + u.id + '"><details' + (isCur ? " open" : "") + "><summary>" + (info.open ? "" : '<span aria-hidden="true">🔒 </span>') +
           view.esc(Lx("Module ", "Módulo ") + u.id + " · " + title) + (state ? '<span class="cm-mapstate">' + view.esc(state) + "</span>" : "") + "</summary>" + body + "</details></li>";
       }).join("");
       var unitN = cur, n = (api.manifest.placements || []).filter(function (p) { return p.kind === "initial" && p.lesson.indexOf("u" + unitN + "-") === 0; }).map(function (p) { return p.lesson; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).length;
@@ -2542,7 +2603,7 @@
         (drafts ? '<p class="cm-draftnote">' + cmx("draft") + "</p>" : "") + resume + cmClassBanner() + cmHead(s, i) +
         '<section class="cm-card cm-s-' + view.esc(s.screen) + '" id="cm-card" aria-labelledby="cm-h" data-gl-stage="' + view.esc(s.id) + '">' +
         // C10.4: "Listen to this entire step" (hidden until the screen has two or more playable recordings; js/narration.js).
-        (s.screen !== "concept" && !lk && root.SLNarration && root.SLNarration.seqHtml ? root.SLNarration.seqHtml(lng()) : "") + (lk ? cmLockBody(s, lk) : cmBody(s)) + "</section>" +
+        (s.screen !== "concept" && !lk && root.SLNarration && root.SLNarration.seqHtml ? root.SLNarration.seqHtml(lng()) : "") + (lk ? cmLockBody(s, lk) : cmNudge(s) + cmBody(s)) + "</section>" +
         nav + '<p class="sr" role="status" aria-live="polite" id="gl-live"></p></div></div>';
       if (s.screen === "concept" && !lk) glConcept(s);
       if (s.screen === "journal") tTick();
@@ -2567,8 +2628,20 @@
         '<span class="cm-hint" id="cm-hint">' + (gate ? view.esc(cmx("goalNeed")) : cmx("hint")) + "</span>" +
         (last ? '<button type="button" class="btn cm-again" data-cm-go="0">↺ ' + cmx("again") + "</button>" : '<button type="button" class="btn primary cm-next" data-cm-step="1"' + (gate ? ' disabled aria-describedby="cm-hint"' : "") + ">" + view.esc(nextLabel) + " →</button>") + "</div>";
     }
+    /** TA6.1 (D1): "Recommended next" on a lesson's goals screen when the previous lesson in module order has not reached
+        SkillScore 80 yet. Never blocks; the lesson stays open. Links to that Challenge. */
+    function cmNudge(s) {
+      if (!s || s.screen !== "goals" || !s.lessonData || s.optional || s.fallbackOf) return "";
+      var nd = nudgeOf(s.lessonData.id, GL.F.path); if (!nd) return "";
+      var P = LCACHE[nd.prev], es = lng() === "es", t = P ? view.esc(es ? (P.title.es || P.title.en) : P.title.en) : view.esc(nd.prev);
+      return '<p class="cm-nudge" role="note" data-cm-nudge="' + view.esc(nd.prev) + '"><b>' + (es ? "Siguiente paso recomendado:" : "Recommended next step:") + "</b> " +   // TA6.1 acceptance (Dec 2, 16:51): his Spanish label, fluent review pending
+        (es ? "termina el Desafío SkillScore de «" + t + "» (tu mejor resultado: " + nd.best + "). Esta lección está abierta de todas formas. "
+            : "finish the SkillScore Challenge in “" + t + "” (your best so far: " + nd.best + "). This lesson is open either way. ") +
+        '<a href="#/concept/' + view.esc(nd.prev) + '/challenge">' + (es ? "Ir al Desafío" : "Go to the Challenge") + "</a></p>";
+    }
     function cmLockBody(s, lk) {
       var j = -1; GL.screens.forEach(function (x, n) { if (j < 0 && x.screen === "concept" && x.lessonData && x.lessonData.id === lk.prev && !cmLock(x)) j = n; });
+      if (lk.orient) return orientHtml(s.lessonData) + cmClassJoin();   // TA6.2 (D4)
       return api.lockHtml(s.lessonData, lk, GL.F.path, j) + cmClassJoin();
     }
     /** Finding 010: after an answer reaches 80 (or a teacher authorizes advancement), refresh the nav and the map in place. */

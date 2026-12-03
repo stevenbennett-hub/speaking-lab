@@ -168,7 +168,7 @@
     });
   }
   function register() { var X = root.SL2; if (X && X.addRoute) X.addRoute("speaking-portfolio", { view: function () { return view(); }, after: function () {} }); }
-  if (root.fetch) root.fetch("data/prototypes/practice-reflections.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  if (root.fetch) (root.SLProtoFetch ? root.SLProtoFetch("practice-reflections.json") : root.fetch("data/prototypes/practice-reflections.json", { cache: "no-cache" })).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (d) { D = d && d.schema === 1 && d.items ? d : null; ERR = !D; if (doc) { refill(doc); var m = doc.querySelector(".pr-portfolio"); if (m) redrawPortfolio(); } });
   register(); if (doc) doc.addEventListener("speakup:ready", register);
   root.SLPractice = { slotHtml: slotHtml, view: view, core: { clean: clean, hasText: hasText, KEY: KEY, MAX: MAX }, data: function () { return D; }, on: on };

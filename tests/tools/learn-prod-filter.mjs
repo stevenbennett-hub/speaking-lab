@@ -124,6 +124,9 @@ export function filterArtifact(out) {
   for (const f of ["practice-reflections.json", "explore-cards.json", "word-coach.json", "anxiety-toolkit.json", "recognition.json", "vocal-delivery.json", "pvlegs-symbols.json", "sw-takeaway.json", "skillscore-intro.json", "review-flashcards.json", "speech-builder.json", "theory-pilot.json", "tiwy-achievements.json", "orientation.json"]) { const fp = join(out, "data", "prototypes", f);
     if (existsSync(fp)) { let ok = false; try { const X = JSON.parse(readFileSync(fp, "utf8")); ok = X.status === "approved" && X.review && X.review.en === "approved" && X.review.es === "approved"; } catch (e) {}
       if (!ok) { rmSync(fp); report.files.push("data/prototypes/" + f); } } }
+  // TA6.2 (Dec 2, 2026): the prototype list names only the files this artifact still carries (js/boot.js SLProtoFetch).
+  { const ip = join(out, "data", "prototypes", "index.json");
+    if (existsSync(ip)) { const I = JSON.parse(readFileSync(ip, "utf8")); I.files = (I.files || []).filter(f => existsSync(join(out, "data", "prototypes", f))); writeFileSync(ip, JSON.stringify(I, null, 1) + "\n"); } }
   // 7. C12 (Nov 27, 2026): SkillScore question banks ship only when approved in both languages and their lesson ships;
   //    the lesson-badge list only when approved. Drafts never reach students.
   const skills = join(out, "data", "learn", "skills");
@@ -172,6 +175,11 @@ export function filterArtifact(out) {
   if (!regOk && existsSync(portraits)) { rmSync(portraits, { recursive: true }); report.files.push("media/conversations/"); }
   const badges = join(out, "data", "lesson-badges.json");
   if (existsSync(badges)) { let G = null; try { G = JSON.parse(readFileSync(badges, "utf8")); } catch (e) {} if (!(G && G.status === "approved")) { rmSync(badges); report.files.push("data/lesson-badges.json"); } }
+  // TA6.2 (Dec 2, 2026): an approved badge list names only lessons whose lesson AND Challenge bank ship in this artifact, so
+  // the site never asks for a bank it does not carry (each was a missing-file request on every page load) and never shows
+  // a Challenge for a lesson students cannot open. Item-level: the badges themselves are unchanged.
+  if (existsSync(badges)) { const G = JSON.parse(readFileSync(badges, "utf8")), keep = (G.badges || []).filter(b => existsSync(join(out, "data", "learn", b.lesson + ".json")) && existsSync(join(out, "data", "learn", "skills", b.lesson + ".json")));
+    if (keep.length !== (G.badges || []).length) { for (const b of G.badges) if (!keep.includes(b)) report.files.push("data/lesson-badges.json#" + b.lesson); G.badges = keep; writeFileSync(badges, JSON.stringify(G, null, 1) + "\n"); } }
   // Finding 019 (Nov 29): the Learning Support catalog and pilot scaffolds stay out of production until approved.
   const sup = join(out, "data", "supports.json");
   if (existsSync(sup)) { let S = null; try { S = JSON.parse(readFileSync(sup, "utf8")); } catch (e) {} if (!(S && S.status === "approved")) { rmSync(sup); report.files.push("data/supports.json"); } }
@@ -225,6 +233,7 @@ export function verifyArtifact(dir) {
   if (existsSync(join(dir, "data", "lesson-proposals.json"))) bad.push("data/lesson-proposals.json is in the artifact (teacher review only)");
   for (const f of ["practice-reflections.json", "explore-cards.json", "word-coach.json", "anxiety-toolkit.json", "recognition.json", "vocal-delivery.json", "pvlegs-symbols.json", "sw-takeaway.json", "skillscore-intro.json", "review-flashcards.json", "speech-builder.json", "theory-pilot.json", "tiwy-achievements.json", "orientation.json"]) { const fp = join(dir, "data", "prototypes", f); if (existsSync(fp)) { try { const X = JSON.parse(readFileSync(fp, "utf8")); if (X.status !== "approved") bad.push("data/prototypes/" + f + " is a draft prototype (TA1-14 to TA1-18)"); } catch (e) { bad.push("data/prototypes/" + f + " unreadable"); } } }
   if (existsSync(join(dir, "js", "tester.js"))) bad.push("js/tester.js is in the artifact (Master Tester Mode is preview-only, TA1-12)");
+  { const ip = join(dir, "data", "prototypes", "index.json"); if (existsSync(ip)) { try { for (const f of JSON.parse(readFileSync(ip, "utf8")).files || []) if (!existsSync(join(dir, "data", "prototypes", f))) bad.push("data/prototypes/index.json lists " + f + ", which is not in the artifact"); } catch (e) { bad.push("data/prototypes/index.json is unreadable"); } } }
   for (const f of ["js/boot.js", "js/build.js", "index.html"]) if (existsSync(join(dir, f)) && /91b89196|BULLDOG-TEST/.test(readFileSync(join(dir, f), "utf8"))) bad.push(f + " carries the Master Tester code (TA1-12)");
   // C12 Phase E: no draft conversation, registry or portrait in production.
   const cdir = join(dir, "data", "learn", "conversations");
@@ -286,6 +295,7 @@ export function verifyArtifact(dir) {
   if (existsSync(scv)) for (const f of readdirSync(scv)) { let Q = null; try { Q = JSON.parse(readFileSync(join(scv, f), "utf8")); } catch (e) {}
     if (!(Q && Q.status === "approved" && Q.review && Q.review.en === "approved" && Q.review.es === "approved")) bad.push("data/learn/scenarios/" + f + " is not approved"); }
   if (existsSync(join(dir, "data", "lesson-badges.json"))) { let G = null; try { G = JSON.parse(readFileSync(join(dir, "data", "lesson-badges.json"), "utf8")); } catch (e) {} if (!(G && G.status === "approved")) bad.push("data/lesson-badges.json is not approved"); }
+  if (existsSync(join(dir, "data", "lesson-badges.json"))) { try { for (const b of JSON.parse(readFileSync(join(dir, "data", "lesson-badges.json"), "utf8")).badges || []) if (!existsSync(join(dir, "data", "learn", "skills", b.lesson + ".json")) || !existsSync(join(dir, "data", "learn", b.lesson + ".json"))) bad.push("data/lesson-badges.json lists " + b.lesson + ", whose lesson or Challenge is not in the artifact"); } catch (e) {} }
   const cmpD = join(dir, "media", "companion");
   if (existsSync(cmpD)) { let C = null; try { C = JSON.parse(readFileSync(join(dir, "data", "companion.json"), "utf8")); } catch (e) {}
     const ok = new Set(C && C.status === "approved" ? Object.values(C.art || {}).filter(a => a && a.reviewed === true && a.src).map(a => a.src.replace(/^media\/companion\//, "")) : []);

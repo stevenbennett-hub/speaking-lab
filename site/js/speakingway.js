@@ -40,7 +40,7 @@
      name (aria-hidden); the symbol's name is offered to screen readers once in the legend and on the review page. Shown only
      while data/prototypes/pvlegs-symbols.json is on (approved, or staff: preview, teacher view, local copy). */
   var SYM = null;
-  if (root.fetch) root.fetch("data/prototypes/pvlegs-symbols.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  if (root.fetch) (root.SLProtoFetch ? root.SLProtoFetch("pvlegs-symbols.json") : root.fetch("data/prototypes/pvlegs-symbols.json", { cache: "no-cache" })).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (d) { SYM = d && d.schema === 1 && d.symbols ? d : null; });
   var PATHS = {
     P: '<path d="M12 3l7 3v5.5c0 4.3-2.9 7.7-7 9.5-4.1-1.8-7-5.2-7-9.5V6z"/><path d="M9 12.5l2 2 4-4.5"/>',
@@ -198,7 +198,7 @@
      nothing is saved, scored or required, and nothing locks. Off (the card keeps its list) until the prototype is approved,
      except on the preview, in teacher view or on a local copy. */
   var TK = null, TKF = { focus: null, strong: "", next: "" };
-  if (root.fetch) root.fetch("data/prototypes/sw-takeaway.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  if (root.fetch) (root.SLProtoFetch ? root.SLProtoFetch("sw-takeaway.json") : root.fetch("data/prototypes/sw-takeaway.json", { cache: "no-cache" })).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (d) { TK = d && d.schema === 1 && d.letters ? d : null; var b = root.document && root.document.querySelector("[data-swt]"); if (b) redrawTake(b); });
   function takeOn() { try { if (!TK || !D) return false; if (TK.status === "approved") return true; if (root.SLBuild && root.SLBuild.preview) return true; if (root.SL2 && root.SL2.teacherOn && root.SL2.teacherOn()) return true; var h = root.location.hostname; return root.location.protocol === "file:" || h === "localhost" || h === "127.0.0.1"; } catch (e) { return false; } }
   function takeawayHtml(lessonId, cardId, l) {

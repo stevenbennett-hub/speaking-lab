@@ -39,11 +39,13 @@ with sync_playwright() as p:
     c, pg = ctx(b)
     go(pg, "#/")
     bar = pg.locator("body").inner_text()
-    ok("development version identifier: DEVELOPMENT PREVIEW + build tag", "DEVELOPMENT PREVIEW" in bar and "preview-u1-rc" in bar, bar[:200])
+    # Updated Dec 2 (TA5/TA6 tags): candidates are now named preview-u1-taN, so any preview-u1- build tag is accepted.
+    ok("development version identifier: DEVELOPMENT PREVIEW + build tag", "DEVELOPMENT PREVIEW" in bar and "preview-u1-" in bar, bar[:200])
     ok("noindex", pg.locator('meta[name="robots"][content*="noindex"]').count() >= 1)
     # date simulation
     go(pg, "?date=2027-01-06#/today"); pg.wait_for_timeout(800)
-    ok("date simulation: ?date= opens spring meeting 1 (Jan 6)", "Jan" in pg.locator("body").inner_text() or "January" in pg.locator("body").inner_text())
+    # Updated Dec 2 (TA6.2): Today's class meeting shows the date in a small-caps eyebrow ("WEDNESDAY, JANUARY 6"); case-insensitive.
+    ok("date simulation: ?date= opens spring meeting 1 (Jan 6)", "january 6" in pg.locator("body").inner_text().lower() or "jan 6" in pg.locator("body").inner_text().lower())
     pg.screenshot(path=os.path.join(SH, "pv9-01-today-jan6.png"))
     routes = [("#/speaking-way", "The Bulldog Speaking Way"), ("#/speaking-way/check", "Pre-Speech"), ("#/speaking-way/poster/use-ai", "Use AI the Right Way"), ("#/speaking-way/poster/your-work", "Do Not Let AI Do the Work"),
               ("#/theory", "Theory"), ("#/concept/u1-symbols-and-meaning", "Symbols"), ("#/concept/u1-speaking-way", "PVLEGS"), ("#/concept/u3-rehearse-revise/card/c07", "PVLEGS"),
@@ -54,7 +56,9 @@ with sync_playwright() as p:
         ok(f"teacher preview {h}: renders ({word})", word.lower() in t.lower(), t[:120].replace("\n", " "))
     # RC10 (Nov 30): Module 1 is approved now (badge "Approved"); a Module 2 lesson is still a draft and must say so.
     go(pg, "#/concept/u2-audience-analysis"); t = pg.locator("body").inner_text()
-    ok("unfinished content is labelled (draft badge on a lesson)", "Draft: not yet approved" in t or "Draft" in t)
+    # Updated Dec 2: since TA1-24 the status sits in the closed Teacher Instructional Notes panel (teacher view only), so the
+    # label is read from the page text, not only what is visible.
+    ok("unfinished content is labelled (draft badge on a lesson)", "Draft" in t or "Draft: not yet approved" in (pg.locator("body").text_content() or ""))
     go(pg, "#/concept/u1-symbols-and-meaning")
     pg.screenshot(path=os.path.join(SH, "pv9-02-symbols-draft.png"))
     go(pg, "#/concept/u3-rehearse-revise/card/c07"); pg.screenshot(path=os.path.join(SH, "pv9-03-pvlegs-reference.png"))

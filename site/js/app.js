@@ -162,6 +162,11 @@
       <p class="app-eyebrow">${L("Read · Watch · Reference", "Leer · Ver · Consultar")}</p>
       <h1 class="sl2-h1">${L("Resources", "Recursos")}</h1>
       <p class="sl2-lead">${L("Everything you need to read, watch and prepare, without leaving Speaking Lab.", "Todo lo que necesitas leer, ver y preparar, sin salir de Speaking Lab.")}</p>
+      <ul class="res-quick" aria-label="${L("Go to", "Ir a")}">
+        <li><a class="res-q" href="#/calendar"><span class="res-q-ic" aria-hidden="true">▦</span><span><b>${L("Calendar", "Calendario")}</b><span>${L("Class days, speeches and due work", "Días de clase, discursos y trabajos")}</span></span></a></li>
+        <li><a class="res-q" href="#/labs"><span class="res-q-ic" aria-hidden="true">◈</span><span><b>${L("Learning Labs", "Laboratorios")}</b><span>${L("Every lab and studio, by skill", "Todos los laboratorios y estudios, por habilidad")}</span></span></a></li>
+        <li><a class="res-q" href="#/course"><span class="res-q-ic" aria-hidden="true">✦</span><span><b>${L("Course essentials", "Lo esencial del curso")}</b><span>${L("Welcome, grading, expectations and schedule", "Bienvenida, calificación, expectativas y horario")}</span></span></a></li>
+      </ul>
       <p class="app-search"><label for="appResQ">${L("Search resources", "Buscar recursos")}</label> <input id="appResQ" type="search" value="${h(rq)}" autocomplete="off"></p>
       <p class="sl2-small" role="status">${L(`${list.length} of ${shown.length} areas`, `${list.length} de ${shown.length} áreas`)}</p>
       <ul class="app-grid">${list.map(a => `<li class="app-card"><div class="app-icon" aria-hidden="true">${a.icon}</div><p class="app-eyebrow">${h(two(a.k))}</p>

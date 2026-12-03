@@ -121,10 +121,15 @@
      and decorative: the speaker's name is always written. Styling = accent color AND edge pattern (never color alone). */
   function charOf(R, name) { var n = String(name || "").toLowerCase(); return arr(R && R.characters).filter(function (c) { return c.id === n || String(c.name).toLowerCase() === n; })[0] || null; }
   var FALLBACK = "var s=document.createElement('span');s.className=this.getAttribute('data-fb');s.setAttribute('aria-hidden','true');s.textContent=this.getAttribute('data-initial');this.replaceWith(s)";
+  /* TA5-W01 (Dec 2, walkthrough): portraits beside each line are 48 px circles (TA1-25 drew 32 px), ringed in the
+     character's registry accent, so Jordan, Maya, Imani and Mateo are recognizable at a glance in every module and in
+     both languages (one registry, same image for EN and ES). The initial badge (same size, same ring) stays the fallback
+     until likeness approval (G8) and whenever an image fails. Still decorative: the name is always written beside it. */
+  function accentVar(c) { var a = c && c.style && c.style.accent; return /^#[0-9a-f]{6}$/i.test(a || "") ? ' style="--cv-accent:' + a + '"' : ""; }
   function avatar(c, name) {
     var ini = esc(String((c && c.name) || name || "?").charAt(0));
-    if (c && c.portrait) return '<img class="cv-av" src="' + esc(c.portrait) + '" alt="" width="32" height="32" loading="lazy" decoding="async" data-initial="' + ini + '" data-fb="cv-av cv-av-i" onerror="' + FALLBACK + '">';
-    return '<span class="cv-av cv-av-i" aria-hidden="true">' + ini + "</span>";
+    if (c && c.portrait) return '<img class="cv-av" src="' + esc(c.portrait) + '" alt="" width="48" height="48" loading="lazy" decoding="async"' + accentVar(c) + ' data-initial="' + ini + '" data-fb="cv-av cv-av-i" onerror="' + FALLBACK + '">';
+    return '<span class="cv-av cv-av-i" aria-hidden="true"' + accentVar(c) + ">" + ini + "</span>";
   }
   function turnStyle(c) { var st = c && c.style; return st && /^#[0-9a-f]{6}$/i.test(st.accent || "") && /^(solid|double|dashed|dotted)$/.test(st.edge || "") ? ' style="border-left-color:' + st.accent + ";border-left-style:" + st.edge + '"' : ""; }
   function turnsHtml(ep, lang, cued, worded, R) {
@@ -132,7 +137,9 @@
     var marked = worded || Object.keys(vm).length > 0;
     return '<ol class="cv-turns" lang="' + lang + '">' + arr(ep.turns).map(function (t, i) {
       var c = charOf(R, t.speaker);
-      return '<li class="cv-turn cv-' + esc(String(t.speaker).toLowerCase()) + '"' + turnStyle(c) + (cued ? ' data-nr-cue="' + i + '"' : "") + '><span class="cv-sp">' + (R ? avatar(c, t.speaker) : "") + esc(t.speaker) + '</span> <span class="cv-said">' + (marked ? sayHtml(t[lang], i, o) : lineHtml(t[lang])) + "</span></li>"; }).join("") + "</ol>";
+      // data-speaker (TA5-W01): the speaking character on every line, ready for active-speaker marking once narrated
+      // conversations arrive (narration.js already marks the playing line with .is-now and its avatar's ring).
+      return '<li class="cv-turn cv-' + esc(String(t.speaker).toLowerCase()) + '" data-speaker="' + esc(c ? c.id : String(t.speaker).toLowerCase()) + '"' + turnStyle(c) + (cued ? ' data-nr-cue="' + i + '"' : "") + '><span class="cv-sp">' + (R ? avatar(c, t.speaker) : "") + esc(t.speaker) + '</span> <span class="cv-said">' + (marked ? sayHtml(t[lang], i, o) : lineHtml(t[lang])) + "</span></li>"; }).join("") + "</ol>";
   }
   /* TA1-28 (Mr. Bennett, Nov 30, 23:41): one rule for vocabulary language support, shared by every vocabulary renderer
      (conversations, Guided Learning vocabulary cards, Remember & Explore, the Module Review), from the student's own global
@@ -210,8 +217,8 @@
       var c = arr(R.characters).filter(function (x) { return x.id === id; })[0]; if (!c) return "";
       // Until likeness approval (G8), there is no portrait: a name badge (initial + name) takes its place and is still
       // marked while that character speaks. The name is in the caption, so the initial is hidden from screen readers.
-      if (!c.portrait) return '<figure class="cv-person cv-badge" data-nr-speaker="' + esc(c.id) + '"><span class="cv-initial" aria-hidden="true">' + esc(String(c.name).charAt(0)) + "</span><figcaption>" + esc(c.name) + "</figcaption></figure>";
-      return '<figure class="cv-person" data-nr-speaker="' + esc(c.id) + '"><img src="' + esc(c.portrait) + '" alt="' + esc(pick(c.alt, lang)) + '" width="' + (c.width || 627) + '" height="' + (c.height || 627) + '" loading="lazy" decoding="async" data-initial="' + esc(String(c.name).charAt(0)) + '" data-fb="cv-initial" onerror="' + FALLBACK + '"><figcaption>' + esc(c.name) + "</figcaption></figure>"; }).join("");
+      if (!c.portrait) return '<figure class="cv-person cv-badge" data-nr-speaker="' + esc(c.id) + '"' + accentVar(c) + '><span class="cv-initial" aria-hidden="true">' + esc(String(c.name).charAt(0)) + "</span><figcaption>" + esc(c.name) + "</figcaption></figure>";
+      return '<figure class="cv-person" data-nr-speaker="' + esc(c.id) + '"' + accentVar(c) + '><img src="' + esc(c.portrait) + '" alt="' + esc(pick(c.alt, lang)) + '" width="' + (c.width || 627) + '" height="' + (c.height || 627) + '" loading="lazy" decoding="async" data-initial="' + esc(String(c.name).charAt(0)) + '" data-fb="cv-initial" onerror="' + FALLBACK + '"><figcaption>' + esc(c.name) + "</figcaption></figure>"; }).join("");
     var st = audioState(ep, track, { local: !!o.local });
     var tracks = audioOn ? '<div class="cv-tracks" role="group" aria-label="' + ui("track", lang) + '">' + ["en", "es"].map(function (l) {
       return '<button type="button" class="btn cv-trackbtn" data-cv-track="' + l + '" aria-pressed="' + (l === track) + '" lang="' + l + '">' + (l === "en" ? "English" : "Español") + "</button>"; }).join("") + "</div>" : "";

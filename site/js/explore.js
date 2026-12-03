@@ -22,7 +22,9 @@
     kick: ["Remember & Explore", "Recuerda y explora"], lead: ["Flip a card to go deeper. Open as many as you like; you can continue at any time.", "Voltea una tarjeta para profundizar. Abre las que quieras; puedes continuar en cualquier momento."],
     open: ["Explore", "Explorar"], back: ["Flip back", "Voltear"], all: ["Reveal all", "Mostrar todas"], reset: ["Reset", "Reiniciar"],
     what: ["What it means", "Qué significa"], ex: ["For example", "Por ejemplo"], try_: ["Try this", "Prueba esto"], col: ["College extension", "Extensión universitaria"],
-    words: ["Words to know", "Palabras clave"], theory: ["Explore the Theory", "Explora la teoría"], of: ["Card {n} of {t}", "Tarjeta {n} de {t}"],
+    words: ["Words to know", "Palabras clave"], tkick: ["Explore the Tip", "Explora el consejo"], topen: ["Explore the tip", "Explorar el consejo"],
+    why: ["Why it works", "Por qué funciona"], less: ["Less effective", "Menos eficaz"], more: ["More effective", "Más eficaz"],
+    tlead: ["Each tip opens to why it works, an example and a side-by-side comparison. Open as many as you like; nothing is required.", "Cada consejo se abre para mostrar por qué funciona, un ejemplo y una comparación. Abre los que quieras; nada es obligatorio."], theory: ["Explore the Theory", "Explora la teoría"], of: ["Card {n} of {t}", "Tarjeta {n} de {t}"],
     shown: ["All cards are showing their explanations.", "Todas las tarjetas muestran su explicación."], hid: ["All cards are back to their key ideas.", "Todas las tarjetas volvieron a su idea clave."]
   };
   function staff() {
@@ -34,7 +36,7 @@
   function script(L, X, n, side, lang) {
     var c = X.cards[n], tk = (L.cards.find(function (k) { return k.id === X.card; }) || {}).points || {}, pt = (tk[lang] || tk.en || [])[c.point] || "";
     var g = function (v) { return v ? v[lang] || v.en || "" : ""; };
-    var out = side === "front" ? [pt, g(c.invite)] : [g(c.explain), g(c.example), g(c.strategy)];
+    var out = side === "front" ? [pt, g(c.invite)] : [g(c.why), g(c.explain), g(c.example), g(c.strategy)];
     return out.filter(Boolean).join(" ").replace(/\*\*/g, "");
   }
   function narr(id, text, lang, subj) {
@@ -50,7 +52,7 @@
   function html(L, c, o) {
     var X = L && forLesson(L.id); if (!X || X.card !== c.id || !Array.isArray(c.points && c.points.en)) return "";
     var lang = o && o.lang === "es" ? "es" : "en", ui = function (k) { return UI[k][lang === "es" ? 1 : 0]; }, g = function (v) { return v ? v[lang] || v.en || "" : ""; };
-    var pts = c.points[lang] || c.points.en, st = ST[L.id] || (ST[L.id] = {}), col = o && o.path === "col";
+    var pts = c.points[lang] || c.points.en, st = ST[L.id] || (ST[L.id] = {}), col = o && o.path === "col", tip = X.kind === "tip";
     var V = {}; (L.vocabulary || []).forEach(function (v) { V[v.id] = v; });
     var T = root.SLTheory && root.SLTheory.data ? root.SLTheory.data() : null, TE = {}; if (T && T.entries) T.entries.forEach(function (e) { TE[e.id] = e; });
     var cards = X.cards.map(function (x, n) {
@@ -63,18 +65,20 @@
       return '<li class="ex-card' + (on ? " is-flipped" : "") + '" data-ex-card="' + n + '">' +
         '<div class="ex-front"' + (on ? " hidden" : "") + '><span class="ex-icon">' + (ICON[x.icon] || ICON.idea) + '</span><p class="ex-point">' + fmt(pt) + "</p>" +
           '<p class="ex-invite">' + esc(g(x.invite)) + "</p>" + narr("explore:" + L.id + ":" + (n + 1) + ":front", script(L, X, n, "front", lang), lang, pt) +
-          '<button type="button" class="btn ex-flip" data-ex-flip="' + n + '" aria-expanded="false" aria-controls="' + fid + '">' + ui("open") + '<span class="sr"> · ' + esc(pt) + "</span></button></div>" +
+          '<button type="button" class="btn ex-flip" data-ex-flip="' + n + '" aria-expanded="false" aria-controls="' + fid + '">' + ui(tip ? "topen" : "open") + '<span class="sr"> · ' + esc(pt) + "</span></button></div>" +
         '<div class="ex-back" id="' + fid + '" role="region" aria-label="' + esc(pt) + '"' + (on ? "" : " hidden") + ">" +
           '<p class="ex-backpt"><span class="ex-icon sm">' + (ICON[x.icon] || ICON.idea) + "</span> " + fmt(pt) + "</p>" + narr("explore:" + L.id + ":" + (n + 1) + ":back", script(L, X, n, "back", lang), lang, pt) +
+          (x.why ? '<p><b class="ex-k">' + ui("why") + "</b> " + esc(g(x.why)) + "</p>" : "") +
           '<p><b class="ex-k">' + ui("what") + "</b> " + esc(g(x.explain)) + "</p>" +
           (x.example ? '<p><b class="ex-k">' + ui("ex") + "</b> " + esc(g(x.example)) + "</p>" : "") +
+          (x.less && x.more ? '<div class="ex-cmp"><p class="ex-less"><b class="ex-k"><span aria-hidden="true">✕ </span>' + ui("less") + "</b> " + esc(g(x.less)) + '</p><p class="ex-more2"><b class="ex-k"><span aria-hidden="true">✓ </span>' + ui("more") + "</b> " + esc(g(x.more)) + "</p></div>" : "") +
           (x.strategy ? '<p class="ex-try"><b class="ex-k">' + ui("try_") + "</b> " + esc(g(x.strategy)) + "</p>" : "") +
           (x.college && col ? '<p class="ex-col"><b class="ex-k">' + ui("col") + "</b> " + esc(g(x.college)) + "</p>" : "") +
           (vocab ? '<details class="ex-more"><summary>' + ui("words") + "</summary><ul>" + vocab + "</ul>" + vfold + "</details>" : "") +
           (theory ? '<details class="ex-more"><summary>' + ui("theory") + "</summary><ul>" + theory + "</ul></details>" : "") +
           '<button type="button" class="btn ex-flip" data-ex-flip="' + n + '" aria-expanded="true" aria-controls="' + fid + '">' + ui("back") + "</button></div></li>";
     }).join("");
-    return '<section class="ex-wrap" data-ex-lesson="' + esc(L.id) + '" data-ex-lang="' + lang + '" data-ex-path="' + (col ? "col" : "hs") + '"><p class="ex-kick">' + ui("kick") + "</p><p class=\"ex-lead\">" + ui("lead") + "</p>" +
+    return '<section class="ex-wrap' + (tip ? " is-tip" : "") + '" data-ex-lesson="' + esc(L.id) + '" data-ex-lang="' + lang + '" data-ex-path="' + (col ? "col" : "hs") + '"><p class="ex-kick">' + ui(tip ? "tkick" : "kick") + "</p><p class=\"ex-lead\">" + ui(tip ? "tlead" : "lead") + "</p>" +
       '<p class="ex-acts"><button type="button" class="btn" data-ex-all>' + ui("all") + '</button> <button type="button" class="btn" data-ex-reset>' + ui("reset") + "</button></p>" +
       '<ul class="ex-grid">' + cards + '</ul><p class="sr" role="status" aria-live="polite" data-ex-live></p></section>';
   }
@@ -97,7 +101,7 @@
     w.querySelectorAll("[data-ex-card]").forEach(function (li) { s[Number(li.getAttribute("data-ex-card"))] = all; });
     redraw(w); if (live) live.textContent = UI[all ? "shown" : "hid"][es ? 1 : 0];
   });
-  if (root.fetch) root.fetch("data/prototypes/explore-cards.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  if (root.fetch) (root.SLProtoFetch ? root.SLProtoFetch("explore-cards.json") : root.fetch("data/prototypes/explore-cards.json", { cache: "no-cache" })).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (d) { D = d && d.schema === 1 && d.lessons ? d : null; if (D && root.SLLearn && root.SLLearn.redraw) root.SLLearn.redraw(); });
   root.SLExplore = { html: html, data: function () { return D; }, core: { script: script, ICON: ICON }, state: ST };
 })(typeof window !== "undefined" ? window : globalThis);

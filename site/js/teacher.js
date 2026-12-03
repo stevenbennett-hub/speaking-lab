@@ -58,12 +58,12 @@
   const say = msg => { flash = msg; };
 
   /* ---------- manager shell ---------- */
-  const TABS = [["calendar", L("Calendar", "Calendario")], ["week", L("Week planner", "Plan semanal")], ["schedule", L("Schedule and releases", "Horario y aperturas")], ["journals", L("Journal library", "Biblioteca de diarios")], ["review", L("Review", "Revisión")], ["publish", L("Publish", "Publicar")], ["year", L("New semester or year", "Nuevo semestre o año")], ["guide", L("Teaching guide", "Guía para enseñar")], ["playbook", L("Playbook", "Guía docente")], ["concepts", L("Concept lessons", "Lecciones de concepto")], ["health", L("Schedule health", "Salud del horario")]];
+  const TABS = [["workspace", L("Workspace", "Espacio de trabajo")], ["calendar", L("Calendar", "Calendario")], ["week", L("Week planner", "Plan semanal")], ["schedule", L("Schedule and releases", "Horario y aperturas")], ["journals", L("Journal library", "Biblioteca de diarios")], ["review", L("Review", "Revisión")], ["publish", L("Publish", "Publicar")], ["year", L("New semester or year", "Nuevo semestre o año")], ["guide", L("Teaching guide", "Guía para enseñar")], ["playbook", L("Playbook", "Guía docente")], ["concepts", L("Concept lessons", "Lecciones de concepto")], ["health", L("Schedule health", "Salud del horario")]];
   function shell(tab, body) {
     const ch = changedFiles();
     return `<div class="wrap sl2 tm" id="sl2-main" data-notr>
-      <p class="sl2-back"><a href="#/">← ${L("My course", "Mi curso")}</a></p>
-      <h1 class="sl2-h1">${L("Teacher Lesson Manager", "Administrador de lecciones")}</h1>
+      <p class="sl2-back"><a href="#/">← ${L("Today", "Hoy")}</a></p>
+      <h1 class="sl2-h1">${tab === "workspace" ? L("Teacher Workspace", "Espacio de trabajo del profesor") : L("Teacher Lesson Manager", "Administrador de lecciones")}</h1>
       <p class="tm-note" role="note">${L("Teacher view is a convenience and classroom pacing control, not secure sign-in. Your edits are saved as drafts in this browser only. Students see nothing until you export the changed files and commit them to GitHub (Publish tab).", "La vista del maestro es una comodidad y un control del ritmo de la clase, no un inicio de sesión seguro. Tus cambios se guardan como borradores solo en este navegador. Los estudiantes no ven nada hasta que exportes los archivos cambiados y los subas a GitHub (pestaña Publicar).")}
         ${ch.length ? ` <b>${L(`Unpublished changes: ${ch.map(c => c.path.split("/").pop()).join(", ")}.`, `Cambios sin publicar: ${ch.map(c => c.path.split("/").pop()).join(", ")}.`)}</b>` : ""}</p>
       <div class="tm-ctx">
@@ -78,14 +78,40 @@
   function viewTeacher(r) {
     if (!teacher()) return `<div class="wrap sl2" id="sl2-main" data-notr><h1 class="sl2-h1">${L("Teacher Lesson Manager", "Administrador de lecciones")}</h1>
       <p>${L("Open teacher view first: on My course, choose Teacher and enter the teacher view code.", "Primero abre la vista del maestro: en Mi curso, elige Maestro y escribe el código.")}</p><p><button type="button" class="btn" data-sl2-teacher="1">${L("Teacher", "Maestro")}</button></p></div>`;
-    const [tab, a1, a2] = r.args.length ? r.args : ["calendar"];
+    const [tab, a1, a2] = r.args.length ? r.args : ["workspace"];   // TA6.2: the Teacher Workspace landing opens first
     let body = "";
     try {
-      body = tab === "week" ? tabWeek(Number(a1) || currentWeek()) : tab === "day" ? tabLesson(a1) : tab === "date" ? tabDate(a1) : tab === "schedule" ? tabSchedule()
+      body = tab === "workspace" ? tabWorkspace() : tab === "week" ? tabWeek(Number(a1) || currentWeek()) : tab === "day" ? tabLesson(a1) : tab === "date" ? tabDate(a1) : tab === "schedule" ? tabSchedule()
         : tab === "journals" ? tabJournals(a1) : tab === "review" ? tabReview(a1) : tab === "publish" ? tabPublish() : tab === "year" ? tabYear() : tab === "concepts" ? tabConcepts() : tab === "health" ? tabHealth() : tab === "playbook" ? (window.SLPlaybook ? SLPlaybook.tab(a1, a2, pbCtx(), r.args[3], r.args[4]) : "") : tab === "guide" ? (window.SLTeachGuide ? SLTeachGuide.tab(a1, pbCtx()) : "") : tab === "print" ? null : tabCalendar();
     } catch (e) { console.error(e); body = `<p class="tm-err">${h(String(e.message || e))}</p>`; }
     if (tab === "print") return ["plan", "quick", "sub", "playbook"].includes(a1) && window.SLPlaybook ? SLPlaybook.print(a1, a2, pbCtx()) : printWeek(Number(a2) || currentWeek());
     const out = shell(tab === "day" ? "week" : tab === "date" ? "calendar" : tab, body); flash = ""; return out;
+  }
+  /* TA6.2 Teacher Workspace (TA6 plan §4, prototype teacher-landing.html; authorized Dec 2, 16:51): a landing page in front of
+     the existing Lesson Manager tabs. Every card links to what already exists; nothing is duplicated and nothing here
+     changes students' devices. Browser-local settings are never presented as classroom-wide controls. Neutral theme. */
+  function fillCode(n) { const el = document.getElementById("tw-code"); if (!el || el.textContent !== "…") return; const LN = window.SLLearn; if (LN && LN.classCode) { el.textContent = LN.classCode(X.today()); return; } if ((n || 0) < 50) setTimeout(() => fillCode((n || 0) + 1), 200); }
+  function tabWorkspace() {
+    setTimeout(fillCode, 0);
+    const t = X.today(), cur = X.currentUnitId ? X.currentUnitId() : 1, LN = window.SLLearn;
+    const code = LN && LN.classCode ? LN.classCode(t) : null, ch = changedFiles();
+    const draft = ch.length ? `<p class="tw-state is-draft">${L("Draft on this computer", "Borrador en esta computadora")}: ${h(ch.map(c => c.path.split("/").pop()).join(", "))}</p>` : `<p class="tw-state">${L("No unpublished drafts on this computer", "No hay borradores sin publicar en esta computadora")}</p>`;
+    // What students in this group see (teacher view itself opens everything): the release date from the calendar and releases.
+    const mods = D.units.units.map(u => { let at = null; try { at = S.unitReleaseAt(u.id, X.opts(grp)); } catch (e) {} const open = at && S.isOpen(at, X.now());
+      return `<li><b>${L("Module", "Módulo")} ${u.id}</b> · ${!at ? L("Not scheduled", "Sin fecha") : open ? L(`Open for students since ${X.fmtAt(at)}`, `Abierto para los estudiantes desde el ${X.fmtAt(at)}`) : L(`Opens ${X.fmtAt(at)}`, `Se abre el ${X.fmtAt(at)}`)}</li>`; }).join("");
+    const card = (ic, title, body, links) => `<li class="tw-card"><div class="tw-ic" aria-hidden="true">${ic}</div><h2 class="sl2-h3">${title}</h2>${body}${links ? `<p class="tw-links">${links}</p>` : ""}</li>`;
+    return `<p class="sl2-lead">${L(`${X.fmtLong(t)} · ${grp === "odd" ? "odd" : "even"} group · Module ${cur}`, `${X.fmtLong(t)} · grupo ${grp === "odd" ? "impar" : "par"} · Módulo ${cur}`)}</p>
+      <ul class="tw-grid">
+        ${card("▶", L("Today’s instructional agenda", "Agenda de hoy"), `<p>${L("Quick Teach: the plan for today's class from the Instructor Playbook.", "Quick Teach: el plan de la clase de hoy del Manual del instructor.")}</p>`, `<a class="btn primary" href="#/teacher/playbook/${cur}/${t}">${L("Open Quick Teach", "Abrir Quick Teach")}</a> `)}
+        ${card("#", L("Today’s class code", "Código de la clase de hoy"), `<p class="tw-code" id="tw-code">${code ? h(code) : "…"}</p><p class="sl2-small">${L("Teacher-led Classroom Mode. Derived from the date: a convenience, not security. It does not sync devices.", "Modo de clase dirigido por el profesor. Se deriva de la fecha: una comodidad, no seguridad. No sincroniza dispositivos.")}</p>`, "")}
+        ${card("▦", L("Module opening dates", "Fechas de apertura de los módulos"), `<ul class="tw-mods">${mods}</ul><p class="sl2-small">${L("Defaults come from the calendar. Open Module Early is the same release field: a draft until you publish it with a release.", "Los valores predeterminados vienen del calendario. Abrir un módulo antes es el mismo campo de apertura: un borrador hasta que lo publiques con una versión.")}</p>${draft}`, `<a class="btn" href="#/teacher/schedule">${L("Schedule and releases", "Horario y aperturas")}</a> <a class="btn" href="#/teacher/publish">${L("Publish", "Publicar")}</a>`)}
+        ${card("✎", L("Teacher guides", "Guías del profesor"), `<p>${L("The Teaching Guide, the Instructor Playbook and the late-enrollment essentials.", "La Guía de enseñanza, el Manual del instructor y lo esencial para inscripciones tardías.")}</p>
+          <details class="tw-d7"><summary>${L("Late enrollment: essentials (D7)", "Inscripción tardía: lo esencial (D7)")}</summary>
+          <p class="sl2-small">${L("Recommendations only: nothing is assigned automatically, no missing grade is created, and earlier lessons are never required before current instruction.", "Solo recomendaciones: nada se asigna automáticamente, no se crea ninguna calificación faltante y las lecciones anteriores nunca son requisito antes de la instrucción actual.")}</p>
+          <ol><li><a href="#/concept/u1-classroom-orientation">${L("We Are Here to Learn (orientation)", "Estamos aquí para aprender (orientación)")}</a></li><li><a href="#/concept/u1-respectful-audience">${L("Respectful Classroom Communication", "Comunicación respetuosa en el aula")}</a></li><li><a href="#/speaking-way">${L("The Bulldog Speaking Way and PVLEGS", "The Bulldog Speaking Way y PVLEGS")}</a></li><li>${L("Essential communication foundations: your selection", "Fundamentos esenciales de la comunicación: tu selección")}</li><li>${L("The current module's objectives", "Los objetivos del módulo actual")}</li></ol></details>`, `<a class="btn" href="#/teacher/guide">${L("Teaching guide", "Guía de enseñanza")}</a> <a class="btn" href="#/teacher/playbook">${L("Instructor Playbook", "Manual del instructor")}</a>`)}
+        ${card("◎", L("Student Preview", "Vista del estudiante"), `<p>${L("See Speaking Lab as a student: Master Tester Mode on the development preview keeps its own test records, and the teacher view previews any date.", "Ve Speaking Lab como un estudiante: el Modo de prueba en la vista previa de desarrollo guarda sus propios registros de prueba, y la vista del profesor muestra cualquier fecha.")}</p>`, `<a class="btn" href="#/">${L("Student dashboard", "Panel del estudiante")}</a> <a class="btn" href="#/teacher/calendar">${L("Preview a date", "Ver una fecha")}</a>`)}
+        ${card("★", L("Learning progress and grading", "Progreso y calificación"), `<p>${L("The Module Learning Score and Show My Teacher arrive in a later checkpoint (TA6.3). Canvas remains the official gradebook.", "El Puntaje de aprendizaje del módulo y Mostrar a mi profesor llegarán en un punto de control posterior (TA6.3). Canvas sigue siendo el registro oficial de calificaciones.")}</p>`, `<a class="btn" href="#/teacher/review">${L("Review", "Revisión")}</a>`)}
+      </ul>`;
   }
   /** What the Instructor Playbook (js/playbook.js) needs from the Lesson Manager: the chosen semester and group. */
   function pbCtx() {

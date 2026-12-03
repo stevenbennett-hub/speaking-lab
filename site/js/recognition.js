@@ -97,7 +97,7 @@
     });
     doc.addEventListener("close", function (ev) { if (ev.target && ev.target.id === "rc-dialog" && OPENER && OPENER.isConnected) OPENER.focus(); }, true);
   }
-  if (root.fetch) root.fetch("data/prototypes/recognition.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  if (root.fetch) (root.SLProtoFetch ? root.SLProtoFetch("recognition.json") : root.fetch("data/prototypes/recognition.json", { cache: "no-cache" })).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (d) { D = d && d.schema === 1 ? d : null; if (D && doc && doc.getElementById("sk-journey") && root.SLSkill && root.SLSkill.ui) root.SLSkill.ui.journey(/^es/.test(doc.documentElement.lang || "") ? "es" : "en"); });
   root.SLRecognition = { on: on, levelOf: levelOf, levelOfScore: levelOfScore, emblem: emblem, journeyHtml: journeyHtml, mode: function () { return MODE; }, LEVELS: LV };
 })(typeof window !== "undefined" ? window : globalThis);

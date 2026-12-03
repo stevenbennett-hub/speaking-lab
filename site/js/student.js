@@ -120,6 +120,8 @@
     if (!p.length) return { name: path() ? "home" : "start" };
     if (p[0] === "start") return { name: "start" };
     if (p[0] === "achievements") return { name: "achievements" };
+    if (p[0] === "modules") return { name: "modules" };     // TA6.2 header: My Modules
+    if (p[0] === "progress") return { name: "progress" };   // TA6.2 header: My Progress (My Achievements and My Learning Journey)
     if (p[0] === "today") return { name: "today" };
     if (EXTRA[p[0]]) return { name: p[0], args: p.slice(1) };
     if (p[0] === "unit" && /^[1-6]$/.test(p[1] || "")) {
@@ -193,25 +195,48 @@
     mainEl.hidden = true; root.hidden = false; document.body.classList.add("sl2-on");
     if (skip) skip.setAttribute("href", "#sl2-main");
     markNav(true);
-    root.innerHTML = EXTRA[route.name] ? EXTRA[route.name].view(route) : route.name === "start" ? viewStart() : route.name === "today" ? viewTodayPage() : route.name === "unit" ? viewUnit() : route.name === "achievements" ? viewAchievements() : viewHome();
+    root.innerHTML = EXTRA[route.name] ? EXTRA[route.name].view(route) : route.name === "start" ? viewStart() : route.name === "today" ? viewTodayPage() : route.name === "unit" ? viewUnit() : route.name === "achievements" || route.name === "progress" ? viewAchievements() : route.name === "modules" ? viewModules() : viewHome();
+    moduleIdentity();   // TA6.2: module identity (accent, tint and a named motif) for module views only; neutral elsewhere
     if (EXTRA[route.name] && EXTRA[route.name].after) EXTRA[route.name].after(route);
     if (route.name === "unit") mountUnitParts();
     // C12 Phase B: My Learning Journey (SkillScore and lesson badges) on My Achievements, filled by js/skillscore.js.
-    if (route.name === "achievements" && window.SLSkill && SLSkill.ui && SLSkill.ui.journey) SLSkill.ui.journey(lang);
+    if ((route.name === "achievements" || route.name === "progress") && window.SLSkill && SLSkill.ui && SLSkill.ui.journey) SLSkill.ui.journey(lang);
     // Finding 025: the Communication Growth card (completion date only; never reflection answers).
-    if (route.name === "achievements" && window.SLReflect && SLReflect.data()) { const rs = document.getElementById("rf-ach-slot"); if (rs) rs.innerHTML = SLReflect.achievementsCard(); }
-    if (route.name === "home" && window.SLCourse) SLCourse.afterHome();
+    if ((route.name === "achievements" || route.name === "progress") && window.SLReflect && SLReflect.data()) { const rs = document.getElementById("rf-ach-slot"); if (rs) rs.innerHTML = SLReflect.achievementsCard(); }
+    if (route.name === "modules" && window.SLCourse) SLCourse.afterHome();   // TA6.2: the course welcome now opens My Modules
+    if (route.name === "home") dashFill();
     if (window.SLGuided && SLGuided.mount) SLGuided.mount(root); // L5: fills the Guided Learning steps, if this view has a lesson
     if (focus) { const hd = root.querySelector("h1"); if (hd) { hd.tabIndex = -1; hd.focus({ preventScroll: true }); } window.scrollTo(0, 0); }
+  }
+  /* TA6.2 (Mr. Bennett, Dec 2, 15:41–15:45 and 16:51): module visual identities. Colors are the central CSS tokens
+     (--m1…--m6 in css/app.css, light and dark); this only names the module whose view is on screen and adds its words,
+     so identity is never carried by color alone. The dashboard, Teacher Workspace, onboarding and life-skills views
+     stay neutral (no data-module). Motif names in Spanish are proposals pending fluent review. */
+  const MOTIF = { 1: ["Connection", "Conexión", "◎"], 2: ["Discovery", "Descubrimiento", "⌕"], 3: ["Understanding", "Comprensión", "◇"], 4: ["Application", "Aplicación", "▲"], 5: ["Story", "Historia", "❝"], 6: ["Advocacy", "Defensa de ideas", "➚"] };
+  function moduleOfHash(h) {
+    const m = /^#\/(?:unit\/(\d)|concept\/u(\d)-|review\/u(\d)\b)/.exec(h || "");
+    return m ? +(m[1] || m[2] || m[3]) : null;
+  }
+  function moduleIdentity() {
+    const cm = root.querySelector("#sl2-main.cm-page[data-module]");   // Today's class meeting (#/today) names its module
+    const n = moduleOfHash(location.hash) || (cm ? +cm.getAttribute("data-module") : null);
+    if (n && MOTIF[n]) root.setAttribute("data-module", String(n)); else root.removeAttribute("data-module");
+    if (!n || !MOTIF[n]) return;
+    const main = root.querySelector("#sl2-main"); if (!main || main.querySelector(".mod-band") || main.classList.contains("sl2-unit") && !main.classList.contains("cm-page")) return;
+    const u = unitById(n), t = u ? trText(u.title) : "";
+    main.insertAdjacentHTML("afterbegin", `<p class="mod-band" data-mod-band="${n}"><span class="mod-band-ic" aria-hidden="true">${MOTIF[n][2]}</span><span class="mod-band-n">${L("Module", "Módulo")} ${n}</span><span class="mod-band-t">${h(t)}</span><span class="mod-band-m">${L(MOTIF[n][0], MOTIF[n][1])}</span></p>`);
   }
   /** In the student view, "My course" is the current header link. */
   function markNav(on) {
     // Today's Lesson while in a unit's Today tab, My Achievements on that page, Lesson Manager for teacher pages, else My Course.
-    const r = route || {}, NAVR = { today: "#/today", calendar: "#/calendar", achievements: "#/achievements", labs: "#/labs", resources: "#/resources", preferences: "#/preferences", btp: "#/labs", ai: "#/labs", research: "#/labs", theory: "#/resources", "speaking-way": "#/resources" }; // Combined RC8 (Nov 29): the Theory Library and the Speaking Way reference sit under Resources
-    const cur = !on ? null : r.name === "unit" && r.tab === "today" && !r.day ? "#/today" : r.name === "unit" && r.tab === "labs" ? "#/labs" : NAVR[r.name] || (EXTRA[r.name] && ["teacher", "present", "sub", "demo"].includes(r.name) ? "#/teacher" : "#/");
+    // TA6.2 (Mr. Bennett, Dec 2, 14:56 and 16:51): four destinations. Today = the dashboard and the class meeting; My Modules =
+    // modules, lessons, reviews; My Progress = achievements and the learning journey; Resources = calendar, labs catalog,
+    // Theory Library, Speaking Way and the rest. Old addresses keep working and light up their new home.
+    const r = route || {}, NAVR = { home: "#/", start: "#/", today: "#/", modules: "#/modules", unit: "#/modules", concept: "#/modules", review: "#/modules", apply: "#/modules", progress: "#/progress", achievements: "#/progress", portfolio: "#/progress", certificate: "#/progress", calendar: "#/resources", labs: "#/resources", resources: "#/resources", preferences: "#/preferences", btp: "#/resources", ai: "#/resources", research: "#/resources", theory: "#/resources", "speaking-way": "#/resources", course: "#/resources", wyandotte: "#/resources", extended: "#/resources" };
+    const cur = !on ? null : r.name === "unit" && r.tab === "today" && !r.day ? "#/" : NAVR[r.name] || (EXTRA[r.name] && ["teacher", "present", "sub", "demo"].includes(r.name) ? "#/teacher" : "#/");
     document.querySelectorAll("header nav.links a, header a.navteacher, header a.prefbtn").forEach(a => { if (on && a.getAttribute("href") === cur) a.setAttribute("aria-current", "page"); else if (on || a.getAttribute("aria-current") === "page") a.removeAttribute("aria-current"); });
   }
-  const NAV = { "#/today": ["Today’s Lesson", "Lección de hoy"], "#/": ["My Course", "Mi curso"], "#/calendar": ["Calendar", "Calendario"], "#/labs": ["Learning Labs", "Laboratorios"], "#/resources": ["Resources", "Recursos"], "#/achievements": ["My Achievements", "Mis logros"] };
+  const NAV = { "#/": ["Today", "Hoy"], "#/modules": ["My Modules", "Mis módulos"], "#/progress": ["My Progress", "Mi progreso"], "#/resources": ["Resources", "Recursos"] };   // TA6.2 header (D8 labels; Spanish pending fluent review)
   const navLabel = () => {
     const nav = document.querySelector("header nav.links"); if (!nav) return;
     // Teacher view adds the Lesson Manager (with the Instructor Playbook) to the header; students never see it.
@@ -277,46 +302,134 @@
     6: '<path d="M8 17v6h5l11 6V11l-11 6z"/><path d="M28 15a5 5 0 010 10"/>',
   };
   const unitArt = id => `<svg class="app-unitart" viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${UNIT_ART[id] || ""}</g></svg>`;
+  /* TA6.2 dashboard (Today), from the TA6 plan §3 and prototype dashboard-v2.html (Mr. Bennett, Dec 2, 16:51): one dominant
+     action chosen by rule (Start, Continue, or complete), what is still to do in the current module (direct links), and how
+     the student is progressing. Modules, the course welcome and everything else live under My Modules and Resources. The
+     dashboard stays neutral (no module theme). Nothing here stores anything. */
   function viewHome() {
     const cur = currentUnitId(), infos = D.units.units.map(unitInfo), g = group(), t = today();
     const p = path(), pname = p === "eld" ? L("Speech student, learning English", "Estudiante de oratoria que aprende inglés") : p === "col" ? "College Public Speaking" : L("High School Speech", "Oratoria de preparatoria");
     const curInfo = cur && infos.find(i => i.u.id === cur);
-    let todayLine = "";
+    let todayLine = "", classToday = false, nextDate = null;
     if (g) {
       const jf = S.journalFor(t, opts(g));
+      classToday = jf.state === "today"; nextDate = jf.state === "next" ? jf.date : null;
       todayLine = jf.state === "today" ? L(`You have class today, ${fmtLong(t)}.`, `Hoy tienes clase, ${fmtLong(t)}.`)
         : jf.state === "next" ? L(`No class today for your periods. Next class: ${fmtLong(jf.date)}.`, `Hoy no hay clase para tus periodos. Próxima clase: ${fmtLong(jf.date)}.`)
         : L("The course is complete. You can review every module.", "El curso terminó. Puedes repasar todos los módulos.");
     }
-    const lv = supportLevel();
-    return `<div class="wrap sl2 app-view" data-notr id="sl2-main">
-      <p class="app-eyebrow">${L("Your learning journey", "Tu recorrido de aprendizaje")}</p>
-      <div class="sl2-top">
-        <div><h1 class="sl2-h1">${L("My Course", "Mi curso")}</h1>
-          <p class="sl2-lead">${L("Six modules, five speeches and one voice: yours.", "Seis módulos, cinco discursos y una voz: la tuya.")}</p>
-          <p class="sl2-meta">${h(pname)} · ${L("Language support", "Apoyo de idioma")}: <b>${es() ? SUPPORT_TXT[lv][0][1] : SUPPORT_TXT[lv][0][0]}</b> · <a href="#/preferences">${L("Change in Preferences", "Cambiar en Preferencias")}</a></p></div>
-      </div>
+    const lv = supportLevel(), open = curInfo && curInfo.open;
+    const place = open && classToday && window.SLLearn && SLLearn.dayPlace ? SLLearn.dayPlace(t) : null;
+    const state = !open ? "none" : !classToday ? "noclass" : !place ? "start" : place === "wrap" ? "done" : "continue";
+    const main = state === "start" ? `<a class="btn primary dash-go" href="#/today" data-dash-main="start">${L("Start Today’s Learning", "Empezar el aprendizaje de hoy")} →</a>`
+      : state === "continue" ? `<a class="btn primary dash-go" href="#/today" data-dash-main="continue">${L("Continue Today’s Learning", "Continuar el aprendizaje de hoy")} →</a>`
+      : state === "done" ? `<p class="dash-done" data-dash-main="done">✓ ${L("Today’s Learning is complete", "El aprendizaje de hoy está completo")}</p><p><a class="btn" href="#/today">${L("Review today’s lesson", "Repasar la lección de hoy")}</a></p>`
+      : state === "noclass" ? `<a class="btn primary dash-go" href="#/unit/${cur}/lessons" data-dash-main="noclass">${L(`Review Module ${cur}`, `Repasar el Módulo ${cur}`)} →</a>`
+      : `<a class="btn primary dash-go" href="#/modules" data-dash-main="modules">${L("Open My Modules", "Abrir Mis módulos")} →</a>`;
+    const u = curInfo ? curInfo.u : null;
+    // TA6.2 (D4, authorized Dec 2, 16:51): required classroom onboarding. Until the Classroom Orientation is complete (or a
+    // teacher's accommodation date), the dominant action is the orientation, shown one step at a time.
+    const onb = window.SLLearn && SLLearn.orientOf && window.SLOrient && SLOrient.data() ? !!SLLearn.orientOf("u1-respectful-audience") : false;
+    if (onb) return viewOnboarding(pname, lv);
+    return `<div class="wrap sl2 app-view app-dash" data-notr id="sl2-main">
+      <p class="app-eyebrow">${L("Today", "Hoy")} · ${h(fmtLong(t))}</p>
+      <h1 class="sl2-h1">${L("Today’s Learning", "El aprendizaje de hoy")}</h1>
+      <p class="sl2-meta">${h(pname)} · ${L("Language support", "Apoyo de idioma")}: <b>${es() ? SUPPORT_TXT[lv][0][1] : SUPPORT_TXT[lv][0][0]}</b> · <a href="#/preferences">${L("Change in Preferences", "Cambiar en Preferencias")}</a></p>
       ${groupBar()}
-      ${todayLine ? `<p class="sl2-today">${h(todayLine)}</p>` : ""}
-      ${curInfo && curInfo.open ? `<p><a class="btn primary sl2-go" href="#/today">${L(`Go to today's lesson · Module ${cur}`, `Ir a la lección de hoy · Módulo ${cur}`)}</a></p>` : ""}
-      ${window.SLCourse ? SLCourse.welcome() : ""}
-      ${achLink()}
-      <h2 class="sl2-h2">${L("Modules", "Módulos")}</h2>
+      <section class="dash-hero${u ? "" : " is-plain"}" aria-labelledby="dash-h"${u ? ` style="--acc: var(--m${u.id}, var(--app-teal))"` : ""}>
+        <div class="dash-hero-txt">
+          ${u ? `<p class="dash-kick">${L("Module", "Módulo")} ${u.id} · ${h(trText(u.title))}</p>` : ""}
+          <h2 class="dash-h" id="dash-h">${state === "noclass" ? L("No class today", "Hoy no hay clase") : state === "none" ? L("Your modules", "Tus módulos") : L("Today’s class", "La clase de hoy")}</h2>
+          ${todayLine ? `<p class="dash-line">${h(todayLine)}</p>` : ""}
+          ${main}
+        </div>
+        ${u ? `<div class="dash-hero-art" aria-hidden="true">${unitArt(u.id)}</div>` : ""}
+      </section>
+      <div class="dash-grid">
+        <section class="sl2-card dash-todo" aria-labelledby="dash-todo-h"><h2 class="sl2-h3" id="dash-todo-h">${u ? L(`Still to do in Module ${u.id}`, `Pendiente en el Módulo ${u.id}`) : L("Still to do", "Pendiente")}</h2>
+          <ul class="dash-list" id="dash-todo" data-unit="${u ? u.id : ""}"><li class="sl2-small">${L("Checking your lessons…", "Revisando tus lecciones…")}</li></ul>
+          <p class="sl2-small"><a href="#/modules">${L("See everything in My Modules", "Ver todo en Mis módulos")} →</a></p></section>
+        <section class="sl2-card dash-prog" aria-labelledby="dash-prog-h"><h2 class="sl2-h3" id="dash-prog-h">${L("My progress", "Mi progreso")}</h2>
+          <p class="dash-big" id="dash-count">${u ? "…" : "—"}</p>
+          ${achLink()}
+          <p class="sl2-small"><a href="#/progress">${L("Open My Progress", "Abrir Mi progreso")} →</a></p></section>
+      </div>
+      <p class="sl2-small">${L("Progress is saved only in this browser on this computer, and it is not your official grade. Opening a page never counts as mastery. Use Preferences to back up your work.", "El progreso se guarda solo en este navegador y en esta computadora, y no es tu calificación oficial. Abrir una página nunca cuenta como dominio. Usa Preferencias para hacer una copia de tu trabajo.")}</p>
+      <p class="sl2-foot"><a href="#/modules">${L("My Modules", "Mis módulos")}</a> · <a href="#/resources">${L("Resources", "Recursos")}</a> · <a href="#/preferences">${L("Preferences", "Preferencias")}</a> · <button type="button" class="linkbtn" data-sl2-teacher="1">${L("Teacher", "Maestro")}</button>${teacherOn() ? ` · <a href="#/teacher">${L("Teacher tools", "Herramientas del maestro")}</a>` : ""}</p>
+    </div>`;
+  }
+  function viewOnboarding(pname, lv) {
+    const O = window.SLOrient, J = O && O.journey ? O.journey(es()) : null, core = J ? J.core : 8, done = J ? J.coreDone : 0;
+    const steps = [
+      [L("Set up Speaking Lab", "Configura Speaking Lab"), L("Language, course and class periods", "Idioma, curso y periodos de clase"), true, "#/start"],
+      [L("Welcome and course essentials", "Bienvenida y lo esencial del curso"), L("Mr. Bennett’s welcome, what this course is about and how a class day works", "La bienvenida del Sr. Bennett, de qué trata el curso y cómo funciona un día de clase"), null, "#/course"],
+      [L("Classroom Orientation", "Orientación de la clase"), L(`How our class works, then the Classroom Readiness situations (${done} of ${core} core situations)`, `Cómo funciona nuestra clase y luego las situaciones de Preparación para la clase (${done} de ${core} principales)`), false, `#/concept/${O ? O.LESSON : "u1-classroom-orientation"}`],
+      [L("Classroom Ready", "Listo para la clase"), L("Then Today’s Learning and every open module are yours", "Después, el aprendizaje de hoy y todos los módulos abiertos son tuyos"), false, null]];
+    return `<div class="wrap sl2 app-view app-dash app-onb" data-notr id="sl2-main">
+      <p class="app-eyebrow">${L("Getting started", "Primeros pasos")}</p>
+      <h1 class="sl2-h1">${L("Welcome to Speaking Lab", "Bienvenido a Speaking Lab")}</h1>
+      <p class="sl2-meta">${h(pname)} · ${L("Language support", "Apoyo de idioma")}: <b>${es() ? SUPPORT_TXT[lv][0][1] : SUPPORT_TXT[lv][0][0]}</b> · <a href="#/preferences">${L("Change in Preferences", "Cambiar en Preferencias")}</a></p>
+      ${groupBar()}
+      <section class="dash-hero" aria-labelledby="dash-h">
+        <div class="dash-hero-txt">
+          <p class="dash-kick">${L("Step 3 of 4", "Paso 3 de 4")}</p>
+          <h2 class="dash-h" id="dash-h">${L("Start with the Classroom Orientation", "Empieza con la Orientación de la clase")}</h2>
+          <p class="dash-line">${L("Everyone begins here. It is practice, never a grade, and you can try as often as you like. When the core situations are done, your lessons open.", "Todos empiezan aquí. Es práctica, nunca una calificación, y puedes intentarlo cuantas veces quieras. Cuando completes las situaciones principales, se abren tus lecciones.")}</p>
+          <a class="btn primary dash-go" href="#/concept/${O ? O.LESSON : "u1-classroom-orientation"}" data-dash-main="orientation">${done ? L("Continue the Classroom Orientation", "Continuar la Orientación de la clase") : L("Start the Classroom Orientation", "Empezar la Orientación de la clase")} →</a>
+        </div>
+        <div class="dash-hero-art" aria-hidden="true"><span class="onb-compass">🧭</span></div>
+      </section>
+      <ol class="onb-steps">${steps.map((x, k) => `<li class="${x[2] ? "is-done" : k === 2 ? "is-now" : ""}"><span class="onb-n" aria-hidden="true">${x[2] ? "✓" : k + 1}</span><div><p class="onb-t">${x[3] && !x[2] ? `<a href="${x[3]}">${h(x[0])}</a>` : h(x[0])}${x[2] ? ` <span class="sr">${L("(done)", "(hecho)")}</span>` : ""}</p><p class="sl2-small">${h(x[1])}</p></div></li>`).join("")}</ol>
+      <p class="sl2-small">${L("Resources, the Calendar and Preferences are always open.", "Los recursos, el calendario y las preferencias siempre están abiertos.")}</p>
+      <p class="sl2-foot"><a href="#/resources">${L("Resources", "Recursos")}</a> · <a href="#/preferences">${L("Preferences", "Preferencias")}</a> · <button type="button" class="linkbtn" data-sl2-teacher="1">${L("Teacher", "Maestro")}</button></p>
+    </div>`;
+  }
+  /** Fills the dashboard's "still to do" and lesson count from the SkillScore records (lesson complete = SkillScore 80 or a
+      teacher's authorization; the same fact everywhere). Reads only; links go straight to each lesson. */
+  function dashFill() {
+    const ul = $id("dash-todo"); if (!ul) return;
+    const n = +ul.getAttribute("data-unit");
+    // learn.js and skillscore.js load after the first draw: wait for them briefly, then draw once more so the main
+    // button can follow the saved place (Start → Continue).
+    if (!window.SLSkill || !window.SLLearn || !window.SLOrient) { if ((dashFill.n = (dashFill.n || 0) + 1) < 60) setTimeout(dashFill, 200); return; }
+    if (window.SLOrient && SLOrient.loaded && !dashFill.orient) { dashFill.orient = true; SLOrient.loaded().then(() => { if (route && route.name === "home" && window.SLLearn && SLLearn.orientOf && SLLearn.orientOf("u1-respectful-audience") && !document.querySelector(".app-onb")) draw(false); }); }
+    const mb = document.querySelector("[data-dash-main]");
+    if (mb && window.SLLearn && SLLearn.dayPlace && !dashFill.again && mb.getAttribute("data-dash-main") === "start" && SLLearn.dayPlace(today())) { dashFill.again = true; draw(false); return; }
+    if (!n || !window.SLSkill || !SLSkill.ready || !SLSkill.moduleLessons) { ul.innerHTML = `<li>${L("Open My Modules to choose a lesson.", "Abre Mis módulos para elegir una lección.")}</li>`; return; }
+    SLSkill.ready.then(() => SLSkill.moduleLessons(n)).then(ids => Promise.all(ids.map(id => (window.SLLearn ? SLLearn.lesson(id) : Promise.resolve(null)).then(Lz => ({ id, Lz, g: SLSkill.gate(id, level === "col" ? "col" : "hs") }))))).then(rows => {
+      const ul2 = $id("dash-todo"); if (!ul2) return;
+      const seen = rows.filter(r => r.Lz), done = seen.filter(r => r.g && r.g.met && r.g.by), left = seen.filter(r => !(r.g && r.g.met && r.g.by));
+      const c2 = $id("dash-count"); if (c2) c2.innerHTML = L(`<b>${done.length}</b> of ${seen.length} lessons complete`, `<b>${done.length}</b> de ${seen.length} lecciones completas`);
+      ul2.innerHTML = !seen.length ? `<li>${L("Lessons appear here when your module opens.", "Las lecciones aparecen aquí cuando se abre tu módulo.")}</li>`
+        : !left.length ? `<li class="dash-ok">✓ ${L("Every lesson in this module is complete.", "Todas las lecciones de este módulo están completas.")}</li>`
+        : left.slice(0, 3).map(r => `<li><a href="#/concept/${h(r.id)}">${h(r.Lz.title ? (es() && r.Lz.title.es ? r.Lz.title.es : r.Lz.title.en || r.Lz.title) : r.id)}</a><span class="sl2-small"> · ${r.g && r.g.best ? L(`reach SkillScore 80 (best ${r.g.best})`, `llega a SkillScore 80 (mejor: ${r.g.best})`) : L("reach SkillScore 80", "llega a SkillScore 80")}</span></li>`).join("") + (left.length > 3 ? `<li class="sl2-small">${L(`and ${left.length - 3} more`, `y ${left.length - 3} más`)}</li>` : "");
+    }).catch(() => {});
+  }
+  /* TA6.2 My Modules: the six modules (Current Module, Open for Learning and Review, Opens [date]) and the course welcome. */
+  function viewModules() {
+    const cur = currentUnitId(), infos = D.units.units.map(unitInfo);
+    return `<div class="wrap sl2 app-view app-modules" data-notr id="sl2-main">
+      <p class="app-eyebrow">${L("Your learning journey", "Tu recorrido de aprendizaje")}</p>
+      <h1 class="sl2-h1">${L("My Modules", "Mis módulos")}</h1>
+      <p class="sl2-lead">${L("Six modules, five speeches and one voice: yours.", "Seis módulos, cinco discursos y una voz: la tuya.")}</p>
       <ol class="sl2-tiles app-grid">${infos.map(i => tile(i, i.u.id === cur)).join("")}</ol>
+      ${window.SLCourse ? SLCourse.welcome() : ""}
       <p class="sl2-small">${L("Progress is saved only in this browser on this computer, and it is not your official grade. Opening a page never counts as mastery. Use Preferences to back up your work.", "El progreso se guarda solo en este navegador y en esta computadora, y no es tu calificación oficial. Abrir una página nunca cuenta como dominio. Usa Preferencias para hacer una copia de tu trabajo.")}</p>
       ${window.SLCourse ? SLCourse.feature() : ""}
-      <p class="sl2-foot"><a href="#/course">${L("Welcome and course essentials", "Bienvenida y lo esencial del curso")}</a> · <a href="#/preferences">${L("Preferences", "Preferencias")}</a> · <button type="button" class="linkbtn" data-sl2-teacher="1">${L("Teacher", "Maestro")}</button>${teacherOn() ? ` · <a href="#/teacher">${L("Lesson Manager", "Administrador de lecciones")}</a> · <a href="#/present">${L("Present today's lesson", "Presentar la lección de hoy")}</a>` : ""}</p>
+      <p class="sl2-foot"><a href="#/course">${L("Welcome and course essentials", "Bienvenida y lo esencial del curso")}</a> · <a href="#/preferences">${L("Preferences", "Preferencias")}</a></p>
     </div>`;
   }
   function tile(i, isCur) {
-    const u = i.u, st = STATE[i.state], title = trText(u.title), blurb = trText(u.blurb).replace(/\.\s/, ".\u0000").split("\u0000")[0]; /* RC9: no regex lookbehind (Safari before 16.4) */
+    // TA6.1 (D8 labels): an open module reads "Open for Learning and Review" (never "Completed"), so opening it never
+    // looks like finishing it; progress stays on its own line below. Locked modules keep "Opens [date]".
+    const u = i.u, st = i.open ? { icon: "open", en: "Open for Learning and Review", es: "Disponible para aprender y repasar" } : STATE[i.state], title = trText(u.title), blurb = trText(u.blurb).replace(/\.\s/, ".\u0000").split("\u0000")[0]; /* RC9: no regex lookbehind (Safari before 16.4) */
     const pr = i.pr, prog = i.state === "locked" ? L(`Opens ${fmtAt(i.at)}`, `Se abre el ${fmtAt(i.at)}`)
       : pr.quizBest == null && pr.testBest == null ? L("Not started on this computer", "Sin empezar en esta computadora")
       : [pr.quizBest != null ? L(`Reading check ${pr.quizBest}%`, `Comprobación de lectura ${pr.quizBest}%`) : "", pr.testBest != null ? L(`Practice test ${pr.testBest}%`, `Examen de práctica ${pr.testBest}%`) : ""].filter(Boolean).join(" · ");
     const action = !i.open ? "" : `<a class="btn${isCur ? " primary" : ""} sl2-tile-go" href="#/unit/${u.id}" aria-label="${h((isCur ? L("Continue", "Continuar") : i.state === "completed" ? L("Review", "Repasar") : i.state === "inprogress" ? L("Continue", "Continuar") : L("Start", "Empezar")) + " " + L("Module", "Módulo") + " " + u.id + ": " + title)}">${isCur || i.state === "inprogress" ? L("Continue", "Continuar") : i.state === "completed" ? L("Review", "Repasar") : L("Start", "Empezar")}</a>`;
     const asg = u.assign && (u.assign[level === "col" ? "col" : "hs"] || u.assign.hs);
     const labsN = (UNIT_LABS[u.id] || []).length, badges = AC().badges.filter(b => (b.units || []).includes(u.id) && b.status === "active").length;
-    return `<li class="sl2-tile app-unit is-${i.state}${isCur ? " is-current" : ""}" style="--acc: var(--u${u.id})">
+    return `<li class="sl2-tile app-unit is-${i.state}${isCur ? " is-current" : ""}" style="--acc: var(--m${u.id}, var(--u${u.id}))" data-module="${u.id}">
       <div class="app-unithead">${unitArt(u.id)}<p class="sl2-tile-n">${L("Module", "Módulo")} ${u.id} · ${L("Weeks", "Semanas")} ${u.weeks[0]}–${u.weeks[u.weeks.length - 1]}${isCur ? ` <span class="sl2-cur">${L("Current module", "Módulo actual")}</span>` : ""}</p></div>
       <h3 class="sl2-tile-t">${h(title)}</h3>
       <p class="sl2-tile-b">${h(blurb)}</p>
@@ -359,13 +472,13 @@
     const head = `<p class="sl2-back"><a href="#/">← ${L("All modules", "Todos los módulos")}</a></p>
       <p class="sl2-kicker">${L("Module", "Módulo")} ${u.id} · <span class="sl2-state-in">${ICON[STATE[i.state].icon]} ${es() ? STATE[i.state].es : STATE[i.state].en}</span></p>
       <h1 class="sl2-h1">${h(title)}</h1>${supportToggle(true)}${i.preview ? teacherNote(i.at) : ""}`;
-    if (!i.open) return `<div class="wrap sl2 sl2-unit" style="--acc: var(--u${u.id})" id="sl2-main" data-notr>${head}${lockedNotice(u.id)}</div>`;
+    if (!i.open) return `<div class="wrap sl2 sl2-unit" style="--acc: var(--m${u.id}, var(--u${u.id}))" data-module="${u.id}" id="sl2-main" data-notr>${head}${lockedNotice(u.id)}</div>`;
     if (route.tab === "today") {
       // Nov 28: a class meeting in Guided Learning fills the view (see viewTodayPage); everything else keeps the unit tabs.
       const body = route.day ? viewDay(u, route.day, true) : viewToday(u);
-      if (window.SLGuided && SLGuided.mode() === "guided" && body.includes('id="gl-root"')) return `<div class="wrap sl2 sl2-unit app-view cm-page" style="--acc: var(--u${u.id})" id="sl2-main"><div data-notr>${i.preview ? teacherNote(i.at) : ""}${body}</div></div>`;
+      if (window.SLGuided && SLGuided.mode() === "guided" && body.includes('id="gl-root"')) return `<div class="wrap sl2 sl2-unit app-view cm-page" style="--acc: var(--m${u.id}, var(--u${u.id}))" data-module="${u.id}" id="sl2-main"><div data-notr>${i.preview ? teacherNote(i.at) : ""}${body}</div></div>`;
     }
-    return `<div class="wrap sl2 sl2-unit" style="--acc: var(--u${u.id})" id="sl2-main">
+    return `<div class="wrap sl2 sl2-unit" style="--acc: var(--m${u.id}, var(--u${u.id}))" data-module="${u.id}" id="sl2-main">
       <div data-notr>${head}
       <nav class="sl2-tabs" aria-label="${L("Module sections", "Secciones del módulo")}">${tabs.map(([k, t, p]) => `<a href="#/unit/${u.id}${p}"${route.tab === k ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav></div>
       <div class="sl2-panel" id="sl2-panel">${route.tab === "today" ? `<div data-notr>${route.day ? viewDay(u, route.day, true) : viewToday(u)}</div>` : route.tab === "lessons" ? `<div data-notr>${viewArchive(u)}</div>` : route.tab === "labs" ? `<div data-notr>${viewStudios(u)}</div><div id="sl2-slot-labs"></div>` : `<div id="sl2-slot-units"></div>`}</div>
@@ -426,8 +539,8 @@
     const body = viewToday(u), guidedLesson = !!(window.SLGuided && SLGuided.mode() === "guided" && body.includes('id="gl-root"'));
     // Nov 28 (visual design handoff): the class meeting is its own full-width view (course map, heading, one card, one
     // navigation pair); the page heading, checklist panel and tabs are not repeated above it.
-    if (guidedLesson) return `<div class="wrap sl2 sl2-unit app-view cm-page" style="--acc: var(--u${u.id})" id="sl2-main"><div data-notr>${i.preview ? teacherNote(i.at) : ""}${body}</div></div>`;
-    return `<div class="wrap sl2 sl2-unit app-view app-today" style="--acc: var(--u${u.id})" id="sl2-main"><div data-notr>
+    if (guidedLesson) return `<div class="wrap sl2 sl2-unit app-view cm-page" style="--acc: var(--m${u.id}, var(--u${u.id}))" data-module="${u.id}" id="sl2-main"><div data-notr>${i.preview ? teacherNote(i.at) : ""}${body}</div></div>`;
+    return `<div class="wrap sl2 sl2-unit app-view app-today" style="--acc: var(--m${u.id}, var(--u${u.id}))" data-module="${u.id}" id="sl2-main"><div data-notr>
       <p class="app-eyebrow">${L("Module", "Módulo")} ${u.id} · ${L("Today", "Hoy")} · ${h(fmtLong(today()))}</p>
       <h1 class="sl2-h1">${L("Today’s Lesson", "Lección de hoy")}</h1>
       <p class="sl2-meta">${h(trText(u.title))} · <a href="#/unit/${u.id}/lessons">${L("Lessons and journals", "Lecciones y diarios")}</a> · <a href="#/unit/${u.id}/guide">${L("Module guide", "Guía del módulo")}</a></p>
@@ -764,7 +877,8 @@
       return `<tr><th scope="row">${L("Module", "Módulo")} ${i.u.id}: ${h(trText(i.u.short))}</th><td>${pr.quizBest == null ? "—" : `${pr.quizBest}%${pr.mastered ? ` ${ICON.star}<span class="sr"> ${L("mastered", "dominado")}</span>` : ""}`}</td><td>${pr.testBest == null ? "—" : `${pr.testBest}%`}</td><td>${ICON[stt.icon]} ${es() ? stt.es : stt.en}</td></tr>`; }).join("");
     return `<div class="wrap sl2 app-view app-ach" id="sl2-main" data-notr>
       <p class="app-eyebrow">${L("My learning portfolio", "Mi portafolio de aprendizaje")}</p>
-      <h1 class="sl2-h1">${L("My Achievements", "Mis logros")}</h1>
+      <h1 class="sl2-h1">${L("My Progress", "Mi progreso")}</h1>
+      <p class="sl2-meta">${L("My Achievements and My Learning Journey", "Mis logros y Mi recorrido de aprendizaje")}</p>
       <p class="sl2-lead">${L("See what you have learned and practiced. Retry any check as often as you like; your best score counts. Canvas remains the official gradebook.", "Mira lo que has aprendido y practicado. Repite cualquier revisión cuantas veces quieras; cuenta tu mejor puntuación. Canvas sigue siendo el registro oficial de calificaciones.")}</p>
       <p class="sl2-print-only">${L(`Learning summary · printed ${fmtLong(today())}`, `Resumen de aprendizaje · impreso el ${fmtLong(today())}`)}</p>
       <dl class="sl2-stats">

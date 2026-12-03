@@ -28,6 +28,8 @@
   function clean(r, ids) {
     var o = { v: 1, done: {} }, d = r && r.done && typeof r.done === "object" ? r.done : {};
     Object.keys(d).forEach(function (k) { if (ids.indexOf(k) >= 0 && /^\d{4}-\d{2}-\d{2}$/.test(d[k])) o.done[k] = d[k]; });
+    // TA6.2 (D5, Dec 2, 14:56): a teacher's accommodation is one date, never a reason or a name.
+    if (r && typeof r.excused === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.excused)) o.excused = r.excused;
     return o;
   }
   function ids() { return D ? D.readiness.map(function (x) { return x.id; }) : []; }
@@ -153,16 +155,43 @@
       standing: ok ? T(R.title, es) : (es ? "Preparación para la clase" : "Classroom Readiness"),
       practice: ok ? (es ? "Práctica formativa completada: " + n + " de " + core.length + " situaciones principales" : "Formative practice completed: " + n + " of " + core.length + " core situations")
         : (es ? "Practica las expectativas de la clase" : "Practice classroom expectations") + (n ? " · " + n + "/" + core.length : ""),
-      note: es ? "Reconoce tu práctica, no tu conducta. No es una calificación ni un requisito." : "This recognizes your practice, not your behavior. It is not a grade or a requirement.",
+      // TA6.2 (D4): the orientation is now the prerequisite for the lessons, so it no longer says "not a requirement".
+      note: es ? "Reconoce tu práctica, no tu conducta. No es una calificación; completarla abre las lecciones." : "This recognizes your practice, not your behavior. It is not a grade; completing it opens the lessons.",
       emblem: ok ? '<span class="or-emblem"><img src="' + esc(T(R.image, es)) + '" alt="" width="40" height="40"> <b>' + esc(T(R.title, es)) + "</b></span>" : "" };
   }
   var LOADP = null;
-  if (root.fetch) LOADP = root.fetch("data/prototypes/orientation.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  if (root.fetch) LOADP = (root.SLProtoFetch ? root.SLProtoFetch("orientation.json") : root.fetch("data/prototypes/orientation.json", { cache: "no-cache" })).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (d) { D = d && d.schema === 1 && Array.isArray(d.readiness) && d.email ? d : null; LOADED = true;
       if (doc) Array.prototype.forEach.call(doc.querySelectorAll("[data-or-slot]"), function (el) { var k = el.getAttribute("data-or-slot").split("|");
         var nb = doc.createElement("div"); nb.innerHTML = html({ id: k[0] }, { id: k[1], orient: ORIENT[k[0] + "|" + k[1]] }, { lang: k[2], teacher: k[3] === "1" }) || "";
         el.replaceWith.apply(el, Array.prototype.slice.call(nb.childNodes)); }); });
   else LOADED = true;
+  /* TA6.2 (Mr. Bennett, Dec 2, 14:56 D4–D5, authorized 16:51): the Classroom Orientation is the universal prerequisite.
+     Complete = the eight core situations done (ready) or a teacher's accommodation date (excused). It applies only where the
+     orientation itself is shown (approved, or staff builds); otherwise nothing is required. A classroom pacing control, not
+     security; it is never a grade or a behavior rating. */
+  function complete() { if (!on()) return true; var r = load(); return ready(D, r) || !!r.excused; }
+  function excuse(day) { var r = load(); r.excused = day || today(); save(r); }
+  function unexcuse() { var r = load(); delete r.excused; save(r); }
+  root.document && root.document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest("[data-or-excuse]") : null; if (!t) return;
+    var es = t.getAttribute("data-or-excuse") === "es", inp = doc.getElementById("or-exc-code"), msg = doc.getElementById("or-exc-msg"), X = root.SL2 || {};
+    var ok = (X.teacherOn && X.teacherOn()) || (inp && X.teacherCodeOk && X.teacherCodeOk(inp.value));
+    if (inp) inp.value = "";
+    if (!ok) { if (msg) msg.textContent = es ? "Ese código no es correcto." : "That code isn't right."; if (inp) inp.focus(); return; }
+    excuse(); if (msg) msg.textContent = es ? "Orientación adaptada. Las lecciones están abiertas." : "Orientation accommodated. The lessons are open.";
+    try { if (X.refresh) X.refresh(); } catch (e2) {}
+  });
+  /** The teacher's accommodation control (teacher code on the student's device; today's date only). */
+  function excuseHtml(es) {
+    var X = root.SL2 || {};
+    return '<details class="sk-ovr sl2-noprint or-exc"><summary>' + (es ? "Profesor: adaptar la orientación para este estudiante" : "Teacher: accommodate the orientation for this student") + "</summary>" +
+      '<p class="sl2-small">' + (es ? "Solo se guarda la fecha de hoy en este navegador, nunca un motivo ni un nombre." : "Only today's date is saved in this browser, never a reason or a name.") + "</p>" +
+      (X.teacherOn && X.teacherOn() ? "" : '<p><label>' + (es ? "Código del profesor" : "Teacher code") + ' <input type="password" autocomplete="off" id="or-exc-code"></label></p>') +
+      '<p><button type="button" class="btn" data-or-excuse="' + (es ? "es" : "en") + '">' + (es ? "Marcar como adaptada" : "Mark orientation accommodated") + "</button></p>" +
+      '<p class="sl2-small" role="status" aria-live="polite" id="or-exc-msg"></p></details>';
+  }
   root.SLOrient = { html: html, clean: clean, order: order, ready: ready, data: function () { return D; }, KEY: KEY, LESSON: "u1-classroom-orientation",
+    required: function () { return on(); }, complete: complete, excuse: excuse, unexcuse: unexcuse, excuseHtml: excuseHtml,
     journeyState: journeyState, journey: function (es) { return on() ? journeyState(D, load(), es) : null; }, loaded: function () { return LOADP || Promise.resolve(); } };
 })(typeof window !== "undefined" ? window : globalThis);

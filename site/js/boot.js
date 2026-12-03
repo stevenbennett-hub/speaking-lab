@@ -21,7 +21,16 @@
     aiperm: "data/ai-permissions.json",
     activities: "data/activities.json",
     checklist: "data/checklist.json",
-    textbooks: "data/textbooks.json"
+    textbooks: "data/textbooks.json",
+    prototypes: "data/prototypes/index.json"   // TA6.2 (Dec 2): which prototype data files this site carries
+  };
+  /* TA6.2 (Dec 2, 2026): prototype data is requested only when the site carries it. The production filter removes
+     unapproved prototype files and rewrites data/prototypes/index.json, so the published site makes no requests that
+     would fail (they were harmless, but every page load logged four missing files). Unlisted → an empty answer. */
+  window.SLProtoFetch = function (name) {
+    var P = window.SL_DATA && window.SL_DATA.prototypes;
+    if (P && Array.isArray(P.files) && P.files.indexOf(name) < 0) return Promise.resolve({ ok: false, status: 404, json: function () { return Promise.resolve(null); } });
+    return fetch("data/prototypes/" + name, { cache: "no-cache" });
   };
   // Loaded in order after the page's own scripts (they use the page's functions).
   var AFTER = ["js/progress.js", "js/achievements.js", "js/sound.js", "js/celebrate.js", "js/manage.js", "js/student.js", "js/teacher.js", "js/btp.js", "js/aistudio.js", "js/research.js", "js/playbook.js", "js/app.js", "js/certificates.js", "js/checklist.js", "js/course.js", "js/narration.js", "js/conversations.js", "js/theory.js", "js/calendar.js", "js/speakingway.js", "js/practice.js", "js/explore.js", "js/wordcoach.js", "js/toolkit.js", "js/vocal.js", "js/orientation.js", "js/tiwy.js", "js/speechbuilder.js", "js/learn.js", "js/health.js", "js/recognition.js", "js/skillscore.js", "js/companion.js", "js/apply.js", "js/teachguide.js", "js/supports.js", "js/reflect.js", "js/flashcards.js", "js/unitreview.js"];

@@ -1,3 +1,3 @@
-Speaking Lab development preview preview-u1-ta5
-Built from the reviewed candidate f22811723910 as one commit on top of 291e312ddde2 (rc/preview-u1-rc10).
+Speaking Lab development preview preview-u1-ta6.2
+Built from the reviewed candidate 3fbe215f4d3d as one commit on top of 00ca152e82ab (preview-u1-ta5).
 Development preview: drafts are shown for review and are labelled; nothing here is approved course content unless marked.

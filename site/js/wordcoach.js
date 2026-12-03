@@ -84,7 +84,7 @@
     if (!speak(w, Number(b.getAttribute("data-wc-rate")))) { b.disabled = true; b.title = "No built-in voice on this device"; }
   });
   function register() { var X = root.SL2; if (X && X.addRoute) X.addRoute("word-coach", { view: view, after: function () {} }); }
-  if (root.fetch) root.fetch("data/prototypes/word-coach.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  if (root.fetch) (root.SLProtoFetch ? root.SLProtoFetch("word-coach.json") : root.fetch("data/prototypes/word-coach.json", { cache: "no-cache" })).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (d) { D = d && d.schema === 1 && Array.isArray(d.words) ? d : null; index(); var g = doc && doc.querySelector(".wc-gallery"); if (g && D) g.outerHTML = view(); });
   register(); if (doc) doc.addEventListener("speakup:ready", register);
   root.SLWordCoach = { forTerm: forTerm, view: view, core: { syllables: syllables, panel: panel }, data: function () { return D; } };

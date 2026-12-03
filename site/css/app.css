@@ -17,6 +17,11 @@
   --sh-1: 0 1px 2px rgba(20, 27, 46, .06), 0 2px 8px rgba(20, 27, 46, .05); --sh-2: 0 10px 30px rgba(20, 27, 46, .14);
   --t-fast: 140ms; --t-med: 200ms; --t-slow: 250ms; --ease: cubic-bezier(.2, .7, .2, 1);
   --focus: 3px solid #14666C;
+  /* TA6.2 module identities (Mr. Bennett, Dec 2, 15:41): accent, tint, text-safe ink. Module 4's ink is darkened to #8F5C1A
+     because #9A641D measures 4.42:1 on its tint. Used only in module views; dashboard and teacher views stay neutral. */
+  --m1: #14666C; --m1-tint: #E7F2F2; --m1-ink: #14666C; --m2: #315D92; --m2-tint: #E8EFF9; --m2-ink: #315D92;
+  --m3: #496E43; --m3-tint: #E8F2E6; --m3-ink: #496E43; --m4: #9A641D; --m4-tint: #FBF0DF; --m4-ink: #8F5C1A;
+  --m5: #77539A; --m5-tint: #F0E9F7; --m5-ink: #77539A; --m6: #922F40; --m6-tint: #F7E7E9; --m6-ink: #922F40;
 }
 :root[data-theme="dark"] {
   --app-bg: #141B2E; --app-surface: #202940; --app-surface-2: #262F49; --app-line: #37435F; --app-ink: #EEF1F6; --app-text: #D7DEEA; --app-muted: #AEB8CB;
@@ -25,6 +30,9 @@
   --app-chip: #2A3550; --app-chip-on: #8DD7BC; --app-chip-on-ink: #10202A; --app-track: #37435F;
   --sh-1: 0 1px 2px rgba(0, 0, 0, .3); --sh-2: 0 14px 40px rgba(0, 0, 0, .45);
   --focus: 3px solid #8DD7BC;
+  --m1: #90D5D6; --m1-tint: #162E34; --m1-ink: #90D5D6; --m2: #A9C8F5; --m2-tint: #1C2C46; --m2-ink: #A9C8F5;
+  --m3: #ACD4A4; --m3-tint: #203628; --m3-ink: #ACD4A4; --m4: #F2CC8D; --m4-tint: #392E20; --m4-ink: #F2CC8D;
+  --m5: #D5B9F3; --m5-tint: #30243F; --m5-ink: #D5B9F3; --m6: #F1B0BA; --m6-tint: #39242D; --m6-ink: #F1B0BA;
 }
 
 /* ---------- header (every page): a deep navy band in both themes ---------- */
@@ -1554,10 +1562,13 @@ button.rc { cursor: pointer; } button.rc:focus-visible { outline: 3px solid var(
 .swt-tile, .swt-focus { transition: border-color .15s ease; }
 @media (prefers-reduced-motion: reduce) { .swt-tile, .swt-focus { transition: none; } }
 /* TA1-25 (Nov 30): small portraits (or the initial) beside each line; the name is always written. */
-.cv-sp { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
-.cv-av { width: 32px; height: 32px; flex: none; border-radius: 50%; border: 2px solid var(--app-line); } /* square portraits: never cropped */
-.cv-av-i { display: inline-flex; align-items: center; justify-content: center; background: var(--app-teal-bg); color: var(--app-ink); font-weight: 800; font-size: .95rem; }
-.cv-turn.is-now .cv-av { border-color: var(--app-teal); box-shadow: 0 0 0 2px var(--app-teal); }
+/* TA5-W01 (Dec 2): 48 px circles ringed in the character's registry accent (--cv-accent, set inline from the registry;
+   the line keeps its own accent + edge pattern, so color is never the only cue). Same size for portrait and initial. */
+.cv-sp { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: 4px; }
+.cv-av { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 3px solid var(--cv-accent, var(--app-line)); background: var(--app-surface); } /* square portraits: never cropped */
+.cv-av-i { display: inline-flex; align-items: center; justify-content: center; background: var(--app-teal-bg); color: var(--app-ink); font-weight: 800; font-size: 1.25rem; line-height: 1; }
+.cv-person img, .cv-initial { border-color: var(--cv-accent, var(--app-line)); border-width: 3px; }
+.cv-turn.is-now .cv-av { border-color: var(--app-teal); box-shadow: 0 0 0 3px var(--app-teal); }
 @media (prefers-reduced-motion: reduce) { .cv-av { transition: none; } }
 /* TA1-23 (Nov 30): SkillScore Challenge introduction and progress card (green 80, blue 90, gold 100 as in TA1-18). */
 .si { border: 1px solid var(--app-line); border-radius: var(--r-lg, 16px); padding: var(--sp-4); background: var(--app-surface, #fff); }
@@ -1739,3 +1750,113 @@ button.rc { cursor: pointer; } button.rc:focus-visible { outline: 3px solid var(
 .or-preview { border-style: dashed; }
 .or-more { margin: 12px 0; } .or-more summary { cursor: pointer; font-weight: 700; color: var(--app-teal); min-height: 32px; }
 .or-fig { margin: 10px 0 0; } .or-fig img { width: 100%; height: auto; border: 1px solid var(--app-line); border-radius: var(--r-md); }
+/* TA6.1 (Dec 2): the non-blocking "Recommended next" note on a goals screen, and the module-closed panel. */
+.cm-nudge { margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-3); border-left: 4px solid var(--app-teal); background: var(--app-teal-bg); border-radius: var(--r-md); font-size: var(--fs-sm); }
+.lr-closed h1 { outline: none; }
+
+
+/* ---------- TA6.2 module identity (Dec 2): module views only; never color alone (the band names the module and motif) ---------- */
+[data-module="1"] { --mod: var(--m1); --mod-tint: var(--m1-tint); --mod-ink: var(--m1-ink); }
+[data-module="2"] { --mod: var(--m2); --mod-tint: var(--m2-tint); --mod-ink: var(--m2-ink); }
+[data-module="3"] { --mod: var(--m3); --mod-tint: var(--m3-tint); --mod-ink: var(--m3-ink); }
+[data-module="4"] { --mod: var(--m4); --mod-tint: var(--m4-tint); --mod-ink: var(--m4-ink); }
+[data-module="5"] { --mod: var(--m5); --mod-tint: var(--m5-tint); --mod-ink: var(--m5-ink); }
+[data-module="6"] { --mod: var(--m6); --mod-tint: var(--m6-tint); --mod-ink: var(--m6-ink); }
+.mod-band { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 18px; padding: 10px 16px; border-radius: var(--r-md); background: var(--mod-tint); color: var(--app-ink); border-left: 6px solid var(--mod); font-size: 14px; }
+.mod-band-ic { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--mod); color: var(--app-surface); font-size: 16px; line-height: 1; }
+.mod-band-n { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; color: var(--mod-ink); }
+.mod-band-t { font-weight: 700; }
+.mod-band-m { margin-left: auto; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--mod-ink); border: 1.5px solid var(--mod); border-radius: var(--r-pill); padding: 2px 10px; }
+@media (max-width: 600px) { .mod-band { padding: 6px 12px; font-size: 13px; margin-bottom: 12px; } .mod-band-t { display: none; } .mod-band-ic { width: 26px; height: 26px; font-size: 14px; } }
+[data-module] .cm-eyebrow, [data-module] .cm-kick, [data-module] .lr-kicker, [data-module] .lr-head > .app-eyebrow, [data-module] .sl2-kicker { color: var(--mod-ink); }
+[data-module] .cm-bar span, [data-module] .lr-bar > span { background: var(--mod); }
+[data-module] .cm-card, [data-module] .lr-wrap .lr-card { border-top: 5px solid var(--mod); }
+.cm-unit[data-module] > details > summary { border-left: 4px solid transparent; padding-left: 10px; }
+.cm-unit.is-current[data-module] > details > summary, .cm-unit[data-module]:not(.is-locked) > details > summary { border-left-color: var(--mod); }
+.cm-unit.is-current[data-module] .cm-mapstate { color: var(--mod-ink); }
+@media print { .mod-band { display: none; } }
+
+/* ---------- TA6.2 dashboard (Today): one dominant action, then two cards; neutral theme ---------- */
+.app-dash .sl2-h1 { margin-bottom: 6px; }
+.dash-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; margin: 18px 0 22px; padding: clamp(20px, 3vw, 34px); border-radius: var(--r-lg); background: var(--app-surface); border: 1px solid var(--app-line); box-shadow: var(--sh-1); position: relative; overflow: hidden; }
+.dash-hero::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 8px; background: var(--acc, var(--app-teal)); }
+.dash-kick { margin: 0 0 4px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--app-muted); }
+.dash-h { font-size: clamp(24px, 2.6vw, 32px); margin: 0 0 6px; color: var(--app-ink); }
+.dash-line { margin: 0 0 16px; color: var(--app-text); }
+.dash-go { font-size: 18px; padding: 14px 26px; min-height: 52px; }
+.dash-done { font-weight: 800; color: var(--app-teal); font-size: 18px; margin: 0 0 8px; }
+.dash-hero-art { width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center; background: var(--app-teal-bg); color: var(--app-teal); }
+.dash-hero-art .app-unitart { width: 72px; height: 72px; }
+.dash-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; margin: 0 0 18px; }
+.dash-list { list-style: none; padding: 0; margin: 8px 0 12px; }
+.dash-list li { padding: 10px 0; border-bottom: 1px solid var(--app-line); }
+.dash-list li:last-child { border-bottom: 0; }
+.dash-list a { font-weight: 700; }
+.dash-ok { color: var(--app-teal); font-weight: 700; }
+.dash-big { font-size: 20px; margin: 6px 0 12px; } .dash-big b { font-size: 40px; line-height: 1; color: var(--app-ink); margin-right: 4px; }
+@media (max-width: 760px) { .dash-grid { grid-template-columns: 1fr; } .dash-hero { grid-template-columns: 1fr; } .dash-hero-art { display: none; } }
+
+/* ---------- TA6.2 Resources: Calendar, Learning Labs and Course essentials moved here from the header ---------- */
+.res-quick { list-style: none; padding: 0; margin: 18px 0 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+/* Dec 2 review fix: ".sl2 a" (student.css) out-ranked ".res-q", so the titles took the dark ink on the navy card in light
+   mode. Every foreground here is set at higher specificity, in both themes. */
+.sl2 .res-q, .sl2 .res-q:visited { display: flex; gap: 14px; align-items: center; padding: 16px 18px; border-radius: var(--r-md); background: var(--app-header); color: var(--app-header-ink); text-decoration: none; min-height: 76px; border: 2px solid transparent; }
+.sl2 .res-q:hover { background: #22325A; color: var(--app-header-ink); border-color: #8DD7BC; }
+.sl2 .res-q:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.sl2 .res-q:focus-visible { outline: 3px solid var(--app-teal); outline-offset: 3px; color: var(--app-header-ink); border-color: #8DD7BC; }
+.sl2 .res-q b { display: block; font-size: 17px; color: var(--app-header-ink); } .sl2 .res-q span span { display: block; font-size: 13px; color: var(--app-header-muted); }
+.res-q-ic { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: rgba(255, 255, 255, .1); color: #8DD7BC; font-size: 20px; }
+@media (max-width: 760px) { .res-quick { grid-template-columns: 1fr; } }
+
+/* ---------- TA6.2 required onboarding (D4): one step at a time ---------- */
+.onb-compass { font-size: 56px; line-height: 1; }
+.onb-steps { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 10px; }
+.onb-steps li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-md); background: var(--app-surface); border: 1px solid var(--app-line); }
+.onb-steps li.is-now { border: 2px solid var(--app-teal); }
+.onb-steps li.is-done { opacity: .85; }
+.onb-n { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--app-chip); color: var(--app-ink); }
+.onb-steps li.is-done .onb-n, .onb-steps li.is-now .onb-n { background: var(--app-teal); color: var(--app-on-teal); }
+.onb-t { margin: 0 0 2px; font-weight: 800; }
+.or-first .lr-lockicon { font-size: 40px; }
+.dash-hero-art .app-unitart { background: transparent; }
+:root[data-theme="dark"] .sl2 .res-q { background: var(--app-surface); border-color: var(--app-line); }
+:root[data-theme="dark"] .sl2 .res-q:hover { background: var(--app-surface-2); border-color: #8DD7BC; }
+:root[data-theme="dark"] .sl2 .res-q b { color: var(--app-ink); } :root[data-theme="dark"] .sl2 .res-q span span { color: var(--app-muted); }
+
+/* ---------- TA6.2 Teacher Workspace landing (neutral) ---------- */
+.tw-grid { list-style: none; padding: 0; margin: 16px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.tw-card { background: var(--app-surface); border: 1px solid var(--app-line); border-radius: var(--r-lg); padding: 20px; box-shadow: var(--sh-1); display: flex; flex-direction: column; }
+.tw-card .sl2-h3 { margin: 6px 0 8px; }
+.tw-ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--app-teal-bg); color: var(--app-teal); font-weight: 800; font-size: 18px; }
+.tw-links { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+.tw-code { font-size: 34px; font-weight: 800; letter-spacing: .12em; margin: 4px 0; color: var(--app-ink); font-variant-numeric: tabular-nums; }
+.tw-mods { list-style: none; padding: 0; margin: 0 0 8px; font-size: 14px; } .tw-mods li { padding: 3px 0; }
+.tw-state { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: var(--r-pill); background: var(--app-chip); display: inline-block; }
+.tw-state.is-draft { background: #FFF1D6; color: #6B4300; }
+:root[data-theme="dark"] .tw-state.is-draft { background: #4A3410; color: #FCE7C8; }
+.tw-d7 summary { cursor: pointer; font-weight: 700; }
+
+/* ---------- TA6.2 Explore the Tip (extends Remember & Explore): why, explanation, example, less vs more effective ---------- */
+.ex-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+.ex-cmp p { margin: 0; padding: 10px 12px; border-radius: var(--r-sm); font-size: 15px; }
+.ex-less { background: var(--app-surface-2); border-left: 4px solid var(--app-muted); }
+.ex-more2 { background: var(--app-teal-bg); border-left: 4px solid var(--app-teal); }
+.ex-cmp .ex-k { display: block; margin-bottom: 2px; }
+@media (max-width: 600px) { .ex-cmp { grid-template-columns: 1fr; } }
+
+/* ---------- TA6.2 Module visual refinement (Module 1 first): layout by instructional purpose, fewer identical boxes ----------
+   Same content and order; only presentation changes. Vocabulary reads as a glossary, examples as scenarios, practice as an
+   invitation to act, takeaways as a summary panel. Colors come from the module tokens; words still say what each part is. */
+[data-module] .lr-card .lr-h2 { letter-spacing: -.01em; }
+[data-module] .lr-card .lr-h2::after { content: ""; display: block; width: 56px; height: 4px; border-radius: 4px; background: var(--mod); margin-top: 10px; }
+[data-module] .lr-type-vocabulary .lr-vocab { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+[data-module] .lr-type-vocabulary .lr-term { border: 0; border-left: 5px solid var(--mod); border-radius: 0 var(--r-md) var(--r-md) 0; background: var(--mod-tint); }
+[data-module] .lr-type-vocabulary .lr-term dt { color: var(--mod-ink); }
+[data-module] .lr-type-example .lr-content { background: var(--app-surface-2); border-radius: var(--r-md); padding: 16px 20px; border-left: 5px solid var(--mod); }
+[data-module] .lr-type-practice { background: linear-gradient(180deg, var(--mod-tint), var(--app-surface) 160px); }
+[data-module] .lr-type-takeaways .lr-take li { background: var(--mod-tint); border-left: 4px solid var(--mod); border-radius: 0 var(--r-md) var(--r-md) 0; }
+[data-module] .lr-type-takeaways .lr-star { color: var(--mod-ink); }
+[data-module] .ex-card { border-top: 4px solid var(--mod); }
+[data-module] .ex-icon { color: var(--mod-ink); }
+@media (prefers-reduced-motion: reduce) { [data-module] .lr-card .lr-h2::after { transition: none; } }
+@media print { [data-module] .lr-card .lr-h2::after { display: none; } }

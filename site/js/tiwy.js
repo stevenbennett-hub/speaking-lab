@@ -51,7 +51,7 @@
     var box = take.querySelector(".tw-ach"); var html = progressHtml(x.lang, justDone, newly);
     if (box) box.outerHTML = html; else take.insertAdjacentHTML("beforeend", html);
   });
-  if (root.fetch) root.fetch("data/prototypes/tiwy-achievements.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  if (root.fetch) (root.SLProtoFetch ? root.SLProtoFetch("tiwy-achievements.json") : root.fetch("data/prototypes/tiwy-achievements.json", { cache: "no-cache" })).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (d) { D = d && d.schema === 1 && Array.isArray(d.levels) ? d : null; });
   root.SLTiwy = { on: on, status: status, collectionHtml: collectionHtml, progressHtml: function (l) { return D ? progressHtml(l, false, null) : ""; }, KEY: KEY, data: function () { return D; } };
 })(typeof window !== "undefined" ? window : globalThis);

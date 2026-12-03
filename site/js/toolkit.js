@@ -131,7 +131,7 @@
     return { strategies: names, when: P.when || "", routine: P.routine || "", rung: P.rung ? (e2 ? D.ladder[P.rung - 1].es : D.ladder[P.rung - 1].en) : "", on: P.edited || P.on || "" };
   }
   function register() { var X = root.SL2; if (X && X.addRoute) X.addRoute("anxiety-toolkit", { view: function () { return view(); }, after: function (r) { var id = String(root.location.hash).split("/")[2]; if (id) { var el = doc.getElementById("tk-" + id); if (el) el.scrollIntoView({ block: "start" }); } } }); }
-  if (root.fetch) root.fetch("data/prototypes/anxiety-toolkit.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  if (root.fetch) (root.SLProtoFetch ? root.SLProtoFetch("anxiety-toolkit.json") : root.fetch("data/prototypes/anxiety-toolkit.json", { cache: "no-cache" })).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (d) { D = d && d.schema === 1 && Array.isArray(d.sections) ? d : null; if (D && doc.querySelector(".app-view") && /^#\/anxiety-toolkit/.test(root.location.hash)) { var m = doc.getElementById("sl2-main"); if (m) m.outerHTML = view(); } });
   register(); if (doc) doc.addEventListener("speakup:ready", register);
   root.SLToolkit = { view: view, reminderHtml: reminderHtml, planSummary: planSummary, core: { cleanPlan: cleanPlan, KEY: KEY }, data: function () { return D; } };

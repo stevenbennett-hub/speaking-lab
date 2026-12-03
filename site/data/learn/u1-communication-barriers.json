@@ -265,7 +265,7 @@
    },
    "image": {
     "src": {
-     "en": "media/learn/u1-communication-barriers/noise-four-types.en.svg",
+     "en": "media/learn/u1-communication-barriers/noise-four-types-v2.en.webp",
      "es": "media/learn/u1-communication-barriers/noise-four-types.es.svg"
     },
     "present": true,
@@ -279,13 +279,16 @@
      "en": "Noise is more than sound. Physical noise. Environmental interference. Construction outside. Psychological noise. Thoughts and emotions. Worry about a speech. Physiological noise. Bodily conditions. Fatigue or hunger. Semantic noise. Difficulty with meaning. An unfamiliar word.",
      "es": "El ruido es más que sonido. Ruido físico. Distracción del entorno. Obras afuera. Ruido psicológico. Pensamientos y emociones. Preocupación por hablar. Ruido fisiológico. Condiciones del cuerpo. Cansancio o hambre. Ruido semántico. Dificultades de significado. Una palabra desconocida."
     },
-    "credit": "Original bilingual SVG diagram composed with ChatGPT (AI-assisted) for The Speaking Lab; TA1 graphics package, Nov 30, 2026",
+    "credit": "Original AI-generated instructional illustration created for The Speaking Lab using OpenAI's ChatGPT image generation",
     "license": "original",
-    "width": 1200,
-    "height": 615,
+    "width": 1448,
+    "height": 1086,
     "caption": {
      "en": "Four kinds of noise. Your textbook calls physical noise contextual and physiological noise physical.",
      "es": "Cuatro tipos de ruido. Tu libro llama contextual al ruido físico y físico al ruido fisiológico."
+    },
+    "review": {
+     "ta6": "draft: English illustration supplied Dec 2, 15:35 (ChatGPT image generation, confirmed 16:51); a visually equivalent Spanish version will follow, and the Spanish view keeps the TA1 SVG until it is reviewed; previous English SVG kept for rollback: media/learn/u1-communication-barriers/noise-four-types.en.svg"
     }
    }
   },

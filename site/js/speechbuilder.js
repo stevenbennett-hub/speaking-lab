@@ -242,7 +242,7 @@
     X.addRoute("speech-builder", { view: function () { return builderView(); } });
     X.addRoute("note-cards", { view: function () { return cardsView(); } });
   }
-  if (root.fetch) root.fetch("data/prototypes/speech-builder.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  if (root.fetch) (root.SLProtoFetch ? root.SLProtoFetch("speech-builder.json") : root.fetch("data/prototypes/speech-builder.json", { cache: "no-cache" })).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (d) { D = d && d.schema === 1 && d.example ? d : null; try { var h = root.location.hash || ""; if (D && /^#\/(speech-builder|note-cards)/.test(h) && X && X.refresh) X.refresh(); } catch (e) {} });
   root.SLSpeech = { on: on, lessonHtml: lessonHtml, replacesImage: replacesImage, KEY: KEY, core: { sections: sections, cardsOf: cardsOf, outlineText: outlineText, cardsText: cardsText, blank: blank, cueOf: cueOf }, data: function () { return D; } };
 })(typeof window !== "undefined" ? window : globalThis);

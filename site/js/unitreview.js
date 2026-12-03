@@ -411,11 +411,20 @@
   function after(r) {
     var a = r && r.args && r.args[0], m = /^u(\d)$/.exec(a || "u1"), n = m ? Number(m[1]) : 1;
     if (n !== ST.unit) { ST = { step: 0, unit: n, quiz: null, conn: {} }; }
+    // TA6.1 (D3): the formative Module Review opens with its module (closes the TA5-W02 gap: it had no date check).
+    // SLLearn.moduleClosed uses SL2.unitOpen, so the teacher view and the development preview behave as before.
+    var LN = root.SLLearn, mc = LN && LN.moduleClosed ? LN.moduleClosed("u" + n + "-review") : null;
+    if (mc) { var el0 = document.getElementById("ur-root"); if (el0) { el0.innerHTML = LN.closedHtml(mc); var h0 = el0.querySelector("h1"); if (h0) h0.focus(); } return; }
+    // TA6.2 (D4): the Classroom Orientation comes first (student rules only; never the teacher view).
+    var orientP = LN && LN.orientLoaded ? LN.orientLoaded() : Promise.resolve();
+    orientP.then(function () {
+    if (LN && LN.orientOf && LN.orientOf("u" + n + "-review")) { var el1 = document.getElementById("ur-root"); if (el1) { el1.innerHTML = '<div class="sl2-card">' + LN.orientHtml({ id: "u" + n + "-review" }) + "</div>"; var h1 = el1.querySelector("#lr-lock-h"); if (h1) h1.focus(); } return; }
     Promise.all([getJ("data/learn/review/u" + n + ".json"), getJ("data/lesson-badges.json")]).then(function (res) {
       var D = res[0], el = document.getElementById("ur-root"); ST.badges = res[1];
       if (!D || validate(D).length) { R = null; if (el) el.innerHTML = '<div class="sl2-card lr-msg"><h1 class="sl2-h1">' + L2("Coming soon", "Próximamente") + "</h1><p>" + L2("The module review is being prepared.", "El repaso del módulo se está preparando.") + "</p></div>"; return; }
       R = D;
       return Promise.all(arr(R.lessons).map(function (l) { return LESSONS[l] ? null : getJ("data/learn/" + l + ".json").then(function (L) { if (L) LESSONS[l] = L; }); })).then(function () { return draw(); });
+    });
     });
   }
   document.addEventListener("click", function (e) { if (document.getElementById("ur-root")) onClick(e); });

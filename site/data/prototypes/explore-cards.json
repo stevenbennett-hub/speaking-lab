@@ -2,7 +2,10 @@
  "$comment": "TA1-15 (Mr. Bennett, Nov 30, 2026): Remember & Explore, interactive key-idea review cards on a lesson's takeaways card (Claude draft for review; Spanish machine-reviewed). The front is the lesson's own takeaway, word for word (the lesson file is never changed); the back deepens it: a student-friendly explanation, an example, a strategy, an optional college extension, related vocabulary and Theory Library entries. Never a check, never required, never a SkillScore answer; nothing is stored. Narration ids explore:<lesson>:<n>:front|back are listed in docs/learn/narration/narration-explore-proposed.csv (proposed; nothing generated). The production filter removes this file until it is approved. Docs: docs/c12/explore/REMEMBER_AND_EXPLORE.md.",
  "schema": 1,
  "status": "draft",
- "review": { "en": "draft", "es": "draft" },
+ "review": {
+  "en": "draft",
+  "es": "draft"
+ },
  "lessons": {
   "u1-speech-anxiety": {
    "card": "c09",
@@ -10,34 +13,178 @@
     {
      "icon": "shield",
      "point": 0,
-     "invite": { "en": "Why don't nerves decide how well you speak?", "es": "¿Por qué los nervios no deciden qué tan bien hablas?" },
-     "explain": { "en": "Nerves are your body getting ready: a faster heartbeat and extra energy are the same reactions you feel before a game or a test. They tell you the moment matters to you. They do not measure your skill, and most listeners never notice them.", "es": "Los nervios son tu cuerpo preparándose: el corazón rápido y la energía extra son las mismas reacciones que sientes antes de un partido o un examen. Te dicen que el momento te importa. No miden tu habilidad, y la mayoría del público ni siquiera los nota." },
-     "example": { "en": "A starting point guard feels her heart racing before tip-off, and she still runs the plays she practiced. The nerves came along; they didn't take over.", "es": "Una base titular siente el corazón acelerado antes del salto inicial y aun así ejecuta las jugadas que practicó. Los nervios la acompañaron; no tomaron el control." },
-     "strategy": { "en": "When you notice nerves, name them to yourself (\"This is my body getting ready\") instead of \"I'm bad at this.\"", "es": "Cuando notes los nervios, nómbralos para ti (\"Es mi cuerpo preparándose\") en lugar de \"Soy malo para esto\"." },
-     "college": { "en": "Researchers call this communication apprehension. How you interpret arousal, as threat or as readiness, shapes how it affects your performance.", "es": "Los investigadores lo llaman aprensión comunicativa. La forma en que interpretas la activación, como amenaza o como preparación, influye en cómo afecta tu desempeño." },
-     "vocab": ["speech-anxiety"],
-     "theory": ["apprehension", "self-concept"]
+     "invite": {
+      "en": "Why don't nerves decide how well you speak?",
+      "es": "¿Por qué los nervios no deciden qué tan bien hablas?"
+     },
+     "explain": {
+      "en": "Nerves are your body getting ready: a faster heartbeat and extra energy are the same reactions you feel before a game or a test. They tell you the moment matters to you. They do not measure your skill, and most listeners never notice them.",
+      "es": "Los nervios son tu cuerpo preparándose: el corazón rápido y la energía extra son las mismas reacciones que sientes antes de un partido o un examen. Te dicen que el momento te importa. No miden tu habilidad, y la mayoría del público ni siquiera los nota."
+     },
+     "example": {
+      "en": "A starting point guard feels her heart racing before tip-off, and she still runs the plays she practiced. The nerves came along; they didn't take over.",
+      "es": "Una base titular siente el corazón acelerado antes del salto inicial y aun así ejecuta las jugadas que practicó. Los nervios la acompañaron; no tomaron el control."
+     },
+     "strategy": {
+      "en": "When you notice nerves, name them to yourself (\"This is my body getting ready\") instead of \"I'm bad at this.\"",
+      "es": "Cuando notes los nervios, nómbralos para ti (\"Es mi cuerpo preparándose\") en lugar de \"Soy malo para esto\"."
+     },
+     "college": {
+      "en": "Researchers call this communication apprehension. How you interpret arousal, as threat or as readiness, shapes how it affects your performance.",
+      "es": "Los investigadores lo llaman aprensión comunicativa. La forma en que interpretas la activación, como amenaza o como preparación, influye en cómo afecta tu desempeño."
+     },
+     "vocab": [
+      "speech-anxiety"
+     ],
+     "theory": [
+      "apprehension",
+      "self-concept"
+     ]
     },
     {
      "icon": "list",
      "point": 1,
-     "invite": { "en": "What makes a strategy \"manageable\"?", "es": "¿Qué hace que una estrategia sea \"manejable\"?" },
-     "explain": { "en": "A manageable strategy is one you can actually do in the minutes before you speak, without special equipment or a big change. Two is enough: one to calm your body and one to steady your message.", "es": "Una estrategia manejable es una que de verdad puedes hacer en los minutos antes de hablar, sin equipo especial ni grandes cambios. Dos son suficientes: una para calmar el cuerpo y otra para afianzar tu mensaje." },
-     "example": { "en": "Before his turn, Mateo takes three slow breaths (body) and reads his first sentence once from his key-word card (message).", "es": "Antes de su turno, Mateo respira lento tres veces (cuerpo) y lee una vez su primera oración en su tarjeta de palabras clave (mensaje)." },
-     "strategy": { "en": "Pick your two now and write them as \"When I feel ___, I can ___.\" Use the same two every time so they become automatic.", "es": "Elige tus dos ahora y escríbelas como \"Cuando me siento ___, puedo ___\". Usa las mismas dos cada vez para que se vuelvan automáticas." },
-     "college": { "en": "Pairing a physiological strategy (breathing) with a cognitive one (a clear thesis to focus on) addresses both sides of apprehension.", "es": "Combinar una estrategia fisiológica (la respiración) con una cognitiva (una tesis clara en la cual enfocarte) atiende los dos lados de la aprensión." },
-     "vocab": ["strategy"],
-     "theory": ["apprehension"]
+     "invite": {
+      "en": "What makes a strategy \"manageable\"?",
+      "es": "¿Qué hace que una estrategia sea \"manejable\"?"
+     },
+     "explain": {
+      "en": "A manageable strategy is one you can actually do in the minutes before you speak, without special equipment or a big change. Two is enough: one to calm your body and one to steady your message.",
+      "es": "Una estrategia manejable es una que de verdad puedes hacer en los minutos antes de hablar, sin equipo especial ni grandes cambios. Dos son suficientes: una para calmar el cuerpo y otra para afianzar tu mensaje."
+     },
+     "example": {
+      "en": "Before his turn, Mateo takes three slow breaths (body) and reads his first sentence once from his key-word card (message).",
+      "es": "Antes de su turno, Mateo respira lento tres veces (cuerpo) y lee una vez su primera oración en su tarjeta de palabras clave (mensaje)."
+     },
+     "strategy": {
+      "en": "Pick your two now and write them as \"When I feel ___, I can ___.\" Use the same two every time so they become automatic.",
+      "es": "Elige tus dos ahora y escríbelas como \"Cuando me siento ___, puedo ___\". Usa las mismas dos cada vez para que se vuelvan automáticas."
+     },
+     "college": {
+      "en": "Pairing a physiological strategy (breathing) with a cognitive one (a clear thesis to focus on) addresses both sides of apprehension.",
+      "es": "Combinar una estrategia fisiológica (la respiración) con una cognitiva (una tesis clara en la cual enfocarte) atiende los dos lados de la aprensión."
+     },
+     "vocab": [
+      "strategy"
+     ],
+     "theory": [
+      "apprehension"
+     ]
     },
     {
      "icon": "mic",
      "point": 2,
-     "invite": { "en": "Why practice the opening first?", "es": "¿Por qué ensayar primero el inicio?" },
-     "explain": { "en": "Nerves are usually strongest in the first moments. If your opening is ready, you start with something you know well, and your confidence grows as you keep going. A meaningful opening also tells listeners why your message matters.", "es": "Los nervios suelen ser más fuertes en los primeros momentos. Si tu inicio está listo, empiezas con algo que conoces bien y tu confianza crece mientras avanzas. Un inicio significativo también le dice al público por qué tu mensaje importa." },
-     "example": { "en": "Imani practices her first two sentences about her grandmother's sewing kit out loud three times, so the start of her artifact speech feels familiar.", "es": "Imani ensaya en voz alta tres veces sus dos primeras oraciones sobre el costurero de su abuela, para que el inicio de su discurso del objeto significativo le resulte familiar." },
-     "strategy": { "en": "Rehearse your opening out loud, not just in your head, and stop to breathe for one second after it.", "es": "Ensaya tu inicio en voz alta, no solo en tu mente, y haz una pausa de un segundo para respirar después." },
-     "vocab": ["rehearsal"],
+     "invite": {
+      "en": "Why practice the opening first?",
+      "es": "¿Por qué ensayar primero el inicio?"
+     },
+     "explain": {
+      "en": "Nerves are usually strongest in the first moments. If your opening is ready, you start with something you know well, and your confidence grows as you keep going. A meaningful opening also tells listeners why your message matters.",
+      "es": "Los nervios suelen ser más fuertes en los primeros momentos. Si tu inicio está listo, empiezas con algo que conoces bien y tu confianza crece mientras avanzas. Un inicio significativo también le dice al público por qué tu mensaje importa."
+     },
+     "example": {
+      "en": "Imani practices her first two sentences about her grandmother's sewing kit out loud three times, so the start of her artifact speech feels familiar.",
+      "es": "Imani ensaya en voz alta tres veces sus dos primeras oraciones sobre el costurero de su abuela, para que el inicio de su discurso del objeto significativo le resulte familiar."
+     },
+     "strategy": {
+      "en": "Rehearse your opening out loud, not just in your head, and stop to breathe for one second after it.",
+      "es": "Ensaya tu inicio en voz alta, no solo en tu mente, y haz una pausa de un segundo para respirar después."
+     },
+     "vocab": [
+      "rehearsal"
+     ],
      "theory": []
+    }
+   ]
+  },
+  "u1-communication-barriers": {
+   "card": "c08",
+   "kind": "tip",
+   "review": "TA6.2 Explore the Tip (Mr. Bennett, Dec 2, 15:35; authorized 16:51): Claude draft for review. The fronts are the lesson's own takeaways, word for word; the backs are new draft text (why, explanation, example, less vs more effective). Spanish pending fluent review. Never required, scored or stored.",
+   "cards": [
+    {
+     "icon": "list",
+     "point": 0,
+     "invite": {
+      "en": "Why do exact words prevent confusion?",
+      "es": "¿Por qué las palabras exactas evitan confusiones?"
+     },
+     "why": {
+      "en": "Listeners fill gaps with their own meanings. A shared reference point gives both of you the same picture.",
+      "es": "Quien escucha llena los vacíos con sus propios significados. Un punto de referencia compartido les da a ambos la misma imagen."
+     },
+     "explain": {
+      "en": "Choose specific words (times, names, places) and connect them to something your listener already knows.",
+      "es": "Elige palabras específicas (horas, nombres, lugares) y relaciónalas con algo que tu público ya conoce."
+     },
+     "example": {
+      "en": "A student giving directions names the library doors and the time instead of saying \"over there, after school.\"",
+      "es": "Un estudiante que da indicaciones nombra las puertas de la biblioteca y la hora en lugar de decir \"allá, después de clase\"."
+     },
+     "less": {
+      "en": "\"Meet me over there after school.\"",
+      "es": "\"Nos vemos allá después de clase\"."
+     },
+     "more": {
+      "en": "\"Meet me by the library doors at 3:10.\"",
+      "es": "\"Nos vemos junto a las puertas de la biblioteca a las 3:10\"."
+     }
+    },
+    {
+     "icon": "idea",
+     "point": 1,
+     "invite": {
+      "en": "What should you do when a message isn't clear?",
+      "es": "¿Qué debes hacer cuando un mensaje no está claro?"
+     },
+     "why": {
+      "en": "A guess can turn a small misunderstanding into a bigger one. A question repairs it right away.",
+      "es": "Adivinar puede convertir un pequeño malentendido en uno más grande. Una pregunta lo aclara de inmediato."
+     },
+     "explain": {
+      "en": "When something is unclear, ask a short, respectful question to check the meaning before you act.",
+      "es": "Cuando algo no esté claro, haz una pregunta breve y respetuosa para confirmar el significado antes de actuar."
+     },
+     "example": {
+      "en": "Before starting, a student checks which part of the assignment is due first.",
+      "es": "Antes de empezar, una estudiante confirma qué parte de la tarea se entrega primero."
+     },
+     "less": {
+      "en": "Guessing what the directions mean and starting the wrong task.",
+      "es": "Adivinar qué significan las instrucciones y empezar la tarea equivocada."
+     },
+     "more": {
+      "en": "\"Can I check: is the outline due Thursday, or the full speech?\"",
+      "es": "\"¿Puedo confirmar algo? ¿El jueves se entrega el esquema o el discurso completo?\""
+     }
+    },
+    {
+     "icon": "mic",
+     "point": 2,
+     "invite": {
+      "en": "How do you know your message landed?",
+      "es": "¿Cómo sabes que tu mensaje llegó?"
+     },
+     "why": {
+      "en": "Feedback shows what the listener actually understood, so you can fix the gap.",
+      "es": "La retroalimentación muestra lo que la otra persona entendió de verdad, para que puedas corregir lo que falta."
+     },
+     "explain": {
+      "en": "Ask the listener to say the message back in their own words, then add or change words where their version differs.",
+      "es": "Pide a quien te escucha que repita el mensaje con sus propias palabras y luego agrega o cambia palabras donde su versión sea distinta."
+     },
+     "example": {
+      "en": "After giving directions, a speaker asks a classmate to repeat the steps and notices that one step was missing.",
+      "es": "Después de dar indicaciones, una oradora le pide a un compañero de clase que repita los pasos y nota que faltaba uno."
+     },
+     "less": {
+      "en": "\"Got it? Okay, good.\"",
+      "es": "\"¿Entendiste? Bueno, perfecto\"."
+     },
+     "more": {
+      "en": "\"Can you tell me the steps back? Oh, I left out step two. Here it is.\"",
+      "es": "\"¿Me repites los pasos? Ah, me faltó el paso dos. Aquí está\"."
+     }
     }
    ]
   }

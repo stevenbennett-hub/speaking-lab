@@ -73,7 +73,7 @@
     if (!sel) { fs.querySelector(".vd-fb").textContent = box.getAttribute("data-vd-lang") === "es" ? "Elige una respuesta primero." : "Choose an answer first."; return; }
     ANS[key] = { chosen: sel.value }; redraw(box, '[data-vd-check="' + q + '"]');
   });
-  if (root.fetch) root.fetch("data/prototypes/vocal-delivery.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  if (root.fetch) (root.SLProtoFetch ? root.SLProtoFetch("vocal-delivery.json") : root.fetch("data/prototypes/vocal-delivery.json", { cache: "no-cache" })).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (d) { D = d && d.schema === 1 && d.cards ? d : null; });
   root.SLVocal = { html: html, data: function () { return D; } };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -140,7 +140,7 @@
   // TA1-21 Supplement: the PVLEGS symbol beside each letter (js/speakingway.js; "" when that prototype is off).
   function swSym(id, n) { try { return root.SLSpeakingWay && root.SLSpeakingWay.symbol ? root.SLSpeakingWay.symbol(id, n) : ""; } catch (e) { return ""; } }
   function pilotOn() { try { return !!(PILOT && (PILOT.status === "approved" || (root.SLBuild && root.SLBuild.preview) || teacher() || /^(localhost|127\.0\.0\.1)$/.test(root.location.hostname) || root.location.protocol === "file:")); } catch (x) { return false; } }
-  if (root.fetch) root.fetch("data/prototypes/theory-pilot.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  if (root.fetch) (root.SLProtoFetch ? root.SLProtoFetch("theory-pilot.json") : root.fetch("data/prototypes/theory-pilot.json", { cache: "no-cache" })).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (d) { PILOT = d && d.schema === 1 && d.entries ? d : null; redrawPilot(); });
   /** Draw the pilot entry in place once both its data and the library are ready (either can arrive last). */
   function redrawPilot() {

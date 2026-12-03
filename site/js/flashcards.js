@@ -68,7 +68,7 @@
     else if (a === "ok" || a === "again-mark") { var id = box.getAttribute("data-fc-cur"); if (id) s.marks[id] = a === "ok" ? "ok" : "again"; }
     if (DRAW[key]) DRAW[key](focus);
   });
-  if (root.fetch) root.fetch("data/prototypes/review-flashcards.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  if (root.fetch) (root.SLProtoFetch ? root.SLProtoFetch("review-flashcards.json") : root.fetch("data/prototypes/review-flashcards.json", { cache: "no-cache" })).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (d) { D = d && d.schema === 1 && d.decks ? d : null; });
   root.SLFlash = { on: on, deck: deck, html: html, bind: bind, state: function (k) { return ST[k]; }, data: function () { return D; } };
 })(typeof window !== "undefined" ? window : globalThis);
