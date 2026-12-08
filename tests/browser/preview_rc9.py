@@ -16,7 +16,9 @@ else:
     SITE = os.path.abspath(ARG); root = tempfile.mkdtemp(prefix="pv9root-"); os.symlink(SITE, os.path.join(root, "speaking-lab-preview"))
     class Q(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
-    srv = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(Q, directory=root)); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    # Dec 7, 2026: a threading server. The single-threaded TCPServer let one held-open browser connection stall every other
+    # request, so the page sometimes never booted (the intermittent preview_staging / stable_release timeouts).
+    srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Q, directory=root)); threading.Thread(target=srv.serve_forever, daemon=True).start()
     # RC10: served under a non-local host name (mapped to 127.0.0.1 in the test browser only), so the page behaves as on the
     # published preview (SLDuke.reviewOnly and narration's isLocal() are false there), not as a local review copy.
     BASE = f"http://preview.speakinglab.test:{srv.server_address[1]}/speaking-lab-preview/"
@@ -70,7 +72,12 @@ with sync_playwright() as p:
     c.close()
     # student visitor (no teacher code), Spanish
     c, pg = ctx(b, lang="es")
-    go(pg, "#/speaking-way"); t = pg.locator("body").inner_text()
+    go(pg, "#/speaking-way")
+    # Updated Dec 3: the page says "Próximamente" until speaking-way.json has loaded; wait for the content (up to 10 s)
+    # instead of reading it after a fixed 1.2 s.
+    try: pg.wait_for_function("document.body.innerText.indexOf('serenidad y presencia') >= 0", timeout=10000)
+    except Exception: pass
+    t = pg.locator("body").inner_text()
     ok("Spanish: the Speaking Way with the proposed skill names", "serenidad y presencia" in t, t[:120])
     go(pg, "#/concept/u1-transactional-communication"); pg.wait_for_timeout(500)
     ok("student visitor: draft lessons are not opened as if approved (coming soon or locked)", "Próximamente" in pg.locator("body").inner_text() or "bloque" in pg.locator("body").inner_text().lower() or pg.locator(".lr-card, .cm-shell").count() == 0)

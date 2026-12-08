@@ -1,5 +1,5 @@
 {
-  "$comment": "Per-unit learning targets (hs / col), language objectives and sentence frames. Source: OBJ in site/index.html.",
+  "$comment": "Per-unit learning targets (hs / col), language objectives and sentence frames. Source: OBJ in site/index.html. TA6.2f (Dec 3, 2026, §4): framesEs gives the Spanish meaning shown under each English practice frame in Spanish mode (the frames stay English: they are practised in English). Unit 1: the first is Mr. Bennett's wording; the other three are Claude's, for fluent review.",
   "units": {
     "1": {
       "learn": {
@@ -24,6 +24,12 @@
         "One kind of noise was ___ because ___.",
         "I brought ___ because it shows that I ___.",
         "One thing you did well was ___. Next time, try ___."
+      ],
+      "framesEs": [
+        "El emisor es ___ y el receptor es ___.",
+        "Un tipo de ruido fue ___ porque ___.",
+        "Traje ___ porque muestra que yo ___.",
+        "Algo que hiciste bien fue ___. La próxima vez, intenta ___."
       ]
     },
     "2": {

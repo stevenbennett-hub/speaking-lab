@@ -274,7 +274,7 @@
     return '<p class="ur-scnk">' + L2("Situation ", "Situación ") + (arr(R.connections).indexOf(x.s) + 1) + " " + L2("of ", "de ") + arr(R.connections).length + " · " + L2("decision ", "decisión ") + (x.i + 1) + " " + L2("of ", "de ") + x.n + "</p>" +
       '<h3 class="ur-scnh">' + esc(tx(x.s.title)) + "</h3>" + (x.i === 0 ? lessonImg(x.s.image) : "") + '<p class="ur-setup">' + esc(tx(x.s.setup)) + "</p>" +
       '<fieldset class="ur-qbox"><legend class="ur-qtext">' + esc(tx(x.st.prompt)) + '</legend><div class="ur-answers">' + opts + "</div>" +
-      '<p><button type="button" class="btn primary" data-ur-conn="' + key + '">' + L2("Check my answer", "Revisar mi respuesta") + '</button></p><div aria-live="polite" id="urfb-' + key + '">' + fb + "</div></fieldset>" +
+      '<p><button type="button" class="btn primary" data-ur-conn="' + key + '">' + L2("Check my answer", "Comprobar mi respuesta") + '</button></p><div aria-live="polite" id="urfb-' + key + '">' + fb + "</div></fieldset>" +
       wordsFor(x.st.skills) + (T ? '<p class="sl2-small"><a href="#/theory">' + L2("Theory Library", "Biblioteca de teorías") + "</a></p>" : "");
   }
 

@@ -18,9 +18,13 @@
    decorative (alt=""). Nothing is stored, scored or sent. The production filter removes the data until it is approved. */
 (function (root) {
   "use strict";
-  var D = null;
+  var D = null, DONE = false, SYMDONE = false;   // Dec 3: data still loading vs not available (no "Coming soon" flash while loading)
+  /** Dec 3 (TA6.2c acceptance §6): a bilingual loading state (polite live region) instead of "Coming soon" while data loads;
+      the page redraws itself when the data arrives. "Coming soon" only when the data really is unavailable. */
+  function loadingHtml(es, title) { return '<div class="wrap sl2 app-view" id="sl2-main" data-notr><div class="sl2-card" data-sw-loading aria-busy="true"><h1 class="sl2-h1">' + title + '</h1><p role="status" aria-live="polite">' + (es ? "Cargando…" : "Loading…") + "</p></div></div>"; }
+  function redrawIf(re) { try { if (root.location && re.test(root.location.hash) && root.SL2 && root.SL2.refresh) root.SL2.refresh(); } catch (e) {} }
   var ready = (root.fetch ? root.fetch("data/speaking-way.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null))
-    .then(function (d) { D = d && d.schema === 1 && Array.isArray(d.letters) && d.letters.length === 6 ? d : null; return !!D; })
+    .then(function (d) { D = d && d.schema === 1 && Array.isArray(d.letters) && d.letters.length === 6 ? d : null; DONE = true; redrawIf(/^#\/speaking-way/); return !!D; })
     // Duke's art comes from SLDuke (companion.js loads after this file): wait for its data too, never failing if it's absent.
     .then(function (ok) { return booted().then(function () { var w = root.SLDuke && root.SLDuke.ready; return w ? w.then(function () { return ok; }, function () { return ok; }) : ok; }); });
   /** Resolves once every start-up script has run (boot.js sets data-speakup-ready and fires speakup:ready). */
@@ -41,7 +45,7 @@
      while data/prototypes/pvlegs-symbols.json is on (approved, or staff: preview, teacher view, local copy). */
   var SYM = null;
   if (root.fetch) (root.SLProtoFetch ? root.SLProtoFetch("pvlegs-symbols.json") : root.fetch("data/prototypes/pvlegs-symbols.json", { cache: "no-cache" })).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
-    .then(function (d) { SYM = d && d.schema === 1 && d.symbols ? d : null; });
+    .then(function (d) { SYM = d && d.schema === 1 && d.symbols ? d : null; SYMDONE = true; redrawIf(/^#\/speaking-way\/symbols/); });
   var PATHS = {
     P: '<path d="M12 3l7 3v5.5c0 4.3-2.9 7.7-7 9.5-4.1-1.8-7-5.2-7-9.5V6z"/><path d="M9 12.5l2 2 4-4.5"/>',
     V: '<path d="M4 9.5h3l4.5-4v13l-4.5-4H4z"/><path d="M15 9.5a3.5 3.5 0 0 1 0 5"/><path d="M17.8 7a7 7 0 0 1 0 10"/>',
@@ -146,6 +150,7 @@
   /** The quick-reference page (printable): the poster and all six coaching panels. */
   function view() {
     var l = curLang();
+    if (!D && !DONE) return loadingHtml(l === "es", l === "es" ? "La manera Bulldog de hablar" : "The Bulldog Speaking Way");
     if (!D) return '<div class="wrap sl2 app-view" id="sl2-main" data-notr><div class="sl2-card"><h1 class="sl2-h1">' + (l === "es" ? "Próximamente" : "Coming soon") + "</h1></div></div>";
     return '<div class="wrap sl2 app-view sw-page" id="sl2-main" data-notr><h1 class="sl2-h1">' + esc(tx(D.title, l)) + ' <span class="sw-tagh">· ' + esc(tx(D.tagline, l)) + "</span></h1>" +
       '<p class="sl2-small no-print"><button type="button" class="btn" data-sw-print>' + (l === "es" ? "Imprimir" : "Print") + "</button> " + (l === "es" ? "Una guía rápida para cada discurso del semestre." : "A quick reference for every speech this semester.") + ' <a href="#/speaking-way/check">' + (l === "es" ? "Revisión de Duke antes de hablar" : "Duke's Pre-Speech Check") + "</a></p>" +
@@ -251,6 +256,7 @@
   /** TA1-21 Supplement: the review page for Mr. Bennett (#/speaking-way/symbols): both layouts with all six symbols. */
   function symbolsView() {
     var l = curLang(), es = l === "es";
+    if ((!D && !DONE) || (!SYM && !SYMDONE)) return loadingHtml(es, "PVLEGS");
     if (!D || !SYM || !symOn()) return '<div class="wrap sl2 app-view" id="sl2-main" data-notr><h1 class="sl2-h1">PVLEGS</h1><p>' + (es ? "Próximamente." : "Coming soon.") + "</p></div>";
     var opt = function (lay, title, note) {
       return '<section class="sl2-card sw-symopt" aria-labelledby="sw-opt-' + lay + '"><h2 class="sl2-h2" id="sw-opt-' + lay + '">' + title + '</h2><p class="sl2-small">' + note + '</p><ul class="sw-tiles sw-symgrid">' + D.letters.map(function (x) {

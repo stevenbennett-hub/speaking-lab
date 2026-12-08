@@ -130,7 +130,10 @@
       if (p[2] === "guide") return { name: "unit", id, tab: "guide" };
       if (p[2] === "labs") return { name: "unit", id, tab: "labs" };
       if (p[2] === "day" && /^\d{4}-\d{2}-\d{2}$/.test(p[3] || "")) return { name: "unit", id, tab: "today", day: p[3] };
-      return { name: "unit", id, tab: "today" };
+      // TA6.2 walkthrough (Mr. Bennett, Dec 2, 23:03): choosing a module enters its Guided Learning workspace (moduleEnter);
+      // the former "Today" tab stays reachable at #/unit/N/today for old links. The header's Today owns today's class.
+      if (p[2] === "today") return { name: "unit", id, tab: "today" };
+      return { name: "unit", id, tab: "enter" };
     }
     return { name: "home" };
   }
@@ -199,6 +202,7 @@
     moduleIdentity();   // TA6.2: module identity (accent, tint and a named motif) for module views only; neutral elsewhere
     if (EXTRA[route.name] && EXTRA[route.name].after) EXTRA[route.name].after(route);
     if (route.name === "unit") mountUnitParts();
+    if (route.name === "unit" && route.tab === "enter") moduleEnter(route.id);
     // C12 Phase B: My Learning Journey (SkillScore and lesson badges) on My Achievements, filled by js/skillscore.js.
     if ((route.name === "achievements" || route.name === "progress") && window.SLSkill && SLSkill.ui && SLSkill.ui.journey) SLSkill.ui.journey(lang);
     // Finding 025: the Communication Growth card (completion date only; never reflection answers).
@@ -278,7 +282,7 @@
           L("The same course and goals, with vocabulary, sentence starters and English–Spanish side by side.", "El mismo curso y las mismas metas, con vocabulario, inicios de oración e inglés y español lado a lado."))}
       </div>
       <p class="sl2-note">${L("Choosing the college pathway does not enroll you in a college course or award college credit.", "Elegir el nivel universitario no te inscribe en un curso universitario ni otorga créditos universitarios.")}</p>
-      <p class="sl2-foot"><a href="#/course">${L("Watch Mr. Bennett's welcome video and read the course essentials", "Ver el video de bienvenida del Sr. Bennett y leer lo esencial del curso")}</a></p>
+      <p class="sl2-foot"><a href="#/course">${L("Watch Mr. Bennett's welcome video and read the course essentials", "Ver el video de bienvenida del Sr. Bennett y leer lo esencial del curso")}</a>${window.SLFamilies && SLFamilies.on() ? ` · <a href="#/families" data-fam-link>${L("For Families", "Para las familias")}</a>` : ""}</p>
     </div>`;
   }
   function choosePath(p, btn, stay) {
@@ -320,10 +324,12 @@
     }
     const lv = supportLevel(), open = curInfo && curInfo.open;
     const place = open && classToday && window.SLLearn && SLLearn.dayPlace ? SLLearn.dayPlace(t) : null;
-    const state = !open ? "none" : !classToday ? "noclass" : !place ? "start" : place === "wrap" ? "done" : "continue";
+    // Scout review (Dec 2, 23:07): before the class periods are chosen there is no schedule yet, so never say "No class today".
+    const state = !g ? "nogroup" : !open ? "none" : !classToday ? "noclass" : !place ? "start" : place === "wrap" ? "done" : "continue";
     const main = state === "start" ? `<a class="btn primary dash-go" href="#/today" data-dash-main="start">${L("Start Today’s Learning", "Empezar el aprendizaje de hoy")} →</a>`
       : state === "continue" ? `<a class="btn primary dash-go" href="#/today" data-dash-main="continue">${L("Continue Today’s Learning", "Continuar el aprendizaje de hoy")} →</a>`
       : state === "done" ? `<p class="dash-done" data-dash-main="done">✓ ${L("Today’s Learning is complete", "El aprendizaje de hoy está completo")}</p><p><a class="btn" href="#/today">${L("Review today’s lesson", "Repasar la lección de hoy")}</a></p>`
+      : state === "nogroup" ? `<p class="dash-line" data-dash-main="nogroup">${L("Use the buttons above to choose your class periods.", "Usa los botones de arriba para elegir tus periodos de clase.")}</p>`
       : state === "noclass" ? `<a class="btn primary dash-go" href="#/unit/${cur}/lessons" data-dash-main="noclass">${L(`Review Module ${cur}`, `Repasar el Módulo ${cur}`)} →</a>`
       : `<a class="btn primary dash-go" href="#/modules" data-dash-main="modules">${L("Open My Modules", "Abrir Mis módulos")} →</a>`;
     const u = curInfo ? curInfo.u : null;
@@ -339,7 +345,7 @@
       <section class="dash-hero${u ? "" : " is-plain"}" aria-labelledby="dash-h"${u ? ` style="--acc: var(--m${u.id}, var(--app-teal))"` : ""}>
         <div class="dash-hero-txt">
           ${u ? `<p class="dash-kick">${L("Module", "Módulo")} ${u.id} · ${h(trText(u.title))}</p>` : ""}
-          <h2 class="dash-h" id="dash-h">${state === "noclass" ? L("No class today", "Hoy no hay clase") : state === "none" ? L("Your modules", "Tus módulos") : L("Today’s class", "La clase de hoy")}</h2>
+          <h2 class="dash-h" id="dash-h">${state === "nogroup" ? L("Choose your class periods to see today’s learning plan.", "Elige tus periodos de clase para ver el plan de aprendizaje de hoy.") : state === "noclass" ? L("No class today", "Hoy no hay clase") : state === "none" ? L("Your modules", "Tus módulos") : L("Today’s class", "La clase de hoy")}</h2>
           ${todayLine ? `<p class="dash-line">${h(todayLine)}</p>` : ""}
           ${main}
         </div>
@@ -361,7 +367,7 @@
   function viewOnboarding(pname, lv) {
     const O = window.SLOrient, J = O && O.journey ? O.journey(es()) : null, core = J ? J.core : 8, done = J ? J.coreDone : 0;
     const steps = [
-      [L("Set up Speaking Lab", "Configura Speaking Lab"), L("Language, course and class periods", "Idioma, curso y periodos de clase"), true, "#/start"],
+      [L("Set up Speaking Lab", "Configura Speaking Lab"), L("Language, course and class periods", "Idioma, curso y periodos de clase"), !!group(), "#/start"],
       [L("Welcome and course essentials", "Bienvenida y lo esencial del curso"), L("Mr. Bennett’s welcome, what this course is about and how a class day works", "La bienvenida del Sr. Bennett, de qué trata el curso y cómo funciona un día de clase"), null, "#/course"],
       [L("Classroom Orientation", "Orientación de la clase"), L(`How our class works, then the Classroom Readiness situations (${done} of ${core} core situations)`, `Cómo funciona nuestra clase y luego las situaciones de Preparación para la clase (${done} de ${core} principales)`), false, `#/concept/${O ? O.LESSON : "u1-classroom-orientation"}`],
       [L("Classroom Ready", "Listo para la clase"), L("Then Today’s Learning and every open module are yours", "Después, el aprendizaje de hoy y todos los módulos abiertos son tuyos"), false, null]];
@@ -372,8 +378,8 @@
       ${groupBar()}
       <section class="dash-hero" aria-labelledby="dash-h">
         <div class="dash-hero-txt">
-          <p class="dash-kick">${L("Step 3 of 4", "Paso 3 de 4")}</p>
-          <h2 class="dash-h" id="dash-h">${L("Start with the Classroom Orientation", "Empieza con la Orientación de la clase")}</h2>
+          <p class="dash-kick">${group() ? L("Step 3 of 4", "Paso 3 de 4") : L("Step 1 of 4", "Paso 1 de 4")}</p>
+          <h2 class="dash-h" id="dash-h">${group() ? L("Start with the Classroom Orientation", "Empieza con la Orientación de la clase") : L("Choose your class periods to see today’s learning plan.", "Elige tus periodos de clase para ver el plan de aprendizaje de hoy.")}</h2>
           <p class="dash-line">${L("Everyone begins here. It is practice, never a grade, and you can try as often as you like. When the core situations are done, your lessons open.", "Todos empiezan aquí. Es práctica, nunca una calificación, y puedes intentarlo cuantas veces quieras. Cuando completes las situaciones principales, se abren tus lecciones.")}</p>
           <a class="btn primary dash-go" href="#/concept/${O ? O.LESSON : "u1-classroom-orientation"}" data-dash-main="orientation">${done ? L("Continue the Classroom Orientation", "Continuar la Orientación de la clase") : L("Start the Classroom Orientation", "Empezar la Orientación de la clase")} →</a>
         </div>
@@ -395,14 +401,20 @@
     if (window.SLOrient && SLOrient.loaded && !dashFill.orient) { dashFill.orient = true; SLOrient.loaded().then(() => { if (route && route.name === "home" && window.SLLearn && SLLearn.orientOf && SLLearn.orientOf("u1-respectful-audience") && !document.querySelector(".app-onb")) draw(false); }); }
     const mb = document.querySelector("[data-dash-main]");
     if (mb && window.SLLearn && SLLearn.dayPlace && !dashFill.again && mb.getAttribute("data-dash-main") === "start" && SLLearn.dayPlace(today())) { dashFill.again = true; draw(false); return; }
-    if (!n || !window.SLSkill || !SLSkill.ready || !SLSkill.moduleLessons) { ul.innerHTML = `<li>${L("Open My Modules to choose a lesson.", "Abre Mis módulos para elegir una lección.")}</li>`; return; }
-    SLSkill.ready.then(() => SLSkill.moduleLessons(n)).then(ids => Promise.all(ids.map(id => (window.SLLearn ? SLLearn.lesson(id) : Promise.resolve(null)).then(Lz => ({ id, Lz, g: SLSkill.gate(id, level === "col" ? "col" : "hs") }))))).then(rows => {
+    if (!n || !window.SLSkill || !SLSkill.ready || !window.SLLearn || !SLLearn.moduleProgress) { ul.innerHTML = `<li>${L("Open My Modules to choose a lesson.", "Abre Mis módulos para elegir una lección.")}</li>`; return; }
+    // TA6.2f §2 (Dec 3): the count and the list come from SLLearn.moduleProgress, the one definition shared with the module
+    // sidebar and the course map (was: SkillScore lessons only, 8, while the sidebar listed all 10).
+    SLLearn.moduleProgress(n, level === "col" ? "col" : "hs").then(R => {
       const ul2 = $id("dash-todo"); if (!ul2) return;
-      const seen = rows.filter(r => r.Lz), done = seen.filter(r => r.g && r.g.met && r.g.by), left = seen.filter(r => !(r.g && r.g.met && r.g.by));
-      const c2 = $id("dash-count"); if (c2) c2.innerHTML = L(`<b>${done.length}</b> of ${seen.length} lessons complete`, `<b>${done.length}</b> de ${seen.length} lecciones completas`);
+      const seen = R.lessons, left = seen.filter(r => !r.complete);
+      const c2 = $id("dash-count"); if (c2) c2.innerHTML = L(`<b>${R.done}</b> of ${R.total} lessons complete`, `<b>${R.done}</b> de ${R.total} lecciones completas`);
+      // G-2 (Dec 7, 2026): the orientation's requirement is the Readiness Lab's eight core situations. Spanish: machine draft.
+      const need = r => r.requirement === "readiness" ? L("finish the eight core Readiness situations", "termina las ocho situaciones básicas de preparación")
+        : r.requirement === "cards" ? L("finish the cards", "termina las tarjetas")
+        : r.gate && r.gate.best ? L(`reach SkillScore 80 (best ${r.gate.best})`, `llega a SkillScore 80 (mejor: ${r.gate.best})`) : L("reach SkillScore 80", "llega a SkillScore 80");
       ul2.innerHTML = !seen.length ? `<li>${L("Lessons appear here when your module opens.", "Las lecciones aparecen aquí cuando se abre tu módulo.")}</li>`
         : !left.length ? `<li class="dash-ok">✓ ${L("Every lesson in this module is complete.", "Todas las lecciones de este módulo están completas.")}</li>`
-        : left.slice(0, 3).map(r => `<li><a href="#/concept/${h(r.id)}">${h(r.Lz.title ? (es() && r.Lz.title.es ? r.Lz.title.es : r.Lz.title.en || r.Lz.title) : r.id)}</a><span class="sl2-small"> · ${r.g && r.g.best ? L(`reach SkillScore 80 (best ${r.g.best})`, `llega a SkillScore 80 (mejor: ${r.g.best})`) : L("reach SkillScore 80", "llega a SkillScore 80")}</span></li>`).join("") + (left.length > 3 ? `<li class="sl2-small">${L(`and ${left.length - 3} more`, `y ${left.length - 3} más`)}</li>` : "");
+        : left.slice(0, 3).map(r => `<li><a href="#/concept/${h(r.lesson)}">${h(r.L.title ? (es() && r.L.title.es ? r.L.title.es : r.L.title.en || r.L.title) : r.lesson)}</a><span class="sl2-small"> · ${need(r)}</span></li>`).join("") + (left.length > 3 ? `<li class="sl2-small">${L(`and ${left.length - 3} more`, `y ${left.length - 3} más`)}</li>` : "");
     }).catch(() => {});
   }
   /* TA6.2 My Modules: the six modules (Current Module, Open for Learning and Review, Opens [date]) and the course welcome. */
@@ -442,7 +454,7 @@
   }
   const SUPPORT_TXT = {
     guided: [["Understanding Together", "Comprendiendo juntos"], ["English and Spanish side by side, vocabulary open, sentence frames and step-by-step help.", "Inglés y español lado a lado, vocabulario abierto, marcos de oración y ayuda paso a paso."]],
-    supported: [["Building Connections", "Construyendo conexiones"], ["Key vocabulary with translations, sentence starters and language help open; Spanish side by side when you turn it on.", "Vocabulario clave con traducciones, inicios de oración y ayuda de idioma abiertos; español lado a lado cuando lo actives."]],
+    supported: [["Building Connections", "Creando conexiones"], ["Key vocabulary with translations, sentence starters and language help open; Spanish side by side when you turn it on.", "Vocabulario clave con traducciones, inicios de oración y ayuda de idioma abiertos; español lado a lado cuando lo actives."]],
     growing: [["Growing Independence", "Creciendo en independencia"], ["Translations on vocabulary and sentence starters stay visible; the language-help panel starts folded. Open anything, anytime.", "Las traducciones del vocabulario y los inicios de oración siguen visibles; el panel de ayuda de idioma empieza cerrado. Abre lo que quieras, cuando quieras."]],
     independent: [["Independent Application", "Aplicación independiente"], ["Academic English first; every support stays one click away, folded until you open it.", "Primero el inglés académico; cada apoyo queda a un clic, cerrado hasta que lo abras."]],
   };
@@ -468,7 +480,8 @@
   /* ---------- unit environment ---------- */
   function viewUnit() {
     const u = unitById(route.id), i = unitInfo(u), title = trText(u.title);
-    const tabs = [["today", L("Today", "Hoy"), ""], ["lessons", L("Lessons and journals", "Lecciones y diarios"), "/lessons"], ["guide", L("Module guide", "Guía del módulo"), "/guide"], ["labs", L("Labs and studios", "Laboratorios y estudios"), "/labs"]];
+    // TA6.2 walkthrough: Guided Learning first; the lessons archive, guide and labs are the module's secondary resources.
+    const tabs = [["enter", L("Guided Learning", "Aprendizaje guiado"), ""], ["lessons", L("Lessons and journals", "Lecciones y diarios"), "/lessons"], ["guide", L("Module guide", "Guía del módulo"), "/guide"], ["labs", L("Labs and studios", "Laboratorios y estudios"), "/labs"]];
     const head = `<p class="sl2-back"><a href="#/">← ${L("All modules", "Todos los módulos")}</a></p>
       <p class="sl2-kicker">${L("Module", "Módulo")} ${u.id} · <span class="sl2-state-in">${ICON[STATE[i.state].icon]} ${es() ? STATE[i.state].es : STATE[i.state].en}</span></p>
       <h1 class="sl2-h1">${h(title)}</h1>${supportToggle(true)}${i.preview ? teacherNote(i.at) : ""}`;
@@ -481,8 +494,25 @@
     return `<div class="wrap sl2 sl2-unit" style="--acc: var(--m${u.id}, var(--u${u.id}))" data-module="${u.id}" id="sl2-main">
       <div data-notr>${head}
       <nav class="sl2-tabs" aria-label="${L("Module sections", "Secciones del módulo")}">${tabs.map(([k, t, p]) => `<a href="#/unit/${u.id}${p}"${route.tab === k ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav></div>
-      <div class="sl2-panel" id="sl2-panel">${route.tab === "today" ? `<div data-notr>${route.day ? viewDay(u, route.day, true) : viewToday(u)}</div>` : route.tab === "lessons" ? `<div data-notr>${viewArchive(u)}</div>` : route.tab === "labs" ? `<div data-notr>${viewStudios(u)}</div><div id="sl2-slot-labs"></div>` : `<div id="sl2-slot-units"></div>`}</div>
+      <div class="sl2-panel" id="sl2-panel">${route.tab === "enter" ? `<div data-notr id="mw-enter" data-unit="${u.id}"><p class="sl2-small">${L("Opening this module’s Guided Learning…", "Abriendo el aprendizaje guiado de este módulo…")}</p></div>` : route.tab === "today" ? `<div data-notr>${route.day ? viewDay(u, route.day, true) : viewToday(u)}</div>` : route.tab === "lessons" ? `<div data-notr>${viewArchive(u)}</div>` : route.tab === "labs" ? `<div data-notr>${viewStudios(u)}</div><div id="sl2-slot-labs"></div>` : `<div id="sl2-slot-units"></div>`}</div>
     </div>`;
+  }
+  /* TA6.2 walkthrough: opening a module. The lesson to open comes from SLLearn.moduleEntry (the unfinished lesson last
+     worked on, else the next unfinished one, else the first); the URL is replaced, so Back returns to where the student
+     chose the module. When the module has no Guided Learning lessons this viewer may open yet, say so plainly and offer
+     the module's secondary resources: nothing is invented. Closed modules never reach here (viewUnit shows the date). */
+  function moduleEnter(n, tries) {
+    const box = $id("mw-enter"); if (!box) return;
+    if (!window.SLLearn || !SLLearn.moduleEntry) { if ((tries || 0) < 60) setTimeout(() => moduleEnter(n, (tries || 0) + 1), 150); return; }
+    SLLearn.moduleEntry(n).then(E => {
+      if (!route || route.name !== "unit" || route.id !== n || route.tab !== "enter") return;
+      if (E.lesson) { location.replace(`#/concept/${E.lesson}`); return; }
+      const b2 = $id("mw-enter"); if (!b2) return;
+      b2.innerHTML = `<div class="sl2-card mw-none" data-mw-none="${n}"><h2 class="sl2-h3">${L(`Guided Learning for Module ${n} is being prepared`, `El aprendizaje guiado del Módulo ${n} se está preparando`)}</h2>
+        <p>${E.list.length ? L(`This module’s ${E.list.length} guided lessons are not available yet. Until then, use the module’s lessons and journals, its guide and its labs.`, `Las ${E.list.length} lecciones guiadas de este módulo todavía no están disponibles. Mientras tanto, usa las lecciones y diarios, la guía y los laboratorios del módulo.`)
+          : L("This module has no guided lessons yet. Use its lessons and journals, its guide and its labs.", "Este módulo todavía no tiene lecciones guiadas. Usa sus lecciones y diarios, su guía y sus laboratorios.")}</p>
+        <p class="sl2-btns"><a class="btn" href="#/unit/${n}/lessons">${L("Lessons and journals", "Lecciones y diarios")}</a> <a class="btn" href="#/unit/${n}/guide">${L("Module guide", "Guía del módulo")}</a> <a class="btn" href="#/unit/${n}/labs">${L("Labs and studios", "Laboratorios y estudios")}</a></p></div>`;
+    });
   }
   /** Put the page's existing unit guide or labs into the unit, set to this unit. */
   function mountUnitParts() {
@@ -648,7 +678,7 @@
       <textarea id="${id}" rows="8" data-sl2-jtext="${day}" spellcheck="true">${h(e.text || "")}</textarea>
       <p class="sl2-small" role="status" id="${id}-st">${e.text ? L(`${(e.text.match(/\S+/g) || []).length} words · saved in this browser`, `${(e.text.match(/\S+/g) || []).length} palabras · guardado en este navegador`) : L("Saves in this browser as you type.", "Se guarda en este navegador mientras escribes.")}</p>
       <p class="btp-row sl2-noprint"><button type="button" class="btn" data-sl2-jprint="${day}">${L("Print", "Imprimir")}</button> <button type="button" class="btn" data-sl2-jcopy="${day}">${L("Copy", "Copiar")}</button> <button type="button" class="btn" data-sl2-jdl="${day}">${L("Download (.txt)", "Descargar (.txt)")}</button></p>
-      <p class="sl2-small">${L(`To turn it in when Mr. Bennett asks: copy it into the Canvas assignment for Journal #${m.number}, or upload the downloaded file. Typing here doesn't mark your journal as done or graded, and still stand and share with someone new.`, `Para entregarlo cuando el Sr. Bennett lo pida: cópialo en la tarea de Canvas del Diario #${m.number} o sube el archivo descargado. Escribir aquí no marca tu diario como terminado ni calificado; también ponte de pie y comparte con alguien nuevo.`)} ${L("Don't include private information about yourself or others.", "No incluyas información privada tuya ni de otras personas.")}</p>
+      <p class="sl2-small">${L(`To turn it in when Mr. Bennett asks: copy it into the Canvas assignment for Journal #${m.number}, or upload the downloaded file. Typing here doesn't mark your journal as done or graded, and still stand and share with someone new.`, `Para entregarlo cuando el Sr. Bennett lo pida: cópialo en la tarea de Canvas del Diario #${m.number} o sube el archivo descargado. Escribir aquí no marca tu diario como terminado ni calificado; también levántate y comparte con alguien nuevo.`)} ${L("Don't include private information about yourself or others.", "No incluyas información privada tuya ni de otras personas.")}</p>
       <details class="sl2-fold sl2-noprint"><summary>${L("How typed journals work", "Cómo funcionan los diarios escritos")}</summary>${journalFacts()}</details></section>`;
   }
   function journalText(day) {
@@ -689,7 +719,7 @@
     const jCols = j ? `<div class="sl2-cols"><div><h3>${L("Vocabulary", "Vocabulario")}</h3><ul class="sl2-chips">${j.vocab.en.map((wd, x) => `<li>${h(es() ? j.vocab.es[x] : wd)}${sup ? ` <span class="sl2-alt" lang="${es() ? "en" : "es"}">${h(es() ? wd : j.vocab.es[x])}</span>` : ""}</li>`).join("")}</ul></div>
         ${(() => { const list = `<ul class="sl2-frames">${j.frames.en.map((f, x) => `<li>${h(es() ? j.frames.es[x] : f)}${sup ? `<span class="sl2-alt" lang="${es() ? "en" : "es"}">${h(es() ? f : j.frames.es[x])}</span>` : ""}</li>`).join("")}</ul>`;
           return supportLevel() === "independent" ? `<details class="sl2-fold"><summary>${L("Sentence starters (optional)", "Inicios de oración (opcional)")}</summary>${list}</details>` : `<div><h3>${L("Sentence starters", "Inicios de oración")}</h3>${list}</div>`; })()}</div>` : "";
-    const jSteps = j ? `${supportLevel() === "guided" ? `<ol class="sl2-steps-mini" aria-label="${L("How to do your journal", "Cómo hacer tu diario")}"><li>${L("Read the prompt. Ask: what is the question?", "Lee la pregunta. Pregúntate: ¿qué me pide?")}</li><li>${L("Look at the vocabulary words.", "Mira las palabras de vocabulario.")}</li><li>${L("Choose a sentence starter.", "Elige un inicio de oración.")}</li><li>${L("Write for 10 minutes in your journal.", "Escribe 10 minutos en tu diario.")}</li><li>${L("Stand up and share with someone new.", "Ponte de pie y comparte con alguien nuevo.")}</li></ol>` : ""}` : "";
+    const jSteps = j ? `${supportLevel() === "guided" ? `<ol class="sl2-steps-mini" aria-label="${L("How to do your journal", "Cómo hacer tu diario")}"><li>${L("Read the prompt. Ask: what is the question?", "Lee la pregunta. Pregúntate: ¿qué me pide?")}</li><li>${L("Look at the vocabulary words.", "Mira las palabras de vocabulario.")}</li><li>${L("Choose a sentence starter.", "Elige un inicio de oración.")}</li><li>${L("Write for 10 minutes in your journal.", "Escribe 10 minutos en tu diario.")}</li><li>${L("Stand up and share with someone new.", "Levántate y comparte con alguien nuevo.")}</li></ol>` : ""}` : "";
     const journal = j ? `<section class="sl2-card sl2-journal app-step" aria-labelledby="sl2-jh">
         <p class="sl2-kicker">02 · ${ICON.pen} ${L("Daily Learning Journal", "Diario de aprendizaje")} #${m.number} · ${L("Set", "Grupo")} ${m.set} ${L("(Journals", "(Diarios")} ${(m.set - 1) * 10 + 1}–${m.set * 10}, 100 ${L("points)", "puntos)")}</p>
         <h2 class="sl2-h2" id="sl2-jh">${h(pick(j.title || j.focus))}</h2>
@@ -697,12 +727,12 @@
         <p class="sl2-how"><b>${h(pick(j.expect || DEFAULT_EXPECT))}</b>${j.alt ? ` <span>${L("Prefer not to share something personal?", "¿Prefieres no compartir algo personal?")} ${h(pick(j.alt))}</span>` : ""}</p>
         ${jCols}
         ${jSteps}
-        <div class="sl2-share">${ICON.people} <div><h3>${L("Stand and share", "Ponte de pie y comparte")}</h3>${two(j.share)}<p class="sl2-small">${L("When you finish writing, stand up and share with someone new in the room.", "Cuando termines de escribir, ponte de pie y comparte con alguien nuevo del salón.")}</p></div></div>
+        <div class="sl2-share">${ICON.people} <div><h3>${L("Stand and share", "Levántate y comparte")}</h3>${two(j.share)}<p class="sl2-small">${L("When you finish writing, stand up and share with someone new in the room.", "Cuando termines de escribir, levántate y comparte con alguien nuevo del salón.")}</p></div></div>
         ${gm ? "" : digitalJournal(day, m, j)}
         ${exp ? `<p class="sl2-small">${L("Connected experience:", "Experiencia relacionada:")} ${exp.status === "available" && exp.route ? `<a href="${h(exp.route)}">${h(pick(exp.title))}</a>` : h(pick(exp.title))}${exp.status === "available" ? "" : ` (${L("coming soon", "próximamente")})`}</p>` : ""}
       </section>` : `<section class="sl2-card sl2-journal"><p>${L("No journal is assigned for this class.", "No hay diario asignado para esta clase.")}${m.note ? ` (${h(m.note)})` : ""}</p></section>`;
     const canvas = M.canvas.map(c => `<li><b>${L("Canvas:", "Canvas:")}</b> <a href="${h(c.url)}" target="_blank" rel="noopener">${h(c.label ? pick(c.label) : L("Open the assignment", "Abrir la tarea"))}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`);
-    const agenda = [`<li>${L("Daily Learning Journal: write for 10 minutes, then stand and share with someone new.", "Diario de aprendizaje: escribe 10 minutos y luego ponte de pie y comparte con alguien nuevo.")}</li>`]
+    const agenda = [`<li>${L("Daily Learning Journal: write for 10 minutes, then stand and share with someone new.", "Diario de aprendizaje: escribe 10 minutos y luego levántate y comparte con alguien nuevo.")}</li>`]
       .concat(M.agenda.map(x => `<li>${x.speech ? `<b>${L("Speeches:", "Discursos:")}</b> ` : ""}${h(x.t)}</li>`))
       .concat(canvas)
       .concat(M.dues.map(e => `<li><b>${L("Turn in:", "Entregar:")}</b> ${h(es() ? e.t[1] : e.t[0])} · <a href="https://myapps.classlink.com/home" target="_blank" rel="noopener">${L("Canvas through ClassLink", "Canvas por ClassLink")}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`))
@@ -710,7 +740,7 @@
     // L6: Guided Learning's agenda shows the teacher-set activity type and its short description (never inferred).
     const AT = window.SLManage && SLManage.AGENDA_TYPES ? Object.fromEntries(SLManage.AGENDA_TYPES.map(x => [x.id, x])) : {};
     const uniqTypes = a => [...new Set(a.map(x => x.type).filter(Boolean))];
-    const glAgenda = [`<li>${L("Daily Learning Journal: write for 10 minutes, then stand and share with someone new.", "Diario de aprendizaje: escribe 10 minutos y luego ponte de pie y comparte con alguien nuevo.")}</li>`]
+    const glAgenda = [`<li>${L("Daily Learning Journal: write for 10 minutes, then stand and share with someone new.", "Diario de aprendizaje: escribe 10 minutos y luego levántate y comparte con alguien nuevo.")}</li>`]
       .concat(M.agenda.map(x => { const t = x.type && AT[x.type]; return `<li>${x.speech ? `<b>${L("Speeches:", "Discursos:")}</b> ` : ""}${h(x.t)}${t ? ` <span class="gl-type">${h(pick(t.label))}</span><br><span class="lr-small">${h(pick(t.expect))}</span>` : ""}</li>`; }))
       .concat(canvas)
       .concat(M.dues.map(e => `<li><b>${L("Turn in:", "Entregar:")}</b> ${h(es() ? e.t[1] : e.t[0])} · <a href="https://myapps.classlink.com/home" target="_blank" rel="noopener">${L("Canvas through ClassLink", "Canvas por ClassLink")}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`))
@@ -737,7 +767,7 @@
       journalTitle: j ? pick(j.title || j.focus) : "", journalBody: j ? `${two(j.prompt, "sl2-prompt")}
         <p class="sl2-how"><b>${h(pick(j.expect || DEFAULT_EXPECT))}</b>${j.alt ? ` <span>${L("Prefer not to share something personal?", "¿Prefieres no compartir algo personal?")} ${h(pick(j.alt))}</span>` : ""}</p>${jCols}${jSteps}${gm ? digitalJournal(day, m, j) : ""}` : "",
       canvas: canvas.length || M.dues.length ? `<ul class="sl2-agenda">${canvas.join("")}${M.dues.map(e => `<li><b>${L("Turn in:", "Entregar:")}</b> ${h(es() ? e.t[1] : e.t[0])} · <a href="https://myapps.classlink.com/home" target="_blank" rel="noopener">${L("Canvas through ClassLink", "Canvas por ClassLink")}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`).join("")}</ul>` : "",
-      share: j ? `<div class="sl2-share">${ICON.people} <div>${two(j.share)}<p class="sl2-small">${L("When you finish writing, stand up and share with someone new in the room.", "Cuando termines de escribir, ponte de pie y comparte con alguien nuevo del salón.")}</p></div></div>` : "",
+      share: j ? `<div class="sl2-share">${ICON.people} <div>${two(j.share)}<p class="sl2-small">${L("When you finish writing, stand up and share with someone new in the room.", "Cuando termines de escribir, levántate y comparte con alguien nuevo del salón.")}</p></div></div>` : "",
       agenda: `<ol class="sl2-agenda">${glAgenda}</ol>`, agendaTypes: uniqTypes(M.agenda), agendaItems: M.agenda.map(x => ({ t: x.t, speech: !!x.speech, type: x.type || null, recover: x.recover || null })),
       apply: `<h3 class="sl2-h3">${M.activities.length ? L("Today's activities", "Actividades de hoy") : L("Activities for this module", "Actividades de este módulo")}</h3><p class="sl2-btns">${labs}</p>${studios.length ? `<ul class="sl2-studios">${studios.map(x => studioCard(x, u.id)).join("")}</ul>` : ""}<p class="sl2-small"><a href="#/labs">${L("All Learning Labs", "Todos los laboratorios")} →</a></p>`,
       tasks: gm && window.SLChecklist && SLChecklist.lessonSummary ? (day2, open) => SLChecklist.lessonSummary(day2, { guided: true, open }) : null,
@@ -979,6 +1009,6 @@
   }
   try { achState(); } catch (e) {} // records anything already earned, silently (no celebration on load)
   try { if (window.SLSound) SLSound.unitOpened(null, openUnitIds(), false); } catch (e) {} // first visit: units already open are recorded silently
-  window.SL2 = { IN_APP, dayParts, addRoute, host, choosePath, supportToggle, groupBar, viewDay, unitById, STATE, AC, SUPPORT_LEVELS, path, colEnabled: () => COL_ENABLED, colUnlocked: () => colUnlocked(), siteBase, refresh, route: () => route, currentUnitId, unitInfo, lessonModel, groupKey, keyFolded, recoveriesFor, glPieces: day => GLP[day] || null, opts, weeks, fmtLong, fmtShort, fmtAt, lessonKey, unitOpen, released, releasedAt, lockedNotice, achState, supportsOn, supportLevel, teacherOn, teacherCodeOk: v => hash("teacher", v) === D.access.teacher.codeHash, aiOf, aiNow, aiLevel, aiCard, ICON, h, L, pick, other, today, now, group, DEFAULT_EXPECT };
+  window.SL2 = { trText, IN_APP, dayParts, addRoute, host, choosePath, supportToggle, groupBar, viewDay, unitById, STATE, AC, SUPPORT_LEVELS, path, colEnabled: () => COL_ENABLED, colUnlocked: () => colUnlocked(), siteBase, refresh, route: () => route, currentUnitId, unitInfo, lessonModel, groupKey, keyFolded, recoveriesFor, glPieces: day => GLP[day] || null, opts, weeks, fmtLong, fmtShort, fmtAt, lessonKey, unitOpen, released, releasedAt, lockedNotice, achState, supportsOn, supportLevel, teacherOn, teacherCodeOk: v => hash("teacher", v) === D.access.teacher.codeHash, aiOf, aiNow, aiLevel, aiCard, ICON, h, L, pick, other, today, now, group, DEFAULT_EXPECT };
   go();
 })();

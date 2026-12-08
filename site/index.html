@@ -147,6 +147,8 @@ ul.req { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .frl { margin: 12px 0 6px; font-size: 14px; font-weight: 800; color: var(--muted); }
 .frames { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .frames li { background: var(--bg); border-radius: 8px; padding: 6px 10px; font-size: 15px; font-style: italic; }
+.frames .fr-es { display: none; font-style: normal; font-size: 14px; color: var(--muted, #555); } /* TA6.2f: Spanish meaning, shown only in Spanish mode */
+html[lang|="es"] .frames .fr-es { display: block; }
 @media (max-width: 760px) { .objgrid { grid-template-columns: 1fr; } }
 .plan { display: grid; gap: 12px; }
 .plan div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; }
@@ -1045,7 +1047,12 @@ footer { padding-block: 28px 48px; color: var(--muted); font-size: 14px; border-
 <script>/* Appearance: light or dark, remembered on this computer. Nov 28, 2026 (Mr. Bennett, visual design decision): light is
    the default for first-time visitors; a saved choice (light or dark) is always kept. Nothing is written until the student
    chooses. (Before: dark was the default for first-time visitors, Slice 12 refinement.) */
-try { let t = localStorage.getItem("speakup-theme"); if (t !== "light" && t !== "dark") t = "light"; document.documentElement.dataset.theme = t; } catch (e) { document.documentElement.dataset.theme = "light"; }</script>
+/* TA6.3.1 (Dec 8, 2026): on the development preview, a review build or a local copy, storage isn't isolated yet at this
+   point, so nothing is read here: light until js/boot.js applies the saved choice after isolation. The official site is
+   unchanged. */
+try { const L = typeof location !== "undefined" ? location : null, d = document.documentElement;
+  const early = !L || !(/^\/speaking-lab-preview(\/|$)/.test(L.pathname) || L.hostname === "localhost" || L.hostname === "127.0.0.1" || (d.dataset && d.dataset.slReview === "1"));
+  let t = early ? localStorage.getItem("speakup-theme") : null; if (t !== "light" && t !== "dark") t = "light"; d.dataset.theme = t; } catch (e) { document.documentElement.dataset.theme = "light"; }</script>
 
 <style id="listening-lab-css">
 /* ===== The Art of Listening (#listenlab) — uses the site's tokens, so light and dark themes both work ===== */
@@ -2292,7 +2299,7 @@ function objBlock(u) {
   const li = xs => xs.map(x => `<li>${esc(x)}</li>`).join("");
   const prac = w ? w.practice.map(([t, tg, label]) => `<button type="button" class="btn sm" data-${({ lab: "golab", sp: "gosp", rlab: "gorlab", ob: "goob", res: "gores", ml: "goml", lb: "golabid" })[t]}="${tg}">${esc(label)}</button>`).join("") : "";
   return `<div class="panel objs"><div class="wwh-u">
-    <div><h4>What I’m learning</h4><h5>Learning objectives</h5><ul class="req">${li(o.learn[level])}</ul><h5>Language objectives</h5><ul class="req">${li(o.lang)}</ul><p class="frl">Sentence frames (practice these in English)</p><ul class="frames" data-notr lang="en">${o.frames.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>
+    <div><h4>What I’m learning</h4><h5>Learning objectives</h5><ul class="req">${li(o.learn[level])}</ul><h5>Language objectives</h5><ul class="req">${li(o.lang)}</ul><p class="frl">Sentence frames (practice these in English)</p><ul class="frames" data-notr>${o.frames.map((f, i) => `<li><span lang="en">${esc(f)}</span>${o.framesEs && o.framesEs[i] ? `<span class="fr-es" lang="es">${esc(o.framesEs[i])}</span>` : ""}</li>`).join("")}</ul></div>
     <div><h4>Why it matters</h4><p>${esc(w ? w.why : "")}</p><h4 class="mt">How I show mastery</h4><h5>Success criteria: I’m ready when…</h5><ul class="req checks">${li(w ? w[level] : [])}</ul><h5>Practice</h5><div class="btnrow tight">${prac}<button type="button" class="btn sm" data-rubric2="${u.rubric}">See the rubric</button></div></div>
   </div></div>`;
 }
@@ -3271,7 +3278,7 @@ try { fromHash(); } catch (e) { console.error(e); }
     progress: ["Progress", "Progreso"], saved: ["Saved on this computer and browser only.", "Se guarda solo en esta computadora y navegador."],
     what: ["What am I practicing?", "¿Qué estoy practicando?"], why: ["Why does it matter?", "¿Por qué importa?"], words: ["Key words", "Palabras clave"],
     qOf: ["Scenario {i} of {n}", "Caso {i} de {n}"], lvlTag: ["Level {d}", "Nivel {d}"], colTag: ["College", "Universidad"],
-    check: ["Check my answer", "Revisar mi respuesta"], pick: ["Choose an answer first.", "Primero elige una respuesta."],
+    check: ["Check my answer", "Comprobar mi respuesta"], pick: ["Choose an answer first.", "Primero elige una respuesta."],
     right: ["Strong choice.", "Buena elección."], notYet: ["Not yet.", "Todavía no."], tryHint: ["Read why, then try another answer. Practicing never lowers your progress.", "Lee por qué y prueba otra respuesta. Practicar nunca baja tu progreso."],
     prev: ["Previous", "Anterior"], next: ["Next", "Siguiente"], toReflect: ["Finish and reflect", "Terminar y reflexionar"],
     explainH: ["Explain your thinking (optional, for your notes)", "Explica tu razonamiento (opcional, para tus notas)"], explainCk: ["Check your explanation. Did you…", "Revisa tu explicación. ¿Hiciste esto?"],
@@ -3677,7 +3684,7 @@ const PLAB_DATA = {
     words: ["Key words", "Palabras clave"],
     qOf: ["Question {i} of {n}", "Pregunta {i} de {n}"],
     setOf: ["Argument {i} of {n}", "Argumento {i} de {n}"],
-    check: ["Check my answer", "Revisar mi respuesta"],
+    check: ["Check my answer", "Comprobar mi respuesta"],
     pickFirst: ["Choose an answer first.", "Primero elige una respuesta."],
     right: ["Correct.", "Correcto."],
     notQuite: ["Not quite. Read the feedback and try again.", "Todavía no. Lee la retroalimentación e inténtalo otra vez."],
@@ -5928,7 +5935,7 @@ window.IMP_TOPICS = [
       <div class="pl-card"><fieldset class="pl-q"><legend><span class="pl-count">${SL.fmt(["Scenario {i} of {n}", "Caso {i} de {n}"], { i: i + 1, n: WWD.length })} · ${SL.fmt(["{c} mastered", "{c} dominados"], { c: nWwd() })}</span><span class="pl-prompt">${E(T(s.q))}</span></legend>
         <div class="pl-opts">${s.o.map((x, k) => `<label class="pl-opt${st.wwd.ok[i] && x[2] ? " is-right" : ""}"><input type="radio" name="au-wwd-${i}" value="${k}"${p === k ? " checked" : ""}><span>${E(T(x[0]))}</span></label>`).join("")}</div></fieldset>
         <div class="pl-live" role="status" aria-live="polite">${o ? `<div class="pl-fb ${o[2] ? "ok" : "no"}"><b>${o[2] ? T(["Strong choice.", "Buena elección."]) : T(["Think about the speaker.", "Piensa en el orador."])}</b> ${E(T(o[1]))} <span class="au-ref">${E(expName(s.x))}</span>${o[2] ? "" : `<br><span class="pl-hint">${T(["Try another answer. Practicing never lowers your progress.", "Prueba otra respuesta. Practicar nunca baja tu progreso."])}</span>`}</div>` : ""}</div>
-        <div class="pl-nav"><button type="button" class="btn" data-auw="prev"${i === 0 ? " disabled" : ""}>${T(["Previous", "Anterior"])}</button><button type="button" class="btn primary" data-auw="check">${T(["Check my answer", "Revisar mi respuesta"])}</button><button type="button" class="btn" data-auw="next">${i === WWD.length - 1 ? T(["Next: Experience the difference", "Siguiente: Vive la diferencia"]) : T(["Next", "Siguiente"])}</button></div></div>`;
+        <div class="pl-nav"><button type="button" class="btn" data-auw="prev"${i === 0 ? " disabled" : ""}>${T(["Previous", "Anterior"])}</button><button type="button" class="btn primary" data-auw="check">${T(["Check my answer", "Comprobar mi respuesta"])}</button><button type="button" class="btn" data-auw="next">${i === WWD.length - 1 ? T(["Next: Experience the difference", "Siguiente: Vive la diferencia"]) : T(["Next", "Siguiente"])}</button></div></div>`;
   }
   function diffView() {
     const v = st.diff.v, D = DIFF[v], both = st.diff.seenA && st.diff.seenB, p = st.diff.pick;
@@ -6459,13 +6466,22 @@ window.LL_DATA = (function () {
     barr: { fx: true, snd: false, r1: { ans: {}, sub: false, done: false }, r2: { ans: {}, sub: false, done: false }, noticed: {}, changed: "", strat: "" },
     emp: { mc: {}, w: {}, chk: {} },
     mem: { r1: { ans: {}, ord: [2, 0, 1], sub: false, heard: false }, r2: { ans: {}, ord: [1, 2, 0], sub: false, heard: false, notes: {} }, refl: "" },
-    lvl: { a: {}, s: {} },
+    lvl: { a: {}, s: {}, f: {}, rec: false },
     aud: { ans: {}, sum: "", q: "", showModel: false },
     life: { a: {}, why: {} },
     fin: { ans: {}, sort: {}, sub: false, best: null, tries: 0, w: {}, model: {} },
-    self: { r: {}, goal: "", hist: [] } });
+    self: { r: {}, goal: "", hist: [] },
+    /* Option C (Mr. Bennett, Dec 7, 2026, 16:47, approved with safeguards): per counted activity { first, firstOn, best, on,
+       last, tries, shown } = percentages and dates only (never answers or text). best = the best COUNTED attempt: the first
+       attempt, or a new attempt on a later day than the activity's answers were last shown (feedback reveals the best
+       answers, so a same-day retry is practice and can't inflate mastery). Earlier records simply have no entry here
+       ("not recorded"); nothing is invented for them. Same key: no migration. */
+    ms: {} });
   let st = SL.load(KEY, fresh()), root = null;
   const F = fresh();
+  /* Dec 7, 2026 (20:38, accepted): Active Listener now reads the counted final-challenge score. Snapshot, once, the best a
+     student already had before Option C, so an earlier badge is never taken away (js/achievements.js listenFinal). */
+  if (st && (!st.ms || typeof st.ms !== "object" || !st.ms._legacy)) { st.ms = st.ms && typeof st.ms === "object" ? st.ms : {}; st.ms._legacy = { finBest: st.fin && typeof st.fin.best === "number" ? st.fin.best : null }; if (st.ms._legacy.finBest != null) SL.save(KEY, st); }   // saved only when there is an earlier best to keep
   Object.keys(F).forEach(k => { if (typeof F[k] === "object" && !Array.isArray(F[k])) { if (!st[k] || typeof st[k] !== "object") st[k] = F[k]; else Object.keys(F[k]).forEach(j => { if (st[k][j] === undefined) st[k][j] = F[k][j]; }); } });
   const save = () => SL.save(KEY, st);
   const lvOK = x => !x.lv || x.lv === SL.lv();
@@ -6473,6 +6489,51 @@ window.LL_DATA = (function () {
   const L = (en, es) => T([en, es]);
   const getP = p => p.split(".").reduce((o, k) => (o == null ? undefined : o[k]), st);
   const setP = (p, v) => { const ks = p.split("."), last = ks.pop(); let o = st; ks.forEach(k => { if (o[k] == null || typeof o[k] !== "object") o[k] = {}; o = o[k]; }); o[last] = v; };
+
+  /* ---------- Option C: counted activities, recorded on submit (Dec 7, 2026) ----------
+     Counted (his approved list): 2 types sort, 3 main idea, 4 facts/opinions/evidence, 5 barriers (Round 1: the round heard
+     before any answers are shown; Round 2 repeats the same questions right after feedback, so it is reflection only, as the
+     lab itself says), 7 memory (Round 2, with notes), 8 three levels (the first answer to each item), 11 final challenge.
+     Never counted: 1, 6, 9, 10, 12, viewing, plays and anything typed. Mastered = best counted score >= 80 %. */
+  const MS_ACTS = [["types", ["2. Five types of listening", "2. Cinco tipos de escucha"]], ["main", ["3. Listen for the main idea", "3. Escucha la idea principal"]],
+    ["foe", ["4. Facts, opinions, evidence", "4. Hechos, opiniones, evidencia"]], ["barr", ["5. Barriers simulator (Round 1)", "5. Simulador de barreras (Ronda 1)"]],
+    ["mem", ["7. Can you remember it? (Round 2)", "7. ¿Lo puedes recordar? (Ronda 2)"]], ["lvl", ["8. Three levels", "8. Tres niveles"]], ["fin", ["11. Final challenge", "11. Reto final"]]];
+  const MS_PASS = 80;
+  const msToday = () => { try { return SLSchedule.chicagoToday(); } catch (e) { return new Date().toISOString().slice(0, 10); } };
+  /** Pure: the record after one submitted attempt (c of n correct) on day `on`. Never lowers best or changes first. */
+  function msNext(r0, c, n, on) {
+    const r = Object.assign({ first: null, firstOn: null, best: null, on: null, last: null, tries: 0, shown: null }, r0 || {}), pct = n > 0 ? Math.round(100 * c / n) : 0;
+    const counts = r.shown == null || r.shown < on;   // first attempt, or a later day than the answers were last shown
+    if (r.first == null) { r.first = pct; r.firstOn = on; }
+    r.tries += 1; r.last = pct;
+    if (counts && (r.best == null || pct > r.best)) { r.best = pct; r.on = on; }
+    r.shown = on; return r;
+  }
+  function msRecord(id, c, n) { if (!st.ms || typeof st.ms !== "object") st.ms = {}; st.ms[id] = msNext(st.ms[id], c, n, msToday()); }
+  const msMastered = id => !!(st.ms && st.ms[id] && st.ms[id].best != null && st.ms[id].best >= MS_PASS);
+  /** Read-only summary for the Module Learning Score (like the Research, Graphics and Nonverbal labs): ids, percentages, dates. */
+  function msSummary() {
+    const acts = MS_ACTS.map(([id, t]) => { const r = (st.ms || {})[id] || null; return { id, title: T(t), first: r ? r.first : null, firstOn: r ? r.firstOn : null, best: r ? r.best : null, on: r ? r.on : null, tries: r ? r.tries : 0, recorded: !!r, mastered: msMastered(id) }; });
+    return { activities: acts, mastered: acts.filter(a => a.mastered).length, total: acts.length, standard: MS_PASS };
+  }
+  /** What the student sees in each counted section, after submitting. */
+  function msLine(id) {
+    const r = (st.ms || {})[id]; if (!r) return `<p class="pl-note ll-ms" data-llms="${id}">${L("This activity counts toward lab mastery: your first submitted try is recorded, and 80% or higher on a counted try masters it.", "Esta actividad cuenta para el dominio del laboratorio: se registra tu primer intento enviado, y 80 % o más en un intento que cuenta lo domina.")}</p>`;
+    const again = r.shown === msToday() ? L("Practice again any time today; a new try on a later day can raise your best.", "Practica de nuevo cuando quieras hoy; un intento nuevo otro día puede subir tu mejor resultado.") : L("A new try today counts.", "Un intento nuevo hoy cuenta.");
+    return `<p class="pl-note ll-ms" data-llms="${id}"><b>${msMastered(id) ? "✓ " + L("Mastered", "Dominada") : L("Not mastered yet", "Todavía no dominada")}</b> · ${SL.fmt(["First try: {f}% · Best counted: {b}%", "Primer intento: {f} % · Mejor intento que cuenta: {b} %"], { f: r.first, b: r.best == null ? "—" : r.best })} · ${again}</p>`;
+  }
+  /** Shown before students begin: completion and mastery expectations, and what is and isn't counted. */
+  function msIntro() {
+    const S = msSummary();
+    return `<details class="ll-expect" data-llexpect${S.activities.some(a => a.recorded) ? "" : " open"}><summary><b>${L("How this lab counts", "Cómo cuenta este laboratorio")}</b> · ${SL.fmt(["{m} of {n} activities mastered", "{m} de {n} actividades dominadas"], { m: S.mastered, n: S.total })}</summary>
+      <ul class="ll-expect-list">
+        <li><b>${L("Participation", "Participación")}:</b> ${L("working in any section, listening and writing. It helps you learn; it is never scored.", "trabajar en cualquier sección, escuchar y escribir. Te ayuda a aprender; nunca se califica.")}</li>
+        <li><b>${L("Completion", "Finalización")}:</b> ${SL.fmt(["submitting each of the {n} counted activities at least once: {list}.", "enviar al menos una vez cada una de las {n} actividades que cuentan: {list}."], { n: S.total, list: MS_ACTS.map(a => T(a[1])).join("; ") })}</li>
+        <li><b>${L("Mastery", "Dominio")}:</b> ${L("80% or higher on a counted try of each activity. Your first try counts, and so does a new try on a later day; a retry on the same day, after the answers are shown, is practice. Your first score and your best counted score are both kept, and you can always come back to improve.", "80 % o más en un intento que cuenta de cada actividad. Tu primer intento cuenta, y también un intento nuevo otro día; repetir el mismo día, después de ver las respuestas, es práctica. Se guardan tu primer resultado y tu mejor resultado que cuenta, y siempre puedes volver para mejorar.")}</li>
+        <li><b>${L("Teacher authorization", "Autorización del profesor")}:</b> ${L("only your teacher can excuse or adapt an activity, in Canvas. This page never marks that for you.", "solo tu profesor puede eximir o adaptar una actividad, en Canvas. Esta página nunca lo marca por ti.")}</li>
+        <li><b>${L("Badge", "Insignia")}:</b> ${L("Active Listener is a separate achievement: 80% or higher on a counted try of the final challenge. It is not a grade.", "Oyente activo es un logro aparte: 80 % o más en un intento que cuenta del reto final. No es una calificación.")}</li>
+      </ul><p class="pl-note">${L("Sections 1, 6, 9, 10 and 12 are practice and reflection and are never scored. Transcripts, replay and Practice mode are always available and count the same.", "Las secciones 1, 6, 9, 10 y 12 son práctica y reflexión y nunca se califican. Las transcripciones, repetir el audio y el modo Práctica siempre están disponibles y cuentan igual.")}</p></details>`;
+  }
 
   const TABS = [
     ["open", ["1. Are you really listening?", "1. ¿De verdad estás escuchando?"]], ["types", ["2. Five types of listening", "2. Cinco tipos de escucha"]],
@@ -6767,7 +6828,8 @@ window.LL_DATA = (function () {
       <ol class="ll-qs">${D.LEVEL_SC.map((sc, i) => { const a = st.lvl.a[i]; return `<li class="ll-scen"><svg class="ll-fig" viewBox="0 0 120 70" role="img" aria-label="${E(L("Simple drawing of a student at a desk", "Dibujo sencillo de un estudiante en un escritorio"))}">${FIG[sc.fig]}</svg>
         <fieldset class="pl-q"><legend><span class="pl-prompt">${SL.fmt(["Scenario {i}", "Escenario {i}"], { i: i + 1 })}</span></legend><p class="ll-ctx">${E(T(sc.ctx))}</p><p>${L("Which level best describes this moment?", "¿Qué nivel describe mejor este momento?")}</p>
         <div class="pl-opts ll-row">${D.LEVELS.map((l, k) => `<label class="pl-opt${a != null && k === sc.a ? " is-right" : ""}${a === k && k !== sc.a ? " is-wrong" : ""}"><input type="radio" name="ll-lvl-${i}" value="${k}" data-p="lvl.a.${i}"${a === k ? " checked" : ""}><span>${k + 1}</span></label>`).join("")}</div></fieldset>
-        ${a != null ? `<div class="pl-fb ${a === sc.a ? "ok" : "no"}"><b>${a === sc.a ? L("Yes.", "Sí.") : SL.fmt(["Closer to Level {n}.", "Más cerca del Nivel {n}."], { n: sc.a + 1 })}</b> ${L("Look at what the listener did with the message afterward.", "Fíjate en lo que hizo después con el mensaje.")}</div>${mcq(`lvl.s.${i}`, sc.s)}` : ""}</li>`; }).join("")}</ol>`;
+        ${a != null ? `<div class="pl-fb ${a === sc.a ? "ok" : "no"}"><b>${a === sc.a ? L("Yes.", "Sí.") : SL.fmt(["Closer to Level {n}.", "Más cerca del Nivel {n}."], { n: sc.a + 1 })}</b> ${L("Look at what the listener did with the message afterward.", "Fíjate en lo que hizo después con el mensaje.")}</div>${mcq(`lvl.s.${i}`, sc.s)}` : ""}</li>`; }).join("")}</ol>
+      ${msLine("lvl")}${st.lvl.rec ? `<button type="button" class="btn sm" data-ll="lvlNew">${L("Start a new attempt", "Empezar un intento nuevo")}</button>` : `<p class="pl-note">${L("Your first answer to each scenario and question is the one that counts.", "Tu primera respuesta a cada escenario y pregunta es la que cuenta.")}</p>`}`;
   }
 
   /* ================= 9. Audience member ================= */
@@ -6902,8 +6964,9 @@ window.LL_DATA = (function () {
     const view = { open: openView, types: typesView, main: mainView, foe: foeView, barr: barrView, emp: empView, mem: memView, lvl: lvlView, aud: audView, life: lifeView, fin: finView, self: selfView }[cur]();
     root.innerHTML = `<div class="pl-top"><h3 id="ll-title">${L("The Art of Listening", "El arte de escuchar")} <span class="ll-sub">${L("Hear More. Understand Better.", "Escucha más. Entiende mejor.")}</span></h3><button type="button" class="btn sm" data-llpres="refresh">${L("Teacher: presentation mode", "Maestro: modo de presentación")}</button></div>
       <p class="al-lead">${L("About 20–30 minutes. Work through the sections in order or jump to the one your teacher assigns. Every audio passage has a full transcript.", "Unos 20 a 30 minutos. Avanza por las secciones en orden o ve a la que asigne tu maestro. Cada audio tiene su transcripción completa.")}</p>
+      ${msIntro()}
       <div class="au-tabs ll-tabs" role="tablist" aria-label="${E(L("Lab sections", "Secciones del laboratorio"))}">${TABS.map(([id, n]) => `<button type="button" role="tab" id="ll-tab-${id}" aria-controls="ll-panel" aria-selected="${id === cur}" tabindex="${id === cur ? 0 : -1}" data-lltab="${id}"><span>${E(T(n))}</span><span class="sb-st">${stat(id) || ""}</span></button>`).join("")}</div>
-      <div id="ll-panel" class="ll-panel" role="tabpanel" aria-labelledby="ll-tab-${cur}" tabindex="-1">${view}
+      <div id="ll-panel" class="ll-panel" role="tabpanel" aria-labelledby="ll-tab-${cur}" tabindex="-1">${view}${["types", "main", "foe", "barr", "mem", "fin"].includes(cur) ? msLine(cur) : ""}
         <nav class="ll-nav" aria-label="${E(L("Section navigation", "Navegación de secciones"))}">${TABS.findIndex(t => t[0] === cur) > 0 ? `<button type="button" class="btn" data-llgo="${TABS[TABS.findIndex(t => t[0] === cur) - 1][0]}">← ${L("Previous section", "Sección anterior")}</button>` : "<span></span>"}${TABS.findIndex(t => t[0] === cur) < TABS.length - 1 ? `<button type="button" class="btn primary" data-llgo="${TABS[TABS.findIndex(t => t[0] === cur) + 1][0]}">${L("Next section", "Siguiente sección")} →</button>` : ""}</nav></div>
       ${SL.saveNote()}
       <dialog class="au-pres ll-pres" id="ll-pres" aria-labelledby="ll-pres-h"></dialog>`;
@@ -6941,29 +7004,37 @@ window.LL_DATA = (function () {
       if (d.llmove) { const ord = getP(d.llmove), p = +d.pos, q = p + (+d.dir); if (q < 0 || q >= ord.length) return; [ord[p], ord[q]] = [ord[q], ord[p]]; save(); render(`[data-llmove="${d.llmove}"][data-pos="${q}"][data-dir="${d.dir}"]`); return; }
       if (d.llmode) { stopTTS(); st.main.mode = d.llmode; st.main.sub = false; st.main.ans = {}; if (d.llmode === "challenge") st.plays.main = 0; save(); return render(`[data-llmode="${d.llmode}"]`); }
       if (d.llsim) return runSim(+d.llsim);
-      if (d.llbsub) { st.barr[d.llbsub].sub = true; save(); return render(); }
+      if (d.llbsub) { st.barr[d.llbsub].sub = true; if (d.llbsub === "r1") msRecord("barr", barrScore("r1"), D.BARRIER_Q.length); save(); return render(); }
       if (d.llheard) { stopTTS(); st.mem[d.llheard].heard = true; save(); return render(`input[data-p="mem.${d.llheard}.ans.0"]`); }
-      if (d.llmsub) { st.mem[d.llmsub].sub = true; save(); return render(); }
+      if (d.llmsub) { st.mem[d.llmsub].sub = true; if (d.llmsub === "r2") msRecord("mem", memScore("r2"), D.MEM_Q.memB.length + 1); save(); return render(); }
       if (d.llmodel) { st.fin.model[d.llmodel] = !st.fin.model[d.llmodel]; save(); return render(`[data-llmodel="${d.llmodel}"]`); }
       if (d.llx) { const msg = root.querySelector("#ll-xmsg"); if (d.llx === "copy") SL.copy(summary(), msg, root.querySelector("#ll-copybox")); else { SL.download(L("Art_of_Listening_Lab.txt", "Laboratorio_El_arte_de_escuchar.txt"), summary()); msg.textContent = L("Downloaded.", "Descargado."); } return; }
       const a = d.ll; if (!a) return;
       if (a === "openSub") { st.open[d.k === "a1" ? "s1" : "s2"] = true; save(); return render("#ll-openmsg"); }
       if (a === "seenC") { stopTTS(); st.open.seenC = true; st.open.a2 = {}; st.open.s2 = false; save(); return render('input[data-p="open.a2.0"]'); }
       if (a === "openReset") { st.open = { a1: {}, a2: {}, s1: false, s2: false, seenC: false }; save(); return render("#ll-panel"); }
-      if (a === "sortChk") { st.types.sortChk = true; save(); return render('[data-ll="sortChk"]'); }
-      if (a === "mainSub") { stopTTS(); st.main.sub = true; save(); return render('[data-ll="mainRetry"]'); }
+      if (a === "sortChk") { st.types.sortChk = true; msRecord("types", D.TYPE_SORT.filter((it, i) => st.types.sort[i] === it.a).length, D.TYPE_SORT.length); save(); return render('[data-ll="sortChk"]'); }
+      if (a === "mainSub") { stopTTS(); st.main.sub = true; const mq = D.MAIN_Q.filter(lvOK); msRecord("main", mq.filter(q => st.main.ans[q.id] != null && q.o[st.main.ans[q.id]][2]).length, mq.length); save(); return render('[data-ll="mainRetry"]'); }
       if (a === "mainRetry") { st.main.sub = false; st.main.ans = {}; if (st.main.mode === "challenge") st.plays.main = 0; save(); return render(); }
-      if (a === "foeChk") { st.foe.chk = true; save(); return render('[data-ll="foeChk"]'); }
+      if (a === "foeChk") { st.foe.chk = true; const fi = D.FOE_ITEMS.filter(lvOK); msRecord("foe", fi.filter(it => st.foe.pick[it.line] === it.a).length, fi.length); save(); return render('[data-ll="foeChk"]'); }
       if (a === "memReset") { st.mem = fresh().mem; save(); return render("#ll-panel"); }
       if (a === "audModel") { st.aud.showModel = !st.aud.showModel; save(); return render('[data-ll="audModel"]'); }
-      if (a === "finSub") { st.fin.sub = true; st.fin.tries++; const p = finPct(); if (st.fin.best == null || p > st.fin.best) st.fin.best = p; save(); return render("#ll-finmsg"); }
+      if (a === "finSub") { st.fin.sub = true; st.fin.tries++; const p = finPct(); if (st.fin.best == null || p > st.fin.best) st.fin.best = p; msRecord("fin", finScore(), finTotal()); save(); return render("#ll-finmsg"); }
+      if (a === "lvlNew") { st.lvl = { a: {}, s: {}, f: {}, rec: false }; save(); return render('input[data-p="lvl.a.0"]'); }
       if (a === "finRetry") { st.fin.sub = false; st.fin.ans = {}; st.fin.sort = {}; save(); return render('input[data-p="fin.ans.0"]'); }
       if (a === "selfSave") { st.self.hist.push({ at: Date.now(), r: Object.assign({}, st.self.r), goal: st.self.goal }); save(); render('[data-ll="selfSave"]'); const m = root.querySelector("#ll-selfmsg"); if (m) m.textContent = L("Saved. Your next reflection will show these answers for comparison.", "Guardado. Tu próxima reflexión mostrará estas respuestas para comparar."); return; }
     });
     root.addEventListener("keydown", e => { if (e.target.getAttribute("role") === "tab" && e.target.dataset.lltab) SL.tabKeys(e, root, t => go(t.dataset.lltab, true)); });
     root.addEventListener("change", e => {
       const t = e.target, d = t.dataset;
-      if (d.p && t.type === "radio") { const v = +t.value; setP(d.p, v); save(); if (d.p.startsWith("self.r.")) { const b = root.querySelector('[data-ll="selfSave"]'); if (b) b.disabled = !(D.SELF.every((_, i) => st.self.r[i] != null) && SL.words(st.self.goal) >= 4); return; }
+      if (d.p && t.type === "radio") { const v = +t.value;
+        // Option C, section 8 (immediate feedback): only the FIRST answer to each item in an attempt counts; once every item has
+        // one, the attempt is recorded once. "Start a new attempt" (shown after) clears it; a later day's attempt counts.
+        const lm = /^lvl\.(a|s)\.(\d+)$/.exec(d.p);
+        if (lm) { if (!st.lvl.f || typeof st.lvl.f !== "object") st.lvl.f = {}; if (st.lvl.f[d.p] == null) { const sc = D.LEVEL_SC[+lm[2]]; st.lvl.f[d.p] = lm[1] === "a" ? v === sc.a : !!(sc.s && sc.s.o[v] && sc.s.o[v][2]); }
+          const need = D.LEVEL_SC.length * 2, got = Object.keys(st.lvl.f).length;
+          if (!st.lvl.rec && got >= need) { st.lvl.rec = true; msRecord("lvl", Object.values(st.lvl.f).filter(Boolean).length, need); } }
+        setP(d.p, v); save(); if (d.p.startsWith("self.r.")) { const b = root.querySelector('[data-ll="selfSave"]'); if (b) b.disabled = !(D.SELF.every((_, i) => st.self.r[i] != null) && SL.words(st.self.goal) >= 4); return; }
         const batch = /^(open|main\.ans|barr\.r\d\.ans|mem\.r\d\.ans|fin\.ans)/.test(d.p); if (batch) return; return render(`input[data-p="${d.p}"][value="${v}"]`); }
       if (d.llsel) { setP(d.llsel, t.value); save(); return; }
       if (d.llck) { setP(d.llck, t.checked); save(); return; }
@@ -6988,7 +7059,9 @@ window.LL_DATA = (function () {
     render: () => { const now = SL.isEs() ? "es" : "en"; if (lastLang && lastLang !== now) stopTTS(); lastLang = now; Object.keys(D.SCRIPTS).forEach(audProbe); const d = presEl(); if (d && d.open) { presDraw(); return; } render(); },
     open: id => { if (TABS.some(t => t[0] === id)) go(id); },
     present: mode => { if (root) openPres(mode || "refresh"); },
-    _summary: () => summary(), _tts: TTS, _aud: AUD
+    _summary: () => summary(), _tts: TTS, _aud: AUD,
+    /** Option C (Dec 7, 2026): read-only { activities, mastered, total, standard } for the Module Learning Score. */
+    mastery: () => msSummary(), _msNext: msNext
   };
 })();
 
@@ -7511,7 +7584,7 @@ window.LL_DATA = (function () {
     done: ["Level complete! Every card is in the right place.", "¡Nivel completo! Cada tarjeta está en su lugar."],
     next: ["Go to the next level", "Ir al siguiente nivel"], restart: ["Reset this level", "Reiniciar este nivel"],
     sc: ["Situation", "Situación"], scOf: ["Situation {i} of {n}", "Situación {i} de {n}"],
-    adaptH: ["Adapt to the feedback", "Adáptate a la retroalimentación"], check: ["Check my answer", "Revisar mi respuesta"], pick: ["Choose an answer first.", "Primero elige una respuesta."],
+    adaptH: ["Adapt to the feedback", "Adáptate a la retroalimentación"], check: ["Check my answer", "Comprobar mi respuesta"], pick: ["Choose an answer first.", "Primero elige una respuesta."],
     colH: ["College challenge", "Reto universitario"],
     linQ: ["Which model fits this situation better, and why?", "¿Qué modelo describe mejor esta situación y por qué?"],
     linO: [[["The linear model, because the speaker does most of the talking", "El modelo lineal, porque el orador habla la mayor parte del tiempo"], ["Talking time doesn’t decide it. The linear model has no feedback, but this situation clearly has feedback shaping the message.", "El tiempo que se habla no lo decide. El modelo lineal no tiene retroalimentación, pero en esta situación la retroalimentación claramente influye en el mensaje."]],
@@ -7963,7 +8036,7 @@ window.QUIZ_DATA = {
     card: ["Card {i} of {n}", "Tarjeta {i} de {n}"], flip: ["Flip card", "Voltear tarjeta"], know: ["I know this", "Ya lo sé"], learning: ["Still learning", "Sigo aprendiendo"],
     prevC: ["Previous", "Anterior"], nextC: ["Next", "Siguiente"], shuffle: ["Shuffle", "Mezclar"], onlyLearn: ["Practice only “still learning” cards", "Practicar solo las tarjetas “sigo aprendiendo”"], all: ["Show all cards", "Mostrar todas las tarjetas"],
     known: ["{k} of {n} marked “I know this.”", "{k} de {n} marcadas como “Ya lo sé”."], front: ["Term", "Término"], backFace: ["Definition", "Definición"], es: ["In Spanish: ", "En inglés: "],
-    qOf: ["Question {i} of {n}", "Pregunta {i} de {n}"], check: ["Check my answer", "Revisar mi respuesta"], tryAgain: ["Try again", "Intentar otra vez"], next: ["Next question", "Siguiente pregunta"], finish: ["See my results", "Ver mis resultados"],
+    qOf: ["Question {i} of {n}", "Pregunta {i} de {n}"], check: ["Check my answer", "Comprobar mi respuesta"], tryAgain: ["Try again", "Intentar otra vez"], next: ["Next question", "Siguiente pregunta"], finish: ["See my results", "Ver mis resultados"],
     right: ["Correct.", "Correcto."], wrong: ["Not quite.", "Todavía no."], firstTry: ["Your first try is recorded. Try again to learn it.", "Tu primer intento quedó registrado. Inténtalo de nuevo para aprenderlo."],
     review: ["Review: ", "Repasa: "], incomplete: ["Finish placing every card first.", "Primero coloca todas las tarjetas."], pick: ["Choose an answer first.", "Primero elige una respuesta."],
     t: ["True", "Verdadero"], f: ["False", "Falso"],

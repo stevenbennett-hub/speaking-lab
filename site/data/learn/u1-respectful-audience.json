@@ -182,6 +182,42 @@
    }
   },
   {
+   "id": "c10",
+   "type": "concept",
+   "heading": {
+    "en": "What could the audience do?",
+    "es": "¿Qué podría hacer el público?"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "The speaker has paused with her note card. Look at the room, then choose."
+    ],
+    "es": [
+     "La oradora hizo una pausa con su tarjeta de notas. Observa el salón y luego elige."
+    ]
+   },
+   "image": {
+    "src": "media/learn/u1-respectful-audience/classroom-audience-before.webp",
+    "present": true,
+    "kind": "illustration",
+    "layout": "hero",
+    "width": 1448,
+    "height": 1086,
+    "alt": {
+     "en": "A student stands at the front with her note card, pausing, while two classmates look at their laptops and two others look up at her.",
+     "es": "Una estudiante está al frente con su tarjeta de notas, haciendo una pausa, mientras dos compañeros de clase miran sus computadoras portátiles y otros dos la miran."
+    },
+    "credit": "Illustration supplied by Mr. Bennett for The Speaking Lab; fictional students, not Wyandotte students",
+    "license": "permission",
+    "review": {
+     "ta6": "hook illustrations supplied by Mr. Bennett, Dec 2, 23:23; visual review passed (no lettering); approved by Mr. Bennett for the developmental preview Dec 3, 07:16. Not yet approved for the student site (the lesson and hook stay draft there). Generating tool to be confirmed for the D-24-1 disclosure"
+    }
+   }
+  },
+  {
    "id": "c02",
    "type": "vocabulary",
    "heading": {
@@ -226,6 +262,29 @@
      "Usa la computadora del distrito solo para las tareas de aprendizaje de hoy. Los audífonos deben permanecer guardados durante toda la clase, salvo por una adaptación autorizada o con permiso del profesor para una actividad educativa. El permiso no incluye música ni contenidos ajenos a la tarea.",
      "**Durante las presentaciones,** cierra la computadora y guarda los audífonos, salvo cuando una adaptación autorizada requiera su uso. Durante las discusiones en clase, guarda también los audífonos salvo por una adaptación autorizada. Si vas a presentar, tira el chicle antes de hablar."
     ]
+   },
+   "image": {
+    "src": "media/learn/u1-respectful-audience/m1-v02-respectful-classroom.webp",
+    "present": true,
+    "kind": "illustration",
+    "ai": true,
+    "alt": {
+     "en": "Bilingual poster: a student speaks at a podium while classmates listen. Five panels: be respectful, stay in your seat, listen actively, close laptops during speeches, accommodations are honored.",
+     "es": "Cartel bilingüe: una estudiante habla en un atril mientras sus compañeros escuchan. Cinco paneles: sé respetuoso, permanece en tu asiento, escucha activamente, cierra las laptops durante las presentaciones, se respetan las adaptaciones."
+    },
+    "text": {
+     "en": "Respectful Classroom Communication: create a supportive space where every speaker can be heard. Be respectful: treat every speaker with kindness and consideration. Stay in your seat: remain seated during speeches. Listen actively: focus on the speaker, avoid conversations and keep a positive attitude. Close laptops during speeches: keep computers closed to reduce distractions. Accommodations are honored: approved accommodations (for example, text-to-speech or note-taking laptops) are always respected. We are here to Learn.",
+     "es": "Comunicación respetuosa en el salón de clase: crea un espacio de apoyo donde cada orador pueda ser escuchado. Sé respetuoso: trata a cada orador con amabilidad y consideración. Permanece en tu asiento durante las presentaciones. Escucha activamente: enfócate en el orador, evita conversaciones y mantén una actitud positiva. Cierra las laptops durante las presentaciones para evitar distracciones. Se respetan las adaptaciones: siempre se respetan las adaptaciones aprobadas (por ejemplo, texto a voz o laptops para tomar notas). Estamos aquí para aprender."
+    },
+    "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+    "license": "original",
+    "width": 1600,
+    "height": 900,
+    "review": {
+     "artwork": "M1-V02 (R02 (unchanged in R03)): design approved by Mr. Bennett Dec 3, 2026 (09:12); continuity clear"
+    },
+    "publish": "preview",
+    "layout": "inline"
    }
   },
   {

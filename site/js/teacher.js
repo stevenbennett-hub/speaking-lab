@@ -340,7 +340,7 @@
         ${fieldPair("j-prompt", L("Prompt", "Pregunta"), j.prompt, 4)}
         ${fieldPair("j-expect", L("Response expectations (optional; default: 10 minutes, write by hand)", "Expectativas de respuesta (opcional; por defecto: 10 minutos, a mano)"), j.expect)}
         ${fieldPair("j-alt", L("No-disclosure option (optional)", "Opción sin datos personales (opcional)"), j.alt)}
-        ${fieldPair("j-share", L("Stand and share", "Ponte de pie y comparte"), j.share)}
+        ${fieldPair("j-share", L("Stand and share", "Levántate y comparte"), j.share)}
         ${listPair("j-frames", L("Sentence starters", "Inicios de oración"), j.frames)}
         ${listPair("j-vocab", L("Academic vocabulary", "Vocabulario académico"), j.vocab)}
         <fieldset class="tm-checks"><legend>${L("Review status", "Estado de revisión")}</legend>
@@ -457,7 +457,7 @@
           <section><h2>${L("Learning objective", "Objetivo de aprendizaje")}</h2>${mod.objectives.map(o => `<p>${h(pick(o.learn))}</p>`).join("")}
             <h2>${L("Language objective", "Objetivo de lenguaje")}</h2>${mod.objectives.map(o => `<p>${h(pick(o.lang))}</p>`).join("")}</section>
           <section class="pr-journal">${j ? `<h2>${L("Journal", "Diario")} #${m.number}</h2><p class="pr-prompt">${h(pick(j.prompt))}</p>
-            <p class="pr-small">${h(pick(j.expect || X.DEFAULT_EXPECT))} · ${L("Then stand and share with someone new:", "Luego ponte de pie y comparte con alguien nuevo:")} ${h(pick(j.share))}</p>` : `<h2>${L("No journal today", "Hoy no hay diario")}</h2>`}</section>
+            <p class="pr-small">${h(pick(j.expect || X.DEFAULT_EXPECT))} · ${L("Then stand and share with someone new:", "Luego levántate y comparte con alguien nuevo:")} ${h(pick(j.share))}</p>` : `<h2>${L("No journal today", "Hoy no hay diario")}</h2>`}</section>
           ${j ? `<section><h2>${L("Vocabulary", "Vocabulario")}</h2><p>${j.vocab.en.map((w, i) => h(es() ? j.vocab.es[i] : w)).join(" · ")}</p>
             <h2>${L("Sentence starters", "Inicios de oración")}</h2><ul>${j.frames.en.map((f, i) => `<li>${h(es() ? j.frames.es[i] : f)}</li>`).join("")}</ul></section>` : ""}
           ${(() => { const lv = X.aiLevel(mod.ai.level); return lv ? `<section class="pr-ai"><h2>${L("AI on today's work", "IA en el trabajo de hoy")}</h2><p><b>${h(pick(lv.name))}</b>${mod.ai.eld ? ` · ${h(pick(D.aiperm.eld.name))}` : ""}${mod.ai.note ? ` · ${h(pick(mod.ai.note))}` : ""}</p></section>` : ""; })()}

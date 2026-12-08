@@ -11,6 +11,17 @@
   const KEY = "speakup-achieve-v1";
   const parse = s => { try { return JSON.parse(s || "null"); } catch (e) { return null; } };
 
+  /** Active Listener (Mr. Bennett, Dec 7, 2026, 20:38, accepted): eligibility comes from the COUNTED final-challenge score
+      (The Art of Listening, Option C: the first try, or a new try on a later day; a same-day retry after the answers are
+      shown is practice). A record from before Option C (no counted entry yet) keeps the best it already had, and the
+      lab snapshots that earlier best once (ms._legacy.finBest), so nothing a student earned before is taken away. */
+  function listenFinal(LI) {
+    const num = v => (typeof v === "number" && isFinite(v) ? v : null);
+    const m = LI && LI.ms && typeof LI.ms === "object" ? LI.ms : null, f = m && m.fin && typeof m.fin === "object" ? m.fin : null;
+    const legacy = m && m._legacy && typeof m._legacy === "object" ? num(m._legacy.finBest) : null;
+    if (!f) return LI && LI.fin && LI.fin.best != null ? Number(LI.fin.best) : null;   // no counted try yet: the earlier record
+    const c = num(f.best); return c == null ? legacy : legacy == null ? c : Math.max(c, legacy);
+  }
   /** Gather what the achievements look at. env: { get(key) → string|null, labs: { rlab: [...summary], … } } */
   function collect(env) {
     const Q = parse(env.get("speakup-quiz-v1")) || {}, P = parse(env.get("speakup-test-v1")) || {};
@@ -27,7 +38,7 @@
       quiz, test, labs,
       plabDone: (PL && PL.done) || {},
       audBest: A.mc && A.mc.best != null ? Number(A.mc.best) : null,
-      listenFinal: LI.fin && LI.fin.best != null ? Number(LI.fin.best) : null,
+      listenFinal: listenFinal(LI),
       btp: btpParts(parse(env.get("speakup-btp-v1"))),
       ai: aiParts(parse(env.get("speakup-ai-v1"))),
       research: researchParts(parse(env.get("speakup-research-v1"))),

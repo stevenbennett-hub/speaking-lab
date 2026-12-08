@@ -711,6 +711,33 @@
      "La retroalimentación puede ser verbal o no verbal, y las experiencias de cada persona influyen en cómo decodifica un mensaje.",
      "El ruido, la retroalimentación y el contexto influyen en la comprensión."
     ]
+   },
+   "image": {
+    "src": "media/learn/u1-transactional-communication/m1-v03-transactional.webp",
+    "present": true,
+    "kind": "illustration",
+    "ai": true,
+    "alt": {
+     "en": "Imani and Mateo talk across a table, with arrows going both ways between them; Jordan and Maya sit nearby. Key terms below: message, feedback, context, noise.",
+     "es": "Imani y Mateo conversan en una mesa, con flechas en ambas direcciones entre ellos; Jordan y Maya están cerca. Abajo, términos clave en inglés: mensaje, retroalimentación, contexto y ruido."
+    },
+    "text": {
+     "en": "Transactional communication: a two-way, simultaneous exchange where both people send and receive messages at the same time. Both Imani and Mateo send messages and receive feedback at the same time. Key terms. Message: the idea, information or feeling you share (words, tone, body language, facial expression). Feedback: the response you give (a reply, a question, a nod, a facial expression). Context: the situation and surroundings that give the message meaning (place, time, topic, relationship, purpose). Noise: anything that can disrupt the message or make it harder to understand. Key takeaway: communication is a real-time, back-and-forth process shaped by context and affected by noise.",
+     "es": "Comunicación transaccional: un intercambio en dos direcciones y simultáneo, en el que ambas personas envían y reciben mensajes al mismo tiempo. Imani y Mateo envían mensajes y reciben retroalimentación al mismo tiempo. Términos clave. Mensaje: la idea, información o sentimiento que compartes (palabras, tono, lenguaje corporal, expresión facial). Retroalimentación: la respuesta que das (una respuesta, una pregunta, un gesto de asentir, una expresión facial). Contexto: la situación y el entorno que dan significado al mensaje (lugar, momento, tema, relación, propósito). Ruido: cualquier cosa que pueda interrumpir el mensaje o hacerlo más difícil de entender. Idea clave: la comunicación es un proceso de ida y vuelta, en tiempo real, moldeado por el contexto y afectado por el ruido."
+    },
+    "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+    "license": "original",
+    "width": 1448,
+    "height": 1086,
+    "review": {
+     "artwork": "M1-V03 (R03): design approved by Mr. Bennett Dec 3, 2026 (09:12); continuity clear; corrected pixels await his confirmation"
+    },
+    "publish": "preview",
+    "caption": {
+     "en": "Both arrows happen at the same time: each person is sending messages and feedback at once. Feedback shows a response; it doesn't prove understanding.",
+     "es": "Las dos flechas ocurren al mismo tiempo: cada persona envía mensajes y retroalimentación a la vez. La retroalimentación muestra una respuesta; no prueba que haya comprensión."
+    },
+    "layout": "inline"
    }
   }
  ],

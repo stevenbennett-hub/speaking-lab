@@ -275,7 +275,34 @@
      "Lee una fuente, comprende su idea y luego exprésala con tus propias palabras y estructura. Reconoce la fuente incluso cuando parafrasees. Si usas palabras exactas, identifícalas como una cita textual y reconoce la fuente. Cambiar unas pocas palabras no convierte el pasaje en tuyo."
     ]
    },
-   "id": "c03"
+   "id": "c03",
+   "image": {
+    "src": "media/learn/u1-ethical-communication/m1-v08-paraphrase-credit.webp",
+    "present": true,
+    "kind": "illustration",
+    "ai": true,
+    "alt": {
+     "en": "Three steps above four students with note cards: read the source, put the idea in your own words, give credit aloud and in writing. Below: quotation marks for exact words; AI can help with grammar but should not write your speech.",
+     "es": "Tres pasos sobre cuatro estudiantes con tarjetas de notas: lee la fuente, pon la idea en tus propias palabras, da crédito en voz alta y por escrito. Abajo: comillas para las palabras exactas; la IA puede ayudar con la gramática, pero no debe escribir tu discurso."
+    },
+    "text": {
+     "en": "Paraphrase and give credit: use others' ideas effectively and ethically in your speech. 1. Read the source. 2. Put the idea in your own words. 3. Give credit aloud and on your reference page. Use quotation marks for exact words. AI can help refine grammar, but it should not write your speech.",
+     "es": "Parafrasea y da crédito: usa las ideas de otras personas de forma eficaz y ética en tu discurso. 1. Lee la fuente. 2. Pon la idea en tus propias palabras. 3. Da crédito en voz alta y en tu página de referencias. Usa comillas para las palabras exactas. La IA puede ayudarte a mejorar la gramática, pero no debe escribir tu discurso."
+    },
+    "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+    "license": "original",
+    "width": 1448,
+    "height": 1086,
+    "review": {
+     "artwork": "M1-V08 (R03): design approved by Mr. Bennett Dec 3, 2026 (09:12); continuity clear; corrected pixels await his confirmation"
+    },
+    "publish": "preview",
+    "caption": {
+     "en": "Give credit aloud in your speech, and in writing when your assignment asks for it. A reference page is required only where the assignment says so.",
+     "es": "Da crédito en voz alta en tu discurso, y por escrito cuando tu tarea lo pida. La página de referencias solo se exige cuando la tarea lo indica."
+    },
+    "layout": "inline"
+   }
   },
   {
    "type": "concept",

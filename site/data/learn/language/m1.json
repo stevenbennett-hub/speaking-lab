@@ -1,5 +1,5 @@
 {
- "$comment": "Module 1 language support: cognates (Teacher Acceptance Round 1, TA1-04, Nov 30, 2026). Claude draft for Mr. Bennett's review; Spanish machine-reviewed only. Shown with a lesson's vocabulary card (learn.js cognateHtml): words from that lesson first, then the rest of the module; one partial or false cognate caution; one ordinary translation for contrast. Draft: teacher view and preview only; the production filter leaves it out until approved. One file per module (data/learn/language/mN.json), so the system is reusable. TA1 follow-up (Nov 30): the four noise terms added (Mr. Bennett); TA1-11: linear, interactional, encoding, decoding. Dec 1 (TA1-30/TA1-28): the organizing words of the expanded keyword lesson added at word level (seven true cognates, four translations); a phrase is never labelled a cognate as a whole: conversations show which word in it is the cognate (conversations-build cognateWords).",
+ "$comment": "Module 1 language support: cognates (Teacher Acceptance Round 1, TA1-04, Nov 30, 2026). Claude draft for Mr. Bennett's review; Spanish machine-reviewed only. Shown with a lesson's vocabulary card (learn.js cognateHtml): words from that lesson first, then the rest of the module; one partial or false cognate caution; one ordinary translation for contrast. Draft: teacher view and preview only; the production filter leaves it out until approved. One file per module (data/learn/language/mN.json), so the system is reusable. TA1 follow-up (Nov 30): the four noise terms added (Mr. Bennett); TA1-11: linear, interactional, encoding, decoding. Dec 1 (TA1-30/TA1-28): the organizing words of the expanded keyword lesson added at word level (seven true cognates, four translations); a phrase is never labelled a cognate as a whole: conversations show which word in it is the cognate (conversations-build cognateWords). TA6.2 (Mr. Bennett, Dec 2, 23:23): audience is listed as «público» (a translation, with the «audiencia» caution in its note), matching the terminology guide.",
  "schema": 1,
  "module": 1,
  "status": "draft",
@@ -363,15 +363,15 @@
   },
   {
    "en": "audience",
-   "es": "audiencia",
-   "kind": "partial",
+   "es": "público",
+   "kind": "translation",
    "lessons": [
     "u1-respectful-audience",
     "u1-delivery-fundamentals"
    ],
    "note": {
-    "en": "In Spanish, «audiencia» usually means the audience of a broadcast, or a court hearing. For the people listening to a speech in class, we say «público».",
-    "es": "En español, «audiencia» suele referirse al público de un programa o a una sesión en un tribunal. Para las personas que escuchan un discurso en clase decimos «público»."
+    "en": "Not «audiencia»: in Spanish that word usually means the audience of a broadcast, or a court hearing. For the people listening to a speech, we say «público».",
+    "es": "No «audiencia»: en español esa palabra suele referirse al público de un programa o a una sesión en un tribunal. Para las personas que escuchan un discurso decimos «público»."
    }
   },
   {

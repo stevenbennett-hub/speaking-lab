@@ -269,7 +269,7 @@
       player +
       wordsToKnow(ep, lang, o.support) +
       '<details class="cv-read"><summary>' + ui("read", lang) + ' <span class="cv-small">(' + ui("about", lang) + ")</span></summary>" + turnsHtml(ep, first, audioOn, worded, R) +
-      '<details class="cv-other"' + (sideBySide ? " open" : "") + "><summary>" + ui(first === "es" ? "toEn" : "toEs", lang) + "</summary>" + turnsHtml(ep, second, false, false, R) + "</details>" + refl + "</details>" +
+      '<details class="cv-other"' + (sideBySide ? " open" : "") + "><summary lang=\"" + (first === "es" ? "en" : "es") + "\">" + ui(first === "es" ? "toEn" : "toEs", lang) + "</summary>" + turnsHtml(ep, second, false, false, R) + "</details>" + refl + "</details>" +
       checksHtml(ep, o.checks, lang, o.checkState) +
       (closing ? takeHtml(ep, lang, o.support) : "") +
       '<p class="cv-small cv-note">' + ui(closing ? "closeNote" : "note", lang) + "</p>" + teacher + "</section>";
@@ -312,7 +312,7 @@
       var id = "tw-" + esc(ep.id) + "-" + esc(x.id), dom = T.domains && T.domains[x.domain];
       return '<fieldset class="tw-sc" data-tw="' + esc(x.id) + '"><legend><span class="tw-dom">' + esc(dom ? pick(dom, lang) : x.domain) + '</span> ' + ui("situation", lang) + " " + (k + 1) + "</legend>" +
         '<p class="tw-q" id="' + id + '-q">' + esc(pick(x.prompt, lang)) + "</p>" +
-        (both ? '<details class="tw-other"><summary>' + ui("otherLang", lang) + '</summary><p lang="' + other + '">' + esc(pick(x.prompt, other)) + "</p><ul>" + arr(x.options).map(function (op) { return '<li lang="' + other + '">' + esc(op[other]) + "</li>"; }).join("") + "</ul></details>" : "") +
+        (both ? '<details class="tw-other"><summary lang="' + other + '">' + ui("otherLang", lang) + '</summary><p lang="' + other + '">' + esc(pick(x.prompt, other)) + "</p><ul>" + arr(x.options).map(function (op) { return '<li lang="' + other + '">' + esc(op[other]) + "</li>"; }).join("") + "</ul></details>" : "") +
         '<p class="cv-small">' + ui("choose", lang) + '</p><div class="tw-opts" role="group" aria-labelledby="' + id + '-q">' + arr(x.options).map(function (op) {
           return '<button type="button" class="btn tw-opt" data-tw-opt="' + esc(op.id) + '" aria-pressed="false">' + esc(op[lang] || op.en) + "</button>"; }).join("") + "</div>" +
         '<p class="tw-fb" id="' + id + '-fb" role="status" aria-live="polite"></p></fieldset>';

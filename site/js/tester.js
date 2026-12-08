@@ -50,7 +50,8 @@
   function pathNow() { try { return root.localStorage.getItem("speakup-path") === "col" ? "col" : "hs"; } catch (e) { return "hs"; } }
 
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var es = function () { return /^es/.test((doc && doc.documentElement.lang) || ""); };
+  // TA6.2f: the preview bar is drawn before the page sets its language, so fall back to the stored preview language.
+  var es = function () { var l = ""; try { l = root.localStorage.getItem("slpreview:speakup-lang") || ""; } catch (e) {} if (!l) l = (doc && doc.documentElement.lang) || ""; return /^es/.test(l); };
   var L = function (en, sp) { return es() ? sp : en; };
   var pick = function (v) { return v && typeof v === "object" ? (es() ? v.es || v.en : v.en) : v || ""; };
 
@@ -62,9 +63,9 @@
     var msg = doc.getElementById("slPreviewMsg");
     if (!on()) {
       var open = doc.createElement("button"); open.type = "button"; open.textContent = "Master Tester Mode"; open.style.cssText = BTN; open.setAttribute("aria-expanded", "false");
-      var form = doc.createElement("form"); form.hidden = true; form.style.cssText = "display:inline-flex;gap:6px;align-items:center"; form.setAttribute("data-tester-form", "");
-      form.innerHTML = '<label>Code <input type="password" autocomplete="off" spellcheck="false" style="font:inherit;padding:2px 6px;border-radius:6px;border:0;width:11em" data-tester-code></label><button type="submit" style="' + BTN + '">Enter</button>';
-      open.addEventListener("click", function () { form.hidden = !form.hidden; open.setAttribute("aria-expanded", String(!form.hidden)); if (!form.hidden) form.querySelector("input").focus(); });
+      var form = doc.createElement("form"); form.hidden = true; form.style.cssText = "gap:6px;align-items:center"; form.setAttribute("data-tester-form", "");   // TA6.2f: no inline display, so [hidden] really hides it until "Master Tester Mode" is pressed
+      form.innerHTML = '<label>' + (es() ? "Código" : "Code") + ' <input type="password" autocomplete="off" spellcheck="false" style="font:inherit;padding:2px 6px;border-radius:6px;border:0;width:11em" data-tester-code></label><button type="submit" style="' + BTN + '">' + (es() ? "Entrar" : "Enter") + '</button>';
+      open.addEventListener("click", function () { form.hidden = !form.hidden; form.style.display = form.hidden ? "" : "inline-flex"; open.setAttribute("aria-expanded", String(!form.hidden)); if (!form.hidden) form.querySelector("input").focus(); });
       form.addEventListener("submit", function (e) {
         e.preventDefault(); var inp = form.querySelector("input");
         if (enter(inp.value)) { inp.value = ""; if (msg) msg.textContent = "Master Tester Mode is on. Reloading…"; reload(); }
@@ -72,7 +73,7 @@
       });
       box.appendChild(open); box.appendChild(form);
     } else {
-      var reset0 = Array.prototype.find.call(bar.querySelectorAll("button"), function (b) { return /Clear preview progress/.test(b.textContent); });
+      var reset0 = bar.querySelector("[data-pv-reset]") || Array.prototype.find.call(bar.querySelectorAll("button"), function (b) { return /Clear preview progress/.test(b.textContent); });   // TA6.2f: the bar is bilingual now
       if (reset0) reset0.hidden = true;   // Reset Test Progress replaces it while Tester Mode is on (same namespace rule)
       var lab = doc.createElement("strong"); lab.textContent = "MASTER TESTER MODE" + (restricted() ? " · normal student restrictions" : " · all access"); lab.setAttribute("data-tester-label", "");
       var nav = doc.createElement("a"); nav.href = "#/tester"; nav.textContent = "Navigator"; nav.style.cssText = "color:#fff;text-decoration:underline";
@@ -96,7 +97,7 @@
       doc.body.appendChild(tag);
       doc.documentElement.setAttribute("data-tester", restricted() ? "restricted" : "on");
     }
-    bar.appendChild(box);
+    (doc.getElementById("slPreviewTools") || bar).appendChild(box);   // TA6.2f: inside the bar's tools (folded on narrow screens)
   }
 
   /* ---------- the Module and Lesson Navigator (#/tester) ---------- */

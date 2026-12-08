@@ -15,7 +15,7 @@
   var D = null, doc = root.document, BY = {};
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var UI = {
-    coach: ["Word Coach", "Word Coach (pronunciación)"], say: ["Say it like this", "Se pronuncia así"], syl: ["Syllables", "Sílabas"], stress: ["stressed", "sílaba tónica"],
+    coach: ["Word Coach", "Practica la pronunciación"], say: ["Say it like this", "Se pronuncia así"], syl: ["Syllables", "Sílabas"], stress: ["stressed", "sílaba tónica"],
     ipa: ["IPA (phonetic alphabet)", "AFI (alfabeto fonético)"], pos: ["Part of speech", "Categoría"], es: ["In Spanish", "En inglés"], ex: ["Example", "Ejemplo"],
     lesson: ["In this lesson", "En esta lección"], cog: ["Cognate", "Cognado"], tip: ["Listen, repeat it out loud, then use it in a sentence of your own. Accents differ, and that's fine.", "Escucha, repítela en voz alta y luego úsala en una oración propia. Los acentos varían, y está bien."],
     slow: ["slowly", "despacio"], device: ["Device voice (prototype)", "Voz del dispositivo (prototipo)"], deviceSlow: ["Device voice, slowly", "Voz del dispositivo, despacio"],

@@ -35,7 +35,7 @@
         rows.push('<li><b>' + h(pick(L.title)) + "</b>" + (p.repeat ? " (optional review)" : "") + ' · ≈ ' + (s.minutes || "?") + ' card minutes<ul class="tg-sub">' +
           (p.repeat ? "" : "<li>Goals, then <b>Check the Goal</b> (answered correctly before the cards; Finding 011)</li>") +
           "<li>Guided cards: " + (L.cards || []).length + " cards</li>" +
-          (p.repeat ? "" : "<li><b>SkillScore 80</b> completes the lesson and opens the next (Finding 010); practice above 80 is optional</li>") + "</ul></li>");
+          (p.repeat ? "" : "<li><b>SkillScore 80</b> completes the lesson (Finding 010). A lower score never blocks the next lesson: the Challenge stays pending and the next lesson shows as recommended. Practice above 80 is optional</li>") + "</ul></li>");
       } else rows.push("<li>" + h(pick(s.title) || s.kind) + "</li>");
     });
     return '<ol class="tg-seq">' + rows.join("") + "</ol>";
@@ -56,9 +56,11 @@
       '<div class="tg-ccgrid"><div><p class="sl2-small">Class code for ' + h(X.fmtLong ? X.fmtLong(day) : day) + (day === today ? " (today)" : " (works only on that date)") + '</p>' +
       '<p class="tg-code" aria-label="Class code ' + h(code.split("").join(" ")) + '">' + h(code) + '</p>' +
       '<p class="sl2-btns sl2-noprint"><button type="button" class="btn primary" data-tg-project="' + h(code) + '">Show the code to the class</button></p></div>' +
-      '<div><p><b>Independent Learning</b> (default): Check the Goal must be answered correctly and SkillScore 80 opens the next lesson. Targeted feedback, unlimited practice, progress saved.</p>' +
+      '<div><p><b>Independent Learning</b> (default): Check the Goal must be answered correctly, and SkillScore 80 completes the lesson. A score below 80 does not block the next lesson (since Dec 2): the Challenge stays pending in My Progress and the next lesson shows as recommended. Targeted feedback, unlimited practice, progress saved.</p>' +
       '<p><b>Teacher-Led Classroom Mode</b>: students type today\'s code on a locked lesson or on Check the Goal and follow the class meeting at your pace (discussions, labs, partner work, speaking). It lasts for today\'s class only. Unfinished Check the Goal and SkillScore stay <i>pending</i>; no score or badge is awarded for following along.</p>' +
-      '<p><b>Pacing exception</b> (one student, lasting): on that student\'s device, the lock panel\'s “Teacher: allow this student to continue” with your teacher code. It shows as <i>Teacher-authorized advancement — proficiency pending</i>; only the date is kept, never a reason.</p>' +
+      '<p><b>Pacing exception</b> (one student, lasting): on that student\'s device, “Teacher: allow this student to continue” on Check the Goal, or “Teacher: mark this lesson complete” on the SkillScore Challenge, with your teacher code. On a Challenge it counts the lesson complete without a badge, a score or MLS credit. It shows as <i>Teacher-authorized completion — proficiency pending</i>; only the date is kept, never a reason.</p>' +
+      // Dec 7, 2026 (20:38): teacher documentation for the accepted changes (G-2, Option C, Active Listener).
+      '<p><b>Classroom Orientation:</b> complete when the eight core Readiness situations are done (or with your accommodation date), not when every card is read. <b>The Art of Listening:</b> seven activities keep a first score and a best counted score; 80% on a counted try masters one. A same-day retry after the answers are shown is practice; a new try on a later day counts. Active Listener comes from the counted final-challenge score, and a badge a student earned before Dec 7 is kept.</p>' +
       '<p class="sl2-small">The code comes from the date and the public site data, so it is a classroom pacing convenience, not secure authentication. It does not synchronize devices: each student moves through the meeting on their own device, and nothing reaches your screen. Each student sees a list of what is still pending, with a Resume button. Grades and official records stay in Canvas.</p></div></div></section>';
   }
   function project(code) {
@@ -129,7 +131,7 @@
         '<p class="sl2-small">One Canvas exit ticket per class meeting (Before You Go, proposal); Canvas holds grades.</p></section>' +
       '<section class="tg-card"><h3>Pacing adjustments</h3><ul>' +
         "<li><b>Running short:</b> start the teacher-led block at its posted time; second lesson's SkillScore moves to flex time or before the next class (the SkillScore window).</li>" +
-        "<li><b>A student below 80 when the teacher-led block begins:</b> show the class code (Class pacing) so every student can follow the meeting; laptops close for everyone; SkillScore saves every answer; the student joins the activity and finishes later. If they still need time before the next lesson, authorize advancement (date only); it is never recorded as proficiency.</li>" +
+        "<li><b>A student below 80 when the teacher-led block begins:</b> show the class code (Class pacing) so every student can follow the meeting; laptops close for everyone; SkillScore saves every answer; the student joins the activity and finishes later. A score below 80 never blocks the next lesson; the Challenge stays pending until they finish it. If a student cannot reach 80 (accommodation, technical difficulty), authorize advancement on the Challenge (date only); it is never recorded as proficiency.</li>" +
         "<li><b>Class needs more support:</b> use the Playbook's short times (shown in Quick Teach) and keep the core activities; optional conversations and practice cards can be skipped.</li>" +
         "<li><b>Extra time:</b> early finishers practice above 80 (optional), open the Apply lab again, or take Extended Learning.</li></ul></section>" +
       "</div></div></div>";

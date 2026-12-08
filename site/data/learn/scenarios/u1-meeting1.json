@@ -317,6 +317,68 @@
     "en": "Different experiences shape associations with the same word. Acknowledging a concern and asking what would help supports a classmate without asking for their story.",
     "es": "Distintas experiencias influyen en las asociaciones con una misma palabra. Reconocer una preocupación y preguntar qué ayudaría apoya a un compañero sin pedirle que cuente su historia."
    }
+  },
+  "u1-respectful-audience:c10": {
+   "id": "sc-hook-c10",
+   "status": "draft",
+   "hook": true,
+   "kind": "single",
+   "prompt": {
+    "en": "What could someone in the audience do right now to help?",
+    "es": "¿Qué podría hacer ahora alguien del público para ayudar?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Close an unrelated laptop and listen quietly.",
+      "es": "Cerrar una computadora que no se usa y escuchar en silencio."
+     },
+     "correct": true,
+     "feedback": {
+      "en": "Yes. A closed screen and quiet attention give her room to continue.",
+      "es": "Sí. Una pantalla cerrada y la atención en silencio le dan espacio para continuar."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Keep typing quietly so she feels less watched.",
+      "es": "Seguir escribiendo en silencio para que se sienta menos observada."
+     },
+     "correct": false,
+     "feedback": {
+      "en": "A kind thought. Screens still pull attention away; closing an unrelated laptop helps more.",
+      "es": "Es una idea amable. Aun así, las pantallas distraen; cerrar una computadora que no se usa ayuda más."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Call out her next line to help her continue.",
+      "es": "Decirle en voz alta su siguiente línea para ayudarla."
+     },
+     "correct": false,
+     "feedback": {
+      "en": "You want to help, and that matters. Calling out can add pressure; quiet patience helps more.",
+      "es": "Quieres ayudar, y eso importa. Hablar en voz alta puede presionarla; la paciencia en silencio ayuda más."
+     }
+    }
+   ],
+   "explanation": {
+    "en": "Quiet attention gives a speaker room to continue. Listening can look different for everyone: eye contact is not required, and approved accommodations, like a laptop used for notes, always apply. Next: the expectations that protect every speaker.",
+    "es": "La atención en silencio le da a quien habla espacio para continuar. Escuchar puede verse distinto para cada persona: no se exige el contacto visual, y las adaptaciones autorizadas, como una computadora para tomar notas, siempre se respetan. A continuación: las expectativas que protegen a cada orador."
+   },
+   "after": {
+    "src": "media/learn/u1-respectful-audience/classroom-audience-after.webp",
+    "width": 1448,
+    "height": 1086,
+    "alt": {
+     "en": "The same classroom a moment later: the laptops are closed, every classmate is turned toward the speaker, and she smiles, ready to continue.",
+     "es": "El mismo salón un momento después: las computadoras están cerradas, todos los compañeros de clase miran a la oradora y ella sonríe, lista para continuar."
+    },
+    "credit": "Illustration supplied by Mr. Bennett for The Speaking Lab; fictional students, not Wyandotte students"
+   }
   }
  },
  "reviewBasis": {

@@ -316,7 +316,30 @@
      "Prepara un inicio breve, ensaya en voz alta o haz una pausa y respira con comodidad antes de comenzar. Concéntrate en un mensaje que quieras transmitir. Si la ansiedad dificulta tu participación, habla en privado con tu profesor para planificar apoyo."
     ]
    },
-   "id": "c04"
+   "id": "c04",
+   "image": {
+    "src": "media/learn/u1-speech-anxiety/m1-v06-anxiety-confidence.webp",
+    "present": true,
+    "kind": "illustration",
+    "ai": true,
+    "alt": {
+     "en": "Left: a nervous student is encouraged by classmates. Right: the same student speaks while classmates applaud. Below: five strategies: breathe, prepare your opening, use note cards, practice in short parts, pause and begin.",
+     "es": "A la izquierda, un estudiante nervioso recibe ánimo de sus compañeros. A la derecha, el mismo estudiante habla mientras los demás aplauden. Abajo, cinco estrategias: respira, prepara tu inicio, usa tarjetas de notas, practica por partes, haz una pausa y empieza."
+    },
+    "text": {
+     "en": "Speech anxiety and confidence: practice doesn't make perfect; it helps you improve. \"I'm nervous… what if I mess up?\" \"You've got this!\" Practice: plan, practice, get feedback, try again, grow. More prepared, more calm, more confident, still growing. Five strategies to build confidence. Breathe: take a slow, deep breath to calm your nerves. Prepare your opening: plan a strong, clear start to help you feel ready. Use note cards: keep key points handy so you can stay on track. Practice in short parts: break your speech into smaller sections and practice each one. Pause and begin: take a brief pause, center yourself, then start.",
+     "es": "Ansiedad al hablar y confianza: la práctica no te hace perfecto; te ayuda a mejorar. «Estoy nervioso… ¿y si me equivoco?» «¡Tú puedes!» Práctica: planea, practica, recibe retroalimentación, inténtalo de nuevo, crece. Más preparado, más tranquilo, con más confianza y todavía creciendo. Cinco estrategias para ganar confianza. Respira: respira lenta y profundamente para calmar los nervios. Prepara tu inicio: planea un comienzo claro y firme para sentirte listo. Usa tarjetas de notas: ten a mano las ideas clave para no perder el hilo. Practica por partes: divide tu discurso en secciones más pequeñas y practica cada una. Haz una pausa y empieza: haz una breve pausa, concéntrate y luego empieza."
+    },
+    "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+    "license": "original",
+    "width": 1448,
+    "height": 1086,
+    "review": {
+     "artwork": "M1-V06 (R03): design approved by Mr. Bennett Dec 3, 2026 (09:12); continuity clear; corrected pixels await his confirmation"
+    },
+    "publish": "preview",
+    "layout": "inline"
+   }
   },
   {
    "type": "example",

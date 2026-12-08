@@ -105,6 +105,17 @@ export function filterArtifact(out) {
     if (ok.en || ok.es) items[id] = Object.assign({}, it.script ? { script: it.script } : {}, ok);
   }
   if (Object.keys(items).length !== Object.keys(N.items || {}).length || report.recordings.length) if (existsSync(join(out, "data", "narration.json"))) wj(join(out, "data", "narration.json"), Object.assign({}, N, { items }));
+  // 4b. Dec 3 (Module 1 artwork): a card image marked publish: "preview" is for the developmental preview only. Kept
+  // (approved) lessons lose that image and its file until Mr. Bennett approves it for production.
+  for (const [id, L] of Object.entries(keep)) {
+    let ch = false;
+    for (const c of L.cards || []) if (c.image && c.image.publish === "preview") {
+      const srcs = typeof c.image.src === "string" ? [c.image.src] : Object.values(c.image.src || {});
+      for (const f of srcs) { const fp = join(out, f); if (existsSync(fp)) rmSync(fp); report.files.push(f); }
+      delete c.image; ch = true;
+    }
+    if (ch) writeFileSync(join(learnDir, id + ".json"), JSON.stringify(L, null, 1) + "\n");
+  }
   // 5. Media that belongs to left-out content.
   const learnMedia = join(out, "media", "learn");
   if (existsSync(learnMedia)) for (const e of readdirSync(learnMedia, { withFileTypes: true })) {
@@ -121,7 +132,7 @@ export function filterArtifact(out) {
   //    and bypasses never reach the official student website.
   if (existsSync(join(out, "js", "tester.js"))) { rmSync(join(out, "js", "tester.js")); report.files.push("js/tester.js"); }
   // TA1-14 / TA1-15 (Nov 30, 2026): the reflection and Remember & Explore prototypes ship only once Mr. Bennett approves them.
-  for (const f of ["practice-reflections.json", "explore-cards.json", "word-coach.json", "anxiety-toolkit.json", "recognition.json", "vocal-delivery.json", "pvlegs-symbols.json", "sw-takeaway.json", "skillscore-intro.json", "review-flashcards.json", "speech-builder.json", "theory-pilot.json", "tiwy-achievements.json", "orientation.json"]) { const fp = join(out, "data", "prototypes", f);
+  for (const f of ["practice-reflections.json", "explore-cards.json", "word-coach.json", "anxiety-toolkit.json", "recognition.json", "vocal-delivery.json", "pvlegs-symbols.json", "sw-takeaway.json", "skillscore-intro.json", "review-flashcards.json", "speech-builder.json", "theory-pilot.json", "tiwy-achievements.json", "orientation.json", "families.json" /* TA6.2 (Dec 2, 23:23): the For Families page */, "journal-art.json" /* Dec 3: Module 1 artwork R02 journal illustrations */]) { const fp = join(out, "data", "prototypes", f);
     if (existsSync(fp)) { let ok = false; try { const X = JSON.parse(readFileSync(fp, "utf8")); ok = X.status === "approved" && X.review && X.review.en === "approved" && X.review.es === "approved"; } catch (e) {}
       if (!ok) { rmSync(fp); report.files.push("data/prototypes/" + f); } } }
   // TA6.2 (Dec 2, 2026): the prototype list names only the files this artifact still carries (js/boot.js SLProtoFetch).
@@ -157,7 +168,10 @@ export function filterArtifact(out) {
   const scens = join(out, "data", "learn", "scenarios");
   if (existsSync(scens)) for (const f of readdirSync(scens)) {
     let Q = null; try { Q = JSON.parse(readFileSync(join(scens, f), "utf8")); } catch (e) {}
-    if (!(Q && Q.status === "approved" && Q.review && Q.review.en === "approved" && Q.review.es === "approved")) { rmSync(join(scens, f)); report.files.push("data/learn/scenarios/" + f); }
+    if (!(Q && Q.status === "approved" && Q.review && Q.review.en === "approved" && Q.review.es === "approved")) { rmSync(join(scens, f)); report.files.push("data/learn/scenarios/" + f); continue; }
+    // TA6.2 (Dec 2): a scenario that carries its own status (a draft hook added to an approved file) ships only when approved.
+    const drop = Object.keys(Q.scenarios || {}).filter(k => Q.scenarios[k] && Q.scenarios[k].status && Q.scenarios[k].status !== "approved");
+    if (drop.length) { drop.forEach(k => { delete Q.scenarios[k]; report.files.push("data/learn/scenarios/" + f + "#" + k); }); writeFileSync(join(scens, f), JSON.stringify(Q, null, 1) + "\n"); }
   }
   if (existsSync(scens) && !readdirSync(scens).length) rmSync(scens, { recursive: true });
   // C12 Phase E: Speaking Lab Conversations ship only when the registry and each episode are approved in both languages;
@@ -231,7 +245,7 @@ export function verifyArtifact(dir) {
   // C10.4: an instructor review build marks its index.html; production must never carry the mark.
   if (existsSync(join(dir, "index.html")) && /<html[^>]*\bdata-sl-review=/.test(readFileSync(join(dir, "index.html"), "utf8"))) bad.push("index.html is marked as an instructor review build (data-sl-review)");
   if (existsSync(join(dir, "data", "lesson-proposals.json"))) bad.push("data/lesson-proposals.json is in the artifact (teacher review only)");
-  for (const f of ["practice-reflections.json", "explore-cards.json", "word-coach.json", "anxiety-toolkit.json", "recognition.json", "vocal-delivery.json", "pvlegs-symbols.json", "sw-takeaway.json", "skillscore-intro.json", "review-flashcards.json", "speech-builder.json", "theory-pilot.json", "tiwy-achievements.json", "orientation.json"]) { const fp = join(dir, "data", "prototypes", f); if (existsSync(fp)) { try { const X = JSON.parse(readFileSync(fp, "utf8")); if (X.status !== "approved") bad.push("data/prototypes/" + f + " is a draft prototype (TA1-14 to TA1-18)"); } catch (e) { bad.push("data/prototypes/" + f + " unreadable"); } } }
+  for (const f of ["practice-reflections.json", "explore-cards.json", "word-coach.json", "anxiety-toolkit.json", "recognition.json", "vocal-delivery.json", "pvlegs-symbols.json", "sw-takeaway.json", "skillscore-intro.json", "review-flashcards.json", "speech-builder.json", "theory-pilot.json", "tiwy-achievements.json", "orientation.json", "families.json" /* TA6.2 (Dec 2, 23:23): the For Families page */, "journal-art.json" /* Dec 3: Module 1 artwork R02 journal illustrations */]) { const fp = join(dir, "data", "prototypes", f); if (existsSync(fp)) { try { const X = JSON.parse(readFileSync(fp, "utf8")); if (X.status !== "approved") bad.push("data/prototypes/" + f + " is a draft prototype (TA1-14 to TA1-18)"); } catch (e) { bad.push("data/prototypes/" + f + " unreadable"); } } }
   if (existsSync(join(dir, "js", "tester.js"))) bad.push("js/tester.js is in the artifact (Master Tester Mode is preview-only, TA1-12)");
   { const ip = join(dir, "data", "prototypes", "index.json"); if (existsSync(ip)) { try { for (const f of JSON.parse(readFileSync(ip, "utf8")).files || []) if (!existsSync(join(dir, "data", "prototypes", f))) bad.push("data/prototypes/index.json lists " + f + ", which is not in the artifact"); } catch (e) { bad.push("data/prototypes/index.json is unreadable"); } } }
   for (const f of ["js/boot.js", "js/build.js", "index.html"]) if (existsSync(join(dir, f)) && /91b89196|BULLDOG-TEST/.test(readFileSync(join(dir, f), "utf8"))) bad.push(f + " carries the Master Tester code (TA1-12)");
@@ -293,7 +307,8 @@ export function verifyArtifact(dir) {
     if (!(Q && Q.status === "approved" && Q.review && Q.review.en === "approved" && Q.review.es === "approved")) bad.push("data/learn/language/" + f + " is not approved"); }
   const scv = join(dir, "data", "learn", "scenarios");
   if (existsSync(scv)) for (const f of readdirSync(scv)) { let Q = null; try { Q = JSON.parse(readFileSync(join(scv, f), "utf8")); } catch (e) {}
-    if (!(Q && Q.status === "approved" && Q.review && Q.review.en === "approved" && Q.review.es === "approved")) bad.push("data/learn/scenarios/" + f + " is not approved"); }
+    if (!(Q && Q.status === "approved" && Q.review && Q.review.en === "approved" && Q.review.es === "approved")) bad.push("data/learn/scenarios/" + f + " is not approved");
+    else for (const k of Object.keys(Q.scenarios || {})) if (Q.scenarios[k] && Q.scenarios[k].status && Q.scenarios[k].status !== "approved") bad.push("data/learn/scenarios/" + f + " carries the unapproved scenario " + k); }
   if (existsSync(join(dir, "data", "lesson-badges.json"))) { let G = null; try { G = JSON.parse(readFileSync(join(dir, "data", "lesson-badges.json"), "utf8")); } catch (e) {} if (!(G && G.status === "approved")) bad.push("data/lesson-badges.json is not approved"); }
   if (existsSync(join(dir, "data", "lesson-badges.json"))) { try { for (const b of JSON.parse(readFileSync(join(dir, "data", "lesson-badges.json"), "utf8")).badges || []) if (!existsSync(join(dir, "data", "learn", "skills", b.lesson + ".json")) || !existsSync(join(dir, "data", "learn", b.lesson + ".json"))) bad.push("data/lesson-badges.json lists " + b.lesson + ", whose lesson or Challenge is not in the artifact"); } catch (e) {} }
   const cmpD = join(dir, "media", "companion");
@@ -316,6 +331,9 @@ export function verifyArtifact(dir) {
     const P = r("supports.json"); if (P) for (const a of P.assignments || []) { if (a.draftRubrics) bad.push("supports.json draftRubrics in " + a.id); for (const x of a.rubrics || []) if (x.status !== "approved") bad.push("supports.json rubric " + x.id + " is not approved"); } }
   const lm = join(dir, "media", "learn");
   if (existsSync(lm)) for (const e of readdirSync(lm, { withFileTypes: true })) if (e.isDirectory() && e.name !== "shared" && !keep[e.name]) bad.push("media/learn/" + e.name + "/ belongs to content that is not approved");
+  // Dec 3: no preview-only card image (publish: "preview") may remain in a production artifact.
+  const ld = join(dir, "data", "learn");
+  if (existsSync(ld)) for (const f of readdirSync(ld).filter(x => x.endsWith(".json"))) { let L = null; try { L = JSON.parse(readFileSync(join(ld, f), "utf8")); } catch (e) {} if (L && Array.isArray(L.cards)) for (const c of L.cards) if (c.image && c.image.publish === "preview") bad.push("data/learn/" + f + " " + c.id + " has a preview-only image"); }
   return bad;
 }
 

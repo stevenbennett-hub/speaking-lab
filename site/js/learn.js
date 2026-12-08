@@ -531,8 +531,9 @@
     concept: /^concept:((?:u[1-6]|x)-[a-z0-9-]+):(c\d{2,3})$/,
     vocab: /^vocab:((?:u[1-6]|x)-[a-z0-9-]+):([a-z][a-z0-9-]*)$/,
     pron: /^pron:((?:u[1-6]|x)-[a-z0-9-]+):([a-z][a-z0-9-]*)$/,
-    check: /^check:((?:u[1-6]|x)-[a-z0-9-]+):([a-z][a-z0-9-]*)(:explain)?$/,
-    objcheck: /^objcheck:(w\d\dd[1-5]):([a-z][a-z0-9-]*)$/,
+    check: /^check:((?:u[1-6]|x)-[a-z0-9-]+):([a-z][a-z0-9-]*)(:explain|:opt-[a-z0-9]+)?$/,
+    // Dec 7 (letter-independent narration, scheme "choice-ids"): a choice is its own clip, keyed by the choice's stable id.
+    objcheck: /^objcheck:(w\d\dd[1-5]):([a-z][a-z0-9-]*)(:opt-[a-z0-9]+)?$/,
     // Nov 28 (finding 004): SkillScore questions are read part by part (question; each choice; after checking, each
     // choice's feedback and the explanation), so the narration follows the shuffled order on screen and never gives an
     // answer away before the student checks.
@@ -562,7 +563,7 @@
   var blanks = function (s, lang) { return s ? s.replace(/_{2,}/g, w("blank", lang)) : s; };
   var join = function (parts) { return parts.map(sent).filter(Boolean).join(" "); };
   /** The default narration script for a concept card: what is on the card, read in order (CONTENT_SCHEMA.md, Narration). */
-  function cardScript(L, c, lang) {
+  function cardScript(L, c, lang, scheme) {
     var vocab = {}; (L.vocabulary || []).forEach(function (x) { vocab[x.id] = x; });
     var p = [t(c.heading, lang)];
     if (c.type === "intro") { p.push(w("eq", lang) + " " + t(L.essentialQuestion, lang)); p.push(w("goal", lang) + " " + t(L.objectives && L.objectives.learn, lang)); }
@@ -571,16 +572,23 @@
     if (c.type === "vocabulary") (c.terms || []).forEach(function (id) { var x = vocab[id]; if (x) p.push(termScript(x, lang)); });
     if (c.type === "example") (c.examples || []).forEach(function (e) { p.push((e.label && norm(t(e.label, lang)) ? sent(t(e.label, lang)) : w(e.kind === "nonExample" ? "nonExample" : "example", lang)) + " " + sent(t(e.text, lang)) + " " + w("why", lang) + " " + t(e.why, lang)); });
     if (c.type === "practice") { p.push(w(c.mode === "solo" ? "solo" : c.mode === "group" ? "group" : "partner", lang)); p.push(t(c.prompt, lang)); }
-    if (c.type === "check" && c.check) p.push(checkScript(c.check, lang));
+    if (c.type === "check" && c.check) p.push(checkScript(c.check, lang, scheme));
     if (c.type === "takeaways" && c.points && Array.isArray(c.points[lang])) p = p.concat(c.points[lang]);
     if (c.type === "lab") (c.links || []).forEach(function (l) { p.push(t(l.why, lang)); });
     return join(p);
   }
   function termScript(x, lang) { return join([t(x.term, lang), t(x.def, lang), x.example ? w("exampleOf", lang) + " " + t(x.example, lang) : ""]); }
-  /** Questions are read with lettered choices. Feedback is not narrated: it depends on the answer and is shown as text. */
-  function checkScript(c, lang) {
+  /** Questions are read with lettered choices ("lettered", the scheme of every existing recording). Feedback is not
+      narrated: it depends on the answer and is shown as text.
+      Dec 7, 2026 (letter-independent narration, Mr. Bennett's review 11:49; proposal, OFF until data/narration.json sets
+      scheme.checks = "choice-ids"): the question clip reads the prompt only and each choice is its own clip
+      (…:opt-<choice id>), played beside the choice in the order shown, so moving an answer never changes a recording. */
+  function checkScheme(data) { var s = data && data.narration && data.narration.scheme; return s && s.checks === "choice-ids" ? "choice-ids" : "lettered"; }
+  function checkScript(c, lang, scheme) {
+    if (scheme === "choice-ids") return join([t(c.prompt, lang)]);
     return join([t(c.prompt, lang), w("choices", lang)].concat((c.options || []).map(function (o, i) { return w("option", lang) + " " + String.fromCharCode(65 + i) + ": " + t(o.text, lang); })));
   }
+  function optionScript(c, optId, lang) { var o = (c.options || []).filter(function (x) { return x.id === optId; })[0]; return o ? norm(t(o.text, lang)) || null : null; }
   /** The current script for a narration id, or null when the id points at nothing. data: { lessons (lessons.json days),
       journals (array), units (array), learn (id → lesson), objchecks (objective-checks.json), narration (data/narration.json),
       expect (stage id → {en, es}) }. Overrides: a card, term or check's `narration`, else narration.json items[id].script. */
@@ -614,7 +622,7 @@
       }
       case "concept":
         L = data.learn && data.learn[p.a]; x = L && (L.cards || []).filter(function (c) { return c.id === p.b; })[0];
-        if (!x) return null; return x.narration && norm(x.narration[lang]) ? norm(x.narration[lang]) : over || cardScript(L, x, lang) || null;
+        if (!x) return null; return x.narration && norm(x.narration[lang]) ? norm(x.narration[lang]) : over || cardScript(L, x, lang, checkScheme(data)) || null;
       case "vocab": case "pron":
         L = data.learn && data.learn[p.a]; x = L && (L.vocabulary || []).filter(function (v) { return v.id === p.b; })[0];
         if (!x) return null; if (p.ns === "pron") return over || norm(t(x.term, lang)) || null;
@@ -623,8 +631,9 @@
         L = data.learn && data.learn[p.a]; if (!L) return null;
         var c = (L.cards || []).map(function (k) { return k.check; }).filter(function (k) { return k && k.id === p.b; })[0];
         if (!c) return null;
-        if (p.c) return over || norm(t(c.explanation, lang)) || null;
-        return c.narration && norm(c.narration[lang]) ? norm(c.narration[lang]) : over || checkScript(c, lang) || null;
+        if (p.c === ":explain") return over || norm(t(c.explanation, lang)) || null;
+        if (p.c) return over || optionScript(c, p.c.slice(5), lang);
+        return c.narration && norm(c.narration[lang]) ? norm(c.narration[lang]) : over || checkScript(c, lang, checkScheme(data)) || null;
       }
       case "skill": {
         var B = data.skills && data.skills[p.a], sq = B && (B.questions || []).filter(function (k) { return k.id === p.b; })[0];
@@ -637,7 +646,8 @@
       case "objcheck": {
         var oc = data.objchecks && data.objchecks.days && data.objchecks.days[p.a];
         var q = oc && (oc.checks || []).filter(function (k) { return k.id === p.b; })[0];
-        if (!q) return null; return q.narration && norm(q.narration[lang]) ? norm(q.narration[lang]) : over || checkScript(q, lang) || null;
+        if (!q) return null; if (p.c) return over || optionScript(q, p.c.slice(5), lang);
+        return q.narration && norm(q.narration[lang]) ? norm(q.narration[lang]) : over || checkScript(q, lang, checkScheme(data)) || null;
       }
     }
     return null;
@@ -716,11 +726,12 @@
     return r;
   }
   /** Every narration id a concept lesson can have (cards, terms, pronunciations, checks, explanations). */
-  function lessonNarrationIds(L) {
+  function lessonNarrationIds(L, scheme) {
     var ids = [];
     (L.cards || []).forEach(function (c) {
       ids.push("concept:" + L.id + ":" + c.id);
-      if (c.check) { ids.push("check:" + L.id + ":" + c.check.id); ids.push("check:" + L.id + ":" + c.check.id + ":explain"); }
+      if (c.check) { ids.push("check:" + L.id + ":" + c.check.id); ids.push("check:" + L.id + ":" + c.check.id + ":explain");
+        if (scheme === "choice-ids") (c.check.options || []).forEach(function (o) { ids.push("check:" + L.id + ":" + c.check.id + ":opt-" + o.id); }); }
     });
     (L.vocabulary || []).forEach(function (v) { ids.push("vocab:" + L.id + ":" + v.id); ids.push("pron:" + L.id + ":" + v.id); });
     return ids;
@@ -826,7 +837,7 @@
   };
   var TITLES = {
     objectives: { en: "Today's goals", es: "Metas de hoy" }, objcheck: { en: "Check the goal", es: "Revisa la meta" },
-    journal: { en: "Daily Learning Journal", es: "Diario de aprendizaje" }, share: { en: "Stand & Share", es: "Ponte de pie y comparte" },
+    journal: { en: "Daily Learning Journal", es: "Diario de aprendizaje" }, share: { en: "Stand & Share", es: "Levántate y comparte" },
     agenda: { en: "Today's agenda", es: "Agenda de hoy" }, concept: { en: "Learn Today's Concept", es: "Aprende el concepto de hoy" },
     apply: { en: "Apply Your Learning", es: "Aplica lo que aprendiste" }, reflect: { en: "Reflect", es: "Reflexiona" }
   };
@@ -961,7 +972,7 @@
     review: ["Review", "Repaso"], extended: ["Extended Learning · Optional", "Aprendizaje ampliado · Opcional"], extChip: ["Optional · not graded", "Opcional · sin calificación"], esSoon: ["Spanish coming soon", "Español próximamente"], sources: ["Sources and credits", "Fuentes y créditos"],
     practiceSoon: ["Practice question. Answering it here arrives in the next build; nothing is graded.", "Pregunta de práctica. Poder responderla aquí llega en la próxima versión; nada se califica."],
     answerNotes: ["Teacher Instructional Notes: answers", "Notas de instrucción para el profesor: respuestas"], tnotes: ["Teacher Instructional Notes", "Notas de instrucción para el profesor"], correct: ["Correct", "Correcta"], notCorrect: ["Not correct", "No es correcta"],
-    explanation: ["Explanation", "Explicación"], visualPlanned: ["Planned visual, not added yet", "Imagen prevista, aún no agregada"], image: ["Image", "Imagen"], enlarge: ["Enlarge diagram", "Ampliar diagrama"], textVersion: ["Text version of this graphic", "Versión en texto de este gráfico"],
+    explanation: ["Explanation", "Explicación"], visualPlanned: ["Planned visual, not added yet", "Imagen prevista, aún no agregada"], image: ["Image", "Imagen"], enlarge: ["Enlarge diagram", "Ampliar diagrama"], enlargePic: ["Enlarge picture", "Ampliar imagen"], textVersion: ["Text version of this graphic", "Versión en texto de este gráfico"],
     endTitle: ["You reached the end of this lesson", "Llegaste al final de esta lección"],
     // Finding 010: with the SkillScore Challenge the end panel is the lesson wrap-up; "complete" is said only after it.
     wrapTitle: ["Lesson wrap-up: show what you know", "Cierre de la lección: demuestra lo que sabes"],
@@ -974,9 +985,9 @@
     langReview: ["Language review", "Revisión de idioma"], english: ["English", "Inglés"], spanish: ["Spanish", "Español"], reviewDraft: ["draft", "borrador"], reviewOk: ["approved", "aprobado"],
     chooseOne: ["Choose one answer.", "Elige una respuesta."], chooseAll: ["Choose every correct answer.", "Elige todas las respuestas correctas."],
     practiceNote: ["Practice: try as many times as you like. It isn't graded.", "Práctica: inténtalo las veces que quieras. No se califica."],
-    checkBtn: ["Check my response", "Revisar mi respuesta"],
+    checkBtn: ["Check my response", "Comprobar mi respuesta"],
     // Nov 28 (finding 003): scenario questions on example cards (data/learn/scenarios/, draft until approved).
-    scenKick: ["Try it · What would you do?", "Inténtalo · ¿Qué harías?"], scenCompare: ["Compare two examples from the lesson", "Compara dos ejemplos de la lección"], chooseFirst: ["Choose an answer first, then check it.", "Primero elige una respuesta y luego revísala."],
+    scenKick: ["Try it · What would you do?", "Inténtalo · ¿Qué harías?"], afterHead: ["What happened next", "Lo que pasó después"], scenCompare: ["Compare two examples from the lesson", "Compara dos ejemplos de la lección"], chooseFirst: ["Choose an answer first, then check it.", "Primero elige una respuesta y luego revísala."],
     // Finding 011: Check the Goal must be answered correctly before the lesson; feedback guides without giving the answer away.
     tryAgainGate: ["Look back at the learning objective, then choose again. Try as many times as you need; it's never graded.", "Vuelve a leer el objetivo de aprendizaje y elige otra vez. Inténtalo las veces que necesites; nunca se califica."],
     right: ["Correct.", "Correcto."], notYet: ["Not yet.", "Todavía no."], yourChoice: ["Your choice", "Tu elección"],
@@ -994,7 +1005,7 @@
     say: ["Say it:", "Pronúncialo:"], cognate: ["Cognate", "Cognado"],
     nrSay: ["Hear how to say", "Escuchar cómo se dice"], nrDef: ["Listen to the definition of", "Escuchar la definición de"],
     nrQuestion: ["Listen to the question", "Escuchar la pregunta"], nrExpl: ["Listen to the explanation", "Escuchar la explicación"],
-    nrDefOf: ["the definition of", "la definición de"], nrQ: ["the question", "la pregunta"], nrE: ["the explanation", "la explicación"],
+    nrDefOf: ["the definition of", "la definición de"], nrQ: ["the question", "la pregunta"], nrChoice: ["choice", "opción"], nrE: ["the explanation", "la explicación"],
     // TA1-04 (Nov 30, Mr. Bennett): the general note no longer uses a Module 6 word, and it warns about false cognates. When
     // the module's language file is visible (data/learn/language/mN.json), cognateHtml shows module-specific examples instead.
     tryFirst: ["Try it first.", "Inténtalo primero."], revealBtn: ["I made my attempt: show the examples", "Ya lo intenté: mostrar los ejemplos"],
@@ -1050,10 +1061,11 @@
     var img = function (src, cls) { return '<img class="lr-img' + (cls ? " " + cls : "") + '" src="' + esc(pickSrc(src)) + '" alt="' + esc(alt) + '"' + dims + (forPrint ? ' loading="eager"' : ' loading="lazy"') + ' decoding="async">'; };
     var pics = im.dark && !forPrint ? img(im.src, "lr-img-light") + img(im.dark, "lr-img-dark") : img(im.src);
     // C3: a diagram (or comparison) can be enlarged in place, in a dialog over the lesson; never in print.
-    var zoom = !forPrint && (im.kind === "diagram" || im.kind === "comparison") ? '<button type="button" class="lr-zoom" data-lr-zoom aria-haspopup="dialog"><span aria-hidden="true">⤢</span> ' + ui("enlarge", o) + "</button>" : "";
+    // Dec 3 (Module 1 artwork): an illustration with words in it (it has a text version) can be enlarged too, for phones.
+    var zoom = !forPrint && (im.kind === "diagram" || im.kind === "comparison" || (im.kind === "illustration" && (im.text || im.hook))) ? '<button type="button" class="lr-zoom" data-lr-zoom aria-haspopup="dialog"><span aria-hidden="true">⤢</span> ' + ui(im.kind === "illustration" || im.kind === "photo" ? "enlargePic" : "enlarge", o) + "</button>" : "";
     // C9: scene artwork (raster illustrations and photos) is shown edge to edge; small images keep their own width.
     var scene = (im.kind === "illustration" || im.kind === "photo") && /\.(webp|png|jpg)$/.test(String(pickSrc(im.src)));
-    var fc = "lr-figure" + (im.layout === "hero" ? " lr-figure--hero" : "") + (im.size === "small" ? " lr-figure--small" : "") + (scene ? " lr-figure--scene" : "");
+    var fc = "lr-figure" + (im.layout === "hero" ? " lr-figure--hero" : "") + (im.hook ? " lr-figure--hook" : "") + (im.size === "small" ? " lr-figure--small" : "") + (scene ? " lr-figure--scene" : "");
     // C9.1: the full text of an infographic, one click away (screen readers get a short alt, then this). Not in print: the
     // printed picture carries the same words. Never narrated (narration reads the card text only; tested).
     var txt = im.text && !forPrint ? '<details class="lr-figtext"><summary>' + ui("textVersion", o) + "</summary>" + T("p", im.text, o) + "</details>" : "";
@@ -1161,6 +1173,13 @@
       (o.gate && !res.right ? "" : '<p class="lr-expl"><b>' + ui("explanation", o) + ":</b> " + esc(plain(k.explanation, o)) + (o.lessonId ? " " + narr(o, "check:" + o.lessonId + ":" + k.id + ":explain", "mini", { subject: ui("nrE", o), label: ui("nrExpl", o) }) : "") + "</p>") +
       (res.right ? "" : '<p class="lr-small">' + ui(o.gate ? "tryAgainGate" : "tryAgain", o) + "</p>") + "</div>";
   }
+  /** TA6.2f §3 (Dec 3): a hook's "after" picture (what happened next) is drawn after the feedback box, outside the live
+      region, with its credit directly under the picture (was inside the feedback, between the choice and the explanation).
+      Shown once any answer has been checked, right or not (unchanged); Enlarge shows it full size. */
+  function afterHtml(k, o, res) {
+    if (!k || !k.after || !k.after.src || !res || res.empty) return "";
+    return '<div class="lr-after"><p class="lr-afterh">' + ui("afterHead", o) + "</p>" + figure({ src: k.after.src, present: true, kind: "illustration", layout: "inline", width: k.after.width, height: k.after.height, alt: k.after.alt, credit: k.after.credit, hook: true }, o) + "</div>";
+  }
   /** An answerable knowledge check: native radio buttons or checkboxes in a fieldset, a Check button and a live region.
       o.checks[id] = { sel, result } (page memory only); o.prior[id] = true when answered correctly before. */
   function checkInteractive(k, o) {
@@ -1173,10 +1192,13 @@
       (o.lessonId ? narr(o, "check:" + o.lessonId + ":" + k.id, "mini", { subject: ui("nrQ", o), label: ui("nrQuestion", o) }) : "") +
       '<ul class="lr-choices">' + (k.options || []).map(function (op, i) {
         return '<li><label class="lr-choice"><input type="' + (multi ? "checkbox" : "radio") + '" name="lr-' + id + '" value="' + esc(op.id) + '"' + (sel.indexOf(op.id) >= 0 ? " checked" : "") +
-          '> <span class="lr-letter" aria-hidden="true">' + String.fromCharCode(65 + i) + "</span> <span>" + esc(plain(op.text, o)) + "</span></label></li>"; }).join("") + "</ul>" +
+          '> <span class="lr-letter" aria-hidden="true">' + String.fromCharCode(65 + i) + "</span> <span>" + esc(plain(op.text, o)) + "</span></label>" +
+          // Dec 7 (choice-ids scheme): the choice's own clip, beside (never inside) the label, named by the letter shown here.
+          (o.lessonId && o.checkScheme === "choice-ids" ? narr(o, "check:" + o.lessonId + ":" + k.id + ":opt-" + op.id, "mini", { subject: ui("nrChoice", o) + " " + String.fromCharCode(65 + i) }) : "") + "</li>"; }).join("") + "</ul>" +
       '<p class="lr-checkrow"><button type="button" class="btn primary lr-checkbtn" data-lr-check-go="' + id + '">' + ui("checkBtn", o) + "</button>" +
       (o.prior && o.prior[k.id] ? ' <span class="lr-prior"><span aria-hidden="true">' + ICONS.yes + "</span> " + ui("priorRight", o) + "</span>" : "") + "</p>" +
-      '<div class="lr-fb" id="lr-fb-' + id + '" role="status" aria-live="polite">' + feedbackHtml(k, o, st.result) + "</div></fieldset>" +
+      '<div class="lr-fb" id="lr-fb-' + id + '" role="status" aria-live="polite">' + feedbackHtml(k, o, st.result) + "</div>" +
+      (k.after ? '<div class="lr-afterslot" id="lr-after-' + id + '">' + afterHtml(k, o, st.result) + "</div>" : "") + "</fieldset>" +
       (notes[1] ? '<details class="lr-notes tnotes sl2-noprint" data-tnotes>' + notes[1] : "");
   }
   /** The student's own practice record, in plain words (never a grade, mastery or submission). rec = { summary, history, mode }. */
@@ -1295,7 +1317,7 @@
       (D.intro ? '<p class="lr-small">' + esc(D.intro[es ? "es" : "en"]) + "</p>" : "") +
       '<p class="lr-small lr-cogsub">' + esc(ui("cogThis", o)) + '</p><ul class="lr-coglist">' + trues.map(function (w) { return "<li>" + pair(w, "→") + " " + kind(w.kind) + "</li>"; }).join("") + "</ul>";
     if (watch) h += '<p class="lr-cogwatch"><b>' + esc(ui("cogWatch", o)) + ":</b> " + pair(watch, watch.kind === "false" ? "≠" : "≈") + " " + kind(watch.kind) + (watch.note ? " " + esc(watch.note[es ? "es" : "en"]) : "") + "</p>";
-    if (trans) h += '<p class="lr-small"><b>' + esc(ui("cogTrans", o)) + ":</b> " + pair(trans, "→") + " " + kind(trans.kind) + "</p>";
+    if (trans) h += '<p class="lr-small"><b>' + esc(ui("cogTrans", o)) + ":</b> " + pair(trans, "→") + " " + kind(trans.kind) + (trans.note ? " " + esc(trans.note[es ? "es" : "en"]) : "") + "</p>";   // TA6.2 (Dec 2): audience → público carries its «audiencia» caution
     return h + "</aside>";
   }
   function cardBody(L, c, o, forPrint) {
@@ -1331,8 +1353,12 @@
     }
     // Nov 28 (finding 003): a scenario question first (choose, then "Check my response"); the card's own labelled examples
     // follow, folded, so no label gives the answer away before the student responds.
-    var scen = c.type === "example" && !forPrint && o.scenarios ? o.scenarios[L.id + ":" + c.id] : null;
-    if (scen) out.push('<div class="lr-scenario"><p class="lr-kicker">' + ui("scenKick", o) + "</p>" + checkInteractive(scen, Object.assign({}, o, { lessonId: null })) + '</div><details class="lr-compare"><summary>' + ui("scenCompare", o) + "</summary>");
+    var scen = !forPrint && o.scenarios ? o.scenarios[L.id + ":" + c.id] : null;
+    // TA6.2 (Mr. Bennett, Dec 2, 23:23): an opening hook is a scenario on a concept card (scen.hook): the same scenario
+    // question (never stored or scored, retry without penalty), without the example-comparison fold.
+    if (scen && c.type !== "example" && !scen.hook) scen = null;
+    if (scen && scen.hook) out.push('<div class="lr-scenario lr-hook"><p class="lr-kicker">' + ui("scenKick", o) + "</p>" + checkInteractive(scen, Object.assign({}, o, { lessonId: null })) + "</div>");
+    else if (scen) out.push('<div class="lr-scenario"><p class="lr-kicker">' + ui("scenKick", o) + "</p>" + checkInteractive(scen, Object.assign({}, o, { lessonId: null })) + '</div><details class="lr-compare"><summary>' + ui("scenCompare", o) + "</summary>");
     if (c.type === "example") out.push('<ul class="lr-examples">' + (c.examples || []).map(function (e) {
       var yes = e.kind !== "nonExample", why = forPrint ? '<p class="lr-whytext"><b>' + ui("why", o) + "</b> " + esc(plain(e.why, o)) + "</p>" : '<details class="lr-whybox"><summary>' + ui("why", o) + "</summary>" + T("p", e.why, o) + "</details>";
       var label = e.label && plain(e.label, o) ? esc(plain(e.label, o)) : ui(yes ? "example" : "nonExample", o);
@@ -1397,6 +1423,7 @@
      (generación de imágenes de ChatGPT)». Code-drawn SVGs, AI-assisted vector work and human or textbook sources keep their own
      accurate labels; an original SVG diagram is never called an AI-generated image. Development history stays teacher-only. */
   var CREDIT_ES = [
+    [/Illustration supplied by Mr\. Bennett for The Speaking Lab; fictional students, not Wyandotte students/g, "Ilustración proporcionada por el Sr. Bennett para The Speaking Lab; estudiantes ficticios, no estudiantes de Wyandotte"],
     [/Original AI-generated instructional illustration created for The Speaking Lab using OpenAI's ChatGPT image generation/g, "Ilustración didáctica original generada por IA para The Speaking Lab con la generación de imágenes de ChatGPT de OpenAI"],   // TA6 (Dec 2, 16:51): Mr. Bennett's credit wording (D-24-1); Spanish for fluent review
     [/AI-generated illustration \(ChatGPT image generation\)/g, "Ilustración generada por IA (generación de imágenes de ChatGPT)"],
     [/Original AI-assisted vector illustration by ChatGPT/g, "Ilustración vectorial original creada con ayuda de IA (ChatGPT)"],
@@ -1445,8 +1472,10 @@
       : end
       ? '<article class="lr-card lr-end" aria-labelledby="lr-h"><h2 class="lr-h2" id="lr-h" tabindex="-1">' + ui("endTitle", o) + '</h2><p class="lr-text">' + ui("endBody", o) + "</p>" + recap +
         '<p class="sl2-btns"><button type="button" class="btn" data-lr-go="0">' + ui("start", o) + '</button> <a class="btn" href="#/concept/' + esc(L.id) + (P.kind === "review" ? "/review" : "") + '/print">' + ui("print", o) + "</a></p>" + recordHtml(o.record, o) + exploreBlock(exploreReadings(L, o.path), o, true, false) + sourcesBlock(L, o, true) + "</article>"
-      : '<article class="lr-card lr-type-' + esc(c.type) + (c.path === "col" ? " is-col" : "") + (c.image && c.image.layout === "hero" ? " has-hero" : "") + '" aria-labelledby="lr-h" data-lr-card="' + esc(c.id) + '">' +
-        (c.image && c.image.layout === "hero" ? figure(c.image, o, false) : "") +
+      : '<article class="lr-card lr-type-' + esc(c.type) + (c.path === "col" ? " is-col" : "") + (c.image && c.image.layout === "hero" ? " has-hero" : "") + (c.image && c.image.layout === "hero" && o.scenarios && o.scenarios[L.id + ":" + c.id] && o.scenarios[L.id + ":" + c.id].hook ? " is-hook" : "") + '" aria-labelledby="lr-h" data-lr-card="' + esc(c.id) + '">' +
+        // TA6.2f §3: on an opening-hook card the hero picture is shown shorter (CSS .lr-figure--hook) so the question is
+        // visible on a district laptop without scrolling; Enlarge shows it full size. The approved file is unchanged.
+        (c.image && c.image.layout === "hero" ? figure(o.scenarios && o.scenarios[L.id + ":" + c.id] && o.scenarios[L.id + ":" + c.id].hook ? Object.assign({}, c.image, { hook: true }) : c.image, o, false) : "") +
         (c.path === "col" ? '<p class="lr-kicker lr-colkick">' + ui("college", o) + "</p>" : "") + reviewIntro +
         T("h2", c.heading, o, "lr-h2", true).replace("<h2", '<h2 id="lr-h" tabindex="-1"') + narr(o, "concept:" + L.id + ":" + c.id, "card") +
         '<div class="lr-content">' + cardBody(L, c, o, false) + "</div>" + (o.lsBox || "") /* Finding 019: the student's learning supports (js/supports.js) */ +
@@ -1483,7 +1512,7 @@
       '<p class="lr-small">' + (mins ? ui("about", o) + " " + mins + " " + ui("min", o) + " · " : "") + ui(o.path === "col" ? "colPath" : "hsPath", o) + (checks.length ? " · " + ui("noteAnswers", o) : "") + "</p></div>" +
       assignedBlock(o.assigned, o, true) + body + exploreBlock(exploreReadings(L, o.path), o, true, true) + notes + sourcesBlock(L, o, true) + "</div>";
   }
-  var view = { UI: UI, esc: esc, fmt: fmt, pickT: pickT, cardBody: cardBody, guided: guided, printable: printable, chips: chips, checkInteractive: checkInteractive, feedbackHtml: feedbackHtml, recordHtml: recordHtml, linkHtml: linkHtml, studentCredit: studentCredit, tnotes: tnotes };
+  var view = { figure: figure, UI: UI, esc: esc, fmt: fmt, pickT: pickT, cardBody: cardBody, guided: guided, printable: printable, chips: chips, checkInteractive: checkInteractive, feedbackHtml: feedbackHtml, afterHtml: afterHtml, recordHtml: recordHtml, linkHtml: linkHtml, studentCredit: studentCredit, tnotes: tnotes };
 
   /* D-010-1 (Mr. Bennett, Nov 29, 2026): Teacher-Led Classroom Mode. The teacher projects a short class code for one date;
      a student who types it follows the teacher's pace in today's class meeting on that device. The code is derived from
@@ -1503,7 +1532,7 @@
     rev: rev, norm: norm, words: words, cardsFor: cardsFor,
     validateLesson: validateLesson, validateManifest: validateManifest, validateObjectiveChecks: validateObjectiveChecks, validateNarration: validateNarration,
     objectivesRev: objectivesRev, parseNarrationId: parseNarrationId, narrationPath: narrationPath, scriptFor: scriptFor, cardScript: cardScript,
-    audioState: audioState, lessonNarrationIds: lessonNarrationIds, dailyNarrationIds: dailyNarrationIds, expectId: expectId, expectKey: expectKey,
+    audioState: audioState, lessonNarrationIds: lessonNarrationIds, checkScheme: checkScheme, dailyNarrationIds: dailyNarrationIds, expectId: expectId, expectKey: expectKey,
     placementId: placementId, placementsFor: placementsFor, fallbacksFor: fallbacksFor, extendedCatalog: extendedCatalog,
     CORE_ID_RE: CORE_ID_RE, EXT_ID_RE: EXT_ID_RE, GROUP_KEYS: GROUP_KEYS, visible: visible, placementCards: placementCards, placementMinutes: placementMinutes,
     objectiveChecksFor: objectiveChecksFor, lessonChecksFor: lessonChecksFor, stages: stages,
@@ -1660,7 +1689,10 @@
       get("data/narration.json", { schema: 1, items: {} }),
       // Nov 28 (finding 003): scenario questions (draft: teacher view and preview only until approved; never in production).
       get("data/learn/scenarios/u1-meeting1.json", { schema: 1, scenarios: {} })
-    ]).then(function (v) { api.manifest = v[0]; api.objchecks = v[1]; api.narration = v[2]; api.scenarios = visible(v[3].status, ctx()) ? v[3].scenarios || {} : {}; return api; })
+    ]).then(function (v) { api.manifest = v[0]; api.objchecks = v[1]; api.narration = v[2]; api.scenarios = visible(v[3].status, ctx()) ? v[3].scenarios || {} : {};
+      // TA6.2: a scenario may carry its own status (a draft hook in an approved file); it shows only where drafts show.
+      Object.keys(api.scenarios).forEach(function (k) { var q = api.scenarios[k]; if (q && q.status && !visible(q.status, ctx())) { api.scenarios = Object.assign({}, api.scenarios); delete api.scenarios[k]; } });
+      return api; })
       // TA1-04: module language support (cognates), only the files the manifest lists; drafts stay hidden from students.
       .then(function (a) { var Lm = isObj(a.manifest.language) ? a.manifest.language : {}; a.language = {};
         return Promise.all(Object.keys(Lm).filter(function (k) { return /^\d$/.test(k) && /^data\/learn\/language\/m\d\.json$/.test(Lm[k]); }).map(function (k) {
@@ -1756,7 +1788,7 @@
       var lv = typeof level !== "undefined" && level === "col" && X && X.colUnlocked && X.colUnlocked() ? "col" : "hs";
       return { lang: lng(), path: PREV.path || lv, support: PREV.support || (X && X.supportLevel ? X.supportLevel() : "supported"), teacher: notesOn(),
         placement: P || { kind: "initial" }, labs: vctx().labs, studios: studioMap(), adHref: root.SLBuild && root.SLBuild.preview ? root.SLBuild.adHref : null,
-        lessonId: CUR && CUR.L && CUR.L.id, narr: narrHook, scenarios: api.scenarios || {}, language: api.language || {} };
+        lessonId: CUR && CUR.L && CUR.L.id, narr: narrHook, scenarios: api.scenarios || {}, language: api.language || {}, checkScheme: core.checkScheme({ narration: api.narration }) };
     }
     var $ = function (id) { return root.document.getElementById(id); };
     function parseArgs(a) {
@@ -1938,15 +1970,109 @@
         '<p>' + Lx("Choose a lesson .json file (for example one delivered by the curriculum team) to see it as students will. The file is read in this browser tab only: it is never uploaded, saved or added to the site.", "Elige un archivo .json de lección (por ejemplo, uno entregado por el equipo de currículo) para verlo como lo verán los estudiantes. El archivo se lee solo en esta pestaña: nunca se sube, se guarda ni se agrega al sitio.") + "</p>" +
         '<p><label class="lr-file">' + Lx("Lesson file", "Archivo de lección") + ' <input type="file" id="lrFile" accept=".json,application/json"></label></p><div id="lrFileMsg" role="status" aria-live="polite">' + idxMsg + "</div>" + (local ? "<ul>" + local + "</ul>" : "") + "</section></div>";
     }
+    /* TA6.2 walkthrough refinement (Mr. Bennett, Dec 2, 23:03): every module uses Module 1's Guided Learning workspace.
+       A core module lesson opened on its own route (#/concept/uN-…) shows the module's lesson sidebar beside the same
+       lesson view; #/unit/N (choosing a module) opens the right lesson through moduleEntry. No second interface: the
+       lesson area is the existing concept renderer (Check the Goal, saved place, module access, orientation and Master
+       Tester behave exactly as before); the sidebar only links. The legacy tabs stay as secondary resources. */
+    function moduleLessons(n) {
+      var M = api.manifest || { placements: [] }, seen = {};
+      return M.placements.filter(function (p) { return p.kind === "initial" && !p.awaiting && String(p.lesson).indexOf("u" + n + "-") === 0; })
+        .slice().sort(function (a, b) { return a.key < b.key ? -1 : a.key > b.key ? 1 : (a.order || 0) - (b.order || 0); })
+        .filter(function (p) { if (seen[p.lesson]) return false; seen[p.lesson] = 1; return true; })
+        .map(function (p) { var first = M.placements.filter(function (x) { return x.lesson === p.lesson && x.kind === "initial"; })[0]; return { lesson: p.lesson, key: p.key, pid: p.lesson + "@" + first.key }; });
+    }
+    /** Which lesson choosing Module n opens: the unfinished lesson last worked on, else the first one not finished, else
+        the first lesson. Only lessons this viewer may open count. Resolves { lesson, list, reason } (reason "none" when
+        the module has no Guided Learning lessons this viewer can open yet). Reads only. */
+    function moduleEntry(n) {
+      return api.ready.then(function () {
+        var list = moduleLessons(n);
+        return Promise.all(list.map(function (x) { return api.lesson(x.lesson); })).then(function (Ls) {
+          var vis = list.filter(function (x, i) { x.L = Ls[i]; return !!Ls[i]; });
+          if (!vis.length) return { lesson: null, list: list, visible: [], reason: list.length ? "none-visible" : "none" };
+          var P = loadP(), rec = function (x) { return (P.placements || {})[x.pid] || {}; };
+          // Records keep dates only: among lessons last opened on the same day, the one furthest along in the module wins.
+          var open = vis.filter(function (x) { var e = rec(x); return e.viewed && !e.finished; }).sort(function (a, b) { return String(rec(b).viewed).localeCompare(String(rec(a).viewed)) || vis.indexOf(b) - vis.indexOf(a); });
+          var pick = open[0] || vis.filter(function (x) { return !rec(x).finished; })[0] || vis[0];
+          return { lesson: pick.lesson, list: list, visible: vis, reason: open[0] ? "resume" : rec(pick).finished ? "first" : vis.indexOf(pick) === 0 ? "start" : "next" };
+        });
+      });
+    }
+    /** TA6.2f §2 (Dec 3, 2026): the one definition of Module progress, used by the dashboard, the module sidebar and the
+        class-meeting course map, so they can never disagree again.
+        - The lessons: the module's lessons this viewer can open on this site (moduleEntry().visible). On the
+          development preview that is all 10 Module 1 lessons; on the student site, the approved ones only.
+        - A lesson is complete when its own requirement is met:
+            · a lesson with a SkillScore challenge: SkillScore 80 on the student's pathway, or a teacher's authorization
+              (SLSkill.gate; Finding 010, unchanged);
+            · the Classroom Orientation: its prerequisite (SLOrient.complete(); G-2, Dec 7, 2026);
+            · a lesson without a challenge (The Bulldog Speaking Way): every card finished (its practice record's `finished` date).
+        Reads only: no record is written, renamed or migrated. Resolves { total, done, lessons: [{ lesson, L, pid,
+        requirement: "skill" | "cards", complete, by }] }. */
+    function moduleProgress(n, path) {
+      // SLSkill.ready loads every listed Challenge first, so "has a challenge" is known, never guessed.
+      var SR = root.SLSkill && root.SLSkill.ready ? root.SLSkill.ready.then(null, function () {}) : Promise.resolve();
+      var OL = root.SLOrient && root.SLOrient.loaded ? root.SLOrient.loaded().then(null, function () {}) : Promise.resolve();
+      return Promise.all([moduleEntry(n), SR, OL]).then(function (v) {
+        var E = v[0], P = loadP(), pth = path === "col" ? "col" : "hs";
+        var lessons = (E.visible || []).map(function (x) {
+          var g = null; try { g = root.SLSkill && root.SLSkill.gate ? root.SLSkill.gate(x.lesson, pth) : null; } catch (e) { g = null; }
+          var rec = (P.placements || {})[x.pid] || {};
+          var skill = !!(g && g.required !== false); // required null = not known: never counted complete by cards
+          // G-2 (Mr. Bennett, Dec 7, 2026, 16:47, approved): the Classroom Orientation is complete exactly when its prerequisite
+          // is met (SLOrient.complete(): the eight core Readiness situations, or a teacher's accommodation date), not when every
+          // card is finished (13 of its cards are reference-only under the first-day plan). Where the orientation's
+          // requirement isn't shown (SLOrient.required() false), the card rule below still applies.
+          var OR = root.SLOrient, orient = !skill && OR && x.lesson === OR.LESSON && OR.required && OR.required();
+          if (orient) { var oc = !!OR.complete(); return { lesson: x.lesson, L: x.L, pid: x.pid, requirement: "readiness", complete: oc, by: oc ? "readiness" : null, gate: g, rec: rec }; }
+          var complete = skill ? !!(g.met && g.by) : !!rec.finished;
+          return { lesson: x.lesson, L: x.L, pid: x.pid, requirement: skill ? "skill" : "cards", complete: complete, by: skill ? (complete ? g.by : null) : (complete ? "cards" : null), gate: g, rec: rec };
+        });
+        return { total: lessons.length, done: lessons.filter(function (r) { return r.complete; }).length, lessons: lessons };
+      });
+    }
+    api.moduleLessons = moduleLessons; api.moduleEntry = moduleEntry; api.moduleProgress = moduleProgress;
+    var BADGESP = null;
+    function moduleSide(n, curId) {
+      var side = $("mw-side"); if (!side) return;
+      var es = lng() === "es", Xu = X && X.unitById ? X.unitById(n) : null, title = Xu ? (es && Xu.titleEs ? Xu.titleEs : (X.trText ? X.trText(Xu.title) : Xu.title)) : "";
+      BADGESP = BADGESP || get("data/lesson-badges.json", { badges: [] });
+      var path = (root.SL2 && root.SL2.path && root.SL2.path() === "col") ? "col" : "hs";
+      // TA6.2f §2: the same lessons and the same "complete" as the dashboard and the course map (moduleProgress).
+      Promise.all([moduleProgress(n, path), BADGESP]).then(function (v) {
+        var R = v[0], G = v[1] || {};
+        var E = { visible: R.lessons.map(function (r) { return { lesson: r.lesson, L: r.L, pid: r.pid, r: r }; }) };
+        var hasReview = (G.unitAchievements || []).some(function (a) { return a.unit === n && a.requires && a.requires.quiz != null; });
+        var items = E.visible.map(function (x) {
+          var e = x.r.rec;
+          var done = x.r.complete, tag = done ? (es ? "Lección completa" : "Lesson complete") : e.viewed && !e.finished ? (es ? "En progreso" : "In progress") : e.finished ? (es ? "Tarjetas terminadas" : "Cards finished") : "";
+          var t = x.L.title ? (es ? x.L.title.es || x.L.title.en : x.L.title.en) : x.lesson;
+          return '<li><a class="cm-maplink mw-link' + (x.lesson === curId ? " is-current" : "") + '" href="#/concept/' + view.esc(x.lesson) + '"' + (x.lesson === curId ? ' aria-current="page"' : "") + ">" + view.esc(t) + (tag ? '<span class="cm-mapdate">' + tag + "</span>" : "") + "</a></li>";
+        }).join("");
+        var more = [hasReview ? ["#/review/u" + n, es ? "Repaso del módulo" : "Module Review"] : null, ["#/unit/" + n + "/lessons", es ? "Lecciones y diarios" : "Lessons and journals"], ["#/unit/" + n + "/guide", es ? "Guía del módulo" : "Module guide"], ["#/unit/" + n + "/labs", es ? "Laboratorios y estudios" : "Labs and studios"]].filter(Boolean)
+          .map(function (m) { return '<li><a href="' + m[0] + '">' + m[1] + "</a></li>"; }).join("");
+        var s2 = $("mw-side"); if (!s2) return;
+        s2.innerHTML = '<details class="mw-drawer" open><summary class="mw-head"><span class="mw-mod">' + (es ? "Módulo " : "Module ") + n + "</span> " + view.esc(title) +
+          '<span class="mw-count">' + (es ? R.done + " de " + R.total + " lecciones completas" : R.done + " of " + R.total + " lessons complete") + "</span></summary>" +
+          '<nav aria-label="' + (es ? "Lecciones del Módulo " : "Module ") + n + (es ? "" : " lessons") + '"><ol class="mw-list">' + items + "</ol></nav>" +
+          '<p class="mw-more-h">' + (es ? "Más en este módulo" : "More in this module") + '</p><ul class="mw-more">' + more + "</ul></details>";
+        if (root.matchMedia && root.matchMedia("(max-width: 1000px)").matches) { var d = s2.querySelector("details"); if (d) d.open = false; }
+      });
+    }
     function viewConcept(r) {
       var a0 = parseArgs(r.args);
+      var mwN = a0.page === "lesson" && moduleOf(a0.id);   // TA6.2: module lessons get the module's lesson sidebar
       // L5: students may open an APPROVED lesson (for example its printable version); everything else stays "Coming soon".
-      if (!allowed() && a0.page !== "index") return '<div class="wrap sl2 app-view lr-wrap" id="sl2-main"><div id="lr-root" data-notr><p class="sl2-small">' + Lx("Loading…", "Cargando…") + "</p></div></div>";
+      if (mwN) return '<div class="wrap sl2 app-view lr-wrap mw-wrap" id="sl2-main"><div class="mw-shell"><aside class="mw-side" id="mw-side" data-notr></aside><div id="lr-root" data-notr><p class="sl2-small">' + Lx("Loading…", "Cargando…") + "</p></div></div></div>";
+      if (!allowed() && a0.page !== "index" && !mwN) return '<div class="wrap sl2 app-view lr-wrap" id="sl2-main"><div id="lr-root" data-notr><p class="sl2-small">' + Lx("Loading…", "Cargando…") + "</p></div></div>";
       if (!allowed()) return '<div class="wrap sl2 app-view" id="sl2-main"><div class="sl2-card lr-msg" data-notr><h1 class="sl2-h1">' + Lx("Coming soon", "Próximamente") + "</h1><p>" + Lx("Concept lessons are being prepared. You'll find them in Today's Lesson when they are ready.", "Las lecciones de concepto se están preparando. Las encontrarás en la Lección de hoy cuando estén listas.") + '</p><p><a class="btn primary" href="#/today">' + Lx("Today's Lesson", "Lección de hoy") + "</a></p></div></div>";
       return '<div class="wrap sl2 app-view lr-wrap" id="sl2-main"><div id="lr-root" data-notr><p class="sl2-small">' + Lx("Loading…", "Cargando…") + "</p></div></div>";
     }
     function afterConcept(r) {
       var a = parseArgs(r.args);
+      var mwN0 = a.page === "lesson" && moduleOf(a.id);
+      if (mwN0 && $("mw-side")) { var mc9 = !ctx().teacher ? moduleClosed(a.id) : null; if (!mc9) moduleSide(mwN0, a.id); else { var sd = $("mw-side"); if (sd) sd.remove(); } }
       if (!allowed()) {
         if (a.page === "index") return;
         // api.lesson only returns lessons students may see (approved); anything else is "Coming soon".
@@ -1987,6 +2113,14 @@
         store[kid] = { sel: res.selected, result: res };
         if (!res.empty && !scn) saveP(onAnswer(loadP(), placementOf(CUR.L, CUR.r), CUR.L, kid, res.right)); // a scenario is never recorded
         var fb = $("lr-fb-" + kid); if (fb) { fb.innerHTML = view.feedbackHtml(k, opts({ kind: CUR.r.kind }), res); if (root.SLNarration && root.SLNarration.sync) root.SLNarration.sync(); }
+        var aslot = $("lr-after-" + kid); if (aslot) aslot.innerHTML = view.afterHtml(k, opts({ kind: CUR.r.kind }), res);   // TA6.2f §3
+        // Dec 3 (TA6.2b review): bring a revealed "after" picture into view; focus stays on Check (keyboard users keep their place).
+        var aft = aslot && aslot.querySelector(".lr-after img");
+        if (aft && aft.scrollIntoView) {
+          var still = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var show = function () { try { aft.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" }); } catch (e) {} };
+          if (aft.complete && aft.naturalHeight) show(); else aft.addEventListener("load", show, { once: true });   // after layout: an unloaded image has no height yet
+        }
         return;
       }
       if (t.hasAttribute("data-lr-print-now")) { root.print(); return; }
@@ -2146,7 +2280,7 @@
           return P.journal + '<p class="gl-narr">' + (P.journalId ? nd("journal:" + P.journalId + ":prompt", { subject: Lx("the journal prompt", "la pregunta del diario") }) + nd("journal:" + P.journalId + ":frames", { subject: Lx("the sentence starters", "los inicios de oración") }) : "") + "</p>" +
             '<p class="lr-small">' + gx("handwritten") + "</p>";
         case "share":
-          return P.share + (P.journalId ? '<p class="gl-narr">' + nd("journal:" + P.journalId + ":share", { subject: Lx("the Stand & Share instructions", "las instrucciones de Ponte de pie y comparte") }) + "</p>" : "");
+          return P.share + (P.journalId ? '<p class="gl-narr">' + nd("journal:" + P.journalId + ":share", { subject: Lx("the Stand & Share instructions", "las instrucciones de Levántate y comparte") }) + "</p>" : "");
         case "agenda":
           return (P.agenda || "") + '<p class="gl-narr">' + F.keys.map(function (k) { return nd("day:" + k + ":agenda", { subject: Lx("the agenda", "la agenda") }); }).join("") + "</p>";
         case "concept":
@@ -2188,16 +2322,19 @@
       allGoals: ["All of today's goals and success criteria", "Todas las metas y criterios de éxito de hoy"],
       quick: ["Quick check · before the lesson", "Revisión rápida · antes de la lección"], checkH: ["Check the Goal", "Revisa la meta"],
       checkNote: ["Practice: answer, check your response and try again as often as you like. Nothing is saved or graded.", "Práctica: responde, revisa tu respuesta e inténtalo las veces que quieras. No se guarda ni se califica."],
-      yourMeeting: ["Your class meeting", "Tu reunión de clase"], planH: ["Here's the plan for today", "Este es el plan de hoy"],
+      yourMeeting: ["Your class meeting", "Tu reunión de clase"], goalH: ["Today's goal", "La meta de hoy"],
+      // TA6.2 (Dec 2, 23:23): the meeting's steps are grouped into named phases (still one screen at a time).
+      phases: ["Today's phases", "Las fases de hoy"], phaseOf: ["Phase {n} of {t}: {p}", "Fase {n} de {t}: {p}"],
+      ph_ready: ["Get Ready", "Prepárate"], ph_connect: ["Connect", "Conecta"], ph_learn: ["Learn", "Aprende"], ph_practice: ["Practice", "Practica"], ph_show: ["Show What You Know", "Demuestra lo que sabes"], planH: ["Here's the plan for today", "Este es el plan de hoy"],
       planLead: ["{n} short lessons, one journal and a class wrap-up. You'll see each lesson's goals when you reach it.", "{n} lecciones cortas, un diario y un cierre de clase. Verás las metas de cada lección cuando llegues a ella."],
       planLead1: ["One lesson, one journal and a class wrap-up. You'll see the lesson's goals when you reach it.", "Una lección, un diario y un cierre de clase. Verás las metas de la lección cuando llegues a ella."],
-      journalShare: ["Journal and Stand & Share", "Diario y Ponte de pie y comparte"], journalShareT: ["10 minutes of writing by hand, then share with someone new", "10 minutos de escritura a mano y luego comparte con alguien nuevo"],
+      journalShare: ["Journal and Stand & Share", "Diario y Levántate y comparte"], journalShareT: ["10 minutes of writing by hand, then share with someone new", "10 minutos de escritura a mano y luego comparte con alguien nuevo"],
       applyT: ["Practice in a lab", "Practica en un laboratorio"], wrap: ["Class wrap-up", "Cierre de la clase"], wrapT: ["Look back at today's goals and check for assigned work", "Repasa las metas de hoy y revisa si hay tareas asignadas"],
       teacherAgenda: ["Mr. Bennett's agenda for today (with audio)", "La agenda del Sr. Bennett para hoy (con audio)"],
       jKick: ["Daily Learning Journal #{n} · Write by hand", "Diario de aprendizaje #{n} · Escribe a mano"],
       wrapKick: ["Before you go", "Antes de irte"], wrapH: ["Class wrap-up", "Cierre de la clase"], assigned: ["Assigned in Canvas", "Asignado en Canvas"],
       noAssigned: ["Nothing is assigned in Canvas for this class meeting.", "No hay nada asignado en Canvas para esta reunión de clase."],
-      shareKick: ["Stand & Share · one partner", "Ponte de pie y comparte · una pareja"], agendaKick: ["Today", "Hoy"],
+      shareKick: ["Stand & Share · one partner", "Levántate y comparte · una pareja"], agendaKick: ["Today", "Hoy"],
       applyKick: ["Apply · ungraded practice", "Aplica · práctica sin calificación"], draft: ["Preview: draft lessons and checks are shown here. Students see only approved content.", "Vista previa: aquí se muestran lecciones y preguntas en borrador. Los estudiantes solo ven contenido aprobado."],
       resumed: ["Welcome back: you're where you left off.", "Bienvenido de nuevo: estás donde te quedaste."], fromStart: ["Start from the beginning", "Empezar desde el principio"],
       hint: ["One step at a time", "Un paso a la vez"], closeMap: ["Close the course map", "Cerrar el mapa del curso"],
@@ -2237,9 +2374,10 @@
     function cmScreens(F) {
       var S = F.stages, D = root.SL_DATA || {}, days = (D.lessons && D.lessons.days) || {}, out = [], has = function (k) { return S.filter(function (s) { return s.kind === k; })[0]; };
       var concepts = S.filter(function (s) { return s.kind === "concept"; }), lessonCount = concepts.length, seenKey = {};
+      // TA6.2 Scout review (Mr. Bennett, Dec 2, 23:23): the goal and a short agenda come first, before the journal.
+      out.push(Object.assign({ screen: "agenda" }, has("agenda")));
       if (has("journal")) out.push(Object.assign({ screen: "journal" }, has("journal")));
       if (has("share")) out.push(Object.assign({ screen: "share" }, has("share")));
-      out.push(Object.assign({ screen: "agenda" }, has("agenda")));
       var goalsFor = function (key, n, lessonData) {
         // A second lesson on the same planned day with its own objectives gets its own goals and Check the Goal.
         // Combined RC8 (Nov 29): only a lesson written with its own Check the Goal (entries marked lesson: <id>, as the
@@ -2321,7 +2459,9 @@
           // TA6.1 (D3): every approved lesson of an open module is open for learning and review (no per-lesson date lock;
           // dated class pages keep their schedule). "Completed" = SkillScore 80 or a teacher's authorization (the gate).
           var SG = root.SLSkill, gg = null; try { gg = SG && SG.gate ? SG.gate(p.lesson, GL.F.path) : null; } catch (eg) { gg = null; }
-          return '<li><a class="cm-maplink" href="#/concept/' + view.esc(p.lesson) + '">' + view.esc(name) + (gg && gg.required && gg.met ? ' <span class="cm-tag">' + cmx("completed") + "</span>" : "") + "</a></li>";
+          // TA6.2f §2: "Completed" follows moduleProgress (SkillScore lessons: the gate; lessons without a challenge: every card finished).
+          var recP = (loadP().placements || {})[pid] || {}, doneP = gg && gg.required !== false ? !!(gg && gg.required && gg.met && gg.by) : !!recP.finished;
+          return '<li><a class="cm-maplink" href="#/concept/' + view.esc(p.lesson) + '">' + view.esc(name) + (doneP ? ' <span class="cm-tag">' + cmx("completed") + "</span>" : "") + "</a></li>";
         }).join("") + "</ul>";
         // TA6.1 labels (D8, Spanish for fluent review): Current Module / Open for Learning and Review / Opens [date].
         var state = isCur ? cmx("current") : info.open ? cmx("openLearn") : (info.at ? cmx("opens", { d: X.fmtAt ? X.fmtAt(info.at) : fmt(String(info.at).slice(0, 10)) }) : cmx("locked"));   // TA6.1 acceptance: one complete date format everywhere (weekday, date, release time)
@@ -2331,7 +2471,8 @@
       }).join("");
       var unitN = cur, n = (api.manifest.placements || []).filter(function (p) { return p.kind === "initial" && p.lesson.indexOf("u" + unitN + "-") === 0; }).map(function (p) { return p.lesson; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).length;
       return '<nav class="cm-map" id="cm-map" aria-label="' + cmx("map") + '"><div class="cm-mapin"><button type="button" class="cm-mapclose" data-cm-map="close" aria-label="' + cmx("closeMap") + '">×</button>' +
-        '<p class="cm-maph">' + cmx("myCourse") + '</p><p class="cm-mapsub">' + view.esc(Lx("Module ", "Módulo ") + unitN + " · " + n + " " + cmx("lessons")) + "</p>" +
+        // TA6.2f §2: the count is filled from moduleProgress (cmMapCount), the same numbers as the dashboard and sidebar.
+        '<p class="cm-maph">' + cmx("myCourse") + '</p><p class="cm-mapsub" data-cm-mapcount="' + unitN + '">' + view.esc(Lx("Module ", "Módulo ") + unitN) + "</p>" +
         '<ul class="cm-maptop">' + topItems + '</ul><ul class="cm-units">' + unitHtml + "</ul>" +
         '<div class="cm-mapfoot"><ul><li><a href="#/unit/' + unitN + '/lessons">' + cmx("unitLinks") + '</a></li><li><a href="#/unit/' + unitN + '/guide">' + cmx("guide") + '</a></li><li><a href="#/unit/' + unitN + '/labs">' + cmx("labs") + "</a></li>" +
         '<li><button type="button" class="linkbtn" data-gl-mode="full">' + cmx("full") + "</button></li></ul>" + (X.supportToggle ? '<div class="cm-support" data-notr>' + X.supportToggle(true) + "</div>" : "") + "</div></div></nav>";
@@ -2452,8 +2593,28 @@
         goalChecks(gkey(s)).map(function (c) {
           var k = Object.assign({}, c, { id: c.key + c.id }), ob = objOf(c);
           return '<div class="gl-objcheck cm-choices cg-item" data-gl-objcheck="' + view.esc(k.id) + '">' + (ob.text ? cmObjBox(ob.label, ob.text, ob.nid, ob.subj) : "") +
-            cmAudio([[c.nid, Lx("the question and choices", "la pregunta y las opciones")]]) + view.checkInteractive(k, Object.assign(glOpts(), { gate: true })) + "</div>"; }).join("") +
+            // Dec 7 (choice-ids scheme): the question, then each choice as its own clip in the order shown; otherwise one clip.
+            cmAudio(core.checkScheme({ narration: api.narration }) === "choice-ids" ? [[c.nid, Lx("the question", "la pregunta")]].concat((c.options || []).map(function (op, i) { return [c.nid + ":opt-" + op.id, Lx("choice ", "opción ") + String.fromCharCode(65 + i)]; }))
+              : [[c.nid, Lx("the question and choices", "la pregunta y las opciones")]]) + view.checkInteractive(k, Object.assign(glOpts(), { gate: true })) + "</div>"; }).join("") +
         '<div id="cm-ready-box">' + cmGoalReady(gkey(s), false) + "</div>" + (need ? cmClassJoin() + cmGoalOvr(gkey(s)) : cmTeacherLed() && goalPending(gkey(s)) ? '<p class="cm-tl-note" role="note">' + view.esc(cmx("tlGoal")) + "</p>" : "");
+    }
+    /** TA6.2 (Dec 2, 23:23): the five named phases of a class meeting. Every screen belongs to one; only phases the
+        meeting actually has are shown. */
+    var PHASES = ["ready", "connect", "learn", "practice", "show"];
+    function phaseOf(s) { var k = s && s.screen; return k === "agenda" ? "ready" : k === "journal" || k === "share" ? "connect" : k === "apply" ? "practice" : k === "wrap" ? "show" : "learn"; }
+    function cmPhases() { var have = {}; GL.screens.forEach(function (x) { have[phaseOf(x)] = 1; }); return PHASES.filter(function (p) { return have[p]; }); }
+    function cmPhaseStrip(s) {
+      var ps = cmPhases(), cur = phaseOf(s);
+      return '<ol class="cm-phases" aria-label="' + view.esc(cmx("phases")) + '">' + ps.map(function (p, j) {
+        var here = p === cur, past = ps.indexOf(cur) > j;
+        return '<li class="cm-ph' + (here ? " is-here" : past ? " is-past" : "") + '" data-cm-phase="' + p + '"' + (here ? ' aria-current="step"' : "") + '><span class="cm-ph-n" aria-hidden="true">' + (j + 1) + "</span>" + view.esc(cmx("ph_" + p)) + "</li>";
+      }).join("") + "</ol>";
+    }
+    function cmGoal() {
+      // The day's learning objective(s) from lessons.json (authoritative), one per planned day of the meeting.
+      var D = root.SL_DATA || {}, days = (D.lessons && D.lessons.days) || {}, seen = {}, out = [];
+      GL.F.keys.forEach(function (k) { var d = days[k], o = d && (GL.F.path === "col" && d.col && d.col.learn ? d.col.learn : d.learn), t = o ? tlx(o) : ""; if (t && !seen[t]) { seen[t] = 1; out.push(t); } });
+      return out.length ? '<div class="cm-goal" data-cm-goal><p class="cm-kick">' + view.esc(cmx("goalH")) + "</p>" + out.map(function (t) { return '<p class="cm-goal-t">' + view.esc(t) + "</p>"; }).join("") + "</div>" : "";
     }
     function cmAgenda() {
       var rows = [], P = GL.pieces;
@@ -2464,7 +2625,7 @@
       if (GL.screens.some(function (s) { return s.screen === "apply"; })) rows.push([tl(TITLES.apply), cmx("applyT")]);
       rows.push([cmx("wrap"), cmx("wrapT")]);
       var n = GL.screens.filter(function (s) { return s.screen === "concept"; }).length;
-      return '<p class="cm-kick">' + view.esc(cmx("yourMeeting")) + '</p><h2 class="cm-ch">' + view.esc(cmx("planH")) + "</h2><p>" + view.esc(n === 1 ? cmx("planLead1") : cmx("planLead", { n: n })) + "</p>" +
+      return '<p class="cm-kick">' + view.esc(cmx("yourMeeting")) + '</p><h2 class="cm-ch">' + view.esc(cmx("planH")) + "</h2>" + cmGoal() + "<p>" + view.esc(n === 1 ? cmx("planLead1") : cmx("planLead", { n: n })) + "</p>" +
         '<ol class="cm-agenda">' + rows.map(function (r, j) { return '<li><span class="cm-num" aria-hidden="true">' + (j + 1) + '</span><div><p class="cm-at">' + view.esc(r[0]) + "</p>" + (r[1] ? '<p class="cm-ad">' + view.esc(r[1]) + "</p>" : "") + "</div></li>"; }).join("") + "</ol>" +
         // 001: the teacher's own agenda keeps its recorded narration (day:<key>:agenda), exactly the words it reads.
         '<details class="cm-fold"' + (P.speech ? " open" : "") + "><summary>" + cmx("teacherAgenda") + "</summary>" + (P.agenda || "") + cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":agenda", Lx("the agenda", "la agenda")]; })) + "</details>";
@@ -2501,16 +2662,29 @@
         if (left <= 0) { t2.elapsed = t2.min * 60000; t2.startedAt = null; tSave(t2); root.clearInterval(TT); TT = null; cmRedrawCard(); var l2 = $("cm-tlive"); if (l2) l2.textContent = Lx("Writing time is up.", "Se acabó el tiempo para escribir."); }
       }, 1000);
     }
+    /* Module 1 artwork R02 (Dec 3): an optional illustration on a journal screen, from data/prototypes/journal-art.json
+       ({ journals: { j01: image } }). The real prompt, frames and Stand & Share are unchanged; the picture comes after them.
+       Shown while the file is listed and approved, or for staff (preview, teacher view, local copy). Public packages hold the
+       file until Mr. Bennett clears it (tools/release/public-tree.mjs PRIVATE_PROTOTYPES). */
+    var JART = null, jartAsked = false;
+    function jartFor(id) {
+      if (!id) return null;
+      var Dd = root.SL_DATA || {}, P = Dd.prototypes;
+      if (!(P && P.files && P.files.indexOf("journal-art.json") >= 0)) return null;
+      if (!JART && !jartAsked && root.SLProtoFetch) { jartAsked = true; root.SLProtoFetch("journal-art.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (j) { JART = j || {}; if (j) cmRedrawCard(); }); }
+      var staff = false; try { staff = !!(root.SLBuild && root.SLBuild.preview) || !!ctx().teacher || isLocal(); } catch (e) {}
+      return JART && JART.journals && JART.journals[id] && (JART.status === "approved" || staff) ? JART.journals[id] : null;
+    }
     function cmJournal() {
-      var P = GL.pieces;
+      var P = GL.pieces, art = jartFor(P.journalId);
       return '<div class="cm-jgrid"><div class="cm-jmain"><p class="cm-kick">' + view.esc(cmx("jKick", { n: P.number || "" })) + '</p><h2 class="cm-ch">' + view.esc(P.journalTitle || tl(TITLES.journal)) + "</h2>" +
         (P.journalBody || P.journal || "") + (P.journalId ? cmAudio([["journal:" + P.journalId + ":prompt", Lx("the journal prompt", "la pregunta del diario")], ["journal:" + P.journalId + ":frames", Lx("the sentence starters", "los inicios de oración")]]) : "") +
-        '<p class="cm-note">' + gx("handwritten") + "</p></div>" + cmTimer() + "</div>";
+        '<p class="cm-note">' + gx("handwritten") + "</p>" + (art ? '<div class="cm-jart" data-cm-jart="' + view.esc(P.journalId) + '">' + view.figure(art, { lang: lng(), teacher: false }) + "</div>" : "") + "</div>" + cmTimer() + "</div>";
     }
     function cmShare() {
       var P = GL.pieces;
       return '<p class="cm-kick">' + view.esc(cmx("shareKick")) + '</p><h2 class="cm-ch">' + view.esc(tl(TITLES.share)) + "</h2>" + (P.share || "") +
-        (P.journalId ? cmAudio([["journal:" + P.journalId + ":share", Lx("the Stand & Share instructions", "las instrucciones de Ponte de pie y comparte")]]) : "");
+        (P.journalId ? cmAudio([["journal:" + P.journalId + ":share", Lx("the Stand & Share instructions", "las instrucciones de Levántate y comparte")]]) : "");
     }
     function cmWrap() {
       var P = GL.pieces;
@@ -2544,10 +2718,11 @@
         left = cmx("lessonOf", { n: s.lessonNo, t: s.lessonCount }); pct = Math.round(100 * at / total);
       } else {
         var ms = GL.screens.filter(function (x) { return x.screen !== "goals" && x.screen !== "check" && x.screen !== "concept"; }), mi = ms.indexOf(s);
-        left = cmx("meeting"); right = cmx("stepOf", { n: i + 1, t: GL.screens.length }); pct = Math.round(100 * (i + 1) / GL.screens.length); if (mi < 0) mi = 0;
+        // TA6.2 (Dec 2, 23:23): the phase replaces "Step n of 20" (the bar still shows the whole meeting).
+        var ps = cmPhases(); left = cmx("meeting"); right = cmx("phaseOf", { n: ps.indexOf(phaseOf(s)) + 1, t: ps.length, p: cmx("ph_" + phaseOf(s)) }); pct = Math.round(100 * (i + 1) / GL.screens.length); if (mi < 0) mi = 0;
       }
       var ex = (s.screen === "concept" && !special) || cmLock(s) ? "" : narrDay("stage:" + expectId(s.screen === "agenda" && GL.pieces.speech ? "speech" : s.screen === "wrap" ? "reflect" : s.expectKey || s.kind || s.screen) + ":expect", "mini", { subject: gx("expect") });
-      return '<p class="cm-eyebrow">' + view.esc(eyebrow) + '</p><h1 class="cm-title" id="cm-h" tabindex="-1">' + view.esc(title) + "</h1>" +
+      return '<p class="cm-eyebrow">' + view.esc(eyebrow) + '</p>' + cmPhaseStrip(s) + '<h1 class="cm-title" id="cm-h" tabindex="-1">' + view.esc(title) + "</h1>" +
         (sub ? '<p class="cm-sub">' + view.esc(sub) + (ex ? " " + ex : "") + "</p>" : "") +
         '<div class="cm-meta" id="cm-meta"><span>' + view.esc(left) + '</span><span class="cm-pill">' + view.esc(path) + "</span>" + (s.optional ? '<span class="cm-pill is-opt">' + view.esc(gx("optReview")) + "</span>" : "") + '<span class="cm-right">' + view.esc(right) + "</span></div>" +
         '<div class="cm-bar" role="progressbar" aria-label="' + view.esc(left) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>';
@@ -2605,6 +2780,7 @@
         // C10.4: "Listen to this entire step" (hidden until the screen has two or more playable recordings; js/narration.js).
         (s.screen !== "concept" && !lk && root.SLNarration && root.SLNarration.seqHtml ? root.SLNarration.seqHtml(lng()) : "") + (lk ? cmLockBody(s, lk) : cmNudge(s) + cmBody(s)) + "</section>" +
         nav + '<p class="sr" role="status" aria-live="polite" id="gl-live"></p></div></div>';
+      cmMapCount();
       if (s.screen === "concept" && !lk) glConcept(s);
       if (s.screen === "journal") tTick();
       if (root.SLNarration && root.SLNarration.sync) root.SLNarration.sync();
@@ -2652,7 +2828,16 @@
       if (nv) nv.outerHTML = cmNav(GL.i);
       cmSyncMap();
     }
-    function cmSyncMap() { var mp = $("cm-map"); if (mp) { var open = mp.classList.contains("is-open"), tmp = root.document.createElement("div"); tmp.innerHTML = cmMap(); mp.replaceWith(tmp.firstChild); if (open) $("cm-map").classList.add("is-open"); } }
+    function cmSyncMap() { var mp = $("cm-map"); if (mp) { var open = mp.classList.contains("is-open"), tmp = root.document.createElement("div"); tmp.innerHTML = cmMap(); mp.replaceWith(tmp.firstChild); if (open) $("cm-map").classList.add("is-open"); cmMapCount(); } }
+    /** TA6.2f §2: fills "Module N · X of Y lessons complete" in the course map from moduleProgress (reads only). */
+    function cmMapCount() {
+      var el = root.document && root.document.querySelector("[data-cm-mapcount]"); if (!el) return;
+      var n = +el.getAttribute("data-cm-mapcount"), path = GL && GL.F && GL.F.path === "col" ? "col" : "hs";
+      moduleProgress(n, path).then(function (R) {
+        var e2 = root.document.querySelector('[data-cm-mapcount="' + n + '"]'); if (!e2 || !R.total) return;
+        e2.textContent = Lx("Module " + n + " · " + R.done + " of " + R.total + " lessons complete", "Módulo " + n + " · " + R.done + " de " + R.total + " lecciones completas");
+      }, function () {});
+    }
     root.document.addEventListener("sl-supports-ready", function () { if (GL && GL.screens && GL.F && $("gl-root")) glRender(false); });
     root.document.addEventListener("sl-apply-ready", function () { if (GL && GL.screens && GL.F && $("gl-root") && GL.screens[GL.i] && GL.screens[GL.i].screen === "apply") glRender(false); });
     root.document.addEventListener("sl-duke-ready", function () { if (GL && GL.screens && GL.F && $("gl-root")) { var a = root.document.activeElement, id = a && a.id; glRender(false); if (id && $(id)) $(id).focus(); } });

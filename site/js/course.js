@@ -35,7 +35,7 @@
 
   /* ---------- welcome (My Course and #/course) ---------- */
   const HOW = [
-    [["Every class, open <b>Today’s Lesson</b>. Class starts with the Daily Learning Journal: 10 minutes by hand, then stand and share with someone new.", "En cada clase, abre la <b>Lección de hoy</b>. La clase empieza con el diario de aprendizaje: 10 minutos a mano y luego ponte de pie y comparte con alguien nuevo."]],
+    [["Every class, open <b>Today’s Lesson</b>. Class starts with the Daily Learning Journal: 10 minutes by hand, then stand and share with someone new.", "En cada clase, abre la <b>Lección de hoy</b>. La clase empieza con el diario de aprendizaje: 10 minutos a mano y luego levántate y comparte con alguien nuevo."]],
     [["<b>My Learning Checklist</b> on Today’s Lesson shows today’s and this week’s tasks, and what will be graded.", "<b>Mi lista de aprendizaje</b> en la Lección de hoy muestra las tareas de hoy y de la semana, y lo que se calificará."]],
     [["Practice in <b>Learning Labs</b>. Find readings, videos and rubrics in <b>Resources</b>.", "Practica en los <b>Laboratorios</b>. Encuentra lecturas, videos y rúbricas en <b>Recursos</b>."]],
     [["Turn in graded work in <b>Canvas</b>, the official gradebook.", "Entrega el trabajo calificado en <b>Canvas</b>, el registro oficial de calificaciones."]],
@@ -115,7 +115,7 @@
   }
   function viewExpectations() {
     const exp = window.SL_EXPECT || [], norms = window.SL_NORMS;
-    return card(L("The daily routine", "La rutina diaria"), `<ul class="cs-list"><li>${L("Every class opens with the Daily Learning Journal: 10 minutes handwritten, then stand and share with someone new.", "Cada clase empieza con el diario de aprendizaje: 10 minutos a mano y luego ponte de pie y comparte con alguien nuevo.")}</li>
+    return card(L("The daily routine", "La rutina diaria"), `<ul class="cs-list"><li>${L("Every class opens with the Daily Learning Journal: 10 minutes handwritten, then stand and share with someone new.", "Cada clase empieza con el diario de aprendizaje: 10 minutos a mano y luego levántate y comparte con alguien nuevo.")}</li>
         <li>${L("Use AI only as the current assignment’s permission allows (see Responsible AI Use).", "Usa la IA solo como lo permite la tarea actual (ver Uso responsable de la IA).")}</li></ul>`)
       // Classroom technology policy (Mr. Bennett, Nov 25, 2026). Same wording in data/playbook/classroom.json and
       // docs/CLASSROOM_TECHNOLOGY_POLICY.md. The Spanish phone, earbud and computer sentences are Mr. Bennett's; the rest is a draft translation.

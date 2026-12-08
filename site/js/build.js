@@ -31,6 +31,30 @@
   function decide(loc, file) {
     return !!(previewPlace(loc) && file && typeof file === "object" && file.channel === "preview");
   }
+  function isLocal(loc) { return !!loc && (loc.hostname === "localhost" || loc.hostname === "127.0.0.1"); }
+  /* TA6.3.1 (Mr. Bennett, Dec 8, 2026, storage-isolation correction): fail closed. The preview address shares its origin
+     (stevenbennett-hub.github.io) with the official student site, so a preview that starts WITHOUT its configuration would
+     read and write students' real progress. At the preview address and in a review build the configuration is required:
+     if it is missing, malformed, unreachable or invalid, startup stops (js/boot.js). On this computer (localhost) a missing
+     file (404) still means "a local copy of the student site" (a private origin); any other failure there stops too. */
+  function previewRequired(loc) {
+    if (!loc) return false;
+    if (reviewBuild()) return true;
+    if (isLocal(loc)) return false;
+    return /^\/speaking-lab-preview(\/|$)/.test(loc.pathname || "");
+  }
+  /** TA6.3.1: why a preview file is not a valid configuration (null = valid). Strict: an object with channel "preview";
+      a build block, when present, must carry the tag, commit and date the preparation tool writes. */
+  function invalidReason(file) {
+    if (!file || typeof file !== "object" || Array.isArray(file)) return "not-an-object";
+    if (file.channel !== "preview") return "wrong-channel";
+    if (Object.prototype.hasOwnProperty.call(file, "build")) {
+      var b = file.build;
+      if (!b || typeof b !== "object" || Array.isArray(b)) return "bad-build";
+      if (!/^[A-Za-z0-9._-]{1,60}$/.test(b.tag || "") || !/^[0-9a-f]{7,40}$/.test(b.commit || "") || !/^\d{4}-\d{2}-\d{2}$/.test(b.date || "")) return "bad-build";
+    }
+    return null;
+  }
   /** Keep every localStorage key of this page under PREFIX (only for this Storage object). */
   function namespaceStorage(store, proto) {
     if (!store || !proto || proto.__slpreview) return false;
@@ -68,14 +92,56 @@
      development convenience, never security. */
   var TESTER_KEY = "sl-master-tester-v1", TESTER_PREFIX = "sltester:";
   function testerFlag(raw) { try { var t = JSON.parse(raw || "null"); return t && t.v === 1 && t.on === true ? { v: 1, on: true, restrict: t.restrict === true, notes: t.notes === true, since: /^\d{4}-\d{2}-\d{2}$/.test(t.since || "") ? t.since : null, setup: t.setup && typeof t.setup === "object" ? t.setup : null } : null; } catch (e) { return null; } }
-  var B = { PREFIX: PREFIX, TESTER_KEY: TESTER_KEY, TESTER_PREFIX: TESTER_PREFIX, testerFlag: testerFlag, tester: null, previewPlace: previewPlace, decide: decide, namespaceStorage: namespaceStorage, adHref: adHref, AD_LIVE: AD_LIVE, AD_PREVIEW: AD_PREVIEW, buildInfo: buildInfo, isCanvas: isCanvas, preview: false, build: null };
+  var B = { PREFIX: PREFIX, TESTER_KEY: TESTER_KEY, TESTER_PREFIX: TESTER_PREFIX, testerFlag: testerFlag, tester: null, previewPlace: previewPlace, previewRequired: previewRequired, invalidReason: invalidReason, decide: decide, namespaceStorage: namespaceStorage, adHref: adHref, AD_LIVE: AD_LIVE, AD_PREVIEW: AD_PREVIEW, buildInfo: buildInfo, isCanvas: isCanvas, preview: false, isolated: false, build: null };
+  /** TA6.3.1: prove that this page's localStorage is namespaced before anything reads saved progress. Reads and writes must
+      go under the prefix, and the page must see only its own keys. The probe touches only a fresh key under the prefix
+      (never an existing key, never an official key) and is removed afterwards. */
+  function verifyIsolation(store) {
+    if (!store || !B.rawGet || !B.rawSet || !B.rawRemove) return false;
+    var probe = "sl-isolation-probe-" + Math.random().toString(36).slice(2), v = "ok-" + Math.random().toString(36).slice(2);
+    var nsKey = PREFIX + probe, wroteRaw = false;
+    try {
+      if (B.rawGet(nsKey) !== null || B.rawGet(probe) !== null) return false;
+      B.rawSet(nsKey, v);
+      var reads = store.getItem(probe) === v;            // a read goes to the namespaced key
+      B.rawRemove(nsKey);
+      if (!reads) return false;
+      wroteRaw = true; store.setItem(probe, v);             // a write goes to the namespaced key, never the official one
+      var writes = B.rawGet(nsKey) === v && B.rawGet(probe) === null;
+      B.rawRemove(nsKey); if (B.rawGet(probe) === v) B.rawRemove(probe); wroteRaw = false;
+      if (!writes) return false;
+      for (var i = 0, n = store.length; i < n; i++) { var k = store.key(i); if (k == null || B.rawGet(PREFIX + k) === null) return false; } // only our own keys
+      return true;
+    } catch (e) {
+      try { B.rawRemove(nsKey); if (wroteRaw && B.rawGet(probe) === v) B.rawRemove(probe); } catch (e2) {}
+      return false;
+    }
+  }
+  B.verifyIsolation = function () { try { return verifyIsolation(root.localStorage); } catch (e) { return false; } };
+  /** Returns true only when storage isolation is established and verified; false means the page must not start (js/boot.js).
+      TA6.3.1: before, a failure here was ignored and the preview went on with the official storage. */
   B.activate = function (file) {
-    // TA1-12: read the Master Tester flag (raw, before namespacing) and, when it is on, keep this page's progress under sltester:.
-    try { var proto0 = root.Storage && root.Storage.prototype; B.tester = proto0 && !proto0.__slpreview ? testerFlag(proto0.getItem.call(root.localStorage, TESTER_KEY)) : null;
-      var g0 = proto0.getItem, s0 = proto0.setItem, r0 = proto0.removeItem; B.rawGet = function (k) { return g0.call(root.localStorage, k); }; B.rawSet = function (k, v) { return s0.call(root.localStorage, k, v); }; B.rawRemove = function (k) { return r0.call(root.localStorage, k); };
-    } catch (e) { B.tester = null; }
-    if (B.tester) { PREFIX = TESTER_PREFIX; B.PREFIX = PREFIX; }
-    try { namespaceStorage(root.localStorage, root.Storage && root.Storage.prototype); } catch (e) {}
+    B.isolated = false;
+    var proto0 = root.Storage && root.Storage.prototype, store;
+    try { store = root.localStorage; } catch (e) { return false; }       // storage blocked: nothing can be isolated
+    if (!proto0 || !store) return false;
+    if (!proto0.__slpreview) {
+      // TA1-12: read the Master Tester flag (raw, before namespacing) and, when it is on, keep this page's progress under sltester:.
+      var g0 = proto0.getItem, s0 = proto0.setItem, r0 = proto0.removeItem, k0 = proto0.key, c0 = proto0.clear;
+      var lenDesc0 = Object.getOwnPropertyDescriptor(proto0, "length");
+      try {
+        B.rawGet = function (k) { return g0.call(store, k); }; B.rawSet = function (k, v) { return s0.call(store, k, v); }; B.rawRemove = function (k) { return r0.call(store, k); };
+        B.tester = testerFlag(B.rawGet(TESTER_KEY));
+      } catch (e) { return false; }
+      if (B.tester) { PREFIX = TESTER_PREFIX; B.PREFIX = PREFIX; }
+      var undo = function () {   // put back whatever was replaced, so nothing half-namespaced stays behind
+        try { proto0.getItem = g0; proto0.setItem = s0; proto0.removeItem = r0; proto0.key = k0; proto0.clear = c0; if (lenDesc0) Object.defineProperty(proto0, "length", lenDesc0); } catch (e) {}
+      };
+      var ok = false;
+      try { ok = namespaceStorage(store, proto0); } catch (e) { ok = false; }
+      if (!ok || !verifyIsolation(store)) { undo(); return false; }
+    } else if (!verifyIsolation(store)) return false;
+    B.isolated = true;
     B.preview = true; B.build = buildInfo(file);
     if (root.document) {
       root.document.documentElement.setAttribute("data-build", "preview");
@@ -93,6 +159,7 @@
         }, true);
       });
     }
+    return true;
   };
   root.SLBuild = B;
 })(typeof window !== "undefined" ? window : globalThis);

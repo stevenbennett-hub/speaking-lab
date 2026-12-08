@@ -308,7 +308,9 @@
     // D-014 (Mr. Bennett, Nov 29): student-centered progress descriptions. Spanish uses "competencia" for proficiency
     // (D-014 terminology; pending fluent review, docs/learn/TERMINOLOGY.md).
     proficient: ["Proficiency demonstrated — SkillScore 80 or higher", "Competencia demostrada: SkillScore 80 o más"],
-    authorized: ["Teacher-authorized advancement — proficiency pending", "Avance autorizado por el profesor: competencia pendiente"],
+    // Dec 7, 2026 (Mr. Bennett, 20:38, accepted): "Teacher-authorized completion — proficiency pending" replaces D-014's
+    // "…advancement…" (nothing is unlocked since TA6.1 D1). Spanish: machine draft, fluent review pending.
+    authorized: ["Teacher-authorized completion — proficiency pending", "Completada con autorización del profesor: competencia pendiente"],
     alternative: ["Alternative assessment completed", "Evaluación alternativa completada"],
     "hs-kept": ["Moving on with your high school result — college proficiency pending", "Avanzas con tu resultado de preparatoria: competencia universitaria pendiente"],
     pending: ["Learning cards completed — practice remaining", "Tarjetas de aprendizaje completadas: falta la práctica"],
@@ -712,7 +714,7 @@
           (!st.right ? "<p>" + reviewLink(q.review) + (res.review ? " · " + L2("You have missed two questions on this idea; the card is worth another look.", "Fallaste dos preguntas sobre esta idea; vale la pena volver a ver la tarjeta.") : "") + "</p>" : "") + "</div>";
       }
       var acts = st.mode === "q"
-        ? '<button type="button" class="btn primary" data-sk-act="check">' + L2("Check my response", "Revisar mi respuesta") + "</button> <button type=\"button\" class=\"btn\" data-sk-act=\"finish\">" + L2("Finish for now", "Terminar por ahora") + "</button>"
+        ? '<button type="button" class="btn primary" data-sk-act="check">' + L2("Check my response", "Comprobar mi respuesta") + "</button> <button type=\"button\" class=\"btn\" data-sk-act=\"finish\">" + L2("Finish for now", "Terminar por ahora") + "</button>"
         : '<button type="button" class="btn primary" data-sk-act="next" id="sk-next-q">' + L2("Next question", "Siguiente pregunta") + "</button> <button type=\"button\" class=\"btn\" data-sk-act=\"finish\">" + L2("Finish for now", "Terminar por ahora") + "</button>";
       return head + scoreLine(s) + body + '<div class="sk-fb" id="sk-fb" tabindex="-1">' + fb + '</div><p class="sk-acts">' + acts + "</p>" + (st.msg ? '<p class="sl2-small" role="alert">' + esc(st.msg) + "</p>" : "");
     }
@@ -741,9 +743,12 @@
       var why = g.by === "alternative"
         ? L2("You completed the alternative assessment your teacher authorized (" + esc(fmtDate(g.on)) + "). It is recorded on its own, not as a SkillScore result.", "Completaste la evaluación alternativa que autorizó tu profesor (" + esc(fmtDate(g.on)) + "). Se registra aparte, no como un resultado de SkillScore.")
         : g.by === "override"
-        ? L2("Your teacher allowed you to continue on " + esc(fmtDate(g.on)) + ". That lets you move ahead; it is not a proficiency result.", "Tu profesor te permitió continuar el " + esc(fmtDate(g.on)) + ". Eso te permite avanzar; no es un resultado de competencia.")
+        // G-1 (Mr. Bennett, Dec 7, 2026, 16:47, approved): explain teacher-authorized completion. Spanish: machine draft,
+        // fluent review pending. (Was: "Your teacher allowed you to continue on <date>. That lets you move ahead; it is not
+        // a proficiency result.")
+        ? L2("Your teacher marked this lesson complete on " + esc(fmtDate(g.on)) + " so you can keep going. Your SkillScore and badge are still yours to earn: reach 80 at any time.", "Tu profesor marcó esta lección como completada el " + esc(fmtDate(g.on)) + " para que sigas avanzando. Tu SkillScore y tu insignia todavía puedes ganarlos: llega a 80 cuando quieras.")
         : L2("You earned this lesson's badge on the high school pathway (" + esc(fmtDate(g.on)) + "), so you can move ahead. That badge stays yours, but it is not evidence of college-level proficiency.", "Obtuviste la insignia de esta lección en la ruta de preparatoria (" + esc(fmtDate(g.on)) + "), así que puedes avanzar. Esa insignia sigue siendo tuya, pero no es evidencia de competencia universitaria.");
-      intro = '<div class="sk-adv" role="status"><p class="sk-advt"><b>' + (g.by === "alternative" ? L2("Alternative assessment completed", "Evaluación alternativa completada") : g.by === "override" ? L2("Teacher-authorized advancement", "Avance autorizado por el profesor") : L2("You may continue", "Puedes continuar")) + "</b> · " +
+      intro = '<div class="sk-adv" role="status"><p class="sk-advt"><b>' + (g.by === "alternative" ? L2("Alternative assessment completed", "Evaluación alternativa completada") : g.by === "override" ? L2("Teacher-authorized completion", "Completada con autorización del profesor") : L2("You may continue", "Puedes continuar")) + "</b> · " +
         // D-014 wording: "proficiency pending" (the alternative assessment is its own state, kept apart from SkillScore).
         (g.by === "alternative" ? L2("kept apart from SkillScore proficiency", "aparte de la competencia de SkillScore") : L2("proficiency " + (g.by === "kept" ? "on the college pathway " : "") + "pending", "competencia " + (g.by === "kept" ? "en la ruta universitaria " : "") + "pendiente")) + "</p><p>" + why + "</p><p>" +
         L2("Your SkillScore (" + s.score + ", highest " + s.best + ") and your practice are kept. Reaching 80 here still shows proficiency and earns the badge whenever you're ready.",
@@ -793,7 +798,7 @@
         (nextL && !opens && locked ? '<p class="sk-lockmsg sk-recommend">' + L2("Recommended next step: reach SkillScore 80 here to complete this lesson. Your highest so far: " + gt.best + ". The next lesson is open either way, and everything you've done is saved.",
             "Siguiente paso recomendado: llega a SkillScore 80 aquí para completar esta lección. Tu puntaje más alto hasta ahora: " + gt.best + ". La siguiente lección está abierta de todas formas, y todo lo que has hecho se guarda.") + '</p><p><a class="btn" href="#/concept/' + esc(nav.next.lesson) + '" data-sk-continue>' + L2("Continue to Next Lesson", "Continuar con la siguiente lección") + " →</a></p>" + overrideHtml(L.id, ENV.path, ENV.lang)
           : nextL && !opens ? '<p><a class="btn primary" href="#/concept/' + esc(nav.next.lesson) + '" data-sk-continue>' + L2("Continue to Next Lesson", "Continuar con la siguiente lección") + " →</a>" +
-          (gt.required && instructor && !gt.met ? ' <span class="sl2-small">' + L2("Teacher view: students continue at SkillScore 80 or with your authorization.", "Vista del profesor: los estudiantes continúan con SkillScore 80 o con tu autorización.") + "</span>" : "") + "</p>"
+          (gt.required && instructor && !gt.met ? ' <span class="sl2-small">' + L2("Teacher view: the lesson is complete at SkillScore 80 or with your authorization; a lower score never blocks the next lesson (since Dec 2).", "Vista del profesor: la lección se completa con SkillScore 80 o con tu autorización; una puntuación menor nunca bloquea la siguiente lección (desde el 2 de diciembre).") + "</span>" : "") + "</p>"
           : '<p class="sk-wait">' + (opens && opens !== "closed" ? (function (d) { return L2("The next lesson's module opens " + d + ".", "El módulo de la siguiente lección se abre el " + d + "."); })(root.SL2 && root.SL2.fmtAt ? root.SL2.fmtAt(opens) : fmtDate(String(opens).slice(0, 10))) : L2("The next lesson isn't open yet. Your teacher will open it.", "La siguiente lección todavía no está abierta. Tu profesor la abrirá.")) +
             " " + L2("Meanwhile, you can review this lesson or keep practicing.", "Mientras tanto, puedes repasar esta lección o seguir practicando.") + "</p>");
     }
@@ -814,11 +819,11 @@
      pacing control, not security. */
   function overrideHtml(id, path, lang) {
     var E = function (en, es) { return lang === "es" ? es : en; }, sid = esc(id);
-    return '<details class="sk-ovr sl2-noprint"><summary>' + E("Teacher: allow this student to continue", "Profesor: permitir que este estudiante continúe") + "</summary>" +
+    return '<details class="sk-ovr sl2-noprint"><summary>' + E("Teacher: mark this lesson complete", "Profesor: marcar esta lección como completada")   /* Dec 7, 20:38 (accepted) */ + "</summary>" +
       "<p class=\"sl2-small\">" + E("For accommodations, modifications, technical difficulties or class pacing. Only today's date is saved in this browser, never a reason. The student's SkillScore and practice stay as they are.",
         "Para adaptaciones, modificaciones, problemas técnicos o el ritmo de la clase. Solo se guarda la fecha de hoy en este navegador, nunca un motivo. El SkillScore y la práctica del estudiante no cambian.") + "</p>" +
       (root.SL2 && root.SL2.teacherOn && root.SL2.teacherOn() ? "" : '<p><label>' + E("Teacher code", "Código del profesor") + ' <input type="password" autocomplete="off" class="sk-ovr-code" id="sk-ovr-code-' + sid + '"></label></p>') +
-      '<p><button type="button" class="btn" data-sk-ovr="' + sid + '" data-sk-path="' + (path === "col" ? "col" : "hs") + '" data-sk-lang="' + (lang === "es" ? "es" : "en") + '">' + E("Allow advancement", "Permitir avanzar") + "</button></p>" +
+      '<p><button type="button" class="btn" data-sk-ovr="' + sid + '" data-sk-path="' + (path === "col" ? "col" : "hs") + '" data-sk-lang="' + (lang === "es" ? "es" : "en") + '">' + E("Mark this lesson complete", "Marcar como completada") + "</button></p>" +
       '<p class="sl2-small" role="status" aria-live="polite" id="sk-ovr-msg-' + sid + '"></p></details>';
   }
   function changed(id) { try { root.document.dispatchEvent(new root.CustomEvent("sl-skill-change", { detail: { lesson: id } })); } catch (e) {} }
@@ -831,7 +836,7 @@
     if (!ok) { if (msg) msg.textContent = lang === "es" ? "Ese código no es correcto." : "That code isn't right."; if (inp) inp.focus(); return; }
     put(id, withOverride(rec(id), path, today()));
     changed(id);
-    if (ENV && ENV.lesson && ENV.lesson.id === id) draw("sk-h").then(function () { say(lang === "es" ? "Avance autorizado. Esta lección cuenta como completada." : "Advancement allowed. This lesson counts as complete."); });
+    if (ENV && ENV.lesson && ENV.lesson.id === id) draw("sk-h").then(function () { say(lang === "es" ? "Lección marcada como completada con tu autorización. La competencia y la insignia siguen pendientes." : "Lesson marked complete with your authorization. Proficiency and the badge are still pending."); });
   });
   /* Finding 010: every bank is loaded once (they are small), so the class meeting and the lesson routes can tell
      synchronously whether a lesson is complete. Before this resolves, gate() says "unknown" and never locks. */
@@ -873,9 +878,11 @@
   }
   function loadErrorHtml(id) {
     return '<div class="sk-loaderr" role="alert"><h2 class="lr-h3" id="sk-h" tabindex="-1">' + L2("The SkillScore Challenge didn't load", "El Desafío SkillScore no se cargó") + "</h2><p>" +
-      L2("This is a connection problem, not something you did. Everything you've done is saved. Try again; if it still doesn't load, tell your teacher, who can let you continue.",
-        "Es un problema de conexión, no algo que hiciste. Todo lo que has hecho se guarda. Inténtalo de nuevo; si todavía no se carga, avísale a tu profesor, que puede permitirte continuar.") +
-      '</p><p><button type="button" class="btn primary" data-sk-retry="' + esc(id) + '">' + L2("Try again", "Intentar de nuevo") + "</button></p></div>";
+      // Dec 7, 2026 (16:47 regression maintenance; TA6.1 D1): the lock-era "who can let you continue" is corrected: the next
+      // lesson is open either way; the teacher's authorization (now offered here too, as on the completion screen) completes it.
+      L2("This is a connection problem, not something you did. Everything you've done is saved, and the next lesson is open either way. Try again; if it still doesn't load, tell your teacher.",
+        "Es un problema de conexión, no algo que hiciste. Todo lo que has hecho se guarda, y la siguiente lección está abierta de todas formas. Inténtalo de nuevo; si todavía no se carga, avísale a tu profesor.") +
+      '</p><p><button type="button" class="btn primary" data-sk-retry="' + esc(id) + '">' + L2("Try again", "Intentar de nuevo") + "</button></p>" + overrideHtml(id, ENV && ENV.path, ENV && ENV.lang) + "</div>";
   }
   root.document.addEventListener("click", function (e) {
     var t = e.target && e.target.closest ? e.target.closest("[data-sk-retry]") : null; if (!t) return;
@@ -1001,7 +1008,7 @@
           if (root.SLRecognition) { var lvRC = root.SLRecognition.levelOf(tk), g1 = x.B ? gate(x.B, r, ENV.path) : null;
             RC.push({ id: x.L.id, title: tx(x.L.title), href: "#/concept/" + x.L.id, level: lvRC, score: x.B && r.seen.length ? s.score : null, best: x.B && r.seen.length ? s.best : 0,
               date: (function (dt) { return dt ? fmtDate(dt) : ""; })(lvRC === "mastery" ? tk.mastery : lvRC === "advanced" ? tk.advanced : lvRC === "proficient" ? tk.badge : ""), finished: !!(pr && pr.finished), viewed: !!(pr && pr.viewed),
-              standing: standingLabel(standing(g1, !!(pr && pr.finished), !!(pr && pr.viewed)), ENV.lang), badge: b && tk.badge ? tx(b.name) : "" }); }
+              standing: standingLabel(standing(g1, !!(pr && pr.finished), !!(pr && pr.viewed)), ENV.lang) + (g1 && g1.by === "override" && !g1.proficient ? " · " + L2("Complete; badge still to earn.", "Completada; insignia por ganar.") : ""), badge: b && tk.badge ? tx(b.name) : "" }); }   // G-1 (Dec 7, approved)
           var miss = s && r.seen.length ? s.objectives.filter(function (o) { return o.essential && !o.shown; }).length : 0;
           return "<tr><th scope=\"row\"><a href=\"#/concept/" + esc(x.L.id) + "\">" + esc(tx(x.L.title)) + "</a></th>" +
             // D-014: one student-centered description of where the student is (Ready to learn … Proficiency demonstrated).
@@ -1013,7 +1020,7 @@
             (function () { var g = x.B ? gate(x.B, r, ENV.path) : null;
               if (!g) return "<td>—</td><td>" + (pr && pr.finished ? "✓ " + L2("Cards finished", "Tarjetas terminadas") : "—") + "</td>";
               var adv = !g.met ? '<span class="sl2-small">' + L2("At SkillScore 80", "Con SkillScore 80") + "</span>"
-                : "✓ " + (g.by === "score" ? L2("By SkillScore", "Por SkillScore") : g.by === "alternative" ? L2("Alternative assessment", "Evaluación alternativa") : g.by === "override" ? L2("Teacher-authorized", "Autorizado por el profesor") : L2("High school result", "Resultado de preparatoria"));
+                : "✓ " + (g.by === "score" ? L2("By SkillScore", "Por SkillScore") : g.by === "alternative" ? L2("Alternative assessment", "Evaluación alternativa") : g.by === "override" ? L2("Teacher-authorized", "Autorizado por el profesor") + '<br><span class="sl2-small sk-g1">' + L2("Complete; badge still to earn.", "Completada; insignia por ganar.") + "</span>" : L2("High school result", "Resultado de preparatoria"));   // G-1 (Dec 7, approved)
               var prof = g.proficient ? "✓ " + L2("Demonstrated", "Demostrada") + '<br><span class="sl2-small">' + esc(fmtDate(g.proficient)) + "</span>"
                 : '<span class="sl2-small">' + L2("Pending", "Pendiente") + (g.hsEarned ? "<br>" + L2("High school: demonstrated (" + esc(fmtDate(g.hsEarned)) + ")", "Preparatoria: demostrada (" + esc(fmtDate(g.hsEarned)) + ")") : "") + "</span>";
               return "<td>" + adv + "</td><td>" + prof + "</td>"; })() +
@@ -1030,8 +1037,8 @@
           return;
         }
         el.innerHTML = '<h2 class="sl2-h2" id="sk-journey-h">' + L2("My Learning Journey", "Mi recorrido de aprendizaje") + "</h2>" +
-          '<p class="sl2-small">' + L2("Different things, kept apart: finishing a lesson's cards, moving on to the next lesson (SkillScore 80, or your teacher's authorization), proficiency (SkillScore 80 on your pathway), badges for understanding its concepts, and speaking performances, which your teacher assesses in class and in Canvas, not here.",
-            "Cosas distintas, por separado: terminar las tarjetas de una lección, pasar a la siguiente lección (SkillScore 80 o la autorización de tu profesor), la competencia (SkillScore 80 en tu ruta), las insignias por comprender sus conceptos y las presentaciones orales, que tu profesor evalúa en clase y en Canvas, no aquí.") + "</p>" +
+          '<p class="sl2-small">' + L2("Different things, kept apart: finishing a lesson's cards, completing the lesson (SkillScore 80, or your teacher's authorization; a lower score never stops you from going on to the next lesson), proficiency (SkillScore 80 on your pathway), badges for understanding its concepts, and speaking performances, which your teacher assesses in class and in Canvas, not here.",
+            "Cosas distintas, por separado: terminar las tarjetas de una lección, completar la lección (SkillScore 80 o la autorización de tu profesor; una puntuación menor nunca te impide pasar a la siguiente lección), la competencia (SkillScore 80 en tu ruta), las insignias por comprender sus conceptos y las presentaciones orales, que tu profesor evalúa en clase y en Canvas, no aquí.") + "</p>" +
           '<p><b>' + L2("Module 1 lesson badges: " + earned + " of " + nBadge, "Insignias de lección del módulo 1: " + earned + " de " + nBadge) + "</b> · " +
           unitLine(earned, nBadge) + "</p>" +
           '<div class="sl2-tablewrap"><table class="sl2-table"><caption class="sr">' + L2("Module 1 concept lessons", "Lecciones de concepto del módulo 1") + '</caption><thead><tr><th scope="col">' + L2("Lesson", "Lección") + '</th><th scope="col">' + L2("Where I am", "Dónde estoy") +

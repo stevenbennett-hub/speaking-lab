@@ -40,7 +40,7 @@
           "delivery"
         ],
         "es": [
-          "audiencia",
+          "público",
           "presentación oral"
         ]
       },
@@ -161,7 +161,7 @@
       },
       "prompt": {
         "en": "A student has AI write their whole self-introduction speech. Who is that unfair to: the audience, classmates, or the student? Explain using our class AI policy. Then write the key words for your note card (college: your outline's main points).",
-        "es": "Un estudiante usa IA para escribir todo su discurso de presentación personal. ¿Con quién es injusto: con la audiencia, con los compañeros o con el propio estudiante? Explica usando la política de IA de la clase. Luego escribe las palabras clave para tu tarjeta de notas (universidad: los puntos principales de tu esquema)."
+        "es": "Un estudiante usa IA para escribir todo su discurso de presentación personal. ¿Con quién es injusto: con el público, con los compañeros o con el propio estudiante? Explica usando la política de IA de la clase. Luego escribe las palabras clave para tu tarjeta de notas (universidad: los puntos principales de tu esquema)."
       },
       "share": {
         "en": "Explain your fairness answer. Your partner agrees or disagrees and gives one reason.",
@@ -313,15 +313,15 @@
       "meeting": 1,
       "focus": {
         "en": "Audience analysis; listening and feedback norms",
-        "es": "Análisis de la audiencia; normas para escuchar y dar retroalimentación"
+        "es": "Análisis del público; normas para escuchar y dar retroalimentación"
       },
       "prompt": {
         "en": "You give the same 2-minute talk about your favorite game to third graders and then to our principal. Name two things you would change for each audience, and why.",
-        "es": "Das la misma charla de 2 minutos sobre tu juego favorito a estudiantes de tercer grado y luego a nuestro director. Nombra dos cosas que cambiarías para cada audiencia y por qué."
+        "es": "Das la misma charla de 2 minutos sobre tu juego favorito a estudiantes de tercer grado y luego a nuestro director. Nombra dos cosas que cambiarías para cada público y por qué."
       },
       "share": {
         "en": "Your partner names a third audience. Say one change you would make for them.",
-        "es": "Tu compañero nombra una tercera audiencia. Di un cambio que harías para ella."
+        "es": "Tu compañero nombra un tercer público. Di un cambio que harías para ese público."
       },
       "alt": null,
       "frames": {
@@ -339,7 +339,7 @@
           "psychographics"
         ],
         "es": [
-          "análisis de la audiencia",
+          "análisis del público",
           "datos demográficos",
           "datos psicográficos"
         ]
@@ -450,7 +450,7 @@
       },
       "prompt": {
         "en": "Practice source: historian Dr. Elena Ruiz, Journal of Community History, 2021 (fictional). Write how you would cite her out loud in a speech. Then explain why saying a source's credentials matters to an audience.",
-        "es": "Fuente de práctica: la historiadora Dra. Elena Ruiz, Journal of Community History, 2021 (ficticia). Escribe cómo la citarías en voz alta en un discurso. Luego explica por qué es importante para la audiencia mencionar las credenciales de una fuente."
+        "es": "Fuente de práctica: la historiadora Dra. Elena Ruiz, Journal of Community History, 2021 (ficticia). Escribe cómo la citarías en voz alta en un discurso. Luego explica por qué es importante para el público mencionar las credenciales de una fuente."
       },
       "share": {
         "en": "Say your oral citation aloud. Your partner checks it names who, their credential, where and when.",
@@ -583,7 +583,7 @@
       },
       "prompt": {
         "en": "Choose one main point. List a fact, an example or a piece of testimony that supports it. Which type of evidence is strongest for this audience, and why?",
-        "es": "Elige un punto principal. Escribe un dato, un ejemplo o un testimonio que lo apoye. ¿Qué tipo de evidencia es más fuerte para esta audiencia y por qué?"
+        "es": "Elige un punto principal. Escribe un dato, un ejemplo o un testimonio que lo apoye. ¿Qué tipo de evidencia es más fuerte para este público y por qué?"
       },
       "share": {
         "en": "Read your evidence. Your partner names which type it is.",
@@ -672,7 +672,7 @@
       },
       "prompt": {
         "en": "How is an informative speech different from a persuasive one? From today's example, name one thing the speaker did to teach the audience rather than convince them.",
-        "es": "¿En qué se diferencia un discurso informativo de uno persuasivo? Del ejemplo de hoy, nombra algo que hizo el orador para enseñar a la audiencia en lugar de convencerla."
+        "es": "¿En qué se diferencia un discurso informativo de uno persuasivo? Del ejemplo de hoy, nombra algo que hizo el orador para enseñar al público en lugar de convencerlo."
       },
       "share": {
         "en": "Compare your answers. Agree on one rule for staying informative.",
@@ -760,7 +760,7 @@
       },
       "prompt": {
         "en": "Which challenge your person overcame will your audience remember most? Explain how it connects to their legacy.",
-        "es": "¿Qué desafío superado por tu persona recordará más tu audiencia? Explica cómo se relaciona con su legado."
+        "es": "¿Qué desafío superado por tu persona recordará más tu público? Explica cómo se relaciona con su legado."
       },
       "share": {
         "en": "Tell your partner the challenge in two sentences. They tell you what they would remember.",
@@ -846,7 +846,7 @@
       },
       "prompt": {
         "en": "Describe the visual you will use for one main point. How does it help listeners understand, and how will you credit it on the slide and out loud?",
-        "es": "Describe el apoyo visual que usarás para un punto principal. ¿Cómo ayuda a que la audiencia entienda y cómo darás crédito a su fuente en la diapositiva y en voz alta?"
+        "es": "Describe el apoyo visual que usarás para un punto principal. ¿Cómo ayuda a que el público entienda y cómo darás crédito a su fuente en la diapositiva y en voz alta?"
       },
       "share": {
         "en": "Your partner asks one question your visual should answer.",
@@ -1021,7 +1021,7 @@
       },
       "prompt": {
         "en": "Compare reading a speech word for word with speaking extemporaneously. Which is easier for the speaker, and which is better for the audience? Explain.",
-        "es": "Compara leer un discurso palabra por palabra con hablar de forma extemporánea. ¿Cuál es más fácil para el orador y cuál es mejor para la audiencia? Explica."
+        "es": "Compara leer un discurso palabra por palabra con hablar de forma extemporánea. ¿Cuál es más fácil para el orador y cuál es mejor para el público? Explica."
       },
       "share": {
         "en": "Your partner argues the other side for 30 seconds. Respond.",
@@ -1033,7 +1033,7 @@
           "Extemporaneous delivery is better for the audience because ___."
         ],
         "es": [
-          "La presentación extemporánea es mejor para la audiencia porque ___."
+          "La presentación extemporánea es mejor para el público porque ___."
         ]
       },
       "vocab": {
@@ -1109,7 +1109,7 @@
       },
       "prompt": {
         "en": "List the steps of the process you will demonstrate. Which step is most likely to confuse your audience, and how will you show it clearly?",
-        "es": "Escribe los pasos del proceso que vas a demostrar. ¿Qué paso es más probable que confunda a tu audiencia y cómo lo mostrarás con claridad?"
+        "es": "Escribe los pasos del proceso que vas a demostrar. ¿Qué paso es más probable que confunda a tu público y cómo lo mostrarás con claridad?"
       },
       "share": {
         "en": "Walk your partner through the hardest step. They ask one question.",
@@ -1328,7 +1328,7 @@
       },
       "prompt": {
         "en": "Rewrite \"I was nervous\" so the audience can see and hear it. Use at least two senses.",
-        "es": "Reescribe \"Estaba nervioso\" para que la audiencia pueda verlo y oírlo. Usa al menos dos sentidos."
+        "es": "Reescribe \"Estaba nervioso\" para que el público pueda verlo y oírlo. Usa al menos dos sentidos."
       },
       "share": {
         "en": "Read your rewrite. Your partner names the senses you used.",
@@ -1393,7 +1393,7 @@
           "confidentiality"
         ],
         "es": [
-          "audiencia respetuosa",
+          "público respetuoso",
           "empatía",
           "confidencialidad"
         ]
@@ -1764,7 +1764,7 @@
       },
       "prompt": {
         "en": "Write two clinchers: one calls for action, one leaves a strong image. Which fits your audience? (College: write your ask: who, what, by when.)",
-        "es": "Escribe dos cierres: uno que haga un llamado a la acción y otro que deje una imagen fuerte. ¿Cuál se ajusta a tu audiencia? (Universidad: escribe tu petición: quién, qué y para cuándo.)"
+        "es": "Escribe dos cierres: uno que haga un llamado a la acción y otro que deje una imagen fuerte. ¿Cuál se ajusta a tu público? (Universidad: escribe tu petición: quién, qué y para cuándo.)"
       },
       "share": {
         "en": "Deliver your better clincher. Your partner rates it 1–5 and says why.",
@@ -1776,7 +1776,7 @@
           "My clincher is ___ because my audience ___."
         ],
         "es": [
-          "Mi cierre es ___ porque mi audiencia ___."
+          "Mi cierre es ___ porque mi público ___."
         ]
       },
       "vocab": {

@@ -113,6 +113,33 @@
     "es": [
      "Duke, nuestro entrenador del Speaking Lab, tiene una lista de seis letras que repasa antes de cada discurso: P-V-L-E-G-S. Cada letra es algo que hacen los buenos oradores para que su público los siga. Hoy aprenderás las letras y las usarás todo el semestre: para ensayar, para dar retroalimentación y para reflexionar después de hablar."
     ]
+   },
+   "image": {
+    "src": "media/learn/u1-speaking-way/m1-v07-pvlegs.webp",
+    "present": true,
+    "kind": "illustration",
+    "ai": true,
+    "alt": {
+     "en": "Imani speaks at a podium with a bulldog banner while classmates listen. Six panels around her: Poise, Voice, Life, Eye contact, Gestures, Speed.",
+     "es": "Imani habla en un atril con un estandarte del bulldog mientras sus compañeros escuchan. Seis paneles a su alrededor (en inglés): Poise, Voice, Life, Eye contact, Gestures, Speed."
+    },
+    "text": {
+     "en": "The Bulldog Speaking Way: PVLEGS. P, Poise: stay calm, confident and prepared. V, Voice: speak clearly and at a strong volume. L, Life: bring energy and genuine interest to your message. E, Eye contact: look at your audience to build connection. G, Gestures: use natural hand movements to add meaning. S, Speed: speak at a comfortable, steady pace.",
+     "es": "La manera Bulldog de hablar: PVLEGS. P, serenidad y presencia (Poise): mantén la calma, la confianza y la preparación. V, voz (Voice): habla con claridad y con buen volumen. L, expresividad (Life): pon energía e interés genuino en tu mensaje. E, contacto visual y conexión (Eye contact): mira a tu público para conectar. G, gestos (Gestures): usa movimientos naturales de las manos para añadir significado. S, ritmo (Speed): habla a un ritmo cómodo y constante."
+    },
+    "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students. PVLEGS: Erik Palmer, Well Spoken (2011)",
+    "license": "original",
+    "width": 1448,
+    "height": 1086,
+    "review": {
+     "artwork": "M1-V07 (R03): design approved by Mr. Bennett Dec 3, 2026 (09:12); continuity clear; corrected pixels await his confirmation"
+    },
+    "publish": "preview",
+    "caption": {
+     "en": "In the Bulldog Speaking Way, E is connection: connect with your audience in a way that works for you, not just with your notes. Direct eye contact is not required, and approved accommodations always apply.",
+     "es": "En la manera Bulldog de hablar, la E es conexión: conecta con tu público de la forma que te funcione, no solo con tus notas. No se exige mirar directamente a los ojos, y las adaptaciones aprobadas siempre se respetan."
+    },
+    "layout": "hero"
    }
   },
   {

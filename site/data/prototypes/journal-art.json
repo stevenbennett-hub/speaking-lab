@@ -1,0 +1,37 @@
+{
+ "$comment": "Module 1 artwork R02 (Dec 3, 2026): optional journal-screen illustrations (learn.js jartFor). Draft: shown on the preview, a local copy or in teacher view; held from public packages and production until approved.",
+ "schema": 1,
+ "status": "draft",
+ "review": {
+  "en": "draft",
+  "es": "draft"
+ },
+ "journals": {
+  "j01": {
+   "src": "media/learn/journals/m1-v01-journal-1.webp",
+   "present": true,
+   "kind": "illustration",
+   "ai": true,
+   "alt": {
+    "en": "Four students at a classroom table: Jordan writes in a journal, Maya thinks, Imani talks with Mateo. The board says Journal 1: Finding Your Voice.",
+    "es": "Cuatro estudiantes en una mesa del salón: Jordan escribe en un diario, Maya piensa, Imani conversa con Mateo. El letrero dice «Journal 1: Finding Your Voice» (en inglés)."
+   },
+   "text": {
+    "en": "Journal 1: Finding Your Voice. Start with your ideas. Your voice matters. In this journal: explore ideas, get to know your voice, build confidence, prepare to speak. Poster: Share, Express, Connect, Influence.",
+    "es": "Diario 1: Encuentra tu voz. Empieza con tus ideas. Tu voz importa. En este diario: explora ideas, conoce tu voz, gana confianza, prepárate para hablar. Cartel: Comparte, Exprésate, Conecta, Influye."
+   },
+   "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+   "license": "original",
+   "width": 1448,
+   "height": 1086,
+   "review": {
+    "artwork": "M1-V01 (R03): design approved by Mr. Bennett Dec 3, 2026 (09:12); continuity clear; corrected pixels await his confirmation"
+   },
+   "publish": "preview",
+   "caption": {
+    "en": "The picture sets the mood. Today's journal question is the one above.",
+    "es": "La imagen da el ambiente. La pregunta del diario de hoy es la de arriba."
+   }
+  }
+ }
+}

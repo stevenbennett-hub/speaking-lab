@@ -241,7 +241,34 @@
     "physiological-noise",
     "psychological-noise",
     "semantic-noise"
-   ]
+   ],
+   "image": {
+    "src": "media/learn/u1-communication-barriers/m1-v04-barriers-feedback.webp",
+    "present": true,
+    "kind": "illustration",
+    "ai": true,
+    "alt": {
+     "en": "Four kinds of noise at the top: physical, semantic, psychological, physiological. Below, Jordan gives Mateo directions; Mateo is unsure, restates them, and Jordan confirms.",
+     "es": "Arriba, cuatro tipos de ruido: físico, semántico, psicológico y fisiológico. Abajo, Jordan le da indicaciones a Mateo; Mateo no está seguro, las repite y Jordan confirma."
+    },
+    "text": {
+     "en": "Communication barriers and feedback. Barriers can block or distort a message. Physical noise: outside sounds (a loud crowd). Semantic noise: confusing words or unfamiliar terms. Psychological noise: emotions or biases that distract (stress, frustration). Physiological noise: body factors that make it harder to communicate (tired, hungry, sick). Jordan: Go past the library, turn left at the Social Hall, then it's the science building. Mateo: Hmm… I'm not sure I've got it. Let me check: I go past the library, turn left at the Social Hall, then to the science building. Is that right? Jordan: Yes! That's it! Clarify and check: repair miscommunication by restating, clarifying and confirming understanding.",
+     "es": "Barreras de comunicación y retroalimentación. Las barreras pueden bloquear o distorsionar un mensaje. Ruido físico: sonidos del entorno (una multitud ruidosa). Ruido semántico: palabras confusas o términos desconocidos. Ruido psicológico: emociones o prejuicios que distraen (estrés, frustración). Ruido fisiológico: factores del cuerpo que dificultan comunicarse (cansancio, hambre, enfermedad). Jordan: Pasa la biblioteca, gira a la izquierda en el Social Hall y ahí está el edificio de ciencias. Mateo: Mmm… no estoy seguro de haberlo entendido. Déjame comprobar: paso la biblioteca, giro a la izquierda en el Social Hall y llego al edificio de ciencias. ¿Es así? Jordan: ¡Sí, eso es! Aclara y comprueba: repara los malentendidos repitiendo, aclarando y confirmando lo que entendiste."
+    },
+    "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+    "license": "original",
+    "width": 1448,
+    "height": 1086,
+    "review": {
+     "artwork": "M1-V04 (R03): design approved by Mr. Bennett Dec 3, 2026 (09:12); continuity clear; corrected pixels await his confirmation"
+    },
+    "publish": "preview",
+    "caption": {
+     "en": "Feedback can help repair a misunderstanding, but it does not guarantee understanding. The Social Hall is a real space at Wyandotte; the directions shown in this illustration are fictional.",
+     "es": "La retroalimentación puede ayudar a reparar un malentendido, pero no garantiza la comprensión. El Social Hall es un espacio real de Wyandotte; las indicaciones de esta ilustración son ficticias."
+    },
+    "layout": "inline"
+   }
   },
   {
    "id": "c03",

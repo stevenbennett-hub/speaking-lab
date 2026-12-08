@@ -165,6 +165,7 @@
       <ul class="res-quick" aria-label="${L("Go to", "Ir a")}">
         <li><a class="res-q" href="#/calendar"><span class="res-q-ic" aria-hidden="true">▦</span><span><b>${L("Calendar", "Calendario")}</b><span>${L("Class days, speeches and due work", "Días de clase, discursos y trabajos")}</span></span></a></li>
         <li><a class="res-q" href="#/labs"><span class="res-q-ic" aria-hidden="true">◈</span><span><b>${L("Learning Labs", "Laboratorios")}</b><span>${L("Every lab and studio, by skill", "Todos los laboratorios y estudios, por habilidad")}</span></span></a></li>
+        ${famOn() ? `<li><a class="res-q" href="#/families" data-fam-link><span class="res-q-ic" aria-hidden="true">⌂</span><span><b>${L("For Families", "Para las familias")}</b><span>${L("What students do, Canvas, practice at home", "Qué hacen, Canvas, práctica en casa")}</span></span></a></li>` : ""}
         <li><a class="res-q" href="#/course"><span class="res-q-ic" aria-hidden="true">✦</span><span><b>${L("Course essentials", "Lo esencial del curso")}</b><span>${L("Welcome, grading, expectations and schedule", "Bienvenida, calificación, expectativas y horario")}</span></span></a></li>
       </ul>
       <p class="app-search"><label for="appResQ">${L("Search resources", "Buscar recursos")}</label> <input id="appResQ" type="search" value="${h(rq)}" autocomplete="off"></p>
@@ -258,6 +259,40 @@
     </div>`;
   }
   X.addRoute("preferences", { view: viewPrefs });
+  /* TA6.2 Scout review (Mr. Bennett, Dec 2, 23:07/23:23): For Families. No setup, sign-in or student information. Its own
+     wording is the draft prototype data/prototypes/families.json (withheld from production until approved, which also
+     removes the page's links); modules and speeches come from units.json, as in the course essentials. */
+  let FAM = null, famAsked = false;
+  function famOn() { const P = D.prototypes; return !!(P && Array.isArray(P.files) && P.files.includes("families.json")); }
+  window.SLFamilies = { on: famOn };
+  function famLoad() {
+    if (famAsked || !window.SLProtoFetch) return; famAsked = true;
+    SLProtoFetch("families.json").then(r => (r.ok ? r.json() : null)).catch(() => null).then(j => { FAM = j || {}; if (location.hash.split("?")[0] === "#/families") X.refresh(); });
+  }
+  const pk = o => (o ? (es() ? o.es || o.en : o.en) : "");
+  function viewFamilies() {
+    if (!FAM) { famLoad(); return `<div class="wrap sl2 app-view" id="sl2-main" data-notr><p class="sl2-small">${L("Loading…", "Cargando…")}</p></div>`; }
+    if (!FAM.title) return `<div class="wrap sl2 app-view" id="sl2-main" data-notr><h1 class="sl2-h1">${L("For Families", "Para las familias")}</h1><p>${L("This page is not available yet.", "Esta página todavía no está disponible.")}</p><p><a class="btn" href="#/course/overview">${L("Course essentials", "Lo esencial del curso")}</a></p></div>`;
+    const lvlNow = "hs", units = D.units.units.map(u => { const a = u.assign ? u.assign[lvlNow] || u.assign.hs : null;
+      return `<li><b>${L("Module", "Módulo")} ${u.id}: ${h(X.trText(u.title))}</b>${a ? ` · <span>${h(X.trText(a.name))}</span>` : ""}</li>`; }).join("");
+    const li = arr => (arr || []).map(x => `<li>${h(pk(x))}</li>`).join("");
+    return `<div class="wrap sl2 app-view app-fam" id="sl2-main" data-notr data-families>
+      <p class="app-eyebrow">${L("Parents and guardians", "Madres, padres y tutores")}</p>
+      <h1 class="sl2-h1">${h(pk(FAM.title))}</h1>
+      <p class="sl2-lead">${h(pk(FAM.lead))}</p>
+      ${FAM.goal ? `<p class="fam-goal" data-fam-goal>${h(pk(FAM.goal))}</p>` : ""}
+      <section class="sl2-card cs-sec"><h2 class="sl2-h3">${h(pk(FAM.doH))}</h2><ul class="cs-list">${li(FAM.do)}</ul><ol class="cs-units fam-units">${units}</ol></section>
+      <section class="sl2-card cs-sec"><h2 class="sl2-h3">${h(pk(FAM.canvasH))}</h2><ul class="cs-list">${li(FAM.canvas)}</ul></section>
+      <section class="sl2-card cs-sec fam-home"><h2 class="sl2-h3">${h(pk(FAM.homeH))}</h2><p>${h(pk(FAM.home))}</p></section>
+      <nav class="sl2-card cs-sec" aria-labelledby="fam-more"><h2 class="sl2-h3" id="fam-more">${h(pk(FAM.moreH))}</h2><ul class="cs-list">
+        <li><a href="#/course/overview">${L("Course overview", "Panorama del curso")}</a></li>
+        <li><a href="#/course/grading">${L("Grading and assignments", "Calificaciones y tareas")}</a></li>
+        <li><a href="#/course/expectations">${L("Classroom expectations", "Expectativas de la clase")}</a></li>
+        <li><a href="#/calendar">${L("Class calendar", "Calendario de clases")}</a></li></ul></nav>
+      ${FAM.status !== "approved" ? `<p class="sl2-small" data-fam-draft>${L("Draft page awaiting Mr. Bennett's review.", "Página en borrador, pendiente de revisión del Sr. Bennett.")}</p>` : ""}
+    </div>`;
+  }
+  X.addRoute("families", { view: viewFamilies });
   const msg = t => { const m = $id("appPrefMsg"); if (m) m.textContent = t; };
   const keepFocus = sel => { X.refresh(); const f = document.querySelector(sel); if (f) f.focus(); };
   document.addEventListener("change", e => {

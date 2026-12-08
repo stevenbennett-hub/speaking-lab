@@ -193,6 +193,10 @@ header .wrap.hbar { max-width: 1280px; }
 header .wrap.hbar, #sl2 > .wrap.sl2 { max-width: 1240px; }
 .hutil { margin-left: auto; }
 @media (min-width: 1100px) { nav.links { order: 0; width: auto; margin-right: auto; flex-wrap: nowrap; } .hutil { margin-left: 0; } }
+/* TA6.2f §5 (Dec 3): on a phone all four destinations fit on one row (Resources was cut off at 375 px and only reachable by
+   sideways scrolling). Touch targets stay at least 44 px tall; the row still scrolls as a last resort on very narrow screens. */
+@media (max-width: 480px) { nav.links { justify-content: space-between; gap: 0; } nav.links a { font-size: 14px; padding: 13px 6px 13px; } nav.links a[aria-current]::after { left: 6px; right: 6px; } }
+@media (max-width: 359px) { nav.links a { font-size: 13px; padding-inline: 4px; } }
 .langsw { background: var(--app-surface-2); }
 .langsw button[aria-pressed="true"] { background: var(--app-ink); color: var(--app-surface); }
 .app-card .sl2-h3, .app-card h3.sl2-h3 { font-family: var(--body); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--app-muted); margin: 18px 0 6px; }
@@ -597,6 +601,10 @@ details.lr-mll { display: block; } details.lr-mll[open] > *:not(summary) { margi
 .lr-choice:has(input:checked) { border-color: var(--app-teal); box-shadow: inset 0 0 0 1px var(--app-teal); background: var(--app-teal-bg); }
 .lr-choice input { width: 20px; height: 20px; margin: 0; accent-color: var(--app-teal); flex: none; }
 .lr-choice:has(input:focus-visible) { outline: var(--focus); outline-offset: 2px; }
+/* Dec 7 (letter-independent narration, scheme "choice-ids"): a choice's own Listen control sits on the same row, beside the
+   choice (never inside its label), so it reads as that choice's. Applies only when a choice has a control. */
+.lr-choices li:has(> .nr) { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+.lr-choices li:has(> .nr) > .lr-choice { flex: 1 1 16rem; }
 .lr-checkrow { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 0 0 var(--sp-2); }
 .lr-checkbtn { min-height: 44px; }
 .lr-prior { font-size: var(--fs-sm); color: var(--app-teal); font-weight: 700; }
@@ -933,6 +941,38 @@ a.cm-maplink:hover, button.cm-maplink:hover { background: var(--app-surface-2); 
 .cm-objk { margin: 0 0 4px; font-size: 13px; font-weight: 800; color: var(--app-teal); text-transform: uppercase; letter-spacing: .8px; }
 .cm-objt { margin: 0; font-size: 18px; color: var(--app-ink); }
 /* Agenda */
+/* Dec 3 (Module 1 artwork R02): an optional illustration on the journal screen, after the real prompt. */
+.cm-jart { margin: 16px 0 4px; }
+.cm-jart .lr-figure { margin: 0; }
+/* Dec 3: For Families states Mr. Bennett's goal for students. */
+.fam-goal { margin: 12px 0 18px; padding: 12px 16px; border-left: 4px solid var(--app-teal); background: var(--app-teal-bg); border-radius: 8px; font-size: 17px; line-height: 1.5; }
+/* Dec 3 (TA6.2b review): the hook's revealed picture fits the screen (never cropped: height capped, width follows). */
+/* TA6.2f §3 (Dec 3): an opening hook's picture is shown shorter, so the question fits on a district laptop (1280 × 800 or
+   1366 × 768) without scrolling. Never cropped (proportions kept); Enlarge shows the full picture. */
+.lr-figure--hero.lr-figure--hook img { width: auto; max-width: 100%; max-height: max(150px, min(300px, calc(100vh - 560px))); margin-inline: auto; }
+.lr-figure--hook figcaption { text-align: center; }
+/* On a laptop-wide screen the hook card is two columns: the picture beside the heading, the question and its choices, so
+   a student sees the scene and what to do together. Narrow screens keep one column (picture first). */
+@media (min-width: 1000px) {
+  .lr-card.is-hook { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 24px; align-items: start; }
+  .lr-card.is-hook > * { grid-column: 2; }
+  .lr-card.is-hook > .lr-figure--hook { grid-column: 1; grid-row: 1 / span 30; margin: 0; position: sticky; top: 12px; }
+  .lr-card.is-hook > .lr-figure--hook img { width: 100%; max-height: none; }
+}
+.lr-afterslot:empty { display: none; }
+.lr-afterh { font-weight: 700; margin: 14px 0 6px; }
+.lr-after { margin: 10px 0 6px; }
+.lr-after img { display: block; max-width: 100%; max-height: min(52vh, 520px); width: auto; height: auto; margin: 0 auto; border-radius: 10px; }
+/* TA6.2 (Dec 2, 23:23): the class meeting's named phases and the day's goal on the first screen. */
+.cm-phases { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 6px 0 10px; font-size: 13px; font-weight: 600; }
+.cm-ph { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; border: 1px solid var(--app-line); color: var(--app-muted); background: transparent; }
+.cm-ph-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--app-line); color: var(--app-ink); font-size: 12px; }
+.cm-ph.is-past { color: var(--app-ink); }
+.cm-ph.is-here { color: var(--app-ink); border-color: var(--app-teal); box-shadow: inset 0 0 0 1px var(--app-teal); }
+.cm-ph.is-here .cm-ph-n { background: var(--app-teal); color: var(--app-on-teal); }
+.cm-goal { margin: 14px 0; padding: 12px 16px; border-left: 4px solid var(--app-teal); background: var(--app-teal-bg); border-radius: 8px; }
+.cm-goal-t { margin: 4px 0 0; font-size: 17px; line-height: 1.45; }
+@media (max-width: 560px) { .cm-ph { font-size: 12px; padding-right: 8px; } }
 .cm-agenda { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
 .cm-agenda li { display: flex; gap: 15px; align-items: flex-start; border-bottom: 1px solid var(--app-line); padding-bottom: 12px; }
 .cm-agenda li:last-child { border-bottom: 0; }
@@ -986,6 +1026,14 @@ a.cm-maplink:hover, button.cm-maplink:hover { background: var(--app-surface-2); 
 .lr-choice:has(input:checked), .sk-opt:has(input:checked) { outline: 2px solid var(--app-teal); background: var(--app-teal-bg); }
 .lr-choice:focus-within, .sk-opt:focus-within { outline: 3px solid var(--app-teal); outline-offset: 2px; }
 .lr-letter { display: inline-grid; place-items: center; width: 29px; height: 29px; border: 1px solid var(--app-line); border-radius: 50%; flex: none; font-weight: 700; font-size: 13px; background: var(--app-surface); }
+/* Dec 3 (TA6.2b review): the shared answer choice on narrow screens: less padding, a narrower letter and smaller gaps, so the
+   answer text gets the width (choices were wrapping into tall boxes). Same component everywhere (checks, scenarios,
+   SkillScore); touch target stays >= 44px, the focus outline and the type size are unchanged. */
+@media (max-width: 560px) {
+  .lr-choice, .sk-opt { gap: 8px; padding: 8px 10px; min-height: 44px; }
+  .lr-choice .lr-letter, .sk-opt .lr-letter { width: 24px; min-width: 24px; height: 24px; font-size: 12px; }
+  .lr-scenario.lr-scenario { padding-left: 12px; padding-right: 12px; }   /* doubled class: wins over the base rule below */
+}
 .sk-optrow { display: flex; gap: 8px; align-items: center; margin: 0 0 9px; }
 .sk-optrow > .pl-opt { flex: 1 1 auto; margin: 0; }
 .lr-scenario { border: 1px solid var(--app-line); border-radius: 14px; padding: 16px 18px; margin: 12px 0 16px; background: var(--app-bg); }
@@ -1860,3 +1908,30 @@ button.rc { cursor: pointer; } button.rc:focus-visible { outline: 3px solid var(
 [data-module] .ex-icon { color: var(--mod-ink); }
 @media (prefers-reduced-motion: reduce) { [data-module] .lr-card .lr-h2::after { transition: none; } }
 @media print { [data-module] .lr-card .lr-h2::after { display: none; } }
+
+/* ---------- TA6.2 walkthrough: the module Guided Learning workspace (lesson sidebar beside the lesson) ----------
+   Same look as the class meeting's course map (cm-map links); collapses to a "Module N" drawer on narrow screens. */
+#sl2 > .wrap.sl2.lr-wrap.mw-wrap { max-width: 1240px; }
+.mw-shell { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 26px; align-items: start; }
+.mw-side { position: sticky; top: 12px; background: var(--app-surface); border: 1px solid var(--app-line); border-radius: 17px; padding: 14px 12px; max-height: calc(100vh - 24px); overflow: auto; }
+.mw-side:empty { display: none; }
+.mw-drawer > summary { list-style: none; cursor: default; }
+.mw-drawer > summary::-webkit-details-marker { display: none; }
+.mw-head { display: block; font-weight: 800; color: var(--app-ink); font-size: 15px; line-height: 1.3; padding: 2px 4px 8px; border-left: 4px solid var(--mod, var(--app-teal)); padding-left: 10px; }
+.mw-mod { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mod-ink, var(--app-teal)); }
+.mw-head .mw-count { display: block; font-size: 12px; font-weight: 600; color: var(--app-muted); margin-top: 2px; background: none; padding: 0; border: 0; }
+.mw-list { list-style: none; padding: 0; margin: 8px 0 10px; }
+.mw-list .mw-link { display: block; padding: 9px 10px; border-radius: 10px; text-decoration: none; color: var(--app-text); font-size: 14px; min-height: 44px; }
+.mw-list .mw-link:hover { background: var(--app-surface-2); }
+.mw-list .mw-link.is-current { background: var(--mod-tint, var(--app-teal-bg)); color: var(--app-ink); font-weight: 800; box-shadow: inset 3px 0 0 var(--mod, var(--app-teal)); }
+.mw-list .cm-mapdate { display: block; font-size: 12px; font-weight: 700; color: var(--mod-ink, var(--app-teal)); }
+.mw-more-h { margin: 8px 4px 4px; padding-top: 10px; border-top: 1px solid var(--app-line); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--app-muted); }
+.mw-more { list-style: none; padding: 0 4px; margin: 0; } .mw-more li { padding: 4px 0; } .mw-more a { font-size: 14px; font-weight: 700; }
+@media (max-width: 1000px) {
+  .mw-shell { grid-template-columns: 1fr; gap: 12px; }
+  .mw-side { position: static; max-height: none; padding: 10px 12px; }
+  .mw-drawer > summary { cursor: pointer; }
+  .mw-drawer > summary::after { content: "▾"; float: right; color: var(--app-muted); }
+  .mw-drawer[open] > summary::after { content: "▴"; }
+}
+@media print { .mw-side { display: none; } .mw-shell { display: block; } }

@@ -245,7 +245,7 @@
       ${j ? journalLink(j) : ""}`);
   }
   function journalLink(j) {
-    return `<section class="sl2-card btp-journal"><p class="sl2-kicker">${ICON.pen || ""} ${L("Connected journal", "Diario relacionado")}</p><h2 class="sl2-h2">${h(pick(j.title || j.focus))}</h2><p>${T(j.prompt)}</p><p class="sl2-small">${L("Your Module 1 flex journal. Write it by hand in class (about 10 minutes), then stand and share with someone new. Use what you practiced here.", "Tu diario flexible del Módulo 1. Escríbelo a mano en clase (unos 10 minutos) y luego ponte de pie y comparte con alguien nuevo. Usa lo que practicaste aquí.")}</p></section>`;
+    return `<section class="sl2-card btp-journal"><p class="sl2-kicker">${ICON.pen || ""} ${L("Connected journal", "Diario relacionado")}</p><h2 class="sl2-h2">${h(pick(j.title || j.focus))}</h2><p>${T(j.prompt)}</p><p class="sl2-small">${L("Your Module 1 flex journal. Write it by hand in class (about 10 minutes), then stand and share with someone new. Use what you practiced here.", "Tu diario flexible del Módulo 1. Escríbelo a mano en clase (unos 10 minutos) y luego levántate y comparte con alguien nuevo. Usa lo que practicaste aquí.")}</p></section>`;
   }
   const mediaNote = () => `<p class="btp-missing">${L("The film will be added here by Mr. Bennett. Until then, use the transcript below: every activity in this lab works from the script.", "El Sr. Bennett agregará aquí el cortometraje. Mientras tanto, usa la transcripción de abajo: todas las actividades de este laboratorio funcionan con el guion.")}</p>`;
   function transcript(ep, open) {
