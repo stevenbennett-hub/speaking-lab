@@ -1,0 +1,45 @@
+{
+ "$comment": "Module 1 beta: checklist omitted (draft).",
+ "version": 1,
+ "status": {
+  "en": "draft",
+  "es": "draft"
+ },
+ "kinds": {
+  "learn": {
+   "en": "Learn",
+   "es": "Aprender",
+   "what": {
+    "en": "Readings, videos and lessons",
+    "es": "Lecturas, videos y lecciones"
+   }
+  },
+  "practice": {
+   "en": "Practice",
+   "es": "Práctica",
+   "what": {
+    "en": "Journals, activities and skill practice",
+    "es": "Diarios, actividades y práctica de habilidades"
+   }
+  },
+  "graded": {
+   "en": "Graded",
+   "es": "Calificado",
+   "what": {
+    "en": "Designated by Mr. Bennett; scored in Canvas",
+    "es": "Designado por el Sr. Bennett; se califica en Canvas"
+   }
+  },
+  "achievement": {
+   "en": "Achievement",
+   "es": "Logro",
+   "what": {
+    "en": "Counts toward a Speaking Lab badge (not a grade)",
+    "es": "Cuenta para una insignia de Speaking Lab (no es una calificación)"
+   }
+  }
+ },
+ "days": {},
+ "assessments": [],
+ "exceptions": {}
+}

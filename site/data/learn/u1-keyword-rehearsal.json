@@ -1,0 +1,850 @@
+{
+ "schema": 1,
+ "id": "u1-keyword-rehearsal",
+ "version": "0.2.1",
+ "status": "approved",
+ "review": {
+  "en": "approved",
+  "es": "approved"
+ },
+ "updated": "2026-12-01",
+ "changes": [
+  {
+   "version": "0.1.0",
+   "date": "2026-11-25",
+   "by": "ChatGPT",
+   "note": "Original bilingual Unit 1 completion draft."
+  },
+  {
+   "version": "0.1.1",
+   "date": "2026-11-25",
+   "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+   "note": "Spanish terminology (TERMINOLOGY_PROPOSAL.md, I-37): \"esquema de exposición\" for the speaking outline and \"público\" for the audience (vocabulary term and c07), with gender agreement. No English change."
+  },
+  {
+   "version": "0.1.2",
+   "date": "2026-11-26",
+   "by": "Claude (directed by Mr. Bennett, Nov 26, 2026)",
+   "note": "C9.1 visual integration: a corrected bilingual infographic (English and Spanish files, AI-assisted, fictional people) on c03, replacing a held C9 asset that never reached the site, with a short alt text, the full text version and a caption. Draft: human Spanish review and VoiceOver review outstanding. No lesson text, objective, check or narration changed."
+  },
+  {
+   "version": "0.1.3",
+   "date": "2026-11-26",
+   "by": "Claude, following instructor review of ChatGPT artwork",
+   "note": "C10.5 cinematic artwork on c01; fictional people, bilingual captions and alt text. No lesson text, objective, check or narration changed."
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-12-01",
+   "by": "Claude (authorized by Mr. Bennett, Nov 30, 2026, 23:41 CT)",
+   "note": "TA1-30: expanded to 'Organizing, Outlining and Rehearsing Your Speech' (the 11 proposed cards, plus the existing c04 example kept, so 12). New: c09 topic to central idea, c10 introduction/body/conclusion, c11 four patterns, c12 transitions and signposts, with four original bilingual diagrams (c09, c10, c11, c08) and nine new terms. Changed: c01 (retitled and rewritten), c02 (+ central idea), c07 (college: + specific purpose), c08 (four takeaways). Kept unchanged: c03 (with the TA1-29 note cards), c05 check, c06 partner rehearsal. Kept unchanged: c04 'From sentence to cue' (the proposal folded it into card 7, but the Episode 7 conversation, the Episode 7 recap, three SkillScore questions and the Module Review name it; removing it is Mr. Bennett's decision). Card ids are kept so links and the recordings of unchanged cards stay valid. Back to draft until Mr. Bennett re-approves (pacing Option A: the builders go to speech-preparation time). The lesson objectives stay the approved w02d2 objectives (lessons.json is authoritative); the proposed wording is in docs/c12/speech-builder/TA1_30_IMPLEMENTATION.md for Mr. Bennett's decision."
+  },
+  {
+   "version": "0.2.1",
+   "date": "2026-12-01",
+   "by": "Claude (Mr. Bennett's decisions, Dec 1, 07:34 CT)",
+   "note": "Objectives follow the revised w02d2 objectives in lessons.json (D-TA1-30). All 12 cards retained, c04 preserved (TA1-30 decision 1): 12 cards in total; 11 on the high school pathway, 12 on college (c07 is college only). Terminology aligned with the curriculum (Spanish reviewer packet): signpost = «indicador verbal» as in u3-speech-openings-closings; general purpose = inform, persuade or entertain (EPS 4e; u2-topic-and-purpose)."
+  }
+ ],
+ "authors": [
+  {
+   "role": "curriculum",
+   "name": "ChatGPT"
+  },
+  {
+   "role": "translation",
+   "name": "ChatGPT"
+  }
+ ],
+ "title": {
+  "en": "Organizing, Outlining and Rehearsing Your Speech",
+  "es": "Organizar, esquematizar y ensayar tu discurso"
+ },
+ "summary": {
+  "en": "Plan a speech with a clear structure, then rehearse it from brief cues.",
+  "es": "Planea un discurso con una estructura clara y luego ensáyalo con recordatorios breves."
+ },
+ "essentialQuestion": {
+  "en": "How do a clear plan and brief notes help listeners follow my message?",
+  "es": "¿Cómo ayudan un plan claro y unas notas breves a que el público siga mi mensaje?"
+ },
+ "minutes": {
+  "hs": 22,
+  "col": 25
+ },
+ "path": "all",
+ "alignment": {
+  "unit": 1,
+  "module": "communication",
+  "topic": "keyword-rehearsal",
+  "textbook": [
+   {
+    "chapter": 11
+   }
+  ]
+ },
+ "objectives": {
+  "learn": {
+   "en": "I can organize my speech around a central idea, create an outline with an introduction, body and conclusion, and rehearse using keyword notes.",
+   "es": "Puedo organizar mi discurso en torno a una idea central, crear un esquema con introducción, desarrollo y conclusión, y ensayar con notas de palabras clave."
+  },
+  "lang": {
+   "en": "I can write key words and short phrases, not full sentences, to guide my speaking.",
+   "es": "Puedo escribir palabras clave y frases cortas, no oraciones completas, para guiar lo que digo."
+  },
+  "college": {
+   "en": "I can develop a preparation outline with a specific purpose, central idea, main points and supporting details, then condense it into a speaking outline and rehearse extemporaneously.",
+   "es": "Puedo elaborar un esquema de preparación con un propósito específico, una idea central, puntos principales y detalles de apoyo, y luego reducirlo a un esquema de exposición y ensayar de forma extemporánea."
+  }
+ },
+ "sources": [
+  {
+   "id": "s1",
+   "type": "original",
+   "title": "Original instructional synthesis for The Speaking Lab",
+   "author": "ChatGPT",
+   "license": "original",
+   "use": "written",
+   "notes": "Aligned to L6 pacing and instructor playbook; original fictional examples. No legacy text or images reproduced."
+  },
+  {
+   "id": "s2",
+   "type": "textbook",
+   "title": "Exploring Public Speaking — libretexts-4e, Chapter 11",
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+   "license": "CC BY-NC-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "use": "aligned",
+   "notes": "Chapter-level curriculum alignment; section-level comparison pending."
+  },
+  {
+   "id": "s3",
+   "type": "textbook",
+   "title": "Exploring Public Speaking — manifold-4.2, Chapter 11",
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+   "license": "CC BY-NC-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "use": "aligned",
+   "notes": "Chapter-level curriculum alignment; section-level comparison pending."
+  },
+  {
+   "id": "s4",
+   "type": "textbook",
+   "title": "Exploring Public Speaking — libretexts-4e, Chapters 6 and 8",
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/06:_Organizing_and_Outlining_Your_Speech",
+   "license": "CC BY-NC-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "use": "aligned",
+   "notes": "TA1-30 (Dec 1, 2026): terms and structure aligned with Ch. 6 (organizing and outlining) and Ch. 8 (introductions, conclusions and transitions); college Manifold 4.2 checked separately (docs/c12/speech-builder/ALIGNMENT_REGISTER.md)."
+  },
+  {
+   "id": "s5",
+   "type": "original",
+   "title": "TA1-30 lesson expansion for The Speaking Lab",
+   "author": "Claude (authorized by Mr. Bennett, Nov 30, 2026, 23:41 CT)",
+   "license": "original",
+   "use": "written",
+   "notes": "New cards c09–c12 and the four diagrams; the guitar self-introduction example continues the lesson's own example. Spanish machine-reviewed; fluent review pending."
+  }
+ ],
+ "readings": [
+  {
+   "id": "r1",
+   "edition": "libretexts-4e",
+   "path": "hs",
+   "role": "explore",
+   "chapter": 11,
+   "title": {
+    "en": "Delivery",
+    "es": "Delivery (en inglés)"
+   },
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+   "why": {
+    "en": "Explore the related chapter for more background.",
+    "es": "Consulta el capítulo relacionado para ampliar el tema."
+   }
+  },
+  {
+   "id": "r2",
+   "edition": "manifold-4.2",
+   "path": "col",
+   "role": "explore",
+   "chapter": 11,
+   "title": {
+    "en": "Delivery",
+    "es": "Delivery (en inglés)"
+   },
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+   "why": {
+    "en": "Explore the related chapter for more background.",
+    "es": "Consulta el capítulo relacionado para ampliar el tema."
+   }
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "keyword",
+   "term": {
+    "en": "key word",
+    "es": "palabra clave"
+   },
+   "pronounce": {
+    "en": "KEE wurd"
+   },
+   "def": {
+    "en": "A brief word or phrase that cues an idea.",
+    "es": "Una palabra o frase breve que recuerda una idea."
+   }
+  },
+  {
+   "id": "speaking-outline",
+   "term": {
+    "en": "speaking outline",
+    "es": "esquema de exposición"
+   },
+   "pronounce": {
+    "en": "SPEE-king OUT-line"
+   },
+   "def": {
+    "en": "A brief plan used while delivering a speech.",
+    "es": "Un plan breve que se usa al presentar un discurso."
+   }
+  },
+  {
+   "id": "extemporaneous",
+   "term": {
+    "en": "extemporaneous delivery",
+    "es": "expresión extemporánea"
+   },
+   "pronounce": {
+    "en": "ek-stem-puh-RAY-nee-us"
+   },
+   "def": {
+    "en": "Prepared speaking using brief notes and flexible wording.",
+    "es": "Expresión oral preparada con notas breves y palabras flexibles."
+   }
+  },
+  {
+   "id": "topic",
+   "term": {
+    "en": "topic",
+    "es": "tema"
+   },
+   "pronounce": {
+    "en": "TOP-ik"
+   },
+   "def": {
+    "en": "The subject of your speech.",
+    "es": "El asunto de tu discurso."
+   },
+   "addedBy": "TA1-30"
+  },
+  {
+   "id": "general-purpose",
+   "term": {
+    "en": "general purpose",
+    "es": "propósito general"
+   },
+   "pronounce": {
+    "en": "JEN-er-ul PUR-pus"
+   },
+   "def": {
+    "en": "The broad goal of a speech: to inform, to persuade or to entertain.",
+    "es": "La meta amplia de un discurso: informar, persuadir o entretener."
+   },
+   "cognate": true,
+   "addedBy": "TA1-30"
+  },
+  {
+   "id": "specific-purpose",
+   "term": {
+    "en": "specific purpose",
+    "es": "propósito específico"
+   },
+   "pronounce": {
+    "en": "spuh-SIF-ik PUR-pus"
+   },
+   "def": {
+    "en": "What you want your audience to know, believe or do by the end of your speech.",
+    "es": "Lo que quieres que el público sepa, crea o haga al final de tu discurso."
+   },
+   "cognate": true,
+   "addedBy": "TA1-30"
+  },
+  {
+   "id": "central-idea",
+   "term": {
+    "en": "central idea",
+    "es": "idea central"
+   },
+   "pronounce": {
+    "en": "SEN-trul eye-DEE-uh"
+   },
+   "def": {
+    "en": "One sentence that states the main message of your speech.",
+    "es": "Una oración que expresa el mensaje principal de tu discurso."
+   },
+   "cognate": true,
+   "addedBy": "TA1-30"
+  },
+  {
+   "id": "preview",
+   "term": {
+    "en": "preview",
+    "es": "adelanto"
+   },
+   "pronounce": {
+    "en": "PREE-vyoo"
+   },
+   "def": {
+    "en": "A brief statement in the introduction that names your main points.",
+    "es": "Una mención breve, en la introducción, de tus puntos principales."
+   },
+   "addedBy": "TA1-30"
+  },
+  {
+   "id": "main-point",
+   "term": {
+    "en": "main point",
+    "es": "punto principal"
+   },
+   "pronounce": {
+    "en": "MAYN poynt"
+   },
+   "def": {
+    "en": "One of the two to four key ideas that support your central idea.",
+    "es": "Una de las dos a cuatro ideas clave que apoyan tu idea central."
+   },
+   "addedBy": "TA1-30"
+  },
+  {
+   "id": "transition",
+   "term": {
+    "en": "transition",
+    "es": "transición"
+   },
+   "pronounce": {
+    "en": "tran-ZISH-un"
+   },
+   "def": {
+    "en": "A phrase or sentence that connects one part of a speech to the next.",
+    "es": "Una frase u oración que conecta una parte del discurso con la siguiente."
+   },
+   "cognate": true,
+   "addedBy": "TA1-30"
+  },
+  {
+   "id": "signpost",
+   "term": {
+    "en": "signpost",
+    "es": "indicador verbal"
+   },
+   "pronounce": {
+    "en": "SINE-pohst"
+   },
+   "def": {
+    "en": "A short word or phrase that tells listeners where you are in the speech, such as “first” or “finally.”",
+    "es": "Una palabra o frase breve que indica al público en qué parte del discurso estás, como «primero» o «por último»."
+   },
+   "addedBy": "TA1-30"
+  },
+  {
+   "id": "preparation-outline",
+   "term": {
+    "en": "preparation outline",
+    "es": "esquema de preparación"
+   },
+   "pronounce": {
+    "en": "prep-uh-RAY-shun OUT-line"
+   },
+   "def": {
+    "en": "A complete outline, in full sentences, that you write while planning a speech.",
+    "es": "Un esquema completo, con oraciones completas, que escribes al planear un discurso."
+   },
+   "addedBy": "TA1-30"
+  }
+ ],
+ "cards": [
+  {
+   "type": "intro",
+   "heading": {
+    "en": "A speech needs a plan",
+    "es": "Un discurso necesita un plan"
+   },
+   "sourceIds": [
+    "s1",
+    "s4",
+    "s5"
+   ],
+   "body": {
+    "en": [
+     "Listeners can't reread a speech. A clear plan (where you start, the few points you make and how you finish) lets them follow you the first time. Today you'll build that plan and turn it into notes you can speak from."
+    ],
+    "es": [
+     "El público no puede volver a leer un discurso. Un plan claro (cómo empiezas, los pocos puntos que presentas y cómo terminas) le permite seguirte desde la primera vez. Hoy construirás ese plan y lo convertirás en notas para hablar."
+    ]
+   },
+   "readingIds": [
+    "r1",
+    "r2"
+   ],
+   "id": "c01",
+   "image": {
+    "src": "media/learn/u1-keyword-rehearsal/scene-c105-keyword-rehearsal.webp",
+    "present": true,
+    "kind": "illustration",
+    "ai": true,
+    "alt": {
+     "en": "A student rehearses with one small note card while a friend listens in a classroom.",
+     "es": "Un estudiante ensaya con una tarjeta pequeña mientras una compañera lo escucha en el aula."
+    },
+    "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students.",
+    "license": "original",
+    "layout": "hero",
+    "width": 1600,
+    "height": 900,
+    "caption": {
+     "en": "Practice with brief cues rather than reading a full script.",
+     "es": "Ensaya con notas breves en lugar de leer un guion completo."
+    }
+   }
+  },
+  {
+   "type": "vocabulary",
+   "heading": {
+    "en": "Words for today",
+    "es": "Palabras de hoy"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "terms": [
+    "keyword",
+    "speaking-outline",
+    "extemporaneous",
+    "central-idea"
+   ],
+   "id": "c02"
+  },
+  {
+   "id": "c09",
+   "type": "concept",
+   "heading": {
+    "en": "From topic to central idea",
+    "es": "Del tema a la idea central"
+   },
+   "sourceIds": [
+    "s4",
+    "s5"
+   ],
+   "body": {
+    "en": [
+     "A topic is what you talk about: “my guitar.” Your general purpose is why: to inform, to persuade or to entertain (a self-introduction informs listeners about you). A central idea is the one sentence that says something about the topic: “Learning guitar taught me patience.” Every main point should support that sentence."
+    ],
+    "es": [
+     "El tema es de qué hablas: «mi guitarra». El propósito general es para qué: informar, persuadir o entretener (una presentación personal informa al público sobre ti). La idea central es la oración que dice algo sobre el tema: «Aprender guitarra me enseñó paciencia». Cada punto principal debe apoyar esa oración."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-keyword-rehearsal/topic-to-central-idea.en.svg",
+     "es": "media/learn/u1-keyword-rehearsal/topic-to-central-idea.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "From topic to purpose to central idea, with the guitar example.",
+     "es": "Del tema al propósito y a la idea central, con el ejemplo de la guitarra."
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (Claude), draft for review",
+    "license": "original"
+   },
+   "mll": {
+    "terms": [
+     "topic",
+     "general-purpose",
+     "central-idea"
+    ]
+   }
+  },
+  {
+   "id": "c10",
+   "type": "concept",
+   "heading": {
+    "en": "Introduction, body, conclusion",
+    "es": "Introducción, desarrollo, conclusión"
+   },
+   "sourceIds": [
+    "s4",
+    "s5"
+   ],
+   "body": {
+    "en": [
+     "Introduction: get attention, connect with your audience, state your central idea, preview your points. Body: two to four main points, each with support (examples, a story, facts), joined by transitions. Conclusion: signal the end, restate your points, finish with a clincher people remember."
+    ],
+    "es": [
+     "Introducción: capta la atención, conecta con el público, di tu idea central y adelanta tus puntos. Desarrollo: de dos a cuatro puntos principales, cada uno con apoyo (ejemplos, una historia, datos), unidos con transiciones. Conclusión: señala el final, repasa tus puntos y termina con una frase que se recuerde."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-keyword-rehearsal/anatomy-of-a-speech.en.svg",
+     "es": "media/learn/u1-keyword-rehearsal/anatomy-of-a-speech.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "The three parts of a speech and their jobs, with the guitar example.",
+     "es": "Las tres partes de un discurso y sus funciones, con el ejemplo de la guitarra."
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (Claude), draft for review",
+    "license": "original"
+   },
+   "mll": {
+    "terms": [
+     "preview",
+     "main-point"
+    ]
+   }
+  },
+  {
+   "id": "c11",
+   "type": "concept",
+   "heading": {
+    "en": "Four ways to organize",
+    "es": "Cuatro maneras de organizar"
+   },
+   "sourceIds": [
+    "s4",
+    "s5"
+   ],
+   "body": {
+    "en": [
+     "Chronological: in time order. Topical: separate parts of one topic. Spatial: by place or direction. Problem–solution: a problem, then a workable answer. Choose the pattern that helps your listeners follow this message."
+    ],
+    "es": [
+     "Cronológico: en orden de tiempo. Temático: partes separadas de un tema. Espacial: por lugar o dirección. Problema–solución: un problema y luego una respuesta posible. Elige el patrón que ayude al público a seguir este mensaje."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-keyword-rehearsal/organizational-patterns.en.svg",
+     "es": "media/learn/u1-keyword-rehearsal/organizational-patterns.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Four organizational patterns, each with an icon and a guitar example.",
+     "es": "Cuatro patrones de organización, cada uno con un ícono y un ejemplo de la guitarra."
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (Claude), draft for review",
+    "license": "original"
+   },
+   "mll": {
+    "terms": [
+     "main-point"
+    ]
+   }
+  },
+  {
+   "id": "c12",
+   "type": "concept",
+   "heading": {
+    "en": "Transitions and signposts",
+    "es": "Transiciones e indicadores verbales"
+   },
+   "sourceIds": [
+    "s4",
+    "s5"
+   ],
+   "body": {
+    "en": [
+     "A transition bridges two points: “Now that you know how I started, let's look at how I practiced.” A signpost marks where you are: “First,” “Next,” “Finally.” They're small, but they keep listeners with you."
+    ],
+    "es": [
+     "Una transición conecta dos puntos: «Ahora que saben cómo empecé, veamos cómo practiqué». Un indicador verbal marca dónde estás: «Primero», «Después», «Por último». Son pequeños, pero mantienen al público contigo."
+    ]
+   },
+   "mll": {
+    "terms": [
+     "transition",
+     "signpost"
+    ]
+   }
+  },
+  {
+   "type": "concept",
+   "heading": {
+    "en": "Build a useful note card",
+    "es": "Prepara una tarjeta útil"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "Use a few key words for your opening, main ideas and closing. Add brief cues for transitions or source credit when needed. Keep notes readable and organized. Follow the assignment requirements for the note card or college speaking outline."
+    ],
+    "es": [
+     "Usa unas pocas palabras clave para el inicio, las ideas principales y el cierre. Añade recordatorios breves para las transiciones o el reconocimiento de fuentes cuando sea necesario. Mantén las notas legibles y organizadas. Sigue los requisitos de la tarea para la tarjeta o el esquema universitario."
+    ]
+   },
+   "id": "c03",
+   "image": {
+    "src": {
+     "en": "media/learn/u1-keyword-rehearsal/c91-02-keyword-rehearsal.en.svg",
+     "es": "media/learn/u1-keyword-rehearsal/c91-02-keyword-rehearsal.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "ai": true,
+    "alt": {
+     "en": "Infographic: Rehearse from keywords. Use brief cues to recall ideas, not a script to read word for word.",
+     "es": "Infografía: Ensaya con palabras clave. Usa recordatorios breves para recordar ideas, no un guion para leer palabra por palabra."
+    },
+    "text": {
+     "en": "Use brief cues to recall ideas, not a script to read word for word. Opening: Choose a cue for your opening and central idea. Main points: Keep a few keywords, transitions and any needed source-credit cues. Practice aloud: Try a comfortable posture, sitting or standing. Look toward listeners when comfortable and appropriate. Revise the cues: Keep the message and evidence accurate; honor approved accommodations. Example cues: guitar  •  first lesson  •  patience  •  keep practicing",
+     "es": "Usa recordatorios breves para recordar ideas, no un guion para leer palabra por palabra. Inicio: Elige un recordatorio para el inicio y la idea central. Puntos principales: Conserva palabras clave, transiciones y los datos necesarios de las fuentes. Ensaya en voz alta: Adopta una postura cómoda, sentado o de pie. Mira hacia el público cuando sea cómodo y apropiado. Revisa las notas: Mantén exactos el mensaje y las pruebas; respeta las adaptaciones autorizadas. Ejemplo: guitarra  •  primera lección  •  paciencia  •  seguir practicando"
+    },
+    "credit": "Original bilingual infographic composed by ChatGPT for The Speaking Lab; AI-assisted illustration, fictional people and settings where depicted.",
+    "license": "original",
+    "caption": {
+     "en": "Read the graphic as an example; the lesson text remains authoritative.",
+     "es": "Lee el gráfico como un ejemplo; el texto de la lección sigue siendo la referencia principal."
+    }
+   }
+  },
+  {
+   "type": "example",
+   "heading": {
+    "en": "From sentence to cue",
+    "es": "De oración a recordatorio"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "examples": [
+    {
+     "kind": "example",
+     "label": {
+      "en": "Useful cues",
+      "es": "Recordatorios útiles"
+     },
+     "text": {
+      "en": "Opening: guitar • first lesson • patience • keep practicing.",
+      "es": "Inicio: guitarra • primera lección • paciencia • seguir practicando."
+     },
+     "why": {
+      "en": "The words recall the story without dictating each sentence.",
+      "es": "Las palabras recuerdan la historia sin dictar cada oración."
+     }
+    },
+    {
+     "kind": "nonExample",
+     "label": {
+      "en": "Full script",
+      "es": "Guion completo"
+     },
+     "text": {
+      "en": "My guitar reminds me of the first lesson I took and how I learned to be patient when practicing.",
+      "es": "Mi guitarra me recuerda la primera lección que tomé y cómo aprendí a tener paciencia al practicar."
+     },
+     "why": {
+      "en": "A full sentence may tempt you to read instead of speaking naturally.",
+      "es": "Una oración completa puede llevarte a leer en lugar de hablar con naturalidad."
+     }
+    }
+   ],
+   "id": "c04"
+  },
+  {
+   "type": "check",
+   "heading": {
+    "en": "Choose a speaking cue",
+    "es": "Elige un recordatorio oral"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "check": {
+    "id": "k1",
+    "kind": "single",
+    "prompt": {
+     "en": "Which note best supports prepared speaking in your own words?",
+     "es": "¿Qué nota apoya mejor una presentación preparada con tus propias palabras?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Artifact: guitar; first lesson; patience.",
+       "es": "Artefacto: guitarra; primera lección; paciencia."
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Brief cues remind you of the ideas.",
+       "es": "Los recordatorios breves te recuerdan las ideas."
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "A complete paragraph copied onto the card.",
+       "es": "Un párrafo completo copiado en la tarjeta."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A full paragraph encourages reading.",
+       "es": "Un párrafo completo favorece la lectura."
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "A card with no cues for the main idea.",
+       "es": "Una tarjeta sin recordatorios de la idea principal."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Useful notes should support the message.",
+       "es": "Las notas útiles deben apoyar el mensaje."
+      }
+     }
+    ],
+    "explanation": {
+     "en": "Use keywords that help you recall the meaning, not a script.",
+     "es": "Usa palabras clave que te ayuden a recordar el significado, no un guion."
+    }
+   },
+   "id": "c05"
+  },
+  {
+   "type": "practice",
+   "heading": {
+    "en": "Rehearse and revise",
+    "es": "Ensaya y revisa"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "mode": "partner",
+   "minutes": 2,
+   "prompt": {
+    "en": "Use a few keywords to say your opening to a partner. Ask which idea was clear and which cue you need to adjust. Switch roles. Continue with the scheduled full rehearsal and timing activity when directed.",
+    "es": "Usa unas pocas palabras clave para decir tu inicio a un compañero. Pregunta qué idea quedó clara y qué recordatorio necesitas ajustar. Cambien de papel. Continúa con el ensayo completo y la medición del tiempo previstos cuando se indique."
+   },
+   "frames": {
+    "en": [
+     "My main idea is ___.",
+     "I will change this cue to ___."
+    ],
+    "es": [
+     "Mi idea principal es ___.",
+     "Cambiaré este recordatorio por ___."
+    ]
+   },
+   "tips": {
+    "en": [
+     "Do not read full sentences.",
+     "Use approved supports when needed."
+    ],
+    "es": [
+     "No leas oraciones completas.",
+     "Usa los apoyos autorizados cuando los necesites."
+    ]
+   },
+   "id": "c06"
+  },
+  {
+   "type": "concept",
+   "heading": {
+    "en": "College: outline for delivery",
+    "es": "Universidad: esquema para presentar"
+   },
+   "sourceIds": [
+    "s1",
+    "s4"
+   ],
+   "body": {
+    "en": [
+     "Start your preparation outline with a specific purpose (“At the end of my speech, the audience will…”), then your central idea.",
+     "A speaking outline condenses the preparation outline into cues for delivery. Keep the thesis, main-point order, transitions and any needed citation details visible. Rehearse aloud and adjust cues without changing the evidence or meaning."
+    ],
+    "es": [
+     "Empieza tu esquema de preparación con un propósito específico («Al final de mi discurso, el público…») y luego tu idea central.",
+     "Un esquema de exposición condensa el esquema de preparación en recordatorios para presentar. Mantén visibles la tesis, el orden de los puntos principales, las transiciones y los datos necesarios de las citas. Ensaya en voz alta y ajusta los recordatorios sin cambiar las pruebas ni el significado."
+    ]
+   },
+   "path": "col",
+   "id": "c07",
+   "mll": {
+    "terms": [
+     "specific-purpose",
+     "preparation-outline"
+    ]
+   }
+  },
+  {
+   "type": "takeaways",
+   "heading": {
+    "en": "Remember these ideas",
+    "es": "Recuerda estas ideas"
+   },
+   "sourceIds": [
+    "s1",
+    "s5"
+   ],
+   "points": {
+    "en": [
+     "Topic → central idea → main points → notes → rehearsal.",
+     "Introduction, body and conclusion each have a job.",
+     "Use brief cues instead of a full script.",
+     "Rehearse aloud with a partner and revise your notes."
+    ],
+    "es": [
+     "Tema → idea central → puntos principales → notas → ensayo.",
+     "La introducción, el desarrollo y la conclusión tienen cada uno una función.",
+     "Usa recordatorios breves en lugar de un guion completo.",
+     "Ensaya en voz alta con un compañero y revisa tus notas."
+    ]
+   },
+   "id": "c08",
+   "image": {
+    "src": {
+     "en": "media/learn/u1-keyword-rehearsal/idea-to-rehearsal.en.svg",
+     "es": "media/learn/u1-keyword-rehearsal/idea-to-rehearsal.es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "alt": {
+     "en": "Five steps from topic to rehearsal, with a loop back to revise a cue.",
+     "es": "Cinco pasos del tema al ensayo, con una vuelta para corregir un recordatorio."
+    },
+    "credit": "Original diagram for The Speaking Lab, drawn with code (Claude), draft for review",
+    "license": "original"
+   }
+  }
+ ],
+ "reviewBasis": {
+  "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+  "date": "2026-12-09",
+  "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+  "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+ },
+ "revisedAfterApproval": {
+  "by": "Claude, TA1-30 (Mr. Bennett, Nov 30, 2026, 23:41 CT: 'Authorize local implementation of the proposed 11-card lesson')",
+  "date": "2026-12-01",
+  "previous": {
+   "status": "approved",
+   "review": {
+    "en": "approved",
+    "es": "approved"
+   },
+   "version": "0.1.3",
+   "title": {
+    "en": "Rehearsing from Keywords",
+    "es": "Ensayar con palabras clave"
+   }
+  }
+ }
+}

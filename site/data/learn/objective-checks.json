@@ -1,0 +1,986 @@
+{
+  "$comment": "Objective comprehension checks: one or two quick questions per lesson day, written against that day's objectives in lessons.json (CONTENT_SCHEMA.md). C3 (Nov 25, 2026): the w01d4, w01d5, w02d1 and w02d2 checks were rewritten by Claude from the question directions Mr. Bennett gave (distinct prompts; correct answers B, C, A, B); still draft for his review (issue I-23). C3 review (Nov 25, 2026): the ten Unit 2 checks were rewritten by Claude from Mr. Bennett's question directions (correct answers c, a, b, b, a, c, a, c, b, a), and proposed college checks (id \"col\", aligns \"col\") were added for w01d4, w02d2 and w04d1 from their college objectives; all draft for his review (issues I-28, I-33). C4/C5 review (Nov 25, 2026): the thirteen Unit 3 and Unit 4 checks were rewritten by Claude to the Unit 2 standard (correct answers a, c, c, b, a, b, c, b, a, c, a, b, a), as Mr. Bennett directed; the college checks for w01d4, w02d2 and w04d1 were revised and one added for w10d1; all draft (issues I-33, I-35). Nov 28, 2026 (Module 1 acceptance finding 007A, Mr. Bennett): a w01d1 check (four options, correct answer b) was drafted by Claude from that day's objectives so every lesson of class meeting 1 has its own Check the Goal; draft for his review (issue I-71). TA1-13 (Nov 30, 2026): every Module 1 check rewritten to the standard in docs/c12/curriculum/CHECK_THE_GOAL_STANDARD.md (the question asks what the objective says; answerable from the objective shown above it; no taught content or activity required; plausible near-miss distractors with encouraging feedback); returned to draft for Mr. Bennett's review. Dec 1, 2026 (D-TA1-30): the w02d2 checks were rewritten to the revised objectives by the same standard (each asks what the objective says; no outlining content is needed before instruction); draft for Mr. Bennett's review.",
+  "schema": 1,
+  "days": {
+    "w01d1": {
+      "status": "approved",
+      "review": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "objectivesRev": "b0845800",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "By the end of “Respectful Classroom Communication,” what should you be able to do?",
+            "es": "Al final de «Comunicación respetuosa en el aula», ¿qué deberías poder hacer?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Give a short speech to the whole class about my goals, my interests and all of my plans for this course.",
+                "es": "Dar un discurso corto a toda la clase sobre mis metas, mis intereses y todos mis planes para este curso."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Good thought, but speeches come later. Read the objective again: today is about finding your way, our expectations and respect.",
+                "es": "Buena idea, pero los discursos vienen después. Vuelve a leer el objetivo: hoy se trata de orientarte, las expectativas y el respeto."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Navigate the Speaking Lab, explain classroom expectations and identify how respect supports learning.",
+                "es": "Navegar por el Speaking Lab, explicar las expectativas de la clase e identificar cómo el respeto ayuda."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes! That is exactly what the learning objective says. You're ready to learn.",
+                "es": "¡Sí! Eso es exactamente lo que dice el objetivo de aprendizaje. Estás listo para aprender."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Memorize every classroom rule and expectation so that I can repeat each one word for word.",
+                "es": "Memorizar cada regla de la clase para poder repetirla palabra por palabra."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Close! The objective asks you to explain the expectations in your own words, not to recite them.",
+                "es": "¡Casi! El objetivo pide explicar las expectativas con tus palabras, no recitarlas."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Choose the partner I will work with for every activity in the course.",
+                "es": "Elegir al compañero con quien trabajaré en todas las actividades del curso."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Not quite. Look for the choice that matches all three parts of the objective.",
+                "es": "No exactamente. Busca la opción que coincide con las tres partes del objetivo."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "The learning objective: navigate the Speaking Lab, explain classroom expectations and identify how respectful communication supports a positive learning environment.",
+            "es": "El objetivo de aprendizaje: navegar por el Speaking Lab, explicar las expectativas de la clase e identificar cómo la comunicación respetuosa contribuye a un ambiente positivo."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "sym",
+          "kind": "single",
+          "prompt": {
+            "en": "By the end of “What’s in a Name? — Symbols and Meaning,” what should you be able to do?",
+            "es": "Al final de «¿Qué hay en un nombre? — Símbolos y significado», ¿qué deberías poder hacer?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Use only the dictionary meaning of a word, because other meanings are just opinions.",
+                "es": "Usar solo el significado del diccionario, porque los otros significados son solo opiniones."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Not quite. The objective says experience and context also shape meaning, so dictionary meaning is only part of it.",
+                "es": "No exactamente. El objetivo dice que la experiencia y el contexto también influyen en el significado."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Explain how eye contact, voice and posture help me deliver a message to a partner.",
+                "es": "Explicar cómo el contacto visual, la voz y la postura me ayudan a presentar un mensaje."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "That's a goal for a later delivery lesson. Look for the choice about symbols and meaning.",
+                "es": "Ese es el objetivo de una lección posterior sobre la presentación. Busca la opción sobre símbolos y significado."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Explain how symbols stand for ideas, tell denotation from connotation, and how context shapes meaning.",
+                "es": "Explicar cómo los símbolos representan ideas, distinguir denotación y connotación, y cómo el contexto influye."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes! That is exactly what the learning objective says. You're ready to learn.",
+                "es": "¡Sí! Eso es exactamente lo que dice el objetivo de aprendizaje. Estás listo para aprender."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Decide which single meaning of each word is the correct one for everyone, in every place and every situation.",
+                "es": "Decidir cuál es el único significado correcto de cada palabra para todas las personas, en todo lugar y en toda situación."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Close, but the objective is about how meaning can differ with experience and context, not one meaning for everyone.",
+                "es": "Casi, pero el objetivo trata de cómo el significado cambia con la experiencia y el contexto."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "The lesson's learning objective: explain how symbols represent ideas, distinguish denotation from connotation, and explain how experience and context affect meaning.",
+            "es": "El objetivo de la lección: explicar cómo los símbolos representan ideas, distinguir la denotación de la connotación y explicar cómo la experiencia y el contexto influyen en el significado."
+          },
+          "lesson": "u1-symbols-and-meaning",
+          "aligns": "learn"
+        },
+        {
+          "id": "orient",
+          "kind": "single",
+          "prompt": {
+            "en": "By the end of “We Are Here to Learn,” what should you be able to do?",
+            "es": "Al final de «Estamos aquí para aprender», ¿qué deberías poder hacer?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Recite every school rule and the exact consequence that goes with each one.",
+                "es": "Recitar cada regla de la escuela y la consecuencia exacta que corresponde a cada una."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Not quite. The objective is about explaining our expectations and making good decisions, not memorizing rules and consequences.",
+                "es": "No exactamente. El objetivo trata de explicar nuestras expectativas y tomar buenas decisiones, no de memorizar reglas y consecuencias."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Give the whole class a short speech that introduces me and my goals for the course.",
+                "es": "Dar a toda la clase un discurso corto que me presente y presente mis metas para el curso."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Speeches come later. Read the objective again: this lesson is about how we learn together.",
+                "es": "Los discursos vienen después. Vuelve a leer el objetivo: esta lección trata de cómo aprendemos juntos."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Explain our expectations and make choices that protect everyone’s right to learn.",
+                "es": "Explicar nuestras expectativas y tomar decisiones que protejan el aprendizaje de todos."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes! That is what the learning objective says. You’re ready to learn.",
+                "es": "¡Sí! Eso es lo que dice el objetivo de aprendizaje. Estás listo para aprender."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "The lesson's learning objective: explain our classroom expectations, demonstrate responsible learning habits and make decisions that protect everyone’s right to learn.",
+            "es": "El objetivo de la lección: explicar las expectativas de nuestra clase, demostrar hábitos responsables de aprendizaje y tomar decisiones que protejan el derecho de todos a aprender."
+          },
+          "lesson": "u1-classroom-orientation",
+          "aligns": "learn"
+        }
+      ],
+      "revisedAfterApproval": {
+        "previous": {
+          "status": "approved",
+          "review": {
+            "en": "approved",
+            "es": "approved"
+          },
+          "reviewBasis": {
+            "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+            "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+            "date": "2026-11-30"
+          }
+        },
+        "date": "2026-11-30",
+        "by": "TA1-13 Check the Goal alignment (Mr. Bennett's finding, Nov 30, 18:00): questions rewritten by Claude to the stated objective",
+        "status": "awaiting Mr. Bennett's review; returned to draft so the rewritten questions cannot publish before he approves them"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    "w01d2": {
+      "status": "approved",
+      "review": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "objectivesRev": "e90bc951",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "By the end of “Transactional Communication,” what should you be able to do?",
+            "es": "Al final de «Comunicación transaccional», ¿qué deberías poder hacer?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Explain how a speaker sends a message while the audience only receives it.",
+                "es": "Explicar cómo el orador envía un mensaje mientras el público solo lo recibe."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Read the objective again: it says both people send and receive at the same time.",
+                "es": "Vuelve a leer el objetivo: dice que ambas personas envían y reciben al mismo tiempo."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Memorize a definition for each term without using a model or an example.",
+                "es": "Memorizar una definición de cada término sin usar un modelo ni un ejemplo."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Close! The objective asks you to label the parts of the model and explain how it works, not just memorize.",
+                "es": "¡Casi! El objetivo pide identificar las partes del modelo y explicar cómo funciona, no solo memorizar."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Give a speech to the whole class that uses every part of the communication model, from sender to context.",
+                "es": "Dar un discurso a toda la clase que use cada parte del modelo de comunicación, desde el emisor hasta el contexto."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Not yet: today's goal is to understand the model, not to give a speech.",
+                "es": "Todavía no: el objetivo de aprendizaje de hoy es comprender el modelo, no dar un discurso."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Label the parts of the transactional model and explain how both people send and receive at once.",
+                "es": "Identificar las partes del modelo transaccional y explicar cómo ambas personas envían y reciben a la vez."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes! That is exactly what the learning objective says. You're ready to learn.",
+                "es": "¡Sí! Eso es exactamente lo que dice el objetivo de aprendizaje. Estás listo para aprender."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "The learning objective: label the parts of the transactional model and explain how both people send and receive at the same time.",
+            "es": "El objetivo de aprendizaje: identificar las partes del modelo transaccional y explicar cómo ambas personas envían y reciben al mismo tiempo."
+          },
+          "aligns": "learn"
+        }
+      ],
+      "revisedAfterApproval": {
+        "previous": {
+          "status": "approved",
+          "review": {
+            "en": "approved",
+            "es": "approved"
+          },
+          "reviewBasis": {
+            "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+            "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+            "date": "2026-11-30"
+          }
+        },
+        "date": "2026-11-30",
+        "by": "TA1-13 Check the Goal alignment (Mr. Bennett's finding, Nov 30, 18:00): questions rewritten by Claude to the stated objective",
+        "status": "awaiting Mr. Bennett's review; returned to draft so the rewritten questions cannot publish before he approves them"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    "w01d3": {
+      "status": "approved",
+      "review": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "objectivesRev": "0bfabbe4",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "By the end of “Communication Barriers and Feedback,” what should you be able to do?",
+            "es": "Al final de «Barreras de comunicación y retroalimentación», ¿qué deberías poder hacer?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Explain how feedback and noise change how accurately a message is understood.",
+                "es": "Explicar cómo la retroalimentación y el ruido cambian la precisión con que se entiende un mensaje."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes! That is exactly what the learning objective says. You're ready to learn.",
+                "es": "¡Sí! Eso es exactamente lo que dice el objetivo de aprendizaje. Estás listo para aprender."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Explain how to remove every kind of noise so that each message is understood perfectly.",
+                "es": "Explicar cómo eliminar todo tipo de ruido para que cada mensaje se entienda a la perfección, siempre."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Good thinking, but the objective is about how noise changes understanding, not removing all of it.",
+                "es": "Buena idea, pero el objetivo trata de cómo el ruido cambia la comprensión, no de eliminarlo todo."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Explain why feedback matters only after a speaker has completely finished.",
+                "es": "Explicar por qué la retroalimentación importa solo cuando el orador ya terminó."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Not quite. The objective asks how feedback changes understanding, and feedback can happen at any moment.",
+                "es": "No exactamente. El objetivo pregunta cómo la retroalimentación cambia la comprensión, y puede ocurrir en cualquier momento."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Explain how eye contact and posture keep an audience interested in a speech.",
+                "es": "Explicar cómo el contacto visual y la postura mantienen el interés del público."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "That's a delivery goal for a later lesson. Look for the choice about feedback and noise.",
+                "es": "Ese es un objetivo de presentación de una lección posterior. Busca la opción sobre retroalimentación y ruido."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "The learning objective: explain how feedback and noise change how accurately a message is understood.",
+            "es": "El objetivo de aprendizaje: explicar cómo la retroalimentación y el ruido cambian la precisión con que se entiende un mensaje."
+          },
+          "aligns": "learn"
+        }
+      ],
+      "revisedAfterApproval": {
+        "previous": {
+          "status": "approved",
+          "review": {
+            "en": "approved",
+            "es": "approved"
+          },
+          "reviewBasis": {
+            "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+            "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+            "date": "2026-11-30"
+          }
+        },
+        "date": "2026-11-30",
+        "by": "TA1-13 Check the Goal alignment (Mr. Bennett's finding, Nov 30, 18:00): questions rewritten by Claude to the stated objective",
+        "status": "awaiting Mr. Bennett's review; returned to draft so the rewritten questions cannot publish before he approves them"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    "w01d4": {
+      "status": "approved",
+      "review": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "objectivesRev": "6a25b1d8",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "By the end of “Speech Anxiety and Confidence,” what should you be able to do?",
+            "es": "Al final de «Ansiedad al hablar y confianza», ¿qué deberías poder hacer?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Make every nervous feeling disappear completely before I begin to speak.",
+                "es": "Hacer que todos los nervios desaparezcan por completo antes de empezar a hablar."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "That's a hard promise to keep! The objective is to understand why nerves are normal and choose strategies to manage them.",
+                "es": "¡Esa promesa es difícil de cumplir! El objetivo es entender por qué los nervios son normales y elegir estrategias para manejarlos."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Explain why only some people feel nervous before they speak in front of others.",
+                "es": "Explicar por qué solo algunas personas se ponen nerviosas antes de hablar ante otros."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Close! Read the objective again: it says speaking nerves are normal.",
+                "es": "¡Casi! Vuelve a leer el objetivo: dice que los nervios al hablar son normales."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Explain why speaking nerves are normal and choose two strategies to manage them.",
+                "es": "Explicar por qué los nervios al hablar son normales y elegir dos estrategias para manejarlos."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes! That is exactly what the learning objective says. You're ready to learn.",
+                "es": "¡Sí! Eso es exactamente lo que dice el objetivo de aprendizaje. Estás listo para aprender."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Wait to speak until I no longer feel nervous about all of my classmates watching me.",
+                "es": "Esperar para hablar hasta que ya no me ponga nervioso que todos mis compañeros me estén mirando."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Not quite. The objective is about managing nerves with strategies, not waiting for them to go away.",
+                "es": "No exactamente. El objetivo trata de manejar los nervios con estrategias, no de esperar a que desaparezcan."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "The learning objective: explain why speaking nerves are normal and choose two strategies to manage them.",
+            "es": "El objetivo de aprendizaje: explicar por qué los nervios al hablar son normales y elegir dos estrategias para manejarlos."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "col",
+          "kind": "single",
+          "prompt": {
+            "en": "College: by the end of “Speech Anxiety and Confidence,” what should you be able to do?",
+            "es": "Universidad: al final de «Ansiedad al hablar y confianza», ¿qué deberías poder hacer?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Explain speech anxiety using the textbook and choose an artifact that can carry a clear thesis.",
+                "es": "Explicar la ansiedad al hablar con el libro de texto y elegir un objeto significativo que sostenga una tesis clara."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes! That is exactly what the learning objective says. You're ready to learn.",
+                "es": "¡Sí! Eso es exactamente lo que dice el objetivo de aprendizaje. Estás listo para aprender."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Choose any object I like, because the artifact for my speech does not need to connect to a thesis.",
+                "es": "Elegir cualquier objeto que me guste, porque el objeto significativo de mi discurso no tiene que conectarse con una tesis."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Close! The objective asks for an artifact that can carry a clear thesis.",
+                "es": "¡Casi! El objetivo pide un objeto significativo que pueda sostener una tesis clara."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Describe my own nerves from experience only, without using the textbook at all.",
+                "es": "Describir mis nervios solo por experiencia propia, sin usar el libro de texto."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Your experience matters, and the objective also asks you to use the textbook.",
+                "es": "Tu experiencia importa, y el objetivo también pide usar el libro de texto."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Write the full text of my artifact speech today so I can memorize it tonight.",
+                "es": "Escribir hoy el texto completo de mi discurso del objeto significativo para memorizarlo esta noche."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Not quite. Today is about understanding speech anxiety and choosing the artifact.",
+                "es": "No exactamente. Hoy se trata de comprender la ansiedad al hablar y elegir el objeto significativo."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "The college learning objective: explain speech anxiety using the textbook and choose an artifact that can carry a clear thesis.",
+            "es": "El objetivo universitario: explicar la ansiedad al hablar usando el libro de texto y elegir un objeto significativo que sostenga una tesis clara."
+          },
+          "aligns": "col",
+          "path": "col"
+        }
+      ],
+      "revisedAfterApproval": {
+        "previous": {
+          "status": "approved",
+          "review": {
+            "en": "approved",
+            "es": "approved"
+          },
+          "reviewBasis": {
+            "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+            "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+            "date": "2026-11-30"
+          }
+        },
+        "date": "2026-11-30",
+        "by": "TA1-13 Check the Goal alignment (Mr. Bennett's finding, Nov 30, 18:00): questions rewritten by Claude to the stated objective",
+        "status": "awaiting Mr. Bennett's review; returned to draft so the rewritten questions cannot publish before he approves them"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    "w01d5": {
+      "status": "approved",
+      "review": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "objectivesRev": "407f8b7b",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "By the end of “Vocal and Nonverbal Delivery,” what should you be able to do?",
+            "es": "Al final de «Expresión vocal y no verbal», ¿qué deberías poder hacer?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Memorize the names of delivery skills without practicing out loud.",
+                "es": "Memorizar los nombres de las habilidades de presentación sin practicar en voz alta."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Close! The objective asks you to use these skills with a partner, out loud.",
+                "es": "¡Casi! El objetivo pide usar estas habilidades con un compañero, en voz alta."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Use eye contact, voice and posture to deliver a short message to a partner.",
+                "es": "Usar el contacto visual, la voz y la postura para presentar un mensaje corto a un compañero."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes! That is exactly what the learning objective says. You're ready to learn.",
+                "es": "¡Sí! Eso es exactamente lo que dice el objetivo de aprendizaje. Estás listo para aprender."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Read a short message from my paper so I do not miss a single word.",
+                "es": "Leer un mensaje corto de mi papel para no perder ninguna palabra."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Not quite. The objective is about delivering with eye contact, voice and posture.",
+                "es": "No exactamente. El objetivo trata de presentar con contacto visual, voz y postura."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Deliver a full speech to the whole class with eye contact, voice and posture.",
+                "es": "Presentar un discurso completo ante toda la clase usando el contacto visual, la voz y la postura."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "So close! Read the objective again: today it's a short message to one partner.",
+                "es": "¡Muy cerca! Vuelve a leer el objetivo: hoy es un mensaje corto para un compañero."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "The learning objective: use eye contact, voice and posture to deliver a short message to a partner. Your approved accommodations always apply.",
+            "es": "El objetivo de aprendizaje: usar el contacto visual, la voz y la postura para presentar un mensaje corto a un compañero. Las adaptaciones aprobadas siempre se aplican."
+          },
+          "aligns": "learn"
+        },
+        {
+          "id": "sw",
+          "kind": "single",
+          "prompt": {
+            "en": "By the end of “The Bulldog Speaking Way: PVLEGS,” what should you be able to do?",
+            "es": "Al final de «La manera Bulldog de hablar: PVLEGS», ¿qué deberías poder hacer?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Use all six parts of PVLEGS perfectly the next time I give a speech.",
+                "es": "Usar perfectamente las seis partes de PVLEGS la próxima vez que dé un discurso."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "That's a lot at once! The objective asks you to choose one part to strengthen.",
+                "es": "¡Eso es mucho a la vez! El objetivo pide elegir una parte para fortalecer."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Give classmates a score for each PVLEGS letter after every speech.",
+                "es": "Darles un puntaje a mis compañeros por cada letra de PVLEGS después de cada discurso."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Not quite. The objective is about naming the parts and choosing one for yourself, not scoring others.",
+                "es": "No exactamente. El objetivo trata de nombrar las partes y elegir una para ti, no de puntuar a otros."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Name the six parts of the communication model and choose one of them to study in more depth.",
+                "es": "Nombrar las seis partes del modelo de comunicación y elegir una de ellas para estudiarla con más detalle."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Close! Read the objective again: it names the Bulldog Speaking Way (PVLEGS).",
+                "es": "¡Casi! Vuelve a leer el objetivo: nombra la manera Bulldog de hablar (PVLEGS)."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Name the six parts of the Bulldog Speaking Way (PVLEGS) and choose one to strengthen.",
+                "es": "Nombrar las seis partes de la manera Bulldog de hablar (PVLEGS) y elegir una para fortalecer."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes! That is exactly what the learning objective says. You're ready to learn.",
+                "es": "¡Sí! Eso es exactamente lo que dice el objetivo de aprendizaje. Estás listo para aprender."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "The lesson's learning objective: name the six parts of the Bulldog Speaking Way (PVLEGS) and choose one to strengthen in my next speech.",
+            "es": "El objetivo de la lección: nombrar las seis partes de la manera Bulldog de hablar (PVLEGS) y elegir una para fortalecer en mi próximo discurso."
+          },
+          "lesson": "u1-speaking-way",
+          "aligns": "learn"
+        }
+      ],
+      "revisedAfterApproval": {
+        "previous": {
+          "status": "approved",
+          "review": {
+            "en": "approved",
+            "es": "approved"
+          },
+          "reviewBasis": {
+            "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+            "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+            "date": "2026-11-30"
+          }
+        },
+        "date": "2026-11-30",
+        "by": "TA1-13 Check the Goal alignment (Mr. Bennett's finding, Nov 30, 18:00): questions rewritten by Claude to the stated objective",
+        "status": "awaiting Mr. Bennett's review; returned to draft so the rewritten questions cannot publish before he approves them"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    "w02d1": {
+      "status": "approved",
+      "review": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "objectivesRev": "f4e18967",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "prompt": {
+            "en": "By the end of “Ethics, Attribution and Responsible AI,” what should you be able to do?",
+            "es": "Al final de «Ética, atribución y uso responsable de la IA», ¿qué deberías poder hacer?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Explain plagiarism, how to give credit out loud, and what our class AI policy allows.",
+                "es": "Explicar el plagio, cómo dar crédito en voz alta y lo que permite la política de IA de la clase."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes! That is exactly what the learning objective says. You're ready to learn.",
+                "es": "¡Sí! Eso es exactamente lo que dice el objetivo de aprendizaje. Estás listo para aprender."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Explain plagiarism and write a complete reference list in APA style for my next speech.",
+                "es": "Explicar el plagio y escribir una lista completa de referencias en estilo APA para mi próximo discurso."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Close! The objective is about giving credit out loud and our AI policy too.",
+                "es": "¡Casi! El objetivo también trata de dar crédito en voz alta y de la política de IA."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Use an AI tool to write my speech and explain how I changed its words.",
+                "es": "Usar una herramienta de IA para escribir mi discurso y explicar cómo cambié sus palabras."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Not quite. The objective asks what our class AI policy allows, so you can use it responsibly.",
+                "es": "No exactamente. El objetivo pide saber lo que permite la política de IA para usarla con responsabilidad."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Explain how to give credit out loud without learning what plagiarism is.",
+                "es": "Explicar cómo dar crédito en voz alta sin aprender qué es el plagio."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Good start, and the objective includes explaining plagiarism as well.",
+                "es": "Buen comienzo, y el objetivo también incluye explicar el plagio."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "The learning objective: explain plagiarism, how to give credit out loud, and what our class AI policy allows.",
+            "es": "El objetivo de aprendizaje: explicar qué es el plagio, cómo dar crédito en voz alta y lo que permite la política de IA de la clase."
+          },
+          "aligns": "learn"
+        }
+      ],
+      "revisedAfterApproval": {
+        "previous": {
+          "status": "approved",
+          "review": {
+            "en": "approved",
+            "es": "approved"
+          },
+          "reviewBasis": {
+            "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+            "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+            "date": "2026-11-30"
+          }
+        },
+        "date": "2026-11-30",
+        "by": "TA1-13 Check the Goal alignment (Mr. Bennett's finding, Nov 30, 18:00): questions rewritten by Claude to the stated objective",
+        "status": "awaiting Mr. Bennett's review; returned to draft so the rewritten questions cannot publish before he approves them"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    "w02d2": {
+      "status": "approved",
+      "review": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "objectivesRev": "bf2e0210",
+      "checks": [
+        {
+          "id": "goal",
+          "kind": "single",
+          "aligns": "learn",
+          "prompt": {
+            "en": "By the end of “Organizing, Outlining and Rehearsing Your Speech,” what should you be able to do?",
+            "es": "Al final de «Organizar, esquematizar y ensayar tu discurso», ¿qué deberías poder hacer?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Memorize my speech word for word and rehearse it alone, without notes or a partner.",
+                "es": "Memorizar mi discurso palabra por palabra y ensayarlo a solas, sin notas ni compañero."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Not quite. The objective asks you to rehearse using keyword notes, not from memory.",
+                "es": "No exactamente. El objetivo pide ensayar con notas de palabras clave, no de memoria."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Organize my speech around a central idea, outline its introduction, body and conclusion, and rehearse with keyword notes.",
+                "es": "Organizar mi discurso en torno a una idea central, hacer un esquema con introducción, desarrollo y conclusión, y ensayar con palabras clave."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes! That is what today's learning objective says. You're ready to learn.",
+                "es": "¡Sí! Eso es lo que dice el objetivo de aprendizaje de hoy. Estás listo para aprender."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Organize my speech around a central idea, then write every sentence of it on note cards and read the cards aloud to a partner.",
+                "es": "Organizar mi discurso en torno a una idea central, luego escribir cada oración en tarjetas de notas y leerlas todas en voz alta a un compañero de clase."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Close! The objective says keyword notes, not every sentence on your cards.",
+                "es": "¡Casi! El objetivo dice notas de palabras clave, no cada oración en tus tarjetas."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Choose a speech topic, design slides for each point and rehearse by reading the slides aloud.",
+                "es": "Elegir un tema, diseñar diapositivas para cada punto y ensayar leyendo las diapositivas en voz alta."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Good idea for another day! Today's objective is organizing, outlining and rehearsing with keyword notes.",
+                "es": "¡Buena idea para otro día! El objetivo de hoy es organizar, hacer un esquema y ensayar con notas de palabras clave."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "The learning objective: organize my speech around a central idea, create an outline with an introduction, body and conclusion, and rehearse using keyword notes.",
+            "es": "El objetivo de aprendizaje: organizar mi discurso en torno a una idea central, crear un esquema con introducción, desarrollo y conclusión, y ensayar con notas de palabras clave."
+          }
+        },
+        {
+          "id": "col",
+          "kind": "single",
+          "aligns": "col",
+          "path": "col",
+          "prompt": {
+            "en": "College: by the end of “Organizing, Outlining and Rehearsing Your Speech,” what should you be able to do?",
+            "es": "Universidad: al final de «Organizar, esquematizar y ensayar tu discurso», ¿qué deberías poder hacer?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Develop a full preparation outline with a specific purpose and central idea, then read it aloud word for word.",
+                "es": "Elaborar un esquema de preparación completo con propósito específico e idea central, y luego leerlo en voz alta palabra por palabra."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Close! The objective asks you to condense the outline into a speaking outline and rehearse extemporaneously.",
+                "es": "¡Casi! El objetivo pide reducir el esquema a un esquema de exposición y ensayar de forma extemporánea."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Memorize a full manuscript of my speech and recite it without any speaking outline or notes.",
+                "es": "Memorizar un manuscrito completo de mi discurso y recitarlo sin esquema de exposición ni notas."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Not quite. Extemporaneous speaking uses a speaking outline instead of a memorized manuscript.",
+                "es": "No exactamente. Hablar de forma extemporánea usa un esquema de exposición en lugar de un manuscrito memorizado."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Develop a full preparation outline, condense it into a speaking outline and rehearse extemporaneously.",
+                "es": "Elaborar un esquema de preparación completo, reducirlo a un esquema de exposición y ensayar de forma extemporánea."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Yes! That is what today's learning objective says. You're ready to learn.",
+                "es": "¡Sí! Eso es lo que dice el objetivo de aprendizaje de hoy. Estás listo para aprender."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Condense my notes into a speaking outline and rehearse, skipping the preparation outline entirely.",
+                "es": "Reducir mis notas a un esquema de exposición y ensayar, sin hacer el esquema de preparación."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Close! Read the objective again: the preparation outline comes first, then you condense it.",
+                "es": "¡Casi! Vuelve a leer el objetivo: primero el esquema de preparación y luego lo reduces."
+              }
+            }
+          ],
+          "explanation": {
+            "en": "The college learning objective: develop a preparation outline with a specific purpose, central idea, main points and supporting details, then condense it into a speaking outline and rehearse extemporaneously.",
+            "es": "El objetivo universitario: elaborar un esquema de preparación con un propósito específico, una idea central, puntos principales y detalles de apoyo, y luego reducirlo a un esquema de exposición y ensayar de forma extemporánea."
+          }
+        }
+      ],
+      "revisedAfterApproval": {
+        "previous": {
+          "status": "approved",
+          "review": {
+            "en": "approved",
+            "es": "approved"
+          },
+          "reviewBasis": {
+            "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+            "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+            "date": "2026-11-30"
+          }
+        },
+        "date": "2026-11-30",
+        "by": "TA1-13 Check the Goal alignment (Mr. Bennett's finding, Nov 30, 18:00): questions rewritten by Claude to the stated objective",
+        "status": "awaiting Mr. Bennett's review; returned to draft so the rewritten questions cannot publish before he approves them"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    }
+  }
+}

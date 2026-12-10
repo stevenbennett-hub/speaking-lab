@@ -1,0 +1,505 @@
+{
+ "$comment": "Finding 015 (Nov 29, 2026): Duke, the Speaking Lab's original Bulldog learning companion (working name; prototype, draft). Claude-drafted bilingual message bank for Mr. Bennett's review; Spanish needs a fluent reviewer. Rules: Duke never reveals an answer, never interrupts narration or a timer, never covers learning material, never needs animation, and plays no sound of its own. Messages are short, warm and direct: confident, not childish, not sarcastic, never about grades. The production filter removes this file until status is approved (then js/companion.js shows nothing). art: one entry per pose for the original artwork supplied later (file under media/companion/, alt is empty because Duke is decorative; reviewed must be true before a file is used). Until then the prototype SVG in js/skillscore.js is drawn.",
+ "schema": 1,
+ "status": "approved",
+ "review": {
+  "en": "approved",
+  "es": "approved"
+ },
+ "name": "Duke",
+ "role": {
+  "en": "your learning companion",
+  "es": "tu compañero de aprendizaje"
+ },
+ "poses": [
+  "welcome",
+  "tip",
+  "encourage",
+  "journal",
+  "breathe",
+  "prepare",
+  "module",
+  "badge",
+  "advanced",
+  "mastery"
+ ],
+ "art": {
+  "welcome": {
+   "src": "media/companion/duke-portrait-640.webp",
+   "reviewed": true,
+   "candidate": {
+    "small": "media/companion/duke-portrait-256.webp",
+    "large": "media/companion/duke-portrait-640.webp",
+    "width": 640,
+    "height": 640,
+    "kind": "reference",
+    "status": "draft"
+   },
+   "reviewBasis": {
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30",
+    "use": "public display"
+   }
+  },
+  "tip": {
+   "src": "media/companion/duke-portrait-640.webp",
+   "reviewed": true,
+   "candidate": {
+    "small": "media/companion/duke-portrait-256.webp",
+    "large": "media/companion/duke-portrait-640.webp",
+    "width": 640,
+    "height": 640,
+    "kind": "interim",
+    "status": "draft"
+   },
+   "reviewBasis": {
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30",
+    "use": "public display"
+   }
+  },
+  "encourage": {
+   "src": "media/companion/duke-portrait-640.webp",
+   "reviewed": true,
+   "candidate": {
+    "small": "media/companion/duke-portrait-256.webp",
+    "large": "media/companion/duke-portrait-640.webp",
+    "width": 640,
+    "height": 640,
+    "kind": "interim",
+    "status": "draft"
+   },
+   "reviewBasis": {
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30",
+    "use": "public display"
+   }
+  },
+  "journal": {
+   "src": "media/companion/duke-portrait-640.webp",
+   "reviewed": true,
+   "candidate": {
+    "small": "media/companion/duke-portrait-256.webp",
+    "large": "media/companion/duke-portrait-640.webp",
+    "width": 640,
+    "height": 640,
+    "kind": "interim",
+    "status": "draft"
+   },
+   "reviewBasis": {
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30",
+    "use": "public display"
+   }
+  },
+  "breathe": {
+   "src": "media/companion/duke-portrait-640.webp",
+   "reviewed": true,
+   "candidate": {
+    "small": "media/companion/duke-portrait-256.webp",
+    "large": "media/companion/duke-portrait-640.webp",
+    "width": 640,
+    "height": 640,
+    "kind": "interim",
+    "status": "draft"
+   },
+   "reviewBasis": {
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30",
+    "use": "public display"
+   }
+  },
+  "prepare": {
+   "src": "media/companion/duke-portrait-640.webp",
+   "reviewed": true,
+   "candidate": {
+    "small": "media/companion/duke-portrait-256.webp",
+    "large": "media/companion/duke-portrait-640.webp",
+    "width": 640,
+    "height": 640,
+    "kind": "interim",
+    "status": "draft"
+   },
+   "reviewBasis": {
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30",
+    "use": "public display"
+   }
+  },
+  "module": {
+   "src": "media/companion/duke-portrait-640.webp",
+   "reviewed": true,
+   "candidate": {
+    "small": "media/companion/duke-portrait-256.webp",
+    "large": "media/companion/duke-portrait-640.webp",
+    "width": 640,
+    "height": 640,
+    "kind": "interim",
+    "status": "draft"
+   },
+   "reviewBasis": {
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30",
+    "use": "public display"
+   }
+  },
+  "badge": {
+   "src": "media/companion/duke-portrait-640.webp",
+   "reviewed": true,
+   "candidate": {
+    "small": "media/companion/duke-portrait-256.webp",
+    "large": "media/companion/duke-portrait-640.webp",
+    "width": 640,
+    "height": 640,
+    "kind": "interim",
+    "status": "draft"
+   },
+   "reviewBasis": {
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30",
+    "use": "public display"
+   }
+  },
+  "advanced": {
+   "src": "media/companion/duke-portrait-640.webp",
+   "reviewed": true,
+   "candidate": {
+    "small": "media/companion/duke-portrait-256.webp",
+    "large": "media/companion/duke-portrait-640.webp",
+    "width": 640,
+    "height": 640,
+    "kind": "interim",
+    "status": "draft"
+   },
+   "reviewBasis": {
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30",
+    "use": "public display"
+   }
+  },
+  "mastery": {
+   "src": "media/companion/duke-portrait-640.webp",
+   "reviewed": true,
+   "candidate": {
+    "small": "media/companion/duke-portrait-256.webp",
+    "large": "media/companion/duke-portrait-640.webp",
+    "width": 640,
+    "height": 640,
+    "kind": "interim",
+    "status": "draft"
+   },
+   "reviewBasis": {
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30",
+    "use": "public display"
+   }
+  }
+ },
+ "categories": {
+  "welcome": {
+   "pose": "welcome",
+   "where": "the first screen of each class meeting",
+   "messages": [
+    {
+     "en": "Welcome back. Today's plan is ready when you are: one step at a time.",
+     "es": "Bienvenido de nuevo. El plan de hoy está listo cuando tú lo estés: un paso a la vez."
+    },
+    {
+     "en": "Good to see you. Start with your journal; the rest of class builds from there.",
+     "es": "Qué gusto verte. Empieza con tu diario; el resto de la clase parte de ahí."
+    },
+    {
+     "en": "New class, fresh start. Bring your ideas; we'll work through them together.",
+     "es": "Nueva clase, nuevo comienzo. Trae tus ideas; las trabajaremos juntos."
+    },
+    {
+     "en": "Ready? Every speaker you admire started exactly where you are.",
+     "es": "¿Listo? Todo orador que admiras empezó justo donde estás tú."
+    }
+   ]
+  },
+  "goalSuccess": {
+   "pose": "encourage",
+   "where": "after Check the Goal is answered correctly",
+   "messages": [
+    {
+     "en": "You know where this lesson is headed. That makes everything after it easier to follow.",
+     "es": "Ya sabes hacia dónde va esta lección. Eso hace que todo lo demás sea más fácil de seguir."
+    },
+    {
+     "en": "Clear goal, clear path. Let's go.",
+     "es": "Meta clara, camino claro. Vamos."
+    },
+    {
+     "en": "Knowing the goal is the first skill of a good listener. Nicely done.",
+     "es": "Conocer la meta es la primera habilidad de quien sabe escuchar. Bien hecho."
+    }
+   ]
+  },
+  "encourageWrong": {
+   "pose": "encourage",
+   "where": "after an incorrect SkillScore answer, below the feedback",
+   "messages": [
+    {
+     "en": "Missed answers are information, not a verdict. Read the feedback, then try the next one.",
+     "es": "Las respuestas incorrectas son información, no un veredicto. Lee la retroalimentación y sigue con la siguiente."
+    },
+    {
+     "en": "That one didn't land. You've already learned something from it.",
+     "es": "Esa no salió. Ya aprendiste algo de ella."
+    },
+    {
+     "en": "Every strong speaker gets things wrong in practice. That's what practice is for.",
+     "es": "Todo buen orador se equivoca al practicar. Para eso es la práctica."
+    },
+    {
+     "en": "Take a breath. Your progress is saved, and the next question is a new chance.",
+     "es": "Respira. Tu progreso se guarda, y la siguiente pregunta es una nueva oportunidad."
+    }
+   ]
+  },
+  "journal": {
+   "pose": "journal",
+   "where": "Stand & Share and the class wrap-up (reflection)",
+   "messages": [
+    {
+     "en": "Say it in your own words. Your ideas don't need to be perfect to be worth sharing.",
+     "es": "Dilo con tus propias palabras. Tus ideas no tienen que ser perfectas para valer la pena."
+    },
+    {
+     "en": "When you share, listen too: someone else's idea might sharpen yours.",
+     "es": "Cuando compartas, escucha también: la idea de otra persona puede mejorar la tuya."
+    },
+    {
+     "en": "Look back before you move on. What's one thing you can do now that you couldn't this morning?",
+     "es": "Mira hacia atrás antes de seguir. ¿Qué puedes hacer ahora que no podías esta mañana?"
+    },
+    {
+     "en": "Reflection turns practice into progress. A sentence or two is plenty.",
+     "es": "La reflexión convierte la práctica en progreso. Una o dos oraciones bastan."
+    }
+   ]
+  },
+  "confidence": {
+   "pose": "breathe",
+   "where": "Speech Anxiety lesson and other confidence moments",
+   "messages": [
+    {
+     "en": "Nerves mean this matters to you. Slow breath in, longer breath out, then your first line.",
+     "es": "Los nervios significan que esto te importa. Inhala despacio, exhala más largo y luego di tu primera línea."
+    },
+    {
+     "en": "You don't have to feel calm to speak well. You only need a plan for the first sentence.",
+     "es": "No tienes que sentir calma para hablar bien. Solo necesitas un plan para la primera oración."
+    },
+    {
+     "en": "Confidence is built, not born. Small, practiced steps are how it grows.",
+     "es": "La confianza se construye, no se nace con ella. Crece con pasos pequeños y practicados."
+    }
+   ]
+  },
+  "impromptuPrep": {
+   "pose": "prepare",
+   "where": "Impromptu Speaking Challenge: instructions and preparation time (never while speaking)",
+   "messages": [
+    {
+     "en": "One idea, one reason, one example. That's a whole speech.",
+     "es": "Una idea, una razón, un ejemplo. Eso ya es un discurso completo."
+    },
+    {
+     "en": "Don't chase the perfect point. Pick a clear one and support it.",
+     "es": "No busques la idea perfecta. Elige una clara y apóyala."
+    },
+    {
+     "en": "Use your prep time to plan your first and last sentence. The middle will follow.",
+     "es": "Usa tu tiempo de preparación para planear tu primera y tu última oración. Lo demás vendrá."
+    },
+    {
+     "en": "A pause is not a mistake. It's time to think, and listeners give it to you.",
+     "es": "Una pausa no es un error. Es tiempo para pensar, y el público te lo da."
+    },
+    {
+     "en": "Quick PVLEGS check before you speak: settle (P), aim your voice (V), and pause once (S).",
+     "es": "Revisión rápida de PVLEGS antes de hablar: prepárate (P), dirige tu voz (V) y haz una pausa (S)."
+    }
+   ]
+  },
+  "impromptuDone": {
+   "pose": "encourage",
+   "where": "Impromptu Speaking Challenge: after the speaking timer ends",
+   "messages": [
+    {
+     "en": "You spoke on a topic you didn't choose. That's a real skill. What would you keep for next time?",
+     "es": "Hablaste sobre un tema que no elegiste. Eso es una habilidad real. ¿Qué conservarías para la próxima vez?"
+    },
+    {
+     "en": "Done. Now listen to your partner's feedback: one strength, one next step.",
+     "es": "Listo. Ahora escucha la retroalimentación de tu compañero: una fortaleza y un siguiente paso."
+    },
+    {
+     "en": "Every round makes the next one easier. Ready for another topic when you are.",
+     "es": "Cada ronda hace más fácil la siguiente. Otro tema cuando estés listo."
+    }
+   ]
+  },
+  "skill80": {
+   "pose": "badge",
+   "where": "SkillScore 80 (lesson badge)",
+   "messages": [
+    {
+     "en": "Lesson complete, and Duke is proud of you: you showed you understand the ideas.",
+     "es": "Lección completa, y Duke está orgulloso de ti: demostraste que comprendes las ideas."
+    },
+    {
+     "en": "You've reached your goal! You're ready for the next challenge.",
+     "es": "¡Alcanzaste tu meta! Ya puedes pasar al siguiente reto."
+    }
+   ]
+  },
+  "skill90": {
+   "pose": "advanced",
+   "where": "SkillScore 90",
+   "messages": [
+    {
+     "en": "Duke is celebrating your advanced understanding.",
+     "es": "Duke celebra tu comprensión avanzada."
+    },
+    {
+     "en": "Look at you go! You've demonstrated advanced understanding.",
+     "es": "¡Mira cuánto has avanzado! Demostraste una comprensión avanzada."
+    }
+   ]
+  },
+  "skill100": {
+   "pose": "mastery",
+   "where": "SkillScore 100",
+   "messages": [
+    {
+     "en": "Champion! Conceptual mastery, and Duke is cheering for you.",
+     "es": "¡Campeón! Dominio conceptual, y Duke te está aplaudiendo."
+    },
+    {
+     "en": "A perfect SkillScore! Celebrate your progress, and take that learning into your next speech.",
+     "es": "¡Un SkillScore perfecto! Celebra tu progreso y lleva lo aprendido a tu próximo discurso."
+    }
+   ]
+  },
+  "moduleComplete": {
+   "pose": "module",
+   "where": "after the last lesson of a module",
+   "messages": [
+    {
+     "en": "You've worked through every lesson in this module. Module Review connects them; take it at your own pace.",
+     "es": "Trabajaste todas las lecciones de este módulo. El repaso del módulo las conecta; hazlo a tu ritmo."
+    },
+    {
+     "en": "A whole module behind you. Look how far your speaking toolkit has come.",
+     "es": "Un módulo completo detrás de ti. Mira cuánto ha crecido tu caja de herramientas para hablar."
+    }
+   ]
+  },
+  "reflectStart": {
+   "pose": "journal",
+   "where": "the first stage of the post-speech reflection (Finding 025)",
+   "messages": [
+    {
+     "en": "You gave the speech. Now let's look at what it taught you.",
+     "es": "Ya diste el discurso. Ahora veamos lo que te enseñó."
+    },
+    {
+     "en": "Honest is better than perfect here. Write what's true for you.",
+     "es": "Aquí es mejor ser honesto que perfecto. Escribe lo que es cierto para ti."
+    }
+   ]
+  },
+  "postSpeechReflection": {
+   "pose": "module",
+   "where": "the last stage of the post-speech reflection (Finding 025; proposed addition in the Duke design handoff); never a score, badge or achievement trigger",
+   "messages": [
+    {
+     "en": "You’ve finished a speech. What did you learn about your communication?",
+     "es": "Terminaste un discurso. ¿Qué aprendiste sobre tu forma de comunicarte?"
+    },
+    {
+     "en": "Reflection done. Speakers grow by looking back and trying again, and you just did the looking back.",
+     "es": "Reflexión terminada. Los oradores crecen al mirar atrás e intentarlo de nuevo, y tú acabas de mirar atrás."
+    },
+    {
+     "en": "That goal is yours now. Practice it once before your next speech and notice the difference.",
+     "es": "Esa meta ahora es tuya. Practícala una vez antes de tu próximo discurso y nota la diferencia."
+    },
+    {
+     "en": "Every speech is practice for the next one. Nice work thinking it through.",
+     "es": "Cada discurso es práctica para el siguiente. Buen trabajo al pensarlo a fondo."
+    }
+   ]
+  }
+ },
+ "tips": {
+  "u1-respectful-audience": [
+   {
+    "en": "Listening is something an audience does, not just something it is. Watch how attention changes a speaker.",
+    "es": "Escuchar es algo que el público hace, no solo algo que es. Observa cómo la atención cambia a quien habla."
+   }
+  ],
+  "u1-transactional-communication": [
+   {
+    "en": "Look for the moments when a listener is also sending a message. They're everywhere once you notice them.",
+    "es": "Busca los momentos en que quien escucha también envía un mensaje. Están en todas partes cuando te fijas."
+   }
+  ],
+  "u1-communication-barriers": [
+   {
+    "en": "When a message goes wrong, ask \"where did the meaning change?\" before asking \"whose fault was it?\"",
+    "es": "Cuando un mensaje sale mal, pregunta «¿dónde cambió el significado?» antes de preguntar «¿de quién fue la culpa?»"
+   }
+  ],
+  "u1-speech-anxiety": [
+   {
+    "en": "Write one \"When I feel ___, I can ___\" sentence you'd actually use. Keep it short enough to remember.",
+    "es": "Escribe una oración de «Cuando me siento ___, puedo ___» que de verdad usarías. Que sea lo bastante corta para recordarla."
+   }
+  ],
+  "u1-delivery-fundamentals": [
+   {
+    "en": "Change one thing at a time when you practice: a pause, your eye contact or your posture. Then notice the difference.",
+    "es": "Cambia una cosa a la vez al practicar: una pausa, tu contacto visual o tu postura. Luego nota la diferencia."
+   }
+  ],
+  "u1-ethical-communication": [
+   {
+    "en": "If you'd feel uneasy explaining where an idea came from, that's your cue to give credit.",
+    "es": "Si te incomodaría explicar de dónde vino una idea, esa es tu señal para dar crédito."
+   }
+  ],
+  "u1-keyword-rehearsal": [
+   {
+    "en": "A good cue word makes you remember a whole idea. Test each one by saying the idea out loud.",
+    "es": "Una buena palabra clave te hace recordar una idea completa. Prueba cada una diciendo la idea en voz alta."
+   },
+   {
+    "en": "Rehearsal check: run P-V-L-E-G-S once and choose your focus letter for the speech.",
+    "es": "Revisión de ensayo: repasa P-V-L-E-G-S una vez y elige tu letra de enfoque para el discurso."
+   }
+  ],
+  "u1-symbols-and-meaning": [
+   {
+    "en": "Before you assume what a word means to someone, ask. Meaning lives in people, not just in words.",
+    "es": "Antes de suponer lo que una palabra significa para alguien, pregunta. El significado vive en las personas, no solo en las palabras."
+   }
+  ],
+  "u1-speaking-way": [
+   {
+    "en": "Pick one letter for today's practice. One better letter beats six perfect ones.",
+    "es": "Elige una letra para la práctica de hoy. Una letra mejor vale más que seis perfectas."
+   }
+  ]
+ },
+ "$art": "Duke design handoff 1.0 (Nov 29, 2026): one red-and-white reference portrait (welcome pose) supplied in two web sizes. 'candidate' files show only in local review (localhost, a file or an instructor review build), never on a published site, until Mr. Bennett approves the artwork and 'reviewed' is set to true for that pose. The other nine poses are production specifications (docs/c12/duke/DUKE-DESIGN-GUIDE.md), not artwork: in review they show the same portrait as an interim design with separate badge, star and trophy graphics, never pretending to be a new pose. Master PNG: kept privately, outside the repository (hashes in the development documentation).",
+ "$messagesNote": "Duke design handoff (Nov 29): celebration messages never describe a pose the artwork may not show (no 'thumbs up' or 'raises the trophy' while one reference portrait is used).",
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
+}

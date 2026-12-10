@@ -1,0 +1,5 @@
+{
+ "$comment": "TA6.2 (Dec 2, 2026): the prototype data files this site carries. Scripts ask only for listed files (js/boot.js SLProtoFetch), so a site whose production filter withheld a prototype makes no request for it. The production filter rewrites this list; tests check it matches the folder.",
+ "schema": 1,
+ "files": []
+}

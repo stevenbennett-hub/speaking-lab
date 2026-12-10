@@ -1,0 +1,506 @@
+{
+ "schema": 1,
+ "id": "u1-ethical-communication",
+ "version": "0.1.1",
+ "status": "approved",
+ "review": {
+  "en": "approved",
+  "es": "approved"
+ },
+ "updated": "2026-11-25",
+ "changes": [
+  {
+   "version": "0.1.0",
+   "date": "2026-11-25",
+   "by": "ChatGPT",
+   "note": "Original bilingual Unit 1 completion draft."
+  },
+  {
+   "version": "0.1.1",
+   "date": "2026-11-26",
+   "by": "Claude, following instructor review of ChatGPT artwork",
+   "note": "C10.5 cinematic artwork on c01; fictional people, bilingual captions and alt text. No lesson text, objective, check or narration changed."
+  }
+ ],
+ "authors": [
+  {
+   "role": "curriculum",
+   "name": "ChatGPT"
+  },
+  {
+   "role": "translation",
+   "name": "ChatGPT"
+  }
+ ],
+ "title": {
+  "en": "Ethics, Attribution and Responsible AI",
+  "es": "Ética, atribución y uso responsable de la IA"
+ },
+ "summary": {
+  "en": "Keep ownership of your work and give honest credit.",
+  "es": "Conserva la autoría de tu trabajo y reconoce las fuentes con honestidad."
+ },
+ "essentialQuestion": {
+  "en": "How can I communicate honestly while using sources and tools?",
+  "es": "¿Cómo puedo comunicarme con honestidad al usar fuentes y herramientas?"
+ },
+ "minutes": {
+  "hs": 10,
+  "col": 13
+ },
+ "path": "all",
+ "alignment": {
+  "unit": 1,
+  "module": "communication",
+  "topic": "ethical-communication",
+  "textbook": [
+   {
+    "chapter": 3
+   }
+  ]
+ },
+ "objectives": {
+  "learn": {
+   "en": "I can explain plagiarism, how to give credit out loud, and what our class AI policy allows.",
+   "es": "Puedo explicar qué es el plagio, cómo dar crédito en voz alta y lo que permite la política de IA de la clase."
+  },
+  "lang": {
+   "en": "I can paraphrase a rule and support it with an example.",
+   "es": "Puedo parafrasear una regla y apoyarla con un ejemplo."
+  },
+  "college": {
+   "en": "I can distinguish attribution, AI disclosure and assignment permission.",
+   "es": "Puedo distinguir la atribución, la declaración de uso de IA y el permiso de la tarea."
+  }
+ },
+ "sources": [
+  {
+   "id": "s1",
+   "type": "original",
+   "title": "Original instructional synthesis for The Speaking Lab",
+   "author": "ChatGPT",
+   "license": "original",
+   "use": "written",
+   "notes": "Aligned to L6 pacing and instructor playbook; original fictional examples. No legacy text or images reproduced."
+  },
+  {
+   "id": "s2",
+   "type": "textbook",
+   "title": "Exploring Public Speaking — libretexts-4e, Chapter 3",
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/03:_Ethics_in_Public_Speaking",
+   "license": "CC BY-NC-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "use": "aligned",
+   "notes": "Chapter-level curriculum alignment; section-level comparison pending."
+  },
+  {
+   "id": "s3",
+   "type": "textbook",
+   "title": "Exploring Public Speaking — manifold-4.2, Chapter 3",
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/1cfb2bec-33d3-4d42-938d-68464225f7e3",
+   "license": "CC BY-NC-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "use": "aligned",
+   "notes": "Chapter-level curriculum alignment; section-level comparison pending."
+  }
+ ],
+ "readings": [
+  {
+   "id": "r1",
+   "edition": "libretexts-4e",
+   "path": "hs",
+   "role": "explore",
+   "chapter": 3,
+   "title": {
+    "en": "Ethics in Public Speaking",
+    "es": "Ethics in Public Speaking (en inglés)"
+   },
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/03:_Ethics_in_Public_Speaking",
+   "why": {
+    "en": "Explore the related chapter for more background.",
+    "es": "Consulta el capítulo relacionado para ampliar el tema."
+   }
+  },
+  {
+   "id": "r2",
+   "edition": "manifold-4.2",
+   "path": "col",
+   "role": "explore",
+   "chapter": 3,
+   "title": {
+    "en": "Ethics in Public Speaking",
+    "es": "Ethics in Public Speaking (en inglés)"
+   },
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/1cfb2bec-33d3-4d42-938d-68464225f7e3",
+   "why": {
+    "en": "Explore the related chapter for more background.",
+    "es": "Consulta el capítulo relacionado para ampliar el tema."
+   }
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "plagiarism",
+   "term": {
+    "en": "plagiarism",
+    "es": "plagio"
+   },
+   "pronounce": {
+    "en": "PLAY-juh-riz-um"
+   },
+   "def": {
+    "en": "Presenting another person’s words or ideas as your own.",
+    "es": "Presentar como propias las palabras o ideas de otra persona."
+   }
+  },
+  {
+   "id": "attribution",
+   "term": {
+    "en": "attribution",
+    "es": "atribución"
+   },
+   "pronounce": {
+    "en": "at-ri-BYOO-shun"
+   },
+   "def": {
+    "en": "Identifying the source of words, ideas or evidence.",
+    "es": "Identificar la fuente de palabras, ideas o pruebas."
+   },
+   "cognate": true
+  },
+  {
+   "id": "paraphrase",
+   "term": {
+    "en": "paraphrase",
+    "es": "paráfrasis"
+   },
+   "pronounce": {
+    "en": "PAIR-uh-frayz"
+   },
+   "def": {
+    "en": "Expressing a source idea in your own wording and structure.",
+    "es": "Expresar una idea de una fuente con tus propias palabras y estructura."
+   },
+   "cognate": true
+  },
+  {
+   "id": "disclosure",
+   "term": {
+    "en": "disclosure",
+    "es": "declaración de uso"
+   },
+   "pronounce": {
+    "en": "dis-KLOH-zhur"
+   },
+   "def": {
+    "en": "A truthful statement about how a tool was used.",
+    "es": "Una declaración veraz sobre cómo se utilizó una herramienta."
+   }
+  }
+ ],
+ "cards": [
+  {
+   "type": "intro",
+   "heading": {
+    "en": "Your voice, your responsibility",
+    "es": "Tu voz, tu responsabilidad"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "Ethical communication means treating listeners and sources honestly. Your audience deserves to know which ideas are yours and which come from other people. Your speech should demonstrate your own thinking, even when you use tools to improve it."
+    ],
+    "es": [
+     "La comunicación ética implica tratar con honestidad al público y a las fuentes. El público merece saber qué ideas son tuyas y cuáles provienen de otras personas. Tu discurso debe demostrar tu propio pensamiento, incluso cuando uses herramientas para mejorarlo."
+    ]
+   },
+   "readingIds": [
+    "r1",
+    "r2"
+   ],
+   "id": "c01",
+   "image": {
+    "src": "media/learn/u1-ethical-communication/scene-c105-ethical-communication.webp",
+    "present": true,
+    "kind": "illustration",
+    "ai": true,
+    "alt": {
+     "en": "A student writes on a note card beside a printed article and closed laptop in a library.",
+     "es": "Una estudiante escribe en una tarjeta junto a un artículo impreso y una computadora cerrada en la biblioteca."
+    },
+    "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students.",
+    "license": "original",
+    "layout": "hero",
+    "width": 1600,
+    "height": 900,
+    "caption": {
+     "en": "Keep track of where your information comes from.",
+     "es": "Registra de dónde proviene tu información."
+    }
+   }
+  },
+  {
+   "type": "vocabulary",
+   "heading": {
+    "en": "Words for today",
+    "es": "Palabras de hoy"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "terms": [
+    "plagiarism",
+    "attribution",
+    "paraphrase",
+    "disclosure"
+   ],
+   "id": "c02"
+  },
+  {
+   "type": "concept",
+   "heading": {
+    "en": "Paraphrase and give credit",
+    "es": "Parafrasea y reconoce la fuente"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "Read a source, understand its idea, then express that idea in your own words and structure. Give credit even when you paraphrase. If you use exact wording, identify it as a quotation and credit the source. Changing a few words does not make the passage your own."
+    ],
+    "es": [
+     "Lee una fuente, comprende su idea y luego exprésala con tus propias palabras y estructura. Reconoce la fuente incluso cuando parafrasees. Si usas palabras exactas, identifícalas como una cita textual y reconoce la fuente. Cambiar unas pocas palabras no convierte el pasaje en tuyo."
+    ]
+   },
+   "id": "c03"
+  },
+  {
+   "type": "concept",
+   "heading": {
+    "en": "Say the source aloud",
+    "es": "Menciona la fuente en voz alta"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "An oral citation tells listeners where information came from. Identify the source and relevant credentials, publication and date when available. Do not invent missing details. A References slide supports the speech but does not replace spoken credit."
+    ],
+    "es": [
+     "Una cita oral informa al público de dónde proviene la información. Identifica la fuente y, cuando estén disponibles, las credenciales pertinentes, la publicación y la fecha. No inventes datos que falten. Una diapositiva de referencias apoya el discurso, pero no sustituye el reconocimiento oral."
+    ]
+   },
+   "id": "c04"
+  },
+  {
+   "type": "concept",
+   "heading": {
+    "en": "AI supports your own work",
+    "es": "La IA apoya tu propio trabajo"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "The class default is AI feedback on grammar and spelling in your own written work only, unless your teacher explicitly sets a different permission for the assignment. Do not ask AI to draft your speech or major parts of it. Disclose permitted AI use honestly and check the assignment’s actual instructions."
+    ],
+    "es": [
+     "La regla general de la clase permite únicamente retroalimentación de IA sobre gramática y ortografía en tus propios textos, salvo que el profesor establezca expresamente otro permiso para la tarea. No pidas a la IA que redacte tu discurso o partes importantes. Declara con honestidad el uso permitido y consulta las instrucciones de la tarea."
+    ]
+   },
+   "id": "c05"
+  },
+  {
+   "type": "example",
+   "heading": {
+    "en": "Keep cognitive ownership",
+    "es": "Conserva la autoría intelectual"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "examples": [
+    {
+     "kind": "example",
+     "label": {
+      "en": "Permitted feedback",
+      "es": "Retroalimentación permitida"
+     },
+     "text": {
+      "en": "You write your own paragraph and ask for grammar feedback, then decide how to revise it and disclose the use.",
+      "es": "Escribes tu propio párrafo, pides retroalimentación gramatical, decides cómo revisarlo y declaras el uso."
+     },
+     "why": {
+      "en": "You retain responsibility for the ideas and wording.",
+      "es": "Mantienes la responsabilidad por las ideas y las palabras."
+     }
+    },
+    {
+     "kind": "nonExample",
+     "label": {
+      "en": "Not permitted by default",
+      "es": "No permitido por defecto"
+     },
+     "text": {
+      "en": "You ask AI to write a speech and present it as your own.",
+      "es": "Pides a la IA que redacte un discurso y lo presentas como propio."
+     },
+     "why": {
+      "en": "The tool replaces your thinking and writing.",
+      "es": "La herramienta sustituye tu pensamiento y tu escritura."
+     }
+    }
+   ],
+   "id": "c06"
+  },
+  {
+   "type": "check",
+   "heading": {
+    "en": "Choose honest credit",
+    "es": "Elige el reconocimiento honesto"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "check": {
+    "id": "k1",
+    "kind": "single",
+    "prompt": {
+     "en": "You paraphrase an author’s idea in your own words. What should you do?",
+     "es": "Parafraseas la idea de un autor con tus propias palabras. ¿Qué debes hacer?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Identify the source aloud when presenting the idea.",
+       "es": "Identificar la fuente en voz alta al presentar la idea."
+      },
+      "correct": true,
+      "feedback": {
+       "en": "The idea still comes from the source.",
+       "es": "La idea sigue procediendo de la fuente."
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Give credit only if you use exact words.",
+       "es": "Reconocer la fuente solo si usas palabras exactas."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Paraphrased ideas also need credit.",
+       "es": "Las ideas parafraseadas también requieren reconocimiento."
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Use a reference slide but never mention the source aloud.",
+       "es": "Usar una diapositiva de referencias sin mencionar la fuente en voz alta."
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Listeners need spoken attribution too.",
+       "es": "El público también necesita atribución oral."
+      }
+     }
+    ],
+    "explanation": {
+     "en": "Honest communication separates your ideas from borrowed ideas.",
+     "es": "La comunicación honesta distingue tus ideas de las ideas ajenas."
+    }
+   },
+   "id": "c07"
+  },
+  {
+   "type": "practice",
+   "heading": {
+    "en": "Explain a rule with an example",
+    "es": "Explica una regla con un ejemplo"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "mode": "partner",
+   "minutes": 2,
+   "prompt": {
+    "en": "With a partner, explain one class AI or attribution rule in your own words. Give a fictional example of following it. Switch roles. No AI tool is needed.",
+    "es": "Con un compañero, explica una regla de IA o atribución de la clase con tus propias palabras. Da un ejemplo ficticio de cómo cumplirla. Cambien de papel. No necesitas una herramienta de IA."
+   },
+   "frames": {
+    "en": [
+     "The rule is ___.",
+     "For example, ___."
+    ],
+    "es": [
+     "La regla es ___.",
+     "Por ejemplo, ___."
+    ]
+   },
+   "tips": {
+    "en": [
+     "Check the assignment permission if unsure."
+    ],
+    "es": [
+     "Consulta el permiso de la tarea si tienes dudas."
+    ]
+   },
+   "id": "c08"
+  },
+  {
+   "type": "concept",
+   "heading": {
+    "en": "College: evaluate transparency",
+    "es": "Universidad: evalúa la transparencia"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "A disclosure and a citation serve different purposes. A disclosure explains tool use; a citation identifies a source of evidence or ideas. Neither makes unauthorized work acceptable. For college assignments, follow the applicable instructions and APA requirements where assigned."
+    ],
+    "es": [
+     "Una declaración de uso y una cita cumplen funciones distintas. La declaración explica el uso de herramientas; la cita identifica una fuente de pruebas o ideas. Ninguna convierte un trabajo no autorizado en aceptable. En tareas universitarias, sigue las instrucciones aplicables y los requisitos de APA cuando se soliciten."
+    ]
+   },
+   "path": "col",
+   "id": "c09"
+  },
+  {
+   "type": "takeaways",
+   "heading": {
+    "en": "Remember these ideas",
+    "es": "Recuerda estas ideas"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "points": {
+    "en": [
+     "Paraphrase with credit; identify exact quotations.",
+     "Say sources aloud.",
+     "Follow assignment AI permissions and disclose permitted use."
+    ],
+    "es": [
+     "Parafrasea con reconocimiento e identifica las citas textuales.",
+     "Menciona las fuentes en voz alta.",
+     "Respeta los permisos de IA de la tarea y declara el uso permitido."
+    ]
+   },
+   "id": "c10"
+  }
+ ],
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
+}

@@ -1,0 +1,1707 @@
+{
+  "$comment": "Module 1 beta.3: Spanish journal text only for the cleared j01–j05 and j-u1-flex; other Spanish text omitted (draft).",
+  "version": 1,
+  "minutes": 10,
+  "journals": [
+    {
+      "id": "j01",
+      "n": 1,
+      "unit": 1,
+      "meeting": 1,
+      "focus": {
+        "en": "Welcome, course tour, the communication model",
+        "es": "Bienvenida, recorrido del curso, el modelo de comunicación"
+      },
+      "prompt": {
+        "en": "Think of a speaker you find easy to listen to: a teacher, coach, creator or character. Name two specific things they do that keep you listening. Then pick one you want to try in your own speeches, and explain why.",
+        "es": "Piensa en una persona a quien te resulta fácil escuchar: un maestro, un entrenador, un creador de contenido o un personaje. Nombra dos cosas específicas que hace y que te mantienen escuchando. Luego elige una que quieras probar en tus propios discursos y explica por qué."
+      },
+      "share": {
+        "en": "Tell your partner one behavior you chose. Find out whether theirs was different.",
+        "es": "Dile a tu compañero una de las conductas que elegiste. Averigua si la suya fue diferente."
+      },
+      "alt": {
+        "en": "Describe an imaginary \"perfect\" speaker.",
+        "es": "Describe a un orador \"perfecto\" imaginario."
+      },
+      "frames": {
+        "en": [
+          "___ is easy to listen to because they ___.",
+          "I want to try ___ because ___."
+        ],
+        "es": [
+          "Es fácil escuchar a ___ porque ___.",
+          "Quiero probar ___ porque ___."
+        ]
+      },
+      "vocab": {
+        "en": [
+          "audience",
+          "delivery"
+        ],
+        "es": [
+          "público",
+          "presentación oral"
+        ]
+      },
+      "status": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    {
+      "id": "j02",
+      "n": 2,
+      "unit": 1,
+      "meeting": 2,
+      "focus": {
+        "en": "Transactional model; back-to-back drawing",
+        "es": "Modelo transaccional; dibujo espalda con espalda"
+      },
+      "prompt": {
+        "en": "A friend texts you only \"ok.\" Write two different meanings it could have. Label the sender, receiver, message and channel, and name the noise that could cause a misunderstanding. Then predict: does feedback make communication more accurate? Why?",
+        "es": "Un amigo te escribe solo \"ok\". Escribe dos significados diferentes que podría tener. Identifica al emisor, al receptor, el mensaje y el canal, y nombra el ruido que podría causar un malentendido. Luego predice: ¿la retroalimentación hace que la comunicación sea más precisa? ¿Por qué?"
+      },
+      "share": {
+        "en": "Read your two meanings aloud. Can your partner tell which one the sender meant from your tone alone?",
+        "es": "Lee en voz alta tus dos significados. ¿Puede tu compañero adivinar cuál quiso decir el emisor solo por tu tono?"
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "The noise in this message is ___ because ___.",
+          "Feedback helps because ___."
+        ],
+        "es": [
+          "El ruido en este mensaje es ___ porque ___.",
+          "La retroalimentación ayuda porque ___."
+        ]
+      },
+      "vocab": {
+        "en": [
+          "sender",
+          "receiver",
+          "message",
+          "channel",
+          "noise",
+          "feedback"
+        ],
+        "es": [
+          "emisor",
+          "receptor",
+          "mensaje",
+          "canal",
+          "ruido",
+          "retroalimentación"
+        ]
+      },
+      "status": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    {
+      "id": "j03",
+      "n": 3,
+      "unit": 1,
+      "meeting": 3,
+      "focus": {
+        "en": "Nerves are normal; delivery basics; speech assigned",
+        "es": "Los nervios son normales; bases de la presentación; se asigna el discurso"
+      },
+      "prompt": {
+        "en": "Name one physical sign of speaking nerves and one strategy from the reading or video that could help. Then rank eye contact, voice and posture from easiest to hardest for a new speaker, and explain your hardest choice.",
+        "es": "Nombra una señal física de los nervios al hablar en público y una estrategia de la lectura o del video que podría ayudar. Luego ordena el contacto visual, la voz y la postura de más fácil a más difícil para un orador principiante, y explica tu elección más difícil."
+      },
+      "share": {
+        "en": "Trade strategies. Leave with one strategy you did not write down.",
+        "es": "Intercambien estrategias. Quédate con una estrategia que no habías escrito."
+      },
+      "alt": {
+        "en": "Answer for a typical first-time speaker, not yourself.",
+        "es": "Responde pensando en un orador principiante típico, no en ti."
+      },
+      "frames": {
+        "en": [
+          "One sign of nerves is ___. One strategy is ___.",
+          "The hardest is ___ because ___."
+        ],
+        "es": [
+          "Una señal de nervios es ___. Una estrategia es ___.",
+          "Lo más difícil es ___ porque ___."
+        ]
+      },
+      "vocab": {
+        "en": [
+          "speech anxiety",
+          "eye contact",
+          "vocal variety",
+          "posture"
+        ],
+        "es": [
+          "ansiedad al hablar",
+          "contacto visual",
+          "variedad vocal",
+          "postura"
+        ]
+      },
+      "status": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    {
+      "id": "j04",
+      "n": 4,
+      "unit": 1,
+      "meeting": 4,
+      "focus": {
+        "en": "Ethics, plagiarism, AI policy; work day",
+        "es": "Ética, plagio, política de IA; día de trabajo"
+      },
+      "prompt": {
+        "en": "A student has AI write their whole self-introduction speech. Who is that unfair to: the audience, classmates, or the student? Explain using our class AI policy. Then write the key words for your note card (college: your outline's main points).",
+        "es": "Un estudiante usa IA para escribir todo su discurso de presentación personal. ¿Con quién es injusto: con el público, con los compañeros o con el propio estudiante? Explica usando la política de IA de la clase. Luego escribe las palabras clave para tu tarjeta de notas (universidad: los puntos principales de tu esquema)."
+      },
+      "share": {
+        "en": "Explain your fairness answer. Your partner agrees or disagrees and gives one reason.",
+        "es": "Explica tu respuesta sobre la justicia. Tu compañero está de acuerdo o no y da una razón."
+      },
+      "alt": {
+        "en": "Write key words for a sample speech about a favorite food or place.",
+        "es": "Escribe palabras clave para un discurso de ejemplo sobre una comida o un lugar favorito."
+      },
+      "frames": {
+        "en": [
+          "This is unfair to ___ because ___.",
+          "The word ___ reminds me to say ___."
+        ],
+        "es": [
+          "Esto es injusto para ___ porque ___.",
+          "La palabra ___ me recuerda decir ___."
+        ]
+      },
+      "vocab": {
+        "en": [
+          "plagiarism",
+          "academic integrity",
+          "oral citation",
+          "key word"
+        ],
+        "es": [
+          "plagio",
+          "integridad académica",
+          "cita oral",
+          "palabra clave"
+        ]
+      },
+      "status": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    {
+      "id": "j05",
+      "n": 5,
+      "unit": 1,
+      "meeting": 5,
+      "focus": {
+        "en": "Speeches and reflection",
+        "es": "Discursos y reflexión"
+      },
+      "prompt": {
+        "en": "Describe one hook you heard that grabbed your attention, without naming the speaker. Why did it work? Then, using the rubric, name one strength in your own speech and one goal for the next one.",
+        "es": "Describe un gancho que escuchaste y que captó tu atención, sin nombrar al orador. ¿Por qué funcionó? Luego, usando la rúbrica, nombra una fortaleza de tu propio discurso y una meta para el próximo."
+      },
+      "share": {
+        "en": "Tell your partner your goal. Your partner suggests one way to practice it.",
+        "es": "Dile a tu compañero tu meta. Tu compañero sugiere una manera de practicarla."
+      },
+      "alt": {
+        "en": "Name a strength and goal for a speech you watched this week.",
+        "es": "Nombra una fortaleza y una meta para un discurso que viste esta semana."
+      },
+      "frames": {
+        "en": [
+          "The hook worked because ___.",
+          "My goal is ___. I can practice by ___."
+        ],
+        "es": [
+          "El gancho funcionó porque ___.",
+          "Mi meta es ___. Puedo practicar ___."
+        ]
+      },
+      "vocab": {
+        "en": [
+          "hook",
+          "rubric",
+          "strength",
+          "goal"
+        ],
+        "es": [
+          "gancho",
+          "rúbrica",
+          "fortaleza",
+          "meta"
+        ]
+      },
+      "status": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    {
+      "id": "j-u1-flex",
+      "n": null,
+      "flex": true,
+      "unit": 1,
+      "meeting": 6,
+      "before": "j05",
+      "title": {
+        "en": "When Communication Breaks Down",
+        "es": "Cuando la comunicación se rompe"
+      },
+      "focus": {
+        "en": "Flex class: when communication breaks down",
+        "es": "Clase flexible: cuando la comunicación se rompe"
+      },
+      "prompt": {
+        "en": "Imagine two students are working on a group assignment. One student believes they are doing most of the work, while the other feels misunderstood. Their conversation turns into an argument. What are two communication mistakes that might make this situation worse? What could each student do differently to improve the conversation?",
+        "es": "Imagina a dos estudiantes que trabajan en una tarea de grupo. Uno cree que está haciendo la mayor parte del trabajo, mientras que el otro se siente incomprendido. Su conversación se convierte en una discusión. ¿Cuáles son dos errores de comunicación que podrían empeorar la situación? ¿Qué podría hacer diferente cada estudiante para mejorar la conversación?"
+      },
+      "share": {
+        "en": "Read one of your improvements aloud as if you were one of the students. Your partner answers as the other student, then you switch.",
+        "es": "Lee en voz alta una de tus mejoras como si fueras uno de los estudiantes. Tu compañero responde como el otro estudiante y luego cambian de papel."
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "One mistake was ___ because it made the other student feel ___.",
+          "Instead, ___ could say, \"I feel ___ when ___ because ___. Could we ___?\""
+        ],
+        "es": [
+          "Un error fue ___ porque hizo que el otro estudiante se sintiera ___.",
+          "En cambio, ___ podría decir: \"Me siento ___ cuando ___ porque ___. ¿Podríamos ___?\""
+        ]
+      },
+      "vocab": {
+        "en": [
+          "assumption",
+          "perception",
+          "active listening",
+          "I-statement",
+          "feedback"
+        ],
+        "es": [
+          "suposición",
+          "percepción",
+          "escucha activa",
+          "mensaje en primera persona",
+          "retroalimentación"
+        ]
+      },
+      "experience": "beyond-the-podium-ep1",
+      "status": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    {
+      "id": "j06",
+      "n": 6,
+      "unit": 2,
+      "meeting": 1,
+      "focus": {
+        "en": "Audience analysis; listening and feedback norms",
+        "es": ""
+      },
+      "prompt": {
+        "en": "You give the same 2-minute talk about your favorite game to third graders and then to our principal. Name two things you would change for each audience, and why.",
+        "es": ""
+      },
+      "share": {
+        "en": "Your partner names a third audience. Say one change you would make for them.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "For ___, I would change ___ because they ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "audience analysis",
+          "demographics",
+          "psychographics"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j07",
+      "n": 7,
+      "unit": 2,
+      "meeting": 2,
+      "focus": {
+        "en": "Choosing a topic; Heritage Month sign-up; credible vs weak sources",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Name two people you are considering for your Heritage Month speech. For each, write what you already know and one question you want to research. Where would you not look for answers, and why?",
+        "es": ""
+      },
+      "share": {
+        "en": "Tell your top choice and your question. Your partner asks one follow-up question.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "I want to learn ___ about ___.",
+          "I would not trust ___ because ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "topic",
+          "credible source",
+          "weak source"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j08",
+      "n": 8,
+      "unit": 2,
+      "meeting": 3,
+      "focus": {
+        "en": "Gale orientation and deep dive",
+        "es": ""
+      },
+      "prompt": {
+        "en": "A website about your person has no author and no date. A Gale reference entry has both. Which would you trust more for your speech? Write two questions you should ask about any source. (College: what does the Peer-Reviewed filter add?)",
+        "es": ""
+      },
+      "share": {
+        "en": "Compare your questions. Leave with one question you did not have.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "I would trust ___ more because ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "credibility",
+          "author",
+          "publication date",
+          "peer-reviewed"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j09",
+      "n": 9,
+      "unit": 2,
+      "meeting": 4,
+      "focus": {
+        "en": "APA references; oral citations",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Practice source: historian Dr. Elena Ruiz, Journal of Community History, 2021 (fictional). Write how you would cite her out loud in a speech. Then explain why saying a source's credentials matters to an audience.",
+        "es": ""
+      },
+      "share": {
+        "en": "Say your oral citation aloud. Your partner checks it names who, their credential, where and when.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "According to ___, a ___, in ___ (___), …"
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "oral citation",
+          "credentials",
+          "APA 7",
+          "reference"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j10",
+      "n": 10,
+      "unit": 2,
+      "meeting": 5,
+      "focus": {
+        "en": "Research work days; source check",
+        "es": ""
+      },
+      "prompt": {
+        "en": "What is the most surprising fact you have found about your person so far? Name its source, and explain how you could confirm it in a second source.",
+        "es": ""
+      },
+      "share": {
+        "en": "Teach your partner the fact in 30 seconds, with an oral citation.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "I was surprised that ___. I can confirm it by ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "verify",
+          "lateral reading",
+          "evidence"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j11",
+      "n": 11,
+      "unit": 2,
+      "meeting": 6,
+      "focus": {
+        "en": "Thesis statements, main points, patterns",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Write a thesis for your Heritage Month speech that previews three main points. Which pattern fits better, chronological or topical, and why?",
+        "es": ""
+      },
+      "share": {
+        "en": "Read your thesis once. Your partner repeats your three points without looking; if they can't, sharpen it.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "My thesis is ___. I chose ___ order because ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "thesis",
+          "main points",
+          "chronological",
+          "topical"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j12",
+      "n": 12,
+      "unit": 2,
+      "meeting": 7,
+      "focus": {
+        "en": "Speaking vs preparation outlines; using evidence",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Choose one main point. List a fact, an example or a piece of testimony that supports it. Which type of evidence is strongest for this audience, and why?",
+        "es": ""
+      },
+      "share": {
+        "en": "Read your evidence. Your partner names which type it is.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "My strongest evidence is ___ because ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "facts",
+          "examples",
+          "testimony",
+          "preparation outline",
+          "speaking outline"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j-u2-flex",
+      "n": null,
+      "flex": true,
+      "unit": 2,
+      "meeting": 8,
+      "focus": {
+        "en": "Lab due day",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Check your Research & Outline Lab (college: Annotated Bibliography and Preparation Outline) against the requirements. Which part is strongest, and which needs one more fix before you turn it in?",
+        "es": ""
+      },
+      "share": {
+        "en": "Trade one tip that would help your partner's lab.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "My strongest part is ___. I still need to ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "requirement",
+          "revision"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j13",
+      "n": 13,
+      "unit": 3,
+      "meeting": 1,
+      "focus": {
+        "en": "Informative speaking launch; example speech",
+        "es": ""
+      },
+      "prompt": {
+        "en": "How is an informative speech different from a persuasive one? From today's example, name one thing the speaker did to teach the audience rather than convince them.",
+        "es": ""
+      },
+      "share": {
+        "en": "Compare your answers. Agree on one rule for staying informative.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "An informative speaker ___, while a persuasive speaker ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "informative",
+          "persuasive",
+          "purpose"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j14",
+      "n": 14,
+      "unit": 3,
+      "meeting": 2,
+      "focus": {
+        "en": "Introductions, conclusions, transitions; draft the hook",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Write two hooks for your Heritage Month speech: one question and one surprising fact or short story. Which is stronger, and why?",
+        "es": ""
+      },
+      "share": {
+        "en": "Read both hooks. Your partner picks one and explains the choice.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "My stronger hook is ___ because ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "hook",
+          "transition",
+          "signpost",
+          "conclusion"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j15",
+      "n": 15,
+      "unit": 3,
+      "meeting": 3,
+      "focus": {
+        "en": "Slides: Early Life & Roots, Achievements, Challenges, Legacy",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Which challenge your person overcame will your audience remember most? Explain how it connects to their legacy.",
+        "es": ""
+      },
+      "share": {
+        "en": "Tell your partner the challenge in two sentences. They tell you what they would remember.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "___ overcame ___, which shaped their legacy by ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "legacy",
+          "achievement",
+          "main point"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j16",
+      "n": 16,
+      "unit": 3,
+      "meeting": 4,
+      "focus": {
+        "en": "Storytelling in informative speaking",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Choose one main point. Plan a three-sentence story or moment from your person's life that brings it to life: what happened, why it mattered, what it shows.",
+        "es": ""
+      },
+      "share": {
+        "en": "Tell the story in 30 seconds.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "One moment that shows ___ is when ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "anecdote",
+          "narrative",
+          "vivid detail"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j17",
+      "n": 17,
+      "unit": 3,
+      "meeting": 5,
+      "focus": {
+        "en": "Presentation aids; References slide",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Describe the visual you will use for one main point. How does it help listeners understand, and how will you credit it on the slide and out loud?",
+        "es": ""
+      },
+      "share": {
+        "en": "Your partner asks one question your visual should answer.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "This visual helps because ___. I will credit it by ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "presentation aid",
+          "citation",
+          "References slide"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j18",
+      "n": 18,
+      "unit": 3,
+      "meeting": 6,
+      "focus": {
+        "en": "Peer rehearsals and revision",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Write the most useful feedback you received in rehearsal and the change you will make. If you gave feedback, what made yours useful?",
+        "es": ""
+      },
+      "share": {
+        "en": "Thank a rehearsal partner for one specific piece of feedback, or give one to someone new.",
+        "es": ""
+      },
+      "alt": {
+        "en": "Write about feedback you gave, not received.",
+        "es": ""
+      },
+      "frames": {
+        "en": [
+          "The most useful feedback was ___. I will change ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "feedback",
+          "revision",
+          "timing"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j19",
+      "n": 19,
+      "unit": 3,
+      "meeting": 7,
+      "focus": {
+        "en": "Speeches; reflection and celebration",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Name one person a classmate taught you about and one fact you will remember. What made that speech easy to learn from?",
+        "es": ""
+      },
+      "share": {
+        "en": "Share your fact. Your partner shares theirs; find one connection between the two people.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "I learned that ___ because the speaker ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "impact",
+          "organization",
+          "delivery"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j-u3-flex",
+      "n": null,
+      "flex": true,
+      "unit": 3,
+      "meeting": 8,
+      "focus": {
+        "en": "Final rehearsal",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Which part of your speech is most likely to run long or go wrong? Write what you will cut or do if it does.",
+        "es": ""
+      },
+      "share": {
+        "en": "Trade backup plans.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "If ___ happens, I will ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "time limit",
+          "contingency"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      },
+      "before": "j19"
+    },
+    {
+      "id": "j20",
+      "n": 20,
+      "unit": 4,
+      "meeting": 1,
+      "focus": {
+        "en": "Methods of delivery; extemporaneous speaking; example",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Compare reading a speech word for word with speaking extemporaneously. Which is easier for the speaker, and which is better for the audience? Explain.",
+        "es": ""
+      },
+      "share": {
+        "en": "Your partner argues the other side for 30 seconds. Respond.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "Extemporaneous delivery is better for the audience because ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "extemporaneous",
+          "manuscript",
+          "memorized",
+          "impromptu"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j21",
+      "n": 21,
+      "unit": 4,
+      "meeting": 2,
+      "focus": {
+        "en": "Clear, concrete language; signposts",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Rewrite this direction so anyone could follow it: \"Put some of the stuff in and mix it for a while.\" Use exact amounts, actions and at least one signpost word.",
+        "es": ""
+      },
+      "share": {
+        "en": "Read your version. Your partner acts it out; fix anything they got wrong.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "First, ___. Next, ___. Finally, ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "concrete language",
+          "signpost",
+          "sequence"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j22",
+      "n": 22,
+      "unit": 4,
+      "meeting": 3,
+      "focus": {
+        "en": "Choose a process; prop rules; plan steps",
+        "es": ""
+      },
+      "prompt": {
+        "en": "List the steps of the process you will demonstrate. Which step is most likely to confuse your audience, and how will you show it clearly?",
+        "es": ""
+      },
+      "share": {
+        "en": "Walk your partner through the hardest step. They ask one question.",
+        "es": ""
+      },
+      "alt": {
+        "en": "Choose any everyday process.",
+        "es": ""
+      },
+      "frames": {
+        "en": [
+          "The hardest step is ___, so I will ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "process",
+          "prop",
+          "demonstration"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j23",
+      "n": 23,
+      "unit": 4,
+      "meeting": 4,
+      "focus": {
+        "en": "Build slides; practice with props",
+        "es": ""
+      },
+      "prompt": {
+        "en": "What could go wrong with your props during the speech? Write a plan B for each problem.",
+        "es": ""
+      },
+      "share": {
+        "en": "Trade plan Bs. Borrow one idea.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "If ___ breaks or fails, I will ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "contingency",
+          "rehearsal"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j24",
+      "n": 24,
+      "unit": 4,
+      "meeting": 5,
+      "focus": {
+        "en": "Speeches; reflection",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Describe the demonstration that was easiest to follow, without naming the speaker. What made the steps clear? Name one habit you will carry into your narrative speech.",
+        "es": ""
+      },
+      "share": {
+        "en": "Share the habit. Your partner adds one of theirs.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "The steps were clear because ___. I will keep ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "clarity",
+          "pacing",
+          "eye contact"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j25",
+      "n": 25,
+      "unit": 5,
+      "meeting": 1,
+      "focus": {
+        "en": "Why stories work; narratives and anecdotes (7.2, 8.2)",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Why do stories stick in memory better than a list of facts? Use one idea from \"The Magical Science of Storytelling.\"",
+        "es": ""
+      },
+      "share": {
+        "en": "Each give one reason. Agree on the strongest.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "Stories stick because ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "narrative",
+          "anecdote",
+          "memory"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j26",
+      "n": 26,
+      "unit": 5,
+      "meeting": 2,
+      "focus": {
+        "en": "Choose your story; map the story arc",
+        "es": ""
+      },
+      "prompt": {
+        "en": "List three moments you would be comfortable sharing that taught you something. Which one has the clearest turning point?",
+        "es": ""
+      },
+      "share": {
+        "en": "Share only the lesson your story teaches, not the details.",
+        "es": ""
+      },
+      "alt": {
+        "en": "Invent a character and three moments from their life.",
+        "es": ""
+      },
+      "frames": {
+        "en": [
+          "The turning point is when ___. The lesson is ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "story arc",
+          "turning point",
+          "lesson"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j27",
+      "n": 27,
+      "unit": 5,
+      "meeting": 3,
+      "focus": {
+        "en": "Vivid details; show, don't tell; tell a partner",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Rewrite \"I was nervous\" so the audience can see and hear it. Use at least two senses.",
+        "es": ""
+      },
+      "share": {
+        "en": "Read your rewrite. Your partner names the senses you used.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "Instead of telling, I showed ___ by ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "show don't tell",
+          "sensory detail",
+          "vivid language"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j28",
+      "n": 28,
+      "unit": 5,
+      "meeting": 4,
+      "focus": {
+        "en": "Narrative speeches",
+        "es": ""
+      },
+      "prompt": {
+        "en": "What does a listener do to make a speaker feel safe telling a true story? Name two actions, and one thing a listener should never do.",
+        "es": ""
+      },
+      "share": {
+        "en": "Choose one action you will both do today.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "A supportive listener ___, and never ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "respectful audience",
+          "empathy",
+          "confidentiality"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j29",
+      "n": 29,
+      "unit": 5,
+      "meeting": 5,
+      "focus": {
+        "en": "Finish speeches; reflection and peer feedback",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Which storytelling technique from this week stood out to you, and why did it work? Describe the technique, not the person's private details.",
+        "es": ""
+      },
+      "share": {
+        "en": "Share the technique. Your partner names where they could use it.",
+        "es": ""
+      },
+      "alt": {
+        "en": "Use a story from a film, book or show.",
+        "es": ""
+      },
+      "frames": {
+        "en": [
+          "The technique ___ worked because ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "technique",
+          "pacing",
+          "pause"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j30",
+      "n": 30,
+      "unit": 6,
+      "meeting": 1,
+      "focus": {
+        "en": "Ethos, pathos, logos; analyze a commercial",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Think of an ad you have seen recently. Which appeal did it rely on most, and was its use fair to the viewer?",
+        "es": ""
+      },
+      "share": {
+        "en": "Describe the ad. Your partner guesses the appeal before you say it.",
+        "es": ""
+      },
+      "alt": {
+        "en": "Use an Ad Detective case.",
+        "es": ""
+      },
+      "frames": {
+        "en": [
+          "The ad used ___ when it ___. That was fair / unfair because ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "ethos",
+          "pathos",
+          "logos"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j31",
+      "n": 31,
+      "unit": 6,
+      "meeting": 2,
+      "focus": {
+        "en": "Choose a ProCon question (college: Monroe's sequence, local problem)",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Write two debatable questions you might argue (college: a local problem and the person with power to fix it). For each, write the strongest reason someone would disagree with you.",
+        "es": ""
+      },
+      "share": {
+        "en": "Your partner picks the question they would most like to hear argued.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "Someone might disagree because ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "claim",
+          "debatable",
+          "decision-maker"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j32",
+      "n": 32,
+      "unit": 6,
+      "meeting": 3,
+      "focus": {
+        "en": "Thesis and three arguments (college: problem and decision-maker)",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Write your claim in one sentence and list three reasons. Which reason needs the most evidence, and what kind?",
+        "es": ""
+      },
+      "share": {
+        "en": "Read your claim. Your partner says which reason convinced them most.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "I believe ___ because ___, ___ and ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "thesis",
+          "reason",
+          "evidence"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j33",
+      "n": 33,
+      "unit": 6,
+      "meeting": 4,
+      "focus": {
+        "en": "Research in Gale",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Would statistics, expert testimony or examples best convince someone who disagrees with you? Why?",
+        "es": ""
+      },
+      "share": {
+        "en": "Explain your choice. Your partner plays the skeptic and asks for proof.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "A skeptic would trust ___ because ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "statistic",
+          "expert testimony",
+          "skeptic"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j34",
+      "n": 34,
+      "unit": 6,
+      "meeting": 5,
+      "focus": {
+        "en": "Logical reasoning and fallacies",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Name the fallacy: \"Everyone at school has these shoes, so you need them too.\" Explain why the reasoning is weak, then rewrite it as a fair argument.",
+        "es": ""
+      },
+      "share": {
+        "en": "Read your rewrite. Your partner checks it has a real reason.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "This is ___ because ___. A fair version is ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "fallacy",
+          "bandwagon",
+          "reasoning"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j35",
+      "n": 35,
+      "unit": 6,
+      "meeting": 6,
+      "focus": {
+        "en": "Fallacy hunt; build slides for your arguments",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Which of your three arguments is strongest right now? Name its evidence, and check it for a fallacy you could slip into.",
+        "es": ""
+      },
+      "share": {
+        "en": "Make your strongest argument in 30 seconds. Your partner names any weak spot.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "My strongest argument is ___, supported by ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "argument",
+          "support",
+          "logical fallacy"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j36",
+      "n": 36,
+      "unit": 6,
+      "meeting": 7,
+      "focus": {
+        "en": "Counterargument and rebuttal",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Write the strongest argument against your position. Then write a respectful rebuttal.",
+        "es": ""
+      },
+      "share": {
+        "en": "Your partner reads the counterargument; you answer it out loud.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "Some people argue ___. However, ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "counterargument",
+          "rebuttal",
+          "refutation"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j37",
+      "n": 37,
+      "unit": 6,
+      "meeting": 8,
+      "focus": {
+        "en": "Visuals, References slide, conclusion (college: the specific ask)",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Write two clinchers: one calls for action, one leaves a strong image. Which fits your audience? (College: write your ask: who, what, by when.)",
+        "es": ""
+      },
+      "share": {
+        "en": "Deliver your better clincher. Your partner rates it 1–5 and says why.",
+        "es": ""
+      },
+      "alt": null,
+      "frames": {
+        "en": [
+          "My clincher is ___ because my audience ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "clincher",
+          "call to action",
+          "visualization"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j38",
+      "n": 38,
+      "unit": 6,
+      "meeting": 9,
+      "focus": {
+        "en": "Peer rehearsal; revise; Academic Integrity check",
+        "es": ""
+      },
+      "prompt": {
+        "en": "What feedback changed your speech the most? How have you followed the class policy on sources and AI while preparing this speech?",
+        "es": ""
+      },
+      "share": {
+        "en": "Share your biggest revision. Your partner shares theirs.",
+        "es": ""
+      },
+      "alt": {
+        "en": "Answer about the feedback you gave.",
+        "es": ""
+      },
+      "frames": {
+        "en": [
+          "The biggest change was ___ because ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "revision",
+          "academic integrity",
+          "attribution"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    },
+    {
+      "id": "j39",
+      "n": 39,
+      "unit": 6,
+      "meeting": 10,
+      "focus": {
+        "en": "Speeches; semester reflection",
+        "es": ""
+      },
+      "prompt": {
+        "en": "Reread Journal 1. How has your idea of a good speaker changed? Name one skill you have grown and one you will keep working on.",
+        "es": ""
+      },
+      "share": {
+        "en": "Share your growth. Your partner names one moment they saw it this semester.",
+        "es": ""
+      },
+      "alt": {
+        "en": "Reflect on how a typical student grows across the course.",
+        "es": ""
+      },
+      "frames": {
+        "en": [
+          "At first I thought ___. Now I know ___."
+        ],
+        "es": []
+      },
+      "vocab": {
+        "en": [
+          "growth",
+          "reflection",
+          "goal"
+        ],
+        "es": []
+      },
+      "status": {
+        "en": "approved",
+        "es": ""
+      }
+    }
+  ]
+}

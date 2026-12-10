@@ -1,0 +1,68 @@
+{
+  "$comment": "Concept lesson placements: the only place a concept lesson is attached to the calendar (CONTENT_SCHEMA.md). Each placement names a lesson and a planned day (lesson key); the schedule engine works out the dates. Keys approved by Mr. Bennett on Nov 25, 2026. awaiting = the lesson file has not been delivered yet, so nothing appears. Curriculum Package C1 (Nov 25, 2026) delivered all four; they are drafts, hidden from students and left out of production until approved. C2.1 (u1-respectful-audience@w01d1, initial, order 1) placed on Nov 25, 2026 with Mr. Bennett's authorization; draft. C2.2 (u1-transactional-communication@w01d2, u1-communication-barriers@w01d3, initial, order 1) placed on Nov 25, 2026 with Mr. Bennett's authorization; drafts. Unit 1 completion (C2.3–C2.6: u1-speech-anxiety@w01d4, u1-delivery-fundamentals@w01d5, u1-ethical-communication@w02d1, u1-keyword-rehearsal@w02d2, initial, order 1) placed on Nov 25, 2026 with Mr. Bennett's authorization; drafts. Unit 2 (C3: u2-audience-analysis@w03d1, u2-listening-peer-feedback@w03d2, u2-topic-and-purpose@w03d3, u2-gale-search-strategies@w03d5, u2-reading-research-notes@w04d1, u2-apa-references@w04d2, u2-oral-citations@w04d3, u2-thesis-organization@w05d1, u2-speech-outlines@w05d2, u2-supporting-evidence@w05d3, initial, order 1) placed on Nov 25, 2026 as drafts for instructor review, as Mr. Bennett directed in the C3 request; u2-credible-sources@w03d4 and @w13d4 unchanged. Units 3 and 4 (C4: u3-informative-foundations@w06d1, u3-speech-openings-closings@w06d2, u3-roots-achievements@w06d3, u3-challenges-legacy@w06d4, u3-true-stories@w06d5, u3-presentation-aids@w07d1, u3-rehearse-revise@w07d3; C5: u4-delivery-methods@w09d1, u4-concrete-directions@w09d2, u4-plan-process@w09d3, u4-step-visuals@w09d4, u4-props-and-speaking@w09d5, u4-demo-rehearsal@w10d1; initial, order 1) placed on Nov 25, 2026 as drafts, as Mr. Bennett directed. Three fold for one group (w06d4 and w06d5 spring odd, w10d1 fall odd): see docs/learn/review/SCHEDULING_REVIEW.md (issue I-34). Units 5 and 6 (C6: u5-stories-attention@w11d1, u5-choose-story@w11d2, u5-narrative-arc@w11d3, u5-vivid-details@w11d4, u5-narrative-rehearsal@w11d5; C7: u6-debatable-question@w13d2, u6-claim-arguments@w13d3, u6-evidence-map@w13d5, u6-sound-reasoning@w14d1, u6-fallacies-ads@w14d2, u6-persuasive-slides@w14d3, u6-counterargument@w14d4, u6-persuasive-closing@w15d2, u6-persuasive-rehearsal@w15d3; initial, order 1) placed on Nov 25, 2026 as drafts, as Mr. Bennett directed. C8 (Nov 25, 2026, Mr. Bennett): \"extended\" is the Extended Learning catalog (optional enrichment, x- lessons): areas and lessons by order only, never a key, date or unit; it never enters Today's Lesson, the calendar or the checklist. Placements may carry \"ifFolded\" (authorized short-week protection): an optional review offered on another planned day for one semester and group when the placement's own day folds there. TA1-33 (Dec 1, 2026, Mr. Bennett: 'Make the professional email lesson available for students to revisit throughout the semester'): Extended Learning area professional-communication with x-professional-email (draft; no date, never in Today's Lesson). The orientation lesson u1-classroom-orientation: placement proposed (docs/c12/orientation/TA1_33_INTEGRATION.md), then placed at Mr. Bennett's decision (Dec 1, 12:51, Q6) on w01d1 before u1-respectful-audience (orders 1, 2, 3 on w01d1; lesson keys only, the calendar and pacing are unchanged; local candidate). TA1-33 expansion (Dec 1, 11:35: 'make the extended interview lesson independently accessible throughout the semester'): x-interview-skills (draft) in the same area. Dec 1, 12:51 (Q6): area title \"Professional Communication and Life Skills\" (ES proposed, fluent review pending; the area id is unchanged).",
+  "schema": 1,
+  "placements": [
+    {
+      "lesson": "u1-classroom-orientation",
+      "key": "w01d1",
+      "kind": "initial",
+      "order": 1,
+      "assignedReading": false,
+      "note": "TA1-33 (Dec 1, 12:51, Mr. Bennett, Q6): We Are Here to Learn, before Respectful Classroom Communication; local candidate only"
+    },
+    {
+      "lesson": "u1-respectful-audience",
+      "key": "w01d1",
+      "kind": "initial",
+      "order": 2
+    },
+    {
+      "lesson": "u1-symbols-and-meaning",
+      "key": "w01d1",
+      "kind": "initial",
+      "order": 3
+    },
+    {
+      "lesson": "u1-transactional-communication",
+      "key": "w01d2",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u1-communication-barriers",
+      "key": "w01d3",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u1-speech-anxiety",
+      "key": "w01d4",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u1-delivery-fundamentals",
+      "key": "w01d5",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u1-speaking-way",
+      "key": "w01d5",
+      "kind": "initial",
+      "order": 2
+    },
+    {
+      "lesson": "u1-ethical-communication",
+      "key": "w02d1",
+      "kind": "initial",
+      "order": 1
+    },
+    {
+      "lesson": "u1-keyword-rehearsal",
+      "key": "w02d2",
+      "kind": "initial",
+      "order": 1
+    }
+  ]
+}

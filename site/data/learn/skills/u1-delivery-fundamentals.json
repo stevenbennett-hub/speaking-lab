@@ -1,0 +1,938 @@
+{
+ "schema": 1,
+ "lesson": "u1-delivery-fundamentals",
+ "version": "0.1.0",
+ "status": "approved",
+ "review": {
+  "en": "approved",
+  "es": "approved"
+ },
+ "authors": [
+  "Claude (draft for Mr. Bennett's review, G1; independent review by ChatGPT planned)"
+ ],
+ "updated": "2026-11-27",
+ "note": "Practice questions only (SkillScore). Drawn from this lesson's own cards; each question names the card to revisit. Not graded; never a formal assessment. Human Spanish review required.",
+ "objectives": [
+  {
+   "id": "o1",
+   "essential": true,
+   "from": "learn",
+   "en": "Use voice (volume, pace, pauses, emphasis) intentionally to make meaning clear.",
+   "es": "Usar la voz (volumen, ritmo, pausas, énfasis) de forma intencional para aclarar el significado."
+  },
+  {
+   "id": "o2",
+   "essential": true,
+   "from": "learn",
+   "en": "Use eye contact, posture and gestures to connect with an audience, respecting differences and accommodations.",
+   "es": "Usar el contacto visual, la postura y los gestos para conectar con el público, respetando las diferencias y las adaptaciones."
+  },
+  {
+   "id": "o3",
+   "essential": true,
+   "from": "lang",
+   "en": "Use delivery and communication-process vocabulary correctly.",
+   "es": "Usar correctamente el vocabulario de la presentación y del proceso de comunicación."
+  },
+  {
+   "id": "o4",
+   "essential": true,
+   "path": "col",
+   "from": "col",
+   "en": "Interpret delivery choices in context and use feedback to improve clarity.",
+   "es": "Interpretar las decisiones de presentación en su contexto y usar la retroalimentación para mejorar la claridad."
+  }
+ ],
+ "questions": [
+  {
+   "id": "q01",
+   "objective": "o1",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "What does the lesson recommend for your most important ideas?",
+    "es": "¿Qué recomienda la lección para tus ideas más importantes?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Slow down and add short pauses.",
+      "es": "Hablar más despacio y hacer pausas breves."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Say them quickly so the speech keeps its energy.",
+      "es": "Decirlas rápido para que el discurso no pierda energía."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Say them louder than everything else.",
+      "es": "Decirlas más fuerte que todo lo demás."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Save them for the very end so they stand out.",
+      "es": "Guardarlas para el final para que destaquen."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Slowing down and pausing around key ideas gives listeners time to process them.",
+    "es": "Hablar más despacio y hacer pausas en las ideas clave le da al público tiempo para procesarlas."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q02",
+   "objective": "o1",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "What is pace?",
+    "es": "¿Qué es el ritmo?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "The speed of your speech",
+      "es": "La velocidad de tu habla"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "How clearly you pronounce each word",
+      "es": "Qué tan claro pronuncias cada palabra"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "How loud or soft your voice is",
+      "es": "Qué tan fuerte o suave es tu voz"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "How long your speech lasts",
+      "es": "Cuánto dura tu discurso"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Pace is the speed of your speech.",
+    "es": "El ritmo es la velocidad de tu habla."
+   },
+   "review": "c02"
+  },
+  {
+   "id": "q03",
+   "objective": "o1",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "Your partner says your main idea was hard to follow. Which change would help most?",
+    "es": "Tu compañero dice que fue difícil seguir tu idea principal. ¿Qué cambio ayudaría más?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Pause before the main idea and emphasize its key word.",
+      "es": "Hacer una pausa antes de la idea principal y enfatizar su palabra clave."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Add more details and examples to every sentence.",
+      "es": "Agregar más detalles y ejemplos a cada oración."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Keep the same tone the whole time.",
+      "es": "Mantener el mismo tono todo el tiempo."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Speak louder through the whole speech without pausing.",
+      "es": "Hablar más fuerte en todo el discurso, sin pausas."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A pause plus emphasis signals what matters. More details or constant volume don't highlight the key idea.",
+    "es": "Una pausa con énfasis indica lo que importa. Más detalles o el mismo volumen todo el tiempo no destacan la idea clave."
+   },
+   "review": "c05"
+  },
+  {
+   "id": "q04",
+   "objective": "o1",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "In the sentence “Practice makes progress,” you want listeners to remember the word “progress.” What should you do?",
+    "es": "En la oración «La práctica produce progreso», quieres que el público recuerde la palabra «progreso». ¿Qué debes hacer?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Say the whole sentence quickly so it sounds confident.",
+      "es": "Decir toda la oración rápido para que suene segura."
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Emphasize “progress,” perhaps after a short pause.",
+      "es": "Enfatizar «progreso», tal vez tras una pausa breve."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Say every word with equal stress.",
+      "es": "Decir cada palabra con el mismo énfasis."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Lower your voice on the last word.",
+      "es": "Bajar la voz en la última palabra."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Varying emphasis highlights meaning; a pause before a key word makes it stand out.",
+    "es": "Variar el énfasis destaca el significado; una pausa antes de una palabra clave la hace sobresalir."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q05",
+   "objective": "o1",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "A speaker rushes through every sentence at the same pace. What is the most likely effect on listeners?",
+    "es": "Un orador dice todas las oraciones de corrido y al mismo ritmo. ¿Cuál es el efecto más probable en el público?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "They have less time to process meaning and may miss the key idea.",
+      "es": "Tiene menos tiempo para procesar el significado y puede perder la idea clave."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "They remember more, because the speech is shorter and tighter.",
+      "es": "Recuerda más, porque el discurso es más corto y compacto."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "They focus better, because there are no pauses they have to fill.",
+      "es": "Se concentra mejor, porque no hay pausas que tenga que llenar."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Nothing changes; pace doesn't affect understanding.",
+      "es": "No cambia nada; el ritmo no afecta la comprensión."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The lesson's “hard to follow” example shows that without pauses listeners have less time to process meaning.",
+    "es": "El ejemplo de la lección muestra que, sin pausas, el público tiene menos tiempo para procesar el significado."
+   },
+   "review": "c05"
+  },
+  {
+   "id": "q06",
+   "objective": "o1",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "A student has a quiet voice because of a medical condition. Which approach matches the lesson?",
+    "es": "Un estudiante tiene la voz baja por una condición médica. ¿Qué enfoque coincide con la lección?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Practice projecting loudly until everyone in the room can hear.",
+      "es": "Practicar proyectar la voz muy fuerte hasta que todo el salón oiga."
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Don't strain; use available supports when needed.",
+      "es": "No forzar la voz; usar los apoyos disponibles cuando haga falta."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Ask to skip speaking activities instead.",
+      "es": "Pedir que lo dispensen de las actividades orales."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Speak faster and closer to the front to make up for volume.",
+      "es": "Hablar más rápido y más cerca del frente para compensar el volumen."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The lesson says not to strain your voice and to use available supports, such as a microphone or an approved accommodation.",
+    "es": "La lección dice que no hay que forzar la voz y que se usen los apoyos disponibles, como un micrófono o una adaptación autorizada."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q07",
+   "objective": "o2",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "What does the lesson suggest instead of reading your notes continuously?",
+    "es": "¿Qué sugiere la lección en lugar de leer tus notas todo el tiempo?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Look toward different listeners when comfortable and appropriate.",
+      "es": "Mirar hacia distintas personas del público cuando sea cómodo y apropiado."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Pick one friendly face and look only at them.",
+      "es": "Elegir una cara amable y mirar solo a esa persona."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Close your eyes to concentrate.",
+      "es": "Cerrar los ojos para concentrarte."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Keep your eyes on your notes the whole time so you don't lose your place.",
+      "es": "Mantener la vista en tus notas todo el tiempo para no perder el hilo."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Looking toward different listeners helps you connect. The lesson adds “when comfortable and appropriate.”",
+    "es": "Mirar hacia distintas personas te ayuda a conectar. La lección agrega «cuando sea cómodo y apropiado»."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q08",
+   "objective": "o2",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "Which gesture choice best supports a message?",
+    "es": "¿Qué uso de los gestos apoya mejor un mensaje?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Natural gestures that fit what you're saying",
+      "es": "Gestos naturales que acompañan lo que dices"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Copying the exact movements of a speaker you admire",
+      "es": "Copiar los movimientos exactos de un orador que admiras"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Moving constantly so the audience stays alert",
+      "es": "Moverse todo el tiempo para que el público siga atento"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Keeping your hands in your pockets",
+      "es": "Mantener las manos en los bolsillos"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The goal is clear communication with natural gestures, not copying someone else's style.",
+    "es": "El objetivo es comunicar con claridad usando gestos naturales, no copiar el estilo de otra persona."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q09",
+   "objective": "o2",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "A classmate rarely makes eye contact while presenting. What should you keep in mind?",
+    "es": "Un compañero casi no hace contacto visual al presentar. ¿Qué debes tener en cuenta?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Eye contact varies across cultures and people; accommodations are respected.",
+      "es": "El contacto visual varía según la cultura y la persona; las adaptaciones se respetan."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "It proves they didn't prepare.",
+      "es": "Demuestra que no se preparó."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "It means they're probably not confident in their topic yet.",
+      "es": "Significa que probablemente aún no confía en su tema."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "You should point it out during the speech.",
+      "es": "Debes señalarlo durante el discurso."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The lesson says eye contact, movement and posture vary across cultures and individuals, and approved accommodations are respected.",
+    "es": "La lección dice que el contacto visual, el movimiento y la postura varían según la cultura y la persona, y que se respetan las adaptaciones autorizadas."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q10",
+   "objective": "o2",
+   "tier": 2,
+   "kind": "multi",
+   "prompt": {
+    "en": "Select ALL the choices that help a speaker connect with an audience.",
+    "es": "Selecciona TODAS las opciones que ayudan a un orador a conectar con el público."
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "A stable posture",
+      "es": "Una postura estable"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Looking toward different parts of the room when comfortable",
+      "es": "Mirar hacia distintas partes del salón cuando sea cómodo"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Natural gestures",
+      "es": "Gestos naturales"
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Reading every sentence without looking up",
+      "es": "Leer cada oración sin levantar la vista"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Posture, gaze and natural gestures support connection; reading continuously works against it.",
+    "es": "La postura, la mirada y los gestos naturales favorecen la conexión; leer todo el tiempo va en contra."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q11",
+   "objective": "o2",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "During partner practice, your partner says, “I couldn't tell what your main idea was.” What is the best next step?",
+    "es": "Durante la práctica en parejas, tu compañero dice: «No pude saber cuál era tu idea principal». ¿Cuál es el mejor paso siguiente?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Try one adjustment, such as a pause or emphasis, and say it again.",
+      "es": "Probar un ajuste, como una pausa o un énfasis, y decirlo de nuevo."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Explain to your partner that they may not have been listening closely enough.",
+      "es": "Explicarle a tu compañero que quizá no estaba escuchando con suficiente atención."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Change your voice, gaze and posture all at once next time.",
+      "es": "Cambiar la voz, la mirada y la postura a la vez la próxima vez."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Keep going without changing anything.",
+      "es": "Seguir sin cambiar nada."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The practice card asks you to try one adjustment to voice, gaze or posture and check again.",
+    "es": "La tarjeta de práctica pide probar un ajuste en la voz, la mirada o la postura y volver a comprobar."
+   },
+   "review": "c07"
+  },
+  {
+   "id": "q12",
+   "objective": "o3",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "What is vocal delivery?",
+    "es": "¿Qué es la presentación vocal?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "How you use your voice to communicate meaning",
+      "es": "Cómo usas tu voz para comunicar significado"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "The words you've written in your notes",
+      "es": "Las palabras que escribiste en tus notas"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "The way you stand",
+      "es": "La forma en que te paras"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "How you choose and narrow the topic of your speech",
+      "es": "Cómo eliges y delimitas el tema de tu discurso"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Vocal delivery is how you use your voice to communicate meaning.",
+    "es": "La presentación vocal es cómo usas tu voz para comunicar significado."
+   },
+   "review": "c02"
+  },
+  {
+   "id": "q13",
+   "objective": "o3",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "The way you position your body while speaking is your…",
+    "es": "La forma en que colocas tu cuerpo al hablar es tu…"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "posture",
+      "es": "postura"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "pace",
+      "es": "ritmo"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "channel",
+      "es": "canal"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "feedback",
+      "es": "retroalimentación"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Posture is the way you position your body.",
+    "es": "La postura es la forma en que colocas tu cuerpo."
+   },
+   "review": "c02"
+  },
+  {
+   "id": "q14",
+   "objective": "o3",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "After practice you say, “Your feedback helped me slow down.” Which communication-process term are you using correctly?",
+    "es": "Después de practicar dices: «Tu retroalimentación me ayudó a hablar más despacio». ¿Qué término del proceso de comunicación estás usando correctamente?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Feedback: your partner's response helped you adjust.",
+      "es": "Retroalimentación: la respuesta de tu compañero te ayudó a adaptarte."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Noise: your partner's comment interrupted you.",
+      "es": "Ruido: el comentario de tu compañero te interrumpió."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Channel: your partner's comment carried the message back to you.",
+      "es": "Canal: el comentario de tu compañero te devolvió el mensaje."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Context: your partner changed the room.",
+      "es": "Contexto: tu compañero cambió el salón."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Feedback is a response that gives information about how a message was received, which you then use to adjust.",
+    "es": "La retroalimentación es una respuesta que informa cómo se recibió un mensaje, y que luego usas para adaptarte."
+   },
+   "review": "c07"
+  },
+  {
+   "id": "q15",
+   "objective": "o3",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "A speaker looks toward listeners on both sides of the room. Which delivery term describes this?",
+    "es": "Un orador mira hacia el público de ambos lados del salón. ¿Qué término de presentación describe esto?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Pace",
+      "es": "Ritmo"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Eye contact",
+      "es": "Contacto visual"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Vocal delivery",
+      "es": "Presentación vocal"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Semantic noise",
+      "es": "Ruido semántico"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Eye contact means directing your gaze toward listeners when appropriate.",
+    "es": "El contacto visual consiste en dirigir la mirada hacia el público cuando es apropiado."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q16",
+   "objective": "o4",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "A listener frowns during your speech. How should you interpret it?",
+    "es": "Una persona del público frunce el ceño durante tu discurso. ¿Cómo debes interpretarlo?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "As evidence to consider, not proof of the listener's attitude",
+      "es": "Como una evidencia que hay que considerar, no como prueba de su actitud"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "As a clear sign that the listener disagrees with the point you made",
+      "es": "Como una señal clara de que no está de acuerdo con la idea que planteaste"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "As a signal to stop and ask what's wrong",
+      "es": "Como una señal para detenerte y preguntar qué pasa"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "As irrelevant to your delivery",
+      "es": "Como algo irrelevante para tu presentación"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Nonverbal cues are evidence to consider, not proof; the frown could mean concentration or confusion.",
+    "es": "Las señales no verbales son evidencia que hay que considerar, no pruebas; el ceño fruncido podría indicar concentración o confusión."
+   },
+   "review": "c08",
+   "path": "col"
+  },
+  {
+   "id": "q17",
+   "objective": "o4",
+   "tier": 3,
+   "kind": "multi",
+   "prompt": {
+    "en": "A speaker pauses for three seconds mid-sentence. Select ALL the reasonable interpretations, according to the lesson.",
+    "es": "Un orador hace una pausa de tres segundos a mitad de una oración. Según la lección, selecciona TODAS las interpretaciones razonables."
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Planning what to say next",
+      "es": "Está pensando qué decir a continuación"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Adding emphasis",
+      "es": "Está agregando énfasis"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Uncertainty",
+      "es": "Siente inseguridad"
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Proof that the speaker didn't prepare",
+      "es": "Es prueba de que no se preparó"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A pause can reflect planning, emphasis or uncertainty. Context and feedback help you decide; it isn't proof of anything.",
+    "es": "Una pausa puede reflejar planificación, énfasis o inseguridad. El contexto y la retroalimentación ayudan a decidir; no es prueba de nada."
+   },
+   "review": "c08",
+   "path": "col"
+  },
+  {
+   "id": "q18",
+   "objective": "o4",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "Two peers give conflicting feedback: one says you spoke too slowly, the other too fast. What is the best way to use it?",
+    "es": "Dos compañeros te dan retroalimentación contradictoria: uno dice que hablaste muy despacio y otro, muy rápido. ¿Cuál es la mejor forma de usarla?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Ask where in the speech each noticed it and consider the context.",
+      "es": "Preguntar en qué parte del discurso lo notó cada uno y considerar el contexto."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Ignore both, since they disagree.",
+      "es": "Ignorar a ambos, ya que no coinciden."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Follow whichever peer you like more.",
+      "es": "Hacerle caso al compañero que te cae mejor."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Speed up everywhere to be safe.",
+      "es": "Hablar más rápido en todo el discurso por si acaso."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Feedback is evidence to interpret in context. Asking where each listener noticed the pace may show both were right about different parts.",
+    "es": "La retroalimentación es evidencia que se interpreta en su contexto. Preguntar dónde notó cada uno el ritmo puede mostrar que ambos tenían razón sobre partes distintas."
+   },
+   "review": "c08",
+   "path": "col"
+  }
+ ],
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
+}

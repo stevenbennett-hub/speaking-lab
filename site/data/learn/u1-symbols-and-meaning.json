@@ -1,0 +1,871 @@
+{
+ "schema": 1,
+ "id": "u1-symbols-and-meaning",
+ "version": "0.2.0",
+ "status": "approved",
+ "review": {
+  "en": "approved",
+  "es": "approved"
+ },
+ "updated": "2026-11-29",
+ "changes": [
+  {
+   "version": "0.1.0",
+   "date": "2026-11-28",
+   "by": "ChatGPT",
+   "note": "Original bilingual handoff (Speaking-Lab-M1-Symbols-and-Meaning-Handoff.zip): 10 cards, vocabulary, interactions, SkillScore draft, dialogue draft, diagrams."
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-11-29",
+   "by": "Claude (directed by Mr. Bennett, Nov 28 §6 decisions and Nov 29 overnight directive; isolated candidate, not authorized for integration)",
+   "note": "Mapped to the production schema (cards keep the handoff ids and order; c11–c15 added: three vocabulary cards and two example cards carrying the dog/speech paired interpretations and the clarification contrast). Approved academic corrections: edition note on the quotation (c01); icons vs symbols (c02); corrected bilingual SVGs for 05 and 06; the college example uses “done” so “ready” appears in one scenario only. Directive: c10 adds positive, negative, mixed or neutral associations from experience, culture and interaction; takeaways connect empathy, respectful audience behavior, communication apprehension and ethical word choice. Spanish additions are drafts for a fluent reviewer."
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-11-29",
+   "by": "Claude (morning review)",
+   "note": "Split the long experience card: c10 keeps the dog and speech examples with the diagram; new c16 explains where associations come from (positive, negative, mixed or neutral), what symbols can do, and that no one has to share a painful experience. Text unchanged, only divided."
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-11-29",
+   "by": "Claude (D-SYM-6)",
+   "note": "Streamlined for cognitive load (Mr. Bennett, D-SYM-6): the example card c13 removed because it repeated c10's dog and speech examples (c10 keeps both, with the diagram); its scenario question moves to c16. The two vocabulary cards stay separate (the validator's 1–4 terms per card keeps each set short). Lesson text is unchanged; 14 → 13 high school cards, 16 → 15 college cards."
+  }
+ ],
+ "authors": [
+  {
+   "role": "curriculum",
+   "name": "ChatGPT"
+  },
+  {
+   "role": "translation",
+   "name": "ChatGPT"
+  },
+  {
+   "role": "adaptation",
+   "name": "Claude"
+  }
+ ],
+ "title": {
+  "en": "What’s in a Name? — Symbols and Meaning",
+  "es": "¿Qué hay en un nombre? — Símbolos y significado"
+ },
+ "summary": {
+  "en": "Explore how people create, share and clarify meaning.",
+  "es": "Explora cómo las personas crean, comparten y aclaran significados."
+ },
+ "essentialQuestion": {
+  "en": "How can the same symbol communicate different meanings?",
+  "es": "¿Cómo puede un mismo símbolo comunicar significados distintos?"
+ },
+ "minutes": {
+  "hs": 14,
+  "col": 17
+ },
+ "path": "all",
+ "alignment": {
+  "unit": 1,
+  "module": "communication",
+  "topic": "symbols-and-meaning",
+  "textbook": [
+   {
+    "chapter": 1,
+    "section": "1.3"
+   }
+  ]
+ },
+ "objectives": {
+  "learn": {
+   "en": "I can explain how symbols represent ideas, distinguish denotation from connotation, and explain how experience and context affect meaning and respectful communication.",
+   "es": "Puedo explicar cómo los símbolos representan ideas, distinguir la denotación de la connotación y explicar cómo la experiencia y el contexto influyen en el significado y la comunicación respetuosa."
+  },
+  "lang": {
+   "en": "I can use symbol, thought, referent, denotation, connotation and context in my own examples.",
+   "es": "Puedo usar símbolo, pensamiento, referente, denotación, connotación y contexto en mis propios ejemplos."
+  },
+  "college": {
+   "en": "I can distinguish signifier from signified and explain how people negotiate meaning through interaction.",
+   "es": "Puedo distinguir significante de significado y explicar cómo las personas negocian el significado mediante la interacción."
+  }
+ },
+ "sources": [
+  {
+   "id": "s1",
+   "type": "original",
+   "title": "Original instructional synthesis for The Speaking Lab",
+   "author": "ChatGPT",
+   "license": "original",
+   "use": "written",
+   "notes": "Symbols and Meaning handoff, Nov 28, 2026; adapted by Claude, Nov 29. Fictional examples; no legacy text or images reproduced. Concepts named, not quoted: Ogden and Richards (The Meaning of Meaning, 1923), Saussure (Course in General Linguistics, 1916), Mead and Blumer (symbolic interactionism, 1969)."
+  },
+  {
+   "id": "s2",
+   "type": "textbook",
+   "title": "Exploring Public Speaking — libretexts-4e, Chapter 1",
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/01:_The_Basics_of_Public_Speaking",
+   "license": "CC BY-NC-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "use": "aligned",
+   "notes": "Chapter-level alignment."
+  },
+  {
+   "id": "s3",
+   "type": "oer",
+   "title": "William Shakespeare, Romeo and Juliet, Act 2, Scene 2",
+   "author": "William Shakespeare",
+   "license": "public domain",
+   "use": "quoted",
+   "notes": "Editions vary (“by any other name” / “by any other word”); the Spanish line is the handoff's own teaching translation."
+  }
+ ],
+ "readings": [
+  {
+   "id": "r1",
+   "edition": "libretexts-4e",
+   "path": "hs",
+   "role": "explore",
+   "chapter": 1,
+   "title": {
+    "en": "The Basics of Public Speaking",
+    "es": "The Basics of Public Speaking (en inglés)"
+   },
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/01:_The_Basics_of_Public_Speaking",
+   "why": {
+    "en": "Review how meaning is created in Chapter 1.",
+    "es": "Repasa cómo se crea el significado en el capítulo 1."
+   }
+  },
+  {
+   "id": "r2",
+   "edition": "manifold-4.2",
+   "path": "col",
+   "role": "explore",
+   "chapter": 1,
+   "title": {
+    "en": "The Basics of Public Speaking",
+    "es": "The Basics of Public Speaking (en inglés)"
+   },
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/68cc432b-1be1-4172-8dd0-0e1c8a03acb8",
+   "why": {
+    "en": "Review how meaning is created in Chapter 1.",
+    "es": "Repasa cómo se crea el significado en el capítulo 1."
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "c01",
+   "type": "intro",
+   "heading": {
+    "en": "What’s in a name?",
+    "es": "¿Qué hay en un nombre?"
+   },
+   "sourceIds": [
+    "s1",
+    "s3"
+   ],
+   "body": {
+    "en": [
+     "“What’s in a name? That which we call a rose by any other name would smell as sweet.” — Juliet, Romeo and Juliet, Act II, Scene II. Juliet questions why Romeo’s family name matters so much. A name is not the person. Yet a name can carry shared history and real consequences. If we used a different word for a rose, the flower would not change. (Editions vary: the Folger text, following the early printings, reads “by any other word.”)"
+    ],
+    "es": [
+     "«¿Qué hay en un nombre? Lo que llamamos rosa, con cualquier otro nombre, olería igual de dulce». — Julieta, Romeo y Julieta, acto II, escena II (traducción didáctica propia). Julieta se pregunta por qué importa tanto el apellido de Romeo. Un nombre no es la persona. Sin embargo, puede transmitir una historia compartida y tener consecuencias reales. Si usáramos otra palabra para una rosa, la flor no cambiaría. (Las ediciones varían: el texto de Folger, siguiendo las primeras impresiones, dice «by any other word».)"
+    ]
+   },
+   "readingIds": [
+    "r1",
+    "r2"
+   ],
+   "image": {
+    "src": {
+     "en": "media/learn/u1-symbols-and-meaning/01-rose-opening-en.svg",
+     "es": "media/learn/u1-symbols-and-meaning/01-rose-opening-es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "ai": false,
+    "license": "original",
+    "alt": {
+     "en": "A rose rests on an open book beside labels about symbols and meaning.",
+     "es": "Una rosa descansa sobre un libro abierto junto a etiquetas sobre símbolos y significado."
+    },
+    "credit": "Original bilingual diagram by ChatGPT for The Speaking Lab (Symbols and Meaning handoff, Nov 28, 2026); draft, placed unchanged.",
+    "text": {
+     "en": "Rose / rosa: different words, one kind of flower. The label can change; the flower stays a flower. Juliet questions why a family name carries such consequences.",
+     "es": "Rose / rosa: palabras distintas, un mismo tipo de flor. La etiqueta puede cambiar; la flor sigue siendo una flor. Julieta se pregunta por qué un apellido tiene tantas consecuencias."
+    }
+   }
+  },
+  {
+   "id": "c02",
+   "type": "concept",
+   "heading": {
+    "en": "Words are symbols",
+    "es": "Las palabras son símbolos"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "A symbol represents something through a learned association. A flower is not the word rose. English speakers often use rose; Spanish speakers use rosa. Neither sound is inherently the flower. Communities learn conventions, so we cannot simply invent a new word and expect others to understand. Images, gestures and signs can communicate too; some resemble what they represent, and these are often called icons rather than symbols."
+    ],
+    "es": [
+     "Un símbolo representa algo mediante una asociación aprendida. Una flor no es la palabra rosa. En inglés se suele decir rose; en español, rosa. Ninguno de esos sonidos es la flor en sí. Las comunidades aprenden convenciones, así que no podemos inventar una palabra y esperar que todos la entiendan. Las imágenes, los gestos y las señales también comunican; algunos se parecen a lo que representan; a estos se les suele llamar íconos y no símbolos."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-symbols-and-meaning/02-words-are-symbols-en.svg",
+     "es": "media/learn/u1-symbols-and-meaning/02-words-are-symbols-es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "ai": false,
+    "license": "original",
+    "alt": {
+     "en": "The word rose or rosa is a learned symbol; the thought is a concept; the referent is a particular flower.",
+     "es": "Rose o rosa es un símbolo aprendido; el pensamiento es un concepto; el referente es una flor concreta."
+    },
+    "credit": "Original bilingual diagram by ChatGPT for The Speaking Lab (Symbols and Meaning handoff, Nov 28, 2026); draft, placed unchanged."
+   }
+  },
+  {
+   "id": "c11",
+   "type": "vocabulary",
+   "heading": {
+    "en": "Words for meaning",
+    "es": "Palabras para hablar del significado"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "terms": [
+    "symbol",
+    "thought-reference",
+    "referent",
+    "convention"
+   ]
+  },
+  {
+   "id": "c03",
+   "type": "concept",
+   "heading": {
+    "en": "The triangle of meaning",
+    "es": "El triángulo del significado"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "The word “home” is a symbol. The idea you form is a thought or reference. A particular place someone lives is a referent. Ogden and Richards used a triangle to show these relationships. The dashed base means the word does not connect directly to a specific thing without interpretation. Two people may imagine different homes."
+    ],
+    "es": [
+     "La palabra «hogar» es un símbolo. La idea que formas es un pensamiento o referencia. Un lugar concreto donde vive alguien es un referente. Ogden y Richards usaron un triángulo para mostrar estas relaciones. La base discontinua indica que la palabra no se vincula directamente con una cosa concreta sin interpretación. Dos personas pueden imaginar hogares distintos."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-symbols-and-meaning/03-triangle-en.svg",
+     "es": "media/learn/u1-symbols-and-meaning/03-triangle-es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "ai": false,
+    "license": "original",
+    "alt": {
+     "en": "A triangle connects symbol, thought and referent; the symbol–referent base is dashed to show an indirect relationship.",
+     "es": "Un triángulo conecta símbolo, pensamiento y referente; la base discontinua indica la relación indirecta entre símbolo y referente."
+    },
+    "credit": "Original bilingual diagram by ChatGPT for The Speaking Lab (Symbols and Meaning handoff, Nov 28, 2026); draft, placed unchanged."
+   }
+  },
+  {
+   "id": "c04",
+   "type": "concept",
+   "heading": {
+    "en": "Beyond the dictionary",
+    "es": "Más allá del diccionario"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "Denotation is a conventional literal meaning. Connotation is an association a word carries, such as a feeling or cultural connection. Home can denote a place where someone lives; it may suggest comfort, conflict, memories or belonging. Associations are not universal. A speaker can choose words with similar denotations but different connotations."
+    ],
+    "es": [
+     "La denotación es un significado literal convencional. La connotación es una asociación que transmite una palabra, como un sentimiento o un vínculo cultural. Hogar puede denotar un lugar donde alguien vive y sugerir comodidad, conflicto, recuerdos o pertenencia. Las asociaciones no son universales. Quien habla puede elegir palabras con denotaciones similares y connotaciones distintas."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-symbols-and-meaning/04-denotation-connotation-en.svg",
+     "es": "media/learn/u1-symbols-and-meaning/04-denotation-connotation-es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "ai": false,
+    "license": "original",
+    "alt": {
+     "en": "Home has a conventional definition; it may evoke different associations, including comfort, conflict or belonging.",
+     "es": "Hogar tiene una definición convencional; puede evocar distintas asociaciones, como comodidad, conflicto o pertenencia."
+    },
+    "credit": "Original bilingual diagram by ChatGPT for The Speaking Lab (Symbols and Meaning handoff, Nov 28, 2026); draft, placed unchanged."
+   }
+  },
+  {
+   "id": "c12",
+   "type": "vocabulary",
+   "heading": {
+    "en": "Definitions and associations",
+    "es": "Definiciones y asociaciones"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "terms": [
+    "denotation",
+    "connotation",
+    "context"
+   ]
+  },
+  {
+   "id": "c10",
+   "type": "concept",
+   "heading": {
+    "en": "Same symbol, different experiences",
+    "es": "Mismo símbolo, distintas experiencias"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "The word dog has a conventional meaning: a domesticated animal. Someone who has enjoyed dogs as companions may think of friendship and comfort. Someone who was bitten by a dog may associate that same word with fear or discomfort. Neither reaction changes the animal’s definition. The word speech can also evoke excitement for someone with positive speaking experiences, or worry for someone who was laughed at during a presentation."
+    ],
+    "es": [
+     "La palabra perro tiene un significado convencional: un animal domesticado. Alguien que ha disfrutado de la compañía de los perros puede pensar en amistad y comodidad. Alguien a quien mordió un perro puede asociar esa misma palabra con miedo o incomodidad. Ninguna reacción cambia la definición del animal. La palabra discurso también puede evocar entusiasmo en quien ha tenido buenas experiencias al hablar en público, o preocupación en quien recibió burlas durante una presentación."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-symbols-and-meaning/08-experience-en.svg",
+     "es": "media/learn/u1-symbols-and-meaning/08-experience-es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "ai": false,
+    "license": "original",
+    "alt": {
+     "en": "Diagram: the words dog and speech each keep one definition but carry different associations for people with different experiences.",
+     "es": "Diagrama: las palabras perro y discurso conservan una definición, pero tienen asociaciones distintas para personas con experiencias diferentes."
+    },
+    "credit": "Original bilingual diagram by ChatGPT for The Speaking Lab (Symbols and Meaning handoff, Nov 28, 2026); draft, placed unchanged."
+   }
+  },
+  {
+   "id": "c16",
+   "type": "concept",
+   "heading": {
+    "en": "Where associations come from",
+    "es": "De dónde vienen las asociaciones"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "Associations can be positive, negative, mixed or neutral, and they grow from personal experience, culture and the people we interact with. A symbol can encourage, include, warn, exclude or harm depending on how it is used and understood. Associations can change over time, but no one is required to feel differently or share a painful experience. We can choose supportive words and actions and clarify rather than assume."
+    ],
+    "es": [
+     "Las asociaciones pueden ser positivas, negativas, mixtas o neutrales, y surgen de la experiencia personal, la cultura y las personas con quienes interactuamos. Un símbolo puede animar, incluir, advertir, excluir o causar daño según cómo se use y se entienda. Las asociaciones pueden cambiar con el tiempo, pero nadie está obligado a sentir algo distinto ni a compartir una experiencia dolorosa. Podemos elegir palabras y acciones de apoyo y aclarar en lugar de suponer."
+    ]
+   }
+  },
+  {
+   "id": "c05",
+   "type": "concept",
+   "heading": {
+    "en": "Context and culture shape meaning",
+    "es": "El contexto y la cultura influyen en el significado"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "Respect can mean listening, allowing personal space, taking turns or using a calm tone. What a behavior means depends on the situation, community and person. Eye contact may be meaningful for some people and uncomfortable or inaccessible for others; it is not proof of respect. Do not guess a person’s interpretation from their identity. Ask a specific question and listen."
+    ],
+    "es": [
+     "El respeto puede significar escuchar, dejar espacio personal, respetar los turnos o usar un tono tranquilo. Lo que significa una conducta depende de la situación, la comunidad y la persona. El contacto visual puede ser significativo para algunas personas e incómodo o inaccesible para otras; no demuestra el respeto. No supongas cómo interpreta algo una persona por su identidad. Haz una pregunta concreta y escucha."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-symbols-and-meaning/05-culture-en.svg",
+     "es": "media/learn/u1-symbols-and-meaning/05-culture-es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "ai": false,
+    "license": "original",
+    "alt": {
+     "en": "Diagram: respect can mean listening, taking turns or personal space; clarify by asking. Eye contact is not proof of respect.",
+     "es": "Diagrama: el respeto puede significar escuchar, respetar los turnos o el espacio personal; aclara preguntando. El contacto visual no es prueba de respeto."
+    },
+    "credit": "Original bilingual diagram by ChatGPT for The Speaking Lab (Symbols and Meaning handoff, Nov 28, 2026); draft, placed unchanged."
+   }
+  },
+  {
+   "id": "c06",
+   "type": "concept",
+   "heading": {
+    "en": "Names, labels and belonging",
+    "es": "Nombres, etiquetas y pertenencia"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "A name can connect someone with relationships, community or history. Ask how a person wants their name said, listen and use their preference. A label such as “quiet” can describe a moment but does not define a person. Words may influence how others act. We can revise interpretations when we learn more."
+    ],
+    "es": [
+     "Un nombre puede vincular a alguien con sus relaciones, su comunidad o su historia. Pregunta cómo prefiere que pronuncien su nombre, escucha y respeta su preferencia. Una etiqueta como «callado» puede describir un momento, pero no define a una persona. Las palabras pueden influir en la conducta de los demás. Podemos revisar nuestras interpretaciones al aprender más."
+    ]
+   },
+   "image": {
+    "src": {
+     "en": "media/learn/u1-symbols-and-meaning/06-identity-en.svg",
+     "es": "media/learn/u1-symbols-and-meaning/06-identity-es.svg"
+    },
+    "present": true,
+    "kind": "diagram",
+    "ai": false,
+    "license": "original",
+    "alt": {
+     "en": "Diagram: ask how a person says their name, listen and use their preference; a label does not define the whole person.",
+     "es": "Diagrama: pregunta cómo dice una persona su nombre, escucha y usa su preferencia; una etiqueta no define a toda la persona."
+    },
+    "credit": "Original bilingual diagram by ChatGPT for The Speaking Lab (Symbols and Meaning handoff, Nov 28, 2026); draft, placed unchanged."
+   }
+  },
+  {
+   "id": "c14",
+   "type": "example",
+   "heading": {
+    "en": "Clarify instead of assuming",
+    "es": "Aclara en lugar de suponer"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "examples": [
+    {
+     "kind": "example",
+     "label": {
+      "en": "A clarifying question",
+      "es": "Una pregunta para aclarar"
+     },
+     "text": {
+      "en": "“When you say the outline should be ‘short,’ do you mean one page or five main points?”",
+      "es": "«Cuando dices que el esquema debe ser ‘corto’, ¿te refieres a una página o a cinco ideas principales?»"
+     },
+     "why": {
+      "en": "It names the word that could be understood differently and offers concrete meanings to choose from.",
+      "es": "Nombra la palabra que podría entenderse de otra manera y ofrece significados concretos para elegir."
+     }
+    },
+    {
+     "kind": "nonExample",
+     "label": {
+      "en": "An assumption",
+      "es": "Una suposición"
+     },
+     "text": {
+      "en": "“Short obviously means two minutes. Everyone knows that.”",
+      "es": "«Corto obviamente significa dos minutos. Todo el mundo lo sabe»."
+     },
+     "why": {
+      "en": "It treats one person's association as the only meaning and closes the conversation.",
+      "es": "Trata la asociación de una persona como el único significado y cierra la conversación."
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "type": "practice",
+   "heading": {
+    "en": "The Symbol Lab",
+    "es": "El laboratorio de símbolos"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "mode": "solo",
+   "minutes": 3,
+   "prompt": {
+    "en": "Choose a word, explore possible associations, then compare interpretations of a fictional situation. Explain which meaning is conventional, which is an association and what question could clarify the speaker’s meaning. You do not need to share personal information.",
+    "es": "Elige una palabra, explora posibles asociaciones y luego compara interpretaciones de una situación ficticia. Explica cuál es el significado convencional, cuál es una asociación y qué pregunta podría aclarar la intención de quien habla. No necesitas compartir información personal."
+   },
+   "frames": {
+    "en": [
+     "Both people know that ___ means ___.",
+     "One associates it with ___, while the other associates it with ___.",
+     "I can clarify by asking ___."
+    ],
+    "es": [
+     "Ambas personas saben que ___ significa ___.",
+     "Una lo asocia con ___, mientras que la otra lo asocia con ___.",
+     "Puedo aclararlo preguntando ___."
+    ]
+   },
+   "symbolLab": {
+    "words": [
+     {
+      "word": {
+       "en": "Home",
+       "es": "Hogar"
+      },
+      "denotation": {
+       "en": "A place where someone lives",
+       "es": "Lugar donde vive alguien"
+      },
+      "choices": [
+       {
+        "en": "Belonging",
+        "es": "Pertenencia"
+       },
+       {
+        "en": "Comfort",
+        "es": "Comodidad"
+       },
+       {
+        "en": "Stress",
+        "es": "Estrés"
+       },
+       {
+        "en": "Memories",
+        "es": "Recuerdos"
+       },
+       {
+        "en": "Responsibility",
+        "es": "Responsabilidad"
+       },
+       {
+        "en": "Another meaning / prefer not to answer",
+        "es": "Otro significado / prefiero no responder"
+       }
+      ]
+     },
+     {
+      "word": {
+       "en": "Respect",
+       "es": "Respeto"
+      },
+      "denotation": {
+       "en": "Consideration for others",
+       "es": "Consideración hacia los demás"
+      },
+      "choices": [
+       {
+        "en": "Listening",
+        "es": "Escuchar"
+       },
+       {
+        "en": "Personal space",
+        "es": "Espacio personal"
+       },
+       {
+        "en": "Taking turns",
+        "es": "Respetar los turnos"
+       },
+       {
+        "en": "Courtesy",
+        "es": "Cortesía"
+       },
+       {
+        "en": "Fairness",
+        "es": "Equidad"
+       },
+       {
+        "en": "Another meaning / prefer not to answer",
+        "es": "Otro significado / prefiero no responder"
+       }
+      ]
+     },
+     {
+      "word": {
+       "en": "Dog",
+       "es": "Perro"
+      },
+      "denotation": {
+       "en": "A domesticated animal",
+       "es": "Un animal domesticado"
+      },
+      "choices": [
+       {
+        "en": "Companionship",
+        "es": "Compañía"
+       },
+       {
+        "en": "Play",
+        "es": "Juego"
+       },
+       {
+        "en": "Fear",
+        "es": "Miedo"
+       },
+       {
+        "en": "Responsibility",
+        "es": "Responsabilidad"
+       },
+       {
+        "en": "No particular feeling",
+        "es": "Ningún sentimiento particular"
+       },
+       {
+        "en": "Prefer not to answer",
+        "es": "Prefiero no responder"
+       }
+      ]
+     },
+     {
+      "word": {
+       "en": "Speech",
+       "es": "Discurso"
+      },
+      "denotation": {
+       "en": "A spoken presentation to an audience",
+       "es": "Una presentación oral ante un público"
+      },
+      "choices": [
+       {
+        "en": "Opportunity",
+        "es": "Oportunidad"
+       },
+       {
+        "en": "Pride",
+        "es": "Orgullo"
+       },
+       {
+        "en": "Anxiety",
+        "es": "Ansiedad"
+       },
+       {
+        "en": "Embarrassment",
+        "es": "Vergüenza"
+       },
+       {
+        "en": "No particular feeling",
+        "es": "Ningún sentimiento particular"
+       },
+       {
+        "en": "Prefer not to answer",
+        "es": "Prefiero no responder"
+       }
+      ]
+     }
+    ],
+    "note": {
+     "en": "These are possible associations, not right or wrong answers. Compare fictional interpretations and ask what context would help.",
+     "es": "Son asociaciones posibles, no respuestas correctas o incorrectas. Compara interpretaciones ficticias y pregunta qué contexto ayudaría."
+    }
+   }
+  },
+  {
+   "id": "c15",
+   "type": "vocabulary",
+   "heading": {
+    "en": "College extension: terms",
+    "es": "Extensión universitaria: términos"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "terms": [
+    "signifier",
+    "signified",
+    "symbolic-interactionism"
+   ],
+   "path": "col"
+  },
+  {
+   "id": "c08",
+   "type": "concept",
+   "heading": {
+    "en": "College extension: signs and interaction",
+    "es": "Ampliación universitaria: signos e interacción"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "body": {
+    "en": [
+     "In Saussure’s model, a signifier is a perceptible form (such as a spoken or written word) and the signified is its associated concept, not the external object. The relationship is largely conventional. In symbolic interactionism (associated with Mead and developed by Blumer), people act toward things based on meanings that arise and are interpreted through interaction. These are related but distinct frameworks. A group can negotiate what “done” means for a project by explaining its criteria."
+    ],
+    "es": [
+     "En el modelo de Saussure, el significante es una forma perceptible (por ejemplo, una palabra oral o escrita) y el significado es el concepto asociado, no el objeto externo. La relación es en gran medida convencional. En el interaccionismo simbólico (asociado con Mead y desarrollado por Blumer), las personas actúan según significados que surgen y se interpretan en la interacción. Son marcos relacionados, pero distintos. Un grupo puede negociar qué significa «terminado» en un proyecto explicando sus criterios."
+    ]
+   },
+   "path": "col"
+  },
+  {
+   "id": "c09",
+   "type": "takeaways",
+   "heading": {
+    "en": "Take meaning with you",
+    "es": "Lleva contigo el significado"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "points": {
+    "en": [
+     "A symbol is not the thing it represents; shared conventions help us understand each other.",
+     "Associations can be positive, negative, mixed or neutral, shaped by experience, culture and interaction.",
+     "Empathy as an audience: the word speech may feel exciting to one classmate and worrying to another.",
+     "Choose words responsibly and clarify instead of assuming: words can support or harm.",
+     "In transactional communication, people interpret messages and adjust through feedback."
+    ],
+    "es": [
+     "Un símbolo no es la cosa que representa; las convenciones compartidas nos ayudan a entendernos.",
+     "Las asociaciones pueden ser positivas, negativas, mixtas o neutrales, según la experiencia, la cultura y la interacción.",
+     "Empatía como público: la palabra discurso puede emocionar a un compañero y preocupar a otro.",
+     "Elige las palabras con responsabilidad y aclara en lugar de suponer: las palabras pueden apoyar o causar daño.",
+     "En la comunicación transaccional, las personas interpretan los mensajes y se ajustan mediante la retroalimentación."
+    ]
+   }
+  }
+ ],
+ "vocabulary": [
+  {
+   "id": "symbol",
+   "term": {
+    "en": "symbol",
+    "es": "símbolo"
+   },
+   "def": {
+    "en": "A learned sign used to represent something.",
+    "es": "Signo aprendido que se usa para representar algo."
+   },
+   "cognate": true
+  },
+  {
+   "id": "thought-reference",
+   "term": {
+    "en": "thought / reference",
+    "es": "pensamiento / referencia"
+   },
+   "def": {
+    "en": "The concept someone associates with a symbol.",
+    "es": "Concepto que alguien asocia con un símbolo."
+   }
+  },
+  {
+   "id": "referent",
+   "term": {
+    "en": "referent",
+    "es": "referente"
+   },
+   "def": {
+    "en": "The particular thing a sign refers to.",
+    "es": "Aquello concreto a lo que se refiere un signo."
+   }
+  },
+  {
+   "id": "convention",
+   "term": {
+    "en": "convention",
+    "es": "convención"
+   },
+   "def": {
+    "en": "A shared, learned way of using a sign.",
+    "es": "Forma compartida y aprendida de usar un signo."
+   },
+   "cognate": true
+  },
+  {
+   "id": "denotation",
+   "term": {
+    "en": "denotation",
+    "es": "denotación"
+   },
+   "def": {
+    "en": "A conventional literal meaning.",
+    "es": "Significado literal convencional."
+   },
+   "cognate": true
+  },
+  {
+   "id": "connotation",
+   "term": {
+    "en": "connotation",
+    "es": "connotación"
+   },
+   "def": {
+    "en": "An association linked to a word or sign.",
+    "es": "Asociación vinculada a una palabra o signo."
+   },
+   "cognate": true
+  },
+  {
+   "id": "context",
+   "term": {
+    "en": "context",
+    "es": "contexto"
+   },
+   "def": {
+    "en": "Circumstances that help shape interpretation.",
+    "es": "Circunstancias que influyen en la interpretación."
+   },
+   "cognate": true
+  },
+  {
+   "id": "signifier",
+   "term": {
+    "en": "signifier",
+    "es": "significante"
+   },
+   "def": {
+    "en": "The perceptible form of a sign.",
+    "es": "Forma perceptible de un signo."
+   },
+   "path": "col"
+  },
+  {
+   "id": "signified",
+   "term": {
+    "en": "signified",
+    "es": "significado"
+   },
+   "def": {
+    "en": "The concept associated with a signifier.",
+    "es": "Concepto asociado a un significante."
+   },
+   "path": "col"
+  },
+  {
+   "id": "symbolic-interactionism",
+   "term": {
+    "en": "symbolic interactionism",
+    "es": "interaccionismo simbólico"
+   },
+   "def": {
+    "en": "An approach to meaning formed and interpreted through social interaction.",
+    "es": "Enfoque sobre el significado formado e interpretado mediante la interacción social."
+   },
+   "path": "col"
+  }
+ ],
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
+}

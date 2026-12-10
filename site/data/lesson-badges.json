@@ -1,0 +1,82 @@
+{
+ "$comment": "C12 Phase B (Nov 27, 2026, draft): one lesson badge per concept lesson, earned at SkillScore 80+ (Advanced 90+, Mastery 100 are marks on the same badge). Every claim describes conceptual understanding shown in practice, never speaking performance. Names are the directive's, except 'Ethics in Communication' (the directive's 'Ethical Communicator' already names an applied badge in achievements.json; decision G2). Spanish needs human review. Phase C (Nov 27): unitAchievements (Communication Essentials = proficiency in every required Unit 1 lesson on the student's pathway + 80% on the Unit 1 practice quiz; draft).",
+ "version": 1,
+ "status": "approved",
+ "threshold": {
+  "badge": 80,
+  "advanced": 90,
+  "mastery": 100
+ },
+ "badges": [
+  {
+   "id": "meaning-maker",
+   "lesson": "u1-symbols-and-meaning",
+   "unit": 1,
+   "name": {
+    "en": "Meaning Maker",
+    "es": "Creador de significado"
+   },
+   "glyph": "star",
+   "claim": {
+    "en": "Explains how symbols carry shared definitions and personal associations, and chooses to clarify instead of assuming.",
+    "es": "Explica cómo los símbolos tienen definiciones compartidas y asociaciones personales, y elige aclarar en lugar de suponer."
+   }
+  },
+  {
+   "id": "confidence-builder",
+   "lesson": "u1-speech-anxiety",
+   "unit": 1,
+   "name": {
+    "en": "Confidence Builder",
+    "es": "Constructor de confianza"
+   },
+   "glyph": "climb",
+   "claim": {
+    "en": "Understands speech anxiety and strategies for managing it.",
+    "es": "Comprende la ansiedad al hablar en público y las estrategias para manejarla."
+   }
+  },
+  {
+   "id": "expressive-speaker",
+   "lesson": "u1-delivery-fundamentals",
+   "unit": 1,
+   "name": {
+    "en": "Expressive Speaker",
+    "es": "Orador expresivo"
+   },
+   "glyph": "mic",
+   "claim": {
+    "en": "Understands the vocal and nonverbal elements of delivery.",
+    "es": "Comprende los elementos vocales y no verbales de la presentación."
+   }
+  }
+ ],
+ "unitAchievements": [
+  {
+   "id": "communication-essentials",
+   "unit": 1,
+   "name": {
+    "en": "Communication Essentials",
+    "es": "Fundamentos de la comunicación"
+   },
+   "glyph": "star",
+   "requires": {
+    "lessons": "all",
+    "quiz": 80
+   },
+   "claim": {
+    "en": "Showed proficiency in every Module 1 concept lesson and at least 80% on the Module 1 practice quiz.",
+    "es": "Demostró competencia en todas las lecciones de concepto del Módulo 1 y al menos 80 % en la prueba de práctica del Módulo 1."
+   },
+   "note": {
+    "en": "A conceptual achievement. It is not a formal assessment grade and not a speaking-performance result.",
+    "es": "Es un logro conceptual. No es una calificación de evaluación formal ni un resultado de desempeño oral."
+   }
+  }
+ ],
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
+}

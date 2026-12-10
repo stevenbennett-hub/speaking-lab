@@ -1,0 +1,8 @@
+{
+  "$comment": "Module 1 beta.3 (Dec 10, 2026): this build carries NO access codes or code hashes. College stays off; teacher, journal and class codes are not available here (no privileged controls in this preview).",
+  "version": 1,
+  "college": {
+    "enabled": false
+  },
+  "teacher": {}
+}

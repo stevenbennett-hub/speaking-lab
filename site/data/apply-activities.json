@@ -1,0 +1,269 @@
+{
+ "$comment": "Finding 018 (Mr. Bennett, Nov 29, 2026): Apply activities that connect an existing Learning Lab to the guided lessons (draft for review; the production filter removes this file until approved). Placement is by lesson key (never a date): the class meeting that holds the key shows the activity on its Apply screen, and #/apply/<id> opens the existing lab with the lesson's objectives and a way back to the saved place. The lab itself is unchanged (index.html, lab id implab); completing it is practice, never proficiency evidence or a grade. Objectives and classroom routine written by Mr. Bennett (objectives, Finding 018) and Claude (routine, draft).",
+ "schema": 1,
+ "status": "approved",
+ "activities": [
+  {
+   "id": "impromptu",
+   "lab": "implab",
+   "unit": 1,
+   "after": [
+    "u1-speech-anxiety",
+    "u1-delivery-fundamentals"
+   ],
+   "keys": [
+    "w01d5"
+   ],
+   "title": {
+    "en": "Impromptu Speaking Challenge",
+    "es": "Reto de discurso improvisado"
+   },
+   "learn": {
+    "en": "I can organize my thoughts quickly and deliver a brief, understandable speech using effective verbal and nonverbal communication.",
+    "es": "Puedo organizar mis ideas rápidamente y presentar un discurso breve y comprensible usando una comunicación verbal y no verbal eficaz."
+   },
+   "lang": {
+    "en": "I can introduce an idea, support it with a reason and an example, and conclude using appropriate transition words.",
+    "es": "Puedo presentar una idea, apoyarla con una razón y un ejemplo, y concluir usando palabras de transición adecuadas."
+   },
+   "minutes": {
+    "min": 15,
+    "max": 20
+   },
+   "routine": [
+    {
+     "en": "Pairs or groups of three. Your teacher sets Practice mode and the timing (a first round often uses 2 minutes to prepare and 1 minute to speak).",
+     "es": "En parejas o grupos de tres. Tu maestro elige el modo práctica y los tiempos (una primera ronda suele usar 2 minutos para prepararse y 1 minuto para hablar)."
+    },
+    {
+     "en": "Speaker spins and locks a topic, plans with the frame (idea, reason, example, conclusion), then speaks to the partner. Notes stay on the screen; no recording.",
+     "es": "Quien habla gira y fija un tema, planea con el marco (idea, razón, ejemplo, conclusión) y luego le habla a su compañero. Las notas se quedan en la pantalla; no se graba nada."
+    },
+    {
+     "en": "Partner gives one specific strength and one suggestion (the lab's optional partner feedback), then roles switch so everyone speaks.",
+     "es": "El compañero da una fortaleza específica y una sugerencia (la retroalimentación opcional del laboratorio), y luego cambian de papel para que todos hablen."
+    },
+    {
+     "en": "Close with one line of reflection: what will you keep for next time?",
+     "es": "Cierra con una línea de reflexión: ¿qué conservarás para la próxima vez?"
+    }
+   ],
+   "note": {
+    "en": "Everyone takes part, including students who are still working toward SkillScore 80 in a lesson. This is practice: it isn't graded and doesn't count toward SkillScore.",
+    "es": "Todos participan, incluso quienes todavía trabajan para llegar a SkillScore 80 en una lección. Es práctica: no se califica y no cuenta para SkillScore."
+   },
+   "revisits": [
+    {
+     "unit": 2,
+     "en": "Practice an audience-adaptation round: the same topic for two different audiences.",
+     "es": "Practica una ronda de adaptación al público: el mismo tema para dos públicos distintos."
+    },
+    {
+     "unit": 3,
+     "en": "Explain a process or idea in 90 seconds with a clear organizational pattern.",
+     "es": "Explica un proceso o una idea en 90 segundos con un patrón de organización claro."
+    },
+    {
+     "unit": 4,
+     "en": "Four Methods of Delivery: compare an impromptu round with your extemporaneous rehearsal.",
+     "es": "Cuatro métodos de presentación: compara una ronda improvisada con tu ensayo extemporáneo."
+    },
+    {
+     "unit": 5,
+     "en": "Tell a short true moment on the spot, then plan it as a full narrative.",
+     "es": "Cuenta un momento real breve en el momento y luego planéalo como una narrativa completa."
+    },
+    {
+     "unit": 6,
+     "en": "Take a quick position with one reason and one piece of evidence.",
+     "es": "Toma una postura rápida con una razón y una evidencia."
+    }
+   ]
+  }
+ ],
+ "$applications": "Module 1 consistency A-3 (Mr. Bennett, Nov 29 evening): every lesson names where students apply it — an interactive lab, a teacher-led discussion or authentic speaking — taken from the Instructor Playbook's own activities and existing labs. No lesson is forced to have a digital lab. Shown in Today's Teaching Guide and on the Apply screen.",
+ "applications": {
+  "u1-respectful-audience": [
+   {
+    "type": "speaking",
+    "title": {
+     "en": "Name-game partner introductions",
+     "es": "Presentaciones en pareja con el juego de nombres"
+    },
+    "min": 15,
+    "source": "playbook w01d1"
+   },
+   {
+    "type": "lab",
+    "lab": "audlab",
+    "title": {
+     "en": "The Respectful Audience Lab",
+     "es": "Laboratorio del público respetuoso"
+    },
+    "min": 10,
+    "source": "units.json unit lab"
+   }
+  ],
+  "u1-transactional-communication": [
+   {
+    "type": "lab",
+    "lab": "mlab",
+    "title": {
+     "en": "Communication Model Lab",
+     "es": "Laboratorio del modelo de comunicación"
+    },
+    "min": 20,
+    "source": "playbook w01d2"
+   },
+   {
+    "type": "speaking",
+    "title": {
+     "en": "Explain one part of the model without notes",
+     "es": "Explica una parte del modelo sin notas"
+    },
+    "min": 4,
+    "source": "playbook w01d2"
+   }
+  ],
+  "u1-communication-barriers": [
+   {
+    "type": "speaking",
+    "title": {
+     "en": "Drawing activity: round 1 without feedback, round 2 with questions",
+     "es": "Actividad de dibujo: ronda 1 sin retroalimentación, ronda 2 con preguntas"
+    },
+    "min": 14,
+    "source": "playbook w01d3"
+   },
+   {
+    "type": "discussion",
+    "title": {
+     "en": "Debrief with the model; Beyond the Podium film",
+     "es": "Análisis con el modelo; película Beyond the Podium"
+    },
+    "min": 20,
+    "source": "playbook w01d3"
+   }
+  ],
+  "u1-speech-anxiety": [
+   {
+    "type": "discussion",
+    "title": {
+     "en": "Why nerves happen; choose two strategies",
+     "es": "Por qué aparecen los nervios; elige dos estrategias"
+    },
+    "min": 9,
+    "source": "playbook w01d4"
+   },
+   {
+    "type": "discussion",
+    "title": {
+     "en": "Score a model Self-Introduction together",
+     "es": "Evalúen juntos un discurso de presentación modelo"
+    },
+    "min": 10,
+    "source": "playbook w01d4"
+   }
+  ],
+  "u1-delivery-fundamentals": [
+   {
+    "type": "speaking",
+    "title": {
+     "en": "Partner practice: the opening; back of the room",
+     "es": "Práctica en pareja: el inicio; desde el fondo del salón"
+    },
+    "min": 18,
+    "source": "playbook w01d5"
+   },
+   {
+    "type": "lab",
+    "lab": "implab",
+    "title": {
+     "en": "Impromptu Speaking Challenge",
+     "es": "Reto de discurso improvisado"
+    },
+    "min": 15,
+    "source": "apply impromptu (Finding 018)"
+   },
+   {
+    "type": "lab",
+    "lab": "nvlab",
+    "title": {
+     "en": "Body Language Lab (optional pairing)",
+     "es": "Laboratorio de lenguaje corporal (opcional)"
+    },
+    "min": 10,
+    "source": "LEARNING_LABS_INVENTORY (D-018-2)",
+    "optional": true,
+    "decision": "RC7 §2 (Nov 29, 2026): approved as an optional application after Delivery Fundamentals"
+   }
+  ],
+  "u1-ethical-communication": [
+   {
+    "type": "lab",
+    "route": "#/ai",
+    "title": {
+     "en": "AI Coaching Studio: Cognitive Ownership",
+     "es": "Estudio de IA: Propiedad cognitiva"
+    },
+    "min": 10,
+    "source": "playbook w02d1"
+   },
+   {
+    "type": "discussion",
+    "title": {
+     "en": "The Academic Integrity gate and AI-use disclosure",
+     "es": "La regla de integridad académica y la divulgación del uso de IA"
+    },
+    "min": 15,
+    "source": "playbook w02d1"
+   }
+  ],
+  "u1-keyword-rehearsal": [
+   {
+    "type": "speaking",
+    "title": {
+     "en": "Timed partner rehearsal from key-word notes",
+     "es": "Ensayo en pareja con tiempo usando notas de palabras clave"
+    },
+    "min": 15,
+    "source": "playbook w02d2"
+   },
+   {
+    "type": "discussion",
+    "title": {
+     "en": "Self-assess before speaking",
+     "es": "Autoevaluación antes de hablar"
+    },
+    "min": 5,
+    "source": "playbook w02d2"
+   }
+  ],
+  "u1-speaking-way": [
+   {
+    "type": "speaking",
+    "title": {
+     "en": "PVLEGS partner check on your Self-Introduction opening",
+     "es": "Revisión PVLEGS en pareja del inicio de tu discurso de presentación"
+    },
+    "min": 6,
+    "source": "lesson c04"
+   },
+   {
+    "type": "lab",
+    "lab": "implab",
+    "title": {
+     "en": "Impromptu Speaking Challenge with PVLEGS feedback",
+     "es": "Reto de discurso improvisado con retroalimentación PVLEGS"
+    },
+    "min": 15,
+    "source": "apply impromptu"
+   }
+  ]
+ },
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
+}

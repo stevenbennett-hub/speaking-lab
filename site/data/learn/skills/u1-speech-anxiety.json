@@ -1,0 +1,987 @@
+{
+ "schema": 1,
+ "lesson": "u1-speech-anxiety",
+ "version": "0.1.0",
+ "status": "approved",
+ "review": {
+  "en": "approved",
+  "es": "approved"
+ },
+ "authors": [
+  "Claude (draft for Mr. Bennett's review, G1; independent review by ChatGPT planned)"
+ ],
+ "updated": "2026-11-27",
+ "note": "Practice questions only (SkillScore). Drawn from this lesson's own cards; each question names the card to revisit. Not graded; never a formal assessment. Human Spanish review required.",
+ "objectives": [
+  {
+   "id": "o1",
+   "essential": true,
+   "from": "learn",
+   "en": "Explain why speaking nerves are normal and what confidence is built on.",
+   "es": "Explicar por qué los nervios al hablar son normales y en qué se basa la confianza."
+  },
+  {
+   "id": "o2",
+   "essential": true,
+   "from": "learn",
+   "en": "Choose realistic, manageable strategies for managing speech anxiety.",
+   "es": "Elegir estrategias realistas y manejables para controlar la ansiedad al hablar en público."
+  },
+  {
+   "id": "o3",
+   "essential": true,
+   "from": "lang",
+   "en": "Describe feelings and strategies with sentences like “When I feel ___, I can ___.”",
+   "es": "Describir sentimientos y estrategias con oraciones como «Cuando me siento ___, puedo ___»."
+  },
+  {
+   "id": "o4",
+   "essential": true,
+   "path": "col",
+   "from": "col",
+   "en": "Connect an artifact to a clear thesis and explain how preparation supports speaking.",
+   "es": "Conectar un artefacto con una tesis clara y explicar cómo la preparación apoya la presentación oral."
+  }
+ ],
+ "questions": [
+  {
+   "id": "q01",
+   "objective": "o1",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "What does feeling nervous before a speech mean?",
+    "es": "¿Qué significa sentirse nervioso antes de un discurso?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "It means you are a poor speaker and need more natural talent.",
+      "es": "Que eres mal orador y necesitas más talento natural."
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "It's a normal reaction.",
+      "es": "Que es una reacción normal."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "You should not speak at all until the feeling goes away.",
+      "es": "Que no deberías hablar en absoluto hasta que se te quite la sensación."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "You did not prepare at all.",
+      "es": "Que no te preparaste nada."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Nervousness is common and does not mean you are a poor speaker.",
+    "es": "Los nervios son comunes y no significan que seas un mal orador."
+   },
+   "review": "c01"
+  },
+  {
+   "id": "q02",
+   "objective": "o1",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "What is speech anxiety?",
+    "es": "¿Qué es la ansiedad al hablar en público?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Nervousness about speaking in front of others",
+      "es": "Nervios por hablar frente a otras personas"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "A school rule that limits how often students speak in class",
+      "es": "Una regla escolar que limita cuántas veces hablan los estudiantes en clase"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "A plan for rehearsing a speech",
+      "es": "Un plan para ensayar un discurso"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Forgetting the topic of a speech partway through it",
+      "es": "Olvidar el tema de un discurso a mitad de camino"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Speech anxiety is nervousness or fear related to speaking in front of others.",
+    "es": "La ansiedad al hablar en público es el nerviosismo o el miedo relacionados con hablar frente a otras personas."
+   },
+   "review": "c02"
+  },
+  {
+   "id": "q03",
+   "objective": "o1",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "According to the lesson, where does confidence come from?",
+    "es": "Según la lección, ¿de dónde viene la confianza?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "A promise that all nerves will disappear",
+      "es": "La promesa de que todos los nervios desaparecerán"
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Preparation and manageable practice",
+      "es": "La preparación y la práctica manejable"
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Being born a natural speaker",
+      "es": "Haber nacido con talento para hablar"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Avoiding speaking until you feel ready",
+      "es": "Evitar hablar hasta sentirte listo"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Confidence develops through preparation and manageable practice, not perfect calm.",
+    "es": "La confianza se desarrolla con la preparación y la práctica manejable, no con una calma perfecta."
+   },
+   "review": "c01"
+  },
+  {
+   "id": "q04",
+   "objective": "o1",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "Before a speech, your heart beats faster and your voice feels shaky. Your friend looks calm. What's the most helpful way to think about this?",
+    "es": "Antes de un discurso, el corazón te late más rápido y sientes la voz temblorosa. Tu amigo parece tranquilo. ¿Cuál es la forma más útil de pensar en esto?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "“People experience nerves differently; I'll notice what I need.”",
+      "es": "«Cada persona vive los nervios de forma distinta; voy a notar lo que necesito»."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "“My friend is a better speaker than me, so I'll copy what she does.”",
+      "es": "«Mi amiga habla mejor que yo, así que copiaré lo que ella hace»."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "“I should hide these signs from everyone.”",
+      "es": "«Debo ocultar estas señales a todos»."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "“Nervous speakers always do badly, so these signs mean I'll fail.”",
+      "es": "«Quienes se ponen nerviosos siempre lo hacen mal, así que voy a fallar»."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The lesson says to notice what you need without comparing yourself with classmates.",
+    "es": "La lección dice que notes lo que necesitas sin compararte con tus compañeros."
+   },
+   "review": "c03"
+  },
+  {
+   "id": "q05",
+   "objective": "o1",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "A classmate says, “I'll present once I stop feeling nervous.” Why is this an unhelpful expectation?",
+    "es": "Un compañero dice: «Voy a presentar cuando deje de sentirme nervioso». ¿Por qué es una expectativa poco útil?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Confidence doesn't require perfect calm, so waiting may never end.",
+      "es": "La confianza no requiere una calma perfecta, así que la espera podría no terminar nunca."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Teachers never allow extra time, so the student will lose points for waiting.",
+      "es": "Los profesores nunca dan tiempo extra, así que perderá puntos por esperar."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Nerves always disappear after one minute.",
+      "es": "Los nervios siempre desaparecen después de un minuto."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Nervous speakers shouldn't present at all until their fear is completely gone.",
+      "es": "Quien está nervioso no debería presentar hasta que su miedo desaparezca por completo."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The lesson's example calls waiting for no nerves an unhelpful expectation: confidence grows by practicing while some nerves remain.",
+    "es": "El ejemplo de la lección dice que esperar a no tener nervios es una expectativa poco útil: la confianza crece practicando aunque queden algunos nervios."
+   },
+   "review": "c05"
+  },
+  {
+   "id": "q06",
+   "objective": "o2",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "Which is one of the strategies suggested in the lesson?",
+    "es": "¿Cuál es una de las estrategias que sugiere la lección?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Rehearse aloud before you present.",
+      "es": "Ensayar en voz alta antes de presentar."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Avoid looking at your notes at all.",
+      "es": "No mirar tus notas en absoluto."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Speak as fast as possible to finish.",
+      "es": "Hablar lo más rápido posible para terminar."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Skip the opening and start in the middle.",
+      "es": "Saltarse la introducción y empezar por la mitad."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Rehearsing aloud, preparing a short opening and pausing to breathe are the strategies the lesson suggests.",
+    "es": "Ensayar en voz alta, preparar una introducción breve y hacer una pausa para respirar son las estrategias que sugiere la lección."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q07",
+   "objective": "o2",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "Which plan is the most specific and manageable?",
+    "es": "¿Qué plan es el más específico y manejable?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "“I'll practice my opening twice and pause before I begin.”",
+      "es": "«Voy a practicar mi introducción dos veces y haré una pausa antes de empezar»."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "“I'll just try not to be nervous.”",
+      "es": "«Simplemente intentaré no estar nervioso»."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "“I'll memorize every word and gesture perfectly so nothing can go wrong.”",
+      "es": "«Memorizaré cada palabra y gesto a la perfección para que nada salga mal»."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "“I'll read my slides silently a few times the night before the speech.”",
+      "es": "«Leeré mis diapositivas en silencio varias veces la noche anterior»."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A helpful plan names small actions you can actually do, like practicing the opening and pausing.",
+    "es": "Un plan útil nombra acciones pequeñas que de verdad puedes hacer, como practicar la introducción y hacer una pausa."
+   },
+   "review": "c05"
+  },
+  {
+   "id": "q08",
+   "objective": "o2",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "A student feels too anxious to participate in a speaking activity. What does the lesson suggest?",
+    "es": "Un estudiante se siente demasiado ansioso para participar en una actividad oral. ¿Qué sugiere la lección?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Skip class on speaking days.",
+      "es": "Faltar a clase los días de presentación."
+     },
+     "correct": false
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Talk privately with the teacher to plan support.",
+      "es": "Hablar en privado con el profesor para planear apoyos."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Explain the feelings to the whole class first.",
+      "es": "Explicarle primero sus sentimientos a toda la clase."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Present without any preparation to get it over with.",
+      "es": "Presentar sin prepararse para salir del paso."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "If anxiety makes participation difficult, a private conversation with the teacher can plan support. Students don't have to share feelings publicly.",
+    "es": "Si la ansiedad dificulta la participación, una conversación privada con el profesor puede servir para planear apoyos. Nadie tiene que contar sus sentimientos en público."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q09",
+   "objective": "o2",
+   "tier": 2,
+   "kind": "multi",
+   "prompt": {
+    "en": "Select ALL the strategies that would help a nervous speaker before beginning.",
+    "es": "Selecciona TODAS las estrategias que ayudarían a un orador nervioso antes de empezar."
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Pause and breathe comfortably.",
+      "es": "Hacer una pausa y respirar con calma."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Focus on one message you want listeners to understand.",
+      "es": "Concentrarse en un mensaje que quieres que el público entienda."
+     },
+     "correct": true
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Prepare and practice a short opening.",
+      "es": "Preparar y practicar una introducción breve."
+     },
+     "correct": true
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Compare yourself with the most confident classmate.",
+      "es": "Compararte con el compañero que tiene más confianza."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Pausing, focusing on one message and preparing an opening are all in the lesson. Comparing yourself with others adds pressure.",
+    "es": "Hacer una pausa, concentrarse en un mensaje y preparar la introducción están en la lección. Compararte con otros añade presión."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q10",
+   "objective": "o2",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "Why is practicing only by reading your slides silently a weak plan?",
+    "es": "¿Por qué es un mal plan practicar solo leyendo tus diapositivas en silencio?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "It skips speaking out loud.",
+      "es": "No incluye hablar en voz alta."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Slides are not allowed in speeches for this class.",
+      "es": "En esta clase no se permiten diapositivas en los discursos."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Reading silently makes nerves worse right before you speak.",
+      "es": "Leer en silencio empeora los nervios justo antes de hablar."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "It covers too little of the content.",
+      "es": "Abarca muy poco del contenido."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Speaking is a physical skill: rehearsing aloud builds it. Silent reading skips the part you will actually do.",
+    "es": "Hablar es una habilidad física: ensayar en voz alta la desarrolla. Leer en silencio se salta lo que realmente vas a hacer."
+   },
+   "review": "c06"
+  },
+  {
+   "id": "q11",
+   "objective": "o2",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "Right before speaking, a student's mind goes blank. Which response best reflects the lesson's strategies?",
+    "es": "Justo antes de hablar, un estudiante se queda en blanco. ¿Qué respuesta refleja mejor las estrategias de la lección?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Pause, breathe and use your practiced opening.",
+      "es": "Hacer una pausa, respirar y usar la apertura que practicaste."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Apologize at length to the audience for forgetting the words.",
+      "es": "Disculparte largamente con el público por olvidar las palabras."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Speed up so the audience doesn't notice anything went wrong.",
+      "es": "Acelerar para que el público no note que algo salió mal."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Skip ahead to your conclusion.",
+      "es": "Saltar directamente a tu conclusión."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A prepared opening and a calm pause give the speaker a place to restart.",
+    "es": "Una introducción preparada y una pausa tranquila le dan al orador un punto para volver a empezar."
+   },
+   "review": "c04"
+  },
+  {
+   "id": "q12",
+   "objective": "o3",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "Which sentence best uses the frame “When I feel ___, I can ___”?",
+    "es": "¿Qué oración usa mejor el modelo «Cuando me siento ___, puedo ___»?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "“When I feel nervous, I can pause and breathe.”",
+      "es": "«Cuando me siento nervioso, puedo hacer una pausa y respirar»."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "“When I feel nervous, it shows that I am bad at speaking.”",
+      "es": "«Cuando me pongo nervioso, eso demuestra que hablo mal»."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "“When I speak, I feel the class.”",
+      "es": "«Cuando hablo, siento a la clase»."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "“When I feel completely ready, my speech will finally be done.”",
+      "es": "«Cuando me sienta totalmente listo, mi discurso por fin estará terminado»."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The frame pairs a feeling with an action you can take.",
+    "es": "El modelo une un sentimiento con una acción que puedes realizar."
+   },
+   "review": "c07"
+  },
+  {
+   "id": "q13",
+   "objective": "o3",
+   "tier": 1,
+   "kind": "single",
+   "prompt": {
+    "en": "What is a strategy?",
+    "es": "¿Qué es una estrategia?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "A planned way to handle a challenge",
+      "es": "Una forma planeada de enfrentar un desafío"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "A strong feeling of fear before speaking",
+      "es": "Una sensación fuerte de miedo antes de hablar"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "A grade for a speech",
+      "es": "Una calificación para un discurso"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "A list of possible speech topics to choose from",
+      "es": "Una lista de posibles temas de discurso para elegir"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A strategy is a planned way to handle a challenge.",
+    "es": "Una estrategia es una forma planeada de enfrentar un desafío."
+   },
+   "review": "c02"
+  },
+  {
+   "id": "q14",
+   "objective": "o3",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "Your partner says, “When I feel shaky, I can…” and stops. Which ending completes a useful strategy?",
+    "es": "Tu compañero dice: «Cuando siento que tiemblo, puedo…» y se detiene. ¿Qué final completa una estrategia útil?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "“…hold my notes with both hands and slow down.”",
+      "es": "«…sostener mis notas con las dos manos y hablar más despacio»."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "“…tell everyone I'm terrible at this before I start.”",
+      "es": "«…decirles a todos que soy pésimo en esto antes de empezar»."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "“…skip my speech.”",
+      "es": "«…saltarme mi discurso»."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "“…just hope the shaking goes away on its own.”",
+      "es": "«…esperar que el temblor se quite solo»."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A useful ending names a specific action. Hoping or avoiding isn't a strategy.",
+    "es": "Un final útil nombra una acción específica. Esperar o evitar no es una estrategia."
+   },
+   "review": "c07"
+  },
+  {
+   "id": "q15",
+   "objective": "o3",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "Practicing a speech before presenting it is called…",
+    "es": "Practicar un discurso antes de presentarlo se llama…"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "rehearsal",
+      "es": "ensayo"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "anxiety",
+      "es": "ansiedad"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "feedback",
+      "es": "retroalimentación"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "an artifact",
+      "es": "un artefacto"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Rehearsal means practicing a speech before presenting it.",
+    "es": "Ensayo significa practicar un discurso antes de presentarlo."
+   },
+   "review": "c02"
+  },
+  {
+   "id": "q16",
+   "objective": "o3",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "In the artifact practice, a student says, “This object represents ___.” What should the rest of the opening focus on?",
+    "es": "En la práctica del artefacto, un estudiante dice: «Este objeto representa ___». ¿En qué debe concentrarse el resto de la introducción?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Why the object matters, the message, not perfection",
+      "es": "Por qué el objeto es importante: el mensaje, no la perfección"
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Describing every detail of the object's color and size",
+      "es": "Describir cada detalle del color y el tamaño del objeto"
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Apologizing for being nervous",
+      "es": "Pedir disculpas por estar nervioso"
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "Saying it word for word from memory without any notes",
+      "es": "Decirlo palabra por palabra de memoria, sin notas"
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The practice card asks you to tell what the object represents and why, focusing on the message rather than perfection.",
+    "es": "La tarjeta de práctica pide decir qué representa el objeto y por qué, centrándose en el mensaje y no en la perfección."
+   },
+   "review": "c07"
+  },
+  {
+   "id": "q17",
+   "objective": "o4",
+   "tier": 2,
+   "kind": "single",
+   "prompt": {
+    "en": "For the college artifact speech, what makes an artifact more than a description of an object?",
+    "es": "En el discurso universitario sobre un artefacto, ¿qué hace que un artefacto sea más que la descripción de un objeto?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "It supports one central claim about you.",
+      "es": "Apoya una afirmación central sobre ti."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "It is expensive, rare or impressive to the audience.",
+      "es": "Es caro, raro o impresionante para el público."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "It has a long and interesting history behind it.",
+      "es": "Tiene una historia larga e interesante detrás."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "It is shown on a slide.",
+      "es": "Se muestra en una diapositiva."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "The lesson says to choose an object that supports one central claim, your thesis.",
+    "es": "La lección dice que elijas un objeto que apoye una afirmación central, tu tesis."
+   },
+   "review": "c08",
+   "path": "col"
+  },
+  {
+   "id": "q18",
+   "objective": "o4",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "Which thesis connects an artifact to a clear central claim?",
+    "es": "¿Qué tesis conecta un artefacto con una afirmación central clara?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "“My running shoes show how I learned to set goals and keep them.”",
+      "es": "«Mis tenis para correr muestran cómo aprendí a ponerme metas y a cumplirlas»."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "“These are my running shoes; they are blue and white, with orange laces.”",
+      "es": "«Estos son mis tenis para correr; son azules y blancos, con agujetas naranjas»."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "“I have many objects I could talk about today.”",
+      "es": "«Tengo muchos objetos de los que podría hablar hoy»."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "“Running shoes were invented a long time ago.”",
+      "es": "«Los tenis para correr se inventaron hace mucho tiempo»."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "A thesis makes a claim the artifact supports. Describing the object or its history doesn't.",
+    "es": "Una tesis plantea una afirmación que el artefacto apoya. Describir el objeto o su historia no lo hace."
+   },
+   "review": "c08",
+   "path": "col"
+  },
+  {
+   "id": "q19",
+   "objective": "o4",
+   "tier": 3,
+   "kind": "single",
+   "prompt": {
+    "en": "How does a clear thesis help a nervous speaker, according to the lesson?",
+    "es": "Según la lección, ¿cómo ayuda una tesis clara a un orador nervioso?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "It gives your attention a useful focus.",
+      "es": "Le da a tu atención un enfoque útil."
+     },
+     "correct": true
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "It removes the need to rehearse before the speech.",
+      "es": "Elimina la necesidad de ensayar antes del discurso."
+     },
+     "correct": false
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "It guarantees the audience will agree with you.",
+      "es": "Garantiza que el público estará de acuerdo contigo."
+     },
+     "correct": false
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "It makes the speech shorter.",
+      "es": "Hace que el discurso sea más corto."
+     },
+     "correct": false
+    }
+   ],
+   "explain": {
+    "en": "Rehearsing the connection between artifact and thesis gives your attention a useful focus, which supports confidence.",
+    "es": "Ensayar la conexión entre el artefacto y la tesis le da a tu atención un enfoque útil, lo que apoya la confianza."
+   },
+   "review": "c08",
+   "path": "col"
+  }
+ ],
+ "reviewBasis": {
+  "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+  "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+  "date": "2026-11-30"
+ }
+}

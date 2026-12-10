@@ -1,0 +1,312 @@
+{
+ "schema": 1,
+ "id": "u1-speaking-way",
+ "version": "0.2.0",
+ "status": "approved",
+ "review": {
+  "en": "approved",
+  "es": "approved"
+ },
+ "updated": "2026-11-29",
+ "changes": [
+  {
+   "version": "0.1.0",
+   "date": "2026-11-29",
+   "by": "Claude (directed by Mr. Bennett, Nov 29, 2026)",
+   "note": "New lesson: The Bulldog Speaking Way (PVLEGS, after Palmer 2011, original wording), taught by Duke, placed after Vocal and Nonverbal Delivery (w01d5) and used all semester. Draft for review; Spanish needs a fluent reviewer."
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-11-29",
+   "by": "Claude (Option C, directed by Mr. Bennett, Nov 29 evening)",
+   "note": "Five-card overview (college +1 analysis card). The six per-skill cards, the vocabulary card and the example card are replaced by the poster plus links to Duke's coaching reference and the Pre-Speech Check. No SkillScore bank on this lesson (no second gate)."
+  }
+ ],
+ "authors": [
+  {
+   "role": "curriculum",
+   "name": "Claude"
+  },
+  {
+   "role": "translation",
+   "name": "Claude (draft)"
+  }
+ ],
+ "title": {
+  "en": "The Bulldog Speaking Way: PVLEGS",
+  "es": "La manera Bulldog de hablar: PVLEGS"
+ },
+ "summary": {
+  "en": "Six letters for strong delivery: Poise, Voice, Life, Eye contact, Gestures, Speed. You'll use them all semester.",
+  "es": "Seis letras para presentar con fuerza: Poise, Voice, Life, Eye contact, Gestures, Speed. Las usarás todo el semestre."
+ },
+ "essentialQuestion": {
+  "en": "What makes a speaker easy to listen to?",
+  "es": "¿Qué hace que sea fácil escuchar a un orador?"
+ },
+ "minutes": {
+  "hs": 6,
+  "col": 8
+ },
+ "path": "all",
+ "alignment": {
+  "unit": 1,
+  "module": "communication",
+  "topic": "speaking-way",
+  "textbook": [
+   {
+    "chapter": 11
+   }
+  ]
+ },
+ "objectives": {
+  "learn": {
+   "en": "I can name the six parts of the Bulldog Speaking Way (PVLEGS) and choose one to strengthen in my next speech.",
+   "es": "Puedo nombrar las seis partes de la manera Bulldog de hablar (PVLEGS) y elegir una para fortalecer en mi próximo discurso."
+  },
+  "lang": {
+   "en": "I can give a classmate feedback using PVLEGS words: one strength and one letter to try.",
+   "es": "Puedo dar retroalimentación a un compañero con las palabras de PVLEGS: una fortaleza y una letra para intentar."
+  },
+  "college": {
+   "en": "I can analyze how PVLEGS choices change for different audiences, purposes and delivery methods.",
+   "es": "Puedo analizar cómo cambian las decisiones de PVLEGS según el público, el propósito y el método de presentación."
+  }
+ },
+ "sources": [
+  {
+   "id": "s1",
+   "type": "original",
+   "title": "Original instructional text for The Speaking Lab",
+   "author": "Claude",
+   "license": "original",
+   "use": "written",
+   "notes": "Original wording and fictional examples; no text or images from any book or poster."
+  },
+  {
+   "id": "s2",
+   "type": "original",
+   "title": "PVLEGS framework explained in original words (after Palmer, Well Spoken, 2011)",
+   "author": "Claude",
+   "license": "original",
+   "use": "aligned",
+   "notes": "Aligned with the six-part PVLEGS framework from Palmer, E. (2011). Well spoken: Teaching speaking to all students. Stenhouse Publishers. The framework is credited; no text or image is reproduced."
+  }
+ ],
+ "readings": [],
+ "cards": [
+  {
+   "id": "c01",
+   "type": "intro",
+   "heading": {
+    "en": "Meet the Bulldog Speaking Way",
+    "es": "Conoce la manera Bulldog de hablar"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "body": {
+    "en": [
+     "Duke, our Speaking Lab coach, has a six-letter checklist he runs before every speech: P-V-L-E-G-S. Each letter is one thing strong speakers do so their audience can follow them. You'll learn the letters today and use them all semester: to rehearse, to give feedback and to reflect after you speak."
+    ],
+    "es": [
+     "Duke, nuestro entrenador del Speaking Lab, tiene una lista de seis letras que repasa antes de cada discurso: P-V-L-E-G-S. Cada letra es algo que hacen los buenos oradores para que su público los siga. Hoy aprenderás las letras y las usarás todo el semestre: para ensayar, para dar retroalimentación y para reflexionar después de hablar."
+    ]
+   }
+  },
+  {
+   "id": "c02",
+   "type": "concept",
+   "heading": {
+    "en": "Six letters, one goal",
+    "es": "Seis letras, una meta"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "speakingWay": true,
+   "body": {
+    "en": [
+     "Read the six letters. Notice that every one of them helps the listener, not just the speaker. PVLEGS comes from Erik Palmer's book Well Spoken (2011); here it's in our own words.",
+     "PVLEGS describes goals, not one body or one culture. Eye contact, movement and expression look different across cultures and people. If an accommodation or your plan changes how you present, such as sitting, using notes, connecting in a different way or using a communication support, your way counts for every letter."
+    ],
+    "es": [
+     "Lee las seis letras. Observa que cada una ayuda a quien escucha, no solo a quien habla. PVLEGS viene del libro Well Spoken de Erik Palmer (2011); aquí está con nuestras propias palabras.",
+     "PVLEGS describe metas, no un solo tipo de cuerpo ni una sola cultura. El contacto visual, el movimiento y la expresión se ven distintos según la cultura y la persona. Si una adaptación o tu plan cambia cómo presentas, por ejemplo sentarte, usar notas, conectar de otra manera o usar un apoyo de comunicación, tu manera cuenta en cada letra."
+    ]
+   },
+   "speakingWayLinks": true
+  },
+  {
+   "id": "c03",
+   "type": "check",
+   "heading": {
+    "en": "Which letter?",
+    "es": "¿Qué letra?"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "check": {
+    "id": "k1",
+    "kind": "single",
+    "prompt": {
+     "en": "Your partner says, “I couldn't tell which part was most important; it all sounded the same.” Which letter would you work on first?",
+     "es": "Tu compañero dice: «No supe qué parte era la más importante; todo sonó igual». ¿En qué letra trabajarías primero?"
+    },
+    "options": [
+     {
+      "id": "b",
+      "text": {
+       "en": "P · Poise: stand perfectly still the whole time",
+       "es": "P · Poise: quedarte totalmente quieto todo el tiempo"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Poise helps, but stillness doesn't show which idea is most important.",
+       "es": "La presencia ayuda, pero quedarte quieto no muestra qué idea es la más importante."
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "G · Gestures: add a gesture to every sentence",
+       "es": "G · Gestures: agregar un gesto en cada oración"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Gestures on every sentence make everything look equally important.",
+       "es": "Gestos en cada oración hacen que todo parezca igual de importante."
+      }
+     },
+     {
+      "id": "a",
+      "text": {
+       "en": "L · Life: change your tone on the important part",
+       "es": "L · Life: cambiar el tono en la parte importante"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Yes. Changing tone and emphasis tells listeners which idea matters.",
+       "es": "Sí. Cambiar el tono y el énfasis le dice al público qué idea importa."
+      }
+     }
+    ],
+    "explanation": {
+     "en": "“It all sounded the same” points to Life: vary your tone and emphasis on the key idea (a pause, from Speed, helps too).",
+     "es": "«Todo sonó igual» apunta a Life: varía el tono y el énfasis en la idea clave (una pausa, de Speed, también ayuda)."
+    }
+   }
+  },
+  {
+   "id": "c04",
+   "type": "practice",
+   "heading": {
+    "en": "PVLEGS partner check",
+    "es": "Revisión PVLEGS en pareja"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "mode": "partner",
+   "minutes": 3,
+   "prompt": {
+    "en": "Say the first two sentences of your Self-Introduction Speech to a partner. Your partner names one letter that was strong and one letter to try. Try again with that letter, then switch roles.",
+    "es": "Di las dos primeras oraciones de tu discurso de presentación a un compañero. Tu compañero nombra una letra que salió fuerte y una letra para intentar. Vuelve a intentarlo con esa letra y luego cambien de papel."
+   },
+   "frames": {
+    "en": [
+     "Your strongest letter was ___ because ___.",
+     "Next time, try ___ by ___."
+    ],
+    "es": [
+     "Tu letra más fuerte fue ___ porque ___.",
+     "La próxima vez, intenta ___ al ___."
+    ]
+   },
+   "tips": {
+    "en": [
+     "Name the letter and one specific moment.",
+     "Respect each speaker's way of presenting."
+    ],
+    "es": [
+     "Nombra la letra y un momento específico.",
+     "Respeta la manera de presentar de cada orador."
+    ]
+   }
+  },
+  {
+   "id": "c05",
+   "type": "concept",
+   "heading": {
+    "en": "College: PVLEGS depends on the situation",
+    "es": "Universidad: PVLEGS depende de la situación"
+   },
+   "sourceIds": [
+    "s1",
+    "s2"
+   ],
+   "path": "col",
+   "body": {
+    "en": [
+     "Strong delivery adapts. A ceremonial toast may need more Life and slower Speed; a technical briefing needs clear Voice and steady Speed; an online presentation shifts Eye contact to the camera. Use audience analysis and your delivery method (impromptu, extemporaneous, manuscript or memorized) to decide which letters to emphasize."
+    ],
+    "es": [
+     "Una buena presentación se adapta. Un brindis ceremonial puede necesitar más Life y menos Speed; una exposición técnica necesita Voice clara y Speed constante; una presentación en línea lleva el Eye contact a la cámara. Usa el análisis del público y tu método de presentación (improvisado, extemporáneo, leído o memorizado) para decidir qué letras destacar."
+    ]
+   }
+  },
+  {
+   "id": "c06",
+   "type": "takeaways",
+   "heading": {
+    "en": "Take the Bulldog Speaking Way with you",
+    "es": "Lleva contigo la manera Bulldog de hablar"
+   },
+   "sourceIds": [
+    "s1"
+   ],
+   "points": {
+    "en": [
+     "P-V-L-E-G-S: Poise, Voice, Life, Eye contact, Gestures, Speed.",
+     "Pick one letter to focus on each time you rehearse.",
+     "Give feedback by letter: one strength, one to try.",
+     "Your way counts: every letter has more than one right way."
+    ],
+    "es": [
+     "P-V-L-E-G-S: Poise, Voice, Life, Eye contact, Gestures, Speed.",
+     "Elige una letra para concentrarte cada vez que ensayes.",
+     "Da retroalimentación por letra: una fortaleza y una para intentar.",
+     "Tu manera cuenta: cada letra tiene más de una forma correcta."
+    ]
+   }
+  }
+ ],
+ "reviewBasis": {
+  "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+  "date": "2026-12-09",
+  "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+  "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+ },
+ "revisedAfterApproval": {
+  "previous": {
+   "status": "approved",
+   "review": {
+    "en": "approved",
+    "es": "approved"
+   },
+   "version": "0.2.0",
+   "reviewBasis": {
+    "es": "accepted by Mr. Bennett for publication; machine-reviewed only, fluent human review pending",
+    "by": "Steven Bennett (chat answer, Nov 30, 2026, 09:4x CT: \"Apply as listed\")",
+    "date": "2026-11-30"
+   }
+  },
+  "date": "2026-12-01",
+  "by": "Mr. Bennett, TA4 final acceptance decisions §2 (Dec 1, 2026, 23:46 CT): local draft implementation of P1–P7 (applied by Claude)",
+  "proposal": "P4",
+  "status": "awaiting Mr. Bennett's re-approval; returned to draft so the revised item cannot publish before he approves it"
+ }
+}

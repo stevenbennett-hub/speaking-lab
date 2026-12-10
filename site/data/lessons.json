@@ -1,0 +1,1406 @@
+{
+  "$comment": "Module 1 beta.3: daily text only for the cleared Module 1 days w01d1–w02d5 (Dec 9 clearance); every other day's text omitted (draft).",
+  "version": 1,
+  "status": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "days": {
+    "w01d1": {
+      "learn": {
+        "en": "I can navigate The Speaking Lab, explain classroom expectations and identify how respectful communication supports a positive learning environment.",
+        "es": "Puedo navegar por el Speaking Lab, explicar las expectativas de la clase e identificar cómo la comunicación respetuosa contribuye a un ambiente de aprendizaje positivo."
+      },
+      "lang": {
+        "en": "I can introduce myself and a classmate using complete sentences and explain one way I can support a respectful classroom environment.",
+        "es": "Puedo presentarme y presentar a un compañero o compañera de clase con oraciones completas, y explicar una manera en que puedo apoyar un ambiente de clase respetuoso."
+      },
+      "success": {
+        "en": [
+          "I found today's lesson on the site by myself.",
+          "I said my name and one fact about a classmate clearly to the group.",
+          "I explained one classroom expectation and why it helps everyone learn.",
+          "I named one way I will support a respectful classroom."
+        ],
+        "es": [
+          "Encontré la lección de hoy en el sitio por mi cuenta.",
+          "Dije mi nombre y un dato sobre un compañero con claridad al grupo.",
+          "Expliqué una expectativa de la clase y por qué ayuda a todos a aprender.",
+          "Nombré una manera en que apoyaré un ambiente de clase respetuoso."
+        ]
+      },
+      "status": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    "w01d2": {
+      "learn": {
+        "en": "I can label the parts of the transactional model and explain how both people send and receive at the same time.",
+        "es": "Puedo identificar las partes del modelo transaccional y explicar cómo ambas personas envían y reciben al mismo tiempo."
+      },
+      "lang": {
+        "en": "I can define sender, receiver, message, channel, noise, feedback and context in my own words.",
+        "es": "Puedo definir emisor, receptor, mensaje, canal, ruido, retroalimentación y contexto con mis propias palabras."
+      },
+      "success": {
+        "en": [
+          "All seven parts of my diagram are labeled correctly.",
+          "I explained one part of the model to a partner without notes."
+        ],
+        "es": [
+          "Las siete partes de mi diagrama están bien identificadas.",
+          "Le expliqué a un compañero una parte del modelo sin notas."
+        ]
+      },
+      "status": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    "w01d3": {
+      "learn": {
+        "en": "I can explain how feedback and noise change how accurately a message is understood.",
+        "es": "Puedo explicar cómo la retroalimentación y el ruido cambian la precisión con que se entiende un mensaje."
+      },
+      "lang": {
+        "en": "I can give clear spoken directions using position words such as above, below, left of and next to.",
+        "es": "Puedo dar instrucciones orales claras usando palabras de posición como arriba, abajo, a la izquierda de y al lado de."
+      },
+      "success": {
+        "en": [
+          "I compared our two drawings and named one source of noise.",
+          "I asked or answered at least one clarifying question."
+        ],
+        "es": [
+          "Comparé nuestros dos dibujos y nombré una fuente de ruido.",
+          "Hice o respondí al menos una pregunta para aclarar."
+        ]
+      },
+      "status": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    "w01d4": {
+      "learn": {
+        "en": "I can explain why speaking nerves are normal and choose two strategies to manage them.",
+        "es": "Puedo explicar por qué los nervios al hablar son normales y elegir dos estrategias para manejarlos."
+      },
+      "col": {
+        "en": "I can explain speech anxiety using the textbook and choose an artifact that can carry a clear thesis.",
+        "es": "Puedo explicar la ansiedad al hablar usando el libro de texto y elegir un artefacto que sostenga una tesis clara."
+      },
+      "lang": {
+        "en": "I can describe feelings and strategies with sentences like \"When I feel ___, I can ___.\"",
+        "es": "Puedo describir sentimientos y estrategias con oraciones como \"Cuando me siento ___, puedo ___\"."
+      },
+      "success": {
+        "en": [
+          "I wrote two strategies I will use before my speech.",
+          "I chose my object (college: artifact) and can say why it represents me."
+        ],
+        "es": [
+          "Escribí dos estrategias que usaré antes de mi discurso.",
+          "Elegí mi objeto (universidad: artefacto) y puedo decir por qué me representa."
+        ]
+      },
+      "status": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    "w01d5": {
+      "learn": {
+        "en": "I can use eye contact, voice and posture to deliver a short message to a partner.",
+        "es": "Puedo usar el contacto visual, la voz y la postura para presentar un mensaje corto a un compañero."
+      },
+      "lang": {
+        "en": "I can use the communication-process vocabulary correctly in writing and in conversation.",
+        "es": "Puedo usar correctamente el vocabulario del proceso de comunicación al escribir y al conversar."
+      },
+      "success": {
+        "en": [
+          "I used at least five vocabulary words correctly.",
+          "I practiced my opening with a partner while keeping eye contact."
+        ],
+        "es": [
+          "Usé correctamente al menos cinco palabras del vocabulario.",
+          "Practiqué mi inicio con un compañero manteniendo el contacto visual."
+        ]
+      },
+      "status": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    "w02d1": {
+      "learn": {
+        "en": "I can explain plagiarism, how to give credit out loud, and what our class AI policy allows.",
+        "es": "Puedo explicar qué es el plagio, cómo dar crédito en voz alta y lo que permite la política de IA de la clase."
+      },
+      "lang": {
+        "en": "I can paraphrase a rule and support it with an example.",
+        "es": "Puedo parafrasear una regla y apoyarla con un ejemplo."
+      },
+      "success": {
+        "en": [
+          "I gave one example of plagiarism and one of honest credit.",
+          "I can state the AI policy in my own words."
+        ],
+        "es": [
+          "Di un ejemplo de plagio y uno de dar crédito honestamente.",
+          "Puedo explicar la política de IA con mis propias palabras."
+        ]
+      },
+      "status": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    "w02d2": {
+      "learn": {
+        "en": "I can organize my speech around a central idea, create an outline with an introduction, body and conclusion, and rehearse using keyword notes.",
+        "es": "Puedo organizar mi discurso en torno a una idea central, crear un esquema con introducción, desarrollo y conclusión, y ensayar con notas de palabras clave."
+      },
+      "col": {
+        "en": "I can develop a preparation outline with a specific purpose, central idea, main points and supporting details, then condense it into a speaking outline and rehearse extemporaneously.",
+        "es": "Puedo elaborar un esquema de preparación con un propósito específico, una idea central, puntos principales y detalles de apoyo, y luego reducirlo a un esquema de exposición y ensayar de forma extemporánea."
+      },
+      "lang": {
+        "en": "I can write key words and short phrases, not full sentences, to guide my speaking.",
+        "es": "Puedo escribir palabras clave y frases cortas, no oraciones completas, para guiar lo que digo."
+      },
+      "success": {
+        "en": [
+          "My note card (college: outline) has key words only.",
+          "I rehearsed once with a partner and timed it."
+        ],
+        "es": [
+          "Mi tarjeta (universidad: esquema) solo tiene palabras clave.",
+          "Ensayé una vez con un compañero y medí el tiempo."
+        ]
+      },
+      "status": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    "w02d3": {
+      "learn": {
+        "en": "I can deliver a 1–2 minute self-introduction with a hook, three clear parts and a memorable ending.",
+        "es": "Puedo presentar un discurso de presentación personal de 1 a 2 minutos con un gancho, tres partes claras y un final memorable."
+      },
+      "col": {
+        "en": "I can deliver a 2–3 minute extemporaneous artifact speech with a clear thesis and three main points.",
+        "es": "Puedo presentar un discurso extemporáneo de 2 a 3 minutos sobre un artefacto con una tesis clara y tres puntos principales."
+      },
+      "lang": {
+        "en": "I can organize my speech aloud with time-order words such as first, then and finally.",
+        "es": "Puedo organizar mi discurso en voz alta con palabras de secuencia como primero, luego y finalmente."
+      },
+      "success": {
+        "en": [
+          "If I spoke, I stayed within the time limit.",
+          "As a listener, I wrote one specific compliment for a speaker."
+        ],
+        "es": [
+          "Si presenté, me mantuve dentro del límite de tiempo.",
+          "Como oyente, escribí un elogio específico para un orador."
+        ]
+      },
+      "status": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    "w02d4": {
+      "learn": {
+        "en": "I can present my speech or, as an audience member, identify a speaker's hook and three parts.",
+        "es": "Puedo presentar mi discurso o, como parte del público, identificar el gancho y las tres partes de un orador."
+      },
+      "lang": {
+        "en": "I can give spoken feedback using a sentence frame.",
+        "es": "Puedo dar retroalimentación oral usando un marco de oración."
+      },
+      "success": {
+        "en": [
+          "I named the hook and three parts of at least one speech.",
+          "I gave feedback using the frame \"One thing you did well was ___.\""
+        ],
+        "es": [
+          "Nombré el gancho y las tres partes de al menos un discurso.",
+          "Di retroalimentación con el marco \"Algo que hiciste bien fue ___\"."
+        ]
+      },
+      "status": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    "w02d5": {
+      "learn": {
+        "en": "I can evaluate my speech with the rubric and set one specific goal for my next speech.",
+        "es": "Puedo evaluar mi discurso con la rúbrica y fijar una meta específica para mi próximo discurso."
+      },
+      "lang": {
+        "en": "I can write a reflection using \"One strength was ___. One goal is ___.\"",
+        "es": "Puedo escribir una reflexión usando \"Una fortaleza fue ___. Una meta es ___\"."
+      },
+      "success": {
+        "en": [
+          "I named one strength with evidence from the rubric.",
+          "My goal says exactly what I will practice."
+        ],
+        "es": [
+          "Nombré una fortaleza con evidencia de la rúbrica.",
+          "Mi meta dice exactamente qué voy a practicar."
+        ]
+      },
+      "status": {
+        "en": "approved",
+        "es": "approved"
+      },
+      "reviewBasis": {
+        "by": "Steven Bennett — content clearance relayed from the private Scout chat (\"full clearance granted for content\")",
+        "date": "2026-12-09",
+        "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
+        "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
+      }
+    },
+    "w03d1": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w03d2": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w03d3": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w03d4": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w03d5": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w04d1": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w04d2": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w04d3": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w04d4": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      },
+      "kind": "essential",
+      "ifFolded": {
+        "fall odd": "w05d4"
+      }
+    },
+    "w04d5": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      },
+      "kind": "essential",
+      "ifFolded": {
+        "fall odd": "w05d4"
+      }
+    },
+    "w05d1": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w05d2": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w05d3": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w05d4": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w05d5": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w06d1": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w06d2": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w06d3": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w06d4": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w06d5": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w07d1": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w07d2": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w07d3": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w07d4": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w07d5": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w08d1": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w08d2": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w08d3": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w08d4": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w08d5": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w09d1": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w09d2": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w09d3": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w09d4": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w09d5": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w10d1": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w10d2": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w10d3": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w10d4": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w10d5": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w11d1": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w11d2": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w11d3": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w11d4": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w11d5": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w12d1": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w12d2": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w12d3": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w12d4": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w12d5": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w13d1": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w13d2": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w13d3": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w13d4": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w13d5": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w14d1": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w14d2": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w14d3": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w14d4": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w14d5": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w15d1": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w15d2": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w15d3": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w15d4": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w15d5": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w16d1": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "col": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w16d2": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w16d3": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w16d4": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    },
+    "w16d5": {
+      "learn": {
+        "en": "",
+        "es": ""
+      },
+      "lang": {
+        "en": "",
+        "es": ""
+      },
+      "success": {
+        "en": [],
+        "es": []
+      }
+    }
+  }
+}

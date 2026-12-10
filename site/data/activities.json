@@ -1,0 +1,75 @@
+{
+ "$comment": "Module 1 beta: catalog omitted (draft).",
+ "status": "draft",
+ "skills": {
+  "process": [
+   "Communication process",
+   "Proceso de comunicación"
+  ],
+  "confidence": [
+   "Communication confidence",
+   "Confianza al comunicar"
+  ],
+  "audience": [
+   "Audience awareness",
+   "Conciencia del público"
+  ],
+  "listening": [
+   "Active listening",
+   "Escucha activa"
+  ],
+  "critical": [
+   "Critical thinking",
+   "Pensamiento crítico"
+  ],
+  "research": [
+   "Research literacy",
+   "Alfabetización en investigación"
+  ],
+  "organization": [
+   "Speech organization",
+   "Organización del discurso"
+  ],
+  "persuasion": [
+   "Persuasive reasoning",
+   "Razonamiento persuasivo"
+  ],
+  "ai": [
+   "Ethical AI use",
+   "Uso ético de la IA"
+  ],
+  "integrity": [
+   "Academic integrity",
+   "Integridad académica"
+  ],
+  "delivery": [
+   "Effective delivery",
+   "Expresión eficaz"
+  ]
+ },
+ "types": {
+  "lab": [
+   "Practice lab",
+   "Laboratorio de práctica"
+  ],
+  "studio": [
+   "Interactive studio",
+   "Estudio interactivo"
+  ],
+  "cinematic": [
+   "Cinematic experience",
+   "Experiencia cinematográfica"
+  ],
+  "external": [
+   "External application",
+   "Aplicación externa"
+  ],
+  "analysis": [
+   "Speech analysis",
+   "Análisis de discursos"
+  ]
+ },
+ "activities": [],
+ "portfolio": {},
+ "badgeSkills": {}
+}
