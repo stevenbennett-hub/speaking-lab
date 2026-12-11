@@ -34,6 +34,16 @@ export function prepare(site, { tag, commit, date }) {
     const m = t.match(/<head[^>]*>/i); if (!m) continue;
     writeFileSync(f, t.replace(m[0], m[0] + "\n" + META)); pages++;
   }
+  // PRIVATE Phase 1 checkpoint (Dec 10, 2026): the page's own script tags (js/schedule.js, js/build.js, js/boot.js) are
+  // requested with the build commit, so a browser never pairs this release's page with an earlier release's cached scripts
+  // (js/boot.js versions the scripts it loads).
+  const idx = join(site, "index.html");
+  if (existsSync(idx)) {
+    const t = readFileSync(idx, "utf8"), v = commit.slice(0, 12);
+    const out = t.replace(/<script src="js\/([a-z0-9-]+)\.js"><\/script>/g, (_m, n) => `<script src="js/${n}.js?v=${v}"></script>`);
+    if (!/js\/build\.js\?v=/.test(out) || !/js\/boot\.js\?v=/.test(out)) throw new Error("index.html: expected js/build.js and js/boot.js script tags");
+    writeFileSync(idx, out);
+  }
   return { pages, result: check(site, { preview: true }) };
 }
 

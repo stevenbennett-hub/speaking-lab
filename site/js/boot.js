@@ -33,7 +33,7 @@
     return fetch("data/prototypes/" + name, { cache: "no-cache" });
   };
   // Loaded in order after the page's own scripts (they use the page's functions).
-  var AFTER = ["js/progress.js", "js/achievements.js", "js/sound.js", "js/celebrate.js", "js/manage.js", "js/student.js", "js/btp.js", "js/aistudio.js", "js/research.js", "js/app.js", "js/certificates.js", "js/checklist.js", "js/course.js", "js/narration.js", "js/conversations.js", "js/theory.js", "js/calendar.js", "js/speakingway.js", "js/practice.js", "js/explore.js", "js/wordcoach.js", "js/toolkit.js", "js/vocal.js", "js/tiwy.js", "js/speechbuilder.js", "js/learn.js", "js/health.js", "js/recognition.js", "js/skillscore.js", "js/companion.js", "js/apply.js", "js/supports.js", "js/reflect.js", "js/flashcards.js", "js/unitreview.js", "js/beta.js"];   // Module 1 beta (Dec 9, 2026): js/beta.js last. beta.3 (Dec 10): no teacher.js, playbook.js, teachguide.js, orientation.js
+  var AFTER = ["js/progress.js", "js/achievements.js", "js/sound.js", "js/celebrate.js", "js/manage.js", "js/student.js", "js/btp.js", "js/aistudio.js", "js/research.js", "js/app.js", "js/certificates.js", "js/checklist.js", "js/course.js", "js/narration.js", "js/conversations.js", "js/theory.js", "js/calendar.js", "js/speakingway.js", "js/practice.js", "js/explore.js", "js/wordcoach.js", "js/toolkit.js", "js/vocal.js", "js/tiwy.js", "js/speechbuilder.js", "js/learn.js", "js/health.js", "js/recognition.js", "js/skillscore.js", "js/companion.js", "js/apply.js", "js/supports.js", "js/reflect.js", "js/flashcards.js", "js/unitreview.js", "js/orientation.js", "js/readiness-beta.js", "js/beta.js"];   // PRIVATE Phase 1 checkpoint 2 (Dec 10): the Readiness Lab (js/orientation.js from 530ef0d) and its beta limits   // Module 1 beta (Dec 9, 2026): js/beta.js last. beta.3 (Dec 10): no teacher.js, playbook.js, teachguide.js, orientation.js
 
   var params = new URLSearchParams(location.search);
   var preview = null;
@@ -59,12 +59,27 @@
     }
     loadNext(0);
   }
-  function loadNext(i) {
-    if (i >= AFTER.length) { document.documentElement.setAttribute("data-speakup-ready", ""); document.dispatchEvent(new Event("speakup:ready")); return; }
-    var s = document.createElement("script");
-    s.src = AFTER[i];
+  /* Phase 1 checkpoint (Dec 10, 2026; Mr. Bennett's Module 1 phone walkthrough): safe beta startup.
+     1. On a preview build every script is requested with its build commit (?v=<commit>), so a browser never runs one
+        release's page with another release's cached scripts (a mixed cache is the likeliest cause of the desktop run
+        where js/beta.js did not take effect and the full site's header showed).
+     2. js/beta.js is retried once if it fails to load; if the Module 1 beta still has not taken effect when the scripts
+        finish (no <html data-m1beta="on">), the preview stops with the bilingual message (code "beta-script") instead of
+        opening the full site's navigation. Nothing is stored, read from storage or cleared. */
+  function ver() { var b = B && B.preview && B.build; return b && /^[0-9a-f]{7,40}$/.test(b.commit || "") ? b.commit : null; }
+  function loadNext(i, retry) {
+    if (i >= AFTER.length) {
+      if (B && B.preview && document.documentElement.getAttribute("data-m1beta") !== "on") { halt("beta-script"); return; }
+      document.documentElement.setAttribute("data-speakup-ready", ""); document.dispatchEvent(new Event("speakup:ready")); return;
+    }
+    var s = document.createElement("script"), v = ver();
+    s.src = AFTER[i] + (v ? "?v=" + v + (retry ? "-r" + Date.now() : "") : retry ? "?r=" + Date.now() : "");
     s.onload = function () { loadNext(i + 1); };
-    s.onerror = function () { console.error("Speak Up could not load " + AFTER[i]); loadNext(i + 1); };
+    s.onerror = function () {
+      console.error("Speak Up could not load " + AFTER[i]);
+      if (AFTER[i] === "js/beta.js" && !retry) { loadNext(i, true); return; }
+      loadNext(i + 1);
+    };
     document.body.appendChild(s);
   }
 

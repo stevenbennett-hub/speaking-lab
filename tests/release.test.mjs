@@ -97,10 +97,21 @@ test("Module 1 beta.3: no draft concept lessons, prototypes, tester, teacher too
   const L = files.filter(p => /^site\/data\/learn\/u\d-[^/]+\.json$/.test(p));
   for (const p of L) assert.equal(JSON.parse(readFileSync(join(ROOT, p), "utf8")).status, "approved", p);
   assert.deepEqual(L.map(p => p.split("/").pop()).filter(f => !/^u1-/.test(f)), []);
-  const OUT = [/^site\/js\/tester\.js$/, /^site\/insights\//, /^tools\/insights\//, /^site\/data\/prototypes\/(?!index\.json$)/, /^site\/data\/(ai-studio|research-studio|lesson-proposals)\.json$/,
+  const OUT = [/^site\/js\/tester\.js$/, /^site\/insights\//, /^tools\/insights\//, /^site\/data\/prototypes\/(?!index\.json$|orientation\.json$)/, /^site\/data\/(ai-studio|research-studio|lesson-proposals)\.json$/,
     /^site\/data\/(btp|playbook)\//, /^site\/media\/(btp|review|conversations)\//, /^site\/media\/welcome/, /^site\/audio\//, /^site\/media\/sfx\/.+\.mp3$/,
-    /^site\/media\/learn\/(?!u1-)/, /^site\/media\/learn\/u1-classroom-orientation\/[^/]*-v2\./, /^site\/js\/(teacher|playbook|teachguide|orientation)\.js$/, /(^|\/)(srp-|safety\.|commitments\.)/];
+    /^site\/media\/learn\/(?!u1-)/, /^site\/media\/learn\/u1-classroom-orientation\/[^/]*-v2\./, /^site\/js\/(teacher|playbook|teachguide)\.js$/, /(^|\/)(srp-|safety\.|commitments\.)/];
   assert.deepEqual(files.filter(p => OUT.some(r => r.test(p))), []);
+  // Dec 10, 2026 (22:15, Mr. Bennett, relayed by Scout): the Classroom Readiness Lab only with its approved data, the exact
+  // recovered script (530ef0d) and the beta limits (js/readiness-beta.js); otherwise neither file may be present.
+  const OR = "site/data/prototypes/orientation.json", OJ = "site/js/orientation.js";
+  if (files.includes(OR) || files.includes(OJ)) {
+    const D = JSON.parse(readFileSync(join(ROOT, OR), "utf8"));
+    assert.equal(D.status, "approved"); assert.deepEqual(D.review, { en: "approved", es: "approved" }); assert.ok(D.reviewBasis && D.reviewBasis.by && D.reviewBasis.date);
+    assert.equal(createHash("sha256").update(readFileSync(join(ROOT, OJ))).digest("hex"), "56f6a88342935a1a5d992b9c60137ce35a001bbe4e7c0ceb034a51ba98004203");
+    assert.ok(files.includes("site/js/readiness-beta.js"));
+    // beta.6 (Dec 11): only the cleared Readiness Lab ships; the email composer and language-register hook data stay out.
+    assert.equal(D.register, undefined); assert.deepEqual(Object.keys(D.email || {}), ["$comment"]);
+  }
   const lessons = JSON.parse(readFileSync(join(ROOT, "site/data/lessons.json"), "utf8"));
   // beta.3 (Dec 10, 2026): daily text only for the cleared Module 1 days w01d1–w02d5 (per-day status approved in EN and ES).
   const CLEARED = ["w01d1", "w01d2", "w01d3", "w01d4", "w01d5", "w02d1", "w02d2", "w02d3", "w02d4", "w02d5"];
@@ -121,7 +132,15 @@ test("Module 1 beta.3/beta.4: no access-code data and no privileged controls", (
   assert.match(learn, /function cmClassJoin\(\) \{\n      return "";/); assert.match(learn, /function classModeOn\(day\) \{\n      return false;/); assert.match(learn, /function cmGoalOvr\(key\) \{\n      return "";/);
   assert.match(readFileSync(join(ROOT, "site/js/skillscore.js"), "utf8"), /function overrideHtml\(id, path, lang\) \{\n    return "";/);
   const boot = readFileSync(join(ROOT, "site/js/boot.js"), "utf8");
-  for (const f of ["teacher", "playbook", "teachguide", "orientation", "tester"]) assert.doesNotMatch(boot, new RegExp('"js/' + f + '\\.js"'));
+  for (const f of ["teacher", "playbook", "teachguide", "tester"]) assert.doesNotMatch(boot, new RegExp('"js/' + f + '\\.js"'));
+  // Dec 10, 2026 (22:15): js/orientation.js only when js/readiness-beta.js follows it and keeps its limits: no prerequisite,
+  // no teacher-code accommodation, My Learning Journey unchanged, and only the Readiness Lab hook.
+  if (/"js\/orientation\.js"/.test(boot)) {
+    assert.match(boot, /"js\/orientation\.js", "js\/readiness-beta\.js"/);
+    const rb = readFileSync(join(ROOT, "site/js/readiness-beta.js"), "utf8");
+    assert.match(rb, /O\.required = function \(\) \{ return false; \};/); assert.match(rb, /O\.excuseHtml = function \(\) \{ return ""; \};/);
+    assert.match(rb, /O\.journey = function \(\) \{ return null; \};/); assert.match(rb, /c\.orient !== "readiness"\) return "";/);
+  }
   // beta.4: narration items only with listening approval or explicit public prototype clearance (checked in the narration test).
 });
 
@@ -139,4 +158,35 @@ test("Module 1 beta: the bilingual label and the route guard are in place; Maste
 test("stable: the site is already the verified production artifact", { skip: A.target !== "stable" }, async () => {
   const { verifyArtifact } = await import("./tools/learn-prod-filter.mjs");
   assert.deepEqual(verifyArtifact(join(ROOT, "site")), []);
+});
+
+// Dec 10, 2026 (private follow-up to beta.4): drafts need their own publication clearance. A release may not carry draft
+// scene art (data/learn/art/*.json) or a draft scenario/hook; this check fails ON PURPOSE on the private candidate until
+// Mr. Bennett clears them and their status is set to approved.
+test("publication clearance: no draft scene art and no draft scenario in a release", () => {
+  const drafts = [];
+  for (const p of files.filter(f => /^site\/data\/learn\/art\/[^/]+\.json$/.test(f))) { const d = JSON.parse(readFileSync(join(ROOT, p), "utf8")); if (d.status !== "approved") drafts.push(p + " (" + d.status + ")"); }
+  for (const p of files.filter(f => /^site\/data\/learn\/scenarios\/[^/]+\.json$/.test(f))) {
+    const d = JSON.parse(readFileSync(join(ROOT, p), "utf8"));
+    for (const [k, q] of Object.entries(d.scenarios || {})) if (q && q.status && q.status !== "approved") drafts.push(p + " " + k + " (" + q.status + ")");
+  }
+  assert.deepEqual(drafts, [], "awaiting publication clearance");
+  // beta.6 (Dec 11, 2026): an explicit scoped allowlist for scene images. Every WebP in a lesson folder that has a scene-art
+  // file (site/data/learn/art/<lesson>.json), and every scene-named WebP (u1-c20-....webp) anywhere under site/media/learn/,
+  // must be an approved scene ("scenes") or lab completion scene ("complete") of an approved art file, byte for byte (SHA-256
+  // and size); a scene still "held" may not ship at all. (Other lessons' existing infographics are outside this scope.)
+  const ok = new Map(), held = [];
+  for (const p of files.filter(f => /^site\/data\/learn\/art\/[^/]+\.json$/.test(f))) {
+    const d = JSON.parse(readFileSync(join(ROOT, p), "utf8")); if (d.status !== "approved") continue;
+    for (const [k, s] of Object.entries(Object.assign({}, d.scenes, d.complete))) if (k !== "$comment" && s && s.src) ok.set("site/" + s.src, s);
+    for (const s of Object.values(d.held || {})) if (s && s.src) held.push("site/" + s.src);
+  }
+  assert.deepEqual(files.filter(f => held.includes(f)), [], "held scene art");
+  const artLessons = files.filter(f => /^site\/data\/learn\/art\/[^/]+\.json$/.test(f)).map(f => f.split("/").pop().replace(/\.json$/, ""));
+  const scoped = p => { const m = /^site\/media\/learn\/([^/]+)\/([^/]+\.webp)$/i.exec(p); return !!m && (artLessons.includes(m[1]) || /^u\d-c\d{2,3}-/i.test(m[2])); };
+  assert.ok(files.filter(scoped).length >= ok.size, "every approved scene is in the tree");
+  for (const f of files.filter(scoped)) {
+    const s = ok.get(f); assert.ok(s, f + ": not an approved scene"); const b = readFileSync(join(ROOT, f));
+    assert.equal(b.length, s.bytes, f); assert.equal(createHash("sha256").update(b).digest("hex"), s.sha256, f);
+  }
 });

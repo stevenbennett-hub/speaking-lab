@@ -1,6 +1,6 @@
 {
  "target": "preview",
- "version": "preview-u1-m1-beta.4",
+ "version": "preview-u1-m1-beta.6",
  "base": "07c94ce2e6ca01a6f162c9ac981bfb0c8b7bc473",
  "allow": [
   "README.md",

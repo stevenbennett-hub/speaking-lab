@@ -25,6 +25,8 @@
     seq: ["Listen to this entire step", "Escuchar todo este paso"], seqStop: ["Stop listening to this step", "Dejar de escuchar este paso"],
     seqOf: ["Playing part {i} of {n}.", "Reproduciendo la parte {i} de {n}."], seqDone: ["Finished the whole step.", "Terminaste todo el paso."],
     seqHint: ["Plays this step's recordings one after another.", "Reproduce las grabaciones de este paso una tras otra."],
+    // Phase 2 (Dec 10, 2026, approved 22:34): the step's one Listen (directions once, then the step's own reading).
+    stepSubj: ["this step: directions, then the reading", "este paso: instrucciones y luego la lectura"], restart: ["Start over", "Empezar de nuevo"],
     earbuds: ["Use earbuds with teacher permission.", "Usa audífonos con el permiso del profesor."],
     missing: ["Audio coming soon. Read the card.", "El audio llegará pronto. Lee la tarjeta."],
     stale: ["This recording is being updated. Read the card.", "Esta grabación se está actualizando. Lee la tarjeta."],
@@ -112,8 +114,19 @@
       [data-nr-seq-scope] has two or more playable recordings. It plays the step's existing recordings one after another
       in page order, with the same single player, so nothing is recorded twice. It never starts by itself; any other
       narration control, a new page, a language change or Stop ends it. */
-  function seqHtml(lang) {
+  function seqHtml(lang, opt) {
     lang = lang === "es" ? "es" : "en";
+    /* Phase 2 (Dec 10, 2026; Mr. Bennett's walkthrough, approved 22:34): "one default Listen per reading block". The primary
+       form is the step's one prominent Listen: the step's directions (read once, from their own recording) and then its
+       reading, as the existing recordings, one after another. Listen / Pause / Resume, Start over and Speed; nothing is
+       recorded twice and nothing starts by itself. */
+    if (opt && opt.primary) {
+      var sp = SPEEDS.map(function (v) { return '<option value="' + v + '"' + (v === DEFAULT_SPEED ? " selected" : "") + ">" + v + "×</option>"; }).join("");
+      return '<div class="nr nr-step sl2-noprint" data-nr-step hidden><button type="button" class="btn primary nr-seqbtn" data-nr-act="seq" data-nr-primary data-nr-lang="' + lang + '" aria-pressed="false"><span class="nr-ico" aria-hidden="true">▶</span> <span class="nr-txt">' + ui("listen", lang) + '</span><span class="sr"> (' + esc(opt.subject || ui("stepSubj", lang)) + ")</span></button>" +
+        ' <button type="button" class="btn nr-restart" data-nr-act="seqrestart" data-nr-lang="' + lang + '" hidden>↺ ' + ui("restart", lang) + "</button>" +
+        ' <label class="nr-speed">' + ui("speed", lang) + ' <select data-nr-act="speed">' + sp + "</select></label>" +
+        '<span class="sr nr-seqstatus" role="status" aria-live="polite"></span></div>';
+    }
     return '<p class="nr-seq sl2-noprint" hidden><button type="button" class="btn nr-seqbtn" data-nr-act="seq" data-nr-lang="' + lang + '" aria-pressed="false"><span class="nr-ico" aria-hidden="true">▶▶</span> <span class="nr-txt">' + ui("seq", lang) + "</span></button>" +
       ' <span class="nr-seqhint">' + ui("seqHint", lang) + '</span><span class="sr nr-seqstatus" role="status" aria-live="polite"></span></p>';
   }
@@ -127,8 +140,8 @@
     if (audio) return audio;
     audio = doc.createElement("audio");
     audio.preload = "none"; audio.setAttribute("data-nr-player", ""); audio.hidden = true;
-    audio.addEventListener("play", function () { ui2("playing"); follow(); });
-    audio.addEventListener("pause", function () { if (!audio.ended && cur) ui2("paused"); });
+    audio.addEventListener("play", function () { ui2("playing"); follow(); if (seq) seqShow(true); });
+    audio.addEventListener("pause", function () { if (!audio.ended && cur) ui2("paused"); if (seq) seqShow(true); });
     audio.addEventListener("ended", function () { ui2("ended"); var b = box(); if (b && b.hasAttribute("data-nr-cues")) mark(b, 0, true); seqNext(); });
     // Only a real error for the current file counts (not an aborted load or an event left over from an earlier file).
     audio.addEventListener("error", function () { var e = audio.error; if (cur && e && e.code !== 1 && audio.getAttribute("src") === cur.src) fail(); });
@@ -262,7 +275,7 @@
   /* ---------- "Listen to this entire step" (C10.4) ---------- */
   function scopeBoxes(scope) {
     var out = [], bs = scope ? scope.querySelectorAll("[data-nr]") : [];
-    for (var i = 0; i < bs.length; i++) if (!failed[bs[i].getAttribute("data-nr-src")] && !bs[i].closest("[hidden]")) out.push(bs[i]);
+    for (var i = 0; i < bs.length; i++) if (!failed[bs[i].getAttribute("data-nr-src")] && (!bs[i].closest("[hidden]") || bs[i].closest("[data-nr-seqonly]"))) out.push(bs[i]);
     return out;
   }
   function findBox(key) { var b = doc.querySelectorAll("[data-nr]"); for (var i = 0; i < b.length; i++) if (b[i].getAttribute("data-nr") + "|" + b[i].getAttribute("data-nr-lang") === key) return b[i]; return null; }
@@ -271,6 +284,13 @@
     var btns = doc.querySelectorAll('[data-nr-act="seq"]');
     for (var i = 0; i < btns.length; i++) {
       var b = btns[i], lang = b.getAttribute("data-nr-lang"), on = !!(playing && seq && b === seqBtn());
+      if (b.hasAttribute("data-nr-primary")) {   // Phase 2: Listen / Pause / Resume
+        var run = on && audio && !audio.paused, held = on && !run;
+        b.setAttribute("aria-pressed", String(run)); b.classList.toggle("is-playing", run);
+        b.querySelector(".nr-ico").textContent = run ? "❚❚" : "▶"; b.querySelector(".nr-txt").textContent = ui(run ? "pause" : held ? "resume" : "listen", lang);
+        var rs = b.parentNode.querySelector("[data-nr-act='seqrestart']"); if (rs) rs.hidden = !on;
+        continue;
+      }
       b.setAttribute("aria-pressed", String(on)); b.classList.toggle("is-playing", on);
       b.querySelector(".nr-ico").textContent = on ? "■" : "▶▶"; b.querySelector(".nr-txt").textContent = ui(on ? "seqStop" : "seq", lang);
     }
@@ -287,9 +307,15 @@
     }
     seqEnd(true);
   }
-  function seqToggle(btn) {
+  function seqToggle(btn, restart) {
     var sc = btn.closest("[data-nr-seq-scope]"); if (!sc) return;
-    if (seq && seq.scope === sc.getAttribute("data-nr-seq-scope")) { stop(); return; } // Stop: ends the sequence and the clip
+    if (seq && seq.scope === sc.getAttribute("data-nr-seq-scope") && !restart) {
+      if (btn.hasAttribute("data-nr-primary") && audio && cur) {   // Phase 2: the step's Listen pauses and resumes
+        if (audio.paused) { var b0 = findBox(seq.keys[seq.i]); if (b0) start(b0, false, true); } else audio.pause();
+        seqShow(true); return;
+      }
+      stop(); return; // Stop: ends the sequence and the clip
+    }
     var bs = scopeBoxes(sc); if (bs.length < 2) return;
     seqEnd(false);
     seq = { scope: sc.getAttribute("data-nr-seq-scope"), keys: bs.map(function (b) { return b.getAttribute("data-nr") + "|" + b.getAttribute("data-nr-lang"); }), i: -1 };
@@ -303,6 +329,7 @@
   doc.addEventListener("click", function (e) {
     var t = e.target && e.target.closest ? e.target.closest("[data-nr-act]") : null; if (!t || t.tagName === "SELECT") return;
     if (t.getAttribute("data-nr-act") === "seq") { seqToggle(t); return; }
+    if (t.getAttribute("data-nr-act") === "seqrestart") { var pb = t.parentNode.querySelector("[data-nr-primary]"); if (pb) seqToggle(pb, true); return; }
     var b = t.closest("[data-nr]"); if (!b) return;
     if (t.getAttribute("data-nr-act") === "toggle") toggle(b); else if (t.getAttribute("data-nr-act") === "replay") start(b, true);
     else if (t.getAttribute("data-nr-act") === "line") againLine(b);
@@ -341,7 +368,13 @@
     for (var j = 0; j < bs.length; j++) if (failed[bs[j].getAttribute("data-nr-src")]) { var lang = bs[j].getAttribute("data-nr-lang"), p = doc.createElement(bs[j].tagName === "SPAN" ? "span" : "p"); p.className = "nr nr-note nr-failed"; p.textContent = ui("failed", lang); bs[j].replaceWith(p); }
     // C10.4: show "Listen to this entire step" only where a step has two or more playable recordings.
     var scs = doc.querySelectorAll("[data-nr-seq-scope]");
-    for (var k = 0; k < scs.length; k++) { var w = scs[k].querySelector(".nr-seq"); if (w) w.hidden = scopeBoxes(scs[k]).length < 2; }
+    for (var k = 0; k < scs.length; k++) {
+      var w = scs[k].querySelector(".nr-seq"); if (w) w.hidden = scopeBoxes(scs[k]).length < 2;
+      // Phase 2: the step's one Listen shows when the step has two or more recordings; the directions' own control is folded
+      // into it then (shown on its own otherwise, so a step with only directions still has a Listen).
+      var st = scs[k].querySelector("[data-nr-step]"); if (st) { var two = scopeBoxes(scs[k]).length >= 2; st.hidden = !two;
+        var so = scs[k].querySelectorAll("[data-nr-seqonly]"); for (var q = 0; q < so.length; q++) so[q].hidden = two; }
+    }
     if (seq && !doc.querySelector('[data-nr-seq-scope="' + seq.scope + '"]')) seqEnd(false); else seqShow(!!seq);
     if (!cur) return; var b = box(); if (!b) { if (!seq) stop(); return; }
     setBtn(b, audio && !audio.paused); time();

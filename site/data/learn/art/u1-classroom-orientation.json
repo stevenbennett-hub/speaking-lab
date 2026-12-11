@@ -1,0 +1,204 @@
+{
+ "schema": 1,
+ "lesson": "u1-classroom-orientation",
+ "status": "approved",
+ "$comment": "Six approved illustrations for the Module 1 public beta. The sixth appears at the Classroom Readiness Lab finish. Fluent Spanish review is pending.",
+ "scenes": {
+  "c02": {
+   "placement": "u1-classroom-orientation/c02/scene",
+   "src": "media/learn/u1-classroom-orientation/u1-c02-every-voice-matters.webp",
+   "sha256": "ac61dbaea6ca53ba3573a3f12c445950b26bfe68efdf834979c966ff5d4d5a0c",
+   "bytes": 233608,
+   "width": 1672,
+   "height": 941,
+   "title": {
+    "en": "Every Voice Matters",
+    "es": "Todas las voces importan"
+   },
+   "alt": {
+    "en": "Mateo pauses and looks down at his note card. Maya, Jordan, and Imani sit facing him. A laptop on the table is closed.",
+    "es": "Mateo hace una pausa y mira su tarjeta de notas. Maya, Jordan e Imani están sentados, orientados hacia él. La computadora portátil sobre la mesa está cerrada."
+   },
+   "prompt": {
+    "en": "What did the audience do that helped Mateo keep going?",
+    "es": "¿Qué hizo el público para que Mateo pudiera seguir hablando?"
+   },
+   "dialogue": {
+    "en": [
+     "Mateo: “Hi, I’m Mateo, and… I lost my place.”",
+     "[The group waits.]",
+     "Mateo: “Okay. Let me try that again.”"
+    ],
+    "es": [
+     "Mateo: «Hola, soy Mateo y… se me fue la idea».",
+     "[El grupo espera.]",
+     "Mateo: «A ver. Voy a intentarlo otra vez»."
+    ]
+   },
+   "credit": {
+    "en": "AI-generated illustrations for The Speaking Lab; fictional students and classroom.",
+    "es": "Ilustraciones generadas con IA para The Speaking Lab; estudiantes y salón ficticios."
+   },
+   "ai": true,
+   "license": "permission",
+   "review": {
+    "status": "Approved for public development preview; fluent Spanish review pending."
+   }
+  },
+  "c16": {
+   "placement": "u1-classroom-orientation/c16/scene",
+   "src": "media/learn/u1-classroom-orientation/u1-c16-same-person-different-settings.webp",
+   "sha256": "c100e0dfbc10955921714ffe24175a0be0bf6c879bdadedf8e00c8effce1b249",
+   "bytes": 228744,
+   "width": 1672,
+   "height": 941,
+   "title": {
+    "en": "Same Person, Different Settings",
+    "es": "La misma persona en distintas situaciones"
+   },
+   "alt": {
+    "en": "In three scenes, Maya chats with Jordan, raises her hand in class, and speaks to an interviewer across a desk.",
+    "es": "En tres escenas, Maya conversa con Jordan, levanta la mano en clase y habla con una persona que la entrevista al otro lado de un escritorio."
+   },
+   "prompt": {
+    "en": "How could Maya make the same request to a friend, a teacher, and an interviewer?",
+    "es": "¿Cómo podría Maya hacer la misma petición a un amigo, a un profesor y a una persona que la entrevista?"
+   },
+   "credit": {
+    "en": "AI-generated illustrations for The Speaking Lab; fictional students and classroom.",
+    "es": "Ilustraciones generadas con IA para The Speaking Lab; estudiantes y salón ficticios."
+   },
+   "ai": true,
+   "license": "permission",
+   "review": {
+    "status": "Approved for public development preview; fluent Spanish review pending."
+   }
+  },
+  "c07": {
+   "placement": "u1-classroom-orientation/c07/scene",
+   "src": "media/learn/u1-classroom-orientation/u1-c07-through-the-speakers-eyes.webp",
+   "sha256": "72076b6567be8bf3c8534282dcd8d651e174b1b945841f5969001181cce30935",
+   "bytes": 213620,
+   "width": 1672,
+   "height": 941,
+   "title": {
+    "en": "Through the Speaker’s Eyes",
+    "es": "Desde el punto de vista de quien habla"
+   },
+   "alt": {
+    "en": "From the lectern, the speaker sees two students whispering and an open laptop on the left. On the right, the laptop is closed and the side conversation has stopped.",
+    "es": "Desde el atril, quien habla ve a dos estudiantes susurrando y una computadora abierta a la izquierda. A la derecha, la computadora está cerrada y la conversación aparte ha terminado."
+   },
+   "prompt": {
+    "en": "What changed for the speaker? Name one way to listen without making eye contact.",
+    "es": "¿Qué cambió para la persona que habla? Menciona una forma de escuchar sin hacer contacto visual."
+   },
+   "credit": {
+    "en": "AI-generated illustrations for The Speaking Lab; fictional students and classroom.",
+    "es": "Ilustraciones generadas con IA para The Speaking Lab; estudiantes y salón ficticios."
+   },
+   "ai": true,
+   "license": "permission",
+   "review": {
+    "status": "Approved for public development preview; fluent Spanish review pending."
+   }
+  },
+  "c09": {
+   "placement": "u1-classroom-orientation/c09/scene",
+   "src": "media/learn/u1-classroom-orientation/u1-c09-spot-the-difference.webp",
+   "sha256": "fc0f311b84300ee704899b86b40238243a741f2800a4b3c8af81a73ec6bdc753",
+   "bytes": 197374,
+   "width": 1672,
+   "height": 941,
+   "title": {
+    "en": "Spot the Difference",
+    "es": "Encuentra las diferencias"
+   },
+   "alt": {
+    "en": "On the left, wrappers and a loose bottle lid are on a desk, and a chair sticks out. On the right, the wrappers are in the bin, the lid is on, and the chair is tucked in.",
+    "es": "A la izquierda, hay envoltorios y una tapa suelta sobre una mesa, y la silla está fuera de su lugar. A la derecha, los envoltorios están en el basurero, la botella está tapada y la silla está debajo de la mesa."
+   },
+   "prompt": {
+    "en": "Which two changes would make this space easier for the next group to use?",
+    "es": "¿Qué dos cambios harían que el siguiente grupo pudiera usar este espacio con más facilidad?"
+   },
+   "credit": {
+    "en": "AI-generated illustrations for The Speaking Lab; fictional students and classroom.",
+    "es": "Ilustraciones generadas con IA para The Speaking Lab; estudiantes y salón ficticios."
+   },
+   "ai": true,
+   "license": "permission",
+   "review": {
+    "status": "Approved for public development preview; fluent Spanish review pending."
+   }
+  },
+  "c12": {
+   "placement": "u1-classroom-orientation/c12/scene",
+   "src": "media/learn/u1-classroom-orientation/u1-c12-same-tool-different-choices.webp",
+   "sha256": "30d3c8f6e3846712f0ae454bf348f3cf716172a14804a0198ecdd6ce38aeca4e",
+   "bytes": 181540,
+   "width": 1672,
+   "height": 941,
+   "title": {
+    "en": "Same Tool, Different Choices",
+    "es": "La misma herramienta, distintas decisiones"
+   },
+   "alt": {
+    "en": "Jordan uses the same laptop in both pictures. On the left, he has a document and an open notebook. On the right, an arcade game is on the screen.",
+    "es": "Jordan usa la misma computadora en las dos imágenes. A la izquierda, tiene un documento en pantalla y un cuaderno abierto. A la derecha, hay un videojuego en la pantalla."
+   },
+   "prompt": {
+    "en": "Which choice serves the lesson goal, and what clue tells you?",
+    "es": "¿Qué decisión ayuda a cumplir la meta de la lección? ¿Qué detalle te lo indica?"
+   },
+   "credit": {
+    "en": "AI-generated illustrations for The Speaking Lab; fictional students and classroom.",
+    "es": "Ilustraciones generadas con IA para The Speaking Lab; estudiantes y salón ficticios."
+   },
+   "ai": true,
+   "license": "permission",
+   "review": {
+    "status": "Approved for public development preview; fluent Spanish review pending."
+   }
+  }
+ },
+ "complete": {
+  "$comment": "Lab completion scenes (drawn by js/readiness-beta.js at the Classroom Readiness Lab's completion, not on a card).",
+  "c20": {
+   "placement": "u1-classroom-orientation/c20/complete",
+   "src": "media/learn/u1-classroom-orientation/u1-c20-ready-to-learn.webp",
+   "sha256": "ef92f4857f61f377c44899187e6b934b7c71fb21d6f2e6ca87f8bcb5d8b3c1fc",
+   "bytes": 204778,
+   "width": 1672,
+   "height": 941,
+   "title": {
+    "en": "Ready to Learn",
+    "es": "Todo listo para aprender"
+   },
+   "alt": {
+    "en": "Mateo and his classmates smile together at their classroom table as they prepare to move on.",
+    "es": "Mateo y sus compañeros sonríen juntos en su mesa del salón mientras se preparan para continuar."
+   },
+   "prompt": {
+    "en": "One habit you can try next time: ______.",
+    "es": "Un hábito que puedes practicar la próxima vez: ______."
+   },
+   "credit": {
+    "en": "AI-generated illustrations for The Speaking Lab; fictional students and classroom.",
+    "es": "Ilustraciones generadas con IA para The Speaking Lab; estudiantes y salón ficticios."
+   },
+   "ai": true,
+   "license": "permission",
+   "review": {
+    "status": "Approved for public development preview; fluent Spanish review pending."
+   }
+  }
+ },
+ "held": {},
+ "reviewBasis": {
+  "by": "Instructor",
+  "date": "2026-12-10",
+  "scope": "publication on the public development preview",
+  "spanish": "approved for the preview; a fluent Spanish review is still to come"
+ }
+}

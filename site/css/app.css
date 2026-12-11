@@ -1935,3 +1935,13 @@ button.rc { cursor: pointer; } button.rc:focus-visible { outline: 3px solid var(
   .mw-drawer[open] > summary::after { content: "▴"; }
 }
 @media print { .mw-side { display: none; } .mw-shell { display: block; } }
+
+/* Phase 1 (Dec 10, 2026): the wrap-up's "Lesson complete. Nice work!" and its one-time confetti (js/skillscore.js doneHtml). */
+.sk-done{position:relative;margin:0 0 14px;padding:12px 16px;border-radius:var(--r-md,12px);background:var(--m1-tint,#E7F2F2);border:1px solid var(--m1,#14666C);overflow:hidden}
+.sk-done p{margin:0;font-weight:800;font-size:1.1em;color:var(--ink,#172238)}
+.sk-done-ic{display:inline-grid;place-items:center;width:1.6em;height:1.6em;margin-right:6px;border-radius:50%;background:var(--m1,#14666C);color:var(--m1-tint,#fff);font-size:.9em}
+.sk-confetti{position:absolute;inset:0;pointer-events:none}
+.sk-confetti i{position:absolute;top:-10px;left:var(--x);width:7px;height:11px;border-radius:2px;background:hsl(var(--h) 70% 55%);opacity:0;animation:sk-fall 1.2s ease-out var(--d) 1 forwards}
+@keyframes sk-fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(90px) rotate(260deg)}}
+@media (prefers-reduced-motion:reduce){.sk-confetti{display:none}}
+:root[data-motion="reduce"] .sk-confetti{display:none}

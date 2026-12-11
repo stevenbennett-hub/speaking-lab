@@ -64,5 +64,8 @@
       "kind": "initial",
       "order": 1
     }
-  ]
+  ],
+  "art": {
+    "u1-classroom-orientation": "data/learn/art/u1-classroom-orientation.json"
+  }
 }

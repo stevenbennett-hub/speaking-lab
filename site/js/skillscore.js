@@ -783,8 +783,13 @@
     if (nav.unitEnd) {
       main = '<h2 class="lr-h3">' + L2("You finished the last lesson of this module", "Terminaste la última lección de este módulo") + "</h2>" +
         (root.SLDuke ? root.SLDuke.html("moduleComplete", { lang: ENV.lang, context: "u" + unitN }) : "") +
-        '<p><a class="btn primary" href="#/review/u' + unitN + '">' + L2("Begin Module Review", "Empezar el repaso del módulo") + ' →</a></p><p class="sl2-small">' +
-        L2("Reconnect the module's " + nav.total + " lessons, practice with a quiz and get your personal study plan.", "Vuelve a conectar las " + nav.total + " lecciones del módulo, practica con una prueba y recibe tu plan de estudio personal.") + "</p>" +
+        // Dec 11, 2026 (approved 05:34): the Module 1 beta (js/beta.js, <html data-m1beta="on">) omits Module Review, so its
+        // last lesson ends honestly instead of offering a button the beta can't open. The student site is unchanged.
+        (root.document && root.document.documentElement.getAttribute("data-m1beta") === "on"
+          ? '<p><a class="btn primary" href="#/progress/lesson/' + esc(L.id) + '" data-sk-beta-end>' + L2("See my progress", "Ver mi progreso") + ' →</a></p><p class="sl2-small">' +
+            L2("Module Review isn't part of Module 1 beta yet. ", "El repaso del módulo todavía no forma parte del Módulo 1 · versión beta. ") + '<a href="#/m1beta">' + L2("Back to Module 1 beta", "Volver al Módulo 1 · versión beta") + "</a></p>"
+          : '<p><a class="btn primary" href="#/review/u' + unitN + '">' + L2("Begin Module Review", "Empezar el repaso del módulo") + ' →</a></p><p class="sl2-small">' +
+        L2("Reconnect the module's " + nav.total + " lessons, practice with a quiz and get your personal study plan.", "Vuelve a conectar las " + nav.total + " lecciones del módulo, practica con una prueba y recibe tu plan de estudio personal.") + "</p>") +
         // RC7: After the Podium is part of normal Module 1 completion (never SkillScore, proficiency or mastery).
         (unitN === 1 && root.SLReflect ? '<p class="sl2-small">' + L2("To complete Module 1, also finish ", "Para completar el Módulo 1, también termina ") + '<a href="#/reflect/u1">After the Podium</a>' + L2(" after your Self-Introduction Speech.", " después de tu discurso de presentación.") + "</p>" : "");
     } else if (nav.next) {
@@ -805,10 +810,26 @@
     var more = '<details class="sk-more"><summary>' + L2("More options", "Más opciones") + '</summary><ul class="sk-links">' +
       (unitN ? '<li><a href="#/unit/' + unitN + '">' + L2("Return to the module", "Volver al módulo") + "</a></li>" : "") +
       '<li><button type="button" class="linkbtn" data-lr-go="0">' + L2("Review this lesson from the start", "Repasar esta lección desde el principio") + "</button></li>" +
-      '<li><a href="#/achievements">' + L2("View my achievements", "Ver mis logros") + "</a></li>" +
+      // Phase 1 checkpoint (Dec 10, 2026, Mr. Bennett's phone walkthrough): My Progress, naming the lesson just finished
+      // (the same page as #/achievements; js/beta.js lists it first under "Recently completed" on the Module 1 beta).
+      '<li><a href="#/progress/lesson/' + esc(L.id) + '" data-sk-progress>' + L2("View my achievements", "Ver mis logros") + "</a></li>" +
       '<li><a href="#/concept/' + esc(L.id) + (ENV.kind === "review" ? "/review" : "") + '/print">' + L2("Printable lesson", "Lección para imprimir") + "</a></li>" +
       "</ul></details>";
-    return prog + main + more;
+    return doneHtml(L) + prog + main + more;
+  }
+  /* Phase 1 (Dec 10, 2026; Mr. Bennett's walkthrough, approved 22:34): on the wrap-up of a lesson whose cards were just
+     finished for the first time (root.SLJustFinished, page memory, set by js/learn.js), "Lesson complete. Nice work!" sits
+     above Up next. One brief, silent confetti burst the first time it is drawn (CSS only, about 1.2 s, never a sound);
+     with reduced motion or achievement animations off, a static checkmark and the same words. Never on refresh, a later
+     visit or a review (the lesson is already finished then). Nothing is stored. */
+  var CONFETTI_DONE = {};
+  function doneHtml(L) {
+    if (!L || root.SLJustFinished !== L.id) return "";
+    var S = root.SLSound, still = !S || !S.animations || !S.animations();
+    var burst = !still && !CONFETTI_DONE[L.id]; CONFETTI_DONE[L.id] = true;
+    var bits = ""; if (burst) for (var k = 0; k < 18; k++) bits += '<i style="--x:' + ((k * 37) % 100) + "%;--d:" + ((k % 6) * 60) + "ms;--h:" + ((k * 47) % 360) + 'deg"></i>';
+    return '<div class="sk-done' + (burst ? " is-burst" : "") + '" data-sk-done><p role="status"><span class="sk-done-ic" aria-hidden="true">✓</span> ' +
+      L2("Lesson complete. Nice work!", "Lección completada. ¡Buen trabajo!") + "</p>" + (burst ? '<span class="sk-confetti" aria-hidden="true">' + bits + "</span>" : "") + "</div>";
   }
 
   function BANKS_NOW(id) { return NOW[id] || null; }
@@ -970,7 +991,9 @@
   function unitLine(earned, total) {
     var R = root.SLUnitReview, U = R && R.ui ? R.ui.records() : { units: {} }, u = R ? R.core.readUnits((U.units || {})["1"])[ENV.path === "col" ? "col" : "hs"] : {}, best = typeof u.best === "number" ? u.best : 0;   // per pathway (Phase C review)
     var ok = earned === total && total > 0 && best >= 80;
-    return '<span class="sl2-small">' + (ok ? "★ " + L2("Communication Essentials earned", "Fundamentos de la comunicación obtenido") : "☆ " + L2("Communication Essentials: every lesson badge and 80% on the practice quiz (best so far " + best + "%)", "Fundamentos de la comunicación: todas las insignias y 80 % en la prueba de práctica (mejor hasta ahora " + best + " %)")) +
+    // Phase 1 (Dec 10, 2026): the unit line is its own element (sk-unitline), so the Module 1 beta, which omits Module Review
+    // and its practice quiz, can leave it out (js/beta.js); the separator travels with it.
+    return '<span class="sl2-small sk-unitline"><span aria-hidden="true">· </span>' + (ok ? "★ " + L2("Communication Essentials earned", "Fundamentos de la comunicación obtenido") : "☆ " + L2("Communication Essentials: every lesson badge and 80% on the practice quiz (best so far " + best + "%)", "Fundamentos de la comunicación: todas las insignias y 80 % en la prueba de práctica (mejor hasta ahora " + best + " %)")) +
       ' · <a href="#/review/u1">' + L2("Module 1 Review", "Repaso del Módulo 1") + "</a>. " + L2("A conceptual achievement, not a formal assessment grade or a speaking result.", "Un logro conceptual, no una calificación formal ni un resultado oral.") + "</span>";
   }
   ui.journey = function (lang) {
@@ -1032,7 +1055,7 @@
         if (root.SLRecognition && root.SLRecognition.on()) {   // TA1-18 prototype layout (preview, local copy or teacher view until approved)
           el.innerHTML = '<h2 class="sl2-h2" id="sk-journey-h">' + L2("My Learning Journey", "Mi recorrido de aprendizaje") + "</h2>" +
             '<p class="sl2-small">' + L2("Recognition shows how well you understand each lesson's concepts (SkillScore). Speaking performances are assessed by your teacher in class and in Canvas.", "El reconocimiento muestra qué tan bien comprendes los conceptos de cada lección (SkillScore). Tus presentaciones orales las evalúa tu profesor en clase y en Canvas.") + "</p>" +
-            '<p><b>' + L2("Module 1 lesson badges: " + earned + " of " + nBadge, "Insignias de lección del módulo 1: " + earned + " de " + nBadge) + "</b> · " + unitLine(earned, nBadge) + "</p>" +   // kept in both layouts (Phase C; restored in the TA1-18 layout, Nov 30)
+            '<p><b>' + L2("Module 1 lesson badges: " + earned + " of " + nBadge, "Insignias de lección del módulo 1: " + earned + " de " + nBadge) + "</b> " + unitLine(earned, nBadge) + "</p>" +   // kept in both layouts (Phase C; restored in the TA1-18 layout, Nov 30)
             root.SLRecognition.journeyHtml(RC, ENV.lang, root.SLRecognition.mode()) +
             '<p class="sl2-small">' + L2("SkillScore is practice, not a grade. It is saved only in this browser.", "SkillScore es práctica, no una calificación. Se guarda solo en este navegador.") + "</p>";
           return;
@@ -1040,7 +1063,7 @@
         el.innerHTML = '<h2 class="sl2-h2" id="sk-journey-h">' + L2("My Learning Journey", "Mi recorrido de aprendizaje") + "</h2>" +
           '<p class="sl2-small">' + L2("Different things, kept apart: finishing a lesson's cards, completing the lesson (SkillScore 80, or your teacher's authorization; a lower score never stops you from going on to the next lesson), proficiency (SkillScore 80 on your pathway), badges for understanding its concepts, and speaking performances, which your teacher assesses in class and in Canvas, not here.",
             "Cosas distintas, por separado: terminar las tarjetas de una lección, completar la lección (SkillScore 80 o la autorización de tu profesor; una puntuación menor nunca te impide pasar a la siguiente lección), la competencia (SkillScore 80 en tu ruta), las insignias por comprender sus conceptos y las presentaciones orales, que tu profesor evalúa en clase y en Canvas, no aquí.") + "</p>" +
-          '<p><b>' + L2("Module 1 lesson badges: " + earned + " of " + nBadge, "Insignias de lección del módulo 1: " + earned + " de " + nBadge) + "</b> · " +
+          '<p><b>' + L2("Module 1 lesson badges: " + earned + " of " + nBadge, "Insignias de lección del módulo 1: " + earned + " de " + nBadge) + "</b> " +
           unitLine(earned, nBadge) + "</p>" +
           '<div class="sl2-tablewrap"><table class="sl2-table"><caption class="sr">' + L2("Module 1 concept lessons", "Lecciones de concepto del módulo 1") + '</caption><thead><tr><th scope="col">' + L2("Lesson", "Lección") + '</th><th scope="col">' + L2("Where I am", "Dónde estoy") +
           '</th><th scope="col">SkillScore</th><th scope="col">' + L2("Lesson complete", "Lección completada") + '</th><th scope="col">' + L2("Proficiency", "Competencia") + '</th><th scope="col">' + L2("Lesson badge", "Insignia de lección") + '</th><th scope="col">' + L2("Suggested review", "Repaso sugerido") + "</th></tr></thead><tbody>" + tr + "</tbody></table></div>" +
