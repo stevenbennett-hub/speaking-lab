@@ -52,14 +52,15 @@
   doc.documentElement.classList.add("sl-m1beta");
   doc.documentElement.setAttribute("data-m1beta", "on");
   var css = doc.createElement("style");
-  css.textContent = "html.sl-m1beta header nav.links > a:not([href='#/m1beta']):not([data-m1b-today]):not([href='#/progress']):not([href='#/resources']),html.sl-m1beta .app-today .sl2-meta,html.sl-m1beta header nav.links .navmore,html.sl-m1beta header .navmore{display:none!important}" +
+  css.textContent = "html.sl-m1beta header nav.links > a:not([href='#/m1beta']):not([data-m1b-today]):not([href='#/progress']):not([href='#/resources']):not([data-m1b-games]):not([data-m1b-about]),html.sl-m1beta .app-today .sl2-meta,html.sl-m1beta header nav.links .navmore,html.sl-m1beta header .navmore{display:none!important}" +
     "html.sl-m1beta .mw-more-h,html.sl-m1beta .mw-more{display:none!important}" +   // the module sidebar's links to omitted surfaces
     // Phone: the four destinations as two rows of two, so none is scrolled out of sight (Mr. Bennett's iPhone walkthrough).
-    "@media (max-width:480px){html.sl-m1beta header nav.links{display:grid!important;grid-template-columns:1fr 1fr;overflow:visible;gap:0}html.sl-m1beta header nav.links>a{text-align:center;white-space:normal;padding:10px 4px}}" +
+    "@media (max-width:480px),(max-height:500px){html.sl-m1beta header{position:static!important}}" +   // RC: on phones and short (landscape) screens the tall header scrolls away instead of staying pinned
+    "@media (max-width:480px){html.sl-m1beta header nav.links{display:grid!important;grid-template-columns:1fr 1fr;overflow:visible;gap:0}html.sl-m1beta header nav.links>a{text-align:center;white-space:normal;padding:10px 4px}html.sl-m1beta header nav.links:has(>a[data-m1b-games]){grid-template-columns:repeat(6,1fr)}html.sl-m1beta header nav.links:has(>a[data-m1b-games])>a{grid-column:span 2;font-size:14px;padding:8px 2px}html.sl-m1beta header nav.links:has(>a[data-m1b-games])>a[data-m1b-games]{grid-column:span 4}html.sl-m1beta header nav.links:has(>a[data-m1b-about]):not(:has(>a[data-m1b-games])){grid-template-columns:repeat(6,1fr)}html.sl-m1beta header nav.links:has(>a[data-m1b-about])>a{grid-column:span 2;font-size:14px;padding:8px 2px}html.sl-m1beta header nav.links:has(>a[data-m1b-about]):not(:has(>a[data-m1b-games]))>a[data-m1b-about]{grid-column:span 4}html.sl-m1beta header nav.links:has(>a[data-m1b-games]):has(>a[data-m1b-about])>a,html.sl-m1beta header nav.links:has(>a[data-m1b-games]):has(>a[data-m1b-about])>a[data-m1b-games]{grid-column:span 2}}" +
     ".m1b-home{max-width:760px;margin:24px auto;padding:0 16px}.m1b-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}" +
-    ".m1b-list a{display:block;padding:14px 16px;border:1px solid var(--line,#C9CED8);border-radius:12px;background:var(--card,#fff);color:inherit;font-weight:700;text-decoration:none}" +
+    ".m1b-list a{display:block;padding:14px 16px;border:1px solid var(--line,#C9CED8);border-radius:12px;background:var(--app-surface,#fff);color:inherit;font-weight:700;text-decoration:none}" +
     ".m1b-list a:hover,.m1b-list a:focus-visible{border-color:var(--accent,#14666C);outline:3px solid var(--accent,#14666C);outline-offset:2px}" +
-    ".m1b-recent{margin:16px 0 20px;padding:16px;border:1px solid var(--line,#C9CED8);border-radius:12px;background:var(--card,#fff)}.m1b-recent h2{margin:0 0 8px}" +
+    ".m1b-recent{margin:16px 0 20px;padding:16px;border:1px solid var(--line,#C9CED8);border-radius:12px;background:var(--app-surface,#fff)}.m1b-recent h2{margin:0 0 8px}" +
     ".m1b-recent ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.m1b-recent li{display:grid;gap:2px}.m1b-recent .m1b-lt{font-weight:800;font-size:1.05em}" +
     ".m1b-tag{display:inline-block;margin-left:8px;padding:0 8px;border-radius:999px;background:var(--accent,#14666C);color:#fff;font-size:13px;font-weight:700;vertical-align:middle}" +
     ".m1b-off{color:inherit}" +
@@ -80,6 +81,9 @@
     if (!/^#\//.test(h || "")) return false;
     if (p[0] === "m1beta" || p[0] === "start" || p[0] === "today") return true;
     if (p[0] === "progress") return true;                                         // Phase 1: My Progress
+    if (p[0] === "preferences" && !p[1]) return true;
+    if (p[0] === "games" && (!p[1] || /^(impromptu|switch-sides|back-to-back)$/.test(p[1])) && !p[2]) return true;   // checkpoint 2: Speech Games (js/games.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
+    if (p[0] === "about" && !p[1] && root.SLAbout) return true;                   // checkpoint 3: About Speaking Lab (js/about.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
     if (p[0] === "resources" && !p[1]) return true;                               // Phase 1: Resources (this file's approved-only view)
     if (p[0] === "unit" && p[1] === "1" && (p[2] === "today" || (p[2] === "day" && /^\d{4}-\d{2}-\d{2}$/.test(p[3] || "")))) return true;
     if (p[0] === "theory" && p[1]) return true;   // a Theory Library entry linked from an approved lesson (the library keeps approved entries only)
@@ -92,6 +96,11 @@
     if (!hasPath()) return home();
     var p = (h || "").replace(/^#\/?/, "").split("/");
     if (p[0] === "achievements") return "#/progress" + (p.length > 1 ? "/" + p.slice(1).join("/") : "");
+    // Checkpoint 3: the existing links to the instructor page keep working on the beta and open About Speaking Lab: the course
+    // welcome (#/course: Mr. Bennett's welcome video and introduction) and the classic #about anchor, which the site's router
+    // sends to #/course/overview (the page that hosts Meet Mr. Bennett). The other Course Essentials sections (grading,
+    // expectations, schedule, AI, progress) stay out of the beta.
+    if (root.SLAbout && ((p[0] === "about" && !p[1]) || (p[0] === "course" && (!p[1] || (p[1] === "overview" && !p[2]))))) return "#/about";
     return home();   // #/modules, #/unit/1 (the module page) and everything omitted: the beta home, which is Module 1
   }
   function guard() { if (ready && !allowed(location.hash)) location.replace(landing(location.hash)); }
@@ -109,12 +118,20 @@
       if (pr && td.nextSibling !== pr) nav.insertBefore(pr, td.nextSibling);
       if (pr && rs && pr.nextSibling !== rs) nav.insertBefore(rs, pr.nextSibling);
       if (pr) pr.textContent = t("progress"); if (rs) rs.textContent = t("resources");
+      // Checkpoint 2 (Dec 11): Speech Games, last in the header (full width on a phone). Only when js/games.js is present.
+      var gm = nav.querySelector("a[data-m1b-games]");
+      if (root.SLGames && !gm) { gm = doc.createElement("a"); gm.setAttribute("href", "#/games"); gm.setAttribute("data-m1b-games", ""); gm.setAttribute("data-notr", ""); }
+      if (gm) { var last = rs || pr || td; if (last.nextSibling !== gm) nav.insertBefore(gm, last.nextSibling); gm.textContent = es() ? "Juegos de expresión oral" : "Speech Games"; markGames(); }
+      // Checkpoint 3 (Dec 11): About Speaking Lab, last in the header (wide on a phone). Only when js/about.js is present.
+      var ab = nav.querySelector("a[data-m1b-about]");
+      if (root.SLAbout && !ab) { ab = doc.createElement("a"); ab.setAttribute("href", "#/about"); ab.setAttribute("data-m1b-about", ""); ab.setAttribute("data-notr", ""); }
+      if (ab) { var last = gm || rs || pr || td; if (last.nextSibling !== ab) nav.insertBefore(ab, last.nextSibling); ab.textContent = es() ? "Acerca de Speaking Lab" : "About Speaking Lab"; markAbout(); }
     }
   }
   root.SL2.addRoute("m1beta", {
     view: function () {
       var e = es() ? 1 : 0;
-      return '<section class="m1b-home" aria-labelledby="m1b-h"><h1 id="m1b-h">' + esc(LABEL[e]) + '</h1><p><a class="btn primary" href="#/today" data-m1b-start>' + esc(e ? "Empezar el aprendizaje de hoy" : "Start Today’s Learning") + ' →</a></p><ul class="m1b-list">' +
+      return '<section class="m1b-home" aria-labelledby="m1b-h"><h1 id="m1b-h">' + esc(LABEL[e]) + '</h1><p><a class="btn primary" href="#/today" data-m1b-start>' + esc(e ? "Empezar el aprendizaje de hoy" : "Start Today’s Learning") + ' →</a>' + (root.SLGames ? ' <a class="btn" href="#/games" data-m1b-games-home>' + esc(e ? "Juegos de expresión oral" : "Speech Games") + " →</a>" : "") + '</p><ul class="m1b-list">' +
         LESSONS.map(function (l) { return '<li><a href="#/concept/' + encodeURIComponent(l.id) + '" lang="' + (e ? "es" : "en") + '">' + esc((l.title && (e ? l.title.es : l.title.en)) || l.id) + "</a></li>"; }).join("") + "</ul></section>";
     },
     after: function () { homeLink(); var h = doc.getElementById("m1b-h"); if (h) { h.setAttribute("tabindex", "-1"); } }
@@ -195,6 +212,33 @@
           '<a href="#/concept/' + encodeURIComponent(x.id) + '/challenge">' + esc(t("back")) + '<span class="sr"> ' + esc(title(x.id)) + "</span></a></li>";
       }).join("") + "</ul>");
   }
+  /* Dec 11, 2026 (Mr. Bennett, relayed by Scout): the header's Preferences link showed the page for a moment, then the route
+     guard sent it to the beta home (#/preferences wasn't in allowed()). Now it opens, with the student settings only: course
+     pathway (High School, or with language supports), class period, language and language support, Light/Dark, sound and
+     motion, Duke, the student's own learning supports, and progress backup. Removed from the page (not just hidden): the
+     Teacher access card (teacher tools, Learning Support Manager) and the College pathway option, whose choice starts the
+     instructor-authorization flow; this beta carries no college content. No new wording. */
+  function markGames() {   // the site's header marks its own routes; Speech Games is the beta's, so mark it here
+    var gm = doc.querySelector("header nav.links a[data-m1b-games]"); if (!gm) return;
+    if (/^#\/games(\/|$)/.test(location.hash)) gm.setAttribute("aria-current", "page"); else gm.removeAttribute("aria-current");
+  }
+  function markAbout() {   // the site's header marks its own routes; About is the beta's, so mark it here
+    var ab = doc.querySelector("header nav.links a[data-m1b-about]"); if (!ab) return;
+    if (/^#\/about$/.test(location.hash)) ab.setAttribute("aria-current", "page"); else ab.removeAttribute("aria-current");
+  }
+  function fixPrefs() {
+    var main = doc.querySelector("#sl2 .app-prefs"); if (!main) return;
+    var tc = main.querySelector("section[aria-labelledby='pf-teach']"); if (tc) tc.parentNode.removeChild(tc);
+    var col = main.querySelector("input[data-app-path][value='col']"), lab = col && col.closest("label");
+    if (lab) { var fs = lab.closest("fieldset"), note = fs && fs.nextElementSibling; lab.parentNode.removeChild(lab);
+      if (note && note.tagName === "P" && !note.querySelector("input,button,a")) note.parentNode.removeChild(note); }   // the college-credit note under it
+  }
+  /* Dec 11: each Theory Library entry starts with a "Theory Library" link to #/theory, the course-wide library this beta
+     doesn't carry, so it landed on the beta home. On the beta it opens Resources, whose list is the Module 1 Theory Library.
+     Same words; only the destination changes. */
+  function fixTheory() {
+    Array.prototype.forEach.call(doc.querySelectorAll("#sl2 a[href='#/theory']"), function (a) { a.setAttribute("href", "#/resources"); a.setAttribute("data-m1b-lib", ""); });
+  }
   function fixProgress() {
     var main = doc.querySelector("#sl2 .app-ach"); if (!main) return;
     var box = doc.getElementById("m1b-recent"), lg = es() ? "es" : "en", key = lg + "|" + (location.hash || "");
@@ -212,7 +256,7 @@
     });
   }
   var host = doc.getElementById("sl2");
-  if (host) new MutationObserver(function () { if (ready) { fixProgress(); fixToday(); } }).observe(host, { childList: true, subtree: true });
+  if (host) new MutationObserver(function () { if (ready) { fixProgress(); fixToday(); fixPrefs(); fixTheory(); markGames(); markAbout(); } }).observe(host, { childList: true, subtree: true });
 
   homeLink();   // Phase 1: the header is the beta header from the first paint, not only after the lesson list loads
   fetch("data/learn/index.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (I) {
@@ -227,7 +271,7 @@
     // Choosing High school or College on the entrance re-draws without a hash change: check the address again afterwards.
     doc.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-sl2-path]")) setTimeout(guard, 0); });
     if (!allowed(location.hash)) location.replace(landing(location.hash)); else if (/^#\/(m1beta|progress|resources)/.test(location.hash)) root.SL2.refresh && root.SL2.refresh();
-    fixProgress(); fixToday();
+    fixProgress(); fixToday(); fixPrefs(); fixTheory();
     new MutationObserver(function () { homeLink(); }).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] });
   });
 })(window);

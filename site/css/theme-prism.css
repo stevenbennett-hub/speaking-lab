@@ -1,0 +1,103 @@
+/* Theme (Dec 11, 2026): Prism Light / Obsidian Dark. Styling only: loaded after app.css, it overrides
+   color tokens, type, buttons, cards and the lesson progress bar. No layout order, artwork position, label, route or behavior
+   changes; module identity colors (--m1…--m6, --u1…--u6) and the gold achievement color are kept. Removing this <link>
+   restores the Beta.6 look exactly.
+   Type: Inter (body and UI) and Inter Display as the offline stand-in for Inter Tight (headings); OFL, see fonts/OFL-Inter.txt.
+   Contrast pairs are listed in the checkpoint notes (all text pairs ≥ 4.5:1). */
+
+@font-face { font-family: "SL Inter"; font-style: normal; font-display: swap; font-weight: 400; src: url(../fonts/inter-latin-400-normal.woff) format("woff"); }
+@font-face { font-family: "SL Inter"; font-style: normal; font-display: swap; font-weight: 500 600; src: url(../fonts/inter-latin-600-normal.woff) format("woff"); }
+@font-face { font-family: "SL Inter"; font-style: normal; font-display: swap; font-weight: 700; src: url(../fonts/inter-latin-700-normal.woff) format("woff"); }
+@font-face { font-family: "SL Inter"; font-style: normal; font-display: swap; font-weight: 800 900; src: url(../fonts/inter-latin-800-normal.woff) format("woff"); }
+@font-face { font-family: "SL Inter Display"; font-style: normal; font-display: swap; font-weight: 400 600; src: url(../fonts/inter-display-latin-600-normal.woff) format("woff"); }
+@font-face { font-family: "SL Inter Display"; font-style: normal; font-display: swap; font-weight: 700; src: url(../fonts/inter-display-latin-700-normal.woff) format("woff"); }
+@font-face { font-family: "SL Inter Display"; font-style: normal; font-display: swap; font-weight: 800 900; src: url(../fonts/inter-display-latin-800-normal.woff) format("woff"); }
+
+/* ---------- Prism Light (default) ---------- */
+:root {
+  --display: "SL Inter Display", "SL Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --body: "SL Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  /* classic page tokens */
+  --bg: #FBFAFE; --surface: #F3F0FA; --surface-2: #E9E4F5; --ink: #1B1730; --text: #2C2842; --muted: #5D5775; --line: #DDD7EC;
+  --accent: #5B3FD0; --accent-ink: #4A31B5; --accent-soft: #EFEBFC;
+  /* application tokens */
+  --app-bg: #F6F4FB; --app-surface: #FFFFFF; --app-surface-2: #F3F0FA; --app-line: #E2DDF0; --app-ink: #1B1730; --app-text: #2C2842; --app-muted: #5D5775;
+  --app-teal: #5B3FD0; --app-teal-bg: #EFEBFC; --app-on-teal: #FFFFFF;
+  --app-header: #FFFFFF; --app-header-ink: #1B1730; --app-header-muted: #4E4868; --app-header-line: #E2DDF0;
+  --app-chip: #EFEBFA; --app-chip-on: #5B3FD0; --app-chip-on-ink: #FFFFFF; --app-track: #E6E1F3;
+  --sh-1: 0 1px 2px rgba(27, 23, 48, .04), 0 6px 20px rgba(76, 52, 170, .06); --sh-2: 0 14px 36px rgba(27, 23, 48, .12);
+  --focus: 3px solid #5B3FD0;
+  /* theme-only tokens */
+  --pz-btn: #5B3FD0; --pz-btn-hover: #4A31B5; --pz-btn-ink: #FFFFFF;
+  --pz-outline: #C9C0E4; --pz-outline-hover: #5B3FD0;
+  --pz-brand: #5B3FD0; --pz-nav-on: #F1EDFD; --pz-nav-hover: #F6F4FB;
+  --pz-page: linear-gradient(180deg, #FCFBFF 0, #F4F1FC 520px, #F6F4FB 100%);
+  --pz-bar: linear-gradient(90deg, #8268EE, #5B3FD0);
+}
+
+/* ---------- Obsidian Dark ---------- */
+:root[data-theme="dark"] {
+  --bg: #111114; --surface: #1B1B21; --surface-2: #24242C; --ink: #F2F0F7; --text: #DCD9E4; --muted: #A9A5B6; --line: #2F2F38;
+  --accent: #B9A6FF; --accent-ink: #C7B8FF; --accent-soft: #2A2440;
+  --app-bg: #111114; --app-surface: #1B1B21; --app-surface-2: #222229; --app-line: #2F2F38; --app-ink: #F2F0F7; --app-text: #DCD9E4; --app-muted: #A9A5B6;
+  --app-teal: #B9A6FF; --app-teal-bg: #2A2440; --app-on-teal: #15121F;
+  --app-header: #0C0C0F; --app-header-ink: #F2F0F7; --app-header-muted: #B8B4C6; --app-header-line: #2A2A33;
+  --app-chip: #26262E; --app-chip-on: #B9A6FF; --app-chip-on-ink: #15121F; --app-track: #2C2C35;
+  --sh-1: 0 1px 2px rgba(0, 0, 0, .35); --sh-2: 0 14px 40px rgba(0, 0, 0, .5);
+  --focus: 3px solid #B9A6FF;
+  --pz-btn: #6347D6; --pz-btn-hover: #5539C4; --pz-btn-ink: #FFFFFF;
+  --pz-outline: #44444F; --pz-outline-hover: #B9A6FF;
+  --pz-brand: #B9A6FF; --pz-nav-on: #1F1D2A; --pz-nav-hover: #18181E;
+  --pz-page: radial-gradient(1100px 420px at 50% -180px, rgba(122, 92, 240, .09), transparent 70%), #111114;
+  --pz-bar: linear-gradient(90deg, #8E74F5, #B9A6FF);
+}
+/* the Learning Support Manager's higher-contrast option keeps working over the theme */
+:root[data-ls-contrast] { --app-muted: var(--app-ink); --app-line: #6A6385; --pz-outline: #6A6385; }
+:root[data-ls-contrast][data-theme="dark"] { --app-line: #A9A5B6; --pz-outline: #A9A5B6; }
+
+/* ---------- page and type ---------- */
+body { background: var(--pz-page); background-color: var(--app-bg); font-feature-settings: "cv11" 1; }
+body::before { background: var(--app-header); }
+h1, h2, h3, .sl2-h1, .sl2-h2, .sl2-path-t, .sl2-tile-t, .sl2-stats dd, #pr-clock, .pr-title, .lr-h2, .lr-h3 { font-family: var(--display); letter-spacing: -.015em; }
+
+/* ---------- header: a soft white band (Prism) / near-black band (Obsidian); same labels, order and controls ---------- */
+header { background: var(--app-header); color: var(--app-header-ink); border-bottom: 1px solid var(--app-header-line); }
+header .brand span { color: var(--pz-brand); }
+nav.links a[aria-current] { color: var(--app-header-ink); background: var(--pz-nav-on); }
+nav.links a[aria-current]::after { background: var(--app-teal); }
+nav.links a:hover, nav.links a[aria-current]:hover { color: var(--app-header-ink); background: var(--pz-nav-hover); }
+header .langsw { background: var(--app-surface-2); border: 1px solid var(--app-header-line); }
+header .langsw button[aria-pressed="true"] { background: var(--pz-btn); color: var(--pz-btn-ink); }
+header .themesw { color: var(--app-header-ink); border-color: var(--pz-outline); }
+header .themesw:hover { border-color: var(--pz-outline-hover); }
+header :focus-visible { outline-color: var(--app-teal); }
+a.prefbtn[aria-current] { outline: 2px solid var(--app-teal); }
+
+/* ---------- buttons: violet primary with a white label; understated outline secondary ---------- */
+.btn { border-radius: 10px; border-color: var(--pz-outline); background: var(--app-surface, var(--bg)); color: var(--app-ink, var(--ink)); font-weight: 650; transition: border-color var(--t-fast, .14s), background-color var(--t-fast, .14s); }
+.btn:hover { border-color: var(--pz-outline-hover); }
+.btn.primary, .btn.primary.sl2-go, .sl2 .btn.primary { background: var(--pz-btn); color: var(--pz-btn-ink); border-color: var(--pz-btn); }
+.btn.primary:hover, .sl2 .btn.primary:hover { background: var(--pz-btn-hover); border-color: var(--pz-btn-hover); filter: none; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .55; }
+.m1b-tag { background: var(--pz-btn) !important; color: var(--pz-btn-ink) !important; }
+
+/* ---------- cards and panels: soft borders, no glow ---------- */
+.lr-card, .sl2-card, .sl2-tile, .m1b-list a, .m1b-recent { border-color: var(--app-line); }
+.lr-card { box-shadow: var(--sh-1); }
+:root[data-theme="dark"] .lr-card { box-shadow: none; }
+
+/* ---------- lesson progress: the same bar and calculation, restyled, with its scope named ---------- */
+.lr-progress { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+.lr-progress > .lr-steps, .lr-progress > .lr-bar { flex: 1 1 100%; }
+.lr-scope { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--app-muted); }
+.lr-count { color: var(--app-ink); }
+.lr-bar { height: 8px; background: var(--app-track); }
+.lr-bar > span, [data-module] .lr-bar > span { background: var(--pz-bar); border-radius: inherit; }
+.lr-dot { border-color: var(--pz-outline); }
+
+/* ---------- Obsidian: elements that were tuned for the old navy dark ---------- */
+/* Resources quick links sat on the navy header color; they become soft surface cards in both themes */
+.sl2 .res-q, .sl2 .res-q:visited { background: var(--app-surface); border: 1px solid var(--app-line); box-shadow: var(--sh-1); }
+.sl2 .res-q:hover, :root[data-theme="dark"] .sl2 .res-q:hover { background: var(--app-surface-2); border-color: var(--app-teal); }
+.sl2 .res-q:focus-visible { border-color: var(--app-teal); }
+.res-q-ic { background: var(--app-teal-bg); color: var(--app-teal); }

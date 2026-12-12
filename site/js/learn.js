@@ -981,7 +981,7 @@
      labs: units.json labNames, studios: id → studios.json entry, adHref?: fn }. */
   var UI = {
     card: ["Card", "Tarjeta"], of: ["of", "de"], back: ["Back", "Atrás"], cont: ["Continue", "Continuar"], finish: ["Finish", "Terminar"],
-    start: ["Start again", "Empezar de nuevo"], cards: ["Cards in this lesson", "Tarjetas de esta lección"], goTo: ["Go to card", "Ir a la tarjeta"],
+    start: ["Start again", "Empezar de nuevo"], cards: ["Cards in this lesson", "Tarjetas de esta lección"], progScope: ["Lesson progress", "Progreso de la lección"], goTo: ["Go to card", "Ir a la tarjeta"],
     eq: ["Essential question", "Pregunta esencial"], learn: ["I can…", "Puedo…"], lobj: ["Today's goal", "Meta de hoy"], // C10.4: the label the narration reads (Mr. Bennett, Nov 26)
     langobj: ["Language goal", "Meta de lenguaje"], colobj: ["College goal", "Meta universitaria"], about: ["About", "Unos"], min: ["minutes", "minutos"],
     example: ["Example", "Ejemplo"], nonExample: ["Not an example", "No es un ejemplo"], why: ["Why?", "¿Por qué?"],
@@ -1006,7 +1006,7 @@
     practiceNote: ["Practice: try as many times as you like. It isn't graded.", "Práctica: inténtalo las veces que quieras. No se califica."],
     checkBtn: ["Check my response", "Comprobar mi respuesta"],
     // Nov 28 (finding 003): scenario questions on example cards (data/learn/scenarios/, draft until approved).
-    scenKick: ["Try it · What would you do?", "Inténtalo · ¿Qué harías?"], sceneThink: ["Think about it:", "Piénsalo:"], sceneDesc: ["Picture description", "Descripción de la imagen"], sceneDlg: ["Short scene (optional)", "Escena breve (opcional)"], afterHead: ["What happened next", "Lo que pasó después"], scenCompare: ["Compare two examples from the lesson", "Compara dos ejemplos de la lección"], chooseFirst: ["Choose an answer first, then check it.", "Primero elige una respuesta y luego revísala."],
+    scenKick: ["Try it · What would you do?", "Inténtalo · ¿Qué harías?"], sceneThink: ["Think about it:", "Piénsalo:"], pilotQ: ["What could you do to help without taking over?", "¿Qué podrías hacer para ayudar sin quitarle la palabra?"], pilotTry: ["Answer with a partner, or jot a quick note.", "Responde con un compañero o escribe una nota breve."], sceneDesc: ["Picture description", "Descripción de la imagen"], sceneDlg: ["Short scene (optional)", "Escena breve (opcional)"], afterHead: ["What happened next", "Lo que pasó después"], scenCompare: ["Compare two examples from the lesson", "Compara dos ejemplos de la lección"], chooseFirst: ["Choose an answer first, then check it.", "Primero elige una respuesta y luego revísala."],
     // Finding 011: Check the Goal must be answered correctly before the lesson; feedback guides without giving the answer away.
     tryAgainGate: ["Look back at the learning objective, then choose again. Try as many times as you need; it's never graded.", "Vuelve a leer el objetivo de aprendizaje y elige otra vez. Inténtalo las veces que necesites; nunca se califica."],
     right: ["Correct.", "Correcto."], notYet: ["Not yet.", "Todavía no."], yourChoice: ["Your choice", "Tu elección"],
@@ -1105,8 +1105,11 @@
     var pick = function (v) { return isObj(v) ? (v[l2] || v.en || "") : (v || ""); };
     var fig = figure({ src: a.src, present: true, kind: "illustration", layout: "inline", width: a.width, height: a.height, alt: a.alt, credit: pick(a.credit), license: a.license }, o, forPrint);
     var prompt = a.prompt ? '<p class="lr-scene-prompt"><b>' + ui("sceneThink", o) + "</b> " + esc(pick(a.prompt)) + "</p>" : "";
+    // Dec 11 pilot (picture-led Day 1, Mr. Bennett): on the pilot card the question and a partner-or-note invitation come
+    // right after the picture, before the card's own takeaway text.
+    if (o.pilotScene && !forPrint) prompt = '<div class="lr-scene-prompt lr-pilot-q"><p><b>' + ui("pilotQ", o) + '</b></p><p>' + ui("pilotTry", o) + "</p></div>";
     if (forPrint) return '<section class="lr-scene" data-lr-scene="' + esc(slot || "") + '"><h3 class="lr-h4">' + esc(pick(a.title)) + "</h3>" + fig + prompt + "</section>";
-    var desc = '<details class="lr-scene-desc"><summary>' + ui("sceneDesc", o) + '</summary><p lang="' + l2 + '">' + esc(pick(a.alt)) + "</p></details>";
+    var desc = '<details class="lr-scene-desc"' + (o.pilotScene ? " open" : "") + '><summary>' + ui("sceneDesc", o) + '</summary><p lang="' + l2 + '">' + esc(pick(a.alt)) + "</p></details>";
     var dlg = a.dialogue && Array.isArray(a.dialogue[l2]) ? '<details class="lr-scene-dlg"><summary>' + ui("sceneDlg", o) + '</summary><ol class="lr-scene-lines" lang="' + l2 + '">' +
       a.dialogue[l2].map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol></details>" : "";
     return '<section class="lr-scene" aria-labelledby="' + hid + '" data-lr-scene="' + esc(slot || "") + '"><h3 class="lr-h4" id="' + hid + '">' + esc(pick(a.title)) + "</h3>" + fig + prompt + desc + dlg + "</section>";
@@ -1358,6 +1361,9 @@
     if (trans) h += '<p class="lr-small"><b>' + esc(ui("cogTrans", o)) + ":</b> " + pair(trans, "→") + " " + kind(trans.kind) + (trans.note ? " " + esc(trans.note[es ? "es" : "en"]) : "") + "</p>";   // TA6.2 (Dec 2): audience → público carries its «audiencia» caution
     return h + "</aside>";
   }
+  var PILOT = { "u1-classroom-orientation/c02": true };   // Dec 11 picture-led Day 1 pilot (one card)
+  // Pilot wording (pilotQ/pilotTry, EN+ES): approved by Mr. Bennett for the public prototype preview only, Dec 12, 2026; independent fluent Spanish review pending (follows the preview). The release test reads this record.
+  var PILOT_REVIEW = { publicPreview: "approved 2026-12-12", fluentSpanish: "pending" };
   function cardBody(L, c, o, forPrint) {
     var vocab = {}; (L.vocabulary || []).forEach(function (v) { vocab[v.id] = v; });
     var out = [];
@@ -1367,6 +1373,11 @@
       out.push('<ul class="lr-goals">' + (o.path === "col" && ob.college ? '<li><b>' + ui("colobj", o) + ":</b> " + T("span", ob.college, o, "", true) + "</li>" : "") +
         "<li><b>" + ui("lobj", o) + ":</b> " + T("span", ob.learn, o, "", true) + "</li><li><b>" + ui("langobj", o) + ":</b> " + T("span", ob.lang, o, "", true) + "</li></ul>");
     }
+    // Dec 11 pilot (picture-led Day 1): on Day 1's opening activity (u1-classroom-orientation c02, "Be Kind. Be
+    // Respectful.") the approved Mateo scene comes first, then the question and invitation, then the card's own text. Only
+    // this card; every other card keeps its order. Narration still reads the card's own text, unchanged.
+    var pilotArt = PILOT[(L && L.id) + "/" + c.id] && !forPrint && L && o.art && o.art[L.id] && o.art[L.id].scenes ? o.art[L.id].scenes[c.id] : null;
+    if (pilotArt) out.push(sceneHtml(pilotArt, Object.assign({}, o, { pilotScene: true }), forPrint, L.id + "/" + c.id));
     if (c.body) out.push(T("p", chunkBody(c.body), o));
     // Finding 027 (Nov 29, draft): The Bulldog Speaking Way poster and Duke's per-skill coaching panels (SLSpeakingWay).
     if (root.SLSpeakingWay && c.speakingWay) out.push(root.SLSpeakingWay.graphic(o.lang === "es" ? "es" : "en", { idx: c.id, links: !!c.speakingWayLinks && !forPrint }));
@@ -1424,7 +1435,7 @@
     if (!(c.image && c.image.layout === "hero") && !sbSwap) out.push(figure(c.image, o, forPrint)); // C9: a hero image is drawn before the heading
     // Dec 10 (private follow-up): a Day 1 scene placed on this card, after its own text and picture (data/learn/art/*.json).
     var art = L && o.art && o.art[L.id] && o.art[L.id].scenes ? o.art[L.id].scenes[c.id] : null;
-    if (art) out.push(sceneHtml(art, o, forPrint, L.id + "/" + c.id));
+    if (art && !pilotArt) out.push(sceneHtml(art, o, forPrint, L.id + "/" + c.id));
     // TA1-19 / TA1-20 (Nov 30, prototype): vocal-delivery tools, checks and practice after the card's text and picture (js/vocal.js).
     if (!forPrint && root.SLVocal && L) out.push(root.SLVocal.html(L, c, o));
     if (!forPrint && root.SLOrient && L) out.push(root.SLOrient.html(L, c, o));   // TA1-33 (Dec 1, prototype): readiness lab, email composer (js/orientation.js)
@@ -1496,7 +1507,7 @@
     var P = o.placement || { kind: "initial" }, cards = placementCards(L, P, o.path), n = cards.length;
     i = Math.max(0, Math.min(i, n));
     var mins = placementMinutes(L, P, o.path), end = i === n, c = cards[i];
-    var steps = '<nav class="lr-progress" aria-label="' + ui("cards", o) + '"><p class="lr-count" id="lr-count">' + (end ? ui(o.endExtra ? "wrapTitle" : "endTitle", o) : ui("card", o) + " " + (i + 1) + " " + ui("of", o) + " " + n) + '</p><ol class="lr-steps">' +
+    var steps = '<nav class="lr-progress" aria-label="' + ui("cards", o) + '">' + (end ? "" : '<p class="lr-scope">' + ui("progScope", o) + "</p>") + '<p class="lr-count" id="lr-count">' + (end ? ui(o.endExtra ? "wrapTitle" : "endTitle", o) : ui("card", o) + " " + (i + 1) + " " + ui("of", o) + " " + n) + '</p><ol class="lr-steps">' +
       cards.map(function (k, j) { return '<li><button type="button" class="lr-dot' + (j < i ? " is-past" : "") + '" data-lr-go="' + j + '"' + (j === i ? ' aria-current="step"' : "") + ' aria-label="' + ui("goTo", o) + " " + (j + 1) + ": " + esc(plain(k.heading, o)) + '"></button></li>'; }).join("") +
       '</ol><div class="lr-bar" aria-hidden="true"><span style="width:' + Math.round(100 * Math.min(i + (end ? 0 : 1), n) / Math.max(n, 1)) + '%"></span></div></nav>';
     var reviewIntro = P.kind === "review" && i === 0 && L.reviewPlan && L.reviewPlan.intro ? T("p", L.reviewPlan.intro, o, "lr-reviewintro") : "";
@@ -2856,7 +2867,7 @@
       if (focus) {
         var hh = s.screen === "concept" ? $("lr-h") || $("cm-h") : $("cm-h");
         // Bring the screen's heading block into view below the sticky header (never behind it).
-        if (hh) { hh.focus({ preventScroll: true }); var mainEl = root.document.querySelector(".cm-main"), hdr = root.document.querySelector("header"), off = (hdr ? hdr.getBoundingClientRect().bottom : 0) + 12;
+        if (hh) { hh.focus({ preventScroll: true }); var mainEl = root.document.querySelector(".cm-main"), hdr = root.document.querySelector("header"), off = (hdr ? Math.max(0, hdr.getBoundingClientRect().bottom) : 0) + 12;
           var top = mainEl ? mainEl.getBoundingClientRect().top : 0; if (mainEl && (top < off || top > root.innerHeight * 0.5)) root.scrollTo(0, Math.max(0, root.scrollY + top - off)); }
         var live = $("gl-live"), hd = $("cm-h"); if (live && hd) live.textContent = hd.textContent + (s.screen === "concept" && $("lr-h") ? ": " + $("lr-h").textContent : "");
       }

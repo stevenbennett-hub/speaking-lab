@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t"><title id="t">Picture 2: boat and lighthouse</title>
+<rect width="400" height="300" fill="#fff"/>
+<g fill="none" stroke="#1b2333" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 26 L68 48 L91 48 L73 62 L80 85 L60 71 L40 85 L47 62 L29 48 L52 48 Z" fill="#ffe08a"/>
+<circle cx="340" cy="58" r="28" fill="#e6e9f2"/>
+<rect x="60" y="122" width="42" height="128" fill="#f3e7d3"/>
+<path d="M54 122 L81 94 L108 122 Z" fill="#e9b9a6"/>
+<rect x="73" y="150" width="16" height="16" fill="#c9d8ea"/>
+<path d="M160 212 L300 212 L276 246 L184 246 Z" fill="#e9b9a6"/>
+<line x1="230" y1="212" x2="230" y2="118"/>
+<path d="M234 124 L234 202 L290 202 Z" fill="#c9d8ea"/>
+<path d="M20 266 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+</g></svg>

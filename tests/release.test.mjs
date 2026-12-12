@@ -100,7 +100,16 @@ test("Module 1 beta.3: no draft concept lessons, prototypes, tester, teacher too
   const OUT = [/^site\/js\/tester\.js$/, /^site\/insights\//, /^tools\/insights\//, /^site\/data\/prototypes\/(?!index\.json$|orientation\.json$)/, /^site\/data\/(ai-studio|research-studio|lesson-proposals)\.json$/,
     /^site\/data\/(btp|playbook)\//, /^site\/media\/(btp|review|conversations)\//, /^site\/media\/welcome/, /^site\/audio\//, /^site\/media\/sfx\/.+\.mp3$/,
     /^site\/media\/learn\/(?!u1-)/, /^site\/media\/learn\/u1-classroom-orientation\/[^/]*-v2\./, /^site\/js\/(teacher|playbook|teachguide)\.js$/, /(^|\/)(srp-|safety\.|commitments\.)/];
-  assert.deepEqual(files.filter(p => OUT.some(r => r.test(p))), []);
+  // Checkpoint 3 (Dec 11, 2026; Mr. Bennett, relayed by Scout: About Speaking Lab "using the existing ... welcome video"): the
+  // welcome video, its captions and poster may ship only byte-identical to the official site's own files (main 11bffe8).
+  const WELCOME = {
+    "site/media/welcome.mp4": "a000cc672a42eb464deda387273059d896f70b76817fa6698a9ee63ad387f20c",
+    "site/media/welcome.en.vtt": "26da8503cf0dd5a4f470d1336f69a479c1112f136d89c12dc81996ad8a19ac5c",
+    "site/media/welcome.es.vtt": "7fffab1672e7c0b168f45202b461a1402af253809b6e1be03ff3b691b0b1ec6b",
+    "site/media/welcome-poster.jpg": "f73ba9b7859ea00fcd791dc87e2c7985c819e1c59cd0243d5f0dba69f87661da"
+  };
+  const welcomeOk = p => WELCOME[p] && files.includes("site/js/about.js") && createHash("sha256").update(readFileSync(join(ROOT, p))).digest("hex") === WELCOME[p];
+  assert.deepEqual(files.filter(p => OUT.some(r => r.test(p)) && !welcomeOk(p)), []);
   // Dec 10, 2026 (22:15, Mr. Bennett, relayed by Scout): the Classroom Readiness Lab only with its approved data, the exact
   // recovered script (530ef0d) and the beta limits (js/readiness-beta.js); otherwise neither file may be present.
   const OR = "site/data/prototypes/orientation.json", OJ = "site/js/orientation.js";
@@ -171,6 +180,29 @@ test("publication clearance: no draft scene art and no draft scenario in a relea
     for (const [k, q] of Object.entries(d.scenarios || {})) if (q && q.status && q.status !== "approved") drafts.push(p + " " + k + " (" + q.status + ")");
   }
   assert.deepEqual(drafts, [], "awaiting publication clearance");
+  // Checkpoint 2 (Dec 11, 2026): Speech Games wording (data/games/*.json) ships only once approved in both languages.
+  for (const p of files.filter(f => /^site\/data\/games\/[^/]+\.json$/.test(f))) {
+    const d = JSON.parse(readFileSync(join(ROOT, p), "utf8"));
+    assert.ok(d.status === "approved" && d.review && d.review.en === "approved" && d.review.es === "approved", p + ": Speech Games wording awaiting clearance");
+  }
+  // Checkpoint 3 (Dec 11, 2026): About Speaking Lab wording (data/about/*.json) ships only once approved in both languages.
+  for (const p of files.filter(f => /^site\/data\/about\/[^/]+\.json$/.test(f))) {
+    const d = JSON.parse(readFileSync(join(ROOT, p), "utf8"));
+    assert.ok(d.status === "approved" && d.review && /^approved/.test(d.review.en || "") && d.review.es === "approved", p + ": About Speaking Lab wording awaiting clearance");
+  }
+  // RC1 (Dec 12, 2026): instructor approval for the public prototype preview and independent fluent Spanish review are
+  // recorded SEPARATELY. Games and About must carry reviewBasis.publicPreview and reviewBasis.fluentSpanish; Mateo pilot
+  // lines carry PILOT_REVIEW in js/learn.js. A preview may ship with fluent review pending; a stable release may not.
+  for (const p of files.filter(f => /^site\/data\/(games|about)\/[^/]+\.json$/.test(f))) {
+    const b = JSON.parse(readFileSync(join(ROOT, p), "utf8")).reviewBasis || {};
+    assert.ok(/^approved/.test(b.publicPreview || "") && typeof b.fluentSpanish === "string" && b.fluentSpanish.length > 0, p + ": record preview approval and fluent Spanish review status separately");
+    if (A.target !== "preview") assert.match(b.fluentSpanish, /^done/, p + ": fluent Spanish review is still pending; preview-only approval");
+  }
+  if (files.includes("site/js/learn.js") && /var PILOT = \{\s*"/.test(readFileSync(join(ROOT, "site/js/learn.js"), "utf8"))) {
+    const m = readFileSync(join(ROOT, "site/js/learn.js"), "utf8").match(/var PILOT_REVIEW = \{ publicPreview: "([^"]*)", fluentSpanish: "([^"]*)" \};/);
+    assert.ok(m && /^approved/.test(m[1]), "Day 1 pilot wording needs its preview approval record (PILOT_REVIEW)");
+    if (A.target !== "preview") assert.match(m[2], /^done/, "Day 1 pilot: fluent Spanish review is still pending; preview-only approval");
+  }
   // beta.6 (Dec 11, 2026): an explicit scoped allowlist for scene images. Every WebP in a lesson folder that has a scene-art
   // file (site/data/learn/art/<lesson>.json), and every scene-named WebP (u1-c20-....webp) anywhere under site/media/learn/,
   // must be an approved scene ("scenes") or lab completion scene ("complete") of an approved art file, byte for byte (SHA-256

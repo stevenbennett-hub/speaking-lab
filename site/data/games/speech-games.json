@@ -1,0 +1,656 @@
+{
+ "$comment": "Speech Games (checkpoint 2, Dec 11, 2026; Mr. Bennett's direction relayed by Scout). Quick, low-pressure speaking practice. Nothing is saved, sent, graded or scored; no microphone, accounts or submission. Impromptu Lab draws its prompts from the Impromptu Speaking Challenge's own topic list (window.IMP_TOPICS, categories below). English and Spanish approved by Mr. Bennett for the public prototype preview only (Dec 12, 2026); independent fluent Spanish review still pending (see reviewBasis).",
+ "schema": 1,
+ "status": "approved",
+ "review": {
+  "en": "approved",
+  "es": "approved"
+ },
+ "reviewBasis": {
+  "publicPreview": "approved by Mr. Bennett for the public prototype preview ONLY, exact RC1 wording (commit 89a1cc9, file SHA-256 ee66330b837372059604c865ab8a18c22f80fab9a71d7b53d937909a2eaac50d): English and Spanish",
+  "by": "Steven Bennett, Dec 12, 2026 (relayed in the project chat, 08:48 CT): \"I approve the wording and the Spanish\"",
+  "date": "2026-12-12",
+  "fluentSpanish": "pending: independent fluent Spanish review has NOT been done; per Mr. Bennett's earlier direction, bilingual reviewer feedback follows the public prototype preview. Not student-use or stable-release clearance.",
+  "scope": "development preview only"
+ },
+ "ui": {
+  "tab": {
+   "en": "Speech Games",
+   "es": "Juegos de expresión oral"
+  },
+  "lead": {
+   "en": "Quick, low-pressure speaking practice. Nothing here is saved, recorded, graded or scored.",
+   "es": "Práctica rápida y sin presión para hablar. Aquí nada se guarda, se graba, se califica ni se puntúa."
+  },
+  "timerOn": {
+   "en": "Use timers",
+   "es": "Usar temporizadores"
+  },
+  "timerNote": {
+   "en": "Turn timers off to go at your own pace. This choice stays on this device.",
+   "es": "Desactiva los temporizadores para ir a tu ritmo. Esta opción se queda en este dispositivo."
+  },
+  "play": {
+   "en": "Play",
+   "es": "Jugar"
+  },
+  "allGames": {
+   "en": "All Speech Games",
+   "es": "Todos los juegos"
+  },
+  "startOver": {
+   "en": "Start over",
+   "es": "Empezar de nuevo"
+  },
+  "pause": {
+   "en": "Pause",
+   "es": "Pausar"
+  },
+  "resume": {
+   "en": "Resume",
+   "es": "Continuar"
+  },
+  "stopTimer": {
+   "en": "Skip the timer",
+   "es": "Saltar el temporizador"
+  },
+  "seconds": {
+   "en": "seconds",
+   "es": "segundos"
+  },
+  "timeLeft": {
+   "en": "Time left",
+   "es": "Tiempo restante"
+  },
+  "untimed": {
+   "en": "No timer: take the time you need.",
+   "es": "Sin temporizador: tómate el tiempo que necesites."
+  },
+  "alone": {
+   "en": "I'm practicing alone",
+   "es": "Estoy practicando sin pareja"
+  },
+  "aloneNote": {
+   "en": "Partner steps are hidden. Say each part aloud on your own.",
+   "es": "Se ocultan los pasos con pareja. Di cada parte en voz alta por tu cuenta."
+  },
+  "privacy": {
+   "en": "Practice only: nothing is saved or sent, and it never counts toward SkillScore.",
+   "es": "Solo práctica: nada se guarda ni se envía, y nunca cuenta para SkillScore."
+  }
+ },
+ "games": [
+  {
+   "id": "impromptu",
+   "title": {
+    "en": "Impromptu Lab",
+    "es": "Laboratorio de improvisación"
+   },
+   "blurb": {
+    "en": "Draw an everyday prompt, think for a moment, then talk for about 30 seconds.",
+    "es": "Saca un tema cotidiano, piensa un momento y luego habla unos 30 segundos."
+   },
+   "categories": [
+    "life",
+    "fun"
+   ],
+   "thinkOptions": [
+    15,
+    30,
+    60
+   ],
+   "thinkDefault": 30,
+   "speakSec": 30,
+   "text": {
+    "draw": {
+     "en": "Draw a prompt",
+     "es": "Sacar un tema"
+    },
+    "drawAnother": {
+     "en": "Draw another prompt",
+     "es": "Sacar otro tema"
+    },
+    "yourPrompt": {
+     "en": "Your prompt",
+     "es": "Tu tema"
+    },
+    "thinkTime": {
+     "en": "Thinking time",
+     "es": "Tiempo para pensar"
+    },
+    "startThink": {
+     "en": "Start thinking time",
+     "es": "Empezar el tiempo para pensar"
+    },
+    "thinkUntimed": {
+     "en": "Think until you're ready. Keywords in your head are enough.",
+     "es": "Piensa hasta que estés listo o lista. Basta con palabras clave en tu mente."
+    },
+    "ready": {
+     "en": "I'm ready to speak",
+     "es": "Ya puedo hablar"
+    },
+    "speakNow": {
+     "en": "Your turn: talk for about 30 seconds",
+     "es": "Tu turno: habla unos 30 segundos"
+    },
+    "startSpeak": {
+     "en": "Start 30 seconds",
+     "es": "Empezar 30 segundos"
+    },
+    "thinkOver": {
+     "en": "Thinking time is over. When you're ready, start talking.",
+     "es": "Se acabó el tiempo para pensar. Cuando estés listo o lista, empieza a hablar."
+    },
+    "speakOver": {
+     "en": "Time. Nice work getting your ideas out.",
+     "es": "Tiempo. Buen trabajo al expresar tus ideas."
+    },
+    "done": {
+     "en": "I'm done",
+     "es": "Terminé"
+    },
+    "wrap": {
+     "en": "What's one thing you'd keep for next time? Try the same prompt again or draw a new one.",
+     "es": "¿Qué conservarías para la próxima vez? Intenta el mismo tema otra vez o saca uno nuevo."
+    },
+    "again": {
+     "en": "Try this prompt again",
+     "es": "Intentar este tema otra vez"
+    },
+    "starterShow": {
+     "en": "Show a sentence starter (optional)",
+     "es": "Mostrar un inicio de oración (opcional)"
+    },
+    "starterHead": {
+     "en": "Idea, reason, example, conclusion",
+     "es": "Idea, razón, ejemplo, conclusión"
+    },
+    "starters": [
+     {
+      "en": "I think ___ because ___.",
+      "es": "Creo que ___ porque ___."
+     },
+     {
+      "en": "For example, ___.",
+      "es": "Por ejemplo, ___."
+     },
+     {
+      "en": "That's why ___.",
+      "es": "Por eso ___."
+     }
+    ]
+   }
+  },
+  {
+   "id": "switch-sides",
+   "title": {
+    "en": "Would You Rather? → Switch Sides",
+    "es": "¿Qué prefieres? → Cambia de lado"
+   },
+   "blurb": {
+    "en": "Pick one of two low-stakes choices and give a reason. Then make the strongest case for the other side.",
+    "es": "Elige entre dos opciones sin importancia y da una razón. Luego defiende lo mejor posible la otra opción."
+   },
+   "thinkSec": 30,
+   "speakSec": 30,
+   "pairs": [
+    {
+     "a": {
+      "en": "a longer lunch",
+      "es": "un almuerzo más largo"
+     },
+     "b": {
+      "en": "a shorter school day",
+      "es": "un día escolar más corto"
+     }
+    },
+    {
+     "a": {
+      "en": "a day at the beach",
+      "es": "un día en la playa"
+     },
+     "b": {
+      "en": "a day in the mountains",
+      "es": "un día en las montañas"
+     }
+    },
+    {
+     "a": {
+      "en": "breakfast for dinner",
+      "es": "desayuno para la cena"
+     },
+     "b": {
+      "en": "dinner for breakfast",
+      "es": "cena para el desayuno"
+     }
+    },
+    {
+     "a": {
+      "en": "reading the book first",
+      "es": "leer el libro primero"
+     },
+     "b": {
+      "en": "watching the movie first",
+      "es": "ver la película primero"
+     }
+    },
+    {
+     "a": {
+      "en": "a longer summer break",
+      "es": "unas vacaciones de verano más largas"
+     },
+     "b": {
+      "en": "more three-day weekends during the year",
+      "es": "más fines de semana de tres días durante el año"
+     }
+    },
+    {
+     "a": {
+      "en": "talking with animals",
+      "es": "hablar con los animales"
+     },
+     "b": {
+      "en": "speaking every language",
+      "es": "hablar todos los idiomas"
+     }
+    },
+    {
+     "a": {
+      "en": "visiting the past",
+      "es": "visitar el pasado"
+     },
+     "b": {
+      "en": "visiting the future",
+      "es": "visitar el futuro"
+     }
+    },
+    {
+     "a": {
+      "en": "a robot that cooks",
+      "es": "un robot que cocine"
+     },
+     "b": {
+      "en": "a robot that cleans",
+      "es": "un robot que limpie"
+     }
+    },
+    {
+     "a": {
+      "en": "a snow day",
+      "es": "un día libre por nieve"
+     },
+     "b": {
+      "en": "a field trip day",
+      "es": "un día de excursión escolar"
+     }
+    },
+    {
+     "a": {
+      "en": "pizza night",
+      "es": "noche de pizza"
+     },
+     "b": {
+      "en": "taco night",
+      "es": "noche de tacos"
+     }
+    },
+    {
+     "a": {
+      "en": "exploring the ocean",
+      "es": "explorar el océano"
+     },
+     "b": {
+      "en": "exploring space",
+      "es": "explorar el espacio"
+     }
+    },
+    {
+     "a": {
+      "en": "living in a big city",
+      "es": "vivir en una ciudad grande"
+     },
+     "b": {
+      "en": "living in a small town",
+      "es": "vivir en un pueblo pequeño"
+     }
+    }
+   ],
+   "text": {
+    "draw": {
+     "en": "Draw a question",
+     "es": "Sacar una pregunta"
+    },
+    "drawAnother": {
+     "en": "Draw another question",
+     "es": "Sacar otra pregunta"
+    },
+    "wouldYou": {
+     "en": "Which would you choose:",
+     "es": "¿Qué elegirías:"
+    },
+    "or": {
+     "en": "or",
+     "es": "o"
+    },
+    "round1": {
+     "en": "Round 1: Choose and give a reason",
+     "es": "Ronda 1: Elige y da una razón"
+    },
+    "pick": {
+     "en": "Pick one. There's no wrong answer.",
+     "es": "Elige una. No hay respuestas incorrectas."
+    },
+    "frame1": {
+     "en": "I'd choose ___ because ___.",
+     "es": "Elegiría ___ porque ___."
+    },
+    "partner1": {
+     "en": "Partner: before you give your own choice, say one reason you heard.",
+     "es": "Pareja: antes de dar tu propia elección, di una razón que escuchaste."
+    },
+    "round2": {
+     "en": "Round 2: Switch sides",
+     "es": "Ronda 2: Cambia de lado"
+    },
+    "round2Lead": {
+     "en": "Now make the strongest case for the other choice:",
+     "es": "Ahora defiende lo mejor posible la otra opción:"
+    },
+    "frame2": {
+     "en": "The strongest reason for the other choice is ___.",
+     "es": "La razón más fuerte para la otra opción es ___."
+    },
+    "partner2": {
+     "en": "Partner: say one reason you heard, then switch sides too.",
+     "es": "Pareja: di una razón que escuchaste y luego cambia de lado tú también."
+    },
+    "next2": {
+     "en": "Go to Round 2",
+     "es": "Ir a la ronda 2"
+    },
+    "finish": {
+     "en": "Finish",
+     "es": "Terminar"
+    },
+    "wrap": {
+     "en": "Which reason was strongest? Did switching sides change how you see the choice?",
+     "es": "¿Qué razón fue la más fuerte? ¿Cambiar de lado cambió cómo ves la elección?"
+    },
+    "talkTime": {
+     "en": "Talk time",
+     "es": "Tiempo para hablar"
+    },
+    "startTalk": {
+     "en": "Start 30 seconds",
+     "es": "Empezar 30 segundos"
+    },
+    "talkOver": {
+     "en": "Time. Pass it to your partner, or keep going untimed.",
+     "es": "Tiempo. Pásale el turno a tu pareja o sigue sin tiempo."
+    }
+   }
+  },
+  {
+   "id": "back-to-back",
+   "title": {
+    "en": "Back-to-Back Drawing",
+    "es": "Dibujo espalda con espalda"
+   },
+   "blurb": {
+    "en": "One partner describes a picture; the other recreates it without looking. Then see how questions help.",
+    "es": "Una persona describe una imagen y la otra la recrea sin verla. Luego descubre cómo ayudan las preguntas."
+   },
+   "pictures": [
+    {
+     "id": "p1",
+     "src": "media/games/b2b-picture-1.svg",
+     "name": {
+      "en": "Picture 1: House and tree",
+      "es": "Imagen 1: Casa y árbol"
+     },
+     "words": {
+      "en": "A sun is in the top left corner. In the middle left there is a square house with a triangle roof and a small rectangle door in the center of the bottom edge. On the right is a tree: a tall thin rectangle trunk with a big circle on top. A straight line runs across the bottom for the ground.",
+      "es": "Hay un sol en la esquina superior izquierda. En el centro a la izquierda hay una casa cuadrada con un techo triangular y una puerta rectangular pequeña en el centro del borde de abajo. A la derecha hay un árbol: un tronco rectangular alto y delgado con un círculo grande encima. Una línea recta cruza la parte de abajo como el suelo."
+     }
+    },
+    {
+     "id": "p2",
+     "src": "media/games/b2b-picture-2.svg",
+     "name": {
+      "en": "Picture 2: Boat and lighthouse",
+      "es": "Imagen 2: Barco y faro"
+     },
+     "words": {
+      "en": "A five-pointed star is in the top left corner and a circle moon is in the top right corner. On the left there is a tall rectangle lighthouse with a small triangle on top and a square window. In the middle, a little to the right, there is a boat: a wide shape like an upside-down trapezoid, with a straight mast and a triangle sail. A wavy line runs across the bottom for the water.",
+      "es": "Hay una estrella de cinco puntas en la esquina superior izquierda y una luna en forma de círculo en la esquina superior derecha. A la izquierda hay un faro rectangular alto con un triángulo pequeño encima y una ventana cuadrada. En el centro, un poco a la derecha, hay un barco: una figura ancha como un trapecio al revés, con un mástil recto y una vela triangular. Una línea ondulada cruza la parte de abajo como el agua."
+     }
+    }
+   ],
+   "grids": [
+    {
+     "id": "g1",
+     "name": {
+      "en": "Shapes grid 1",
+      "es": "Cuadrícula de figuras 1"
+     },
+     "cells": {
+      "1-1": "circle",
+      "1-3": "triangle",
+      "2-2": "square",
+      "3-2": "star"
+     }
+    },
+    {
+     "id": "g2",
+     "name": {
+      "en": "Shapes grid 2",
+      "es": "Cuadrícula de figuras 2"
+     },
+     "cells": {
+      "1-2": "star",
+      "2-1": "triangle",
+      "2-3": "circle",
+      "3-3": "square"
+     }
+    }
+   ],
+   "shapes": {
+    "empty": {
+     "en": "Empty",
+     "es": "Vacío"
+    },
+    "circle": {
+     "en": "Circle",
+     "es": "Círculo"
+    },
+    "square": {
+     "en": "Square",
+     "es": "Cuadrado"
+    },
+    "triangle": {
+     "en": "Triangle",
+     "es": "Triángulo"
+    },
+    "star": {
+     "en": "Star",
+     "es": "Estrella"
+    }
+   },
+   "text": {
+    "chooseVersion": {
+     "en": "Choose a version",
+     "es": "Elige una versión"
+    },
+    "vDraw": {
+     "en": "Drawing: the listener draws on paper",
+     "es": "Dibujo: quien escucha dibuja en papel"
+    },
+    "vGrid": {
+     "en": "Shapes grid: the listener picks shapes from menus (no drawing or dragging)",
+     "es": "Cuadrícula de figuras: quien escucha elige figuras de menús (sin dibujar ni arrastrar)"
+    },
+    "chooseRole": {
+     "en": "Who is using this screen?",
+     "es": "¿Quién usa esta pantalla?"
+    },
+    "rDescriber": {
+     "en": "Describer",
+     "es": "Quien describe"
+    },
+    "rListener": {
+     "en": "Listener",
+     "es": "Quien escucha"
+    },
+    "rAlone": {
+     "en": "I'm practicing alone",
+     "es": "Estoy practicando sin pareja"
+    },
+    "setup": {
+     "en": "Sit back to back. Each partner can use their own device: the describer sees the picture; the listener's screen never shows it until you compare.",
+     "es": "Siéntense espalda con espalda. Cada persona puede usar su propio dispositivo: quien describe ve la imagen; la pantalla de quien escucha no la muestra hasta comparar."
+    },
+    "round1": {
+     "en": "Round 1: No questions",
+     "es": "Ronda 1: Sin preguntas"
+    },
+    "round1Rule": {
+     "en": "The describer explains the picture. The listener recreates it without asking any questions.",
+     "es": "Quien describe explica la imagen. Quien escucha la recrea sin hacer ninguna pregunta."
+    },
+    "round2": {
+     "en": "Round 2: Questions allowed",
+     "es": "Ronda 2: Se permiten preguntas"
+    },
+    "round2Rule": {
+     "en": "A different picture. This time the listener may ask clarifying questions at any point.",
+     "es": "Una imagen diferente. Esta vez quien escucha puede hacer preguntas para aclarar en cualquier momento."
+    },
+    "showPicture": {
+     "en": "Show the picture (describer only)",
+     "es": "Mostrar la imagen (solo quien describe)"
+    },
+    "hidePicture": {
+     "en": "Hide the picture",
+     "es": "Ocultar la imagen"
+    },
+    "inWords": {
+     "en": "The picture in words",
+     "es": "La imagen en palabras"
+    },
+    "listenerDraw": {
+     "en": "Draw on paper as you listen. Keep this screen face up; the picture stays hidden.",
+     "es": "Dibuja en papel mientras escuchas. Deja esta pantalla a la vista; la imagen sigue oculta."
+    },
+    "listenerGrid": {
+     "en": "Choose a shape for each square as you listen. Leave a square empty if nothing goes there.",
+     "es": "Elige una figura para cada casilla mientras escuchas. Deja la casilla vacía si no va nada ahí."
+    },
+    "row": {
+     "en": "Row",
+     "es": "Fila"
+    },
+    "col": {
+     "en": "column",
+     "es": "columna"
+    },
+    "compare": {
+     "en": "Compare",
+     "es": "Comparar"
+    },
+    "compareLead": {
+     "en": "Put the two side by side. What matches? What's different?",
+     "es": "Pónganlos lado a lado. ¿Qué coincide? ¿Qué es diferente?"
+    },
+    "yours": {
+     "en": "Yours",
+     "es": "La tuya"
+    },
+    "original": {
+     "en": "Original",
+     "es": "Original"
+    },
+    "different": {
+     "en": "different",
+     "es": "diferente"
+    },
+    "nextRound": {
+     "en": "Go to Round 2",
+     "es": "Ir a la ronda 2"
+    },
+    "q1": {
+     "en": "Round 1: What was hardest without questions?",
+     "es": "Ronda 1: ¿Qué fue lo más difícil sin preguntas?"
+    },
+    "q2": {
+     "en": "Which question changed what you drew?",
+     "es": "¿Qué pregunta cambió lo que dibujaste?"
+    },
+    "q2Grid": {
+     "en": "Which question changed where you put a shape?",
+     "es": "¿Qué pregunta cambió dónde pusiste una figura?"
+    },
+    "feedback": {
+     "en": "In the communication process, a listener's questions are feedback: they tell the sender what to clarify, so the message can be adjusted. That's usually why Round 2 comes out closer.",
+     "es": "En el proceso de comunicación, las preguntas de quien escucha son retroalimentación: le dicen al emisor qué aclarar para ajustar el mensaje. Por eso la ronda 2 suele salir más parecida."
+    },
+    "switchRoles": {
+     "en": "To switch roles with fresh pictures, try the other version next.",
+     "es": "Para cambiar de papel con imágenes nuevas, prueben la otra versión después."
+    },
+    "aloneLead": {
+     "en": "Get ready to describe a picture clearly. Here are the steps you'll follow with a partner:",
+     "es": "Prepárate para describir una imagen con claridad. Estos son los pasos que seguirás con una pareja:"
+    },
+    "aloneSteps": [
+     {
+      "en": "Sit back to back with your partner.",
+      "es": "Siéntate espalda con espalda con tu pareja."
+     },
+     {
+      "en": "Round 1: describe Picture 1; your partner recreates it without asking questions.",
+      "es": "Ronda 1: describe la imagen 1; tu pareja la recrea sin hacer preguntas."
+     },
+     {
+      "en": "Round 2: describe Picture 2; your partner may ask clarifying questions.",
+      "es": "Ronda 2: describe la imagen 2; tu pareja puede hacer preguntas para aclarar."
+     },
+     {
+      "en": "Compare each result with the picture and talk about which questions helped.",
+      "es": "Comparen cada resultado con la imagen y hablen de qué preguntas ayudaron."
+     }
+    ],
+    "rehearse": {
+     "en": "Rehearse the directions",
+     "es": "Ensaya las instrucciones"
+    },
+    "rehearseLead": {
+     "en": "Look at the picture and say your directions aloud. Then say them again, clearer.",
+     "es": "Mira la imagen y di tus instrucciones en voz alta. Luego dilas otra vez, con más claridad."
+    },
+    "tips": [
+     {
+      "en": "Start with the big picture: “There are four things on the page.”",
+      "es": "Empieza con lo general: «Hay cuatro cosas en la página»."
+     },
+     {
+      "en": "Give one thing at a time, in order.",
+      "es": "Da una cosa a la vez, en orden."
+     },
+     {
+      "en": "Use position words: top, bottom, left, right, center, next to, above, below.",
+      "es": "Usa palabras de posición: arriba, abajo, izquierda, derecha, centro, al lado de, encima de, debajo de."
+     },
+     {
+      "en": "Name the shape and size: “a big circle,” “a thin rectangle.”",
+      "es": "Di la figura y el tamaño: «un círculo grande», «un rectángulo delgado»."
+     }
+    ],
+    "rehearseOther": {
+     "en": "Rehearse with the other picture",
+     "es": "Ensaya con la otra imagen"
+    }
+   }
+  }
+ ]
+}

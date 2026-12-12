@@ -1945,3 +1945,6 @@ button.rc { cursor: pointer; } button.rc:focus-visible { outline: 3px solid var(
 @keyframes sk-fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(90px) rotate(260deg)}}
 @media (prefers-reduced-motion:reduce){.sk-confetti{display:none}}
 :root[data-motion="reduce"] .sk-confetti{display:none}
+/* Dec 11 picture-led Day 1 pilot: the question and invitation under the Mateo scene on the opening activity. */
+.lr-pilot-q { margin: 12px 0; padding: 10px 14px; border-left: 4px solid var(--mod, var(--app-teal)); background: var(--app-surface-2); border-radius: 0 var(--r-md) var(--r-md) 0; }
+.lr-pilot-q p { margin: 0 0 4px; } .lr-pilot-q p:last-child { margin-bottom: 0; }

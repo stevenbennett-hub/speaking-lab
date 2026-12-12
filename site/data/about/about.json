@@ -1,0 +1,32 @@
+{
+ "$comment": "About Speaking Lab (checkpoint 3, Dec 11, 2026; Mr. Bennett's direction relayed by Scout). English: Mr. Bennett's own words (Dec 11). Spanish: approved by Mr. Bennett for the public prototype preview only (Dec 12, 2026); independent fluent review still pending (see reviewBasis). The welcome video, photo, role, bio and philosophy are the site's existing ones (index.html #welcomeFig and #about), moved in by js/about.js, never copied. No syllabus or Course Essentials content.",
+ "schema": 1,
+ "status": "approved",
+ "review": { "en": "approved: Mr. Bennett's own words (Dec 11, 2026, relayed by Scout); page and labels approved for the public prototype preview Dec 12, 2026", "es": "approved" },
+ "reviewBasis": {
+  "publicPreview": "approved by Mr. Bennett for the public prototype preview ONLY, exact RC1 wording (commit 89a1cc9, file SHA-256 6088fa5ccfbafec19ae0da38e3ef46d7b30bc31efd41514e0f78443a60328e6e): English and Spanish",
+  "by": "Steven Bennett, Dec 12, 2026 (relayed in the project chat, 08:48 CT): \"I approve the wording and the Spanish\"",
+  "date": "2026-12-12",
+  "fluentSpanish": "pending: independent fluent Spanish review has NOT been done; per Mr. Bennett's earlier direction, bilingual reviewer feedback follows the public prototype preview. Not student-use or stable-release clearance.",
+  "scope": "development preview only"
+ },
+ "tab": { "en": "About Speaking Lab", "es": "Acerca de Speaking Lab" },
+ "eyebrow": { "en": "About Speaking Lab", "es": "Acerca de Speaking Lab" },
+ "title": { "en": "Every Voice Matters", "es": "Cada voz importa" },
+ "intro": [
+  { "en": "Speaking Lab is a bilingual space to practice speaking, listening, and giving feedback.", "es": "Speaking Lab es un espacio bilingüe para practicar cómo hablar, escuchar y dar retroalimentación." },
+  { "en": "You don’t have to feel confident to get started. You’ll build that confidence one conversation, one practice round, and one speech at a time.", "es": "No necesitas sentir confianza para empezar. La irás construyendo una conversación, una ronda de práctica y un discurso a la vez." }
+ ],
+ "motto": [
+  { "en": "Know your voice.", "es": "Conoce tu voz." },
+  { "en": "Understand other voices.", "es": "Comprende otras voces." },
+  { "en": "Develop your voice.", "es": "Desarrolla tu voz." }
+ ],
+ "meetTitle": { "en": "Meet Mr. Bennett", "es": "Conoce al Sr. Bennett" },
+ "meet": [
+  { "en": "I teach Speech and coach Debate at Wyandotte High School.", "es": "Enseño Oratoria y soy entrenador de Debate en Wyandotte High School." },
+  { "en": "I built Speaking Lab to give students more chances to practice speaking and to make that practice easier to access in English and Spanish.", "es": "Creé Speaking Lab para darles a los estudiantes más oportunidades de practicar la expresión oral y para que esa práctica sea más fácil de usar en inglés y en español." }
+ ],
+ "more": { "en": "More about Mr. Bennett", "es": "Más sobre el Sr. Bennett" },
+ "start": { "en": "Start Today’s Learning", "es": "Empezar el aprendizaje de hoy" }
+}

@@ -1,3 +1,3 @@
-Speaking Lab development preview preview-u1-m1-beta.6
-Public Module 1 beta review. Includes approved Day 1 artwork, the Classroom Readiness Lab, mobile navigation, achievements, and the updated lesson ending.
-The 572 approved-for-preview narration placements are unchanged. Fluent Spanish review is pending. This is not the official student release.
+Speaking Lab development preview preview-u1-m1-beta.7
+Public Module 1 beta review. Adds Speech Games, an About Speaking Lab page, the Prism Light and Obsidian Dark themes, Preferences and Resources fixes, a picture-led Day 1 opening activity, a cleaner start-up, and a phone header that scrolls away.
+Speech Games, About and the Day 1 activity wording are approved by Mr. Bennett for this preview only; fluent Spanish review is pending. The 572 approved-for-preview narration placements are unchanged. This is not the official student release.
