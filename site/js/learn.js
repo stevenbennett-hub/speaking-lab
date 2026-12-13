@@ -53,31 +53,363 @@
   // but is no longer part of the lesson's sequence (orientation c17 moved to the interview lesson).
   function cardsFor(lesson, path) {
     var cs = (lesson.cards || []).filter(function (c) { var p = c.path || "all"; return c.sequence !== false && (p === "all" || p === path); });
-    return lesson.id === DAY1.lesson ? day1Order(lesson, cs.filter(function (c) { return DAY1.guide.indexOf(c.id) < 0; })) : cs;
+    return lesson.id === DAY1.lesson ? day1Order(lesson, cs) : cs;
   }
   /* Dec 12, 2026 (Mr. Bennett, after reviewing live Beta.7): Day 1 gets students talking in the first two minutes. The lesson
      file is unchanged (its cleared text, card ids, saved records and recordings stay valid). Only the order the cards are
      shown in changes: the picture-led Mateo card (c02) follows the opening card, and the procedural cards (materials, the
      journal routine, attendance, leaving the room, our space, deadlines, speeches, technology, email) move word for word to
-     the Classroom Guide (#/concept/u1-classroom-orientation/guide), linked from the lesson and from Resources. Safety (c14),
-     academic integrity, words, presence, respect for speakers and the Readiness Lab stay on Day 1. */
-  var DAY1 = { lesson: "u1-classroom-orientation", order: ["c01", "c02", "c18", "c19", "c16", "c03", "c07", "c13", "c14", "c20"], guide: ["c04", "c05", "c06", "c08", "c09", "c10", "c11", "c12", "c15"] };
+     the Classroom Guide (#/concept/u1-classroom-orientation/guide), linked from the lesson and from Resources.
+     Dec 13, 2026 (Mr. Bennett's live RC2 Day 1 walkthrough; PRIVATE checkpoint, wording and Spanish review pending): the
+     lesson file is still byte-identical. Day 1 keeps 10 cards, now picture → scenario → question → response → explanation:
+     c19 (quoting, paraphrase, oral citation) and c13 (Academic Integrity) leave the required path (c13 joins the Classroom
+     Guide's Rules & Norms with AI expectations; the citation lesson is mapped to the private Module 2 Research & Citation
+     plan, which stays locked), c14 (A Safe Classroom) moves whole to Rules & Norms, and three short Day 1 cards are added
+     as an overlay (DAY1W below): c21 Same Person, Different Settings; c22 the honest-work reminder; c23 the safety reminder.
+     The full c16 also stays, word for word with its recording, in Rules & Norms. */
+  var DAY1 = { lesson: "u1-classroom-orientation", order: ["c01", "c02", "c18", "c16", "c21", "c03", "c07", "c22", "c23", "c20"],
+    guide: ["c04", "c05", "c06", "c08", "c09", "c10", "c11", "c12", "c15"], rules: ["c16", "c13", "c14"], off: ["c19", "c13", "c14"],
+    moved: { c19: "c16", c13: "c22", c14: "c23" } };
   function day1Order(L, cs) {
-    var all = L.cards || [], rank = function (c) { var k = DAY1.order.indexOf(c.id); return k < 0 ? DAY1.order.length + all.indexOf(c) : k; };
-    return cs.slice().sort(function (a, b) { return rank(a) - rank(b); });
+    var by = {}; cs.forEach(function (c) { by[c.id] = c; }); DAY1W.virtual.forEach(function (c) { by[c.id] = c; });
+    return DAY1.order.map(function (id) { return by[id]; }).filter(Boolean);
   }
   /** The Classroom Guide's cards (Day 1's procedural cards, in their original order), on this pathway. */
   function guideCards(L, path) {
     if (!L || L.id !== DAY1.lesson) return [];
     return (L.cards || []).filter(function (c) { var p = c.path || "all"; return DAY1.guide.indexOf(c.id) >= 0 && (p === "all" || p === path); });
   }
-  /** A saved place on a card that moved to the Classroom Guide resumes at the next Day 1 card after it (original order). */
+  /** Dec 13: the Guide's Rules & Norms (the full c16 Words Matter, c13 Academic Integrity with the AI expectations, c14 A Safe Classroom). */
+  function ruleCards(L, path) {
+    if (!L || L.id !== DAY1.lesson) return [];
+    return DAY1.rules.map(function (id) { return (L.cards || []).filter(function (c) { var p = c.path || "all"; return c.id === id && (p === "all" || p === path); })[0]; }).filter(Boolean);
+  }
+  /** A saved place on a card that left Day 1 resumes where its content went: c19 → c16, c13 → c22, c14 → c23; a card in the
+      Classroom Guide resumes at the next Day 1 card after it (original order, moved cards translated). Pure; tested. */
   function resumeCard(L, saved, cards) {
-    if (!L || L.id !== DAY1.lesson || !saved || DAY1.guide.indexOf(saved) < 0) return saved;
-    var all = L.cards || [], ids = cards.map(function (c) { return c.id; }), k = -1;
+    if (!L || L.id !== DAY1.lesson || !saved) return saved;
+    var ids = cards.map(function (c) { return c.id; });
+    if (ids.indexOf(saved) >= 0) return saved;
+    if (DAY1.moved[saved] && ids.indexOf(DAY1.moved[saved]) >= 0) return DAY1.moved[saved];
+    var all = L.cards || [], k = -1;
     all.forEach(function (c, j) { if (c.id === saved) k = j; });
-    for (var j = k + 1; j < all.length; j++) if (ids.indexOf(all[j].id) >= 0) return all[j].id;
+    if (k < 0) return saved;
+    for (var j = k + 1; j < all.length; j++) { var id = DAY1.moved[all[j].id] || all[j].id; if (ids.indexOf(id) >= 0) return id; }
     return saved;
+  }
+
+  /* Dec 13, 2026 — DAY1W: the Day 1 walkthrough overlay (Mr. Bennett's live RC2 walkthrough; PRIVATE checkpoint). Every
+     string here is Claude's draft for Mr. Bennett's wording review; the Spanish awaits independent fluent review. The
+     approved lesson file is untouched. Narration: a card whose visible Day 1 text is unchanged keeps its recording (c01,
+     c02, c18, c03, c07: their own text sits in the explanation, word for word); a card whose Day 1 text was trimmed holds its
+     recording on Day 1 (c16, c20) and keeps it, with the full card, in the Classroom Guide; the three new cards have none.
+     No new recording is made or requested. */
+  var DAY1W = {
+    review: { requested: "2026-12-13", wording: "pending", fluentSpanish: "pending" },
+    held: ["c16", "c20"],
+    gated: ["c02", "c18", "c16", "c21", "c03", "c07"],
+    virtual: [
+      { id: "c21", type: "concept", day1: true, heading: { en: "Same Person, Different Settings", es: "La misma persona en distintas situaciones" } },
+      { id: "c22", type: "concept", day1: true, heading: { en: "Honest Work", es: "Trabajo honesto" },
+        body: { en: ["**Do your own thinking. Give credit when you use someone else's words or ideas.**", "Later in the course you'll practice quoting, paraphrasing and giving credit out loud. Our expectations for AI are in the Classroom Guide."],
+          es: ["**Piensa por tu cuenta. Da crédito cuando uses las palabras o las ideas de otra persona.**", "Más adelante en el curso practicarás cómo citar, parafrasear y dar crédito en voz alta. Nuestras expectativas sobre la IA están en la Guía de la clase."] } },
+      { id: "c23", type: "concept", day1: true, heading: { en: "Safety First", es: "La seguridad primero" },
+        body: { en: ["**Follow the posted procedures and the directions of your teacher and school officials.**", "Your teacher will go over the posted procedures with you in person."],
+          es: ["**Sigue los procedimientos publicados y las indicaciones de tu profesor y del personal de la escuela.**", "Tu profesor repasará contigo en persona los procedimientos publicados."] } }
+    ],
+    // Picture-led cards: scene (art key on this lesson's art file, or "placeholder"), setup, question, the quick action, then
+    // the explanation. act: "respond" (self-reported taps), "choice" (one attempt opens Continue; never stored), "flip".
+    cards: {
+      c02: { scene: "c02", setup: ["Halfway through his speech, Mateo loses his place. He looks down at his note card and pauses. You're in the audience.", "A mitad de su discurso, Mateo pierde el hilo. Mira su tarjeta de notas y hace una pausa. Tú estás en el público."],
+        question: ["What could you do to help without taking over?", "¿Qué podrías hacer para ayudar sin quitarle la palabra?"], ask: ["Answer with a partner, or jot a quick note.", "Responde con un compañero o escribe una nota breve."],
+        act: "respond", explain: true, graphic: "habits" },
+      c18: { act: "flip" },
+      c16: { act: "respond", notebook: true, graphic: "words", reminders: true },
+      c21: { scene: "c16", setup: ["Maya needs a quiet place to rehearse her speech. How she asks depends on who she's talking to.", "Maya necesita un lugar tranquilo para ensayar su discurso. La forma de pedirlo depende de con quién habla."],
+        question: ["Maya needs the principal's permission to use a quiet room after school. Which request fits?", "Maya necesita el permiso del director para usar un salón tranquilo después de clases. ¿Qué petición es la más adecuada?"],
+        act: "choice", best: "b",
+        options: [["a", "“Could we find somewhere quiet to practice together?”", "«¿Podríamos buscar un lugar tranquilo para practicar juntos?»"],
+          ["b", "“Is there a room I could use to rehearse after school?”", "«¿Hay algún salón que pueda usar para ensayar después de clases?»"],
+          ["c", "“Could you give us two quiet minutes to practice before we share?”", "«¿Nos podrías dar dos minutos de silencio para practicar antes de compartir?»"]],
+        feedback: ["B fits best: it names what Maya needs and when. All three are respectful. A fits a friend, and C fits classmates before a share.", "La B es la más adecuada: dice lo que Maya necesita y cuándo. Las tres son respetuosas. La A sirve con un amigo, y la C, con los compañeros antes de compartir."],
+        after: [["Speaking professionally depends on your audience and purpose, not on your accent, your dialect or who you are.", "Hablar de manera profesional depende del público y del propósito, no de tu acento, tu dialecto ni de quién eres."],
+          ["Optional with a partner: take turns asking for something you need, first as you would ask a friend, then as you would ask a teacher.", "Opcional, en pareja: túrnense para pedir algo que necesiten, primero como se lo pedirían a un amigo y luego como se lo pedirían a un profesor."]] },
+      c03: { scene: "placeholder", setup: ["Maya gives her speech opening. Afterward, Jordan says, “I wasn't sure what your speech was about.” Maya tries her opening again.", "Maya presenta la introducción de su discurso. Después, Jordan le dice: «No me quedó claro de qué trataba tu discurso». Maya vuelve a intentar su introducción."],
+        question: ["What is one thing Maya could change on her second try?", "¿Qué es algo que Maya podría cambiar en su segundo intento?"],
+        act: "choice", options: [["a", "Name her topic in her first sentence.", "Decir su tema en la primera oración."],
+          ["b", "Slow down and pause after her main idea.", "Hablar más despacio y hacer una pausa después de su idea principal."],
+          ["c", "Start with a question that points to her topic.", "Empezar con una pregunta que lleve a su tema."]],
+        own: true,
+        feedback: ["Any of these can help. Naming the topic early answers Jordan's comment most directly. Trying again after feedback is what doing your best looks like.", "Cualquiera de estas puede ayudar. Decir el tema al principio responde de forma más directa al comentario de Jordan. Volver a intentarlo después de recibir comentarios es dar lo mejor de ti."],
+        explain: true,
+        placeholder: ["Picture planned: Maya tries her opening again while Jordan and two classmates listen. This art has not been made yet.", "Imagen prevista: Maya vuelve a intentar su introducción mientras Jordan y dos compañeros escuchan. Esta ilustración aún no se ha hecho."] },
+      c07: { scene: "c07", setup: ["You're giving a speech when two classmates start whispering. In the second scene, they stop and give you room to finish.", "Estás dando un discurso cuando dos compañeros empiezan a susurrar. En la segunda escena, dejan de hacerlo y te dan espacio para terminar."],
+        question: ["What changed, and what's one way to listen respectfully without making eye contact?", "¿Qué cambió? ¿Y cuál es una forma de escuchar con respeto sin hacer contacto visual?"], ask: ["Answer with a partner, or jot a quick note.", "Responde con un compañero o escribe una nota breve."],
+        act: "respond", explain: true,
+        after: [["Taking notes and listening without interrupting both count. Eye contact and sitting still are not proof of listening.", "Tomar notas y escuchar sin interrumpir cuentan. El contacto visual y quedarse quieto no demuestran que alguien escucha."]] },
+      c20: { wrap: true },
+      c22: { link: ["aiLink", "c13"] },
+      c23: { link: ["safetyLink", "c14"] }
+    },
+    s: {
+      tapPartner: ["I talked with a partner", "Hablé con un compañero"], tapNotebook: ["I wrote in my notebook", "Escribí en mi cuaderno"], tapSolo: ["I thought it through on my own", "Lo pensé por mi cuenta"],
+      tapOwn: ["I shared a different idea", "Compartí otra idea"],
+      tapNote: ["Choose one to go on. Nothing is saved or checked; it only opens the next step.", "Elige una para seguir. No se guarda ni se revisa nada; solo abre el siguiente paso."],
+      tapsLabel: ["How did you answer?", "¿Cómo respondiste?"], checkBtn: ["Check", "Comprobar"], chooseFirst: ["Choose an answer first.", "Elige una respuesta primero."],
+      fitsBest: ["Good fit.", "Muy adecuada."], fitsOther: ["Respectful, but it fits a different audience.", "Es respetuosa, pero sirve para otro público."], anyFits: ["That can help.", "Eso puede ayudar."],
+      gateHint: ["Try this card's quick activity first. Then Continue opens.", "Primero haz la actividad rápida de esta tarjeta. Después se abre Continuar."],
+      gateOpen: ["Continue is open.", "Continuar está disponible."],
+      explainH: ["Why it matters", "Por qué importa"],
+      notebookH: ["In your notebook", "En tu cuaderno"],
+      notebookTask: ["Rewrite “This assignment is stupid” as a respectful request for help. Then read it to a partner.", "Reformula «Esta tarea es una tontería» como una petición respetuosa de ayuda. Después, léesela a un compañero."],
+      tapWroteRead: ["I wrote it and read it to a partner", "La escribí y se la leí a un compañero"], tapWrote: ["I wrote it in my notebook", "La escribí en mi cuaderno"], tapSaid: ["I said it aloud instead", "La dije en voz alta"],
+      remindH: ["Always true in our classroom", "Siempre en nuestro salón"],
+      remind1: ["Your accent, dialect and home language belong here.", "Tu acento, tu dialecto y tu lengua familiar tienen su lugar aquí."],
+      remind2: ["Never repeat a racial slur, even when quoting a song or a text. Say “a racial slur” instead.", "Nunca repitas un insulto racista, ni siquiera al citar una canción o un texto. Di «un insulto racista» en su lugar."],
+      remind3: ["If someone targets you or another student, get help from a trusted adult.", "Si alguien te agrede verbalmente a ti o a otro estudiante, busca ayuda de una persona adulta de confianza."],
+      fullWords: ["All of our language expectations, in the Classroom Guide", "Todas nuestras expectativas sobre el lenguaje, en la Guía de la clase"],
+      aiLink: ["Our AI expectations, in the Classroom Guide", "Nuestras expectativas sobre la IA, en la Guía de la clase"],
+      safetyLink: ["The full safety card, in the Classroom Guide", "La tarjeta completa de seguridad, en la Guía de la clase"],
+      flipH: ["Tap a card to see its meaning. Try at least one.", "Toca una tarjeta para ver su significado. Prueba al menos una."],
+      flipShow: ["Show the meaning", "Ver el significado"], flipBack: ["Show the word", "Ver la palabra"],
+      hearWord: ["Hear the word", "Escuchar la palabra"], hearDef: ["Hear the definition", "Escuchar la definición"],
+      heldAudio: ["Listen isn't available for this shortened card yet. The full card, with audio, is in the Classroom Guide.", "Escuchar aún no está disponible para esta tarjeta abreviada. La tarjeta completa, con audio, está en la Guía de la clase."],
+      placeholderTag: ["Placeholder", "Marcador de posición"],
+      wrapH: ["Before you finish", "Antes de terminar"],
+      wrapTask: ["In your composition notebook, choose one habit from today. Write one sentence about how you'll practice it next class.", "En tu cuaderno de composición, elige un hábito de hoy. Escribe una oración sobre cómo lo practicarás en la próxima clase."],
+      wrapStem: ["Optional sentence starter: “Next class, I'll practice ___ by ___.”", "Inicio de oración opcional: «En la próxima clase, practicaré ___ al ___»."],
+      wrapPrivacy: ["Your notebook stays with you. Nothing you write is collected here.", "Tu cuaderno se queda contigo. Aquí no se recoge nada de lo que escribes."],
+      habitsH: ["Four Habits for Learning", "Cuatro hábitos para aprender"], habitsSub: ["What they sound and look like in speech class.", "Cómo se ponen en práctica en la clase de oratoria."], habitsFoot: ["Every voice matters", "Cada voz importa"],
+      wmH: ["Words Matter", "Las palabras importan"], wmSub: ["Pause. Consider who's listening. Ask for what you need.", "Haz una pausa. Piensa en quién te escucha. Pide lo que necesitas."],
+      wmBefore: ["First reaction", "Primera reacción"], wmAfter: ["Respectful request", "Petición respetuosa"],
+      wmB: ["“You're talking too fast.”", "«Hablas demasiado rápido»."], wmA: ["“Could you repeat that last point a little more slowly?”", "«¿Podrías repetir ese último punto un poco más despacio?»"],
+      rulesH: ["Rules & Norms", "Reglas y normas"], routinesH: ["Routines & Procedures", "Rutinas y procedimientos"], wordsH: ["Classroom words", "Palabras de la clase"]
+    },
+    habits: [["Be Kind", "Sé amable", "If someone loses their place, give them a moment.", "Si alguien pierde el hilo, dale un momento."],
+      ["Be Respectful", "Sé respetuoso", "Let the speaker finish. If you disagree, respond to the idea.", "Deja que la persona termine. Si no estás de acuerdo, responde a la idea."],
+      ["Be Present", "Mantente presente", "Set distractions aside. Listen for the speaker's main idea.", "Deja de lado las distracciones. Escucha para captar la idea principal."],
+      ["Do Your Best", "Da lo mejor de ti", "After feedback, try your opening one more time.", "Después de recibir comentarios, intenta tu introducción una vez más."]]
+  };
+  function day1Of(L, c) { return L && L.id === DAY1.lesson && c ? DAY1W.cards[c.id] || null : null; }
+  /** Does this Day 1 card keep its own recording on the lesson path? (False for new cards and trimmed cards.) Pure; tested. */
+  function day1Clip(L, c) { if (!L || L.id !== DAY1.lesson || !c) return true; return !c.day1 && DAY1W.held.indexOf(c.id) < 0; }
+
+  /* Dec 13, 2026 — LW: Mr. Bennett's walkthrough standard applied to Module 1 Lessons 2–10 (PRIVATE batches; every string is
+     Claude's draft for his wording review; the Spanish awaits independent fluent review). The approved lesson files are
+     untouched. Per card: a picture first (the card's own picture moved up, or a reviewed visual-refresh draft), a 1–2 sentence
+     scenario and one question directly under it, one quick activity (an ungraded choice: any answer opens Continue; or a
+     self-reported tap with a solo path), then the card's own text, word for word, with its own recording, as the explanation.
+     Checks, scenario questions and practice cards need one attempt before Continue on a new completion only. */
+  var LWCRED = "Original AI-assisted vector illustration by ChatGPT; fictional people";
+  var LW = {
+    review: { requested: "2026-12-13", wording: "pending", fluentSpanish: "pending", art: "visual-refresh drafts pending approval" },
+    s: {
+      tapPracPartner: ["We practiced with a partner", "Practicamos en pareja"], tapPracSolo: ["I practiced on my own", "Practiqué por mi cuenta"],
+      pracSolo: ["Solo option: say it quietly to yourself or write it in your notebook. No recording, nothing saved.", "Opción individual: dilo en voz baja o escríbelo en tu cuaderno. Sin grabación; no se guarda nada."],
+      rightV: ["That's right.", "Así es."], notQuite: ["Not quite. Here's why:", "No exactamente. Te explicamos por qué:"],
+      exitH: ["Before you go", "Antes de irte"], flipH: ["Tap a card to see its meaning.", "Toca una tarjeta para ver su significado."], why: ["Why it matters", "Por qué importa"], more: ["More about this", "Más sobre esto"]
+    },
+    lessons: {
+      "u1-respectful-audience": { batch: 1, exit: ["Name one thing you did to help your partner finish their introduction.", "Menciona algo que hiciste para ayudar a tu compañero a terminar su presentación."], exitOn: "c09",
+        cards: {
+          c01: { question: ["Look at the picture. What is one thing these listeners are doing that helps the speaker?", "Mira la imagen. ¿Qué hace este público para ayudar a quien habla?"], act: "respond", fold: "more" },
+          c10: { after: [["Taking notes or looking away can still be respectful listening. Save nonurgent questions for later.", "Tomar notas o mirar hacia otro lado también puede ser escuchar con respeto. Guarda las preguntas que no son urgentes para después."]] },
+          c02: { flip: true },
+          c03: { setup: ["A classmate is about to give a speech. Your laptop is open and your earbuds are on the desk.", "Un compañero está a punto de dar un discurso. Tu computadora está abierta y tus auriculares están sobre la mesa."],
+            question: ["What do you do before the speech starts?", "¿Qué haces antes de que empiece el discurso?"], act: "choice", best: "a",
+            options: [["a", "Close the laptop and put the earbuds away.", "Cerrar la computadora y guardar los auriculares."], ["b", "Keep the laptop open, but turn the screen down.", "Dejar la computadora abierta, pero bajar la pantalla."], ["c", "Leave one earbud in with the sound off.", "Dejarte un auricular puesto sin sonido."]],
+            feedback: ["Close the laptop and put the earbuds away, unless an approved accommodation requires them. The speaker gets your full attention.", "Cierra la computadora y guarda los auriculares, salvo que una adaptación aprobada los requiera. Así quien habla tiene toda tu atención."],
+            fold: "why", link: ["Device and earbud routines, in the Classroom Guide", "Rutinas de dispositivos y auriculares, en la Guía de la clase", "c12"] },
+          c04: { setup: ["Halfway through a classmate's speech, the student next to you starts a side conversation with you.", "A mitad del discurso de un compañero, quien está a tu lado empieza a conversar contigo."],
+            question: ["What protects the speaking space?", "¿Qué cuida el espacio para hablar?"], act: "choice", best: "a",
+            options: [["a", "Quietly signal “later” and keep listening.", "Hacer una seña discreta de «después» y seguir escuchando."], ["b", "Answer quickly so they stop.", "Responder rápido para que deje de hablar."], ["c", "Laugh it off and keep chatting.", "Reírte y seguir conversando."]],
+            feedback: ["A quiet “later” protects the speaker without making a scene. Talk after the speech. Urgent needs are different: get help right away.", "Un «después» discreto cuida a quien habla sin llamar la atención. Conversen después del discurso. Las necesidades urgentes son distintas: busca ayuda de inmediato."],
+            fold: "why", link: ["Leaving class and passes, in the Classroom Guide", "Salir del salón y permisos, en la Guía de la clase", "c08"] },
+          c07: { practice: true }
+        } },
+      "u1-symbols-and-meaning": { batch: 1, exit: ["What could you ask if a partner understood your word differently?", "¿Qué podrías preguntar si un compañero entendiera tu palabra de otra manera?"], exitOn: "c09",
+        cards: {
+          c01: { img: { key: "symbols-c01", w: 1200, h: 520, alt: ["The words rose and rosa are on either side of the same illustrated flower.", "Las palabras rose y rosa aparecen a los lados de la misma flor ilustrada."] },
+            setup: ["Two students look at the same flower. One says “rose.” The other says “rosa.”", "Dos estudiantes miran la misma flor. Uno dice «rose». La otra dice «rosa»."],
+            question: ["What changed: the flower, the label, or both?", "¿Qué cambió: la flor, la palabra o las dos cosas?"], act: "choice", best: "b",
+            options: [["a", "The flower", "La flor"], ["b", "The label", "La palabra"], ["c", "Both", "Las dos cosas"]],
+            feedback: ["Only the label changed. The flower is the same; English and Spanish speakers learned different words for it.", "Solo cambió la palabra. La flor es la misma; quienes hablan inglés y quienes hablan español aprendieron palabras distintas para nombrarla."], fold: "more" },
+          c02: { img: { key: "symbols-c02", w: 1200, h: 520, alt: ["Three panels show a written label, a flower imagined in a thought bubble, and a flower someone could hold.", "Tres paneles muestran una palabra escrita, una flor imaginada y una flor que se puede tocar."] },
+            question: ["Which panel shows something you can hold?", "¿Qué panel muestra algo que puedes sostener?"], act: "choice", best: "c",
+            options: [["a", "The written word", "La palabra escrita"], ["b", "The imagined flower", "La flor imaginada"], ["c", "The real flower", "La flor real"]],
+            feedback: ["The real flower is the referent: the thing itself. The written word is the symbol, and the imagined flower is the thought or reference.", "La flor real es el referente: la cosa misma. La palabra escrita es el símbolo, y la flor imaginada es el pensamiento o la referencia."], fold: "why" },
+          c11: { flip: true },
+          c03: { img: "card", setup: ["Maya and Jordan both hear the word “home.” Maya pictures an apartment; Jordan pictures his grandmother's house.", "Maya y Jordan oyen la palabra «hogar». Maya se imagina un apartamento; Jordan, la casa de su abuela."],
+            question: ["Which part of the triangle is different for them?", "¿Qué parte del triángulo es diferente para cada uno?"], act: "choice", best: "b",
+            options: [["a", "The word", "La palabra"], ["b", "The idea and the real place", "La idea y el lugar real"], ["c", "Nothing is different", "Nada es diferente"]],
+            feedback: ["The word is the same. The idea each person forms, and the real place each one thinks of, are different. That is why the base of the triangle is dashed.", "La palabra es la misma. La idea que se forma cada uno y el lugar real en el que piensa son distintos. Por eso la base del triángulo es punteada."], fold: "why" },
+          c04: { img: { key: "symbols-c04", w: 1200, h: 520, alt: ["Both people see the same house icon. One associates home with feeling welcome; the other associates it with responsibilities.", "Dos personas ven el mismo icono de una casa. Una asocia el hogar con recibir un abrazo; la otra, con responsabilidades."] },
+            setup: ["Two people hear the word “home.” One thinks of feeling welcome; the other thinks of chores.", "Dos personas oyen la palabra «hogar». Una piensa en sentirse bienvenida; la otra, en las tareas de la casa."],
+            question: ["Do they mean different buildings, or have different associations with the same word?", "¿Se refieren a distintos edificios o asocian la misma palabra con ideas diferentes?"], act: "choice", best: "b",
+            options: [["a", "Different buildings", "Distintos edificios"], ["b", "Different associations with the same word", "Ideas diferentes asociadas a la misma palabra"]],
+            feedback: ["Same word and the same dictionary meaning (denotation), but different associations (connotation).", "Es la misma palabra con el mismo significado de diccionario (denotación), pero con asociaciones diferentes (connotación)."], fold: "why" },
+          c12: { flip: true },
+          c10: { img: "card", setup: ["Imani loves dogs. A fictional classmate was bitten by a dog as a child. Both hear the word “dog.”", "A Imani le encantan los perros. A un compañero ficticio lo mordió un perro cuando era niño. Los dos oyen la palabra «perro»."],
+            question: ["Does the word's dictionary meaning change for either of them?", "¿Cambia para alguno de ellos el significado de diccionario de la palabra?"], act: "choice", best: "b",
+            options: [["a", "Yes, it changes", "Sí, cambia"], ["b", "No, only their associations differ", "No, solo cambian sus asociaciones"]],
+            feedback: ["No. The definition stays the same; their associations differ because of their experiences.", "No. La definición sigue siendo la misma; sus asociaciones cambian por sus experiencias."], fold: "why" },
+          c16: { question: ["Without sharing anything personal, name one place associations can come from.", "Sin compartir nada personal, menciona un lugar de donde pueden venir las asociaciones."], act: "respond", fold: "why" },
+          c05: { img: { key: "symbols-c05", w: 1200, h: 520, alt: ["One student says to meet after lunch. Another asks which lunch period they mean.", "Un estudiante dice que se vean después del almuerzo. Otra persona pregunta a qué turno se refiere."] },
+            setup: ["Jordan says, “Meet me after lunch.” Imani asks, “Which lunch period do you mean?”", "Jordan dice: «Nos vemos después del almuerzo». Imani pregunta: «¿A qué turno te refieres?»."],
+            question: ["What does the follow-up question clear up?", "¿Qué aclara la segunda pregunta?"], act: "choice", best: "a",
+            options: [["a", "Which lunch period Jordan means", "A qué turno de almuerzo se refiere Jordan"], ["b", "Whether Jordan is hungry", "Si Jordan tiene hambre"], ["c", "Nothing; asking was rude", "Nada; fue de mala educación preguntar"]],
+            feedback: ["It clears up which lunch period. A specific question works better than guessing.", "Aclara el turno de almuerzo. Una pregunta concreta funciona mejor que adivinar."], fold: "why" },
+          c06: { img: { key: "symbols-c06", w: 1200, h: 520, alt: ["One student asks how to pronounce a classmate’s name. The classmate thanks them for asking.", "Una persona pregunta cómo se pronuncia el nombre de su compañero de clase. Él le da las gracias por preguntar."] },
+            setup: ["A student isn't sure how to say a classmate's name, so she asks.", "Una estudiante no está segura de cómo se dice el nombre de un compañero, así que le pregunta."],
+            question: ["After hearing how to say the name, what could you do next?", "Después de oír cómo se pronuncia el nombre, ¿qué puedes hacer?"], act: "choice", best: "a",
+            options: [["a", "Say it back to check, then use it", "Repetirlo para comprobar y luego usarlo"], ["b", "Use a nickname so it's easier", "Usar un apodo para que sea más fácil"], ["c", "Avoid saying the name", "Evitar decir el nombre"]],
+            feedback: ["Say it back to check, then use it. If you forget later, a quick “Sorry, how do you say it?” is fine.", "Repítelo para comprobar y luego úsalo. Si después lo olvidas, basta con un rápido «Perdón, ¿cómo se dice?»."], fold: "why" },
+          c07: { practice: true }
+        } },
+      "u1-communication-barriers": { batch: 2, exit: ["Which word or question fixed the misunderstanding?", "¿Qué palabra o pregunta resolvió el malentendido?"], exitOn: "c08",
+        cards: {
+          c01: { question: ["Your partner says, “Put it over there,” but you each picture a different corner. What clarifying question would help?", "Tu pareja dice: «Ponlo por allá», pero cada uno piensa en una esquina distinta. ¿Qué pregunta aclararía el mensaje?"], act: "respond", fold: "more" },
+          c02: { flip: true }, c11: { flip: true },
+          c03: { img: "card", setup: ["During your speech, a lawnmower starts outside, and one listener is worried about a test next period.", "Durante tu discurso, empieza a sonar una podadora afuera, y alguien del público está preocupado por un examen en la siguiente clase."],
+            question: ["Which two kinds of noise are these?", "¿Qué dos tipos de ruido son estos?"], act: "choice", best: "a",
+            options: [["a", "Physical and psychological", "Físico y psicológico"], ["b", "Semantic and physiological", "Semántico y fisiológico"], ["c", "Only physical", "Solo físico"]],
+            feedback: ["The lawnmower is physical noise (the environment). Worry about a test is psychological noise (thoughts and feelings).", "La podadora es ruido físico (el entorno). La preocupación por un examen es ruido psicológico (pensamientos y sentimientos)."], fold: "why" },
+          c04: { img: "card", setup: ["Your partner says, “Put it over there,” but you both mean a different corner.", "Tu pareja dice: «Ponlo por allá», pero cada uno se refiere a una esquina distinta."] },
+          c06: { practice: true, solo: ["Solo option: look back at the two directions on “Make directions precise” and write which one is more precise and why. No recording, nothing saved.", "Opción individual: vuelve a las dos instrucciones de «Instrucciones precisas» y escribe cuál es más precisa y por qué. Sin grabación; no se guarda nada."] }
+        } },
+      "u1-speech-anxiety": { batch: 2, exit: ["Choose one step you'll try before your next rehearsal.", "Elige un paso que vas a probar antes de tu próximo ensayo."], exitOn: "c09",
+        cards: {
+          c01: { question: ["Look at the picture. What is one thing that could help this student feel ready?", "Mira la imagen. ¿Qué podría ayudar a este estudiante a sentirse listo?"], act: "respond", fold: "more" },
+          c02: { flip: true },
+          c03: { img: { key: "speech-anxiety-c03", w: 1200, h: 520, alt: ["A student holding a note card worries about forgetting their first sentence.", "Un estudiante con una tarjeta teme olvidar su primera frase."] },
+            setup: ["A student has one minute before speaking and worries about forgetting the first sentence.", "A un estudiante le falta un minuto para hablar y le preocupa olvidar la primera oración."],
+            question: ["What is one small thing this speaker could try before starting?", "¿Qué puede intentar hacer esta persona antes de empezar a hablar?"], act: "choice", own: true,
+            options: [["a", "Rehearse just the first sentence quietly", "Repasar en voz baja solo la primera oración"], ["b", "Pause and take a comfortable breath", "Hacer una pausa y respirar con calma"], ["c", "Focus on one idea for listeners to remember", "Pensar en una idea que el público deba recordar"]],
+            feedback: ["Any of these can help this student right now. Different steps work for different people, and nerves often ease once you begin.", "Cualquiera de estas puede ayudar a este estudiante ahora. A cada persona le sirven pasos distintos, y los nervios suelen bajar al empezar."],
+            after: [["You never have to share your own feelings in class. If nerves make speaking hard, talk privately with your teacher.", "Nunca tienes que compartir tus sentimientos en clase. Si los nervios te dificultan hablar, habla en privado con tu profesor."]], fold: "why" },
+          c04: { question: ["Maya's plan: practice her opening twice and pause before she starts. Which two steps would you pick for your next speech?", "El plan de Maya: practicar su introducción dos veces y hacer una pausa antes de empezar. ¿Qué dos pasos elegirías tú para tu próximo discurso?"], act: "respond", fold: "why" },
+          c05: { question: ["Which plan is more realistic?", "¿Qué plan es más realista?"], act: "choice", best: "a", hideRest: true,
+            options: [["a", "Practice the opening twice and pause before beginning.", "Practicar la introducción dos veces y hacer una pausa antes de empezar."], ["b", "Wait until you feel no nerves at all.", "Esperar hasta no sentir nada de nervios."]],
+            feedback: ["Practice and a pause are things you can do. Waiting for zero nerves could mean waiting forever.", "Practicar y hacer una pausa son cosas que puedes hacer. Esperar a no tener nada de nervios podría significar esperar para siempre."] },
+          c07: { practice: true }
+        } },
+      "u1-delivery-fundamentals": { batch: 2, exit: ["Point to one word you'll emphasize next time, and say why.", "Señala una palabra que vas a enfatizar la próxima vez y di por qué."], exitOn: "c09",
+        cards: {
+          c01: { setup: ["Say this line twice: “Our final speech is Friday.” Stress “Friday” the first time and “final” the second time.", "Di esta oración dos veces: «Nuestro discurso final es el viernes». La primera vez, enfatiza «viernes»; la segunda, «final»."],
+            question: ["Which version makes the date clearer?", "¿Qué versión hace más clara la fecha?"], act: "choice", best: "a",
+            options: [["a", "Stressing “Friday”", "Enfatizar «viernes»"], ["b", "Stressing “final”", "Enfatizar «final»"]],
+            feedback: ["Stressing “Friday” makes the date stand out. Stress the word you most want listeners to catch.", "Enfatizar «viernes» hace que la fecha se destaque. Enfatiza la palabra que más quieres que el público capte."], fold: "more" },
+          c02: { flip: true },
+          c03: { img: "card", setup: ["A speaker rushes through the key idea at the same volume as everything else.", "Una persona dice la idea clave muy rápido y con el mismo volumen que todo lo demás."],
+            question: ["What one change would help listeners catch it?", "¿Qué cambio ayudaría al público a captarla?"], act: "choice", best: "a",
+            options: [["a", "Slow down and pause before the key idea", "Hablar más despacio y hacer una pausa antes de la idea clave"], ["b", "Speak faster to finish sooner", "Hablar más rápido para terminar antes"], ["c", "Lower the volume", "Bajar el volumen"]],
+            feedback: ["Slowing down and pausing gives listeners time to catch the idea. Don't strain your voice; use supports when you need them.", "Hablar más despacio y hacer una pausa le da tiempo al público para captar la idea. No fuerces la voz; usa apoyos cuando los necesites."], fold: "why" },
+          c04: { img: { key: "delivery-c04", w: 1200, h: 520, alt: ["Version A has no marked pause. Version B has a pause just before Friday.", "La versión A no marca una pausa. La versión B marca una pausa justo antes de viernes."] },
+            question: ["Say each version. In which one is the date easier to catch? Why?", "Di las dos versiones. ¿En cuál se entiende mejor la fecha? ¿Por qué?"], act: "choice", best: "b",
+            options: [["a", "Version A", "Versión A"], ["b", "Version B", "Versión B"]],
+            feedback: ["Version B: the pause just before “Friday” makes the date stand out. Listeners show they caught it by naming the key point, not by how you stand or where you look.", "La versión B: la pausa justo antes de «viernes» hace que la fecha se destaque. El público demuestra que la captó cuando puede decir la idea clave, no por cómo te paras ni adónde miras."], fold: "why" },
+          c05: { question: ["Which delivery makes the key idea audible?", "¿Qué forma de hablar hace que se oiga la idea clave?"], act: "choice", best: "a", hideRest: true,
+            options: [["a", "Pause, then emphasize the word “practice.”", "Hacer una pausa y luego enfatizar la palabra «práctica»."], ["b", "Rush through every sentence at the same pace.", "Decir todas las oraciones rápido y al mismo ritmo."]],
+            feedback: ["A pause and a little emphasis make the key word easy to catch.", "Una pausa y un poco de énfasis hacen que la palabra clave sea fácil de captar."] },
+          c07: { practice: true }
+        } },
+      "u1-speaking-way": { batch: 2, exit: ["Pick one letter to practice and name one specific change.", "Elige una letra para practicar y di un cambio concreto."], exitOn: "c06",
+        cards: {
+          c01: { setup: ["A student begins: “Hi… I'm… um… going to talk about… my dog.” The words are hard to hear from the back row.", "Un estudiante empieza: «Hola… soy… eh… voy a hablar de… mi perro». Desde la última fila cuesta oír las palabras."],
+            question: ["Which one change would help the listeners most?", "¿Qué cambio ayudaría más al público?"], act: "choice", best: "a",
+            options: [["a", "Speak up so the back row can hear", "Hablar más fuerte para que se oiga en la última fila"], ["b", "Add more facts about the dog", "Agregar más datos sobre el perro"], ["c", "Look down at the notes", "Mirar las notas"]],
+            feedback: ["Voice (V): speaking so everyone can hear. It is one of the six letters you'll learn today.", "Voice (V, voz): hablar de modo que todos oigan. Es una de las seis letras que vas a aprender hoy."], fold: "more" },
+          c02: { graphicFirst: true, question: ["Find the letter about how fast you speak.", "Busca la letra que trata del ritmo con el que hablas."], act: "choice", best: "b",
+            options: [["a", "P · Poise", "P · Poise (serenidad y presencia)"], ["b", "S · Speed", "S · Speed (ritmo)"], ["c", "L · Life", "L · Life (expresividad)"]],
+            feedback: ["S is Speed. Every letter helps the listener follow you, and every letter has more than one right way.", "La S es Speed (ritmo). Cada letra ayuda al público a seguirte, y cada una tiene más de una forma correcta."], fold: "why" },
+          c04: { practice: true }
+        } },
+      "u1-ethical-communication": { batch: 3, exit: ["Say the credit line a listener would hear, not only what goes on a references slide.", "Di la atribución que oiría el público, no solo lo que va en una diapositiva de referencias."], exitOn: "c10",
+        cards: {
+          c01: { setup: ["A fictional source card says: “Students who rehearse aloud remember more of their speech.” — Ms. Lee, speech teacher.", "Una tarjeta de fuente ficticia dice: «Los estudiantes que ensayan en voz alta recuerdan más de su discurso». — Sra. Lee, profesora de oratoria."],
+            question: ["Which way of using it is honest?", "¿Qué forma de usarla es honesta?"], act: "choice", best: "a",
+            options: [["a", "Say, “According to Ms. Lee, a speech teacher, rehearsing aloud helps you remember your speech.”", "Decir: «Según la Sra. Lee, profesora de oratoria, ensayar en voz alta ayuda a recordar el discurso»."], ["b", "Say the idea in different words as if it were your own.", "Decir la idea con otras palabras como si fuera tuya."]],
+            feedback: ["The first one credits the source aloud. Changing the words does not make the idea yours.", "La primera reconoce la fuente en voz alta. Cambiar las palabras no hace tuya la idea."], fold: "more" },
+          c02: { flip: true },
+          c03: { question: ["Using the same fictional source card, which is a paraphrase with credit?", "Con la misma tarjeta de fuente ficticia, ¿cuál es una paráfrasis con atribución?"], act: "choice", best: "a",
+            options: [["a", "Ms. Lee found that practicing out loud helps students remember.", "La Sra. Lee observó que practicar en voz alta ayuda a recordar."], ["b", "Students who rehearse aloud remember more of their speech.", "Los estudiantes que ensayan en voz alta recuerdan más de su discurso."], ["c", "I think rehearsing aloud helps you remember.", "Creo que ensayar en voz alta ayuda a recordar."]],
+            feedback: ["The first uses new words and still names Ms. Lee. The second copies her exact words with no credit; the third presents her idea as yours.", "La primera usa palabras nuevas y aun así nombra a la Sra. Lee. La segunda copia sus palabras exactas sin atribución; la tercera presenta su idea como si fuera tuya."], fold: "why" },
+          c04: { question: ["Using only the details on the fictional source card, say one oral citation line out loud. Never invent a credential.", "Usando solo los datos de la tarjeta de fuente ficticia, di en voz alta una cita oral. Nunca inventes un título o credencial."], act: "respond", fold: "why" },
+          c05: { setup: ["The class default: AI may give feedback on grammar and spelling in your own writing, unless your teacher sets a different permission.", "La regla general de la clase: la IA puede dar retroalimentación sobre gramática y ortografía en lo que tú escribes, salvo que tu profesor fije otro permiso."],
+            question: ["Which request fits?", "¿Qué petición corresponde?"], act: "choice", best: "a",
+            options: [["a", "“Check my paragraph for spelling and grammar.”", "«Revisa la ortografía y la gramática de mi párrafo»."], ["b", "“Write my opening for me.”", "«Escribe mi introducción»."], ["c", "“Add statistics that sound convincing.”", "«Agrega datos que suenen convincentes»."]],
+            feedback: ["Only the first. Your ideas and words stay yours; AI must not invent facts or sources. Always check the assignment's actual permission.", "Solo la primera. Tus ideas y tus palabras siguen siendo tuyas; la IA no debe inventar datos ni fuentes. Revisa siempre el permiso real de la tarea."], fold: "why" },
+          c06: { question: ["Which keeps your own thinking?", "¿Cuál mantiene tu propio pensamiento?"], act: "choice", best: "a", hideRest: true,
+            options: [["a", "You write your own paragraph, ask for grammar feedback, then decide how to revise it.", "Escribes tu propio párrafo, pides retroalimentación de gramática y luego decides cómo revisarlo."], ["b", "You ask AI to write a speech and present it as your own.", "Le pides a la IA que escriba un discurso y lo presentas como tuyo."]],
+            feedback: ["The first: you did the thinking and made the decisions. The second is not your work.", "La primera: tú pensaste y tomaste las decisiones. La segunda no es tu trabajo."] },
+          c08: { practice: true }
+        } },
+      "u1-keyword-rehearsal": { batch: 3, exit: ["Say your opening, then point to one cue you can shorten or clarify.", "Di tu introducción y luego señala una pista que puedas acortar o aclarar."], exitOn: "c08",
+        cards: {
+          c01: { question: ["Listeners can't reread a speech. What helps them follow you the first time?", "El público no puede volver a leer un discurso. ¿Qué le ayuda a seguirte la primera vez?"], act: "choice", best: "a",
+            options: [["a", "A clear plan: a start, a few points and a finish", "Un plan claro: un inicio, unas pocas ideas y un cierre"], ["b", "Reading every word from a script", "Leer cada palabra de un guion"], ["c", "Speaking faster", "Hablar más rápido"]],
+            feedback: ["A clear plan lets listeners follow you the first time. Today you'll build one.", "Un plan claro permite que el público te siga a la primera. Hoy vas a crear uno."], fold: "more" },
+          c02: { flip: true },
+          c09: { img: "card", setup: ["Topic: “my guitar.”", "Tema: «mi guitarra»."], question: ["Which sentence is a central idea?", "¿Qué oración es una idea central?"], act: "choice", best: "b",
+            options: [["a", "My guitar.", "Mi guitarra."], ["b", "Learning guitar taught me patience.", "Aprender a tocar la guitarra me enseñó a tener paciencia."], ["c", "Guitars have six strings.", "Las guitarras tienen seis cuerdas."]],
+            feedback: ["The second says something about the topic in one sentence. Every main point should support it.", "La segunda dice algo sobre el tema en una sola oración. Cada idea principal debe apoyarla."], fold: "why" },
+          c10: { img: "card", question: ["Where does “Thank you for listening, and keep practicing!” belong?", "¿Dónde va «¡Gracias por escuchar y sigan practicando!»?"], act: "choice", best: "c",
+            options: [["a", "Introduction", "Introducción"], ["b", "Body", "Desarrollo"], ["c", "Conclusion", "Conclusión"]],
+            feedback: ["Conclusion: it signals the end and finishes with a line people remember.", "Conclusión: anuncia el final y cierra con una frase que se recuerda."], fold: "why" },
+          c11: { img: { key: "keyword-c11", w: 1200, h: 520, alt: ["Chronological is a timeline, topical branches into groups, spatial follows positions, and problem–solution connects a problem to a response.", "El orden cronológico sigue una línea de tiempo; el temático agrupa ideas; el espacial sigue posiciones; y problema–solución conecta un problema con una respuesta."] },
+            question: ["You want to tell what happened first, next and last. Which shape fits?", "Quieres contar lo que pasó primero, después y al final. ¿Qué forma encaja?"], act: "choice", best: "a",
+            options: [["a", "Chronological", "Cronológico"], ["b", "Topical", "Temático"], ["c", "Spatial", "Espacial"], ["d", "Problem–solution", "Problema–solución"]],
+            feedback: ["Chronological: time order, like a timeline.", "Cronológico: en orden de tiempo, como una línea de tiempo."], fold: "why" },
+          c12: { question: ["Which is a signpost?", "¿Cuál es una señal?"], act: "choice", best: "a",
+            options: [["a", "“First,”", "«Primero,»"], ["b", "“Now that you know how I started, let's look at how I practiced.”", "«Ahora que saben cómo empecé, veamos cómo practiqué»."], ["c", "“Guitar”", "«Guitarra»"]],
+            feedback: ["“First” marks where you are: a signpost. The longer sentence is a transition: it bridges two points.", "«Primero» marca dónde estás: es una señal. La oración más larga es una transición: une dos ideas."], fold: "why" },
+          c03: { img: { key: "keyword-c03", w: 1200, h: 520, alt: ["A full sentence about learning guitar and patience becomes a cue with two keywords.", "Una frase completa sobre aprender guitarra y tener paciencia se convierte en dos palabras clave."] },
+            question: ["Say the same idea using only the keyword cue. Which word helps you remember what you learned?", "Di la misma idea usando solo las palabras clave. ¿Qué palabra te recuerda lo que aprendiste?"], act: "respond", fold: "why" },
+          c04: { question: ["Which note helps you look up and keep talking?", "¿Qué nota te ayuda a levantar la vista y seguir hablando?"], act: "choice", best: "a", hideRest: true,
+            options: [["a", "Opening: guitar • first lesson • patience • keep practicing.", "Introducción: guitarra • primera clase • paciencia • seguir practicando."], ["b", "A full sentence written out word for word.", "Una oración completa escrita palabra por palabra."]],
+            feedback: ["Brief cues help you look up and speak in your own words. If you need a more detailed cue as an accommodation, that's fine.", "Las pistas breves te ayudan a levantar la vista y hablar con tus palabras. Si necesitas una pista más detallada como adaptación, está bien."] },
+          c06: { practice: true },
+          c08: { img: "card" }
+        } },
+      "u1-transactional-communication": { batch: 1, exit: ["Which feedback in today's lesson changed a message? Say how.", "¿Qué retroalimentación de la lección de hoy cambió un mensaje? Di cómo."], exitOn: "c10",
+        cards: {
+          c01: { setup: ["Jordan explains a direction. Maya asks, “Do you mean the top left?” Jordan restates it.", "Jordan da una indicación. Maya pregunta: «¿Te refieres a la parte de arriba a la izquierda?». Jordan la vuelve a explicar."],
+            question: ["Which action is feedback, and how does it change Jordan's next message?", "¿Qué acción es retroalimentación y cómo cambia el siguiente mensaje de Jordan?"], act: "respond", fold: "more" },
+          c11: { img: "card", setup: ["A prerecorded announcement plays over the school speakers.", "Por los altavoces de la escuela se oye un anuncio grabado."],
+            question: ["Can anyone in the classroom change what the announcer says next?", "¿Puede alguien en el salón cambiar lo que dirá a continuación quien hace el anuncio?"], act: "choice", best: "b",
+            options: [["a", "Yes, by asking a question", "Sí, si hace una pregunta"], ["b", "No, the message only travels one way", "No, el mensaje solo va en una dirección"]],
+            feedback: ["No. Nothing travels back to the announcer while it plays. That is the linear model.", "No. Nada le llega de vuelta a quien hace el anuncio mientras se reproduce. Ese es el modelo lineal."], fold: "why" },
+          c02: { flip: true },
+          c12: { question: ["What can't the recorded announcer do?", "¿Qué no puede hacer quien grabó el anuncio?"], act: "choice", best: "a",
+            options: [["a", "See a confused face or hear a question", "Ver una cara de confusión u oír una pregunta"], ["b", "Use words", "Usar palabras"], ["c", "Reach every classroom", "Llegar a todos los salones"]],
+            feedback: ["Right: no feedback reaches the announcer, so nobody can ask “Which lunch?” in the moment.", "Así es: ninguna retroalimentación le llega a quien hizo el anuncio, así que nadie puede preguntar «¿Qué almuerzo?» en ese momento."], fold: "why" },
+          c04: { img: "card", setup: ["Now picture a live conversation. While you explain, your partner frowns and asks a question.", "Ahora imagina una conversación en vivo. Mientras explicas, tu compañero frunce el ceño y hace una pregunta."],
+            question: ["Which model fits a conversation where both people send and receive at the same time?", "¿Qué modelo corresponde a una conversación en la que las dos personas envían y reciben al mismo tiempo?"], act: "choice", best: "b",
+            options: [["a", "The linear model", "El modelo lineal"], ["b", "The transactional model", "El modelo transaccional"]],
+            feedback: ["The transactional model: both people send and receive at once. A frown or a question is a clue, not proof of understanding.", "El modelo transaccional: las dos personas envían y reciben a la vez. Un ceño fruncido o una pregunta es una pista, no una prueba de comprensión."], fold: "why" },
+          c03: { flip: true },
+          c16: { flip: true },
+          c13: { question: ["For a fictional student, name one experience that could shape how they hear the word “speech.”", "Para un estudiante ficticio, menciona una experiencia que podría influir en cómo entiende la palabra «discurso»."], act: "respond", fold: "why" },
+          c05: { img: { key: "transactional-c05", w: 1200, h: 520, alt: ["One student says to open the outline. The listener asks whether they mean the speaking outline.", "Un estudiante dice que abra el esquema. Quien escucha pregunta si se refiere al esquema de exposición."] },
+            question: ["What could the first speaker say next so both students know which outline to open?", "¿Qué podría decir ahora la primera persona para que ambos sepan cuál esquema abrir?"], act: "respond" },
+          c14: { img: "card", setup: ["Compare the drawings of the models.", "Compara los dibujos de los modelos."],
+            question: ["Which one fits a live speech where the speaker reads the audience?", "¿Cuál corresponde a un discurso en vivo en el que quien habla observa al público?"], act: "choice", best: "c",
+            options: [["a", "Linear", "Lineal"], ["b", "Interactional (college extension)", "Interaccional (ampliación universitaria)"], ["c", "Transactional", "Transaccional"]],
+            feedback: ["Transactional: the speaker and the audience send and receive at the same time. The interactional model, which takes turns, is the college extension.", "Transaccional: quien habla y el público envían y reciben al mismo tiempo. El modelo interaccional, por turnos, es la ampliación universitaria."], fold: "why" },
+          c07: { practice: true }
+        } }
+    }
+  };
+  Object.keys(LW.lessons).forEach(function (k) { var C = LW.lessons[k].cards; Object.keys(C).forEach(function (id) { C[id].lw = true; }); });
+  function lwOn(L) { return !!(L && LW.lessons[L.id]); }
+  function lwOf(L, c) { return lwOn(L) && c ? LW.lessons[L.id].cards[c.id] || null : null; }
+  function lws(k, o) { return LW.s[k][o.lang === "es" ? 1 : 0]; }
+  /** The cards a new completion must try once (Lessons 2–10 overlay): cards with a quick activity, checks, scenario
+      questions and practice. Pure; tested. */
+  function lwGated(L, cards, scen) {
+    if (!lwOn(L)) return [];
+    return cards.filter(function (c) { var w = lwOf(L, c), s = scen && scen[L.id + ":" + c.id];
+      return (w && w.act) || c.type === "check" || c.type === "practice" || (s && (s.hook || c.type === "example")); }).map(function (c) { return c.id; });
   }
 
   /* ---------- validation ---------- */
@@ -1038,10 +1370,10 @@
     pilotPracH: ["While you talk, practice:", "Mientras conversan, practiquen:"], pilotListen: ["Listen to your partner.", "Escucha a tu compañero."],
     pilotWait: ["Let your partner finish before you answer.", "Deja que tu compañero termine antes de responder."], pilotDisagree: ["If you disagree, say so respectfully.", "Si no estás de acuerdo, dilo con respeto."],
     pilotMore: ["We talked. Show the explanation", "Ya conversamos. Mostrar la explicación"],
-    guideLink: ["Classroom Guide: materials, passes, devices, deadlines and emailing your teacher", "Guía de la clase: materiales, permisos para salir, dispositivos, fechas de entrega y correo a tu profesor"],
+    guideLink: ["Classroom Guide: routines, rules and norms, safety, AI expectations and more", "Guía de la clase: rutinas, reglas y normas, seguridad, expectativas sobre la IA y más"],   // Dec 13 draft
     guideH: ["Classroom Guide", "Guía de la clase"], guideEyebrow: ["Module 1 · How our classroom runs", "Módulo 1 · Cómo funciona nuestra clase"],
-    guideLead: ["Routines and procedures from Day 1, in the same words, so you can look them up any time. Open a topic to read it.", "Rutinas y procedimientos del primer día, con las mismas palabras, para que los consultes cuando quieras. Abre un tema para leerlo."],
-    guideSafety: ["Emergency procedures stay in the Day 1 lesson:", "Los procedimientos de emergencia siguen en la lección del primer día:"], guideSafetyLink: ["A Safe Classroom", "Un salón seguro"],
+    guideLead: ["Routines, procedures, rules and norms from Day 1, in the same words, so you can look them up any time. Open a topic to read it.", "Rutinas, procedimientos, reglas y normas del primer día, con las mismas palabras, para que los consultes cuando quieras. Abre un tema para leerlo."],   // Dec 13 draft
+    guideSafety: ["Your teacher reviews the posted emergency procedures with you in person. Day 1 reminder:", "Tu profesor repasa contigo en persona los procedimientos de emergencia publicados. Recordatorio del primer día:"], guideSafetyLink: ["Safety First", "La seguridad primero"],   // Dec 13 draft
     guideBack: ["Back to where you were", "Volver adonde estabas"], guideBackLesson: ["Back to the lesson", "Volver a la lección"],sceneDesc: ["Picture description", "Descripción de la imagen"], sceneDlg: ["Short scene (optional)", "Escena breve (opcional)"], afterHead: ["What happened next", "Lo que pasó después"], scenCompare: ["Compare two examples from the lesson", "Compara dos ejemplos de la lección"], chooseFirst: ["Choose an answer first, then check it.", "Primero elige una respuesta y luego revísala."],
     // Finding 011: Check the Goal must be answered correctly before the lesson; feedback guides without giving the answer away.
     tryAgainGate: ["Look back at the learning objective, then choose again. Try as many times as you need; it's never graded.", "Vuelve a leer el objetivo de aprendizaje y elige otra vez. Inténtalo las veces que necesites; nunca se califica."],
@@ -1124,7 +1456,7 @@
     // C9.1: the full text of an infographic, one click away (screen readers get a short alt, then this). Not in print: the
     // printed picture carries the same words. Never narrated (narration reads the card text only; tested).
     var txt = im.text && !forPrint ? '<details class="lr-figtext"><summary>' + ui("textVersion", o) + "</summary>" + T("p", im.text, o) + "</details>" : "";
-    var fig = '<figure class="' + fc + '"' + (im.size === "small" && im.width ? ' style="--lr-imgw:' + im.width + 'px"' : "") + ">" + pics + '<figcaption>' + zoom + cap + (im.credit ? ' <span class="lr-credit"' + (!o.teacher && o.lang === "es" ? ' lang="es"' : "") + ">" + esc(o.teacher ? im.credit : creditFor(studentCredit(im.credit), o)) + "</span>" : "") + "</figcaption>" + txt + "</figure>";
+    var fig = '<figure class="' + fc + '"' + (im.size === "small" && im.width ? ' style="--lr-imgw:' + im.width + 'px"' : "") + ">" + pics + '<figcaption>' + zoom + cap + (im.aiCredit && !forPrint ? d1Credit(im, o) : (im.credit ? ' <span class="lr-credit"' + (!o.teacher && o.lang === "es" ? ' lang="es"' : "") + ">" + esc(o.teacher ? im.credit : creditFor(studentCredit(im.credit), o)) + "</span>" : "")) + "</figcaption>" + txt + "</figure>";
     // TA1 follow-up: a discovery image stays folded until the student has tried the task; print moves it to the answer notes.
     if (im.reveal && !o.revealNow) return '<div class="lr-tryfirst"><p><b>' + ui("tryFirst", o) + "</b> " + esc(plain(im.reveal.prompt, o)) + "</p>" +
       (forPrint ? '<p class="lr-small">' + ui("revealPrint", o) + "</p>" : '<details class="lr-reveal"><summary>' + ui("revealBtn", o) + "</summary>" + fig + "</details>") + "</div>";
@@ -1139,7 +1471,7 @@
     if (!a || !a.src) return "";
     var es = o.lang === "es", l2 = es ? "es" : "en", hid = "lr-sc-" + String(slot || "").replace(/[^a-z0-9]/gi, "-");
     var pick = function (v) { return isObj(v) ? (v[l2] || v.en || "") : (v || ""); };
-    var fig = figure({ src: a.src, present: true, kind: "illustration", layout: "inline", width: a.width, height: a.height, alt: a.alt, credit: pick(a.credit), license: a.license }, o, forPrint);
+    var fig = figure({ src: a.src, present: true, kind: "illustration", layout: "inline", width: a.width, height: a.height, alt: a.alt, credit: pick(a.credit), license: a.license, aiCredit: a.ai === true ? { tool: a.tool || null } : null }, o, forPrint);
     var prompt = a.prompt ? '<p class="lr-scene-prompt"><b>' + ui("sceneThink", o) + "</b> " + esc(pick(a.prompt)) + "</p>" : "";
     // Dec 11 pilot (picture-led Day 1, Mr. Bennett): on the pilot card the question and a partner-or-note invitation come
     // right after the picture, before the card's own takeaway text.
@@ -1147,6 +1479,8 @@
     // while partners talk (the explanation itself follows the talk: cardBody).
     if (o.pilotScene && !forPrint) prompt = '<div class="lr-scene-prompt lr-pilot-q"><p><b>' + ui("pilotQ", o) + '</b></p><p>' + ui("pilotTry", o) + "</p>" +
       '<p class="lr-pilot-prh">' + ui("pilotPracH", o) + '</p><ul class="lr-pilot-practice"><li>' + ui("pilotListen", o) + "</li><li>" + ui("pilotWait", o) + "</li><li>" + ui("pilotDisagree", o) + "</li></ul></div>";
+    // Dec 13 (Day 1 walkthrough): picture → scenario → question, directly under the picture (DAY1W).
+    if (o.d1scene) prompt = '<p class="d1-setup">' + esc(o.d1scene.setup[l2 === "es" ? 1 : 0]) + '</p><p class="d1-q"><b>' + esc(o.d1scene.question[l2 === "es" ? 1 : 0]) + "</b></p>";
     if (forPrint) return '<section class="lr-scene" data-lr-scene="' + esc(slot || "") + '"><h3 class="lr-h4">' + esc(pick(a.title)) + "</h3>" + fig + prompt + "</section>";
     var desc = '<details class="lr-scene-desc"' + (o.pilotScene ? " open" : "") + '><summary>' + ui("sceneDesc", o) + '</summary><p lang="' + l2 + '">' + esc(pick(a.alt)) + "</p></details>";
     var dlg = a.dialogue && Array.isArray(a.dialogue[l2]) ? '<details class="lr-scene-dlg"><summary>' + ui("sceneDlg", o) + '</summary><ol class="lr-scene-lines" lang="' + l2 + '">' +
@@ -1409,22 +1743,186 @@
   function pilotArtOf(L, c, o, forPrint) { return PILOT[(L && L.id) + "/" + c.id] && !forPrint && L && o.art && o.art[L.id] && o.art[L.id].scenes ? o.art[L.id].scenes[c.id] : null; }
   /** Day 1's Classroom Guide: the procedural cards, word for word, each folded under its heading, with the same Listen
       control (the same recordings: the text is unchanged). Reference only: nothing is recorded, required or scored. */
-  function guideHtml(L, o, back) {
-    var cards = guideCards(L, o.path);
+  function guideHtml(L, o, back, openId) {
+    var go = Object.assign({}, o, { inGuide: true });
+    var item = function (c) {
+      return '<details class="lr-guide-item" data-lr-gcard="' + esc(c.id) + '"' + (openId === c.id ? " open" : "") + '><summary><h3 class="lr-h3">' + esc(plain(c.heading, o)) + "</h3></summary>" +
+        '<div class="lr-guide-body">' + narr(go, "concept:" + L.id + ":" + c.id, "card") + '<div class="lr-content">' + cardBody(L, c, go, false) + "</div></div></details>";
+    };
+    // Dec 13: the word "deadline" (from c19) with its own word and definition recordings; c19's other terms are mapped to the
+    // private Module 2 Research & Citation plan, which stays locked.
+    var dl = (L.vocabulary || []).filter(function (v) { return v.id === "deadline"; })[0], term = dl ? plain(dl.term, o) : "";
+    var words = dl ? '<details class="lr-guide-item" data-lr-gcard="deadline"' + (openId === "deadline" ? " open" : "") + '><summary><h3 class="lr-h3">' + esc(term) + '</h3></summary><div class="lr-guide-body"><dl class="lr-vocab"><div class="lr-term">' + T("dt", dl.term, o) +
+      '<dd class="lr-termmeta">' + narr(go, "pron:" + L.id + ":deadline", "mini", { verb: "say", subject: term, label: ui("nrSay", o) + " " + term }) + narr(go, "vocab:" + L.id + ":deadline", "mini", { subject: ui("nrDefOf", o) + " " + term, label: ui("nrDef", o) + " " + term }) +
+      "</dd><dd>" + T("p", dl.def, o, "lr-def") + "</dd></div></dl></div></details>" : "";
+    var rules = ruleCards(L, o.path);
     return '<div class="lr-lesson lr-guide" data-notr data-lr-guide="' + esc(L.id) + '">' +
       '<div class="lr-head"><p class="app-eyebrow">' + ui("guideEyebrow", o) + '</p><h1 class="sl2-h1 lr-title" id="lr-guide-h" tabindex="-1">' + ui("guideH", o) + "</h1>" +
       '<p class="lr-summary">' + ui("guideLead", o) + '</p><p class="lr-guide-back sl2-noprint"><a href="' + esc(back || "#/concept/" + L.id) + '" data-lr-guide-back>← ' + ui(back ? "guideBack" : "guideBackLesson", o) + "</a></p></div>" +
-      '<div class="lr-guide-list">' + cards.map(function (c) {
-        return '<details class="lr-guide-item" data-lr-gcard="' + esc(c.id) + '"><summary><h2 class="lr-h3">' + esc(plain(c.heading, o)) + "</h2></summary>" +
-          '<div class="lr-guide-body">' + narr(o, "concept:" + L.id + ":" + c.id, "card") + '<div class="lr-content">' + cardBody(L, c, o, false) + "</div></div></details>";
-      }).join("") + "</div>" +
-      '<p class="lr-guide-safe" role="note"><b>' + ui("guideSafety", o) + '</b> <a href="#/concept/' + esc(L.id) + '/card/c14">' + ui("guideSafetyLink", o) + "</a></p>" +
+      '<section class="lr-guide-sec" aria-labelledby="lr-gs-routines"><h2 class="lr-h2" id="lr-gs-routines">' + esc(d1s("routinesH", o)) + '</h2><div class="lr-guide-list">' + guideCards(L, o.path).map(item).join("") + words + "</div></section>" +
+      (rules.length ? '<section class="lr-guide-sec" aria-labelledby="lr-gs-rules"><h2 class="lr-h2" id="lr-gs-rules">' + esc(d1s("rulesH", o)) + '</h2><div class="lr-guide-list">' + rules.map(item).join("") + "</div></section>" : "") +
+      '<p class="lr-guide-safe" role="note"><b>' + ui("guideSafety", o) + '</b> <a href="#/concept/' + esc(L.id) + '/card/c23">' + ui("guideSafetyLink", o) + "</a></p>" +
       '<p class="sr" role="status" aria-live="polite" id="lr-live"></p></div>';
   }
   function guideLinkHtml(L, o) { return L && L.id === DAY1.lesson ? '<p class="lr-guidelink sl2-noprint"><a href="#/concept/' + esc(L.id) + '/guide" data-lr-guidelink>' + ui("guideLink", o) + " →</a></p>" : ""; }
+  /* ---------- Dec 13: Lessons 2–10 walkthrough renderer (LW; private batches) ---------- */
+  function lwBody(L, c, o, w, forPrint, vocab) {
+    var es = o.lang === "es", pre = [], pend = !forPrint && o.d1pend === c.id;
+    if (w.flip && !forPrint) {
+      var fl = d1Flip(L, c, o, vocab).replace(esc(d1s("flipH", o)), esc(lws("flipH", o)));
+      return fl + (root.SLTermHelp ? root.SLTermHelp.fold((c.terms || []).map(function (id) { return vocab[id] && vocab[id].term; }).filter(Boolean), es ? "es" : "en", o.support) : "") +
+        (cognateHtml(L, (c.terms || []).map(function (id) { return vocab[id]; }).filter(Boolean), o) || "");
+    }
+    if (w.img === "card" && c.image && c.image.layout !== "hero") pre.push(figure(c.image, o, forPrint));
+    else if (w.img && w.img.key) {
+      var src = { en: "media/learn/" + L.id + "/vr-" + w.img.key + ".en.svg", es: "media/learn/" + L.id + "/vr-" + w.img.key + ".es.svg" };
+      pre.push(figure({ src: src, present: true, kind: "diagram", width: w.img.w, height: w.img.h, alt: { en: w.img.alt[0], es: w.img.alt[1] }, credit: LWCRED, license: "original" }, o, forPrint));
+    }
+    // The PVLEGS poster (the card's own graphic component) leads when the question is about it.
+    if (w.graphicFirst && c.speakingWay && root.SLSpeakingWay) pre.push(root.SLSpeakingWay.graphic(es ? "es" : "en", { idx: c.id, links: !!c.speakingWayLinks && !forPrint }));
+    if (w.setup) pre.push('<p class="d1-setup">' + esc(w.setup[es ? 1 : 0]) + "</p>");
+    if (w.question) pre.push('<p class="d1-q"><b>' + esc(w.question[es ? 1 : 0]) + "</b></p>");
+    if (w.act === "respond") pre.push(forPrint ? "" : d1Taps(c.id, o, ["tapPartner", "tapNotebook", "tapSolo"], ui("pilotTry", o)));
+    if (w.act === "choice") pre.push(d1Choice(c.id, w, o, forPrint));
+    var after = [];
+    if (forPrint && w.feedback) after.push('<p class="lr-small"><b>' + esc(lws("why", o)) + ":</b> " + esc(w.feedback[es ? 1 : 0]) + "</p>");
+    if (w.fold && c.body) after.push('<div class="d1-explain"><h3 class="lr-h4">' + esc(lws(w.fold, o)) + "</h3>" + (forPrint ? "" : narr(o, "concept:" + L.id + ":" + c.id, "card")) + T("p", chunkBody(c.body), o) + "</div>");
+    (w.after || []).forEach(function (x) { after.push('<p class="d1-afternote">' + esc(x[es ? 1 : 0]) + "</p>"); });
+    if (w.link && !forPrint) after.push('<p class="d1-glink sl2-noprint"><a href="#/concept/' + DAY1.lesson + "/guide/" + w.link[2] + '" data-lr-guidelink>' + esc(w.link[es ? 1 : 0]) + " →</a></p>");
+    var c2 = Object.assign({}, c, { image: w.img && !(c.image && c.image.layout === "hero") ? null : c.image, body: w.fold ? null : c.body, speakingWay: w.graphicFirst ? false : c.speakingWay });
+    var rest = cardBody(L, c2, Object.assign({}, o, { lwInner: true }), forPrint);
+    if (w.hideRest && !forPrint) { after.push(rest); rest = ""; }   // the card's own examples would give the answer away: they follow the attempt
+    if (w.practice && !forPrint) rest = rest.replace(/<p class="lr-small">[^<]*<\/p><p><button type="button" class="btn lr-skip"[\s\S]*?<\/button><\/p>/, "") +
+      '<p class="lr-small lw-solo">' + esc(w.solo ? w.solo[es ? 1 : 0] : lws("pracSolo", o)) + "</p>" + d1Taps(c.id, o, ["tapPracPartner", "tapPracSolo"], "");
+    var afterHtml = after.length ? '<div class="d1-after" data-d1-after="' + c.id + '"' + (pend ? " hidden" : "") + ">" + after.join("") + "</div>" : "";
+    // A hook or scenario question already on the card comes first; the card's own text follows it (as before).
+    return w.act ? pre.join("") + afterHtml + rest : pre.join("") + rest + afterHtml;
+  }
+  function lwExit(L, c, o) {
+    var X = LW.lessons[L.id]; if (!X || !X.exit || X.exitOn !== c.id) return "";
+    return '<div class="lw-exit"><h3 class="lr-h4">' + esc(lws("exitH", o)) + "</h3><p>" + esc(X.exit[o.lang === "es" ? 1 : 0]) + "</p></div>";
+  }
+  /* ---------- Dec 13: Day 1 walkthrough renderer (DAY1W; private checkpoint) ---------- */
+  function d1s(k, o) { return (DAY1W.s[k] || LW.s[k])[o.lang === "es" ? 1 : 0]; }
+  var D1SVG = function (d) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + d + "</svg>"; };
+  var D1ICON = [D1SVG('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'), D1SVG('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
+    D1SVG('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>'), D1SVG('<path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/>')];
+  function d1lang(o) { return o.lang === "es" ? "es" : "en"; }
+  /** The Four Habits graphic as text (selectable, reflows on a phone, read by a screen reader as a list). */
+  function d1Habits(o) {
+    var es = o.lang === "es";
+    return '<figure class="d1-gfx d1-habits" aria-labelledby="d1-hab-h"><p class="d1-gfx-eyebrow" aria-hidden="true">Speaking Lab · ' + (es ? "Día 1" : "Day 1") + '</p><h3 class="d1-gfx-h" id="d1-hab-h">' + esc(d1s("habitsH", o)) + '</h3><p class="d1-gfx-sub">' + esc(d1s("habitsSub", o)) + "</p>" +
+      '<ol class="d1-hab-list">' + DAY1W.habits.map(function (h, i) { return '<li class="d1-hab d1-hab-' + (i + 1) + '"><span class="d1-hab-i" aria-hidden="true">' + D1ICON[i] + '</span><span class="d1-hab-n" aria-hidden="true">0' + (i + 1) + '</span><b class="d1-hab-t">' + esc(h[es ? 1 : 0]) + '</b><span class="d1-hab-x">' + esc(h[es ? 3 : 2]) + "</span></li>"; }).join("") +
+      '</ol><p class="d1-gfx-foot" aria-hidden="true">' + esc(d1s("habitsFoot", o)) + "</p></figure>";
+  }
+  /** Words Matter: one before → after example (separate from the notebook task, so it never gives the answer away). */
+  function d1Words(o) {
+    return '<figure class="d1-gfx d1-words" aria-labelledby="d1-wm-h"><h3 class="d1-gfx-h" id="d1-wm-h">' + esc(d1s("wmH", o)) + '</h3><p class="d1-gfx-sub">' + esc(d1s("wmSub", o)) + "</p>" +
+      '<div class="d1-wm-row"><p class="d1-wm-box d1-wm-before"><span class="d1-wm-k">' + esc(d1s("wmBefore", o)) + "</span> " + esc(d1s("wmB", o)) + '</p><span class="d1-wm-arrow" aria-hidden="true">→</span>' +
+      '<p class="d1-wm-box d1-wm-after"><span class="d1-wm-k">' + esc(d1s("wmAfter", o)) + "</span> " + esc(d1s("wmA", o)) + "</p></div></figure>";
+  }
+  function d1Taps(cid, o, keys, ask) {
+    var sel = o.d1sel && o.d1sel[cid];
+    return '<div class="d1-act" role="group" aria-labelledby="d1-tl-' + cid + '" data-d1-act="' + cid + '">' + (ask ? '<p class="d1-ask">' + esc(ask) + "</p>" : "") + '<p class="d1-tl" id="d1-tl-' + cid + '">' + esc(d1s("tapsLabel", o)) + '</p><p class="d1-taps">' +
+      keys.map(function (k) { return '<button type="button" class="btn d1-tap" data-d1-tap="' + cid + '" data-d1-k="' + k + '" aria-pressed="' + (sel === k) + '">' + esc(d1s(k, o)) + "</button>"; }).join(" ") +
+      '</p><p class="lr-small d1-tapnote">' + esc(d1s("tapNote", o)) + "</p></div>";
+  }
+  function d1Feedback(cid, d, sel, o) {
+    if (!sel) return "";
+    var es = o.lang === "es", v = d.best ? (sel === d.best ? d1s(d.lw ? "rightV" : "fitsBest", o) : d1s(d.lw ? "notQuite" : "fitsOther", o)) : d1s("anyFits", o);
+    if (sel === "tapOwn") v = d1s("anyFits", o);
+    return '<div class="lr-fbbox is-ok"><p class="lr-verdict"><b>' + esc(v) + "</b></p><p>" + esc(d.feedback[es ? 1 : 0]) + "</p></div>";
+  }
+  function d1Choice(cid, d, o, forPrint) {
+    var es = o.lang === "es", sel = o.d1sel && o.d1sel[cid];
+    if (forPrint) return '<p class="lr-prompt">' + esc(d.question[es ? 1 : 0]) + '</p><ul class="lr-list">' + d.options.map(function (x, i) { return "<li><b>" + String.fromCharCode(65 + i) + ".</b> " + esc(x[es ? 2 : 1]) + "</li>"; }).join("") + "</ul>";
+    return '<fieldset class="lr-check d1-choice" data-d1-act="' + cid + '"><legend class="sr">' + esc(d.question[es ? 1 : 0]) + '</legend><ul class="lr-choices">' + d.options.map(function (x, i) {
+      return '<li><label class="lr-choice"><input type="radio" name="d1-' + cid + '" value="' + x[0] + '"' + (sel === x[0] ? " checked" : "") + '> <span class="lr-letter" aria-hidden="true">' + String.fromCharCode(65 + i) + "</span> <span>" + esc(x[es ? 2 : 1]) + "</span></label></li>"; }).join("") +
+      '</ul><p class="lr-checkrow"><button type="button" class="btn primary lr-checkbtn" data-d1-check="' + cid + '">' + esc(d1s("checkBtn", o)) + "</button>" +
+      (d.own ? ' <button type="button" class="btn d1-tap" data-d1-tap="' + cid + '" data-d1-k="tapOwn" aria-pressed="' + (sel === "tapOwn") + '">' + esc(d1s("tapOwn", o)) + "</button>" : "") +
+      '</p><div class="lr-fb" role="status" aria-live="polite" id="d1-fb-' + cid + '">' + d1Feedback(cid, d, sel, o) + "</div></fieldset>";
+  }
+  function d1Flip(L, c, o, vocab) {
+    return '<p class="d1-flip-h">' + esc(d1s("flipH", o)) + '</p><ul class="d1-flips" data-d1-act="' + c.id + '">' + (c.terms || []).map(function (id) {
+      var v = vocab[id]; if (!v) return ""; var term = plain(v.term, o), up = o.d1flip && o.d1flip[c.id + ":" + id];
+      return '<li class="d1-fc' + (up ? " is-back" : "") + '" data-d1-fc="' + esc(id) + '"><div class="d1-fc-face d1-fc-front"' + (up ? " hidden" : "") + '><p class="d1-fc-term" lang="' + d1lang(o) + '">' + esc(term) + "</p>" +
+        narr(o, "pron:" + L.id + ":" + v.id, "mini", { verb: "say", subject: term, label: d1s("hearWord", o) + " · " + term, idle: d1s("hearWord", o) }) + "</div>" +
+        '<div class="d1-fc-face d1-fc-back"' + (up ? "" : " hidden") + '><p class="d1-fc-term-s" aria-hidden="true">' + esc(term) + '</p><p class="d1-fc-def" lang="' + d1lang(o) + '">' + esc(plain(v.def, o)) + "</p>" +
+        narr(o, "vocab:" + L.id + ":" + v.id, "mini", { subject: ui("nrDefOf", o) + " " + term, label: d1s("hearDef", o) + " · " + term, idle: d1s("hearDef", o) }) + "</div>" +
+        '<button type="button" class="btn d1-fc-btn" data-d1-flip="' + c.id + ":" + esc(id) + '" aria-pressed="' + !!up + '">' + esc(d1s(up ? "flipBack" : "flipShow", o)) + '<span class="sr"> · ' + esc(term) + "</span></button></li>"; }).join("") + "</ul>";
+  }
+  function d1Link(o, key, card) { return '<p class="d1-glink sl2-noprint"><a href="#/concept/' + DAY1.lesson + "/guide/" + card + '" data-lr-guidelink>' + esc(d1s(key, o)) + " →</a></p>"; }
+  function d1Scene(L, c, o, d, forPrint) {
+    var es = o.lang === "es";
+    if (d.scene === "placeholder") {
+      var ph = forPrint ? "" : '<figure class="d1-placeholder" data-d1-placeholder><p><span class="d1-tag">' + esc(d1s("placeholderTag", o)) + "</span> " + esc(d.placeholder[es ? 1 : 0]) + "</p></figure>";
+      return '<section class="lr-scene d1-scene" data-lr-scene="' + L.id + "/" + c.id + '">' + ph + '<p class="d1-setup">' + esc(d.setup[es ? 1 : 0]) + '</p><p class="d1-q"><b>' + esc(d.question[es ? 1 : 0]) + "</b></p></section>";
+    }
+    var a = o.art && o.art[L.id] && o.art[L.id].scenes ? o.art[L.id].scenes[d.scene] : null;
+    if (!a) return '<section class="lr-scene d1-scene"><p class="d1-setup">' + esc(d.setup[es ? 1 : 0]) + '</p><p class="d1-q"><b>' + esc(d.question[es ? 1 : 0]) + "</b></p></section>";
+    return sceneHtml(a, Object.assign({}, o, { d1scene: d }), forPrint, L.id + "/" + c.id);
+  }
+  /** One Day 1 overlay card (lesson path only; the Classroom Guide and teacher review of the file show the cards as written). */
+  function d1Body(L, c, o, d, forPrint, vocab) {
+    var es = o.lang === "es", out = [], pend = !forPrint && o.d1pend === c.id, hide = pend ? " hidden" : "";
+    if (d.scene) out.push(d1Scene(L, c, o, d, forPrint));
+    if (d.notebook) out.push('<div class="d1-note"><h3 class="lr-h4">' + esc(d1s("notebookH", o)) + '</h3><p class="d1-note-task">' + esc(d1s("notebookTask", o)) + "</p></div>");
+    if (d.act === "flip") {
+      if (forPrint) return null;   // print keeps the card as written
+      out.push(d1Flip(L, c, o, vocab));
+      if (root.SLTermHelp) out.push(root.SLTermHelp.fold((c.terms || []).map(function (id) { return vocab[id] && vocab[id].term; }).filter(Boolean), es ? "es" : "en", o.support));
+      var cg = cognateHtml(L, (c.terms || []).map(function (id) { return vocab[id]; }).filter(Boolean), o); if (cg) out.push(cg);
+      return out.join("");
+    }
+    if (d.act === "respond") out.push(forPrint ? (d.ask ? '<p class="d1-ask">' + esc(d.ask[es ? 1 : 0]) + "</p>" : "") : d1Taps(c.id, o, d.notebook ? ["tapWroteRead", "tapWrote", "tapSolo"] : ["tapPartner", "tapNotebook", "tapSolo"], d.ask ? d.ask[es ? 1 : 0] : ""));
+    if (d.act === "choice") out.push(d1Choice(c.id, d, o, forPrint));
+    var after = [];
+    if (forPrint && d.feedback) after.push('<p class="lr-small"><b>' + esc(d1s("explainH", o)) + ":</b> " + esc(d.feedback[es ? 1 : 0]) + "</p>");
+    (d.after || []).forEach(function (x) { after.push('<p class="d1-afternote">' + esc(x[es ? 1 : 0]) + "</p>"); });
+    if (d.explain && c.body) after.push('<div class="d1-explain"><h3 class="lr-h4">' + esc(d1s("explainH", o)) + "</h3>" + (forPrint ? "" : narr(o, "concept:" + L.id + ":" + c.id, "card")) + T("p", chunkBody(c.body), o) + "</div>");
+    if (d.graphic === "habits") after.push(d1Habits(o));
+    else if (c.image && d.explain && !(c.image.layout === "hero")) after.push(figure(c.image, o, forPrint));
+    if (after.length) out.push('<div class="d1-after" data-d1-after="' + c.id + '"' + hide + ">" + after.join("") + "</div>");
+    if (d.graphic === "words") out.push(d1Words(o));
+    if (d.reminders) out.push('<div class="d1-remind"><h3 class="lr-h4">' + esc(d1s("remindH", o)) + '</h3><ul class="lr-list"><li>' + esc(d1s("remind1", o)) + "</li><li>" + esc(d1s("remind2", o)) + "</li><li>" + esc(d1s("remind3", o)) + "</li></ul></div>" + (forPrint ? "" : d1Link(o, "fullWords", "c16")));
+    return out.join("");
+  }
+  /** The Day 1 wrap-up under the finish picture (c20): one notebook instruction, an optional stem, and a privacy line. */
+  /* Dec 13 (Checkpoint B): one compact, keyboard-operable credit control replaces the repeated caption under each Day 1 AI
+     scene. The full disclosure is folded by default. It names the generating tool only when the art file records one (a.tool):
+     the Day 1 art files do not, so no tool is named until Mr. Bennett confirms it (never invented). Print keeps the caption. */
+  function d1Credit(im, o) {
+    var es = o.lang === "es", tool = im.aiCredit && im.aiCredit.tool;
+    return ' <details class="lr-aicred"><summary>' + (es ? "Ilustración con IA · Créditos" : "AI illustration · Credits") + '</summary><p lang="' + (es ? "es" : "en") + '">' +
+      (es ? "Ilustración generada con IA para The Speaking Lab" + (tool ? " (" + esc(isObj(tool) ? tool.es || tool.en : tool) + ")" : "") + ". La herramienta de IA creó la imagen; los estudiantes y el salón son ficticios, no estudiantes reales. La pregunta y el texto de la lección están en la página, no en la imagen."
+        : "AI-generated illustration made for The Speaking Lab" + (tool ? " (" + esc(isObj(tool) ? tool.en : tool) + ")" : "") + ". An AI image tool created the picture; the students and classroom are fictional, not real students. The lesson's question and text are on the page, not in the picture.") + "</p></details>";
+  }
+  function d1HeadNarr(L, c, o) {
+    if (L && L.id === DAY1.lesson && !o.inGuide) {
+      if (c.day1) return "";
+      if (DAY1W.held.indexOf(c.id) >= 0) return '<p class="lr-small d1-held" role="note">' + esc(d1s("heldAudio", o)) + "</p>";
+      var d = day1Of(L, c); if (d && d.explain) return "";   // the recording opens with the card's own text, in the explanation
+    }
+    var w = lwOf(L, c); if (w && w.fold && c.body) return "";   // Lessons 2–10: the recording sits with the card's own text
+    return pilotArtOf(L, c, o, false) && c.body ? "" : narr(o, "concept:" + L.id + ":" + c.id, "card");
+  }
+  function d1Wrap(L, o, forPrint) {
+    var a = o.art && o.art[L.id] && o.art[L.id].complete ? o.art[L.id].complete.c20 : null, pick = function (v) { return isObj(v) ? v[d1lang(o)] || v.en : v || ""; };
+    var pic = a && a.src ? figure({ src: a.src, present: true, kind: "illustration", layout: "inline", width: a.width, height: a.height, alt: a.alt, credit: pick(a.credit), license: a.license, aiCredit: a.ai === true ? { tool: a.tool || null } : null }, o, forPrint) : "";
+    return '<section class="d1-wrap" data-d1-finish aria-labelledby="d1-wrap-h">' + pic + '<h3 class="lr-h4" id="d1-wrap-h">' + esc(d1s("wrapH", o)) + '</h3><p class="d1-wrap-task">' + esc(d1s("wrapTask", o)) + '</p><p class="d1-wrap-stem">' + esc(d1s("wrapStem", o)) +
+      '</p><p class="lr-small d1-wrap-priv">' + esc(d1s("wrapPrivacy", o)) + "</p></section>";
+  }
   function cardBody(L, c, o, forPrint) {
     var vocab = {}; (L.vocabulary || []).forEach(function (v) { vocab[v.id] = v; });
     var out = [];
+    // Dec 13: Day 1's picture-led overlay (lesson path only; the Classroom Guide passes o.inGuide and shows cards as written).
+    var d1 = !o.inGuide && day1Of(L, c);
+    if (d1 && (d1.scene || d1.act)) { var d1h = d1Body(L, c, o, d1, forPrint, vocab); if (d1h !== null) return d1h; }
+    if (d1 && d1.wrap && c.body) c = Object.assign({}, c, { body: { en: c.body.en.slice(0, 1), es: (c.body.es || []).slice(0, 1) }, list: null });
+    // Dec 13: Lessons 2–10 walkthrough overlay (LW).
+    var lw = !o.inGuide && !o.lwInner && lwOf(L, c);
+    if (lw) return lwBody(L, c, o, lw, forPrint, vocab) + lwExit(L, c, o);
+    if (!o.lwInner && !o.inGuide && lwOn(L)) { var lx = lwExit(L, c, o); if (lx) return cardBody(L, c, Object.assign({}, o, { lwInner: true }), forPrint) + lx; }
     if (c.type === "intro") {
       out.push('<div class="lr-eq"><p class="lr-kicker"><span aria-hidden="true">' + ICONS.eq + "</span> " + ui("eq", o) + "</p>" + T("p", L.essentialQuestion, o, "lr-eqtext") + "</div>");
       var ob = L.objectives || {};
@@ -1505,6 +2003,8 @@
     if (!forPrint && c.readingIds) out.push(exploreBlock((L.readings || []).filter(function (x) { return c.readingIds.indexOf(x.id) >= 0 && x.role === "explore" && x.path === o.path; }), o, false, false));
     // RC9: optional poster links and the recurring PVLEGS reference on rehearsal lessons (never in print; data: speaking-way.json placements).
     if (root.SLSpeakingWay && root.SLSpeakingWay.asides && !forPrint) out.push(root.SLSpeakingWay.asides(L.id, c.id, o.lang === "es" ? "es" : "en"));
+    if (d1 && d1.wrap) out.push(d1Wrap(L, o, forPrint));
+    if (d1 && d1.link && !forPrint) out.push(d1Link(o, d1.link[0], d1.link[1]));
     return out.join("");
   }
   /** TA1-24: teacher information is always inside one closed "Teacher Instructional Notes" panel (o.teacher = notesOn()). */
@@ -1569,7 +2069,7 @@
     i = Math.max(0, Math.min(i, n));
     var mins = placementMinutes(L, P, o.path), end = i === n, c = cards[i];
     var steps = '<nav class="lr-progress" aria-label="' + ui("cards", o) + '">' + (end ? "" : '<p class="lr-scope">' + ui("progScope", o) + "</p>") + '<p class="lr-count" id="lr-count">' + (end ? ui(o.endExtra ? "wrapTitle" : "endTitle", o) : ui("card", o) + " " + (i + 1) + " " + ui("of", o) + " " + n) + '</p><ol class="lr-steps">' +
-      cards.map(function (k, j) { return '<li><button type="button" class="lr-dot' + (j < i ? " is-past" : "") + '" data-lr-go="' + j + '"' + (j === i ? ' aria-current="step"' : "") + ' aria-label="' + ui("goTo", o) + " " + (j + 1) + ": " + esc(plain(k.heading, o)) + '"></button></li>'; }).join("") +
+      cards.map(function (k, j) { return '<li><button type="button" class="lr-dot' + (j < i ? " is-past" : "") + '" data-lr-go="' + j + '"' + (j === i ? ' aria-current="step"' : "") + (o.d1front != null && j > o.d1front ? ' aria-disabled="true"' : "") + ' aria-label="' + ui("goTo", o) + " " + (j + 1) + ": " + esc(plain(k.heading, o)) + '"></button></li>'; }).join("") +
       '</ol><div class="lr-bar" aria-hidden="true"><span style="width:' + Math.round(100 * Math.min(i + (end ? 0 : 1), n) / Math.max(n, 1)) + '%"></span></div></nav>';
     var reviewIntro = P.kind === "review" && i === 0 && L.reviewPlan && L.reviewPlan.intro ? T("p", L.reviewPlan.intro, o, "lr-reviewintro") : "";
     o = Object.assign({}, o, { nextIndex: i + 1 });
@@ -1580,22 +2080,24 @@
     // Challenge, on first-time placements only (never on reviews or Extended Learning); never a step, never required.
     var recap = end && o.recap && P.kind !== "review" && P.kind !== "extended" ? o.recap : "";
     var body = end && o.endExtra
-      ? '<article class="lr-card lr-end lr-complete" aria-labelledby="lr-h"><h2 class="lr-h2" id="lr-h" tabindex="-1">' + ui("wrapTitle", o) + "</h2>" + recap + (o.lsEnd || "") + o.endExtra +
+      ? '<article class="lr-card lr-end lr-complete" aria-labelledby="lr-h"><h2 class="lr-h2" id="lr-h" tabindex="-1">' + ui("wrapTitle", o) + "</h2>" + recap + (o.ccEnd || "") + (o.lsEnd || "") + o.endExtra +
         '<details class="lr-endmore"><summary>' + ui("record", o) + " · " + ui("sources", o) + "</summary>" + recordHtml(o.record, o) + exploreBlock(exploreReadings(L, o.path), o, false, false) + sourcesBlock(L, o, false) + "</details></article>"
       : end
-      ? '<article class="lr-card lr-end" aria-labelledby="lr-h"><h2 class="lr-h2" id="lr-h" tabindex="-1">' + ui("endTitle", o) + '</h2><p class="lr-text">' + ui("endBody", o) + "</p>" + recap +
+      ? '<article class="lr-card lr-end" aria-labelledby="lr-h"><h2 class="lr-h2" id="lr-h" tabindex="-1">' + ui("endTitle", o) + '</h2><p class="lr-text">' + ui("endBody", o) + "</p>" + recap + (o.ccEnd || "") +
         '<p class="sl2-btns"><button type="button" class="btn" data-lr-go="0">' + ui("start", o) + '</button> <a class="btn" href="#/concept/' + esc(L.id) + (P.kind === "review" ? "/review" : "") + '/print">' + ui("print", o) + "</a></p>" + recordHtml(o.record, o) + exploreBlock(exploreReadings(L, o.path), o, true, false) + sourcesBlock(L, o, true) + "</article>"
       : '<article class="lr-card lr-type-' + esc(c.type) + (c.path === "col" ? " is-col" : "") + (c.image && c.image.layout === "hero" ? " has-hero" : "") + (c.image && c.image.layout === "hero" && o.scenarios && o.scenarios[L.id + ":" + c.id] && o.scenarios[L.id + ":" + c.id].hook ? " is-hook" : "") + '" aria-labelledby="lr-h" data-lr-card="' + esc(c.id) + '">' +
         // TA6.2f §3: on an opening-hook card the hero picture is shown shorter (CSS .lr-figure--hook) so the question is
         // visible on a district laptop without scrolling; Enlarge shows it full size. The approved file is unchanged.
         (c.image && c.image.layout === "hero" ? figure(o.scenarios && o.scenarios[L.id + ":" + c.id] && o.scenarios[L.id + ":" + c.id].hook ? Object.assign({}, c.image, { hook: true }) : c.image, o, false) : "") +
         (c.path === "col" ? '<p class="lr-kicker lr-colkick">' + ui("college", o) + "</p>" : "") + reviewIntro +
-        T("h2", c.heading, o, "lr-h2", true).replace("<h2", '<h2 id="lr-h" tabindex="-1"') + (pilotArtOf(L, c, o, false) && c.body ? "" : narr(o, "concept:" + L.id + ":" + c.id, "card")) +   // Dec 12: the pilot card's Listen opens with its explanation
+        T("h2", c.heading, o, "lr-h2", true).replace("<h2", '<h2 id="lr-h" tabindex="-1"') + d1HeadNarr(L, c, o) +   // Dec 12: the pilot card's Listen opens with its explanation
 
-        '<div class="lr-content">' + cardBody(L, c, o, false) + "</div>" + (o.lsBox || "") /* Finding 019: the student's learning supports (js/supports.js) */ +
+        '<div class="lr-content">' + cardBody(L, c, o, false) + "</div>" + (o.ccBox || "") /* Dec 13: card checks (js/cardchecks.js) */ + (o.lsBox || "") /* Finding 019: the student's learning supports (js/supports.js) */ +
         (o.teacher ? tnotes(o, '<p class="lr-meta">' + esc(c.id) + " · " + esc(c.type) + (c.path && c.path !== "all" ? " · " + esc(c.path) : "") + " · " + (c.sourceIds || []).map(esc).join(", ") + "</p>") : "") + "</article>";
     var nav = '<div class="lr-nav sl2-noprint"><button type="button" class="btn lr-back" data-lr-go="' + (i - 1) + '"' + (i === 0 ? " disabled" : "") + ">← " + ui("back", o) + "</button>" +
-      (end ? "" : '<button type="button" class="btn primary lr-next" data-lr-go="' + (i + 1) + '">' + ui(i === n - 1 ? "finish" : "cont", o) + " →</button>") + "</div>";
+      (end ? "" : '<button type="button" class="btn primary lr-next' + (o.d1pend === (c && c.id) ? " is-locked" : "") + '" data-lr-go="' + (i + 1) + '"' + (o.d1pend === (c && c.id) ? ' aria-disabled="true" aria-describedby="d1-gatehint"' : "") + ">" + ui(i === n - 1 ? "finish" : "cont", o) + " →</button>") +
+      // Dec 13 (Day 1): a teaching card's quick activity opens Continue; any answer counts and nothing is stored (page memory).
+      "</div>" + (!end && o.d1pend === (c && c.id) ? '<p class="lr-small d1-gatehint sl2-noprint" id="d1-gatehint">' + esc(d1s("gateHint", o)) + "</p>" : "");
     return '<div class="lr-lesson" data-notr data-lr-lesson="' + esc(L.id) + '" data-lr-index="' + i + '">' +
       '<div class="lr-head"><p class="app-eyebrow">' + (P.kind === "extended" ? ui("extended", o) : o.lang === "es" ? "Aprende el concepto de hoy" : "Learn Today's Concept") + (mins ? " · " + ui("about", o) + " " + mins + " " + ui("min", o) : "") + "</p>" +
       T("h1", L.title, o, "sl2-h1 lr-title", true) + T("p", L.summary, o, "lr-summary", true) + chips(L, o, P) + assignedBlock(o.assigned, o, false) + guideLinkHtml(L, o) + "</div>" +
@@ -1643,7 +2145,7 @@
   var core = {
     classCode: classCode, classCodeMatch: classCodeMatch,
     SCHEMA: SCHEMA, ROUTES: ROUTES, CARD_LIMITS: CARD_LIMITS, EXPECT: EXPECT, TITLES: TITLES,
-    rev: rev, norm: norm, words: words, cardsFor: cardsFor,
+    rev: rev, norm: norm, words: words, cardsFor: cardsFor, resumeCard: resumeCard, guideCards: guideCards, ruleCards: ruleCards, day1Clip: day1Clip, DAY1: DAY1, DAY1W: DAY1W, LW: LW, lwGated: lwGated,
     validateLesson: validateLesson, validateManifest: validateManifest, validateObjectiveChecks: validateObjectiveChecks, validateNarration: validateNarration,
     objectivesRev: objectivesRev, parseNarrationId: parseNarrationId, narrationPath: narrationPath, scriptFor: scriptFor, cardScript: cardScript,
     audioState: audioState, lessonNarrationIds: lessonNarrationIds, checkScheme: checkScheme, dailyNarrationIds: dailyNarrationIds, expectId: expectId, expectKey: expectKey,
@@ -1885,6 +2387,35 @@
        opened from this computer keep practice in page memory only, so they never change a student's record.
        Chosen answers live only on the screen (and in CHECKS, page memory) and are never stored. */
     var LOCAL = {}, POS = {}, PREV = {}, CUR = null, FOCUS = false, idxMsg = "", CHECKS = {}, RESUMED = {}, MEMP = null;
+    // Dec 13 (Day 1 walkthrough): page memory only. PASS: the saved place when the lesson was opened (cards before it count as
+    // already done, so a returning student is never sent back). D1M: which quick activities were tried, never what was chosen
+    // beyond redrawing the same screen; nothing here is stored, sent or scored.
+    var PASS = {}, D1M = {};
+    function d1mem(key) { return D1M[key] || (D1M[key] = { act: {}, sel: {}, flip: {}, cc: {}, ccSel: {} }); }
+    /** The first Day 1 teaching card, from the saved place on, whose quick activity has not been tried (null: none). */
+    function d1front(cards, key) {
+      var M = d1mem(key), L = CUR && CUR.L, g = L && L.id === DAY1.lesson ? DAY1W.gated : lwGated(L, cards, api.scenarios || {});
+      for (var k = PASS[key] || 0; k < cards.length; k++) if ((g.indexOf(cards[k].id) >= 0 && !M.act[cards[k].id] && !d1tried(cards[k], key)) || ccPend(cards[k].id, key)) return k;
+      return null;
+    }
+    /* Dec 13 (card checks, js/cardchecks.js; Module 1 pilot): a teaching card's quick check. Its first try is kept (right or
+       not, very fast or not; never the choice). A new completion answers it once before Continue; any answer opens it. */
+    var CC = function () { return root.SLCardChecks || null; };
+    function ccPend(cid, key) { var C = CC(), L = CUR && CUR.L; return !!(C && L && CUR.src === "site" && C.of(L.id, cid) && !d1mem(key).cc[cid] && !C.rec(L.id, cid)); }
+    /** The card's own walkthrough activity is still to do (the check stays hidden until it is done). */
+    function ccHeld(L, cards, c, key) { var g = L.id === DAY1.lesson ? DAY1W.gated : lwGated(L, cards, api.scenarios || {}); return g.indexOf(c.id) >= 0 && !d1mem(key).act[c.id] && !d1tried(c, key); }
+    /** The scored check ids on this path: authored checks, and walkthrough choices that have one right answer. */
+    function ccIds(L, cards) { var C = CC(); if (!C) return []; return cards.filter(function (c) { var w = L.id === DAY1.lesson ? DAY1W.cards[c.id] : lwOf(L, c); return C.of(L.id, c.id) || (w && w.act === "choice" && w.best) || (c.type === "check" && c.check); }).map(function (c) { return c.id; }); }
+    var CCAT = {};   // page memory: when each card was shown (for the "very fast" flag; never stored)
+    function ccFast(cid) { var C = CC(), st = root.document.querySelector('[data-lr-card="' + cid + '"]'); return !!(C && CCAT[cid] && Date.now() - CCAT[cid] < C.fastLimit(CUR.L.id, C.wordsIn(st))); }
+    /** A check or scenario question already tried (this page, or a check attempt in the saved record) counts as tried. */
+    function d1tried(c, key) {
+      var pid = CUR && CUR.pid, st = pid && CHECKS[pid] || {}, sc = api.scenarios && CUR && CUR.L ? api.scenarios[CUR.L.id + ":" + c.id] : null;
+      if (c.check && st[c.check.id]) return true;
+      if (sc && st[sc.id]) return true;
+      if (c.check && CUR && CUR.d1att && CUR.d1att.indexOf(c.check.id) >= 0) return true;
+      return false;
+    }
     var PKEY = "speakup-learn-v1";
     var X = root.SL2;
     // The page keeps lang and level as top-level script variables (not window properties).
@@ -1918,7 +2449,7 @@
       // C12 Phase C: ".../card/cNN" opens that card (the Unit Review's study plan links to the card to revisit).
       var ci = a.indexOf("card"), card = ci >= 0 && /^c\d{2}$/.test(String(a[ci + 1])) ? a[ci + 1] : null;
       if (a.indexOf("challenge") > 0) card = "__end"; // Finding 010: …/challenge opens the lesson wrap-up (the SkillScore Challenge)
-      if (a.length === 2 && a[1] === "guide") return { page: "guide", id: a[0], key: null, kind: "initial", card: null };   // Dec 12: Day 1's Classroom Guide
+      if ((a.length === 2 || a.length === 3) && a[1] === "guide") return { page: "guide", id: a[0], key: null, kind: "initial", card: null, open: a.length === 3 && /^(c\d{2}|deadline)$/.test(String(a[2])) ? a[2] : null };   // Dec 12: Day 1's Classroom Guide (Dec 13: …/guide/cNN opens that topic)
       return { page: a[a.length - 1] === "print" ? "print" : "lesson", id: m ? m[1] : a[0], key: m ? m[2] : null, kind: EXT_ID_RE.test(String(a[0])) ? "extended" : a[1] === "review" ? "review" : "initial", card: card };
     }
     /* ---------- L3: where practice is kept ---------- */
@@ -2024,8 +2555,9 @@
       if (CUR.v.errors.length) { el.innerHTML = toolbar(r, o) + '<div class="sl2-card lr-msg"><h1 class="sl2-h1">' + view.esc(CUR.L.id || r.id) + "</h1><p>" + Lx("This lesson has validation errors, so it isn't shown. Fix them (or report them to the content author) and open it again.", "Esta lección tiene errores de validación, por eso no se muestra. Corrígelos (o infórmalos al autor del contenido) y vuelve a abrirla.") + "</p></div>" + problems(CUR.v); return; }
       // Dec 12: the Classroom Guide is reference material: no gate, lock or Check the Goal stands in front of it, and it records nothing.
       if (r.page === "guide") {
-        el.innerHTML = guideCards(CUR.L, o.path).length ? guideHtml(CUR.L, o, GUIDE_FROM) : '<div class="sl2-card lr-msg"><h1 class="sl2-h1">' + Lx("Lesson not found", "Lección no encontrada") + "</h1></div>";
-        var gh = el.querySelector("#lr-guide-h"); if (gh) gh.focus();
+        el.innerHTML = guideCards(CUR.L, o.path).length ? guideHtml(CUR.L, o, GUIDE_FROM, r.open) : '<div class="sl2-card lr-msg"><h1 class="sl2-h1">' + Lx("Lesson not found", "Lección no encontrada") + "</h1></div>";
+        var gopen = r.open ? el.querySelector('[data-lr-gcard="' + r.open + '"] summary') : null, gh = gopen || el.querySelector("#lr-guide-h");
+        if (gh) { gh.focus(); if (gopen && gopen.scrollIntoView) gopen.scrollIntoView({ block: "start" }); }
         return;
       }
       o.assigned = assignedFor(CUR.L, r, o.path);
@@ -2056,6 +2588,16 @@
         POS[key] = at > 0 ? at : 0; RESUMED[key] = at > 0;
       }
       var i = Math.min(POS[key], cards.length);
+      // Dec 13 (Day 1): a new completion cannot skip a teaching card's quick activity (Continue, the card dots, a link or a
+      // bookmark all stop at it). Not for a lesson already finished, a review, or teacher view; Back and revisits stay open.
+      CUR.pid = pid; CUR.d1att = ((P.placements[pid] || {}).attempted || []).slice();
+      var d1on = (L.id === DAY1.lesson || lwOn(L)) && !o.teacher && o.placement.kind !== "review" && !(P.placements[pid] && P.placements[pid].finished), d1f = null;
+      if (d1on) {
+        if (PASS[key] == null) { var sv = resumeCard(L, summary(P, pid, L, []).card, cards), sa = 0; cards.forEach(function (c, j) { if (c.id === sv) sa = j; }); PASS[key] = sa; }
+        d1f = d1front(cards, key);
+        if (d1f != null && i > d1f) { i = POS[key] = d1f; o.d1stopped = true; }
+      }
+      var M1 = d1mem(key); o.d1sel = M1.sel; o.d1flip = M1.flip; o.d1front = d1on ? d1f : null; o.d1pend = d1on && d1f === i && i < cards.length ? cards[i].id : null; CUR.d1cards = cards;
       if (i < cards.length) {
         var wasDone = !!(P.placements[pid] && P.placements[pid].finished);
         P = onCard(P, pid, L, cards[i].id, cards, todayIso()); saveP(P);
@@ -2082,11 +2624,17 @@
       // Finding 019: Learning Support Manager scaffolds (site lessons; nothing when no supports are active).
       var LS = root.SLSupports && CUR.src === "site" ? root.SLSupports : null;
       o.lsBox = LS && i < cards.length ? LS.cardHtml(L.id, cards[i].id) : ""; o.lsEnd = LS && i >= cards.length ? LS.endHtml(L.id) : "";
+      var CCx = CC() && CUR.src === "site" ? CC() : null, ccM = d1mem(key);
+      o.ccBox = CCx && i < cards.length ? CCx.html(L.id, cards[i].id, o.lang, d1on && ccHeld(L, cards, cards[i], key), ccM.ccSel[cards[i].id]) : "";
+      o.ccEnd = CCx && i >= cards.length && !o.teacher ? CCx.endHtml(L.id, ccIds(L, cards), o.lang) : "";
+      if (i < cards.length && CUR.ccShown !== key + ":" + cards[i].id) { CUR.ccShown = key + ":" + cards[i].id; CCAT[cards[i].id] = Date.now(); }
       el.innerHTML = toolbar(r, o) + problems(CUR.v) + view.guided(L, o, i);
       if (LS && i < cards.length) LS.chunk(el);
       if (CV && (i === 0 || i >= cards.length)) CV.fill(el, { lang: o.lang, teacher: o.teacher, instructor: !!ctx().teacher, support: o.support, local: isLocal(), cards: L.cards.map(function (c) { return { id: c.id, heading: c.heading }; }) });
       if (SK) SK.after();
       if (root.SLNarration && root.SLNarration.sync) root.SLNarration.sync(); // keeps playing only if the same item is still shown
+      if (CUR.embedded && api.cmGateSync) root.setTimeout(api.cmGateSync, 0);
+      if (o.d1stopped) { var lv0 = $("lr-live"); if (lv0) root.setTimeout(function () { lv0.textContent = d1s("gateHint", o); }, 60); }
       if (FOCUS) { FOCUS = false; var hh = $("lr-h"); if (hh) { hh.focus({ preventScroll: true }); var top = hh.getBoundingClientRect().top; if (top < 70 || top > root.innerHeight - 80) hh.scrollIntoView({ block: "start" }); }
         var live = $("lr-live"), cnt = $("lr-count"); if (live && cnt && hh) live.textContent = cnt.textContent + ": " + hh.textContent; }
       if (typeof root.applyLang === "function") { /* the lesson area is data-notr: the page dictionary never rewrites it */ }
@@ -2226,7 +2774,7 @@
     var GUIDE_FROM = null;
     root.addEventListener("hashchange", function (e) {
       var to = root.location.hash || "", from = String(e.oldURL || "").split("#")[1];
-      if (/^#\/concept\/[^/]+\/guide$/.test(to)) { if (from != null && !/\/guide$/.test(from)) GUIDE_FROM = "#" + from; } else GUIDE_FROM = null;
+      if (/^#\/concept\/[^/]+\/guide(\/[a-z0-9]+)?$/.test(to)) { if (from != null && !/\/guide(\/[a-z0-9]+)?$/.test(from)) GUIDE_FROM = "#" + from; } else GUIDE_FROM = null;
     });
     root.addEventListener("beforeprint", function () { Array.prototype.forEach.call(root.document.querySelectorAll(".lr-guide-item"), function (d) { d.open = true; }); });
     function viewConcept(r) {
@@ -2269,6 +2817,59 @@
     }
     // Symbol Lab chips: a pressed state on the screen only (never stored).
     root.document.addEventListener("click", function (e) { var t = e.target && e.target.closest ? e.target.closest("[data-lr-sym]") : null; if (t) t.setAttribute("aria-pressed", String(t.getAttribute("aria-pressed") !== "true")); });
+    /* Dec 13 (Day 1 walkthrough): the quick activities. A tap, one checked answer (right or not) or one flipped card opens
+       Continue. Page memory only: nothing is stored, sent or graded, and the page never claims to know a partner talk happened. */
+    root.document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest("[data-d1-tap],[data-d1-check],[data-d1-flip]") : null; if (!t || !CUR || !CUR.L || (CUR.L.id !== DAY1.lesson && !lwOn(CUR.L))) return;
+      var cfg = function (id) { return CUR.L.id === DAY1.lesson ? DAY1W.cards[id] || {} : lwOf(CUR.L, { id: id }) || {}; };
+      var key = posKey(), M = d1mem(key), o1 = { lang: lng() }, cid;
+      if (t.hasAttribute("data-d1-flip")) {
+        var f = t.getAttribute("data-d1-flip"), li = t.closest(".d1-fc"), up = !M.flip[f]; cid = f.split(":")[0]; M.flip[f] = up;
+        li.classList.toggle("is-back", up); li.querySelector(".d1-fc-front").hidden = up; li.querySelector(".d1-fc-back").hidden = !up;
+        t.setAttribute("aria-pressed", String(up)); t.firstChild.nodeValue = d1s(up ? "flipBack" : "flipShow", o1);
+      } else if (t.hasAttribute("data-d1-tap")) {
+        cid = t.getAttribute("data-d1-tap"); M.sel[cid] = t.getAttribute("data-d1-k");
+        Array.prototype.forEach.call(root.document.querySelectorAll('[data-d1-tap="' + cid + '"]'), function (b) { b.setAttribute("aria-pressed", String(b === t)); });
+        var fb0 = $("d1-fb-" + cid); if (fb0 && cfg(cid).feedback) fb0.innerHTML = d1Feedback(cid, cfg(cid), M.sel[cid], o1);
+      } else {
+        cid = t.getAttribute("data-d1-check"); var fs = t.closest("fieldset"), s1 = fs && fs.querySelector("input:checked"), fb = $("d1-fb-" + cid);
+        if (!s1) { if (fb) fb.textContent = d1s("chooseFirst", o1); return; }
+        if (cfg(cid).best && CC() && !ctx().teacher && CUR.src === "site") CC().record(CUR.L.id, cid, s1.value === cfg(cid).best, ccFast(cid));   // Dec 13: the first try is scored
+        M.sel[cid] = s1.value; Array.prototype.forEach.call(root.document.querySelectorAll('[data-d1-tap="' + cid + '"]'), function (b) { b.setAttribute("aria-pressed", "false"); });
+        if (fb) fb.innerHTML = d1Feedback(cid, cfg(cid), s1.value, o1);
+      }
+      d1unlock(cid, key);
+    });
+    /* Dec 13: a card check (js/cardchecks.js). The first try is recorded (site lessons, never teacher view); feedback shows;
+       any answer opens Continue once the card's own activity is done. */
+    root.document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest("[data-cc-check]") : null; if (!t || !CUR || !CUR.L || !CC()) return;
+      var cid = t.getAttribute("data-cc-check"), k = CC().of(CUR.L.id, cid), fs = t.closest("fieldset"), s1 = fs && fs.querySelector("input:checked"), fb = $("cc-fb-" + cid), lang = lng();
+      if (!k) return;
+      if (!s1) { if (fb) fb.textContent = lang === "es" ? "Elige una respuesta primero." : "Choose an answer first."; return; }
+      if (!ctx().teacher && CUR.src === "site") CC().record(CUR.L.id, cid, s1.value === k.best, ccFast(cid));
+      var key = posKey(), M = d1mem(key); M.ccSel[cid] = s1.value; M.cc[cid] = true;
+      if (fb) fb.innerHTML = CC().verdict(k, s1.value, lang);
+      if (CUR.L.id === DAY1.lesson || lwOn(CUR.L)) d1unlock(cid, key);
+    });
+    api.redraw = function () { if (CUR && CUR.L && root.document.querySelector("[data-lr-lesson]")) draw(); };
+    /** Opens Continue after a card's quick activity, without a redraw (focus stays where the student is). */
+    function d1unlock(cid, key) {
+      var M = d1mem(key), o1 = { lang: lng() };
+      var was = M.act[cid]; M.act[cid] = true;
+      var af = root.document.querySelector('[data-d1-after="' + cid + '"]'); if (af) af.hidden = false;
+      var cw = root.document.querySelector('[data-cc-wrap="' + cid + '"]'); if (cw && cw.hidden) cw.hidden = false;
+      if (ccPend(cid, key)) { if (!was) { var lvc = $("lr-live"); if (lvc) lvc.textContent = d1s("gateHint", o1); } return; }   // Dec 13: the quick check comes next
+      var nx = root.document.querySelector(".lr-next.is-locked");
+      if (nx && root.document.querySelector('[data-lr-card="' + cid + '"]')) {
+        nx.classList.remove("is-locked"); nx.removeAttribute("aria-disabled"); nx.removeAttribute("aria-describedby");
+        if (api.cmGateSync) api.cmGateSync();
+        var gh = $("d1-gatehint"); if (gh) gh.remove();
+        var fr = CUR.d1cards ? d1front(CUR.d1cards, key) : null;
+        Array.prototype.forEach.call(root.document.querySelectorAll(".lr-dot"), function (d, j) { if (fr == null || j <= fr) d.removeAttribute("aria-disabled"); });
+        if (!was) { var lv = $("lr-live"); if (lv) lv.textContent = d1s("gateOpen", o1); }
+      }
+    }
     root.document.addEventListener("click", function (e) {
       var t = e.target && e.target.closest ? e.target.closest("[data-lr-go],[data-lr-pv],[data-lr-print-now],[data-lr-check-go]") : null; if (!t || !CUR) return;
       if (t.closest("[data-gl-objcheck]")) return; // L5: objective checks in Guided Learning have their own handler
@@ -2280,6 +2881,10 @@
         var sel = Array.prototype.map.call(fs.querySelectorAll("input:checked"), function (x) { return x.value; });
         var res = checkResult(k, sel), cpid = placementOf(CUR.L, CUR.r), store = CHECKS[cpid] || (CHECKS[cpid] = {});
         store[kid] = { sel: res.selected, result: res };
+        // Dec 13: one attempt (right or not) opens Continue on a walkthrough lesson's check or scenario question.
+        var ccard = t.closest("[data-lr-card]");
+        if (ccard && !res.empty && !scn) { if (CC() && !ctx().teacher && CUR.src === "site" && (CUR.L.id === DAY1.lesson || lwOn(CUR.L))) CC().record(CUR.L.id, ccard.getAttribute("data-lr-card"), res.right, ccFast(ccard.getAttribute("data-lr-card"))); }   // Dec 13: the lesson's own check counts in the quick-check score (first try)
+        if (ccard && !res.empty && (CUR.L.id === DAY1.lesson || lwOn(CUR.L))) d1unlock(ccard.getAttribute("data-lr-card"), posKey());
         if (!res.empty && !scn) saveP(onAnswer(loadP(), placementOf(CUR.L, CUR.r), CUR.L, kid, res.right)); // a scenario is never recorded
         var fb = $("lr-fb-" + kid); if (fb) { fb.innerHTML = view.feedbackHtml(k, opts({ kind: CUR.r.kind }), res); if (root.SLNarration && root.SLNarration.sync) root.SLNarration.sync(); }
         var aslot = $("lr-after-" + kid); if (aslot) aslot.innerHTML = view.afterHtml(k, opts({ kind: CUR.r.kind }), res);   // TA6.2f §3
@@ -2295,6 +2900,10 @@
       if (t.hasAttribute("data-lr-print-now")) { root.print(); return; }
       if (t.hasAttribute("data-lr-pv")) { var kv = t.getAttribute("data-lr-pv").split(":"); PREV[kv[0]] = kv[1]; draw(); var b = root.document.querySelector('[data-lr-pv="' + kv[0] + ":" + kv[1] + '"]'); if (b) b.focus(); return; }
       if (t.disabled) return;
+      if (t.getAttribute("aria-disabled") === "true") {   // Dec 13 (Day 1): Continue opens after the card's quick activity
+        var lv = $("lr-live"), act = root.document.querySelector(".lr-stage [data-cc-wrap]:not([hidden]) input") || root.document.querySelector(".lr-stage [data-d1-act] button, .lr-stage [data-d1-act] input");
+        if (lv) lv.textContent = d1s("gateHint", { lang: lng() }); if (act) act.focus(); return;
+      }
       var key = posKey();
       POS[key] = Math.max(0, Number(t.getAttribute("data-lr-go")) || 0); RESUMED[key] = false; FOCUS = true; draw();
       if (CUR && CUR.embedded && api.cmSyncHead) api.cmSyncHead();
@@ -3032,7 +3641,17 @@
       var m = $("cm-meta"), b = box.querySelector(".cm-bar"); if (m && tmp.querySelector("#cm-meta")) m.innerHTML = tmp.querySelector("#cm-meta").innerHTML;
       if (b && tmp.querySelector(".cm-bar")) b.outerHTML = tmp.querySelector(".cm-bar").outerHTML;
       var nv = box.querySelector(":scope > .cm-nav"); if (nv) nv.outerHTML = cmNav(GL.i);
+      cmGateSync();
     }
+    /** Dec 13: inside the class meeting the lesson's own Continue is hidden, so the meeting's Continue mirrors its locked state. */
+    function cmGateSync() {
+      var cmn = root.document.querySelector(".cm-main .cm-next"); if (!cmn) return;
+      var lockedNow = !!root.document.querySelector(".cm-main .lr-next.is-locked");
+      cmn.classList.toggle("is-locked", lockedNow);
+      if (lockedNow) { cmn.setAttribute("aria-disabled", "true"); cmn.setAttribute("aria-describedby", "d1-gatehint"); }
+      else if (cmn.getAttribute("aria-describedby") === "d1-gatehint") { cmn.removeAttribute("aria-disabled"); cmn.removeAttribute("aria-describedby"); }
+    }
+    api.cmGateSync = cmGateSync;
     api.cmSyncHead = cmSyncHead;
     // L6: a checkbox in the task summary redraws the page (js/checklist.js); keep the summary open and the focus on it.
     var GLKEEP = null;
@@ -3059,6 +3678,10 @@
       var s = GL.screens[GL.i];
       if (s.screen === "concept") {
         var pk = posKeyFor(s.placement), n = cmCards(s).length, ci = POS[pk] == null ? 0 : POS[pk];
+        if (d > 0 && ci < n && root.document.querySelector(".cm-main .lr-next.is-locked")) {   // Dec 13: one attempt first
+          var lv = $("lr-live") || $("gl-live"), a1 = root.document.querySelector(".cm-main [data-d1-act] button, .cm-main [data-d1-act] input, .cm-main fieldset.lr-check input");
+          if (lv) lv.textContent = d1s("gateHint", { lang: lng() }); if (a1) a1.focus(); return;
+        }
         if ((d > 0 && ci < n) || (d < 0 && ci > 0)) { CMSEEN[GL.day] = 1; GL.resumed = false; POS[pk] = ci + d; RESUMED[pk] = false; if (root.SLNarration && root.SLNarration.stop) root.SLNarration.stop(); glRender(true); return; }
       }
       var to = GL.i + d;

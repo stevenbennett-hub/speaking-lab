@@ -1,0 +1,473 @@
+{
+  "$comment": "Module 3 end-of-module rehearsal \"From Person to Presentation\" (PRIVATE, draft, Dec 12, 2026; the Module 3 spring-path checkpoint Mr. Bennett's team approved in the project chat). Rendered by js/unitreview.js (kind \"rehearsal\", typed steps) on the Module Review route #/review/u3, replacing \"Coming soon\". A short, ungraded rehearsal on the fictional Lorraine Hale / Arroyo mural thread used in Informative Speaking, Early Life, Challenges and Legacy, and Rehearsal: focus a central idea; choose the supported legacy claim and its significance; say the citation; reflect. The semester note comes from the course calendar (spring: Black History Month list; fall: Hispanic Heritage Month list); no real person is named. Nothing is stored, sent, graded or scored; no SkillScore, completion gate, award, microphone or audio. Status draft: the production filter leaves it out; all copy needs instructor review and fluent Spanish review.",
+  "schema": 1,
+  "kind": "rehearsal",
+  "unit": 3,
+  "backLesson": "u3-rehearse-revise",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "reviewBasis": {
+    "instructor": "pending: Claude draft, not yet reviewed by Mr. Bennett",
+    "fluentSpanish": "pending: independent fluent Spanish review has not been done"
+  },
+  "title": {
+    "en": "From Person to Presentation",
+    "es": "De la persona a la presentación"
+  },
+  "eyebrow": {
+    "en": "Module 3 rehearsal · about 6–8 minutes · not graded",
+    "es": "Ensayo del Módulo 3 · unos 6 a 8 minutos · sin calificación"
+  },
+  "intro": {
+    "en": "Take one person from a central idea to a cited Legacy slide in four short steps: focus, check the evidence and why it matters, credit it out loud, and plan your next rehearsal. Try each step first, then compare with a hint and an example. Nothing here is saved or graded.",
+    "es": "Lleva a una persona desde una idea central hasta una diapositiva del legado con su cita en cuatro pasos cortos: enfoca, revisa la evidencia y por qué importa, dale crédito en voz alta y planea tu próximo ensayo. Intenta cada paso primero y luego compara con una pista y un ejemplo. Aquí nada se guarda ni se califica."
+  },
+  "semester": {
+    "spring": {
+      "en": "This semester, your speech teaches about a person important to Black history, chosen from the Black History Month list in the Heritage Month Research Hub. The practice below uses a fictional person.",
+      "es": "Este semestre, tu discurso enseña sobre una persona importante para la historia afroamericana, elegida de la lista del Mes de la Historia Afroamericana en el Centro de investigación del Mes de la Herencia. La práctica de abajo usa una persona ficticia."
+    },
+    "fall": {
+      "en": "This semester, your speech teaches about a person important to Hispanic heritage, chosen from the Hispanic Heritage Month list in the Heritage Month Research Hub. The practice below uses a fictional person.",
+      "es": "Este semestre, tu discurso enseña sobre una persona importante para la herencia hispana, elegida de la lista del Mes de la Herencia Hispana en el Centro de investigación del Mes de la Herencia. La práctica de abajo usa una persona ficticia."
+    }
+  },
+  "guide": {
+    "href": "#/unit/3/guide",
+    "label": {
+      "en": "Open the Module 3 guide (Research Hub)",
+      "es": "Abrir la guía del Módulo 3 (Centro de investigación)"
+    }
+  },
+  "questionLabel": {
+    "en": "Heritage Month practice question:",
+    "es": "Pregunta de práctica del Mes de la Herencia:"
+  },
+  "question": {
+    "en": "Who was Lorraine Hale, and why does her mural work still matter in Arroyo?",
+    "es": "¿Quién fue Lorraine Hale y por qué su trabajo con el mural todavía importa en Arroyo?"
+  },
+  "point": {
+    "en": "Your Legacy slide cue: Workshop · 40 sessions · 2025",
+    "es": "La pista de tu diapositiva del legado: Taller · 40 sesiones · 2025"
+  },
+  "note": {
+    "en": "Lorraine Hale, the Arroyo mural and every source in this rehearsal are fictional.",
+    "es": "Lorraine Hale, el mural de Arroyo y todas las fuentes de este ensayo son ficticios."
+  },
+  "ui": {
+    "start": {
+      "en": "Start the rehearsal",
+      "es": "Empezar el ensayo"
+    },
+    "stepOf": {
+      "en": "Step {n} of {t}",
+      "es": "Paso {n} de {t}"
+    },
+    "check": {
+      "en": "Check my thinking",
+      "es": "Revisar mi razonamiento"
+    },
+    "needChoose": {
+      "en": "Choose an option first, or use Next step to move on.",
+      "es": "Primero elige una opción, o usa Siguiente paso para continuar."
+    },
+    "needClue": {
+      "en": "Now answer the second question in this step.",
+      "es": "Ahora responde la segunda pregunta de este paso."
+    },
+    "needTry": {
+      "en": "Say your citation out loud and press “I said it out loud”, or type it first.",
+      "es": "Di tu cita en voz alta y presiona «Lo dije en voz alta», o escríbela primero."
+    },
+    "needCue": {
+      "en": "Choose a cue or draft your own first.",
+      "es": "Primero elige una pista o escribe la tuya."
+    },
+    "saidIt": {
+      "en": "I said it out loud",
+      "es": "Lo dije en voz alta"
+    },
+    "feedback": {
+      "en": "Feedback",
+      "es": "Retroalimentación"
+    },
+    "hint": {
+      "en": "Hint",
+      "es": "Pista"
+    },
+    "example": {
+      "en": "Examples",
+      "es": "Ejemplos"
+    },
+    "retry": {
+      "en": "Try this step again",
+      "es": "Intentar este paso otra vez"
+    },
+    "next": {
+      "en": "Next step",
+      "es": "Siguiente paso"
+    },
+    "prev": {
+      "en": "Previous step",
+      "es": "Paso anterior"
+    },
+    "finishBtn": {
+      "en": "Finish",
+      "es": "Terminar"
+    },
+    "exit": {
+      "en": "Exit the rehearsal",
+      "es": "Salir del ensayo"
+    },
+    "backLesson": {
+      "en": "Back to the last lesson",
+      "es": "Volver a la última lección"
+    },
+    "modules": {
+      "en": "My Modules",
+      "es": "Mis módulos"
+    },
+    "again": {
+      "en": "Rehearse again",
+      "es": "Ensayar otra vez"
+    },
+    "doneHead": {
+      "en": "You took one person from a central idea to a presentation",
+      "es": "Llevaste a una persona de una idea central a una presentación"
+    },
+    "doneBody": {
+      "en": "You focused a central idea, checked which claim the evidence supports and why it matters, credited the source out loud and planned your next rehearsal. Use the same moves for the real person you chose from the approved list.",
+      "es": "Enfocaste una idea central, revisaste qué afirmación respalda la evidencia y por qué importa, le diste crédito a la fuente en voz alta y planeaste tu próximo ensayo. Usa los mismos pasos con la persona real que elegiste de la lista aprobada."
+    },
+    "notSaved": {
+      "en": "Optional. Nothing you type is saved or sent; it clears when you leave.",
+      "es": "Opcional. Lo que escribas no se guarda ni se envía; se borra cuando sales."
+    },
+    "selfCheck": {
+      "en": "Did your citation include… (for you only; not saved or scored)",
+      "es": "¿Tu cita incluyó… (solo para ti; no se guarda ni se califica)"
+    },
+    "noGrade": {
+      "en": "Practice only: not graded, not saved, and it never affects SkillScore or your progress.",
+      "es": "Solo práctica: no se califica, no se guarda y nunca afecta tu SkillScore ni tu progreso."
+    },
+    "compare": {
+      "en": "See ideas",
+      "es": "Ver ideas"
+    }
+  },
+  "steps": [
+    {
+      "id": "focus",
+      "type": "choose",
+      "title": {
+        "en": "Focus your central idea",
+        "es": "Enfoca tu idea central"
+      },
+      "prompt": {
+        "en": "Choose the central idea that teaches and gives listeners a route, then name what makes it work.",
+        "es": "Elige la idea central que enseña y le da al público una ruta; luego nombra qué la hace funcionar."
+      },
+      "items": [
+        {
+          "id": "A",
+          "title": {
+            "en": "Everything about Lorraine Hale's life, from her birth to today",
+            "es": "Todo sobre la vida de Lorraine Hale, desde su nacimiento hasta hoy"
+          },
+          "feedback": {
+            "en": "You chose A. A whole life won't fit your speech time, and it gives listeners no route.",
+            "es": "Elegiste A. Una vida entera no cabe en el tiempo de tu discurso y no le da una ruta al público."
+          }
+        },
+        {
+          "id": "B",
+          "title": {
+            "en": "How Hale's roots, mural, setback and workshop add up to a lasting legacy",
+            "es": "Cómo las raíces, el mural, el obstáculo y el taller de Hale forman un legado duradero"
+          },
+          "feedback": {
+            "en": "You chose B. It teaches, it can be checked in sources and it follows the assigned order: roots, achievement, challenge, then legacy.",
+            "es": "Elegiste B. Enseña, se puede verificar en fuentes y sigue el orden asignado: raíces, logro, desafío y luego legado."
+          }
+        },
+        {
+          "id": "C",
+          "title": {
+            "en": "Why every single city in the country should copy Lorraine Hale's ideas now",
+            "es": "Por qué todas y cada una de las ciudades del país deberían copiar las ideas de Lorraine Hale"
+          },
+          "feedback": {
+            "en": "You chose C. “Should copy” asks listeners to act, which makes it persuasive. An informative speech teaches.",
+            "es": "Elegiste C. «Deberían copiar» le pide al público que actúe, y eso la vuelve persuasiva. Un discurso informativo enseña."
+          }
+        }
+      ],
+      "clues": {
+        "legend": {
+          "en": "What makes a central idea work for this speech?",
+          "es": "¿Qué hace que una idea central funcione para este discurso?"
+        },
+        "options": [
+          {
+            "id": "check",
+            "label": {
+              "en": "It can be checked in sources and fits the time",
+              "es": "Se puede verificar en fuentes y cabe en el tiempo"
+            },
+            "feedback": {
+              "en": "Yes. A focused, checkable idea lets you teach it well in the time you have.",
+              "es": "Sí. Una idea enfocada y verificable te permite enseñarla bien en el tiempo que tienes."
+            }
+          },
+          {
+            "id": "big",
+            "label": {
+              "en": "It sounds as impressive as possible",
+              "es": "Suena lo más impresionante posible"
+            },
+            "feedback": {
+              "en": "Impressive words can turn into overclaims. Listeners trust what you can support.",
+              "es": "Las palabras impresionantes pueden volverse exageraciones. El público confía en lo que puedes respaldar."
+            }
+          },
+          {
+            "id": "all",
+            "label": {
+              "en": "It covers every fact you found",
+              "es": "Cubre todos los datos que encontraste"
+            },
+            "feedback": {
+              "en": "Covering everything turns a speech into a list. Choose the facts that build the route.",
+              "es": "Cubrirlo todo convierte un discurso en una lista. Elige los datos que construyen la ruta."
+            }
+          }
+        ]
+      },
+      "hint": {
+        "en": "Teach, don't argue. Name the roots, one achievement, the challenge and why it still matters, in that order.",
+        "es": "Enseña, no argumentes. Nombra las raíces, un logro, el desafío y por qué todavía importa, en ese orden."
+      },
+      "examples": [
+        {
+          "en": "“Hale grew up in Arroyo, kept a mural going after its grant fell through, and the youth workshop she began still runs.”",
+          "es": "«Hale creció en Arroyo, sacó adelante un mural después de perder su subvención, y el taller juvenil que empezó sigue activo»."
+        }
+      ]
+    },
+    {
+      "id": "legacy",
+      "type": "choose",
+      "title": {
+        "en": "Check the evidence and why it matters",
+        "es": "Revisa la evidencia y por qué importa"
+      },
+      "prompt": {
+        "en": "Choose the sentence your sources support for the Legacy slide, then choose the sentence that explains why it matters.",
+        "es": "Elige la oración que respaldan tus fuentes para la diapositiva del legado; luego elige la oración que explica por qué importa."
+      },
+      "items": [
+        {
+          "id": "A",
+          "title": {
+            "en": "Hale began the youth workshop in 2023, and it met 40 times in 2025",
+            "es": "Hale empezó el taller juvenil en 2023, y se reunió 40 veces en 2025"
+          },
+          "meta": {
+            "en": "Arroyo Branch Library · Annual program report · 2025",
+            "es": "Biblioteca sucursal de Arroyo · Informe anual de programas · 2025"
+          },
+          "feedback": {
+            "en": "You chose A. The report states each part: who began it, when, and how often it met.",
+            "es": "Elegiste A. El informe dice cada parte: quién lo empezó, cuándo y cuántas veces se reunió."
+          }
+        },
+        {
+          "id": "B",
+          "title": {
+            "en": "Hale's mural solved every problem in the Arroyo neighborhood",
+            "es": "El mural de Hale resolvió todos los problemas del barrio Arroyo"
+          },
+          "meta": {
+            "en": "Unsigned blog · 2025",
+            "es": "Blog sin firma · 2025"
+          },
+          "feedback": {
+            "en": "You chose B. “Every problem” is an overclaim, and an unsigned blog can't support it.",
+            "es": "Elegiste B. «Todos los problemas» es una exageración, y un blog sin firma no puede respaldarla."
+          }
+        },
+        {
+          "id": "C",
+          "title": {
+            "en": "The mural brought hundreds of new businesses and shops to the Arroyo neighborhood",
+            "es": "El mural atrajo cientos de negocios y tiendas nuevos al barrio Arroyo"
+          },
+          "meta": {
+            "en": "No source listed",
+            "es": "Sin fuente"
+          },
+          "feedback": {
+            "en": "You chose C. No source says this, and even if businesses opened later, that alone wouldn't show the mural caused it.",
+            "es": "Elegiste C. Ninguna fuente lo dice, y aunque abrieran negocios después, eso solo no mostraría que el mural lo causó."
+          }
+        }
+      ],
+      "clues": {
+        "legend": {
+          "en": "Which sentence explains why it still matters?",
+          "es": "¿Qué oración explica por qué todavía importa?"
+        },
+        "options": [
+          {
+            "id": "meaning",
+            "label": {
+              "en": "“Her listen-first approach is still being passed on to young artists.”",
+              "es": "«Su forma de escuchar primero todavía se transmite a los jóvenes artistas»."
+            },
+            "feedback": {
+              "en": "Yes. It goes beyond the number and tells listeners what continues today.",
+              "es": "Sí. Va más allá del número y le dice al público lo que continúa hoy."
+            }
+          },
+          {
+            "id": "repeat",
+            "label": {
+              "en": "“The workshop met 40 times in 2025.”",
+              "es": "«El taller se reunió 40 veces en 2025»."
+            },
+            "feedback": {
+              "en": "That repeats the evidence. Significance says what the evidence means.",
+              "es": "Eso repite la evidencia. El significado dice lo que la evidencia quiere decir."
+            }
+          },
+          {
+            "id": "hype",
+            "label": {
+              "en": "“This proves she was the best artist ever.”",
+              "es": "«Esto prueba que fue la mejor artista de todos los tiempos»."
+            },
+            "feedback": {
+              "en": "A ranking like this is an overclaim the evidence can't support.",
+              "es": "Una clasificación así es una exageración que la evidencia no puede respaldar."
+            }
+          }
+        ]
+      },
+      "hint": {
+        "en": "Keep the claim inside what the source says, then add one sentence that tells listeners what still matters today.",
+        "es": "Mantén la afirmación dentro de lo que dice la fuente y luego agrega una oración que le diga al público lo que todavía importa hoy."
+      },
+      "examples": [
+        {
+          "en": "“The workshop Hale began still met 40 times in 2025. Her listen-first approach is still being passed on to young artists.”",
+          "es": "«El taller que empezó Hale todavía se reunió 40 veces en 2025. Su forma de escuchar primero todavía se transmite a los jóvenes artistas»."
+        }
+      ]
+    },
+    {
+      "id": "cite",
+      "type": "say",
+      "title": {
+        "en": "Credit it out loud",
+        "es": "Dale crédito en voz alta"
+      },
+      "prompt": {
+        "en": "Say one sentence that credits the source as the Legacy slide appears: who published it, what kind of source it is, and when. You can type it too, but you don't have to.",
+        "es": "Di una oración que le dé crédito a la fuente cuando aparezca la diapositiva del legado: quién la publicó, qué tipo de fuente es y cuándo. También puedes escribirla, pero no es obligatorio."
+      },
+      "detail": {
+        "en": "The detail: the youth workshop Hale began met 40 times in 2025.",
+        "es": "El dato: el taller juvenil que empezó Hale se reunió 40 veces en 2025."
+      },
+      "frame": {
+        "en": "According to [who]'s [year] [kind of source], …",
+        "es": "Según [tipo de fuente] de [año] de [quién], …"
+      },
+      "notesLabel": {
+        "en": "Type your citation (optional)",
+        "es": "Escribe tu cita (opcional)"
+      },
+      "checklist": [
+        {
+          "en": "Who published it",
+          "es": "Quién la publicó"
+        },
+        {
+          "en": "What kind of source it is",
+          "es": "Qué tipo de fuente es"
+        },
+        {
+          "en": "When",
+          "es": "Cuándo"
+        },
+        {
+          "en": "No web address read aloud",
+          "es": "Sin leer una dirección web en voz alta"
+        }
+      ],
+      "hint": {
+        "en": "Name the library, say it is an annual program report, give the year, then the detail. The full APA entry goes on your References slide.",
+        "es": "Nombra la biblioteca, di que es un informe anual de programas, da el año y luego el dato. La entrada completa en APA va en tu diapositiva de referencias."
+      },
+      "examples": [
+        {
+          "en": "“According to the Arroyo Branch Library's 2025 annual program report, the youth workshop Hale began met 40 times that year.”",
+          "es": "«Según el informe anual de programas de 2025 de la Biblioteca sucursal de Arroyo, el taller juvenil que empezó Hale se reunió 40 veces ese año»."
+        },
+        {
+          "en": "“The Arroyo Branch Library reports that in 2025, former youth volunteers led most of the workshop's 40 sessions.”",
+          "es": "«La Biblioteca sucursal de Arroyo informa que en 2025 antiguos jóvenes voluntarios dirigieron la mayoría de las 40 sesiones del taller»."
+        }
+      ]
+    },
+    {
+      "id": "reflect",
+      "type": "reflect",
+      "title": {
+        "en": "Plan your next rehearsal",
+        "es": "Planea tu próximo ensayo"
+      },
+      "prompt": {
+        "en": "Think about the real person you chose. Answer in your head, aloud to a partner, or in the box. Nothing is required.",
+        "es": "Piensa en la persona real que elegiste. Responde mentalmente, en voz alta con tu pareja de trabajo o en el cuadro. Nada es obligatorio."
+      },
+      "prompts": [
+        {
+          "en": "Which step was hardest for your person: focusing, checking the evidence, or explaining why it matters?",
+          "es": "¿Qué paso fue más difícil con tu persona: enfocar, revisar la evidencia o explicar por qué importa?"
+        },
+        {
+          "en": "What is one fact you still need to verify, and which source will you check?",
+          "es": "¿Qué dato todavía necesitas verificar y qué fuente vas a revisar?"
+        },
+        {
+          "en": "Which part of your speech will you rehearse first, and who could give you one piece of feedback?",
+          "es": "¿Qué parte de tu discurso vas a ensayar primero y quién podría darte un comentario?"
+        }
+      ],
+      "notesLabel": {
+        "en": "Your plan (optional)",
+        "es": "Tu plan (opcional)"
+      },
+      "hint": {
+        "en": "Pick one small next step you can do in your next class, like checking one date or saying one citation aloud.",
+        "es": "Elige un paso pequeño que puedas hacer en tu próxima clase, como revisar una fecha o decir una cita en voz alta."
+      },
+      "examples": [
+        {
+          "en": "“Explaining why it matters was hardest. I'll reread my Gale article for one later effect and practise my Legacy slide with a partner.”",
+          "es": "«Explicar por qué importa fue lo más difícil. Voy a releer mi artículo de Gale para buscar un efecto posterior y practicar mi diapositiva del legado con una pareja de trabajo»."
+        },
+        {
+          "en": "“I still need to verify the year of one award. I'll check it in two sources before it goes on my slide.”",
+          "es": "«Todavía necesito verificar el año de un premio. Lo revisaré en dos fuentes antes de ponerlo en mi diapositiva»."
+        }
+      ]
+    }
+  ]
+}

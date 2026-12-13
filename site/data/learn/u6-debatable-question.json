@@ -1,0 +1,474 @@
+{
+  "schema": 1,
+  "id": "u6-debatable-question",
+  "version": "0.1.1",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C7 original bilingual draft; proposed placement w13d2; localized instructional graphics."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "From a question to a position",
+    "es": "De una pregunta a una postura"
+  },
+  "summary": {
+    "en": "What makes a question worth arguing with evidence?",
+    "es": "¿Qué hace que una pregunta merezca debatirse con evidencia?"
+  },
+  "essentialQuestion": {
+    "en": "What makes a question worth arguing with evidence?",
+    "es": "¿Qué hace que una pregunta merezca debatirse con evidencia?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 6,
+    "module": "persuasive",
+    "topic": "debatable-question",
+    "textbook": [
+      {
+        "chapter": 13
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can choose a debatable ProCon question I can argue with evidence.",
+      "es": "Puedo elegir una pregunta debatible de ProCon que pueda defender con evidencia."
+    },
+    "lang": {
+      "en": "I can state a position with \"I believe ___ because ___.\"",
+      "es": "Puedo expresar una postura con \"Creo que ___ porque ___\"."
+    },
+    "college": {
+      "en": "I can explain the five steps of Monroe's Motivated Sequence from an annotated example.",
+      "es": "Puedo explicar los cinco pasos de la secuencia motivada de Monroe a partir de un ejemplo anotado."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "term": {
+        "en": "Proposition",
+        "es": "Proposición"
+      },
+      "def": {
+        "en": "A position a speaker wants listeners to accept.",
+        "es": "Postura que el orador desea que el público acepte."
+      }
+    },
+    {
+      "id": "term-2",
+      "term": {
+        "en": "Debatable",
+        "es": "Debatible"
+      },
+      "def": {
+        "en": "Open to reasonable disagreement and evidence.",
+        "es": "Abierto a desacuerdos razonables y evidencia."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts) — Chapter 13: Persuasive Speaking",
+      "author": "Kris Barton and Barbara G. Tucker, via GALILEO Open Learning Materials",
+      "publisher": "Open textbook registry",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/13:_Persuasive_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Edition 4.2 (OpenALG Manifold) — Chapter 13: Persuasive Speaking",
+      "author": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
+      "publisher": "Open textbook registry",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/6a02c010-0f1e-409f-8045-4202248041a4",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 13,
+      "title": {
+        "en": "Persuasive Speaking",
+        "es": "Persuasive Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/13:_Persuasive_Speaking",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 13,
+      "title": {
+        "en": "Persuasive Speaking",
+        "es": "Persuasive Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/6a02c010-0f1e-409f-8045-4202248041a4",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "From a question to a position",
+        "es": "De una pregunta a una postura"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "What makes a question worth arguing with evidence?",
+          "For the high school assignment, choose a Britannica ProCon question you can answer with a clear position."
+        ],
+        "es": [
+          "¿Qué hace que una pregunta merezca debatirse con evidencia?",
+          "Para la tarea de preparatoria, elige una pregunta de Britannica ProCon que puedas responder con una postura clara."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u6-debatable-question/scene-civic-argument.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student presents before classmates with civic imagery on the classroom screen.",
+          "es": "Un estudiante expone ante sus compañeros con imágenes cívicas en la pantalla del aula."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "term-1",
+        "term-2"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "A fair question is ___; one possible position is ___."
+          ],
+          "es": [
+            "Una pregunta justa es ___; una postura posible es ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Choose a question with real alternatives",
+        "es": "Elige una pregunta con alternativas reales"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "For the high school assignment, choose a Britannica ProCon question you can answer with a clear position. A debatable question permits reasonable disagreement. A factual lookup, such as the number of days in a week, does not need a persuasive speech. Check that credible evidence is available for your chosen side and its alternatives."
+        ],
+        "es": [
+          "Para la tarea de preparatoria, elige una pregunta de Britannica ProCon que puedas responder con una postura clara. Una pregunta debatible permite desacuerdos razonables. Una consulta factual, como cuántos días tiene una semana, no requiere un discurso persuasivo. Comprueba que haya evidencia creíble para tu postura y las alternativas."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-debatable-question/concept-1.en.svg",
+          "es": "media/learn/u6-debatable-question/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Choose a question with real alternatives: Fact lookup; Debatable decision; When does the bus leave?; Should there be a later bus?.",
+          "es": "Elige una pregunta con alternativas reales: Consulta factual; Decisión debatible; ¿Cuándo sale el autobús?; ¿Debería haber un autobús más tarde?."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Frame a manageable question",
+        "es": "Formula una pregunta manejable"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Narrow a broad issue to a specific decision or judgment. For instance, instead of arguing about all transportation, ask whether a school should add a particular transportation option. Avoid loaded wording that assumes one side is foolish. College students instead use the community-action pathway and identify a real decision-maker."
+        ],
+        "es": [
+          "Reduce un asunto amplio a una decisión o juicio concreto. Por ejemplo, en vez de debatir todo el transporte, pregunta si una escuela debería añadir una opción específica de transporte. Evita palabras tendenciosas que presupongan que una postura es absurda. Los estudiantes universitarios siguen la vía de acción comunitaria e identifican a quien puede tomar la decisión."
+        ]
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the examples",
+        "es": "Compara los ejemplos"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "text": {
+            "en": "Should a school offer a later activity bus?",
+            "es": "¿Debería una escuela ofrecer un autobús más tarde para actividades?"
+          },
+          "why": {
+            "en": "A specific policy has benefits, costs and alternatives to investigate.",
+            "es": "Una política concreta tiene beneficios, costos y alternativas que investigar."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "text": {
+            "en": "What time does the existing bus leave?",
+            "es": "¿A qué hora sale el autobús actual?"
+          },
+          "why": {
+            "en": "A schedule answers the question without a persuasive position.",
+            "es": "Un horario responde la pregunta sin una postura persuasiva."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which question best supports an evidence-based position?",
+          "es": "¿Qué pregunta permite mejor una postura basada en evidencia?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Should the library extend its evening hours?",
+              "es": "¿Debería la biblioteca ampliar su horario nocturno?"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Benefits and costs can be investigated and debated.",
+              "es": "Se pueden investigar y debatir beneficios y costos."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "How many libraries are in the city?",
+              "es": "¿Cuántas bibliotecas hay en la ciudad?"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "That is a factual lookup.",
+              "es": "Esa es una consulta factual."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Why do only careless people oppose longer hours?",
+              "es": "¿Por qué solo las personas irresponsables se oponen a ampliar el horario?"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The wording attacks opponents rather than framing a fair issue.",
+              "es": "La redacción ataca a quienes discrepan en vez de plantear un asunto justo."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Benefits and costs can be investigated and debated.",
+          "es": "Se pueden investigar y debatir beneficios y costos."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it with a partner",
+        "es": "Pruébalo con un compañero"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "High school: choose a ProCon question and say both possible positions fairly. College: identify a community issue and discuss its possible decision-maker.",
+        "es": "Preparatoria: elige una pregunta de ProCon y expresa ambas posturas con justicia. Universidad: identifica un problema comunitario y comenta quién podría decidir al respecto."
+      },
+      "frames": {
+        "en": [
+          "A fair question is ___; one possible position is ___."
+        ],
+        "es": [
+          "Una pregunta justa es ___; una postura posible es ___."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze your choices",
+        "es": "Universidad: analiza tus decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "path": "col",
+      "body": {
+        "en": [
+          "Use Monroe’s sequence: attention (show relevance), need (document a problem), satisfaction (propose a feasible remedy), visualization (show likely outcomes), action (ask a decision-maker for a specific step). The sequence is a planning framework, not proof: substantiate each claim and distinguish likely results from guaranteed ones.",
+          "Hypothetical example: attention—invite listeners to imagine waiting after a club meeting; need—verify transport barriers; satisfaction—propose a feasible bus pilot; visualization—describe possible gains and trade-offs; action—ask the authorized decision-maker to review the pilot by a specific date. Research the facts and authority before making this a real proposal."
+        ],
+        "es": [
+          "Usa la secuencia de Monroe: atención (muestra relevancia), necesidad (documenta un problema), satisfacción (propón una solución viable), visualización (muestra resultados probables), acción (pide un paso concreto a quien decide). La secuencia organiza el discurso, no demuestra la propuesta: sustenta cada afirmación y distingue resultados probables de garantías.",
+          "Ejemplo hipotético: atención—invita al público a imaginar la espera tras una reunión de un club; necesidad—verifica barreras de transporte; satisfacción—propón una prueba piloto viable de autobús; visualización—describe posibles beneficios y costos; acción—pide a quien tiene autoridad revisar la prueba para una fecha concreta. Investiga los datos y la autoridad antes de convertirlo en una propuesta real."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-debatable-question/concept-2.en.svg",
+          "es": "media/learn/u6-debatable-question/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Monroe’s five steps: Attention; Need; Satisfaction; Visualization; Action.",
+          "es": "Los cinco pasos de Monroe: Atención; Necesidad; Satisfacción; Visualización; Acción."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Benefits and costs can be investigated and debated.",
+          "A manageable issue gives research a purpose."
+        ],
+        "es": [
+          "Se pueden investigar y debatir beneficios y costos.",
+          "Un asunto manejable da propósito a la investigación."
+        ]
+      }
+    }
+  ]
+}

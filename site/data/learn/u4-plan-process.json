@@ -1,0 +1,538 @@
+{
+  "schema": 1,
+  "id": "u4-plan-process",
+  "version": "0.1.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C5 original bilingual draft with localized visual assets and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-27",
+      "by": "Claude, integrating ChatGPT's C10.8R representation correction (instructor-requested)",
+      "note": "C10.8R: draft representation correction and full-resolution practice artwork (c07); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Choose and Plan a Demonstration",
+    "es": "Elige y planifica una demostración"
+  },
+  "summary": {
+    "en": "Choose a safe process you can actually demonstrate.",
+    "es": "Elige un proceso seguro que realmente puedas demostrar."
+  },
+  "essentialQuestion": {
+    "en": "What makes a process suitable for a classroom speech?",
+    "es": "¿Qué hace que un proceso sea adecuado para un discurso en clase?"
+  },
+  "minutes": {
+    "hs": 9,
+    "col": 11
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 4,
+    "module": "demonstration",
+    "topic": "plan-process",
+    "textbook": [
+      {
+        "chapter": 12
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can choose a process to demonstrate and plan its steps within the prop rules.",
+      "es": "Puedo elegir un proceso para demostrar y planear sus pasos siguiendo las reglas de utilería."
+    },
+    "lang": {
+      "en": "I can write steps as clear commands.",
+      "es": "Puedo escribir los pasos como instrucciones claras."
+    },
+    "college": {
+      "en": "I can justify a process structure and its dependencies.",
+      "es": "Puedo justificar la estructura de un proceso y sus dependencias."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "process",
+      "term": {
+        "en": "process",
+        "es": "proceso"
+      },
+      "def": {
+        "en": "A series of actions that produces an outcome.",
+        "es": "Serie de acciones que produce un resultado."
+      },
+      "pronounce": {
+        "en": "PRAH-sess"
+      },
+      "cognate": true
+    },
+    {
+      "id": "prop",
+      "term": {
+        "en": "prop",
+        "es": "objeto de demostración"
+      },
+      "def": {
+        "en": "An object used to show or explain an action.",
+        "es": "Objeto usado para mostrar o explicar una acción."
+      },
+      "pronounce": {
+        "en": "prop"
+      }
+    },
+    {
+      "id": "chronological",
+      "term": {
+        "en": "chronological",
+        "es": "cronológico"
+      },
+      "def": {
+        "en": "Arranged in time order.",
+        "es": "Organizado en orden temporal."
+      },
+      "pronounce": {
+        "en": "kron-uh-LOJ-ih-kul"
+      },
+      "cognate": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 12: Informative Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/12:_Informative_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 12: Informative Speaking",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f7799e5d-8193-4fd2-b1f5-76344844d646",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 12,
+      "title": {
+        "en": "Informative Speaking",
+        "es": "Informative Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/12:_Informative_Speaking",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 12,
+      "title": {
+        "en": "Informative Speaking",
+        "es": "Informative Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/f7799e5d-8193-4fd2-b1f5-76344844d646",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Choose and Plan a Demonstration",
+        "es": "Elige y planifica una demostración"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Choose a safe process you can actually demonstrate. The high school assignment calls for 4–6 clear steps, 3–5 minutes and one credible source cited aloud. College calls for 4–6 minutes, two credible sources cited aloud with credentials, a preparation outline and explanations of why steps matter. Both use real, approved props. Follow the current assignment, not an old handout."
+        ],
+        "es": [
+          "Elige un proceso seguro que realmente puedas demostrar. La tarea de preparatoria pide 4–6 pasos claros, 3–5 minutos y una fuente confiable citada oralmente. La universitaria pide 4–6 minutos, dos fuentes confiables citadas oralmente con credenciales, un esquema de preparación y explicaciones de por qué importan los pasos. Ambas usan objetos reales autorizados. Sigue la tarea actual, no una hoja antigua."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u4-plan-process/scene-repotting-a-plant.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student shows a potted plant with tools and supplies arranged on the demonstration table.",
+          "es": "Una estudiante muestra una planta en maceta con herramientas y materiales organizados en la mesa de demostración."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "process",
+        "prop",
+        "chronological"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "To begin, you need ___. Next, ___."
+          ],
+          "es": [
+            "Para empezar, necesitas ___. Luego, ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Screen your topic",
+        "es": "Evalúa tu tema"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Check that your process fits the time, audience, available space and approved materials. No dangerous items, flames or food needing cooking in class. If a process is not permitted, choose a different safe topic; do not assume a model or photo replaces required live props without teacher approval. Ask before bringing unfamiliar items."
+        ],
+        "es": [
+          "Comprueba que tu proceso se ajuste al tiempo, público, espacio y materiales autorizados. No se permiten objetos peligrosos, llamas ni alimentos que necesiten cocinarse en clase. Si un proceso no está permitido, elige otro tema seguro; no supongas que un modelo o foto sustituye objetos reales requeridos sin permiso del profesor. Pregunta antes de traer objetos desconocidos."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u4-plan-process/concept-1.en.svg",
+          "es": "media/learn/u4-plan-process/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "A suitable classroom demonstration: Safe — Approved materials only.; Visible — Listeners can see the action.; Manageable — Fits the assignment time.; Teachable — Steps have clear outcomes..",
+          "es": "Una demostración adecuada para el aula: Segura — Solo materiales autorizados.; Visible — El público puede ver la acción.; Manejable — Se ajusta al tiempo asignado.; Enseñable — Los pasos tienen resultados claros.."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Plan steps before slides",
+        "es": "Planifica los pasos antes de las diapositivas"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "List materials, then order the actions so each step prepares the next. Mark where a beginner might need a check or explanation. For a simple safe paper fold, you could lay out paper, fold, mark a crease, and check the final shape. Test the sequence using real materials."
+        ],
+        "es": [
+          "Enumera materiales y ordena las acciones para que cada paso prepare el siguiente. Marca dónde una persona principiante podría necesitar una comprobación o explicación. Para un doblez sencillo y seguro, puedes colocar papel, doblarlo, marcar el pliegue y comprobar la forma final. Prueba la secuencia con materiales reales."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u4-plan-process/concept-2.en.svg",
+          "es": "media/learn/u4-plan-process/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Example: plan a simple paper fold: Prepare — Lay out the paper.; Fold — Bring edges together.; Crease — Press the fold gently.; Check — Edges align; show the result.. Four drawings show a flat sheet, the upper edge moving down, a folded sheet and aligned edges.",
+          "es": "Ejemplo: planifica un doblez sencillo: Prepara — Coloca el papel.; Dobla — Junta los bordes.; Marca — Presiona suavemente el pliegue.; Comprueba — Bordes alineados; muestra el resultado.. Cuatro dibujos muestran una hoja plana, el borde superior bajando, una hoja doblada y los bordes alineados."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Manageable",
+            "es": "Manejable"
+          },
+          "text": {
+            "en": "Teach a simple paper bookmark using approved paper props.",
+            "es": "Enseña un marcador sencillo con papel autorizado."
+          },
+          "why": {
+            "en": "The steps are visible and can fit a short presentation.",
+            "es": "Los pasos son visibles y caben en una exposición breve."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Unsuitable",
+            "es": "Inadecuada"
+          },
+          "text": {
+            "en": "Choose a process requiring an open flame in class.",
+            "es": "Elige un proceso que requiere una llama abierta en clase."
+          },
+          "why": {
+            "en": "The current prop rules prohibit flames.",
+            "es": "Las reglas actuales prohíben llamas."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which plan best meets the demonstration assignment?",
+          "es": "¿Qué plan cumple mejor la tarea de demostración?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Choose a dangerous process because it looks dramatic.",
+              "es": "Elegir un proceso peligroso porque parece dramático."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Safety and prop rules come first.",
+              "es": "La seguridad y las reglas de objetos van primero."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Choose a safe, approved process and rehearse its visible steps.",
+              "es": "Elegir un proceso seguro y autorizado y ensayar sus pasos visibles."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. It supports a teachable live demonstration.",
+              "es": "Sí. Apoya una demostración en vivo que se puede enseñar."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Use a slideshow only and assume props are optional.",
+              "es": "Usar solo diapositivas y suponer que los objetos son opcionales."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The current assignment requires real props unless the teacher authorizes a change.",
+              "es": "La tarea actual requiere objetos reales salvo autorización del profesor."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Choose a safe, approved process. Plan and test the order.",
+          "es": "Elige un proceso seguro y autorizado. Planifica y prueba el orden."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Describe a possible safe process to a partner. Name the materials, state your opening benefit and list the steps in order. Ask which step needs clarification.",
+        "es": "Describe un posible proceso seguro a tu pareja de trabajo. Nombra materiales, indica el beneficio inicial y enumera los pasos en orden. Pregunta cuál necesita aclaración."
+      },
+      "frames": {
+        "en": [
+          "To begin, you need ___. Next, ___."
+        ],
+        "es": [
+          "Para empezar, necesitas ___. Luego, ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas and follow classroom expectations."
+        ],
+        "es": [
+          "Usa tus propias ideas y sigue las expectativas de la clase."
+        ]
+      },
+      "image": {
+        "src": "media/learn/u4-plan-process/u4-plan-process-c07-c108r.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student sorts colored paper and cue cards beside finished paper models.",
+          "es": "Una estudiante organiza papel de colores y tarjetas de apoyo junto a figuras de papel terminadas."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "inline",
+        "width": 1672,
+        "height": 941,
+        "caption": {
+          "en": "Illustration: organize approved materials and plan the sequence before rehearsing.",
+          "es": "Ilustración: organiza los materiales autorizados y planifica la secuencia antes de ensayar."
+        }
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Compare chronological and spatial organization for the same safe process. Explain when time order is essential and when location-based description supports understanding. Identify dependencies that cannot be reordered."
+        ],
+        "es": [
+          "Compara organización cronológica y espacial para el mismo proceso seguro. Explica cuándo es esencial el orden temporal y cuándo la descripción por ubicación ayuda a comprender. Identifica dependencias que no pueden reordenarse."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Choose a safe, approved process.",
+          "Plan and test the order.",
+          "Follow the current pathway requirements."
+        ],
+        "es": [
+          "Elige un proceso seguro y autorizado.",
+          "Planifica y prueba el orden.",
+          "Sigue los requisitos actuales de tu modalidad."
+        ]
+      }
+    }
+  ]
+}

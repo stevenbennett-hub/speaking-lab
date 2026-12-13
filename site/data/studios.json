@@ -1,5 +1,47 @@
 {
- "$comment": "Module 1 beta: no studios (each leads to an omitted surface).",
+ "$comment": "Module 1 beta: no studios (each leads to an omitted surface). Dec 13 (all-six candidate): two entries listed as held so the lessons that name them validate; neither links anywhere.",
  "version": 1,
- "experiences": []
+ "experiences": [
+  {
+   "id": "ad-detective",
+   "kind": "experience",
+   "status": "held",
+   "units": [
+    6
+   ],
+   "introduces": 6,
+   "audience": "all",
+   "featured": true,
+   "title": {
+    "en": "Ad Detective: The Art of Persuasion",
+    "es": "Ad Detective: El arte de la persuasión"
+   },
+   "blurb": {
+    "en": "Investigate six fictional ads for persuasive appeals, logical fallacies, misleading claims and ethical persuasion.",
+    "es": "Investiga seis anuncios ficticios para encontrar apelaciones persuasivas, falacias lógicas, afirmaciones engañosas y persuasión ética."
+   },
+   "$comment": "Dec 13, 2026 (all-six candidate): referenced by a Modules 2-6 lesson; shown as an unavailable button. The preview copy of Ad Detective does not load (the preview build rewrites the link to it); linking the live app needs a decision."
+  },
+  {
+   "id": "apa-academy",
+   "kind": "studio",
+   "status": "held",
+   "units": [
+    2,
+    3,
+    6
+   ],
+   "introduces": 2,
+   "audience": "col",
+   "title": {
+    "en": "APA Academy",
+    "es": "Academia APA"
+   },
+   "blurb": {
+    "en": "For the authorized college pathway: APA 7 citations and references, each rule checked against official APA Style guidance, with correction and matching challenges. Not concurrent enrollment or college credit.",
+    "es": "Para el nivel universitario autorizado: citas y referencias APA 7, cada regla verificada con la guía oficial de APA Style, con retos de corrección y de relacionar. No es inscripción simultánea ni crédito universitario."
+   },
+   "$comment": "Dec 13, 2026 (all-six candidate): referenced by a Modules 2-6 lesson; shown as an unavailable button. College research studio; not part of this preview."
+  }
+ ]
 }

@@ -1,0 +1,537 @@
+{
+  "$comment": "Module 5 end-of-module rehearsal \"Find the Turning Point\" (PRIVATE, draft, Dec 12, 2026; approved in the project chat). Rendered by js/unitreview.js (kind \"rehearsal\", typed steps choose / pickDraft / partner / reflect, with a story passage) on #/review/u5, replacing \"Coming soon\". The practice story is invented and extends the lessons' own example (\"I froze at the piano; my friend counted me in; I began again; I learned to recover\"). Students never have to share their own story here. Text only: no art (brief A3, \"find the missing turning point\", stays a separate decision). Nothing is stored, sent, graded or scored; no SkillScore, completion gate, award, microphone or audio, and course progress is untouched. Status draft: the production filter leaves it out; all copy needs instructor review and fluent Spanish review.",
+  "schema": 1,
+  "kind": "rehearsal",
+  "unit": 5,
+  "backLesson": "u5-narrative-rehearsal",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "reviewBasis": {
+    "instructor": "pending: Claude draft, not yet reviewed by Mr. Bennett",
+    "fluentSpanish": "pending: independent fluent Spanish review has not been done"
+  },
+  "title": {
+    "en": "Find the Turning Point",
+    "es": "Encuentra el punto de giro"
+  },
+  "eyebrow": {
+    "en": "Module 5 rehearsal · about 6–8 minutes · not graded",
+    "es": "Ensayo del Módulo 5 · unos 6 a 8 minutos · sin calificación"
+  },
+  "intro": {
+    "en": "The turning point is the moment a story changes direction. Practise it in four short steps with an invented story: find the missing turning point, show it with details, tell it to a partner with a pause, and plan your own story. Working alone? Step 3 has a sample partner. Nothing here is saved or graded.",
+    "es": "El punto de giro es el momento en que una historia cambia de dirección. Practícalo en cuatro pasos cortos con una historia inventada: encuentra el punto de giro que falta, muéstralo con detalles, cuéntalo a tu pareja de trabajo con una pausa y planea tu propia historia. ¿Trabajas solo? El paso 3 tiene una pareja de ejemplo. Aquí nada se guarda ni se califica."
+  },
+  "questionLabel": {
+    "en": "Practice story:",
+    "es": "Historia de práctica:"
+  },
+  "question": {
+    "en": "“The Recital” (about 30 seconds)",
+    "es": "«El recital» (unos 30 segundos)"
+  },
+  "point": {
+    "en": "Goal: listeners can tell exactly when the story changes.",
+    "es": "Meta: el público puede notar exactamente cuándo cambia la historia."
+  },
+  "note": {
+    "en": "This story is invented for practice. Your own story is true, and you choose what to share; you never have to share it here.",
+    "es": "Esta historia es inventada para practicar. Tu propia historia es verdadera, y tú eliges qué compartir; nunca tienes que compartirla aquí."
+  },
+  "ui": {
+    "start": {
+      "en": "Start the rehearsal",
+      "es": "Empezar el ensayo"
+    },
+    "stepOf": {
+      "en": "Step {n} of {t}",
+      "es": "Paso {n} de {t}"
+    },
+    "check": {
+      "en": "Check my thinking",
+      "es": "Revisar mi razonamiento"
+    },
+    "needChoose": {
+      "en": "Choose an option first, or use Next step to move on.",
+      "es": "Primero elige una opción, o usa Siguiente paso para continuar."
+    },
+    "needClue": {
+      "en": "Now answer the second question in this step.",
+      "es": "Ahora responde la segunda pregunta de este paso."
+    },
+    "needTry": {
+      "en": "Say your citation out loud and press “I said it out loud”, or type it first.",
+      "es": "Di tu cita en voz alta y presiona «Lo dije en voz alta», o escríbela primero."
+    },
+    "needCue": {
+      "en": "Choose a version or write your own first.",
+      "es": "Primero elige una versión o escribe la tuya."
+    },
+    "saidIt": {
+      "en": "I said it out loud",
+      "es": "Lo dije en voz alta"
+    },
+    "feedback": {
+      "en": "Feedback",
+      "es": "Retroalimentación"
+    },
+    "hint": {
+      "en": "Hint",
+      "es": "Pista"
+    },
+    "example": {
+      "en": "Examples",
+      "es": "Ejemplos"
+    },
+    "retry": {
+      "en": "Try this step again",
+      "es": "Intentar este paso otra vez"
+    },
+    "next": {
+      "en": "Next step",
+      "es": "Siguiente paso"
+    },
+    "prev": {
+      "en": "Previous step",
+      "es": "Paso anterior"
+    },
+    "finishBtn": {
+      "en": "Finish",
+      "es": "Terminar"
+    },
+    "exit": {
+      "en": "Exit the rehearsal",
+      "es": "Salir del ensayo"
+    },
+    "backLesson": {
+      "en": "Back to the last lesson",
+      "es": "Volver a la última lección"
+    },
+    "modules": {
+      "en": "My Modules",
+      "es": "Mis módulos"
+    },
+    "again": {
+      "en": "Rehearse again",
+      "es": "Ensayar otra vez"
+    },
+    "doneHead": {
+      "en": "You found the turning point and made it land",
+      "es": "Encontraste el punto de giro y lo hiciste resaltar"
+    },
+    "doneBody": {
+      "en": "You found the moment the story changes, showed it with details instead of labelling it, paused so a listener could hear it, and planned your own story. Your story is true, and you choose what to share.",
+      "es": "Encontraste el momento en que cambia la historia, lo mostraste con detalles en lugar de nombrarlo, hiciste una pausa para que el público lo notara y planeaste tu propia historia. Tu historia es verdadera, y tú eliges qué compartir."
+    },
+    "notSaved": {
+      "en": "Optional. Nothing you type is saved or sent; it clears when you leave.",
+      "es": "Opcional. Lo que escribas no se guarda ni se envía; se borra cuando sales."
+    },
+    "selfCheck": {
+      "en": "Did your citation include… (for you only; not saved or scored)",
+      "es": "¿Tu cita incluyó… (solo para ti; no se guarda ni se califica)"
+    },
+    "noGrade": {
+      "en": "Practice only: not graded, not saved, and it never affects SkillScore or your progress.",
+      "es": "Solo práctica: no se califica, no se guarda y nunca afecta tu SkillScore ni tu progreso."
+    },
+    "compare": {
+      "en": "See ideas",
+      "es": "Ver ideas"
+    },
+    "readAloud": {
+      "en": "Read these directions aloud, in this order:",
+      "es": "Lee estas instrucciones en voz alta, en este orden:"
+    },
+    "stuckLegend": {
+      "en": "Where did your partner get stuck?",
+      "es": "¿Dónde se atoró tu pareja de trabajo?"
+    },
+    "nowhere": {
+      "en": "Nowhere; they finished",
+      "es": "En ninguna parte; terminó"
+    },
+    "soloBtn": {
+      "en": "Working alone? Show a sample partner",
+      "es": "¿Trabajas solo? Mostrar una pareja de ejemplo"
+    },
+    "needPartner": {
+      "en": "Choose where your partner heard the change, or open the sample partner.",
+      "es": "Elige dónde escuchó tu pareja el cambio, o abre la pareja de ejemplo."
+    }
+  },
+  "steps": [
+    {
+      "id": "find",
+      "type": "choose",
+      "title": {
+        "en": "Find the missing turning point",
+        "es": "Encuentra el punto de giro que falta"
+      },
+      "prompt": {
+        "en": "One part of this story is missing. Choose the sentence that turns the story around, then say what makes it a turning point.",
+        "es": "Falta una parte de esta historia. Elige la oración que cambia el rumbo de la historia; luego di qué la convierte en un punto de giro."
+      },
+      "passage": {
+        "label": {
+          "en": "The story so far",
+          "es": "La historia hasta ahora"
+        },
+        "lines": [
+          {
+            "en": "Hook: “Have you ever forgotten something you practised a hundred times?”",
+            "es": "Gancho: «¿Alguna vez olvidaste algo que practicaste cien veces?»"
+          },
+          {
+            "en": "Setting: At my first piano recital, I walked out to a tall black piano in a quiet room.",
+            "es": "Ambiente: En mi primer recital de piano, salí hacia un piano negro y alto en una sala silenciosa."
+          },
+          {
+            "en": "Build-up: I put my hands on the keys, and every note I had practised disappeared.",
+            "es": "Desarrollo: Puse las manos en el teclado y todas las notas que había practicado desaparecieron."
+          },
+          {
+            "en": "Turning point: ______",
+            "es": "Punto de giro: ______"
+          },
+          {
+            "en": "After: I played the whole piece, a little shaky, but I finished.",
+            "es": "Después: Toqué toda la pieza, un poco nerviosa, pero terminé."
+          },
+          {
+            "en": "Lesson: Now, when I freeze, I count myself in and start again.",
+            "es": "Lección: Ahora, cuando me quedo en blanco, cuento hasta cuatro y vuelvo a empezar."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "A",
+          "title": {
+            "en": "The recital hall had rows of red chairs and a tall black piano under a light.",
+            "es": "La sala tenía filas de sillas rojas y un piano negro y alto bajo una luz."
+          },
+          "feedback": {
+            "en": "You chose A. It describes the setting, which the story already has. Nothing changes in this sentence.",
+            "es": "Elegiste A. Describe el ambiente, que la historia ya tiene. En esta oración no cambia nada."
+          }
+        },
+        {
+          "id": "B",
+          "title": {
+            "en": "My friend leaned over and whispered, “One, two, three, four,” and my fingers found the chord.",
+            "es": "Mi amiga se inclinó y susurró: «Uno, dos, tres, cuatro», y mis dedos encontraron el acorde."
+          },
+          "feedback": {
+            "en": "You chose B. It's the moment the story changes direction: frozen before it, playing after it.",
+            "es": "Elegiste B. Es el momento en que la historia cambia de dirección: en blanco antes, tocando después."
+          }
+        },
+        {
+          "id": "C",
+          "title": {
+            "en": "Everyone clapped at the very end, and afterward my whole family and I all went out together for pizza.",
+            "es": "Todos aplaudieron al final, y después toda mi familia y yo fuimos juntos a comer pizza a un lugar cercano."
+          },
+          "feedback": {
+            "en": "You chose C. That's what happened after. It's a resolution, not the moment that changed things.",
+            "es": "Elegiste C. Eso es lo que pasó después. Es una resolución, no el momento que cambió las cosas."
+          }
+        }
+      ],
+      "clues": {
+        "legend": {
+          "en": "What makes it a turning point?",
+          "es": "¿Qué la convierte en un punto de giro?"
+        },
+        "options": [
+          {
+            "id": "change",
+            "label": {
+              "en": "It changes the direction of the story",
+              "es": "Cambia la dirección de la historia"
+            },
+            "feedback": {
+              "en": "Yes. A turning point is a decision, discovery or event after which things go differently.",
+              "es": "Sí. Un punto de giro es una decisión, un descubrimiento o un suceso después del cual las cosas van de otra manera."
+            }
+          },
+          {
+            "id": "detail",
+            "label": {
+              "en": "It has the most details",
+              "es": "Tiene más detalles"
+            },
+            "feedback": {
+              "en": "Details help listeners picture a moment, but a detailed sentence can still be setting, like A.",
+              "es": "Los detalles ayudan a imaginar un momento, pero una oración detallada puede seguir siendo ambiente, como A."
+            }
+          },
+          {
+            "id": "end",
+            "label": {
+              "en": "It comes near the end",
+              "es": "Viene cerca del final"
+            },
+            "feedback": {
+              "en": "The turning point usually comes after the build-up, but the end of a story is the resolution and the lesson.",
+              "es": "El punto de giro suele venir después del desarrollo, pero el final de una historia es la resolución y la lección."
+            }
+          }
+        ]
+      },
+      "hint": {
+        "en": "Ask: what was true before this moment, and what is true after it? If nothing is different, it isn't the turning point.",
+        "es": "Pregunta: ¿qué era cierto antes de este momento y qué es cierto después? Si nada cambia, no es el punto de giro."
+      },
+      "examples": [
+        {
+          "en": "Before: I froze. Turning point: my friend counted me in. After: I played.",
+          "es": "Antes: me quedé en blanco. Punto de giro: mi amiga marcó el ritmo. Después: toqué."
+        }
+      ]
+    },
+    {
+      "id": "show",
+      "type": "pickDraft",
+      "title": {
+        "en": "Show it, don't label it",
+        "es": "Muéstralo, no lo nombres"
+      },
+      "prompt": {
+        "en": "Choose the version that lets listeners picture the turning point, or write your own.",
+        "es": "Elige la versión que permite al público imaginar el punto de giro, o escribe la tuya."
+      },
+      "items": [
+        {
+          "id": "A",
+          "title": {
+            "en": "Then something happened, and after that everything was a lot better for me.",
+            "es": "Entonces pasó algo, y después todo fue mucho mejor para mí."
+          },
+          "feedback": {
+            "en": "You chose A. “Something happened” hides the turning point. Listeners can't tell what changed or why.",
+            "es": "Elegiste A. «Pasó algo» esconde el punto de giro. El público no sabe qué cambió ni por qué."
+          }
+        },
+        {
+          "id": "B",
+          "title": {
+            "en": "Her whisper, “One, two, three, four,” cut through the silence, and my fingers moved.",
+            "es": "Su susurro, «Uno, dos, tres, cuatro», rompió el silencio, y mis dedos se movieron."
+          },
+          "feedback": {
+            "en": "You chose B. A sound and an action listeners can picture show the change without naming a feeling.",
+            "es": "Elegiste B. Un sonido y una acción que el público puede imaginar muestran el cambio sin nombrar un sentimiento."
+          }
+        },
+        {
+          "id": "C",
+          "title": {
+            "en": "I was really, really nervous, and then all of a sudden I was much less nervous than before.",
+            "es": "Estaba muy, muy nerviosa, y de repente me sentí mucho menos nerviosa que antes de empezar a tocar."
+          },
+          "feedback": {
+            "en": "You chose C. It labels feelings instead of showing what happened. Try a detail: what did you hear, see or do?",
+            "es": "Elegiste C. Nombra sentimientos en lugar de mostrar lo que pasó. Prueba un detalle: ¿qué escuchaste, viste o hiciste?"
+          }
+        }
+      ],
+      "notesLabel": {
+        "en": "Write your own version (optional)",
+        "es": "Escribe tu propia versión (opcional)"
+      },
+      "draftFeedback": {
+        "en": "Compare your version with the examples: does it name something listeners can hear, see or feel happen, and is it clear what changed?",
+        "es": "Compara tu versión con los ejemplos: ¿nombra algo que el público puede escuchar, ver o sentir que pasa, y queda claro qué cambió?"
+      },
+      "hint": {
+        "en": "Swap a feeling word for one detail: a sound, a movement or something someone said.",
+        "es": "Cambia una palabra de sentimiento por un detalle: un sonido, un movimiento o algo que alguien dijo."
+      },
+      "examples": [
+        {
+          "en": "“In the silence, I heard her whisper, ‘One, two, three, four,’ and my hands started to move.”",
+          "es": "«En el silencio, la oí susurrar: “Uno, dos, tres, cuatro”, y mis manos empezaron a moverse»."
+        },
+        {
+          "en": "“She tapped the edge of the bench four times. On the fourth tap, I played the first chord.”",
+          "es": "«Ella tocó el borde del banco cuatro veces. Al cuarto golpe, toqué el primer acorde»."
+        }
+      ]
+    },
+    {
+      "id": "partner",
+      "type": "partner",
+      "title": {
+        "en": "Tell it with a pause",
+        "es": "Cuéntala con una pausa"
+      },
+      "prompt": {
+        "en": "Tell the practice story to a partner from the cues. Pause for a breath just before the turning point. Then ask: where did you hear the story change?",
+        "es": "Cuenta la historia de práctica a tu pareja usando las pistas. Haz una pausa breve justo antes del punto de giro. Luego pregunta: ¿dónde escuchaste que cambiaba la historia?"
+      },
+      "readLabel": {
+        "en": "Tell it from these cues, in your own words:",
+        "es": "Cuéntala con estas pistas, con tus propias palabras:"
+      },
+      "read": [
+        {
+          "id": "hook",
+          "title": {
+            "en": "Forgot something practised 100 times?",
+            "es": "¿Olvidaste algo practicado 100 veces?"
+          }
+        },
+        {
+          "id": "setting",
+          "title": {
+            "en": "First recital · tall black piano · quiet room",
+            "es": "Primer recital · piano negro y alto · sala silenciosa"
+          }
+        },
+        {
+          "id": "build",
+          "title": {
+            "en": "Hands on keys · every note gone",
+            "es": "Manos en el teclado · todas las notas desaparecen"
+          }
+        },
+        {
+          "id": "turn",
+          "title": {
+            "en": "(pause) Friend whispers “1, 2, 3, 4” · first chord",
+            "es": "(pausa) Mi amiga susurra «1, 2, 3, 4» · primer acorde"
+          }
+        },
+        {
+          "id": "after",
+          "title": {
+            "en": "Shaky, but finished",
+            "es": "Nerviosa, pero terminé"
+          }
+        },
+        {
+          "id": "lesson",
+          "title": {
+            "en": "Now I count myself in",
+            "es": "Ahora cuento hasta cuatro"
+          }
+        }
+      ],
+      "tips": [
+        {
+          "en": "Speak from the cues, not a script.",
+          "es": "Habla con las pistas, no con un guion."
+        },
+        {
+          "en": "Your partner listens without looking at the screen and says where the story changed for them.",
+          "es": "Tu pareja escucha sin mirar la pantalla y dice dónde cambió la historia para ella."
+        }
+      ],
+      "stuckLegend": {
+        "en": "Where did your partner hear the story change?",
+        "es": "¿Dónde escuchó tu pareja que cambiaba la historia?"
+      },
+      "nowhere": {
+        "en": "They couldn't tell",
+        "es": "No pudo notarlo"
+      },
+      "solo": {
+        "en": "Sample partner: “I thought the change was when everyone clapped. You went through the counting part so fast that I almost missed it.”",
+        "es": "Pareja de ejemplo: «Pensé que el cambio fue cuando todos aplaudieron. Contaste la parte del conteo tan rápido que casi no la noté»."
+      },
+      "soloFeedback": {
+        "en": "The sample partner missed the turning point because it went by too fast. Slow down and pause just before it, so listeners feel the change.",
+        "es": "La pareja de ejemplo no notó el punto de giro porque pasó muy rápido. Habla más despacio y haz una pausa justo antes, para que el público sienta el cambio."
+      },
+      "stuckFeedback": {
+        "hook": {
+          "en": "If the hook felt like the change, it may be too dramatic for an opening. The hook raises a question; the turning point answers it.",
+          "es": "Si el gancho pareció el cambio, quizá es demasiado dramático para un inicio. El gancho plantea una pregunta; el punto de giro la responde."
+        },
+        "setting": {
+          "en": "The setting gives context. If your partner heard a change here, the build-up may need to come through more clearly.",
+          "es": "El ambiente da contexto. Si tu pareja escuchó un cambio aquí, quizá el desarrollo necesita notarse más."
+        },
+        "build": {
+          "en": "The build-up is the problem, not the change. Your partner heard the tension; now make the next moment stand out.",
+          "es": "El desarrollo es el problema, no el cambio. Tu pareja escuchó la tensión; ahora haz que el siguiente momento resalte."
+        },
+        "turn": {
+          "en": "Your partner heard the turning point where you meant it. The pause worked.",
+          "es": "Tu pareja escuchó el punto de giro donde querías. La pausa funcionó."
+        },
+        "after": {
+          "en": "If the change seemed to come after, the turning point went by too fast. Slow down and pause just before it.",
+          "es": "Si el cambio pareció venir después, el punto de giro pasó muy rápido. Habla más despacio y haz una pausa justo antes."
+        },
+        "lesson": {
+          "en": "If the lesson felt like the change, listeners may have missed the moment itself. Give the turning point its own pause and detail.",
+          "es": "Si la lección pareció el cambio, quizá el público no notó el momento mismo. Dale al punto de giro su propia pausa y su detalle."
+        },
+        "none": {
+          "en": "If your partner couldn't tell, try again with a longer pause and one clear detail, like the whispered count.",
+          "es": "Si tu pareja no pudo notarlo, inténtalo otra vez con una pausa más larga y un detalle claro, como el conteo susurrado."
+        }
+      },
+      "hint": {
+        "en": "A short pause before the turning point tells listeners “this matters”. Slow down for that one sentence.",
+        "es": "Una pausa breve antes del punto de giro le dice al público «esto importa». Habla más despacio en esa oración."
+      },
+      "examples": [
+        {
+          "en": "Partner: “I heard the change when your friend counted, because you stopped for a second right before it.”",
+          "es": "Pareja: «Escuché el cambio cuando tu amiga contó, porque te detuviste un segundo justo antes»."
+        }
+      ]
+    },
+    {
+      "id": "reflect",
+      "type": "reflect",
+      "title": {
+        "en": "Plan your own story",
+        "es": "Planea tu propia historia"
+      },
+      "prompt": {
+        "en": "Think about the true story you might tell. Answer in your head, aloud to a partner, or in the box. Nothing is required, and you choose what to share.",
+        "es": "Piensa en la historia verdadera que podrías contar. Responde mentalmente, en voz alta con tu pareja de trabajo o en el cuadro. Nada es obligatorio, y tú eliges qué compartir."
+      },
+      "prompts": [
+        {
+          "en": "What is the turning point in your story: the moment things went differently?",
+          "es": "¿Cuál es el punto de giro de tu historia: el momento en que las cosas cambiaron?"
+        },
+        {
+          "en": "What one detail could show that moment instead of labelling it?",
+          "es": "¿Qué detalle podría mostrar ese momento en lugar de nombrarlo?"
+        },
+        {
+          "en": "Where on your cue card will you mark the pause?",
+          "es": "¿Dónde vas a marcar la pausa en tu tarjeta de pistas?"
+        }
+      ],
+      "notesLabel": {
+        "en": "Your plan (optional)",
+        "es": "Tu plan (opcional)"
+      },
+      "hint": {
+        "en": "Write the turning point as one short cue, and draw a mark before it to remind you to pause.",
+        "es": "Escribe el punto de giro como una pista corta, y dibuja una marca antes para recordar la pausa."
+      },
+      "examples": [
+        {
+          "en": "“Turning point: coach hands me the ball. Detail: the buzzer at the end of the game. I'll put a slash before it on my card.”",
+          "es": "«Punto de giro: el entrenador me da el balón. Detalle: el timbre al final del partido. Pondré una raya antes en mi tarjeta»."
+        },
+        {
+          "en": "“My story is a funny one about a mixed-up recipe. The turning point is when I finally asked my aunt.”",
+          "es": "«Mi historia es divertida, sobre una receta confundida. El punto de giro es cuando por fin le pregunté a mi tía»."
+        }
+      ]
+    }
+  ]
+}

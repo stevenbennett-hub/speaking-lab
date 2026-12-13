@@ -1,0 +1,542 @@
+{
+  "schema": 1,
+  "id": "u2-listening-peer-feedback",
+  "version": "0.1.2",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C3 original bilingual draft, with localized instructional diagrams and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.6 artwork package (instructor-requested)",
+      "note": "C10.6 cinematic opening photograph on c01 (fictional people and settings; any printed or on-screen text is illustrative only), with bilingual alt text and caption. No lesson text, objective, check, journal or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Listening and Useful Peer Feedback",
+    "es": "Escucha y retroalimentación útil"
+  },
+  "summary": {
+    "en": "Listening is active meaning-making.",
+    "es": "Escuchar implica construir significado de forma activa."
+  },
+  "essentialQuestion": {
+    "en": "What feedback helps a speaker improve?",
+    "es": "¿Qué retroalimentación ayuda a mejorar a un orador?"
+  },
+  "minutes": {
+    "hs": 7,
+    "col": 9
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 2,
+    "module": "research",
+    "topic": "listening-peer-feedback",
+    "textbook": [
+      {
+        "chapter": 2
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can give respectful, specific peer feedback on a speech.",
+      "es": "Puedo dar retroalimentación respetuosa y específica sobre un discurso."
+    },
+    "lang": {
+      "en": "I can use feedback frames that name a strength and a next step.",
+      "es": "Puedo usar marcos de retroalimentación que nombran una fortaleza y un siguiente paso."
+    },
+    "college": {
+      "en": "I can distinguish observation from interpretation in peer feedback.",
+      "es": "Puedo distinguir observación e interpretación en la retroalimentación."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "active-listening",
+      "term": {
+        "en": "active listening",
+        "es": "escucha activa"
+      },
+      "pronounce": {
+        "en": "AK-tiv LIS-uh-ning"
+      },
+      "def": {
+        "en": "Paying attention, interpreting and checking understanding.",
+        "es": "Prestar atención, interpretar y comprobar la comprensión."
+      }
+    },
+    {
+      "id": "feedback",
+      "term": {
+        "en": "feedback",
+        "es": "retroalimentación"
+      },
+      "pronounce": {
+        "en": "FEED-bak"
+      },
+      "def": {
+        "en": "Information about a message or performance that can guide improvement.",
+        "es": "Información sobre un mensaje o una actuación que puede orientar mejoras."
+      }
+    },
+    {
+      "id": "specific",
+      "term": {
+        "en": "specific",
+        "es": "específico"
+      },
+      "pronounce": {
+        "en": "spuh-SIF-ik"
+      },
+      "cognate": true,
+      "def": {
+        "en": "Focused on an identifiable detail rather than a vague judgment.",
+        "es": "Centrado en un detalle identificable, no en un juicio vago."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original examples and diagrams; aligned with existing pacing. No legacy text or imagery reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 2: Audience Analysis and Listening",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/02:_Audience_Analysis_and_Listening",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 2: Audience Analysis and Listening",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/927fb18f-265e-4677-8ea5-794bd68f3338",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 2,
+      "title": {
+        "en": "Audience Analysis and Listening",
+        "es": "Audience Analysis and Listening (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/02:_Audience_Analysis_and_Listening",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 2,
+      "title": {
+        "en": "Audience Analysis and Listening",
+        "es": "Audience Analysis and Listening (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/927fb18f-265e-4677-8ea5-794bd68f3338",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Listening and Useful Peer Feedback",
+        "es": "Escucha y retroalimentación útil"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Listening is active meaning-making. You can understand an idea without agreeing with it. During presentations, close your district computer and put away earbuds unless an approved accommodation requires their use. Useful feedback helps the next attempt, not just the last performance."
+        ],
+        "es": [
+          "Escuchar implica construir significado de forma activa. Puedes comprender una idea sin estar de acuerdo. Durante las presentaciones, cierra tu computadora del distrito y guarda los audífonos, salvo que una adaptación autorizada requiera su uso. La retroalimentación útil ayuda a mejorar el próximo intento, no solo el anterior."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u2-listening-peer-feedback/u2-listening-peer-feedback-c01-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "Two students discuss a written draft at a desk while one points with a pen and the other listens.",
+          "es": "Dos estudiantes comentan un borrador escrito en un escritorio mientras uno señala con un bolígrafo y la otra escucha."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration: useful peer feedback can help improve the next draft or speech attempt.",
+          "es": "Ilustración: una retroalimentación útil puede ayudar a mejorar el siguiente borrador o intento de discurso."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "active-listening",
+        "feedback",
+        "specific"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "One strength was ___ because ___. Next time, try ___."
+          ],
+          "es": [
+            "Una fortaleza fue ___ porque ___. La próxima vez, intenta ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Listen before judging",
+        "es": "Escucha antes de juzgar"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Notice the main idea and supporting detail. Check whether distractions, assumptions or an emotional reaction are affecting your interpretation. During the speech, follow audience norms. Afterward, ask a relevant question or paraphrase the point before offering feedback."
+        ],
+        "es": [
+          "Identifica la idea principal y un detalle de apoyo. Comprueba si las distracciones, suposiciones o reacciones emocionales afectan tu interpretación. Durante el discurso, sigue las normas del público. Después, haz una pregunta pertinente o parafrasea la idea antes de dar retroalimentación."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-listening-peer-feedback/concept-1.en.svg",
+          "es": "media/learn/u2-listening-peer-feedback/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Active listening: Attend — Focus on the message.; Interpret — Identify the main idea.; Respond — Check understanding..",
+          "es": "Escucha activa: Atiende — Céntrate en el mensaje.; Interpreta — Identifica la idea principal.; Responde — Comprueba la comprensión.."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Name a strength and next step",
+        "es": "Nombra una fortaleza y un paso"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A useful comment connects an observable behavior with an effect and a next step. Instead of “good job,” describe what helped you follow the message. Then suggest one manageable improvement. Avoid judging a person’s accent, identity or disability."
+        ],
+        "es": [
+          "Un comentario útil conecta una conducta observable con su efecto y un paso siguiente. En vez de «bien hecho», describe qué te ayudó a seguir el mensaje. Luego sugiere una mejora alcanzable. Evita juzgar el acento, la identidad o la discapacidad de alguien."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-listening-peer-feedback/concept-2.en.svg",
+          "es": "media/learn/u2-listening-peer-feedback/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Useful feedback: Observe — You paused after the example.; Effect — I could follow the idea.; Next step — Pause before the conclusion..",
+          "es": "Retroalimentación útil: Observa — Hiciste una pausa tras el ejemplo.; Efecto — Pude seguir la idea.; Paso siguiente — Haz una pausa antes del cierre.."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Actionable",
+            "es": "Accionable"
+          },
+          "text": {
+            "en": "Your opening question caught my attention. Try previewing your main points next.",
+            "es": "Tu pregunta inicial captó mi atención. Intenta anticipar los puntos principales después."
+          },
+          "why": {
+            "en": "It identifies a strength and a possible improvement.",
+            "es": "Identifica una fortaleza y una posible mejora."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Vague judgment",
+            "es": "Juicio vago"
+          },
+          "text": {
+            "en": "You are bad at speeches.",
+            "es": "No sabes dar discursos."
+          },
+          "why": {
+            "en": "It labels the person instead of identifying a change.",
+            "es": "Etiqueta a la persona en vez de identificar un cambio."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which comment is most useful after a practice speech?",
+          "es": "¿Qué comentario es más útil después de practicar un discurso?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Your example helped me understand. Slow down slightly during the explanation.",
+              "es": "Tu ejemplo me ayudó a entender. Habla un poco más despacio durante la explicación."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Correct: specific evidence and a manageable next step.",
+              "es": "Correcto: evidencia específica y un paso alcanzable."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Your speech was fine.",
+              "es": "Tu discurso estuvo bien."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Encouragement is useful, but this does not explain what worked.",
+              "es": "El ánimo ayuda, pero no explica qué funcionó."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "You should copy my entire delivery style.",
+              "es": "Deberías copiar todo mi estilo de expresión."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Feedback should help the speaker communicate, not impose your style.",
+              "es": "La retroalimentación debe ayudar al orador, no imponer tu estilo."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Listen for meaning. Describe a specific strength.",
+          "es": "Escucha para comprender. Describe una fortaleza específica."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "A partner explains a familiar activity for 30 seconds. Give one specific strength and one next step, then switch roles.",
+        "es": "Tu pareja de trabajo explica una actividad conocida durante 30 segundos. Da una fortaleza específica y un paso siguiente; luego intercambien los papeles."
+      },
+      "frames": {
+        "en": [
+          "One strength was ___ because ___. Next time, try ___."
+        ],
+        "es": [
+          "Una fortaleza fue ___ porque ___. La próxima vez, intenta ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas. Ask for clarification if needed."
+        ],
+        "es": [
+          "Usa tus propias ideas. Pide aclaraciones si las necesitas."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Separate observation from interpretation. “I missed the transition” describes your experience; “you were unprepared” infers a cause. Explain how feedback anchored in the message and rubric can reduce unfair judgments."
+        ],
+        "es": [
+          "Separa observación e interpretación. «No capté la transición» describe tu experiencia; «no te preparaste» supone una causa. Explica cómo la retroalimentación basada en el mensaje y la rúbrica puede reducir juicios injustos."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "lab",
+      "heading": {
+        "en": "Apply your learning",
+        "es": "Aplica lo aprendido"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "links": [
+        {
+          "lab": "listenlab",
+          "why": {
+            "en": "Apply these ideas using the existing course activity.",
+            "es": "Aplica estas ideas usando la actividad existente del curso."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Listen for meaning.",
+          "Describe a specific strength.",
+          "Offer a realistic next step."
+        ],
+        "es": [
+          "Escucha para comprender.",
+          "Describe una fortaleza específica.",
+          "Ofrece un paso siguiente realista."
+        ]
+      }
+    }
+  ]
+}

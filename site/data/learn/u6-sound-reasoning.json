@@ -1,0 +1,472 @@
+{
+  "schema": 1,
+  "id": "u6-sound-reasoning",
+  "version": "0.1.1",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C7 original bilingual draft; proposed placement w14d1; localized instructional graphics."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-27",
+      "by": "ChatGPT / Claude integration",
+      "note": "C10.10: added draft persuasive-speaking illustration(s) (c01); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Sound reasoning and common fallacies",
+    "es": "Razonamiento sólido y falacias comunes"
+  },
+  "summary": {
+    "en": "When does evidence actually justify a conclusion?",
+    "es": "¿Cuándo justifica la evidencia una conclusión?"
+  },
+  "essentialQuestion": {
+    "en": "When does evidence actually justify a conclusion?",
+    "es": "¿Cuándo justifica la evidencia una conclusión?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 6,
+    "module": "persuasive",
+    "topic": "sound-reasoning",
+    "textbook": [
+      {
+        "chapter": 14
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can explain sound reasoning and identify common logical fallacies.",
+      "es": "Puedo explicar un razonamiento sólido e identificar falacias lógicas comunes."
+    },
+    "lang": {
+      "en": "I can define fallacy names such as bandwagon, ad hominem and false choice.",
+      "es": "Puedo definir nombres de falacias como efecto de arrastre, ad hominem y falso dilema."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "term": {
+        "en": "Inference",
+        "es": "Inferencia"
+      },
+      "def": {
+        "en": "A conclusion drawn from evidence and reasoning.",
+        "es": "Conclusión extraída de evidencia y razonamiento."
+      }
+    },
+    {
+      "id": "term-2",
+      "term": {
+        "en": "Fallacy",
+        "es": "Falacia"
+      },
+      "def": {
+        "en": "A flaw in reasoning that weakens an argument.",
+        "es": "Fallo de razonamiento que debilita un argumento."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts) — Chapter 14: Logical Reasoning",
+      "author": "Kris Barton and Barbara G. Tucker, via GALILEO Open Learning Materials",
+      "publisher": "Open textbook registry",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/14:_Logical_Reasoning",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Edition 4.2 (OpenALG Manifold) — Chapter 14: Logical Reasoning",
+      "author": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
+      "publisher": "Open textbook registry",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/eeac0a9a-bf33-4c56-8da7-6b2230af5c8e",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 14,
+      "title": {
+        "en": "Logical Reasoning",
+        "es": "Logical Reasoning (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/14:_Logical_Reasoning",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 14,
+      "title": {
+        "en": "Logical Reasoning",
+        "es": "Logical Reasoning (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/eeac0a9a-bf33-4c56-8da7-6b2230af5c8e",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Sound reasoning and common fallacies",
+        "es": "Razonamiento sólido y falacias comunes"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "When does evidence actually justify a conclusion?",
+          "Strong reasoning connects credible, relevant and sufficient evidence to a conclusion."
+        ],
+        "es": [
+          "¿Cuándo justifica la evidencia una conclusión?",
+          "El razonamiento sólido conecta evidencia creíble, pertinente y suficiente con una conclusión."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u6-sound-reasoning/u6-sound-reasoning-c01-c1010.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "Two students sit at a library table, reviewing a printed page as one gestures.",
+          "es": "Dos estudiantes revisan una hoja impresa en una mesa de la biblioteca mientras uno gesticula."
+        },
+        "caption": {
+          "en": "Discuss what evidence actually supports and what alternative explanations remain. The pictured document is not evidence.",
+          "es": "Comenten qué apoya realmente la evidencia y qué explicaciones alternativas quedan. El documento de la imagen no es evidencia."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "term-1",
+        "term-2"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "The evidence suggests ___, but we still need ___."
+          ],
+          "es": [
+            "La evidencia sugiere ___, pero aún necesitamos ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Test the connection",
+        "es": "Pon a prueba la conexión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Strong reasoning connects credible, relevant and sufficient evidence to a conclusion. A generalization from examples needs a sufficiently representative set. An analogy depends on relevant similarities. A causal claim needs evidence that distinguishes cause from coincidence and alternative explanations. A conclusion should be no stronger than the evidence permits."
+        ],
+        "es": [
+          "El razonamiento sólido conecta evidencia creíble, pertinente y suficiente con una conclusión. Una generalización a partir de ejemplos necesita un conjunto suficientemente representativo. Una analogía depende de similitudes pertinentes. Una afirmación causal requiere evidencia que distinga causa de coincidencia y explicaciones alternativas. La conclusión no debe superar lo que permite la evidencia."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-sound-reasoning/concept-1.en.svg",
+          "es": "media/learn/u6-sound-reasoning/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Test the connection: Evidence; Reasoning; Qualified conclusion.",
+          "es": "Pon a prueba la conexión: Evidencia; Razonamiento; Conclusión matizada."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Recognize a faulty shortcut",
+        "es": "Reconoce un atajo defectuoso"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A hasty generalization draws a broad conclusion from too little or unrepresentative evidence. A false dilemma treats limited options as if they were the only possibilities. A false cause assumes causation from sequence or association alone. An ad hominem attacks a person instead of addressing the argument. Explain the flaw rather than merely naming it."
+        ],
+        "es": [
+          "Una generalización apresurada extrae una conclusión amplia de evidencia escasa o poco representativa. Un falso dilema trata opciones limitadas como si fueran las únicas posibilidades. Una falsa causa supone causalidad solo por secuencia o asociación. Un ataque personal critica a una persona en vez de responder al argumento. Explica el fallo, no solo su nombre."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-sound-reasoning/concept-2.en.svg",
+          "es": "media/learn/u6-sound-reasoning/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Recognize a faulty shortcut: Weak inference; Better inference; Three people → everyone; Three people → investigate further.",
+          "es": "Reconoce un atajo defectuoso: Inferencia débil; Mejor inferencia; Tres personas → todos; Tres personas → investigar más."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the examples",
+        "es": "Compara los ejemplos"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "text": {
+            "en": "Three classmates missed the bus; we should check broader attendance and transportation data.",
+            "es": "Tres compañeros perdieron el autobús; debemos consultar datos más amplios de asistencia y transporte."
+          },
+          "why": {
+            "en": "The conclusion recognizes the limits of the sample.",
+            "es": "La conclusión reconoce los límites de la muestra."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "text": {
+            "en": "Three classmates missed the bus; therefore nobody can get to school.",
+            "es": "Tres compañeros perdieron el autobús; por tanto nadie puede llegar a la escuela."
+          },
+          "why": {
+            "en": "This is a hasty generalization.",
+            "es": "Es una generalización apresurada."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "What is wrong with “Attendance rose after a new poster appeared, so the poster caused the rise”?",
+          "es": "¿Qué falla en «La asistencia aumentó después de un cartel nuevo, así que el cartel causó el aumento»?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Attendance can never be measured.",
+              "es": "La asistencia nunca se puede medir."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Attendance can be measured; the inference is the issue.",
+              "es": "La asistencia se puede medir; el problema es la inferencia."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "The sequence alone does not rule out other causes.",
+              "es": "La secuencia por sí sola no descarta otras causas."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Causation requires more support than a sequence in time.",
+              "es": "La causalidad exige más apoyo que una secuencia temporal."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "The poster is necessarily irrelevant.",
+              "es": "El cartel es necesariamente irrelevante."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The poster might matter, but evidence is needed.",
+              "es": "El cartel podría influir, pero hace falta evidencia."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Causation requires more support than a sequence in time.",
+          "es": "La causalidad exige más apoyo que una secuencia temporal."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it with a partner",
+        "es": "Pruébalo con un compañero"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Give a partner a claim and one piece of evidence. Ask what alternative explanation or missing evidence should be considered.",
+        "es": "Da a un compañero una afirmación y una evidencia. Pregunta qué explicación alternativa o evidencia faltante debe considerarse."
+      },
+      "frames": {
+        "en": [
+          "The evidence suggests ___, but we still need ___."
+        ],
+        "es": [
+          "La evidencia sugiere ___, pero aún necesitamos ___."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze your choices",
+        "es": "Universidad: analiza tus decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "path": "col",
+      "body": {
+        "en": [
+          "Analyze a causal argument by naming a plausible confounding factor and evidence that could help distinguish explanations. Distinguish logical validity from factual truth: a valid deductive form still needs true premises for a sound argument."
+        ],
+        "es": [
+          "Analiza un argumento causal nombrando un posible factor de confusión y evidencia que ayude a distinguir explicaciones. Distingue validez lógica de verdad factual: una forma deductiva válida aún necesita premisas verdaderas para ser un argumento sólido."
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Causation requires more support than a sequence in time.",
+          "Evaluate the link between evidence and conclusion."
+        ],
+        "es": [
+          "La causalidad exige más apoyo que una secuencia temporal.",
+          "Evalúa la conexión entre evidencia y conclusión."
+        ]
+      }
+    }
+  ]
+}

@@ -14,14 +14,18 @@
   // Private checkpoints (Dec 12, 2026): optional extra games, each in its own file (data/games/<id>.json, one "game"), so the
   // approved speech-games.json stays unchanged. A draft extra shows only in a review build (data-sl-review) or on this
   // computer (localhost); the release gate refuses any games file that is not approved, so drafts never reach a public build.
-  var EXTRA = ["tongue-twisters"];
+  var EXTRA = ["tongue-twisters", "debate-me"];
   var reviewOk = function () { return doc.documentElement.getAttribute("data-sl-review") === "1" || /^(localhost|127\.0\.0\.1)$/.test(root.location.hostname); };
   var getJson = function (u) { return root.fetch(u, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
-  var ready = getJson("data/games/speech-games.json")
+  /* Dec 13 (all-six review candidate; Scout's handoff): a draft extra listed in data/preview-scope.json (draftGames, with its
+     recorded approval) shows on the preview, labelled as a draft. Without that record nothing changes. */
+  var scoped = [];
+  var ready = getJson("data/preview-scope.json").then(function (s) { scoped = s && s.schema === 1 && s.draftGames && s.draftGames.approval && s.draftGames.approval.statement && Array.isArray(s.draftGames.games) ? s.draftGames.games : []; })
+    .then(function () { return getJson("data/games/speech-games.json"); })
     .then(function (d) {
       D = d && d.schema === 1 && Array.isArray(d.games) ? d : null; if (!D) return null;
       return Promise.all(EXTRA.map(function (id) { return getJson("data/games/" + id + ".json"); })).then(function (xs) {
-        xs.forEach(function (x) { if (x && x.schema === 1 && x.game && x.game.id && (x.status === "approved" || reviewOk())) D.games.push(Object.assign({ draft: x.status !== "approved" }, x.game)); });
+        xs.forEach(function (x) { if (x && x.schema === 1 && x.game && x.game.id && (x.status === "approved" || reviewOk() || scoped.indexOf(x.game.id) >= 0)) D.games.push(Object.assign({ draft: x.status !== "approved" }, x.game)); });
       });
     })
     .then(function () { var r = X.route && X.route(); if (r && r.name === "games") X.refresh(); return !!D; });
@@ -41,7 +45,8 @@
   function resetWs() { S.ws = { pair: null, seen: [], choice: null, step: "draw", alone: false }; }
   function resetB2b() { S.b2b = { version: null, role: null, round: 1, show: false, cmp: false, grid: {}, pic: 0 }; }
   function resetTt() { S.tt = { lang: null, level: null, idx: { easy: 0, challenge: 0 }, step: "see", chunk: 0, wrapped: false }; }
-  resetImp(); resetWs(); resetB2b(); resetTt();
+  function resetDm(keepTimer) { var tm = S.dm && keepTimer ? S.dm.timer : false; S.dm = { topic: null, side: null, step: "claim", timer: tm, refl: null, switched: false, notes: { claim: "", rebut: "" } }; }
+  resetImp(); resetWs(); resetB2b(); resetTt(); resetDm();
   function draw(list, seen) { var n = list.length, pool = []; for (var i = 0; i < n; i++) if (seen.indexOf(i) < 0) pool.push(i); if (!pool.length) { seen.length = 0; for (i = 0; i < n; i++) pool.push(i); } var k = pool[Math.floor(Math.random() * pool.length)]; seen.push(k); return k; }
   function topics() { var g = game("impromptu"), all = root.IMP_TOPICS || []; return all.filter(function (t) { return g && g.categories.indexOf(t.c) >= 0; }); }
 
@@ -255,14 +260,51 @@
     return frame(tx(g.title), b, "tongue-twisters");
   }
 
+  /* ---------- 5. Debate Me / Debate conmigo (private checkpoint, Dec 12, 2026; draft) ----------
+     A practice debate against a built-in practice opponent: prewritten, balanced counterarguments (one per topic and side),
+     never a live chat or AI. Choose a topic and a side, say a claim and reason aloud (optional notes), reveal the counter,
+     answer it with a starter, switch sides, reflect. The practice timer is optional and off by default (page memory only).
+     Notes live in page memory only (never stored or sent) and clear on Start over, a new topic or leaving the game. */
+  function dmNotes(k, label) {
+    return '<p class="gm-notes"><label for="gm-dm-' + k + '">' + esc(label) + '</label><textarea id="gm-dm-' + k + '" rows="2" data-gm-dm-notes="' + k + '" autocomplete="off" spellcheck="true" aria-describedby="gm-dm-nh">' + esc(S.dm.notes[k]) + "</textarea></p>";
+  }
+  function debateMe() {
+    var g = game("debate-me"), s = S.dm, b = "", tp = s.topic ? g.topics.filter(function (x) { return x.id === s.topic; })[0] : null;
+    b += (g.draft ? '<p class="gm-badge">' + esc(tx(g.draftBadge)) + "</p>" : "") + '<p class="sl2-lead">' + esc(tx(g.blurb)) + "</p>";
+    b += '<div class="gm-opts"><label class="app-check gm-switch"><input type="checkbox" data-gm-dm-timer' + (s.timer ? " checked" : "") + "> " + esc(G(g, "timerOn")) + '</label><p class="sl2-small">' + esc(G(g, "timerNote")) + "</p></div>";
+    b += '<fieldset class="app-fs gm-fs"><legend>' + esc(G(g, "chooseTopic")) + "</legend>" + g.topics.map(function (x) { return '<label class="app-radio"><input type="radio" name="gm-dm-topic" value="' + x.id + '" data-gm-dm-topic' + (s.topic === x.id ? " checked" : "") + "> " + esc(tx(x.question)) + "</label>"; }).join("") + "</fieldset>";
+    if (tp) b += '<fieldset class="app-fs gm-fs"><legend>' + esc(G(g, "chooseSide")) + "</legend>" + ["for", "against"].map(function (k) { return '<label class="app-radio"><input type="radio" name="gm-dm-side" value="' + k + '" data-gm-dm-side' + (s.side === k ? " checked" : "") + "> " + esc(G(g, k)) + "</label>"; }).join("") + "</fieldset>";
+    if (tp && s.side) {
+      var tmr = function (k) { return s.timer ? (T && T.kind === k ? timerBox(k, G(g, k === "dm1" ? "step1" : "step3")) : '<p class="sl2-btns"><button type="button" class="btn" data-gm="dm-timer" data-k="' + k + '">' + esc(G(g, "startTimer")) + "</button></p>") + (s.timeUp === k ? '<p class="gm-note">' + esc(G(g, "timeUp")) + "</p>" : "") : ""; };
+      b += '<section class="gm-prompt" aria-labelledby="gm-dmq"><p class="gm-big" id="gm-dmq" tabindex="-1">' + esc(tx(tp.question)) + '</p><p><b>' + esc(G(g, "yourSide")) + "</b> " + esc(G(g, s.side)) + "</p>" + (s.switched ? '<p class="gm-note">' + esc(G(g, "switched")) + "</p>" : "") + "</section>";
+      b += '<section class="gm-step" aria-labelledby="gm-dm1"><h2 class="sl2-h2" id="gm-dm1" tabindex="-1">' + esc(G(g, "step1")) + "</h2><p>" + esc(G(g, "step1Lead")) + '</p><div class="gm-frame"><p>' + esc(G(g, "frame1")) + "</p></div>" + tmr("dm1") + dmNotes("claim", G(g, "notes")) +
+        '<p class="sl2-small" id="gm-dm-nh">' + esc(G(g, "notesHint")) + "</p>";
+      if (s.step === "claim") b += '<p class="sl2-btns"><button type="button" class="btn primary" data-gm="dm-counter" aria-controls="gm-dm2">' + esc(G(g, "reveal")) + "</button></p>";
+      b += "</section>";
+      if (s.step !== "claim") {
+        b += '<section class="gm-step" aria-labelledby="gm-dm2" id="gm-dm2"><h2 class="sl2-h2" id="gm-dm2h" tabindex="-1">' + esc(G(g, "step2")) + '</h2><div class="gm-opponent"><p class="app-eyebrow">' + esc(G(g, "opponent")) + '</p><p class="gm-opp-t">' + esc(tx(tp.counter[s.side])) + "</p></div></section>";
+        b += '<section class="gm-step" aria-labelledby="gm-dm3"><h2 class="sl2-h2" id="gm-dm3">' + esc(G(g, "step3")) + "</h2><p>" + esc(G(g, "step3Lead")) + '</p><ul class="gm-frame gm-starters">' + g.text.starters.map(function (x) { return "<li>" + esc(tx(x)) + "</li>"; }).join("") + "</ul>" + tmr("dm3") + dmNotes("rebut", G(g, "rebutNotes")) +
+          '<p class="sl2-btns"><button type="button" class="btn" data-gm="dm-switch">' + esc(G(g, "switch")) + '</button> <button type="button" class="btn primary" data-gm="dm-reflect">' + esc(G(g, "reflect")) + "</button></p></section>";
+      }
+      if (s.step === "reflect") {
+        b += '<section class="gm-step" aria-labelledby="gm-dm4"><h2 class="sl2-h2" id="gm-dm4" tabindex="-1">' + esc(G(g, "step4")) + '</h2><fieldset class="app-fs gm-fs"><legend>' + esc(G(g, "reflectQ")) + "</legend>" +
+          [["mine", "rMine"], ["theirs", "rTheirs"], ["rebut", "rRebut"]].map(function (v) { return '<label class="app-radio"><input type="radio" name="gm-dm-refl" value="' + v[0] + '" data-gm-dm-refl' + (s.refl === v[0] ? " checked" : "") + "> " + esc(G(g, v[1])) + "</label>"; }).join("") + "</fieldset>" +
+          (s.refl ? '<p class="gm-note" id="gm-dm-rf" tabindex="-1">' + esc(G(g, "reflectFollow")) + "</p>" : "") +
+          '<p class="sl2-btns"><button type="button" class="btn" data-gm="dm-switch">' + esc(G(g, "switch")) + '</button> <button type="button" class="btn primary" data-gm="dm-new">' + esc(G(g, "newTopic")) + "</button></p></section>";
+      }
+    }
+    b += '<p class="sl2-small">' + esc(G(g, "fair")) + '</p><p class="sl2-btns gm-restart"><button type="button" class="btn" data-gm="restart">' + esc(U("startOver")) + "</button></p>";
+    return frame(tx(g.title), b, "debate-me");
+  }
+
   /* ---------- route ---------- */
-  var VIEWS = { impromptu: impromptu, "switch-sides": switchSides, "back-to-back": backToBack, "tongue-twisters": tongueTwisters };
+  var VIEWS = { impromptu: impromptu, "switch-sides": switchSides, "back-to-back": backToBack, "tongue-twisters": tongueTwisters, "debate-me": debateMe };
   var lastGame = null;
   X.addRoute("games", {
     view: function (r) {
       if (!D) return '<div class="wrap sl2 app-view" id="sl2-main"><p class="sl2-small" role="status">…</p></div>';
       var id = r.args && r.args[0];
-      if (id !== lastGame) { if (T) stopTimer(); lastGame = id; }   // leaving a game stops its timer; nothing else changes
+      if (id !== lastGame) { if (T) stopTimer(); if (lastGame === "debate-me") { S.dm.notes = { claim: "", rebut: "" }; } lastGame = id; }   // leaving a game stops its timer; Debate Me notes clear
       return id && VIEWS[id] && game(id) && !r.args[1] ? VIEWS[id]() : hub();
     },
     after: function () { var f = doc.querySelector("[data-gm-focus]"); if (f) f.removeAttribute("data-gm-focus"); }
@@ -275,7 +317,7 @@
     var a = t.getAttribute("data-gm"), si = S.imp, sw = S.ws, sb = S.b2b, gi = game("impromptu"), gw = game("switch-sides");
     if (a === "pause" && T) { if (T.paused) { T.end = Date.now() + T.left; T.paused = false; } else { T.left = T.end - Date.now(); T.paused = true; } rerender("[data-gm='pause']"); return; }
     if (a === "skiptimer" && T) { var f = T.onEnd; stopTimer(); if (f) f(true); rerender("#gm-st, #gm-r1, #gm-r2"); return; }
-    if (a === "restart") { stopTimer(); var gid = doc.querySelector(".gm-view").getAttribute("data-gm-game"); if (gid === "impromptu") resetImp(); if (gid === "switch-sides") resetWs(); if (gid === "back-to-back") resetB2b(); if (gid === "tongue-twisters") resetTt(); rerender("#gm-h"); say(U("startOver")); return; }
+    if (a === "restart") { stopTimer(); var gid = doc.querySelector(".gm-view").getAttribute("data-gm-game"); if (gid === "impromptu") resetImp(); if (gid === "switch-sides") resetWs(); if (gid === "back-to-back") resetB2b(); if (gid === "tongue-twisters") resetTt(); if (gid === "debate-me") resetDm(true); rerender("#gm-h"); say(U("startOver")); return; }
     // Impromptu Lab
     if (a === "imp-draw") { stopTimer(); si.prompt = draw(topics(), si.seen); si.step = "think"; si.thinkOver = false; si.timeUp = false; rerender("#gm-prompt"); return; }
     if (a === "imp-again") { si.step = "think"; si.thinkOver = false; si.timeUp = false; rerender("#gm-st"); return; }
@@ -299,6 +341,13 @@
     if (a === "tt-again") { rerender("#gm-phrase"); say(G(gt, "paceCue")); return; }
     if (a === "tt-nextp") { var n = ttPhrases(gt, st.level).length; st.idx[st.level]++; st.wrapped = st.idx[st.level] % n === 0; st.step = "see"; st.chunk = 0; rerender("#gm-phrase"); say(G(gt, "updated")); return; }
     if (a === "tt-level") { st.level = null; st.step = "see"; st.chunk = 0; st.wrapped = false; rerender("[data-gm-lvl]"); return; }
+    // Debate Me
+    var sd = S.dm, gd = game("debate-me");
+    if (a === "dm-counter") { stopTimer(); sd.step = "counter"; rerender("#gm-dm2h"); return; }
+    if (a === "dm-timer") { var dk = t.getAttribute("data-k"); sd.timeUp = null; startTimer(dk, gd.speakSec, function (skipped) { if (!skipped) { sd.timeUp = dk; say(G(gd, "timeUp")); } }); return; }
+    if (a === "dm-switch") { stopTimer(); sd.side = sd.side === "for" ? "against" : "for"; sd.step = "claim"; sd.refl = null; sd.switched = true; sd.timeUp = null; sd.notes = { claim: "", rebut: "" }; rerender("#gm-dmq"); say(G(gd, "switched")); return; }
+    if (a === "dm-reflect") { stopTimer(); sd.step = "reflect"; rerender("#gm-dm4"); return; }
+    if (a === "dm-new") { stopTimer(); resetDm(true); rerender("[data-gm-dm-topic]"); return; }
     // Back-to-Back
     if (a === "b2b-show") { sb.show = !sb.show; rerender("[data-gm='b2b-show']"); return; }
     if (a === "b2b-compare") { sb.cmp = true; sb.show = false; rerender("#gm-cmp"); return; }
@@ -312,10 +361,25 @@
     if (t.matches("[data-gm-alone]")) { S.ws.alone = t.checked; rerender("[data-gm-alone]"); return; }
     if (t.matches("[data-gm-ver]")) { var r = S.b2b.role; resetB2b(); S.b2b.version = t.value; S.b2b.role = r; rerender("[data-gm-ver][value='" + t.value + "']"); return; }
     if (t.matches("[data-gm-role]")) { var v = S.b2b.version; resetB2b(); S.b2b.version = v; S.b2b.role = t.value; rerender("[data-gm-role][value='" + t.value + "']"); return; }
+    if (t.matches("[data-gm-dm-timer]")) { S.dm.timer = t.checked; if (!t.checked) stopTimer(); rerender("[data-gm-dm-timer]"); return; }   // page memory only, never stored
+    if (t.matches("[data-gm-dm-topic]")) { stopTimer(); var tm0 = S.dm.timer; resetDm(); S.dm.timer = tm0; S.dm.topic = t.value; rerender("[data-gm-dm-topic][value='" + t.value + "']"); return; }
+    if (t.matches("[data-gm-dm-side]")) { stopTimer(); S.dm.side = t.value; S.dm.step = "claim"; S.dm.refl = null; S.dm.switched = false; S.dm.timeUp = null; rerender("[data-gm-dm-side][value='" + t.value + "']"); return; }
+    if (t.matches("[data-gm-dm-refl]")) { S.dm.refl = t.value; rerender("[data-gm-dm-refl][value='" + t.value + "']"); return; }
     if (t.matches("[data-gm-lvl]")) { S.tt.level = t.value; S.tt.step = "see"; S.tt.chunk = 0; S.tt.wrapped = false; rerender("[data-gm-lvl][value='" + t.value + "']"); say(G(game("tongue-twisters"), "updated")); return; }
     if (t.matches("[data-gm-cell]")) { S.b2b.grid[t.getAttribute("data-gm-cell")] = t.value; var td = t.closest("td"), svg = td && td.querySelector("svg"); if (td) { if (svg) svg.remove(); td.insertAdjacentHTML("afterbegin", shapeSvg(t.value)); } return; }   // no re-render: focus stays put
   });
 
+  // Debate Me notes: kept in page memory while typing (never stored or sent), so a re-render does not lose them.
+  doc.addEventListener("input", function (e) { var t = e.target; if (t && t.matches && t.matches("[data-gm-dm-notes]")) S.dm.notes[t.getAttribute("data-gm-dm-notes")] = t.value; });
+  /* Combined private review build (Dec 12, 2026): the full site's header has no Speech Games link (on the Module 1 preview,
+     js/beta.js adds it), so add one here, labelled in the reader's language. */
+  function navLink() {
+    var nav = doc.querySelector("header nav.links"); if (!nav) return;
+    var a = nav.querySelector("a[data-gm-nav]"); if (!a) { a = doc.createElement("a"); a.setAttribute("href", "#/games"); a.setAttribute("data-gm-nav", ""); a.setAttribute("data-notr", ""); nav.appendChild(a); }
+    var t = es() ? "Juegos de expresión oral" : "Speech Games"; if (a.textContent !== t) a.textContent = t;
+    if (/^#\/games(\/|$)/.test(root.location.hash)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  }
+  if (!doc.documentElement.getAttribute("data-m1beta")) { navLink(); root.addEventListener("hashchange", navLink); new MutationObserver(navLink).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] }); }
   var css = doc.createElement("style");
   css.textContent = ".gm-view .gm-cards{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}" +
     ".gm-view .gm-card{margin:0;display:flex;flex-direction:column}.gm-view .gm-card h2{margin-top:0}.gm-view .gm-card p:last-child{margin-top:auto}" +
@@ -334,7 +398,11 @@
     ".gm-view .gm-badge{display:inline-block;margin:4px 0 8px;padding:2px 10px;border:1px dashed currentColor;border-radius:999px;font-size:.85rem;font-weight:700}" +
     ".gm-view .gm-tt-phrase{font-size:1.6rem}.gm-view .gm-chunks{margin:4px 0 8px;padding-left:1.6em}.gm-view .gm-chunks li{font-size:1.25rem;font-weight:600;line-height:1.5;margin:4px 0;padding:2px 8px;border-radius:8px}" +
     ".gm-view .gm-chunks li.is-now{outline:3px solid var(--m1,#14666C);outline-offset:1px}.gm-view .gm-chunk-now{font-size:2rem;line-height:1.3;overflow-wrap:anywhere}" +
-    "@media (max-width:480px){.gm-view .gm-tt-phrase{font-size:1.35rem}.gm-view .gm-chunk-now{font-size:1.6rem}}";
+    "@media (max-width:480px){.gm-view .gm-tt-phrase{font-size:1.35rem}.gm-view .gm-chunk-now{font-size:1.6rem}}" +
+    // Debate Me: the practice opponent's card, rebuttal starters, optional notes
+    ".gm-view .gm-opponent{border:2px dashed var(--app-line,#999);border-radius:14px;padding:12px 16px;margin:8px 0;background:var(--app-surface,transparent)}.gm-view .gm-opp-t{font-size:1.15rem;line-height:1.5;margin:4px 0}" +
+    ".gm-view .gm-starters{list-style:none;padding:6px 12px}.gm-view .gm-starters li{margin:4px 0;font-weight:600}" +
+    ".gm-view .gm-notes{display:flex;flex-direction:column;gap:4px;margin:10px 0 2px}.gm-view .gm-notes label{font-weight:600}.gm-view .gm-notes textarea{font:inherit;font-size:16px;min-height:64px;max-width:100%;padding:8px 10px;border:2px solid var(--app-line,#999);border-radius:10px;background:var(--app-surface,#fff);color:inherit}";
   doc.head.appendChild(css);
   root.SLGames = { ready: ready };
 })(window);

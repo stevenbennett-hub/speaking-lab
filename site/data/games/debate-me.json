@@ -1,0 +1,223 @@
+{
+ "$comment": "Debate Me / Debate conmigo (private checkpoint, Dec 12, 2026; Mr. Bennett's request relayed in the project chat). Optional, ungraded practice debate against a built-in practice opponent: three low-stakes school topics; pick a side, say a claim and reason aloud (optional unsaved notes), reveal a short, fair, prewritten counterargument for that topic and side, give a rebuttal with a starter, switch sides, reflect. Not a quiz and not a live AI chat. Each topic's two counterarguments are written to be equally strong and similar in length (balanced). Timer optional and off by default (page memory only). No microphone, scoring, API, network transmission, analytics or stored responses. DRAFT: shown only in review builds until Mr. Bennett approves it; the release gate refuses it in any public build while status is draft.",
+ "schema": 1,
+ "status": "draft",
+ "review": {
+  "en": "draft",
+  "es": "draft"
+ },
+ "reviewBasis": {
+  "publicPreview": "approved 2026-12-13 (Mr. Bennett, relayed by Scout, 16:26): public preview only, as a labelled draft, with no microphone, no saved responses and no live AI",
+  "fluentSpanish": "pending: independent fluent Spanish review has not been done",
+  "scope": "development preview only, labelled 'Draft for review'; not the official student release"
+ },
+ "game": {
+  "id": "debate-me",
+  "title": {
+   "en": "Debate Me",
+   "es": "Debate conmigo"
+  },
+  "blurb": {
+   "en": "A practice debate with a built-in practice opponent. Pick a side, make your case out loud, hear a fair counterargument, answer it, then switch sides. Nothing is graded.",
+   "es": "Un debate de práctica con un oponente de práctica integrado. Elige un lado, defiende tu postura en voz alta, escucha un contraargumento justo, respóndelo y luego cambia de lado. Nada se califica."
+  },
+  "draftBadge": {
+   "en": "Draft for review",
+   "es": "Borrador en revisión"
+  },
+  "speakSec": 30,
+  "text": {
+   "chooseTopic": {
+    "en": "Choose a topic",
+    "es": "Elige un tema"
+   },
+   "chooseSide": {
+    "en": "Pick a side",
+    "es": "Elige un lado"
+   },
+   "for": {
+    "en": "For (yes)",
+    "es": "A favor (sí)"
+   },
+   "against": {
+    "en": "Against (no)",
+    "es": "En contra (no)"
+   },
+   "timerOn": {
+    "en": "Use a practice timer (optional)",
+    "es": "Usar un temporizador de práctica (opcional)"
+   },
+   "timerNote": {
+    "en": "Off unless you turn it on. It's only a practice aid and isn't saved.",
+    "es": "Está apagado a menos que lo actives. Solo es una ayuda para practicar y no se guarda."
+   },
+   "startTimer": {
+    "en": "Start a 30-second timer",
+    "es": "Iniciar un temporizador de 30 segundos"
+   },
+   "timeUp": {
+    "en": "Time's up. Finish your sentence.",
+    "es": "Se acabó el tiempo. Termina tu oración."
+   },
+   "step1": {
+    "en": "1. Your claim and reason",
+    "es": "1. Tu afirmación y tu razón"
+   },
+   "step1Lead": {
+    "en": "Say your claim and one reason out loud.",
+    "es": "Di en voz alta tu afirmación y una razón."
+   },
+   "frame1": {
+    "en": "I think ___ because ___.",
+    "es": "Pienso que ___ porque ___."
+   },
+   "yourSide": {
+    "en": "Your side:",
+    "es": "Tu lado:"
+   },
+   "notes": {
+    "en": "Jot it down (optional)",
+    "es": "Anótalo (opcional)"
+   },
+   "notesHint": {
+    "en": "Nothing you type is saved or sent. It clears when you leave or start over.",
+    "es": "Lo que escribas no se guarda ni se envía. Se borra cuando sales o empiezas de nuevo."
+   },
+   "reveal": {
+    "en": "Hear the other side",
+    "es": "Escuchar al otro lado"
+   },
+   "step2": {
+    "en": "2. Your practice opponent says",
+    "es": "2. Tu oponente de práctica dice"
+   },
+   "opponent": {
+    "en": "Practice opponent · prewritten, not a live chat",
+    "es": "Oponente de práctica · texto preescrito, no es un chat en vivo"
+   },
+   "step3": {
+    "en": "3. Your rebuttal",
+    "es": "3. Tu refutación"
+   },
+   "step3Lead": {
+    "en": "Answer the strongest part of their point. Out loud, start with one of these:",
+    "es": "Responde a la parte más fuerte de su argumento. En voz alta, empieza con una de estas frases:"
+   },
+   "starters": [
+    {
+     "en": "I hear your point, but…",
+     "es": "Entiendo tu punto, pero…"
+    },
+    {
+     "en": "That's fair, and still…",
+     "es": "Es justo, y aun así…"
+    },
+    {
+     "en": "Even if that's true, …",
+     "es": "Aunque eso sea cierto, …"
+    }
+   ],
+   "rebutNotes": {
+    "en": "Jot your rebuttal (optional)",
+    "es": "Anota tu refutación (opcional)"
+   },
+   "switch": {
+    "en": "Switch sides",
+    "es": "Cambiar de lado"
+   },
+   "switched": {
+    "en": "You switched sides. Make the best case for this side now.",
+    "es": "Cambiaste de lado. Ahora defiende lo mejor posible este lado."
+   },
+   "reflect": {
+    "en": "Reflect",
+    "es": "Reflexionar"
+   },
+   "step4": {
+    "en": "4. Reflect",
+    "es": "4. Reflexiona"
+   },
+   "reflectQ": {
+    "en": "Which reason was strongest?",
+    "es": "¿Qué razón fue la más fuerte?"
+   },
+   "rMine": {
+    "en": "My first reason",
+    "es": "Mi primera razón"
+   },
+   "rTheirs": {
+    "en": "The practice opponent's reason",
+    "es": "La razón del oponente de práctica"
+   },
+   "rRebut": {
+    "en": "My rebuttal",
+    "es": "Mi refutación"
+   },
+   "reflectFollow": {
+    "en": "Say why in one sentence. A strong reason is specific and connects to the question. There's no right answer here.",
+    "es": "Di por qué en una oración. Una razón fuerte es específica y se relaciona con la pregunta. Aquí no hay respuesta correcta."
+   },
+   "newTopic": {
+    "en": "Choose another topic",
+    "es": "Elegir otro tema"
+   },
+   "fair": {
+    "en": "Both sides of every topic get an equally strong counterargument.",
+    "es": "Los dos lados de cada tema reciben un contraargumento igual de fuerte."
+   }
+  },
+  "topics": [
+   {
+    "id": "break",
+    "question": {
+     "en": "Should our school have a ten-minute afternoon break?",
+     "es": "¿Debería nuestra escuela tener un descanso de diez minutos por la tarde?"
+    },
+    "counter": {
+     "for": {
+      "en": "Ten minutes has to come from somewhere: a longer day or less class time. Getting back on task takes time, and the halls get busy mid-afternoon.",
+      "es": "Esos diez minutos tienen que salir de algún lado: un día más largo o menos tiempo de clase. Volver a concentrarse toma tiempo, y los pasillos se llenan a media tarde."
+     },
+     "against": {
+      "en": "Focus often drops in the afternoon. A short, planned break lets students stretch, drink water and reset, so the last classes might get more attention, not less.",
+      "es": "La concentración suele bajar por la tarde. Un descanso corto y planeado permite estirarse, tomar agua y reiniciar, así que las últimas clases podrían recibir más atención, no menos."
+     }
+    }
+   },
+   {
+    "id": "seats",
+    "question": {
+     "en": "Should students choose their own seats in every class?",
+     "es": "¿Deberían los estudiantes elegir su asiento en todas las clases?"
+    },
+    "counter": {
+     "for": {
+      "en": "Teachers often plan seats so everyone can see, hear and work with new classmates. If students always choose, some may end up alone or distracted.",
+      "es": "Los profesores suelen planear los asientos para que todos puedan ver, oír y trabajar con compañeros nuevos. Si siempre eligen, algunos podrían quedarse solos o distraerse."
+     },
+     "against": {
+      "en": "Choosing a seat can help students feel comfortable and responsible for their own learning. The teacher can still move someone when a seat isn't working.",
+      "es": "Elegir el asiento puede ayudar a que los estudiantes se sientan cómodos y responsables de su aprendizaje. El profesor puede cambiar a alguien de lugar si un asiento no funciona."
+     }
+    }
+   },
+   {
+    "id": "clubs",
+    "question": {
+     "en": "Should every student try at least one club or activity each year?",
+     "es": "¿Debería cada estudiante probar al menos un club o actividad cada año?"
+    },
+    "counter": {
+     "for": {
+      "en": "Some students work, care for family or ride a long bus home. A requirement could add stress instead of connection, and a forced choice may not mean much.",
+      "es": "Algunos estudiantes trabajan, cuidan a su familia o viajan mucho en autobús. Un requisito podría sumar estrés en vez de conexión, y una elección forzada quizá no signifique mucho."
+     },
+     "against": {
+      "en": "Trying one activity helps students meet people and discover interests they didn't know they had. Schools could offer options during the school day so everyone can take part.",
+      "es": "Probar una actividad ayuda a conocer gente y a descubrir intereses que no sabías que tenías. Las escuelas podrían ofrecer opciones durante el día escolar para que todos puedan participar."
+     }
+    }
+   }
+  ]
+ }
+}

@@ -38,6 +38,15 @@
   // noninteractive entries marked "Not in this preview" (no links, no reachable routes, no dates). Progress and Today's
   // Learning are unchanged. The Spanish "No está en esta vista previa" is a draft (fluent review pending).
   var NAVL = ["My Modules", "Mis módulos"], NOTIN = ["Not in this preview", "No está en esta vista previa"], OPEN1 = ["Open", "Abierto"];
+  /* Dec 13, 2026 (Mr. Bennett, relayed by Scout: "all six modules should be open for review, with every student-facing lesson
+     accessible"; "Yes, please import them all"): a preview-only review scope (data/preview-scope.json). Modules 2–6 concept
+     lessons open on the development preview as labelled review drafts; their files keep status draft, Module 1 keeps its
+     approved-only rule, and official dates, access and the student site are unchanged. Draft strings below await approval. */
+  var SCOPE = null, DRAFT = ["Review draft", "Borrador para revisión"],
+    DNOTE2 = ["Review draft: this review's questions, wording and Spanish are not final yet.", "Borrador para revisión: las preguntas, el texto y el español de este repaso todavía no son definitivos."],
+    DNOTE = ["Review draft: this lesson's wording, pictures and Spanish are not final yet.", "Borrador para revisión: el texto, las imágenes y el español de esta lección todavía no son definitivos."];
+  var REV1 = ["Module 1 Review", "Repaso del Módulo 1"], REVN = ["End-of-module rehearsal", "Ensayo de fin de módulo"];
+  function modOf(id) { var m = /^u([1-6])-/.exec(id || ""); return m ? Number(m[1]) : 0; }
   var TX = {   // Phase 1 checkpoint strings (approved by Mr. Bennett Dec 10, 22:15; Spanish fluent review signed off, relayed)
     progress: ["My Progress", "Mi progreso"], resources: ["Resources", "Recursos"],
     recent: ["Recently completed", "Completado recientemente"], none: ["No Module 1 lesson finished yet.", "Todavía no has terminado ninguna lección del Módulo 1."],
@@ -47,7 +56,8 @@
     resNone: ["The Theory Library didn’t load. Refresh the page to try again.", "La Biblioteca de teorías no se cargó. Vuelve a cargar la página para intentarlo de nuevo."],
     // Dec 10 (22:34; new strings for approval; Spanish machine draft): Today's Learning outside the cleared Module 1 days.
     tlH: ["Today’s Learning", "El aprendizaje de hoy"],
-    tlNote: ["In Module 1 beta, Today’s Learning follows the Module 1 class days. Today isn’t one of them, so nothing from another module is shown.", "En el Módulo 1 · versión beta, El aprendizaje de hoy sigue los días de clase del Módulo 1. Hoy no es uno de ellos, así que no se muestra nada de otro módulo."],
+    // Dec 13 (all-six review candidate; draft wording): the preview bar no longer says "Module 1 beta", and every module's lessons open from My Modules.
+    tlNote: ["On this review preview, Today’s Learning follows the Module 1 class days. Today isn’t one of them, so no other class day is shown.", "En esta vista previa de revisión, El aprendizaje de hoy sigue los días de clase del Módulo 1. Hoy no es uno de ellos, así que no se muestra otro día de clase."],
     tlFirst: ["Open the first Module 1 class", "Abrir la primera clase del Módulo 1"], tlOr: ["Or choose a lesson from My Modules.", "O elige una lección en Mis módulos."]
   };
   /* Dec 12, 2026 (Mr. Bennett, after reviewing live Beta.7): Resources restores the official site's public student
@@ -142,9 +152,9 @@
     refs: ["Reference list", "Lista de referencias"],
     refsLead: ["Sources this page uses, in APA 7 format. Your References slide should look like this.", "Fuentes que usa esta página, en formato APA 7. Tu diapositiva de Referencias debe verse así. (Las referencias se dejan en inglés, como en tu diapositiva.)"],
     later: ["Beyond Module 1: public example videos", "Más allá del Módulo 1: videos públicos de ejemplo"],
-    laterNote: ["Public videos for the speeches in later modules. They are outside links, not course lessons; those modules aren’t in this preview.", "Videos públicos para los discursos de módulos posteriores. Son enlaces externos, no lecciones del curso; esos módulos no están en esta vista previa."],
+    laterNote: ["Public videos for the speeches in later modules. They are outside links, not course lessons. Each module’s lessons are in My Modules.", "Videos públicos para los discursos de módulos posteriores. Son enlaces externos, no lecciones del curso. Las lecciones de cada módulo están en Mis módulos."],   // Dec 13: all six modules open for review
     voc: ["Voices of Change", "Voces del cambio"],   // main
-    vocLead: ["Speeches that changed the world, each matched to a module (Modules 2–6 aren’t in this preview). Outside links: watch the speech, then read it at its source.", "Discursos que cambiaron el mundo, cada uno relacionado con un módulo (los módulos 2 a 6 no están en esta vista previa). Enlaces externos: mira el discurso y luego léelo en su fuente."],
+    vocLead: ["Speeches that changed the world, each matched to a module. Outside links: watch the speech, then read it at its source.", "Discursos que cambiaron el mundo, cada uno relacionado con un módulo. Enlaces externos: mira el discurso y luego léelo en su fuente."],   // Dec 13: all six modules open for review
     watch: ["Watch", "Ver"], read: ["Read", "Leer"],   // main
     module: ["Module ", "Módulo "], newTab: [" (opens in a new tab)", " (se abre en una pestaña nueva)"]
   };
@@ -179,6 +189,7 @@
     // Dec 12: My Modules (Module 1 open; Modules 2–6 plain entries, no links).
     ".m1b-mods{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}.m1b-mod{padding:14px 16px;border:1px solid var(--line,#C9CED8);border-radius:14px;background:var(--app-surface,#fff)}" +
     ".m1b-mod.is-open{border-left:5px solid var(--accent,#14666C)}.m1b-modh{margin:0;font-size:1.1em;font-weight:800}.m1b-modn{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--app-muted,inherit)}" +
+    ".m1b-drafttag{background:#7A2E0E!important}.m1b-draftnote{margin:6px 0 0;padding:6px 10px;border-left:4px solid #7A2E0E;background:var(--app-surface-2,#F4F6FA);font-size:15px}" +
     ".m1b-mod.is-open .m1b-list{margin-top:12px}.m1b-mod.is-off{background:transparent;border-style:dashed}.m1b-mod.is-off .m1b-modh{font-weight:700;color:var(--app-muted,inherit)}.m1b-not{margin:4px 0 0;font-size:14px;font-weight:700;color:var(--app-muted,inherit)}" +
     // Dec 12: restored Resources (outside links with a short description; one column on a phone).
     ".m1b-res{max-width:880px}.m1b-res section{margin:0 0 28px}.m1b-rl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}" +
@@ -194,11 +205,12 @@
     if (p[0] === "m1beta" || p[0] === "start" || p[0] === "today") return true;
     if (p[0] === "progress") return true;                                         // Phase 1: My Progress
     if (p[0] === "preferences" && !p[1]) return true;
-    if (p[0] === "games" && (!p[1] || /^(impromptu|switch-sides|back-to-back|tongue-twisters)$/.test(p[1])) && !p[2]) return true;   // checkpoint 2: Speech Games (js/games.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
+    if (p[0] === "games" && (!p[1] || /^(impromptu|switch-sides|back-to-back|tongue-twisters)$/.test(p[1]) || (p[1] === "debate-me" && SCOPE && SCOPE.draftGames && SCOPE.draftGames.games.indexOf("debate-me") >= 0)) && !p[2]) return true;   // checkpoint 2: Speech Games (js/games.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
     if (p[0] === "about" && !p[1] && root.SLAbout) return true;                   // checkpoint 3: About Speaking Lab (js/about.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
     if (p[0] === "resources" && !p[1]) return true;                               // Phase 1: Resources (this file's approved-only view)
     if (p[0] === "unit" && p[1] === "1" && (p[2] === "today" || (p[2] === "day" && /^\d{4}-\d{2}-\d{2}$/.test(p[3] || "")))) return true;
-    if (p[0] === "theory" && p[1]) return true;   // a Theory Library entry linked from an approved lesson (the library keeps approved entries only)
+    if (p[0] === "theory" && p[1]) return true;
+    if (p[0] === "review" && /^u[1-6]$/.test(p[1] || "") && !p[2] && SCOPE && SCOPE.scoreTools && SCOPE.scoreTools.reviews.indexOf(Number(p[1].slice(1))) >= 0) return true;   // Dec 13: Module Review (1) and the rehearsals (2–6), review drafts   // a Theory Library entry linked from an approved lesson (the library keeps approved entries only)
     if (p[0] === "concept" && p[1]) { var id = decodeURIComponent(p[1]).split("@")[0]; return LESSONS.some(function (l) { return l.id === id; }); }
     return false;
   }
@@ -247,9 +259,13 @@
       var mod = function (n) { return (e ? "Módulo " : "Module ") + n; };
       return '<section class="m1b-home" aria-labelledby="m1b-h"><h1 id="m1b-h">' + esc(NAVL[e]) + '</h1><p><a class="btn primary" href="#/today" data-m1b-start>' + esc(e ? "Empezar el aprendizaje de hoy" : "Start Today’s Learning") + ' →</a>' + (root.SLGames ? ' <a class="btn" href="#/games" data-m1b-games-home>' + esc(e ? "Juegos de expresión oral" : "Speech Games") + " →</a>" : "") + "</p>" +
         '<ol class="m1b-mods">' +
-        '<li class="m1b-mod is-open" data-m1b-mod="1"><h2 class="m1b-modh" id="m1b-m1-h"><span class="m1b-modn">' + esc(mod(1)) + '</span> <span data-notr>' + esc(mt(1)) + '</span> <span class="m1b-tag">' + esc(OPEN1[e]) + '</span></h2><ul class="m1b-list" aria-labelledby="m1b-m1-h">' +
-        LESSONS.map(function (l) { return '<li><a href="#/concept/' + encodeURIComponent(l.id) + '" lang="' + (e ? "es" : "en") + '">' + esc((l.title && (e ? l.title.es : l.title.en)) || l.id) + "</a></li>"; }).join("") + "</ul></li>" +
-        [2, 3, 4, 5, 6].map(function (n) { return '<li class="m1b-mod is-off" data-m1b-mod="' + n + '"><p class="m1b-modh"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span></p><p class="m1b-not">' + esc(NOTIN[e]) + "</p></li>"; }).join("") +
+        [1, 2, 3, 4, 5, 6].map(function (n) {
+          var L = LESSONS.filter(function (l) { return l.mod === n; }), dr = L.some(function (l) { return l.draft; });
+          if (!L.length) return '<li class="m1b-mod is-off" data-m1b-mod="' + n + '"><p class="m1b-modh"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span></p><p class="m1b-not">' + esc(NOTIN[e]) + "</p></li>";
+          return '<li class="m1b-mod is-open" data-m1b-mod="' + n + '"><h2 class="m1b-modh" id="m1b-m' + n + '-h"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span> <span class="m1b-tag' + (dr ? " m1b-drafttag" : "") + '">' + esc(dr ? DRAFT[e] : OPEN1[e]) + '</span></h2><ul class="m1b-list" aria-labelledby="m1b-m' + n + '-h">' +
+            L.map(function (l) { return '<li><a href="#/concept/' + encodeURIComponent(l.id) + '" lang="' + (e ? "es" : "en") + '">' + esc((l.title && (e ? l.title.es : l.title.en)) || l.id) + "</a></li>"; }).join("") +
+            (SCOPE && SCOPE.scoreTools && SCOPE.scoreTools.reviews.indexOf(n) >= 0 ? '<li class="m1b-revlink"><a href="#/review/u' + n + '" data-m1b-review="' + n + '">' + esc((n === 1 ? REV1 : REVN)[e]) + " →</a> <span class=\"m1b-tag m1b-drafttag\">" + esc(DRAFT[e]) + "</span></li>" : "") + "</ul></li>";
+        }).join("") +
         "</ol></section>";
     },
     after: function () { homeLink(); var h = doc.getElementById("m1b-h"); if (h) { h.setAttribute("tabindex", "-1"); } }
@@ -405,16 +421,32 @@
       var s = doc.createElement("span"); s.className = "m1b-off"; s.setAttribute("data-m1b-off", ""); s.innerHTML = a.innerHTML; a.parentNode.replaceChild(s, a);
     });
   }
+  /** Dec 13: a review-draft lesson says so under its title (Modules 2–6 on this preview only). */
+  function markDraft() {
+    var ur = doc.getElementById("ur-root");
+    if (ur && SCOPE && SCOPE.scoreTools && !ur.querySelector("[data-m1b-draft]") && ur.querySelector("h1, h2")) {
+      var q = doc.createElement("p"); q.className = "m1b-draftnote"; q.setAttribute("role", "note"); q.setAttribute("data-m1b-draft", ""); q.textContent = DNOTE2[es() ? 1 : 0];
+      var hh = ur.querySelector("h1, h2"); hh.parentNode.insertBefore(q, hh.nextSibling);
+    }
+    var box = doc.querySelector("#lr-root [data-lr-lesson]"); if (!box || box.querySelector("[data-m1b-draft]")) return;
+    var id = box.getAttribute("data-lr-lesson"), l = LESSONS.filter(function (x) { return x.id === id; })[0]; if (!l || !l.draft) return;
+    var h = box.querySelector(".lr-head .lr-title"); if (!h) return;
+    var p = doc.createElement("p"); p.className = "m1b-draftnote"; p.setAttribute("role", "note"); p.setAttribute("data-m1b-draft", ""); p.textContent = DNOTE[es() ? 1 : 0];
+    h.parentNode.insertBefore(p, h.nextSibling);
+  }
   var host = doc.getElementById("sl2");
-  if (host) new MutationObserver(function () { if (ready) { fixProgress(); fixToday(); fixPrefs(); fixTheory(); markGames(); markAbout(); } }).observe(host, { childList: true, subtree: true });
+  if (host) new MutationObserver(function () { if (ready) { fixProgress(); fixToday(); fixPrefs(); fixTheory(); markGames(); markAbout(); markDraft(); } }).observe(host, { childList: true, subtree: true });
 
   homeLink();   // Phase 1: the header is the beta header from the first paint, not only after the lesson list loads
-  fetch("data/learn/index.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (I) {
-    var seen = {}, ids = (I.placements || []).filter(function (p) { return /^u1-/.test(p.lesson) && p.kind !== "review"; })
+  fetch("data/preview-scope.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (S) {
+    SCOPE = S && S.schema === 1 && Array.isArray(S.draftModules) && S.approval && S.approval.date ? S : null;
+    return fetch("data/learn/index.json", { cache: "no-cache" }); }).then(function (r) { return r.json(); }).then(function (I) {
+    var seen = {}, ids = (I.placements || []).filter(function (p) { var n = modOf(p.lesson); return n && p.kind !== "review" && (n === 1 || (SCOPE && SCOPE.draftModules.indexOf(n) >= 0)); })
       .sort(function (a, b) { return a.key < b.key ? -1 : a.key > b.key ? 1 : (a.order || 0) - (b.order || 0); })
       .map(function (p) { return p.lesson; }).filter(function (id) { return seen[id] ? false : (seen[id] = true); });
     return Promise.all(ids.map(function (id) { return fetch("data/learn/" + id + ".json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }))
-      .then(function (Ls) { LESSONS = Ls.filter(function (L) { return L && L.status === "approved"; }).map(function (L) { return { id: L.id, title: L.title }; }); });
+      .then(function (Ls) { LESSONS = Ls.filter(function (L) { if (!L) return false; var n = modOf(L.id); return L.status === "approved" || (n > 1 && SCOPE && SCOPE.draftModules.indexOf(n) >= 0 && L.status === "draft"); })
+        .map(function (L) { return { id: L.id, title: L.title, mod: modOf(L.id), draft: L.status !== "approved" }; }); });
   }).catch(function () { LESSONS = []; }).then(function () {
     ready = true; homeLink();
     root.addEventListener("hashchange", guard);
@@ -423,6 +455,10 @@
     if (!allowed(location.hash)) location.replace(landing(location.hash)); else if (/^#\/(m1beta|progress|resources)/.test(location.hash)) root.SL2.refresh && root.SL2.refresh();
     fixProgress(); fixToday(); fixPrefs(); fixTheory();
     // Dec 12: Resources and My Modules are drawn in the reader's language, so a language switch draws them again.
-    new MutationObserver(function () { homeLink(); if (/^#\/(resources|m1beta)\/?$/.test(location.hash) && root.SL2.refresh) root.SL2.refresh(); }).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    // Dec 13 fix: only an actual language change redraws. Re-setting the same lang value (the page dictionary does this while
+    // drawing) used to start a redraw loop that froze the tab in Spanish (found on #/modules → #/m1beta).
+    var LANG0 = doc.documentElement.getAttribute("lang");
+    new MutationObserver(function () { var l = doc.documentElement.getAttribute("lang"); if (l === LANG0) return; LANG0 = l;
+      homeLink(); if (/^#\/(resources|m1beta)\/?$/.test(location.hash) && root.SL2.refresh) root.SL2.refresh(); }).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] });
   });
 })(window);

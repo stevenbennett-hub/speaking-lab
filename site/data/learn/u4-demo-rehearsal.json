@@ -1,0 +1,515 @@
+{
+  "schema": 1,
+  "id": "u4-demo-rehearsal",
+  "version": "0.1.1",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C5 original bilingual draft with localized visual assets and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-27",
+      "by": "Claude, integrating ChatGPT's C10.8 artwork package (instructor-requested)",
+      "note": "C10.8 draft visual additions on c01 (AI-generated, fictional people and settings; materials shown are not teacher approval and timer markings are illustrative); instructional content unchanged."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Timed Rehearsal and Backup Plans",
+    "es": "Ensayo cronometrado y planes alternativos"
+  },
+  "summary": {
+    "en": "Rehearse your entire demonstration with the actual approved props, speaking notes, visuals and citations.",
+    "es": "Ensaya toda la demostración con los objetos autorizados reales, notas, imágenes y citas."
+  },
+  "essentialQuestion": {
+    "en": "What will you do if your demonstration does not go as planned?",
+    "es": "¿Qué harás si tu demostración no sale como esperabas?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 4,
+    "module": "demonstration",
+    "topic": "demo-rehearsal",
+    "textbook": [
+      {
+        "chapter": 11
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can run a full timed rehearsal with props and fix what slows me down.",
+      "es": "Puedo hacer un ensayo completo y cronometrado con utilería y corregir lo que me hace más lento."
+    },
+    "lang": {
+      "en": "I can describe a problem and my fix with \"If ___, then I will ___.\"",
+      "es": "Puedo describir un problema y mi solución con \"Si ___, entonces voy a ___\"."
+    },
+    "college": {
+      "en": "I can run a full timed rehearsal with props and submit my preparation outline.",
+      "es": "Puedo hacer un ensayo completo y cronometrado con utilería y entregar mi esquema de preparación."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "backup-plan",
+      "term": {
+        "en": "backup plan",
+        "es": "plan alternativo"
+      },
+      "def": {
+        "en": "A safe prepared response if something does not work.",
+        "es": "Respuesta segura preparada si algo no funciona."
+      },
+      "pronounce": {
+        "en": "BAK-up plan"
+      }
+    },
+    {
+      "id": "troubleshooting",
+      "term": {
+        "en": "troubleshooting",
+        "es": "resolución de problemas"
+      },
+      "def": {
+        "en": "Identifying a problem and choosing a workable response.",
+        "es": "Identificar un problema y elegir una respuesta viable."
+      },
+      "pronounce": {
+        "en": "TRUB-ul-shoo-ting"
+      }
+    },
+    {
+      "id": "timing",
+      "term": {
+        "en": "timing",
+        "es": "control del tiempo"
+      },
+      "def": {
+        "en": "Managing the length and pace of a presentation.",
+        "es": "Gestionar duración y ritmo de una presentación."
+      },
+      "pronounce": {
+        "en": "TY-ming"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 11: Delivery",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 11: Delivery",
+      "author": "Kris Barton and Barbara G. Tucker (editor)",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level curricular alignment; original explanation, not a reproduced passage."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 11,
+      "title": {
+        "en": "Delivery",
+        "es": "Delivery (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 11,
+      "title": {
+        "en": "Delivery",
+        "es": "Delivery (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Timed Rehearsal and Backup Plans",
+        "es": "Ensayo cronometrado y planes alternativos"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Rehearse your entire demonstration with the actual approved props, speaking notes, visuals and citations. High school speeches are 3–5 minutes; college speeches are 4–6 minutes. Use an approved timer. Plan how to respond to ordinary, safe problems without rushing or improvising a risky solution."
+        ],
+        "es": [
+          "Ensaya toda la demostración con los objetos autorizados reales, notas, imágenes y citas. Los discursos de preparatoria duran 3–5 minutos; los universitarios, 4–6 minutos. Usa un temporizador autorizado. Planifica cómo responder a problemas normales y seguros sin apresurarte ni improvisar soluciones arriesgadas."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u4-demo-rehearsal/u4-demo-rehearsal-c01-c108.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student holds a blue paper fold while a partner takes notes beside a tabletop timer.",
+          "es": "Un estudiante sostiene una figura de papel azul mientras su compañera toma notas junto a un temporizador de mesa."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration: rehearse with approved materials and a timer. The timer markings are illustrative.",
+          "es": "Ilustración: ensaya con materiales autorizados y un temporizador. Las marcas del temporizador son ilustrativas."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "backup-plan",
+        "troubleshooting",
+        "timing"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "If ___ happens, then I will ___."
+          ],
+          "es": [
+            "Si ocurre ___, entonces voy a ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Time the actual actions",
+        "es": "Cronometra las acciones reales"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Practice opening, showing materials, each step, oral citations and the conclusion. Include time to reposition objects or explain a difficult point. If you run long, simplify the explanation or choose fewer unnecessary details while preserving required steps and citations. If you need more support, ask the teacher before presentation day."
+        ],
+        "es": [
+          "Practica inicio, materiales, cada paso, citas orales y conclusión. Incluye tiempo para cambiar la posición de objetos o explicar un punto difícil. Si te excedes, simplifica la explicación o reduce detalles innecesarios sin perder pasos ni citas requeridos. Si necesitas más apoyo, pregunta al profesor antes de exponer."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u4-demo-rehearsal/concept-1.en.svg",
+          "es": "media/learn/u4-demo-rehearsal/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Rehearse the complete demonstration: Start — Benefit, materials, overview.; Show — Steps, reasons, citations.; Finish — Show result and recap..",
+          "es": "Ensaya toda la demostración: Inicio — Beneficio, materiales, panorama.; Muestra — Pasos, razones, citas.; Termina — Muestra el resultado y resume.."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Use a safe fallback",
+        "es": "Usa una alternativa segura"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "If paper tears, pause and use a prepared spare. If a slide fails, describe the step and use an approved physical example. If an object or situation becomes unsafe, stop and alert the teacher; do not try to continue. A backup supports the required live process rather than replacing it without permission."
+        ],
+        "es": [
+          "Si se rompe el papel, haz una pausa y usa uno de repuesto. Si falla una diapositiva, describe el paso y usa un ejemplo físico autorizado. Si un objeto o situación se vuelve inseguro, detente y avisa al profesor; no intentes continuar. Una alternativa apoya el proceso en vivo requerido en vez de sustituirlo sin permiso."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u4-demo-rehearsal/concept-2.en.svg",
+          "es": "media/learn/u4-demo-rehearsal/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "If a problem occurs…: Pause and assess — Is it safe to continue?; Minor, safe issue — Use the prepared alternative.; Unsafe — Stop and notify the teacher.. The decision branches to a prepared safe alternative or stopping and notifying the teacher.",
+          "es": "Si ocurre un problema…: Detente y evalúa — ¿Es seguro continuar?; Problema sin riesgo — Usa la alternativa preparada.; Inseguro — Detente y avisa al profesor.. La decisión se bifurca hacia una alternativa segura preparada o detenerse y avisar al profesor."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Prepared response",
+            "es": "Respuesta preparada"
+          },
+          "text": {
+            "en": "I have a spare sheet if the paper tears.",
+            "es": "Tengo una hoja de repuesto si se rompe el papel."
+          },
+          "why": {
+            "en": "The solution is safe and planned.",
+            "es": "La solución es segura y planificada."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Unprepared response",
+            "es": "Respuesta improvisada"
+          },
+          "text": {
+            "en": "If anything goes wrong, I will rush through the remaining steps.",
+            "es": "Si algo sale mal, me apresuraré con los pasos restantes."
+          },
+          "why": {
+            "en": "Rushing can confuse the audience and create new problems.",
+            "es": "Apresurarse puede confundir al público y crear nuevos problemas."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "What should you do if a prop becomes unsafe?",
+          "es": "¿Qué debes hacer si un objeto se vuelve inseguro?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Continue quickly so you stay within the time limit.",
+              "es": "Continuar rápido para respetar el límite de tiempo."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Safety takes priority over timing.",
+              "es": "La seguridad tiene prioridad sobre el tiempo."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Stop the demonstration and notify the teacher.",
+              "es": "Detener la demostración y avisar al profesor."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Yes. Do not continue an unsafe task.",
+              "es": "Sí. No continúes una tarea insegura."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Ask another student to take over immediately.",
+              "es": "Pedir a otro estudiante que continúe de inmediato."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Do not transfer an unsafe task to someone else.",
+              "es": "No transfieras una tarea insegura a otra persona."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Time the complete process. Prepare safe alternatives.",
+          "es": "Cronometra todo el proceso. Prepara alternativas seguras."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Tell a partner one ordinary problem that might occur in your approved process and your safe backup plan. Rehearse the response aloud, then return to the step.",
+        "es": "Dile a tu pareja de trabajo un problema normal que podría ocurrir en tu proceso autorizado y tu alternativa segura. Ensaya la respuesta en voz alta y vuelve al paso."
+      },
+      "frames": {
+        "en": [
+          "If ___ happens, then I will ___."
+        ],
+        "es": [
+          "Si ocurre ___, entonces voy a ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas and follow classroom expectations."
+        ],
+        "es": [
+          "Usa tus propias ideas y sigue las expectativas de la clase."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Evaluate your process for dependencies and failure points. Prioritize backups by likelihood and consequence. Explain how your alternative preserves accuracy, safety and audience comprehension, and identify when instructor intervention is necessary."
+        ],
+        "es": [
+          "Evalúa tu proceso según dependencias y puntos de fallo. Prioriza alternativas según probabilidad y consecuencias. Explica cómo conservan precisión, seguridad y comprensión del público, e identifica cuándo es necesaria la intervención del profesor."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Time the complete process.",
+          "Prepare safe alternatives.",
+          "Stop if anything becomes unsafe."
+        ],
+        "es": [
+          "Cronometra todo el proceso.",
+          "Prepara alternativas seguras.",
+          "Detente si algo se vuelve inseguro."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,619 @@
+{
+  "schema": 1,
+  "id": "u6-claim-arguments",
+  "version": "0.1.1",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C7 original bilingual draft; proposed placement w13d3; localized instructional graphics."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Building a thesis and arguments",
+    "es": "Construir una tesis y argumentos"
+  },
+  "summary": {
+    "en": "How does each argument support a clear position?",
+    "es": "¿Cómo apoya cada argumento una postura clara?"
+  },
+  "essentialQuestion": {
+    "en": "How does each argument support a clear position?",
+    "es": "¿Cómo apoya cada argumento una postura clara?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 6,
+    "module": "persuasive",
+    "topic": "claim-arguments",
+    "textbook": [
+      {
+        "chapter": 13
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can write a clear thesis and plan three arguments that support it.",
+      "es": "Puedo escribir una tesis clara y planear tres argumentos que la apoyen."
+    },
+    "lang": {
+      "en": "I can connect reasons to a claim with because, since and therefore.",
+      "es": "Puedo conectar razones con una afirmación usando porque, ya que y por lo tanto."
+    },
+    "college": {
+      "en": "I can define a local problem and name the decision-maker with the power to fix it.",
+      "es": "Puedo definir un problema local y nombrar a la persona con poder para resolverlo."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "term": {
+        "en": "Claim",
+        "es": "Afirmación"
+      },
+      "def": {
+        "en": "A statement the speaker asks listeners to accept.",
+        "es": "Declaración que el orador pide al público aceptar."
+      }
+    },
+    {
+      "id": "term-2",
+      "term": {
+        "en": "Reasoning",
+        "es": "Razonamiento"
+      },
+      "def": {
+        "en": "The connection explaining why evidence supports a claim.",
+        "es": "Conexión que explica por qué la evidencia apoya una afirmación."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts) — Chapter 13: Persuasive Speaking",
+      "author": "Kris Barton and Barbara G. Tucker, via GALILEO Open Learning Materials",
+      "publisher": "Open textbook registry",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/13:_Persuasive_Speaking",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Edition 4.2 (OpenALG Manifold) — Chapter 13: Persuasive Speaking",
+      "author": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
+      "publisher": "Open textbook registry",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/6a02c010-0f1e-409f-8045-4202248041a4",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 13,
+      "title": {
+        "en": "Persuasive Speaking",
+        "es": "Persuasive Speaking (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/13:_Persuasive_Speaking",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 13,
+      "title": {
+        "en": "Persuasive Speaking",
+        "es": "Persuasive Speaking (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/6a02c010-0f1e-409f-8045-4202248041a4",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Building a thesis and arguments",
+        "es": "Construir una tesis y argumentos"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "How does each argument support a clear position?",
+          "A thesis answers the debatable question with a clear position."
+        ],
+        "es": [
+          "¿Cómo apoya cada argumento una postura clara?",
+          "Una tesis responde a la pregunta debatible con una postura clara."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u6-claim-arguments/scene-presenting-a-position.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student speaks at a lectern with open hands as classmates listen.",
+          "es": "Un estudiante habla desde un atril con las manos abiertas mientras sus compañeros escuchan."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation) for The Speaking Lab; fictional people and setting, not Wyandotte students",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "term-1",
+        "term-2"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "My position is ___ because ___; I need evidence about ___."
+          ],
+          "es": [
+            "Mi postura es ___ porque ___; necesito evidencia sobre ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "One position, several reasons",
+        "es": "Una postura, varias razones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A thesis answers the debatable question with a clear position. Each of the three high school arguments should contribute a distinct reason supporting that thesis. Repeating the same reason in different words does not create three arguments. Choose reasons that you can investigate."
+        ],
+        "es": [
+          "Una tesis responde a la pregunta debatible con una postura clara. Cada uno de los tres argumentos de preparatoria debe aportar una razón distinta que apoye esa tesis. Repetir la misma razón con otras palabras no crea tres argumentos. Elige razones que puedas investigar."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-claim-arguments/concept-1.en.svg",
+          "es": "media/learn/u6-claim-arguments/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "One position, several reasons: Thesis; Reason 1; Reason 2; Reason 3.",
+          "es": "Una postura, varias razones: Tesis; Razón 1; Razón 2; Razón 3."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      },
+      "pick": {
+        "label": {
+          "en": "Try it · Which three reasons are really different?",
+          "es": "Inténtalo · ¿Qué tres razones son realmente distintas?"
+        },
+        "bridge": {
+          "en": "Practice thesis: Our school should run a 5:30 p.m. activity bus as a one-semester pilot.",
+          "es": "Tesis de práctica: Nuestra escuela debería ofrecer un autobús de actividades a las 5:30 p. m. como prueba piloto de un semestre."
+        },
+        "questionLabel": {
+          "en": "Practice question:",
+          "es": "Pregunta de práctica:"
+        },
+        "question": {
+          "en": "Should our school add a 5:30 p.m. activity bus?",
+          "es": "¿Debería nuestra escuela agregar un autobús de actividades a las 5:30 p. m.?"
+        },
+        "note": {
+          "en": "The school, the people and every source and number in this exercise are fictional practice. Your speech answers your ProCon question with sources you verify.",
+          "es": "La escuela, las personas y todas las fuentes y cifras de este ejercicio son práctica ficticia. Tu discurso responde a tu pregunta de ProCon con fuentes que verificas."
+        },
+        "revealLabel": {
+          "en": "See feedback",
+          "es": "Ver retroalimentación"
+        },
+        "feedbackLabel": {
+          "en": "Feedback on your choice",
+          "es": "Retroalimentación sobre tu elección"
+        },
+        "modelLabel": {
+          "en": "Model response",
+          "es": "Respuesta modelo"
+        },
+        "practiceTag": {
+          "en": "Practice example",
+          "es": "Ejemplo de práctica"
+        },
+        "choose": {
+          "en": "Choose the set of three reasons that each support the thesis in a different way.",
+          "es": "Elige el grupo de tres razones que respaldan la tesis de manera distinta cada una."
+        },
+        "items": [
+          {
+            "id": "A",
+            "title": {
+              "en": "1. Students need a ride home after practice. 2. Many students have no way to get home later. 3. Rides home are hard to find in the evening.",
+              "es": "1. Los estudiantes necesitan transporte después de la práctica. 2. Muchos no tienen cómo volver a casa más tarde. 3. Es difícil conseguir transporte por la tarde."
+            },
+            "feedback": {
+              "en": "You chose A. All three say the same thing: students lack rides. Different words don't make different reasons.",
+              "es": "Elegiste A. Las tres dicen lo mismo: faltan medios de transporte. Usar otras palabras no crea razones distintas."
+            }
+          },
+          {
+            "id": "B",
+            "title": {
+              "en": "1. Students without rides could join activities. 2. Fewer students would walk home after dark. 3. Coaches could hold full practices.",
+              "es": "1. Quienes no tienen transporte podrían participar. 2. Menos estudiantes caminarían a casa de noche. 3. Los entrenadores podrían hacer prácticas completas."
+            },
+            "feedback": {
+              "en": "You chose B. Access, safety and program quality are three distinct reasons, and each one would need its own evidence.",
+              "es": "Elegiste B. Acceso, seguridad y calidad del programa son tres razones distintas, y cada una necesitaría su propia evidencia."
+            }
+          },
+          {
+            "id": "C",
+            "title": {
+              "en": "1. Students without rides could join activities. 2. Our buses are old and need paint. 3. The cafeteria should open later.",
+              "es": "1. Quienes no tienen transporte podrían participar. 2. Nuestros autobuses son viejos y necesitan pintura. 3. La cafetería debería abrir más tarde."
+            },
+            "feedback": {
+              "en": "You chose C. The first reason works, but old paint and cafeteria hours don't support a later bus. Every reason has to support this thesis.",
+              "es": "Elegiste C. La primera razón funciona, pero la pintura vieja y el horario de la cafetería no respaldan un autobús más tarde. Cada razón debe respaldar esta tesis."
+            }
+          }
+        ],
+        "clues": {
+          "legend": {
+            "en": "Which question shows that two reasons are really different?",
+            "es": "¿Qué pregunta muestra que dos razones son realmente distintas?"
+          },
+          "options": [
+            {
+              "id": "evidence",
+              "label": {
+                "en": "Would each one need different evidence?",
+                "es": "¿Necesitaría cada una evidencia distinta?"
+              },
+              "feedback": {
+                "en": "Yes. Survey data, walking-route safety and practice schedules are different evidence, so the reasons are different too.",
+                "es": "Sí. Datos de una encuesta, la seguridad de las rutas a pie y los horarios de práctica son evidencias distintas, así que las razones también lo son."
+              }
+            },
+            {
+              "id": "words",
+              "label": {
+                "en": "Do they use different words?",
+                "es": "¿Usan palabras distintas?"
+              },
+              "feedback": {
+                "en": "A's three reasons use different words but say the same thing, so wording alone can't tell you.",
+                "es": "Las tres razones de A usan palabras distintas pero dicen lo mismo, así que las palabras solas no lo demuestran."
+              }
+            },
+            {
+              "id": "length",
+              "label": {
+                "en": "Are they about the same length?",
+                "es": "¿Tienen más o menos la misma longitud?"
+              },
+              "feedback": {
+                "en": "Length doesn't matter. A short reason can be strong, and a long one can repeat another.",
+                "es": "La longitud no importa. Una razón corta puede ser sólida, y una larga puede repetir otra."
+              }
+            }
+          ]
+        },
+        "revise": {
+          "label": {
+            "en": "Now list three reasons for your own ProCon position (not saved).",
+            "es": "Ahora escribe tres razones para tu propia postura de ProCon (no se guarda)."
+          },
+          "hint": {
+            "en": "Check that each reason would need different evidence.",
+            "es": "Revisa que cada razón necesite evidencia distinta."
+          }
+        },
+        "needChoose": {
+          "en": "Choose a set of reasons first.",
+          "es": "Primero elige un grupo de razones."
+        },
+        "needClue": {
+          "en": "Now choose the question that tests the reasons.",
+          "es": "Ahora elige la pregunta que pone a prueba las razones."
+        },
+        "model": {
+          "en": "Use B. Plan one kind of evidence for each reason: survey data for access, sunset times and walking routes for safety, and practice schedules for program quality. Then do the same check on your own three reasons.",
+          "es": "Usa B. Planea un tipo de evidencia para cada razón: datos de una encuesta para el acceso, la hora del atardecer y las rutas a pie para la seguridad, y los horarios de práctica para la calidad del programa. Luego haz la misma revisión con tus propias tres razones."
+        },
+        "next": {
+          "en": "Next, in Organizing evidence for persuasion: give each of these reasons its own row of evidence.",
+          "es": "A continuación, en «Organizar evidencia para persuadir»: dale a cada una de estas razones su propia fila de evidencia."
+        },
+        "status": "draft",
+        "source": "Claude draft (Dec 12, 2026) for the private Module 6 objection-path checkpoint: continues the lessons' own hypothetical later-activity-bus example with fictional practice sources and numbers. Not from Mr. Bennett's package; needs his approval.",
+        "translation": "Claude draft (Dec 12, 2026). Fluent Spanish review pending."
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Connect claim to evidence",
+        "es": "Conecta la afirmación con la evidencia"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Each argument needs a claim, credible cited evidence, an explanation of how the evidence supports it and why it matters. A statistic is not an argument by itself. For a community-action speech, identify a specific local problem and the person or body with authority to address it, then investigate what evidence would support the need."
+        ],
+        "es": [
+          "Cada argumento necesita una afirmación, evidencia creíble citada, una explicación de cómo la apoya y por qué importa. Una estadística no constituye un argumento por sí sola. Para un discurso de acción comunitaria, identifica un problema local concreto y la persona u organismo con autoridad para abordarlo; investiga qué evidencia demostraría la necesidad."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-claim-arguments/concept-2.en.svg",
+          "es": "media/learn/u6-claim-arguments/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Connect claim to evidence: Claim; Evidence; Reasoning; Why it matters.",
+          "es": "Conecta la afirmación con la evidencia: Afirmación; Evidencia; Razonamiento; Por qué importa."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the examples",
+        "es": "Compara los ejemplos"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "text": {
+            "en": "Claim: a later bus could improve access. Evidence to find: activity attendance and transport data. Reason: students without rides may gain an option.",
+            "es": "Afirmación: un autobús más tarde podría mejorar el acceso. Evidencia por buscar: asistencia a actividades y datos de transporte. Razón: estudiantes sin transporte podrían tener otra opción."
+          },
+          "why": {
+            "en": "The reasoning is explicit and evidence still needs verification.",
+            "es": "El razonamiento es explícito y aún hay que verificar la evidencia."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "text": {
+            "en": "Claim: we need it because we need it.",
+            "es": "Afirmación: lo necesitamos porque lo necesitamos."
+          },
+          "why": {
+            "en": "The reason merely repeats the claim.",
+            "es": "La razón solo repite la afirmación."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which addition turns a claim and statistic into a stronger argument?",
+          "es": "¿Qué añadido convierte una afirmación y una estadística en un argumento más sólido?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Repeat the statistic in a louder voice.",
+              "es": "Repetir la estadística en voz más alta."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Volume does not explain relevance.",
+              "es": "El volumen no explica la relevancia."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Add an unrelated number from a credible source.",
+              "es": "Añadir un número sin relación de una fuente creíble."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Credibility alone cannot make unrelated evidence relevant.",
+              "es": "La credibilidad por sí sola no vuelve relevante una evidencia ajena."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Explain why the statistic supports the specific claim and why it matters.",
+              "es": "Explicar por qué la estadística apoya la afirmación concreta y por qué importa."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Reasoning makes the connection visible.",
+              "es": "El razonamiento hace visible la conexión."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Reasoning makes the connection visible.",
+          "es": "El razonamiento hace visible la conexión."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it with a partner",
+        "es": "Pruébalo con un compañero"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "High school: state your thesis and three different reasons to a partner. College: state a local problem and who has authority to address it. Ask for one clarification.",
+        "es": "Preparatoria: expresa tu tesis y tres razones distintas a un compañero. Universidad: expresa un problema local y quién tiene autoridad para abordarlo. Pide una aclaración."
+      },
+      "frames": {
+        "en": [
+          "My position is ___ because ___; I need evidence about ___."
+        ],
+        "es": [
+          "Mi postura es ___ porque ___; necesito evidencia sobre ___."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze your choices",
+        "es": "Universidad: analiza tus decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "path": "col",
+      "body": {
+        "en": [
+          "Distinguish a symptom from the underlying problem. Identify the decision-maker’s actual authority and constraints; a principal, school board and city department do not necessarily control the same decisions. Verify who can act before proposing a remedy."
+        ],
+        "es": [
+          "Distingue un síntoma del problema subyacente. Identifica la autoridad y las limitaciones reales de quien decide; un director, una junta escolar y un departamento municipal no necesariamente controlan las mismas decisiones. Verifica quién puede actuar antes de proponer una solución."
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Reasoning makes the connection visible.",
+          "Each argument should give a reason to accept the thesis."
+        ],
+        "es": [
+          "El razonamiento hace visible la conexión.",
+          "Cada argumento debe aportar una razón para aceptar la tesis."
+        ]
+      }
+    }
+  ]
+}

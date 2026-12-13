@@ -226,12 +226,12 @@
     {
      "id": "b",
      "text": {
-      "en": "Wait for a suitable time and ask permission.",
-      "es": "Espera un momento adecuado y pide permiso."
+      "en": "Wait until the first 15 minutes of class have passed, then ask for a pass.",
+      "es": "Espera a que pasen los primeros 15 minutos de clase y luego pide un pase."
      },
      "feedback": {
-      "en": "Correct for a routine request. Urgent needs are different.",
-      "es": "Correcto para una solicitud habitual. Las necesidades urgentes son distintas."
+      "en": "Correct for a routine request. The first 15 minutes are counted from the start of class. Urgent needs are different.",
+      "es": "Correcto para una solicitud habitual. Los primeros 15 minutos se cuentan desde el inicio de la clase. Las necesidades urgentes son distintas."
      }
     },
     {
@@ -246,7 +246,8 @@
      }
     }
    ],
-   "correct": "b"
+   "correct": "b",
+   "review": "draft 2026-12-13 (Day 1 walkthrough): wording and fluent Spanish review pending"
   },
   {
    "id": "r06",
@@ -582,7 +583,9 @@
      }
     }
    ],
-   "correct": "b"
+   "correct": "b",
+   "parked": "research-citation",
+   "$comment": "Dec 13, 2026: parked from the Day 1 lab (AI authorship belongs with drafting / Module 2 Research & Citation). Kept in this file so a saved completion date is never dropped; not shown in the lab."
   },
   {
    "id": "r13",
@@ -791,12 +794,12 @@
     {
      "id": "a",
      "text": {
-      "en": "Say, “I’m stuck on this part. Could you help me?”",
-      "es": "Di: «Me trabé en esta parte. ¿Me puede ayudar?»."
+      "en": "Raise your hand at an appropriate time and ask for help, or ask your shoulder partner if you're working independently.",
+      "es": "Levanta la mano en un momento adecuado y pide ayuda, o pregúntale a tu compañero de al lado si estás trabajando de forma independiente."
      },
      "feedback": {
-      "en": "Yes. You express your need without disrupting learning.",
-      "es": "Sí. Expresas lo que necesitas sin interrumpir el aprendizaje."
+      "en": "Yes. You express your need without disrupting learning. You could say, “I’m stuck on this part. Could you help me?”",
+      "es": "Sí. Expresas lo que necesitas sin interrumpir el aprendizaje. Podrías decir: «Me trabé en esta parte. ¿Me puede ayudar?»."
      }
     },
     {
@@ -822,7 +825,8 @@
      }
     }
    ],
-   "correct": "a"
+   "correct": "a",
+   "review": "draft 2026-12-13 (Day 1 walkthrough): wording and fluent Spanish review pending"
   },
   {
    "id": "r18",
@@ -919,6 +923,55 @@
     }
    ],
    "correct": "c"
+  },
+  {
+   "id": "r20",
+   "card": "c02",
+   "review": "draft 2026-12-13 (Day 1 walkthrough): wording and fluent Spanish review pending",
+   "title": {
+    "en": "Disagreeing with a speaker",
+    "es": "Desacuerdo con quien habla"
+   },
+   "prompt": {
+    "en": "A classmate’s speech makes a point you disagree with. What fits our expectations?",
+    "es": "El discurso de un compañero plantea una idea con la que no estás de acuerdo. ¿Qué acción respeta nuestras expectativas?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "Shake your head and whisper to your neighbor while they speak.",
+      "es": "Niega con la cabeza y susúrrale algo a tu compañero mientras habla."
+     },
+     "feedback": {
+      "en": "Side reactions can distract the speaker and the audience. Save your response for the right time.",
+      "es": "Las reacciones aparte pueden distraer a quien habla y al público. Guarda tu respuesta para el momento adecuado."
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "Let the speaker finish, then respond to the idea, not the person.",
+      "es": "Deja que termine y después responde a la idea, no a la persona."
+     },
+     "feedback": {
+      "en": "Yes. You can disagree respectfully: wait your turn and respond to the idea.",
+      "es": "Sí. Puedes estar en desacuerdo con respeto: espera tu turno y responde a la idea."
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "Interrupt to point out the mistake right away.",
+      "es": "Interrumpe para señalar el error de inmediato."
+     },
+     "feedback": {
+      "en": "Interrupting takes the speaking space. Wait for a suitable time, such as questions or discussion.",
+      "es": "Interrumpir le quita el espacio a quien habla. Espera un momento adecuado, como la ronda de preguntas o la conversación."
+     }
+    }
+   ],
+   "correct": "b"
   }
  ],
  "core": [
@@ -926,7 +979,7 @@
   "r03",
   "r05",
   "r06",
-  "r12",
+  "r20",
   "r15",
   "r17",
   "r18"
@@ -951,5 +1004,29 @@
   "date": "2026-12-11",
   "scope": "Public Module 1 beta review only",
   "spanish": "Fluent review pending; not cleared for official student use."
+ },
+ "legacyCore": [
+  [
+   "r01",
+   "r03",
+   "r05",
+   "r06",
+   "r12",
+   "r15",
+   "r17",
+   "r18"
+  ]
+ ],
+ "walkthrough": {
+  "date": "2026-12-13",
+  "by": "Mr. Bennett (live RC2 Day 1 walkthrough)",
+  "changes": [
+   "r05 option b and feedback",
+   "r17 option a and feedback (example wording moved to feedback)",
+   "r12 parked (Research & Citation); r20 added to the core eight in its place",
+   "legacyCore: a student who completed the earlier core eight stays Classroom Ready"
+  ],
+  "wording": "pending",
+  "fluentSpanish": "pending"
  }
 }

@@ -1,0 +1,893 @@
+{
+  "schema": 1,
+  "id": "u2-gale-search-strategies",
+  "version": "0.1.3",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C3 original bilingual draft, with localized instructional diagrams and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-25",
+      "by": "Claude (authorized by Mr. Bennett, Nov 25, 2026)",
+      "note": "English \"professor\" → \"teacher\" (issue I-31); Spanish \"profesor\" unchanged. No other change."
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-25",
+      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
+      "note": "C9 visual integration: an AI-generated illustrative scene (fictional people) on c01 from C9 (speaking-lab-C9-visual-handoff-updated.zip), with bilingual alt text. No text, objective or check changed."
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.6 artwork package (instructor-requested)",
+      "note": "C10.6 cinematic opening photograph on c01 (fictional people and settings; any printed or on-screen text is illustrative only), with bilingual alt text and caption. No lesson text, objective, check, journal or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Finding Sources in Gale",
+    "es": "Búsqueda de fuentes en Gale"
+  },
+  "summary": {
+    "en": "A search engine and a research database help you find information, but neither guarantees that every result answers your question.",
+    "es": "Un buscador y una base de datos de investigación ayudan a encontrar información, pero ninguno garantiza que cada resultado responda a tu pregunta."
+  },
+  "essentialQuestion": {
+    "en": "How can a question turn into a useful database search?",
+    "es": "¿Cómo convertir una pregunta en una búsqueda útil en una base de datos?"
+  },
+  "minutes": {
+    "hs": 7,
+    "col": 9
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 2,
+    "module": "research",
+    "topic": "gale-search-strategies",
+    "textbook": [
+      {
+        "chapter": 5
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can log in to Gale and find at least one credible source about my person.",
+      "es": "Puedo entrar a Gale y encontrar al menos una fuente confiable sobre mi persona."
+    },
+    "lang": {
+      "en": "I can read a source's title and summary to decide whether it answers my question.",
+      "es": "Puedo leer el título y el resumen de una fuente para decidir si responde mi pregunta."
+    },
+    "college": {
+      "en": "I can compare search strategies for background and scholarly information.",
+      "es": "Puedo comparar estrategias de búsqueda de contexto e información académica."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "database",
+      "term": {
+        "en": "database",
+        "es": "base de datos"
+      },
+      "pronounce": {
+        "en": "DAY-tuh-bays"
+      },
+      "def": {
+        "en": "An organized collection of searchable information.",
+        "es": "Una colección organizada de información que se puede buscar."
+      }
+    },
+    {
+      "id": "keyword",
+      "term": {
+        "en": "keyword",
+        "es": "palabra clave"
+      },
+      "pronounce": {
+        "en": "KEE-wurd"
+      },
+      "def": {
+        "en": "A word or phrase used to retrieve relevant information.",
+        "es": "Una palabra o frase usada para encontrar información pertinente."
+      }
+    },
+    {
+      "id": "relevance",
+      "term": {
+        "en": "relevance",
+        "es": "pertinencia"
+      },
+      "pronounce": {
+        "en": "REL-uh-vuns"
+      },
+      "def": {
+        "en": "How directly a source addresses the question.",
+        "es": "Grado en que una fuente responde directamente a la pregunta."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original examples and diagrams; aligned with existing pacing. No legacy text or imagery reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 5: Researching Your Speech Topic",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/05:_Researching_Your_Speech_Topic",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 5: Researching Your Speeches",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/54c3fe7f-4867-494a-8c2f-61747d101c7d",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 5,
+      "title": {
+        "en": "Researching Your Speech Topic",
+        "es": "Researching Your Speech Topic (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/05:_Researching_Your_Speech_Topic",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 5,
+      "title": {
+        "en": "Researching Your Speeches",
+        "es": "Researching Your Speeches (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/54c3fe7f-4867-494a-8c2f-61747d101c7d",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Finding Sources in Gale",
+        "es": "Búsqueda de fuentes en Gale"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A search engine and a research database help you find information, but neither guarantees that every result answers your question. Today use the school’s authorized Gale access, enter your selected person’s name, then refine the search with a contribution, event or issue."
+        ],
+        "es": [
+          "Un buscador y una base de datos de investigación ayudan a encontrar información, pero ninguno garantiza que cada resultado responda a tu pregunta. Hoy usa el acceso autorizado de la escuela a Gale, escribe el nombre de la persona elegida y delimita la búsqueda con una contribución, un acontecimiento o un tema."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u2-gale-search-strategies/u2-database-research-c01-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student studies a library database search screen, takes notes in a notebook, and keeps printed articles nearby.",
+          "es": "Una estudiante consulta una pantalla de búsqueda de una base de datos, toma notas en un cuaderno y tiene artículos impresos cerca."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration of searching a research database and recording useful results.",
+          "es": "Ilustración de una búsqueda en una base de datos y del registro de resultados útiles."
+        }
+      },
+      "pick": {
+        "label": {
+          "en": "Try it · Mock Gale results",
+          "es": "Inténtalo · Resultados simulados de Gale"
+        },
+        "bridge": {
+          "en": "From Evaluating Credible Sources: you chose a source by its clues. Now practice finding sources like it for the same mural question.",
+          "es": "De «Evaluar fuentes confiables»: elegiste una fuente por sus pistas. Ahora practica cómo encontrar fuentes así para la misma pregunta sobre el mural."
+        },
+        "questionLabel": {
+          "en": "Heritage Month practice question:",
+          "es": "Pregunta de práctica del Mes de la Herencia:"
+        },
+        "question": {
+          "en": "How did youth volunteers help design the Arroyo neighborhood mural?",
+          "es": "¿Cómo ayudaron los jóvenes voluntarios a diseñar el mural del barrio Arroyo?"
+        },
+        "note": {
+          "en": "All people, places, and sources in this exercise are fictional.",
+          "es": "Las personas, los lugares y las fuentes de este ejercicio son ficticios."
+        },
+        "revealLabel": {
+          "en": "See feedback",
+          "es": "Ver retroalimentación"
+        },
+        "modelLabel": {
+          "en": "Model response",
+          "es": "Respuesta modelo"
+        },
+        "mockLabel": {
+          "en": "Practice only: mock results, not a real Gale search.",
+          "es": "Solo práctica: resultados simulados, no es una búsqueda real en Gale."
+        },
+        "searchLabel": {
+          "en": "Search:",
+          "es": "Búsqueda:"
+        },
+        "search": "community murals AND youth volunteers",
+        "count": {
+          "en": "Practice example: 48 results (first 2 shown). Not a real Gale count.",
+          "es": "Ejemplo de práctica: 48 resultados (se muestran los 2 primeros). No es un recuento real de Gale."
+        },
+        "choose": {
+          "en": "Which result would you open?",
+          "es": "¿Qué resultado abrirías?"
+        },
+        "items": [
+          {
+            "id": "A",
+            "title": {
+              "en": "Youth volunteers shape a neighborhood mural",
+              "es": "Jóvenes voluntarios dan forma a un mural del barrio"
+            },
+            "meta": {
+              "en": "Local news · 2024",
+              "es": "Noticias locales · 2024"
+            },
+            "detail": {
+              "en": "Describes how teens collected residents’ stories and helped choose the design.",
+              "es": "Describe cómo los jóvenes recogieron historias de residentes y ayudaron a elegir el diseño."
+            },
+            "feedback": {
+              "en": "You chose A. It describes how teens collected residents’ stories and helped choose the design, which matches the question.",
+              "es": "Elegiste A. Describe cómo los jóvenes recogieron historias de residentes y ayudaron a elegir el diseño, lo que coincide con la pregunta."
+            }
+          },
+          {
+            "id": "B",
+            "title": {
+              "en": "Five murals to visit this weekend",
+              "es": "Cinco murales para visitar este fin de semana"
+            },
+            "meta": {
+              "en": "Travel magazine · 2025",
+              "es": "Revista de viajes · 2025"
+            },
+            "detail": {
+              "en": "Lists locations and walking directions.",
+              "es": "Incluye ubicaciones e indicaciones para llegar a pie."
+            },
+            "feedback": {
+              "en": "You chose B. It lists places to visit but says nothing about who designed the mural. A fits the question better.",
+              "es": "Elegiste B. Enumera lugares para visitar, pero no dice nada sobre quién diseñó el mural. A se ajusta mejor a la pregunta."
+            }
+          }
+        ],
+        "needChoose": {
+          "en": "Choose a result first.",
+          "es": "Primero elige un resultado."
+        },
+        "model": {
+          "en": "Open A and look for names, quotes, and dates. If both miss, try the neighborhood name plus “mural” and “oral history.”",
+          "es": "Abre A y busca nombres, citas y fechas. Si ninguno te sirve, prueba con el nombre del barrio más «mural» y «oral history» (historia oral)."
+        },
+        "status": "draft",
+        "source": "Mr. Bennett's Module 2 artwork package (Dec 10, 2026): bilingual mockup, Finding Sources in Gale. Bridge revision (Dec 12, 2026, Claude draft): link back to Evaluating Credible Sources, practice-example labels, one revised search with its practice results, how the results changed, feedback for the exact choices.",
+        "practiceTag": {
+          "en": "Practice example",
+          "es": "Ejemplo de práctica"
+        },
+        "feedbackLabel": {
+          "en": "Feedback on your choices",
+          "es": "Retroalimentación sobre tus elecciones"
+        },
+        "revisions": {
+          "legend": {
+            "en": "Revise the search once. Choose one change.",
+            "es": "Cambia la búsqueda una vez. Elige un cambio."
+          },
+          "searchLabel": {
+            "en": "Revised search:",
+            "es": "Búsqueda modificada:"
+          },
+          "resultsLabel": {
+            "en": "Practice results for your revised search",
+            "es": "Resultados de práctica de tu búsqueda modificada"
+          },
+          "updated": {
+            "en": "Practice results updated for your revised search.",
+            "es": "Resultados de práctica actualizados para tu búsqueda modificada."
+          },
+          "options": [
+            {
+              "id": "r1",
+              "change": "fewer",
+              "label": {
+                "en": "Add the neighborhood name and “oral history”",
+                "es": "Agrega el nombre del barrio y «oral history» (historia oral)"
+              },
+              "search": "Arroyo AND mural AND \"oral history\"",
+              "count": {
+                "en": "Practice example: 3 results (first 2 shown).",
+                "es": "Ejemplo de práctica: 3 resultados (se muestran los 2 primeros)."
+              },
+              "items": [
+                {
+                  "id": "C",
+                  "title": {
+                    "en": "Arroyo Mural Oral History Project",
+                    "es": "Proyecto de historia oral del mural de Arroyo"
+                  },
+                  "meta": {
+                    "en": "Library collection · 2023",
+                    "es": "Colección de la biblioteca · 2023"
+                  },
+                  "detail": {
+                    "en": "Recorded interviews with six youth volunteers about planning the design.",
+                    "es": "Entrevistas grabadas con seis jóvenes voluntarios sobre la planificación del diseño."
+                  }
+                },
+                {
+                  "id": "D",
+                  "title": {
+                    "en": "Neighbors unveil the Arroyo mural",
+                    "es": "Los vecinos inauguran el mural de Arroyo"
+                  },
+                  "meta": {
+                    "en": "Local news · 2024",
+                    "es": "Noticias locales · 2024"
+                  },
+                  "detail": {
+                    "en": "Quotes two teen designers and the project’s art teacher.",
+                    "es": "Cita a dos jóvenes diseñadores y a la profesora de arte del proyecto."
+                  }
+                }
+              ],
+              "feedback": {
+                "en": "Adding “Arroyo” and “oral history” cut the practice results from 48 to 3, and both results now speak to the question: interviews and quotes from the youth volunteers.",
+                "es": "Agregar «Arroyo» y «oral history» redujo los resultados de práctica de 48 a 3, y ahora los dos resultados responden a la pregunta: entrevistas y citas de los jóvenes voluntarios."
+              },
+              "gloss": {
+                "es": "Arroyo Y mural Y «historia oral»"
+              }
+            },
+            {
+              "id": "r2",
+              "change": "more",
+              "label": {
+                "en": "Shorten the search to just “murals”",
+                "es": "Acorta la búsqueda a solo «murals» (murales)"
+              },
+              "search": "murals",
+              "count": {
+                "en": "Practice example: 2,140 results (first 2 shown).",
+                "es": "Ejemplo de práctica: 2140 resultados (se muestran los 2 primeros)."
+              },
+              "items": [
+                {
+                  "id": "E",
+                  "title": {
+                    "en": "Murals of the world: an art history",
+                    "es": "Murales del mundo: una historia del arte"
+                  },
+                  "meta": {
+                    "en": "Reference book · 2019",
+                    "es": "Libro de referencia · 2019"
+                  },
+                  "detail": {
+                    "en": "Surveys famous murals in many countries.",
+                    "es": "Recorre murales famosos de muchos países."
+                  }
+                },
+                {
+                  "id": "F",
+                  "title": {
+                    "en": "How to paint a mural that lasts",
+                    "es": "Cómo pintar un mural duradero"
+                  },
+                  "meta": {
+                    "en": "Hobby magazine · 2022",
+                    "es": "Revista de pasatiempos · 2022"
+                  },
+                  "detail": {
+                    "en": "Gives tips on paint and wall preparation.",
+                    "es": "Da consejos sobre la pintura y la preparación de la pared."
+                  }
+                }
+              ],
+              "feedback": {
+                "en": "Dropping “community” and “youth volunteers” grew the practice results from 48 to 2,140, and the top results are no longer about the Arroyo mural or its volunteers. A broad search can give background, but not an answer to this question.",
+                "es": "Quitar «community» y «youth volunteers» aumentó los resultados de práctica de 48 a 2140, y los primeros resultados ya no tratan del mural de Arroyo ni de sus voluntarios. Una búsqueda amplia puede dar contexto, pero no responde a esta pregunta."
+              },
+              "gloss": {
+                "es": "murales"
+              }
+            },
+            {
+              "id": "r3",
+              "change": "narrower",
+              "label": {
+                "en": "Add “design” to the search",
+                "es": "Agrega «design» (diseño) a la búsqueda"
+              },
+              "search": "community murals AND youth volunteers AND design",
+              "count": {
+                "en": "Practice example: 11 results (first 2 shown).",
+                "es": "Ejemplo de práctica: 11 resultados (se muestran los 2 primeros)."
+              },
+              "items": [
+                {
+                  "id": "A",
+                  "title": {
+                    "en": "Youth volunteers shape a neighborhood mural",
+                    "es": "Jóvenes voluntarios dan forma a un mural del barrio"
+                  },
+                  "meta": {
+                    "en": "Local news · 2024",
+                    "es": "Noticias locales · 2024"
+                  },
+                  "detail": {
+                    "en": "Describes how teens collected residents’ stories and helped choose the design.",
+                    "es": "Describe cómo los jóvenes recogieron historias de residentes y ayudaron a elegir el diseño."
+                  }
+                },
+                {
+                  "id": "G",
+                  "title": {
+                    "en": "Teens and public art: a guide for organizers",
+                    "es": "Los jóvenes y el arte público: guía para organizadores"
+                  },
+                  "meta": {
+                    "en": "Education magazine · 2022",
+                    "es": "Revista educativa · 2022"
+                  },
+                  "detail": {
+                    "en": "General advice on involving students in design; not about Arroyo.",
+                    "es": "Consejos generales para que los estudiantes participen en el diseño; no trata de Arroyo."
+                  }
+                }
+              ],
+              "feedback": {
+                "en": "Adding “design” narrowed the practice results from 48 to 11. A is still at the top, and the new result is about youth and design in general, not this mural. A small step closer.",
+                "es": "Agregar «design» redujo los resultados de práctica de 48 a 11. A sigue arriba, y el nuevo resultado trata de los jóvenes y el diseño en general, no de este mural. Un pequeño paso más cerca."
+              },
+              "gloss": {
+                "es": "murales comunitarios Y jóvenes voluntarios Y diseño"
+              }
+            }
+          ]
+        },
+        "explain": {
+          "legend": {
+            "en": "How did the results change?",
+            "es": "¿Cómo cambiaron los resultados?"
+          },
+          "options": [
+            {
+              "id": "fewer",
+              "label": {
+                "en": "Fewer results, closer to the question",
+                "es": "Menos resultados, más cerca de la pregunta"
+              }
+            },
+            {
+              "id": "more",
+              "label": {
+                "en": "More results, further from the question",
+                "es": "Más resultados, más lejos de la pregunta"
+              }
+            },
+            {
+              "id": "narrower",
+              "label": {
+                "en": "Somewhat fewer results, a little more focused",
+                "es": "Algunos resultados menos, un poco más enfocados"
+              }
+            }
+          ],
+          "textLabel": {
+            "en": "Explain in your own words (optional)",
+            "es": "Explícalo con tus propias palabras (opcional)"
+          },
+          "hint": {
+            "en": "Nothing you type is saved.",
+            "es": "Lo que escribas no se guarda."
+          },
+          "match": {
+            "en": "Your explanation matches the practice results.",
+            "es": "Tu explicación coincide con los resultados de práctica."
+          },
+          "compare": {
+            "en": "Compare the practice counts and titles again.",
+            "es": "Vuelve a comparar los recuentos y los títulos de práctica."
+          }
+        },
+        "needRevise": {
+          "en": "Now choose one way to revise the search.",
+          "es": "Ahora elige una forma de cambiar la búsqueda."
+        },
+        "needExplain": {
+          "en": "Now say how the results changed.",
+          "es": "Ahora indica cómo cambiaron los resultados."
+        },
+        "glossLabel": {
+          "en": "In Spanish:",
+          "es": "En español:"
+        },
+        "gloss": {
+          "es": "murales comunitarios Y jóvenes voluntarios"
+        },
+        "translation": "Claude draft (Dec 10/12, 2026). Fluent Spanish review pending. Gale queries stay in English as typed; the Spanish view adds a gloss.",
+        "next": {
+          "en": "Next, in Reading Research and Taking Notes, you'll take a note from the oral history that the revised search found.",
+          "es": "Después, en «Lectura de investigación y toma de notas», tomarás una nota de la historia oral que encontró la búsqueda modificada."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "database",
+        "keyword",
+        "relevance"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "I will search for ___ because ___."
+          ],
+          "es": [
+            "Buscaré ___ porque ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Build a search",
+        "es": "Construye una búsqueda"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Start with the person’s full name. Add a focused term related to your question. Quotation marks around a name can help when the search interface supports exact phrases. If results are too narrow, remove a term or try a synonym. Ask your teacher if the school access page is unavailable."
+        ],
+        "es": [
+          "Empieza con el nombre completo de la persona. Añade un término concreto relacionado con tu pregunta. Las comillas alrededor del nombre pueden ayudar si la interfaz permite frases exactas. Si hay pocos resultados, quita un término o prueba un sinónimo. Pide ayuda al profesor si no está disponible el acceso escolar."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-gale-search-strategies/concept-1.en.svg",
+          "es": "media/learn/u2-gale-search-strategies/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Search strategy: Question — How did they contribute?; Keywords — Name + contribution; Refine — Try synonyms or fewer terms..",
+          "es": "Estrategia de búsqueda: Pregunta — ¿Cómo contribuyó?; Palabras clave — Nombre + contribución; Ajusta — Prueba sinónimos o menos términos.."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Read the result before opening",
+        "es": "Lee el resultado antes de abrirlo"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Look at the title, source type, author or publisher, date and summary when available. A title that contains the name might discuss something unrelated. Open promising results, read enough to confirm relevance, and apply the credible-source checks you learned earlier."
+        ],
+        "es": [
+          "Observa el título, el tipo de fuente, el autor o editor, la fecha y el resumen si están disponibles. Un título que contiene el nombre puede tratar otro asunto. Abre los resultados prometedores, lee lo suficiente para confirmar su pertinencia y aplica las comprobaciones de fuentes confiables que ya aprendiste."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-gale-search-strategies/concept-2.en.svg",
+          "es": "media/learn/u2-gale-search-strategies/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Read before selecting: Promising result — Title and summary address the question.; Weak fit — Name appears; topic is unrelated.. Illustrative search-result cards, not the live Gale interface.",
+          "es": "Lee antes de elegir: Resultado prometedor — El título y el resumen responden a la pregunta.; Poca pertinencia — Aparece el nombre; el tema no se relaciona.. Tarjetas ilustrativas de resultados, no la interfaz real de Gale."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Search revision",
+            "es": "Ajuste de búsqueda"
+          },
+          "text": {
+            "en": "Full name + education; then try schooling or literacy if needed.",
+            "es": "Nombre completo + educación; luego prueba escolarización o alfabetización si hace falta."
+          },
+          "why": {
+            "en": "Synonyms can reveal relevant sources.",
+            "es": "Los sinónimos pueden revelar fuentes pertinentes."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Unfocused search",
+            "es": "Búsqueda sin enfoque"
+          },
+          "text": {
+            "en": "Enter only “history” and select the first result.",
+            "es": "Escribe solo «historia» y elige el primer resultado."
+          },
+          "why": {
+            "en": "The query gives too little direction.",
+            "es": "La búsqueda ofrece muy poca orientación."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "A result names your person but its summary discusses a different subject. What next?",
+          "es": "Un resultado nombra a tu persona, pero su resumen trata otro tema. ¿Qué haces?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Use it because the name appears.",
+              "es": "Úsalo porque aparece el nombre."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A matching name alone does not establish relevance.",
+              "es": "La coincidencia del nombre no establece pertinencia."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Discard every source from that database.",
+              "es": "Descarta todas las fuentes de esa base de datos."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "One weak result does not invalidate the database.",
+              "es": "Un resultado débil no invalida la base de datos."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Refine the search and check a more relevant result.",
+              "es": "Ajusta la búsqueda y revisa un resultado más pertinente."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Correct: evaluate how the result answers your question.",
+              "es": "Correcto: evalúa cómo responde el resultado a tu pregunta."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Search with a focused question. Read titles and summaries.",
+          "es": "Busca con una pregunta delimitada. Lee títulos y resúmenes."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "On your district computer, list two search terms for your selected person. Explain to a partner how each relates to your research question before starting the assigned Gale search.",
+        "es": "En tu computadora del distrito, anota dos términos de búsqueda para la persona elegida. Explica a tu pareja de trabajo cómo se relaciona cada término con tu pregunta antes de iniciar la búsqueda asignada en Gale."
+      },
+      "frames": {
+        "en": [
+          "I will search for ___ because ___."
+        ],
+        "es": [
+          "Buscaré ___ porque ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas. Ask for clarification if needed."
+        ],
+        "es": [
+          "Usa tus propias ideas. Pide aclaraciones si las necesitas."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Compare two search terms that describe the same concept. Which retrieves scholarship and which retrieves broader background? Search terms can shape the evidence you encounter, so record what you tried and revise when a perspective is missing."
+        ],
+        "es": [
+          "Compara dos términos que describen el mismo concepto. ¿Cuál recupera investigación académica y cuál información de contexto? Los términos pueden influir en la evidencia que encuentras; registra qué probaste y ajusta la búsqueda si falta una perspectiva."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "lab",
+      "heading": {
+        "en": "Apply your learning",
+        "es": "Aplica lo aprendido"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "links": [
+        {
+          "lab": "rlab",
+          "why": {
+            "en": "Apply these ideas using the existing course activity.",
+            "es": "Aplica estas ideas usando la actividad existente del curso."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Search with a focused question.",
+          "Read titles and summaries.",
+          "Evaluate before using."
+        ],
+        "es": [
+          "Busca con una pregunta delimitada.",
+          "Lee títulos y resúmenes.",
+          "Evalúa antes de usar."
+        ]
+      }
+    }
+  ]
+}

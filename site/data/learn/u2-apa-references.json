@@ -1,0 +1,537 @@
+{
+  "schema": 1,
+  "id": "u2-apa-references",
+  "version": "0.1.1",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C3 original bilingual draft, with localized instructional diagrams and proposed placement."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-26",
+      "by": "Claude, integrating ChatGPT's C10.6 artwork package (instructor-requested)",
+      "note": "C10.6 cinematic opening photograph on c01 (fictional people and settings; any printed or on-screen text is illustrative only), with bilingual alt text and caption. No lesson text, objective, check, journal or narration changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Building APA 7 References",
+    "es": "Elaboración de referencias APA 7"
+  },
+  "summary": {
+    "en": "A reference gives another person a way to identify and retrieve a source.",
+    "es": "Una referencia permite a otra persona identificar y recuperar una fuente."
+  },
+  "essentialQuestion": {
+    "en": "How can a reader find the exact source you used?",
+    "es": "¿Cómo puede un lector encontrar la fuente exacta que usaste?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 2,
+    "module": "research",
+    "topic": "apa-references",
+    "textbook": [
+      {
+        "chapter": 5
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can write APA 7 references using MyBib and Gale's Cite tool, and check them for errors.",
+      "es": "Puedo escribir referencias APA 7 usando MyBib y la herramienta Cite de Gale, y revisarlas para encontrar errores."
+    },
+    "lang": {
+      "en": "I can name the parts of a reference: author, date, title and source.",
+      "es": "Puedo nombrar las partes de una referencia: autor, fecha, título y fuente."
+    },
+    "college": {
+      "en": "I can distinguish reference entries, citations and annotations.",
+      "es": "Puedo distinguir referencias, citas y anotaciones."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "author",
+      "term": {
+        "en": "author",
+        "es": "autor"
+      },
+      "pronounce": {
+        "en": "AW-thur"
+      },
+      "cognate": true,
+      "def": {
+        "en": "The person or organization responsible for the work.",
+        "es": "La persona u organización responsable de la obra."
+      }
+    },
+    {
+      "id": "reference",
+      "term": {
+        "en": "reference",
+        "es": "referencia"
+      },
+      "pronounce": {
+        "en": "REF-er-ens"
+      },
+      "cognate": true,
+      "def": {
+        "en": "A record that identifies a source and helps readers find it.",
+        "es": "Un registro que identifica una fuente y ayuda a encontrarla."
+      }
+    },
+    {
+      "id": "doi",
+      "term": {
+        "en": "doi",
+        "es": "DOI"
+      },
+      "pronounce": {
+        "en": "DEE-oh-EYE"
+      },
+      "def": {
+        "en": "A persistent identifier for a digital publication.",
+        "es": "Un identificador persistente de una publicación digital."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original examples and diagrams; aligned with existing pacing. No legacy text or imagery reproduced. APA 7 formatting principles independently checked against https://apastyle.apa.org/style-grammar-guidelines/references/basic-principles and /examples; no text reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — libretexts-4e, Chapter 5: Researching Your Speech Topic",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/05:_Researching_Your_Speech_Topic",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking — manifold-4.2, Chapter 5: Researching Your Speeches",
+      "author": "Barbara G. Tucker (editor); originated by Kristin Barton",
+      "publisher": "Dalton State College / Affordable Learning Georgia",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/54c3fe7f-4867-494a-8c2f-61747d101c7d",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment; original instructional synthesis, not a reproduced excerpt."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 5,
+      "title": {
+        "en": "Researching Your Speech Topic",
+        "es": "Researching Your Speech Topic (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/05:_Researching_Your_Speech_Topic",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 5,
+      "title": {
+        "en": "Researching Your Speeches",
+        "es": "Researching Your Speeches (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/54c3fe7f-4867-494a-8c2f-61747d101c7d",
+      "why": {
+        "en": "Explore the related chapter concepts; this link does not add an assignment.",
+        "es": "Explora los conceptos relacionados del capítulo; este enlace no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Building APA 7 References",
+        "es": "Elaboración de referencias APA 7"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A reference gives another person a way to identify and retrieve a source. APA 7 organizes information in a consistent way. Today use the assigned MyBib and Gale Cite tools as starting points, then compare their output with the source and the appropriate APA example."
+        ],
+        "es": [
+          "Una referencia permite a otra persona identificar y recuperar una fuente. APA 7 organiza la información de manera coherente. Hoy usa las herramientas asignadas MyBib y Cite de Gale como punto de partida; luego compara el resultado con la fuente y el ejemplo APA adecuado."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u2-apa-references/u2-apa-references-c01-hero.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student reads a printed source and takes notes beside a laptop in a library study space.",
+          "es": "Una estudiante lee una fuente impresa y toma notas junto a una computadora portátil en una biblioteca."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Illustration of gathering source details before checking an APA reference.",
+          "es": "Ilustración de la recopilación de datos de una fuente antes de verificar una referencia APA."
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "author",
+        "reference",
+        "doi"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "The author is ___. The source is ___."
+          ],
+          "es": [
+            "El autor es ___. La fuente es ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Four reference elements",
+        "es": "Cuatro elementos de la referencia"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Ask four questions: Who created the work? When was it published? What is it called? Where can it be found? The exact formatting varies by source type. A journal article, book and webpage use different templates. If information is missing, follow the APA rule rather than inventing it."
+        ],
+        "es": [
+          "Haz cuatro preguntas: ¿Quién creó la obra? ¿Cuándo se publicó? ¿Cómo se llama? ¿Dónde se encuentra? El formato exacto varía según el tipo de fuente. Un artículo académico, libro y página web usan modelos distintos. Si falta información, sigue la regla APA en vez de inventarla."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-apa-references/concept-1.en.svg",
+          "es": "media/learn/u2-apa-references/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "APA 7 reference: Author — Who?; Date — When?; Title — What?; Source — Where?.",
+          "es": "Referencia APA 7: Autor — ¿Quién?; Fecha — ¿Cuándo?; Título — ¿Qué?; Fuente — ¿Dónde?."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Check, do not just copy",
+        "es": "Verifica, no solo copies"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Compare generated text with the actual record. Check author order, date, title, journal or publisher, DOI or URL as appropriate, capitalization and italics. A journal article normally uses its DOI if available; not every database link belongs in an APA reference. Use the source-specific model in the APA resource."
+        ],
+        "es": [
+          "Compara el texto generado con el registro real. Revisa el orden de autores, fecha, título, revista o editorial, DOI o URL según corresponda, mayúsculas y cursivas. Un artículo académico normalmente usa su DOI si está disponible; no todo enlace de una base de datos pertenece a una referencia APA. Usa el modelo del tipo de fuente."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u2-apa-references/concept-2.en.svg",
+          "es": "media/learn/u2-apa-references/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Citation tool workflow: Generate — MyBib or Gale Cite; Compare — Original source record; Correct — APA model for source type.",
+          "es": "Proceso con herramientas de citas: Genera — MyBib o Gale Cite; Compara — Registro original; Corrige — Modelo APA del tipo de fuente."
+        },
+        "credit": "Original vector diagram by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the choices",
+        "es": "Compara las opciones"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "label": {
+            "en": "Check the reference",
+            "es": "Revisa la referencia"
+          },
+          "text": {
+            "en": "A book model: Surname, Initial. (Year). Title of book. Publisher. The book title is italicized.",
+            "es": "Modelo de libro: Apellido, Inicial. (Año). Título del libro. Editorial. El título del libro va en cursiva."
+          },
+          "why": {
+            "en": "This illustrates the structure; replace the fields with verified details.",
+            "es": "Ilustra la estructura; sustituye los campos por datos verificados."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "label": {
+            "en": "Invented details",
+            "es": "Datos inventados"
+          },
+          "text": {
+            "en": "A generator omits the publication year, so you make up a likely year.",
+            "es": "Una herramienta omite el año de publicación y tú inventas uno probable."
+          },
+          "why": {
+            "en": "APA has rules for missing information; inventing a date is inaccurate.",
+            "es": "APA tiene reglas para datos faltantes; inventar una fecha es inexacto."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "A generated reference gives the wrong author. What should you do?",
+          "es": "Una referencia generada tiene el autor incorrecto. ¿Qué debes hacer?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Correct it using the source record and APA model.",
+              "es": "Corrígela con el registro de la fuente y el modelo APA."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Correct: you are responsible for checking generated references.",
+              "es": "Correcto: eres responsable de revisar las referencias generadas."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Keep it because Gale generated it.",
+              "es": "Consérvala porque Gale la generó."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A generator may make errors.",
+              "es": "Una herramienta puede cometer errores."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Remove the reference even though you use the source.",
+              "es": "Elimina la referencia aunque uses la fuente."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Readers still need to find the source.",
+              "es": "Los lectores aún necesitan encontrar la fuente."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Identify the four elements. Match the source type.",
+          "es": "Identifica los cuatro elementos. Identifica el tipo de fuente."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it in context",
+        "es": "Pruébalo en contexto"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Choose a reference you generated for your assignment. Identify the four elements aloud, then compare them with the actual source. Fix one error if you find one.",
+        "es": "Elige una referencia generada para tu tarea. Identifica en voz alta los cuatro elementos y compáralos con la fuente real. Corrige un error si lo encuentras."
+      },
+      "frames": {
+        "en": [
+          "The author is ___. The source is ___."
+        ],
+        "es": [
+          "El autor es ___. La fuente es ___."
+        ]
+      },
+      "tips": {
+        "en": [
+          "Use your own ideas. Ask for clarification if needed."
+        ],
+        "es": [
+          "Usa tus propias ideas. Pide aclaraciones si las necesitas."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze the choice",
+        "es": "Universidad: analiza la decisión"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Distinguish the citation that points to a reference from the reference itself. In a written assignment, author-date citations identify where an idea came from; reference entries identify the work in full. For a direct quotation, include a locator when required. An annotation is a separate evaluation and summary, not a substitute for the reference."
+        ],
+        "es": [
+          "Distingue la cita que remite a una referencia de la referencia misma. En un trabajo escrito, las citas de autor y fecha identifican de dónde viene una idea; las referencias identifican la obra completa. En una cita textual, incluye un localizador cuando se requiera. Una anotación es una evaluación y un resumen aparte, no sustituye la referencia."
+        ]
+      },
+      "path": "col"
+    },
+    {
+      "id": "c09",
+      "type": "lab",
+      "heading": {
+        "en": "Apply your learning",
+        "es": "Aplica lo aprendido"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "links": [
+        {
+          "studio": "apa-academy",
+          "why": {
+            "en": "Apply these ideas using the existing course activity.",
+            "es": "Aplica estas ideas usando la actividad existente del curso."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Identify the four elements.",
+          "Match the source type.",
+          "Verify every generated reference."
+        ],
+        "es": [
+          "Identifica los cuatro elementos.",
+          "Identifica el tipo de fuente.",
+          "Verifica cada referencia generada."
+        ]
+      }
+    }
+  ]
+}

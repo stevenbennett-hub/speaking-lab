@@ -1,0 +1,415 @@
+{
+  "$comment": "Module 6 end-of-module rehearsal \"Answer the Strongest Objection\" (PRIVATE, draft, Dec 12, 2026; the Module 6 objection-path checkpoint approved in the project chat). Rendered by js/unitreview.js (kind \"rehearsal\", typed steps) on #/review/u6, replacing \"Coming soon\". Short and ungraded, on the lessons' own hypothetical later-activity-bus example with fictional practice sources: find the strongest objection; choose or draft a rebuttal; say it aloud respectfully; reflect on your own ProCon position. No semester note and no link: the Britannica ProCon access path is unverified. Nothing is stored, sent, graded or scored; no SkillScore, completion gate, award, microphone or audio. Status draft: the production filter leaves it out; all copy needs instructor review and fluent Spanish review.",
+  "schema": 1,
+  "kind": "rehearsal",
+  "unit": 6,
+  "backLesson": "u6-persuasive-rehearsal",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "reviewBasis": {
+    "instructor": "pending: Claude draft, not yet reviewed by Mr. Bennett",
+    "fluentSpanish": "pending: independent fluent Spanish review has not been done"
+  },
+  "title": {
+    "en": "Answer the Strongest Objection",
+    "es": "Responde a la objeción más fuerte"
+  },
+  "eyebrow": {
+    "en": "Module 6 rehearsal · about 6–8 minutes · not graded",
+    "es": "Ensayo del Módulo 6 · unos 6 a 8 minutos · sin calificación"
+  },
+  "intro": {
+    "en": "Your persuasive speech has to answer the strongest counterargument. Practise that in four short steps: find the objection its supporters would really make, answer it, say it out loud respectfully, and plan your next rehearsal. Try each step first, then compare with a hint and an example. Nothing here is saved or graded.",
+    "es": "Tu discurso persuasivo debe responder al contraargumento más fuerte. Practícalo en cuatro pasos cortos: encuentra la objeción que de verdad plantearían quienes la defienden, respóndela, dila en voz alta con respeto y planea tu próximo ensayo. Intenta cada paso primero y luego compara con una pista y un ejemplo. Aquí nada se guarda ni se califica."
+  },
+  "questionLabel": {
+    "en": "Practice question:",
+    "es": "Pregunta de práctica:"
+  },
+  "question": {
+    "en": "Should our school add a 5:30 p.m. activity bus?",
+    "es": "¿Debería nuestra escuela agregar un autobús de actividades a las 5:30 p. m.?"
+  },
+  "point": {
+    "en": "Your thesis: Our school should run a 5:30 p.m. activity bus as a one-semester pilot.",
+    "es": "Tu tesis: Nuestra escuela debería ofrecer un autobús de actividades a las 5:30 p. m. como prueba piloto de un semestre."
+  },
+  "note": {
+    "en": "The school, the people and every source and number in this rehearsal are fictional practice.",
+    "es": "La escuela, las personas y todas las fuentes y cifras de este ensayo son práctica ficticia."
+  },
+  "ui": {
+    "start": {
+      "en": "Start the rehearsal",
+      "es": "Empezar el ensayo"
+    },
+    "stepOf": {
+      "en": "Step {n} of {t}",
+      "es": "Paso {n} de {t}"
+    },
+    "check": {
+      "en": "Check my thinking",
+      "es": "Revisar mi razonamiento"
+    },
+    "needChoose": {
+      "en": "Choose an option first, or use Next step to move on.",
+      "es": "Primero elige una opción, o usa Siguiente paso para continuar."
+    },
+    "needClue": {
+      "en": "Now answer the second question in this step.",
+      "es": "Ahora responde la segunda pregunta de este paso."
+    },
+    "needTry": {
+      "en": "Say your answer out loud and press “I said it out loud”, or type it first.",
+      "es": "Di tu respuesta en voz alta y presiona «Lo dije en voz alta», o escríbela primero."
+    },
+    "needCue": {
+      "en": "Choose a rebuttal or draft your own first.",
+      "es": "Primero elige una refutación o escribe la tuya."
+    },
+    "saidIt": {
+      "en": "I said it out loud",
+      "es": "Lo dije en voz alta"
+    },
+    "feedback": {
+      "en": "Feedback",
+      "es": "Retroalimentación"
+    },
+    "hint": {
+      "en": "Hint",
+      "es": "Pista"
+    },
+    "example": {
+      "en": "Examples",
+      "es": "Ejemplos"
+    },
+    "retry": {
+      "en": "Try this step again",
+      "es": "Intentar este paso otra vez"
+    },
+    "next": {
+      "en": "Next step",
+      "es": "Siguiente paso"
+    },
+    "prev": {
+      "en": "Previous step",
+      "es": "Paso anterior"
+    },
+    "finishBtn": {
+      "en": "Finish",
+      "es": "Terminar"
+    },
+    "exit": {
+      "en": "Exit the rehearsal",
+      "es": "Salir del ensayo"
+    },
+    "backLesson": {
+      "en": "Back to the last lesson",
+      "es": "Volver a la última lección"
+    },
+    "modules": {
+      "en": "My Modules",
+      "es": "Mis módulos"
+    },
+    "again": {
+      "en": "Rehearse again",
+      "es": "Ensayar otra vez"
+    },
+    "doneHead": {
+      "en": "You answered the strongest objection",
+      "es": "Respondiste a la objeción más fuerte"
+    },
+    "doneBody": {
+      "en": "You found the objection its supporters would actually make, answered it with a reason or evidence, said it out loud respectfully and planned your next rehearsal. Do the same for your own ProCon position.",
+      "es": "Encontraste la objeción que de verdad plantearían quienes la defienden, la respondiste con una razón o evidencia, la dijiste en voz alta con respeto y planeaste tu próximo ensayo. Haz lo mismo con tu propia postura de ProCon."
+    },
+    "notSaved": {
+      "en": "Optional. Nothing you type is saved or sent; it clears when you leave.",
+      "es": "Opcional. Lo que escribas no se guarda ni se envía; se borra cuando sales."
+    },
+    "selfCheck": {
+      "en": "Did your answer include… (for you only; not saved or scored)",
+      "es": "¿Tu respuesta incluyó… (solo para ti; no se guarda ni se califica)"
+    },
+    "noGrade": {
+      "en": "Practice only: not graded, not saved, and it never affects SkillScore or your progress.",
+      "es": "Solo práctica: no se califica, no se guarda y nunca afecta tu SkillScore ni tu progreso."
+    },
+    "compare": {
+      "en": "See ideas",
+      "es": "Ver ideas"
+    }
+  },
+  "steps": [
+    {
+      "id": "objection",
+      "type": "choose",
+      "title": {
+        "en": "Find the strongest objection",
+        "es": "Encuentra la objeción más fuerte"
+      },
+      "prompt": {
+        "en": "Choose the objection that the other side's supporters would really make, then say how you can tell.",
+        "es": "Elige la objeción que de verdad plantearían quienes apoyan la otra postura; luego di cómo lo sabes."
+      },
+      "items": [
+        {
+          "id": "A",
+          "title": {
+            "en": "Some people just prefer riding in cars, so nobody really needs a bus at all.",
+            "es": "Algunas personas prefieren ir en carro, así que en realidad nadie necesita un autobús."
+          },
+          "feedback": {
+            "en": "You chose A. It's easy to answer because almost nobody holds it. Students without a car ride are the whole point of the proposal.",
+            "es": "Elegiste A. Es fácil de responder porque casi nadie la sostiene. Los estudiantes sin transporte en carro son precisamente el motivo de la propuesta."
+          }
+        },
+        {
+          "id": "B",
+          "title": {
+            "en": "Drivers would have to work later, and the district already has trouble filling its bus routes.",
+            "es": "Los choferes tendrían que trabajar más tarde, y el distrito ya tiene problemas para cubrir sus rutas."
+          },
+          "feedback": {
+            "en": "You chose B. It's a real, practical problem that the people who run the buses would raise. Answering it makes your case stronger.",
+            "es": "Elegiste B. Es un problema real y práctico que plantearían quienes manejan los autobuses. Responderlo fortalece tu postura."
+          }
+        },
+        {
+          "id": "C",
+          "title": {
+            "en": "People who oppose the bus simply don't want students to have any fun after school at all, period.",
+            "es": "Quienes se oponen al autobús simplemente no quieren que los estudiantes se diviertan nada después de clases, y punto."
+          },
+          "feedback": {
+            "en": "You chose C. It attacks motives instead of stating a reason, so opponents wouldn't recognize it as their view.",
+            "es": "Elegiste C. Ataca motivos en lugar de expresar una razón, así que quienes se oponen no la reconocerían como su postura."
+          }
+        }
+      ],
+      "clues": {
+        "legend": {
+          "en": "How can you tell it's the strongest objection?",
+          "es": "¿Cómo sabes que es la objeción más fuerte?"
+        },
+        "options": [
+          {
+            "id": "real",
+            "label": {
+              "en": "Its supporters would say it this way, and it names a real problem",
+              "es": "Quienes la defienden la dirían así, y nombra un problema real"
+            },
+            "feedback": {
+              "en": "Yes. The strongest objection is the one a fair-minded opponent would actually raise.",
+              "es": "Sí. La objeción más fuerte es la que plantearía de verdad una persona justa que no está de acuerdo."
+            }
+          },
+          {
+            "id": "easy",
+            "label": {
+              "en": "It's the easiest one to beat",
+              "es": "Es la más fácil de vencer"
+            },
+            "feedback": {
+              "en": "Choosing the easiest one is how a straw man happens. Listeners notice when you skip the hard question.",
+              "es": "Elegir la más fácil es como se crea un hombre de paja. El público nota cuando evitas la pregunta difícil."
+            }
+          },
+          {
+            "id": "bad",
+            "label": {
+              "en": "It makes the other side look bad",
+              "es": "Hace quedar mal a la otra postura"
+            },
+            "feedback": {
+              "en": "Making opponents look bad costs you trust with anyone in the room who agrees with them.",
+              "es": "Hacer quedar mal a quienes se oponen te quita la confianza de quien esté de acuerdo con ellos."
+            }
+          }
+        ]
+      },
+      "hint": {
+        "en": "Ask: would someone on the other side say, “Yes, that's my concern”? If not, look for the practical problem behind their view.",
+        "es": "Pregunta: ¿diría alguien de la otra postura «Sí, esa es mi preocupación»? Si no, busca el problema práctico detrás de su punto de vista."
+      },
+      "examples": [
+        {
+          "en": "“Some people worry that drivers would have to work later when the district already has trouble filling its routes.”",
+          "es": "«A algunas personas les preocupa que los choferes tengan que trabajar más tarde cuando el distrito ya tiene problemas para cubrir sus rutas»."
+        }
+      ]
+    },
+    {
+      "id": "rebuttal",
+      "type": "pickDraft",
+      "title": {
+        "en": "Answer it with a reason or evidence",
+        "es": "Respóndela con una razón o evidencia"
+      },
+      "prompt": {
+        "en": "Choose a rebuttal or draft your own. A strong answer can challenge an assumption, qualify your claim or concede a limit and adjust the plan.",
+        "es": "Elige una refutación o escribe la tuya. Una respuesta sólida puede cuestionar un supuesto, matizar tu afirmación o admitir un límite y ajustar el plan."
+      },
+      "items": [
+        {
+          "id": "A",
+          "title": {
+            "en": "Drivers can just work harder; staffing isn't really our problem to solve.",
+            "es": "Los choferes pueden esforzarse más; el personal no es un problema que nos toque resolver."
+          },
+          "feedback": {
+            "en": "You chose A. It brushes the concern aside, and it's unfair to the drivers. Listeners who know the staffing problem would stop trusting you.",
+            "es": "Elegiste A. Descarta la preocupación y es injusto con los choferes. El público que conoce el problema de personal dejaría de confiar en ti."
+          }
+        },
+        {
+          "id": "B",
+          "title": {
+            "en": "That's a real limit. Start the pilot on two days a week and have the transportation office confirm a driver first.",
+            "es": "Es un límite real. Empieza la prueba dos días por semana y que la oficina de transporte confirme antes un chofer."
+          },
+          "feedback": {
+            "en": "You chose B. It concedes the limit and adjusts the plan so it can actually work, which keeps your thesis believable.",
+            "es": "Elegiste B. Admite el límite y ajusta el plan para que realmente funcione, lo que mantiene creíble tu tesis."
+          }
+        },
+        {
+          "id": "C",
+          "title": {
+            "en": "Every single student wants this bus, so the driver problem doesn't matter compared to that, and we should go ahead.",
+            "es": "Todos los estudiantes quieren este autobús, así que el problema de los choferes no importa frente a eso y hay que seguir adelante."
+          },
+          "feedback": {
+            "en": "You chose C. “Every single student” is an overclaim, and popularity doesn't solve a staffing problem.",
+            "es": "Elegiste C. «Todos los estudiantes» es una exageración, y la popularidad no resuelve un problema de personal."
+          }
+        }
+      ],
+      "notesLabel": {
+        "en": "Draft your own rebuttal (optional)",
+        "es": "Escribe tu propia refutación (opcional)"
+      },
+      "draftFeedback": {
+        "en": "Compare your draft with the examples: did you restate the concern fairly, give a reason or evidence, and adjust the plan if needed?",
+        "es": "Compara tu borrador con los ejemplos: ¿expresaste la preocupación con justicia, diste una razón o evidencia y ajustaste el plan si hacía falta?"
+      },
+      "hint": {
+        "en": "Accept what's true in the objection, then show why your plan still makes sense, or change the plan so it does.",
+        "es": "Acepta lo que es cierto en la objeción y luego muestra por qué tu plan sigue teniendo sentido, o cambia el plan para que lo tenga."
+      },
+      "examples": [
+        {
+          "en": "“That's a real limit. A two-day pilot needs only one driver, and the transportation office can confirm one before it starts.”",
+          "es": "«Es un límite real. Una prueba de dos días necesita un solo chofer, y la oficina de transporte puede confirmarlo antes de empezar»."
+        },
+        {
+          "en": "“If no driver is available, the pilot could wait a semester. The need is still there: 212 students said they have no ride home.”",
+          "es": "«Si no hay chofer disponible, la prueba podría esperar un semestre. La necesidad sigue ahí: 212 estudiantes dijeron que no tienen cómo volver a casa»."
+        }
+      ]
+    },
+    {
+      "id": "say",
+      "type": "say",
+      "title": {
+        "en": "Say it out loud, respectfully",
+        "es": "Dilo en voz alta, con respeto"
+      },
+      "prompt": {
+        "en": "Say the objection and your answer as you would in the speech. You can type it too, but you don't have to.",
+        "es": "Di la objeción y tu respuesta como lo harías en el discurso. También puedes escribirla, pero no es obligatorio."
+      },
+      "detail": {
+        "en": "The objection: drivers would have to work later, and the district already has trouble filling its routes.",
+        "es": "La objeción: los choferes tendrían que trabajar más tarde, y el distrito ya tiene problemas para cubrir sus rutas."
+      },
+      "frame": {
+        "en": "Some people worry that [the objection]. That's a real concern. [Your reason or evidence.] So [your claim, adjusted if needed].",
+        "es": "A algunas personas les preocupa que [la objeción]. Es una preocupación real. [Tu razón o evidencia.] Por eso, [tu afirmación, ajustada si hace falta]."
+      },
+      "notesLabel": {
+        "en": "Type your answer (optional)",
+        "es": "Escribe tu respuesta (opcional)"
+      },
+      "checklist": [
+        {
+          "en": "I stated the objection fairly",
+          "es": "Expresé la objeción con justicia"
+        },
+        {
+          "en": "I said what is true about it",
+          "es": "Dije qué tiene de cierto"
+        },
+        {
+          "en": "I gave a reason or named my evidence",
+          "es": "Di una razón o nombré mi evidencia"
+        },
+        {
+          "en": "I didn't attack anyone",
+          "es": "No ataqué a nadie"
+        }
+      ],
+      "hint": {
+        "en": "Slow down at the turn: “That's a real concern.” A calm, fair tone makes listeners on both sides keep listening.",
+        "es": "Habla más despacio en el giro: «Es una preocupación real». Un tono tranquilo y justo hace que el público de ambos lados siga escuchando."
+      },
+      "examples": [
+        {
+          "en": "“Some people worry that drivers would have to work later when the district already has trouble filling routes. That's a real concern. A two-day pilot needs only one driver, so the transportation office can confirm one first. So a small pilot is still the right next step.”",
+          "es": "«A algunas personas les preocupa que los choferes tengan que trabajar más tarde cuando el distrito ya tiene problemas para cubrir rutas. Es una preocupación real. Una prueba de dos días necesita un solo chofer, así que la oficina de transporte puede confirmarlo primero. Por eso, una prueba pequeña sigue siendo el siguiente paso adecuado»."
+        },
+        {
+          "en": "“I understand the staffing worry, and it's fair. That's why I'm asking for a pilot, not a permanent route.”",
+          "es": "«Entiendo la preocupación por el personal, y es justa. Por eso pido una prueba piloto, no una ruta permanente»."
+        }
+      ]
+    },
+    {
+      "id": "reflect",
+      "type": "reflect",
+      "title": {
+        "en": "Plan your next rehearsal",
+        "es": "Planea tu próximo ensayo"
+      },
+      "prompt": {
+        "en": "Think about your own ProCon position. Answer in your head, aloud to a partner, or in the box. Nothing is required.",
+        "es": "Piensa en tu propia postura de ProCon. Responde mentalmente, en voz alta con un compañero de clase o en el cuadro. Nada es obligatorio."
+      },
+      "prompts": [
+        {
+          "en": "What is the strongest objection to your position, said the way its supporters would say it?",
+          "es": "¿Cuál es la objeción más fuerte a tu postura, dicha como la dirían quienes la defienden?"
+        },
+        {
+          "en": "What evidence do you have, or still need, to answer it?",
+          "es": "¿Qué evidencia tienes, o todavía necesitas, para responderla?"
+        },
+        {
+          "en": "Will you challenge it, qualify your claim, or concede and adjust? Why?",
+          "es": "¿La vas a cuestionar, vas a matizar tu afirmación o vas a admitir y ajustar? ¿Por qué?"
+        }
+      ],
+      "notesLabel": {
+        "en": "Your plan (optional)",
+        "es": "Tu plan (opcional)"
+      },
+      "hint": {
+        "en": "If you can't name a strong objection yet, read the other side of your ProCon question before your next class.",
+        "es": "Si todavía no puedes nombrar una objeción fuerte, lee la otra postura de tu pregunta de ProCon antes de tu próxima clase."
+      },
+      "examples": [
+        {
+          "en": "“The strongest objection is that it would cost too much. I'll find the cost in one of my sources and decide whether to qualify my claim.”",
+          "es": "«La objeción más fuerte es que costaría demasiado. Buscaré el costo en una de mis fuentes y decidiré si matizo mi afirmación»."
+        },
+        {
+          "en": "“I'll rehearse my counterargument section with a partner and ask whether I stated the other side fairly.”",
+          "es": "«Ensayaré mi parte del contraargumento con un compañero de clase y le preguntaré si expresé la otra postura con justicia»."
+        }
+      ]
+    }
+  ]
+}

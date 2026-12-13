@@ -1,0 +1,883 @@
+{
+ "$comment": "Card checks (Dec 13, 2026; Mr. Bennett, relayed: a check for understanding on every teaching card, with first-try accuracy and speed as review cues for the teacher, not evidence of guessing). Module 1 pilot. Wording drawn from each card's own text and the lesson glossary; approved by Mr. Bennett Dec 13, 2026. Spanish awaits fluent review. Cards whose walkthrough activity already has one right answer are scored as they are (js/cardchecks.js) and need no entry here. Stored per check: first try right or not, and answered very fast or not. Never the choice, never a time.",
+ "schema": 1,
+ "status": "approved",
+ "module": 1,
+ "review": {
+  "requested": "2026-12-13",
+  "wording": "approved 2026-12-13 (Mr. Bennett, relayed: \"Approved: the wording of the 39 checks\")",
+  "limits": "approved 2026-12-13 (\"Approved: the 'too fast' and accuracy limits\")",
+  "gating": "approved 2026-12-13 (vocabulary flip cards and Day 1 c22/c23 hold Continue until the check is answered)",
+  "fluentSpanish": "pending",
+  "recording": "approved 2026-12-13 (Mr. Bennett, relayed): keep each check's first try right or not and a too-fast flag on the student's device; never the choice",
+  "directions": "approved 2026-12-13 16:26 (Mr. Bennett, relayed): 'Copy this code and paste it into the Google assignment your teacher provided. When it is complete, turn it in on Canvas.' / 'Copia este código y pégalo en la tarea de Google que te dio tu docente. Cuando termines, entrégala en Canvas.'"
+ },
+ "rules": {
+  "fastWordsPerSecond": 6,
+  "fastMinSeconds": 4,
+  "fastMaxSeconds": 20,
+  "lowAccuracy": 0.6,
+  "minChecksForAccuracy": 3,
+  "fastFlag": 2
+ },
+ "lessons": {
+  "u1-classroom-orientation": {
+   "code": "M1L01",
+   "cards": {
+    "c02": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: Respecting someone means you have to agree with their ideas.",
+      "¿Verdadero o falso? Respetar a alguien significa que tienes que estar de acuerdo con sus ideas."
+     ],
+     "best": "f",
+     "feedback": [
+      "False. You can disagree respectfully. Respect means listening, letting others finish and responding to ideas without putting people down.",
+      "Falso. Puedes no estar de acuerdo y aun así mostrar respeto. Respetar significa escuchar, dejar que los demás terminen y responder a las ideas sin menospreciar a nadie."
+     ]
+    },
+    "c18": {
+     "kind": "mc",
+     "prompt": [
+      "Which word means an approved support that helps a learner access instruction?",
+      "¿Qué palabra significa un apoyo aprobado que ayuda a un estudiante a acceder a la enseñanza?"
+     ],
+     "options": [
+      [
+       "a",
+       "accommodation",
+       "adaptación"
+      ],
+      [
+       "b",
+       "initiative",
+       "iniciativa"
+      ],
+      [
+       "c",
+       "responsibility",
+       "responsabilidad"
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "An accommodation is an approved support that helps a learner access instruction.",
+      "Una adaptación es un apoyo aprobado que ayuda a un estudiante a acceder a la enseñanza."
+     ]
+    },
+    "c16": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: Our classroom is a professional learning environment, so we choose words that respect people.",
+      "¿Verdadero o falso? Nuestro salón es un entorno de aprendizaje profesional, así que elegimos palabras que respetan a las personas."
+     ],
+     "best": "t",
+     "feedback": [
+      "True. Choose words that respect people and fit the learning environment.",
+      "Verdadero. Elige palabras que respeten a las personas y sean adecuadas para el entorno de aprendizaje."
+     ]
+    },
+    "c03": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: Doing your best means comparing your work with everyone else's.",
+      "¿Verdadero o falso? Dar lo mejor de ti significa comparar tu trabajo con el de todos los demás."
+     ],
+     "best": "f",
+     "feedback": [
+      "False. Doing your best means making an honest effort, practicing and improving, not comparing yourself with everyone else.",
+      "Falso. Dar lo mejor de ti significa esforzarte con honestidad, practicar y mejorar, no compararte con los demás."
+     ]
+    },
+    "c07": {
+     "kind": "mc",
+     "prompt": [
+      "A substitute teacher is leading class today. What does respect look like?",
+      "Hoy hay un profesor suplente a cargo de la clase. ¿Cómo se muestra el respeto?"
+     ],
+     "options": [
+      [
+       "a",
+       "Follow their directions and complete the assigned work.",
+       "Seguir sus indicaciones y completar el trabajo asignado."
+      ],
+      [
+       "b",
+       "Work on something else until your regular teacher returns.",
+       "Hacer otra cosa hasta que regrese tu profesor de siempre."
+      ],
+      [
+       "c",
+       "Explain to them how class usually runs and do it that way.",
+       "Explicarle cómo funciona normalmente la clase y hacerlo a tu manera."
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "Follow a substitute's directions, be courteous and complete the assigned work. Help rather than make their work harder.",
+      "Sigue las indicaciones del suplente, sé cortés y completa el trabajo asignado. Ayuda en lugar de complicarle el trabajo."
+     ]
+    },
+    "c22": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: When you use someone else's words or ideas, you give them credit.",
+      "¿Verdadero o falso? Cuando usas las palabras o las ideas de otra persona, le das crédito."
+     ],
+     "best": "t",
+     "feedback": [
+      "True. Do your own thinking, and give credit when you use someone else's words or ideas.",
+      "Verdadero. Piensa por tu cuenta y da crédito cuando uses las palabras o las ideas de otra persona."
+     ]
+    },
+    "c23": {
+     "kind": "mc",
+     "prompt": [
+      "What does Safety First ask you to do?",
+      "¿Qué te pide «La seguridad primero»?"
+     ],
+     "options": [
+      [
+       "a",
+       "Follow the posted procedures and the directions of your teacher and school officials.",
+       "Seguir los procedimientos publicados y las indicaciones de tu profesor y del personal de la escuela."
+      ],
+      [
+       "b",
+       "Make your own plan and follow it in an emergency.",
+       "Hacer tu propio plan y seguirlo en una emergencia."
+      ],
+      [
+       "c",
+       "Read the procedures only when something goes wrong.",
+       "Leer los procedimientos solo cuando algo sale mal."
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "Follow the posted procedures and the directions of your teacher and school officials. Your teacher will go over them with you in person.",
+      "Sigue los procedimientos publicados y las indicaciones de tu profesor y del personal de la escuela. Tu profesor los repasará contigo en persona."
+     ]
+    }
+   }
+  },
+  "u1-respectful-audience": {
+   "code": "M1L02",
+   "cards": {
+    "c02": {
+     "kind": "mc",
+     "prompt": [
+      "What is a distraction?",
+      "¿Qué es una distracción?"
+     ],
+     "options": [
+      [
+       "a",
+       "Something that draws attention away from the speaker or message.",
+       "Algo que desvía la atención del orador o del mensaje."
+      ],
+      [
+       "b",
+       "The people receiving a message.",
+       "Las personas que reciben un mensaje."
+      ],
+      [
+       "c",
+       "Treating others with consideration and dignity.",
+       "Tratar a otras personas con consideración y dignidad."
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "A distraction is something that draws attention away from the speaker or message.",
+      "Una distracción es algo que aleja la atención de quien habla o del mensaje."
+     ]
+    },
+    "c05": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: A side conversation during a classmate's speech competes with the speech for attention.",
+      "¿Verdadero o falso? Una conversación aparte durante el discurso de un compañero compite con el discurso por la atención."
+     ],
+     "best": "t",
+     "feedback": [
+      "True. The conversation competes with the speech for attention. Waiting quietly gives the speaker time without adding pressure.",
+      "Verdadero. La conversación compite con el discurso por la atención. Esperar en silencio le da tiempo a quien habla sin presionarle."
+     ]
+    },
+    "c08": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: A listener who looks away cannot be listening carefully.",
+      "¿Verdadero o falso? Una persona que mira hacia otro lado no puede estar escuchando con atención."
+     ],
+     "best": "f",
+     "feedback": [
+      "False. A listener may look away, move, use assistive technology or need another accommodation while still listening carefully.",
+      "Falso. Una persona puede mirar hacia otro lado, moverse, usar tecnología de apoyo o necesitar otra adaptación y aun así escuchar con atención."
+     ]
+    }
+   }
+  },
+  "u1-symbols-and-meaning": {
+   "code": "M1L03",
+   "cards": {
+    "c11": {
+     "kind": "mc",
+     "prompt": [
+      "What is a referent?",
+      "¿Qué es un referente?"
+     ],
+     "options": [
+      [
+       "a",
+       "The particular thing a sign refers to.",
+       "Aquello concreto a lo que se refiere un signo."
+      ],
+      [
+       "b",
+       "A learned sign used to represent something.",
+       "Signo aprendido que se usa para representar algo."
+      ],
+      [
+       "c",
+       "A shared, learned way of using a sign.",
+       "Forma compartida y aprendida de usar un signo."
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "A referent is the particular thing a sign refers to.",
+      "Un referente es la cosa concreta a la que se refiere un signo."
+     ]
+    },
+    "c12": {
+     "kind": "mc",
+     "prompt": [
+      "What is a connotation?",
+      "¿Qué es una connotación?"
+     ],
+     "options": [
+      [
+       "a",
+       "An association linked to a word or sign.",
+       "Asociación vinculada a una palabra o signo."
+      ],
+      [
+       "b",
+       "A conventional literal meaning.",
+       "Significado literal convencional."
+      ],
+      [
+       "c",
+       "Circumstances that help shape interpretation.",
+       "Circunstancias que influyen en la interpretación."
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "A connotation is an association linked to a word or sign. A denotation is the conventional literal meaning.",
+      "Una connotación es una asociación vinculada a una palabra o un signo. Una denotación es el significado literal convencional."
+     ]
+    },
+    "c16": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: The associations people have with a symbol never change.",
+      "¿Verdadero o falso? Las asociaciones que las personas tienen con un símbolo nunca cambian."
+     ],
+     "best": "f",
+     "feedback": [
+      "False. Associations grow from experience, culture and the people we interact with, and they can change over time. No one is required to feel differently.",
+      "Falso. Las asociaciones surgen de la experiencia, la cultura y las personas con quienes convivimos, y pueden cambiar con el tiempo. Nadie está obligado a sentir de otra manera."
+     ]
+    },
+    "c14": {
+     "kind": "mc",
+     "prompt": [
+      "A partner says your slides should be “simple.” Which reply clarifies instead of assuming?",
+      "Tu pareja dice que tus diapositivas deben ser «sencillas». ¿Qué respuesta aclara en lugar de suponer?"
+     ],
+     "options": [
+      [
+       "a",
+       "“Do you mean fewer words on each slide, or fewer slides?”",
+       "«¿Quieres decir menos palabras en cada diapositiva o menos diapositivas?»"
+      ],
+      [
+       "b",
+       "“Simple means no pictures. Everyone knows that.”",
+       "«Sencillas quiere decir sin imágenes. Todo el mundo lo sabe»."
+      ],
+      [
+       "c",
+       "“Okay,” and then guess what they meant.",
+       "«Está bien», y luego adivinar lo que quiso decir."
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "A clarifying question names the word that could be understood differently and offers concrete meanings to choose from.",
+      "Una pregunta aclaratoria señala la palabra que podría entenderse de otra manera y ofrece significados concretos para elegir."
+     ]
+    },
+    "c15": {
+     "kind": "mc",
+     "prompt": [
+      "In Saussure's model, what is the signified?",
+      "En el modelo de Saussure, ¿qué es el significado?"
+     ],
+     "options": [
+      [
+       "a",
+       "The concept associated with a signifier.",
+       "Concepto asociado a un significante."
+      ],
+      [
+       "b",
+       "The perceptible form of a sign.",
+       "Forma perceptible de un signo."
+      ],
+      [
+       "c",
+       "The external object itself.",
+       "El objeto externo en sí."
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "The signified is the concept associated with a signifier, not the external object.",
+      "El significado es el concepto asociado a un significante, no el objeto externo."
+     ]
+    },
+    "c08": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: In symbolic interactionism, people act toward things based on meanings that arise and are interpreted through interaction.",
+      "¿Verdadero o falso? En el interaccionismo simbólico, las personas actúan hacia las cosas según significados que surgen y se interpretan en la interacción."
+     ],
+     "best": "t",
+     "feedback": [
+      "True. Meanings arise and are interpreted through interaction, which is why a group can negotiate what “done” means for a project.",
+      "Verdadero. Los significados surgen y se interpretan en la interacción; por eso un grupo puede negociar qué significa «terminado» en un proyecto."
+     ]
+    }
+   }
+  },
+  "u1-transactional-communication": {
+   "code": "M1L04",
+   "cards": {
+    "c02": {
+     "kind": "mc",
+     "prompt": [
+      "What is a channel?",
+      "¿Qué es un canal?"
+     ],
+     "options": [
+      [
+       "a",
+       "The means by which a message travels.",
+       "Medio por el que se transmite un mensaje."
+      ],
+      [
+       "b",
+       "A person interpreting a message.",
+       "Persona que interpreta un mensaje."
+      ],
+      [
+       "c",
+       "A person producing a message.",
+       "Persona que produce un mensaje."
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "A channel is the means by which a message travels.",
+      "Un canal es el medio por el cual viaja un mensaje."
+     ]
+    },
+    "c03": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: Feedback is a response that shows how a message is being received.",
+      "¿Verdadero o falso? La retroalimentación es una respuesta que muestra cómo se está recibiendo un mensaje."
+     ],
+     "best": "t",
+     "feedback": [
+      "True. Feedback provides information about how a message is received.",
+      "Verdadero. La retroalimentación da información sobre cómo se recibe un mensaje."
+     ]
+    },
+    "c16": {
+     "kind": "mc",
+     "prompt": [
+      "What is decoding?",
+      "¿Qué es la decodificación?"
+     ],
+     "options": [
+      [
+       "a",
+       "Turning words and other symbols back into meaning.",
+       "Convertir las palabras y otros símbolos otra vez en significado."
+      ],
+      [
+       "b",
+       "Putting thoughts and feelings into words or other symbols.",
+       "Convertir pensamientos y sentimientos en palabras u otros símbolos."
+      ],
+      [
+       "c",
+       "The experiences, culture, values and beliefs a person uses to interpret messages.",
+       "Las experiencias, la cultura, los valores y las creencias con que una persona interpreta los mensajes."
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "Decoding is turning words and other symbols back into meaning. Encoding is putting thoughts into words or symbols.",
+      "La decodificación es convertir las palabras y otros símbolos otra vez en significado. La codificación es poner los pensamientos en palabras o símbolos."
+     ]
+    },
+    "c13": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: In the transactional model, meaning is simply handed from the speaker to the listener.",
+      "¿Verdadero o falso? En el modelo transaccional, el significado simplemente pasa de quien habla a quien escucha."
+     ],
+     "best": "f",
+     "feedback": [
+      "False. Meaning is built between people, so good communicators watch for feedback and check what the other person understood.",
+      "Falso. El significado se construye entre las personas; por eso, quienes se comunican bien prestan atención a la retroalimentación y comprueban lo que entendió la otra persona."
+     ]
+    },
+    "c05": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: Listeners can send nonverbal feedback even while they listen to a speech.",
+      "¿Verdadero o falso? El público puede enviar retroalimentación no verbal incluso mientras escucha un discurso."
+     ],
+     "best": "t",
+     "feedback": [
+      "True. Listeners send verbal and nonverbal signals while listening, and a speaker can adapt in the moment.",
+      "Verdadero. El público envía señales verbales y no verbales mientras escucha, y quien habla puede adaptarse en el momento."
+     ]
+    },
+    "c08": {
+     "kind": "mc",
+     "prompt": [
+      "What makes the transactional model different from the interactional model?",
+      "¿Qué diferencia al modelo transaccional del modelo interaccional?"
+     ],
+     "options": [
+      [
+       "a",
+       "People send and receive at the same time.",
+       "Las personas envían y reciben al mismo tiempo."
+      ],
+      [
+       "b",
+       "Messages and feedback take turns, one at a time.",
+       "Los mensajes y la retroalimentación se turnan, uno a la vez."
+      ],
+      [
+       "c",
+       "The listener never sends anything.",
+       "Quien escucha nunca envía nada."
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "In the transactional model, people send and receive at the same time. Taking turns describes the interactional model.",
+      "En el modelo transaccional, las personas envían y reciben al mismo tiempo. Turnarse describe el modelo interaccional."
+     ]
+    }
+   }
+  },
+  "u1-communication-barriers": {
+   "code": "M1L05",
+   "cards": {
+    "c02": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: Clarification is a request or explanation that makes a message clearer.",
+      "¿Verdadero o falso? Una aclaración es una petición o una explicación que hace más claro un mensaje."
+     ],
+     "best": "t",
+     "feedback": [
+      "True. Asking for or giving clarification is one way to repair communication.",
+      "Verdadero. Pedir o dar una aclaración es una forma de reparar la comunicación."
+     ]
+    },
+    "c11": {
+     "kind": "mc",
+     "prompt": [
+      "A student can't focus on a speech because they skipped lunch and feel hungry. What kind of noise is this?",
+      "Un estudiante no puede concentrarse en un discurso porque no almorzó y tiene hambre. ¿Qué tipo de ruido es este?"
+     ],
+     "options": [
+      [
+       "a",
+       "Physiological noise",
+       "Ruido fisiológico"
+      ],
+      [
+       "b",
+       "Physical noise",
+       "Ruido físico"
+      ],
+      [
+       "c",
+       "Semantic noise",
+       "Ruido semántico"
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "Hunger comes from the body, so it is physiological noise. Physical noise comes from the environment.",
+      "El hambre viene del cuerpo, así que es ruido fisiológico. El ruido físico viene del entorno."
+     ]
+    },
+    "c04": {
+     "kind": "mc",
+     "prompt": [
+      "Which direction is the most precise?",
+      "¿Qué indicación es la más precisa?"
+     ],
+     "options": [
+      [
+       "a",
+       "“Write your name in the top right corner, just above the date.”",
+       "«Escribe tu nombre en la esquina superior derecha, justo encima de la fecha»."
+      ],
+      [
+       "b",
+       "“Put your name somewhere up there.”",
+       "«Pon tu nombre por allá arriba»."
+      ],
+      [
+       "c",
+       "“Write it where it usually goes.”",
+       "«Escríbelo donde siempre va»."
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "A precise direction gives the listener a clear reference point: where, and in relation to what.",
+      "Una indicación precisa le da a quien escucha un punto de referencia claro: dónde y en relación con qué."
+     ]
+    },
+    "c07": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: If two drawings don't match, that proves the partner giving directions was careless.",
+      "¿Verdadero o falso? Si dos dibujos no coinciden, eso demuestra que la persona que dio las indicaciones fue descuidada."
+     ],
+     "best": "f",
+     "feedback": [
+      "False. A mismatch shows a difference in interpretation, not why it happened. More than one explanation may fit.",
+      "Falso. Una diferencia muestra que hubo otra interpretación, pero no explica por qué ocurrió. Puede haber más de una explicación."
+     ]
+    }
+   }
+  },
+  "u1-speech-anxiety": {
+   "code": "M1L06",
+   "cards": {
+    "c02": {
+     "kind": "mc",
+     "prompt": [
+      "What is a strategy?",
+      "¿Qué es una estrategia?"
+     ],
+     "options": [
+      [
+       "a",
+       "A planned way to handle a challenge.",
+       "Una manera planificada de afrontar un reto."
+      ],
+      [
+       "b",
+       "Practicing a speech before presenting it.",
+       "Practicar un discurso antes de presentarlo."
+      ],
+      [
+       "c",
+       "Nervousness or fear related to speaking in front of others.",
+       "Nerviosismo o temor relacionado con hablar ante otras personas."
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "A strategy is a planned way to handle a challenge. Rehearsal is practicing a speech before presenting it.",
+      "Una estrategia es una forma planificada de enfrentar un reto. El ensayo es practicar un discurso antes de presentarlo."
+     ]
+    },
+    "c03": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: You have to share your personal feelings about nerves with the class.",
+      "¿Verdadero o falso? Tienes que compartir con la clase tus sentimientos personales sobre los nervios."
+     ],
+     "best": "f",
+     "feedback": [
+      "False. You do not have to share personal feelings publicly. Notice what you need without comparing yourself with classmates.",
+      "Falso. No tienes que compartir tus sentimientos personales en público. Fíjate en lo que necesitas sin compararte con tus compañeros."
+     ]
+    },
+    "c04": {
+     "kind": "mc",
+     "prompt": [
+      "If anxiety makes participation difficult, what does the card suggest?",
+      "Si la ansiedad hace difícil participar, ¿qué sugiere la tarjeta?"
+     ],
+     "options": [
+      [
+       "a",
+       "Talk privately with your teacher to plan support.",
+       "Hablar en privado con tu profesor para planificar apoyo."
+      ],
+      [
+       "b",
+       "Skip the speech without telling anyone.",
+       "No presentar el discurso sin decírselo a nadie."
+      ],
+      [
+       "c",
+       "Wait for the nerves to go away on their own.",
+       "Esperar a que los nervios se vayan solos."
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "Talk privately with your teacher to plan support. Preparing a short opening, rehearsing aloud and pausing to breathe can help too.",
+      "Habla en privado con tu profesor para planificar apoyo. También ayuda preparar una introducción breve, ensayar en voz alta y hacer una pausa para respirar."
+     ]
+    },
+    "c08": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: An artifact speech only needs to describe what the object looks like.",
+      "¿Verdadero o falso? En un discurso sobre un objeto basta con describir cómo es el objeto."
+     ],
+     "best": "f",
+     "feedback": [
+      "False. An artifact is more than a description of an object. Choose one that supports one central claim about you.",
+      "Falso. Un objeto es más que su descripción. Elige uno que apoye una idea central sobre ti."
+     ]
+    }
+   }
+  },
+  "u1-delivery-fundamentals": {
+   "code": "M1L07",
+   "cards": {
+    "c02": {
+     "kind": "mc",
+     "prompt": [
+      "What is pace?",
+      "¿Qué es el ritmo?"
+     ],
+     "options": [
+      [
+       "a",
+       "The speed of your speech.",
+       "La velocidad con que hablas."
+      ],
+      [
+       "b",
+       "The way you position your body.",
+       "La manera de colocar el cuerpo."
+      ],
+      [
+       "c",
+       "How you use your voice to communicate meaning.",
+       "Cómo usas la voz para comunicar significado."
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "Pace is the speed of your speech.",
+      "El ritmo es la velocidad con la que hablas."
+     ]
+    },
+    "c08": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: When a speaker pauses, it always means they are unsure.",
+      "¿Verdadero o falso? Cuando quien habla hace una pausa, siempre significa que tiene dudas."
+     ],
+     "best": "f",
+     "feedback": [
+      "False. A pause can reflect planning, emphasis or uncertainty. Nonverbal cues are evidence to consider, not proof.",
+      "Falso. Una pausa puede indicar planificación, énfasis o duda. Las señales no verbales son indicios que hay que considerar, no pruebas."
+     ]
+    }
+   }
+  },
+  "u1-speaking-way": {
+   "code": "M1L08",
+   "cards": {
+    "c05": {
+     "kind": "mc",
+     "prompt": [
+      "In an online presentation, where does Eye contact shift?",
+      "En una presentación en línea, ¿hacia dónde pasa el contacto visual?"
+     ],
+     "options": [
+      [
+       "a",
+       "To the camera",
+       "A la cámara"
+      ],
+      [
+       "b",
+       "To your notes",
+       "A tus notas"
+      ],
+      [
+       "c",
+       "To the chat window",
+       "A la ventana del chat"
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "Online, Eye contact shifts to the camera. Strong delivery adapts to the situation.",
+      "En línea, el contacto visual pasa a la cámara. Una buena presentación se adapta a la situación."
+     ]
+    }
+   }
+  },
+  "u1-ethical-communication": {
+   "code": "M1L09",
+   "cards": {
+    "c02": {
+     "kind": "mc",
+     "prompt": [
+      "What is plagiarism?",
+      "¿Qué es el plagio?"
+     ],
+     "options": [
+      [
+       "a",
+       "Presenting another person’s words or ideas as your own.",
+       "Presentar como propias las palabras o ideas de otra persona."
+      ],
+      [
+       "b",
+       "Identifying the source of words, ideas or evidence.",
+       "Identificar la fuente de palabras, ideas o pruebas."
+      ],
+      [
+       "c",
+       "A truthful statement about how a tool was used.",
+       "Una declaración veraz sobre cómo se utilizó una herramienta."
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "Plagiarism is presenting another person's words or ideas as your own.",
+      "El plagio es presentar como propias las palabras o las ideas de otra persona."
+     ]
+    },
+    "c04": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: A References slide means you don't need to give credit out loud.",
+      "¿Verdadero o falso? Si tienes una diapositiva de referencias, no necesitas dar crédito en voz alta."
+     ],
+     "best": "f",
+     "feedback": [
+      "False. A References slide supports the speech but does not replace spoken credit.",
+      "Falso. Una diapositiva de referencias apoya el discurso, pero no reemplaza el crédito dicho en voz alta."
+     ]
+    },
+    "c09": {
+     "kind": "mc",
+     "prompt": [
+      "What does a disclosure do?",
+      "¿Para qué sirve una declaración de uso?"
+     ],
+     "options": [
+      [
+       "a",
+       "It explains how a tool was used.",
+       "Explica cómo se usó una herramienta."
+      ],
+      [
+       "b",
+       "It identifies a source of evidence.",
+       "Identifica una fuente de evidencia."
+      ],
+      [
+       "c",
+       "It makes unauthorized work acceptable.",
+       "Hace aceptable un trabajo no autorizado."
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "A disclosure explains tool use; a citation identifies a source. Neither makes unauthorized work acceptable.",
+      "Una declaración de uso explica cómo se usó una herramienta; una cita identifica una fuente. Ninguna de las dos hace aceptable un trabajo no autorizado."
+     ]
+    }
+   }
+  },
+  "u1-keyword-rehearsal": {
+   "code": "M1L10",
+   "cards": {
+    "c02": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: Extemporaneous delivery means reading your speech word for word.",
+      "¿Verdadero o falso? La expresión extemporánea significa leer el discurso palabra por palabra."
+     ],
+     "best": "f",
+     "feedback": [
+      "False. Extemporaneous delivery is prepared speaking using brief notes and flexible wording.",
+      "Falso. La expresión extemporánea es expresión oral preparada con notas breves y palabras flexibles."
+     ]
+    },
+    "c03": {
+     "kind": "mc",
+     "prompt": [
+      "What belongs on a useful note card?",
+      "¿Qué va en una tarjeta de notas útil?"
+     ],
+     "options": [
+      [
+       "a",
+       "A few key words for your opening, main ideas and closing.",
+       "Algunas palabras clave para la introducción, las ideas principales y el cierre."
+      ],
+      [
+       "b",
+       "Your whole speech, written out.",
+       "Todo tu discurso, escrito completo."
+      ],
+      [
+       "c",
+       "Nothing. Memorize every word instead.",
+       "Nada. Mejor memoriza cada palabra."
+      ]
+     ],
+     "best": "a",
+     "feedback": [
+      "Use a few key words for your opening, main ideas and closing, plus brief cues for transitions or source credit.",
+      "Usa algunas palabras clave para la introducción, las ideas principales y el cierre, y señales breves para las transiciones o el crédito a las fuentes."
+     ]
+    },
+    "c07": {
+     "kind": "tf",
+     "prompt": [
+      "True or false: A speaking outline condenses the preparation outline into cues for delivery.",
+      "¿Verdadero o falso? El esquema de exposición resume el esquema de preparación en señales para la presentación."
+     ],
+     "best": "t",
+     "feedback": [
+      "True. Keep the thesis, main-point order, transitions and any needed citation details visible.",
+      "Verdadero. Mantén a la vista la tesis, el orden de las ideas principales, las transiciones y los datos de citas necesarios."
+     ]
+    }
+   }
+  }
+ }
+}

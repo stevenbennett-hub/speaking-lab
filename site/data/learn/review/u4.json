@@ -1,0 +1,445 @@
+{
+  "$comment": "Module 4 end-of-module rehearsal (PRIVATE, draft, Dec 12, 2026; Mr. Bennett approved starting it). Rendered by js/unitreview.js (kind \"rehearsal\", typed steps order / partner / rewrite / reflect) on #/review/u4, replacing \"Coming soon\". Uses the lessons' own simple paper fold. The existing fold diagrams (u4-step-visuals concept-1, u4-plan-process concept-2) show the steps already labelled in order and their Press and Result frames are nearly identical, so the steps are bilingual text; the diagrams are flagged for a later redraw (no new art). Ungraded; reordering with Move up / Move down buttons (keyboard and touch, no dragging, no colour cues); the model order stays hidden until a try; a solo fallback shows a sample literal misunderstanding. Nothing is stored, sent, graded or scored; no SkillScore, completion gate, award, microphone or audio, and lesson progress is untouched. Status draft: the production filter leaves it out; all copy needs instructor review and fluent Spanish review.",
+  "schema": 1,
+  "kind": "rehearsal",
+  "unit": 4,
+  "backLesson": "u4-demo-rehearsal",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "reviewBasis": {
+    "instructor": "pending: Claude draft, not yet reviewed by Mr. Bennett",
+    "fluentSpanish": "pending: independent fluent Spanish review has not been done"
+  },
+  "title": {
+    "en": "Directions Someone Can Follow",
+    "es": "Instrucciones que alguien puede seguir"
+  },
+  "eyebrow": {
+    "en": "Module 4 rehearsal · about 8–10 minutes · not graded",
+    "es": "Ensayo del Módulo 4 · unos 8 a 10 minutos · sin calificación"
+  },
+  "intro": {
+    "en": "A demonstration works only if listeners can follow your words. Practise in four short steps: put the paper-fold steps in order, read them to a partner who does exactly what the words say, fix the step where they got stuck, and try again. Working alone? Step 2 has a sample partner. Nothing here is saved or graded.",
+    "es": "Una demostración funciona solo si el público puede seguir tus palabras. Practica en cuatro pasos cortos: ordena los pasos para doblar el papel, léelos a una pareja de trabajo que hace exactamente lo que dicen las palabras, corrige el paso donde se atoró y vuelve a intentarlo. ¿Trabajas solo? El paso 2 tiene una pareja de ejemplo. Aquí nada se guarda ni se califica."
+  },
+  "questionLabel": {
+    "en": "Practice demonstration:",
+    "es": "Demostración de práctica:"
+  },
+  "question": {
+    "en": "How to fold a sheet of paper in half",
+    "es": "Cómo doblar una hoja de papel por la mitad"
+  },
+  "point": {
+    "en": "Goal: someone who can only hear your words ends up with a neatly folded sheet.",
+    "es": "Meta: alguien que solo escucha tus palabras termina con una hoja bien doblada."
+  },
+  "note": {
+    "en": "Use approved paper only. Your own demonstration uses the approved process you chose.",
+    "es": "Usa solo papel autorizado. Tu propia demostración usa el proceso aprobado que elegiste."
+  },
+  "ui": {
+    "start": {
+      "en": "Start the rehearsal",
+      "es": "Empezar el ensayo"
+    },
+    "stepOf": {
+      "en": "Step {n} of {t}",
+      "es": "Paso {n} de {t}"
+    },
+    "check": {
+      "en": "Check my thinking",
+      "es": "Revisar mi razonamiento"
+    },
+    "needChoose": {
+      "en": "Choose an option first, or use Next step to move on.",
+      "es": "Primero elige una opción, o usa Siguiente paso para continuar."
+    },
+    "needClue": {
+      "en": "Now answer the second question in this step.",
+      "es": "Ahora responde la segunda pregunta de este paso."
+    },
+    "needTry": {
+      "en": "Say your citation out loud and press “I said it out loud”, or type it first.",
+      "es": "Di tu cita en voz alta y presiona «Lo dije en voz alta», o escríbela primero."
+    },
+    "needCue": {
+      "en": "Choose a cue or draft your own first.",
+      "es": "Primero elige una pista o escribe la tuya."
+    },
+    "saidIt": {
+      "en": "I said it out loud",
+      "es": "Lo dije en voz alta"
+    },
+    "feedback": {
+      "en": "Feedback",
+      "es": "Retroalimentación"
+    },
+    "hint": {
+      "en": "Hint",
+      "es": "Pista"
+    },
+    "example": {
+      "en": "Examples",
+      "es": "Ejemplos"
+    },
+    "retry": {
+      "en": "Try this step again",
+      "es": "Intentar este paso otra vez"
+    },
+    "next": {
+      "en": "Next step",
+      "es": "Siguiente paso"
+    },
+    "prev": {
+      "en": "Previous step",
+      "es": "Paso anterior"
+    },
+    "finishBtn": {
+      "en": "Finish",
+      "es": "Terminar"
+    },
+    "exit": {
+      "en": "Exit the rehearsal",
+      "es": "Salir del ensayo"
+    },
+    "backLesson": {
+      "en": "Back to the last lesson",
+      "es": "Volver a la última lección"
+    },
+    "modules": {
+      "en": "My Modules",
+      "es": "Mis módulos"
+    },
+    "again": {
+      "en": "Rehearse again",
+      "es": "Ensayar otra vez"
+    },
+    "doneHead": {
+      "en": "You gave directions someone could follow",
+      "es": "Diste instrucciones que alguien pudo seguir"
+    },
+    "doneBody": {
+      "en": "You put the steps in order, tested them on a literal listener, fixed the step that stopped them and tried again. Do the same with your own approved demonstration before your speech.",
+      "es": "Ordenaste los pasos, los probaste con alguien que sigue las palabras al pie de la letra, corregiste el paso donde se atoró y lo intentaste otra vez. Haz lo mismo con tu propia demostración aprobada antes de tu discurso."
+    },
+    "notSaved": {
+      "en": "Optional. Nothing you type is saved or sent; it clears when you leave.",
+      "es": "Opcional. Lo que escribas no se guarda ni se envía; se borra cuando sales."
+    },
+    "selfCheck": {
+      "en": "Did your citation include… (for you only; not saved or scored)",
+      "es": "¿Tu cita incluyó… (solo para ti; no se guarda ni se califica)"
+    },
+    "noGrade": {
+      "en": "Practice only: not graded, not saved, and it never affects SkillScore or your progress.",
+      "es": "Solo práctica: no se califica, no se guarda y nunca afecta tu SkillScore ni tu progreso."
+    },
+    "compare": {
+      "en": "See ideas",
+      "es": "Ver ideas"
+    },
+    "moveUp": {
+      "en": "Move up",
+      "es": "Subir"
+    },
+    "moveDown": {
+      "en": "Move down",
+      "es": "Bajar"
+    },
+    "moved": {
+      "en": "Moved “{t}” to position {n} of {total}.",
+      "es": "Se movió «{t}» a la posición {n} de {total}."
+    },
+    "inPlace": {
+      "en": "in place",
+      "es": "en su lugar"
+    },
+    "notYet": {
+      "en": "not in place yet",
+      "es": "todavía no está en su lugar"
+    },
+    "placed": {
+      "en": "{n} of {t} steps are in place.",
+      "es": "{n} de {t} pasos están en su lugar."
+    },
+    "modelOrder": {
+      "en": "Model order",
+      "es": "Orden modelo"
+    },
+    "needOrder": {
+      "en": "Move at least one step first, using Move up or Move down.",
+      "es": "Primero mueve al menos un paso con Subir o Bajar."
+    },
+    "readAloud": {
+      "en": "Read these directions aloud, in this order:",
+      "es": "Lee estas instrucciones en voz alta, en este orden:"
+    },
+    "stuckLegend": {
+      "en": "Where did your partner get stuck?",
+      "es": "¿Dónde se atoró tu pareja de trabajo?"
+    },
+    "nowhere": {
+      "en": "Nowhere; they finished",
+      "es": "En ninguna parte; terminó"
+    },
+    "soloBtn": {
+      "en": "Working alone? Show a sample partner",
+      "es": "¿Trabajas solo? Mostrar una pareja de ejemplo"
+    },
+    "needPartner": {
+      "en": "Choose where your partner got stuck, or open the sample partner.",
+      "es": "Elige dónde se atoró tu pareja, o abre la pareja de ejemplo."
+    },
+    "stuckStep": {
+      "en": "The step to fix:",
+      "es": "El paso que vas a corregir:"
+    },
+    "yourVersion": {
+      "en": "Your directions now. Read them to your partner again:",
+      "es": "Tus instrucciones ahora. Léelas otra vez a tu pareja:"
+    },
+    "triedAgain": {
+      "en": "We tried it again",
+      "es": "Lo intentamos otra vez"
+    },
+    "needRewrite": {
+      "en": "Type your rewritten step first.",
+      "es": "Primero escribe el paso corregido."
+    }
+  },
+  "steps": [
+    {
+      "id": "order",
+      "type": "order",
+      "title": {
+        "en": "Put the steps in order",
+        "es": "Ordena los pasos"
+      },
+      "prompt": {
+        "en": "These four steps are scrambled. Use Move up and Move down to put them in the order a beginner would do them, then check your thinking.",
+        "es": "Estos cuatro pasos están desordenados. Usa Subir y Bajar para ponerlos en el orden en que los haría un principiante; luego revisa tu razonamiento."
+      },
+      "listLabel": {
+        "en": "Steps, in your current order",
+        "es": "Pasos, en tu orden actual"
+      },
+      "items": [
+        {
+          "id": "A",
+          "title": {
+            "en": "Lay the paper flat on the desk with a long side toward you.",
+            "es": "Pon el papel plano sobre el escritorio con un lado largo hacia ti."
+          }
+        },
+        {
+          "id": "B",
+          "title": {
+            "en": "Fold it over.",
+            "es": "Dóblalo."
+          }
+        },
+        {
+          "id": "C",
+          "title": {
+            "en": "Run your finger along the fold to make a sharp crease.",
+            "es": "Pasa el dedo por el doblez para marcarlo bien."
+          }
+        },
+        {
+          "id": "D",
+          "title": {
+            "en": "Check that the top and bottom edges line up, then hold the paper up.",
+            "es": "Revisa que los bordes de arriba y de abajo coincidan; luego levanta el papel."
+          }
+        }
+      ],
+      "start": [
+        "C",
+        "A",
+        "D",
+        "B"
+      ],
+      "model": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "hint": {
+        "en": "Each step should prepare the next one: you can't crease a fold you haven't made, or check edges before you fold.",
+        "es": "Cada paso debe preparar el siguiente: no puedes marcar un doblez que no has hecho, ni revisar los bordes antes de doblar."
+      }
+    },
+    {
+      "id": "partner",
+      "type": "partner",
+      "title": {
+        "en": "Give the directions to a partner",
+        "es": "Da las instrucciones a tu pareja de trabajo"
+      },
+      "prompt": {
+        "en": "Your partner is a literal follower: they do only what your words say. Read your steps, then tell this page where they got stuck.",
+        "es": "Tu pareja sigue las palabras al pie de la letra: hace solo lo que dicen tus palabras. Lee tus pasos y luego indica aquí dónde se atoró."
+      },
+      "tips": [
+        {
+          "en": "Read each step once, in your order. Words only: no pointing or showing.",
+          "es": "Lee cada paso una vez, en tu orden. Solo palabras: sin señalar ni mostrar."
+        },
+        {
+          "en": "Your partner uses a sheet of approved paper, or acts it out, and says “I'm stuck” when a step could mean more than one thing.",
+          "es": "Tu pareja usa una hoja de papel autorizado, o lo actúa, y dice «Me atoré» cuando un paso puede significar más de una cosa."
+        }
+      ],
+      "solo": {
+        "en": "Sample partner: “Step 2 says ‘Fold it over.’ Over which way? I folded the left side over to the right, so my paper is tall and narrow. Then step 4 said the top and bottom edges should line up, and mine don't.”",
+        "es": "Pareja de ejemplo: «El paso 2 dice “Dóblalo”. ¿Hacia dónde? Doblé el lado izquierdo sobre el derecho, así que mi papel quedó alto y angosto. Luego el paso 4 dijo que los bordes de arriba y de abajo debían coincidir, y los míos no coinciden»."
+      },
+      "soloFeedback": {
+        "en": "The sample partner got stuck on “Fold it over”: it doesn't say which edge moves, which way, or where it stops.",
+        "es": "La pareja de ejemplo se atoró en «Dóblalo»: no dice qué borde se mueve, hacia dónde ni dónde se detiene."
+      },
+      "stuckFeedback": {
+        "A": {
+          "en": "“Lay the paper flat…” names the object and its position. If your partner stopped here, check that it came first in your order.",
+          "es": "«Pon el papel plano…» nombra el objeto y su posición. Si tu pareja se detuvo aquí, revisa que estuviera primero en tu orden."
+        },
+        "B": {
+          "en": "“Fold it over” is where literal listeners usually stop: it doesn't say which edge moves, which way, or where it stops.",
+          "es": "«Dóblalo» es donde suelen detenerse quienes siguen al pie de la letra: no dice qué borde se mueve, hacia dónde ni dónde se detiene."
+        },
+        "C": {
+          "en": "If the crease stopped your partner, the paper may not have been folded yet. Check the order, and check the step before it.",
+          "es": "Si el doblez detuvo a tu pareja, quizá el papel aún no estaba doblado. Revisa el orden y el paso anterior."
+        },
+        "D": {
+          "en": "If the check confused your partner, their fold may have gone a different way. Look at the fold step: does it say which edges meet?",
+          "es": "Si la revisión confundió a tu pareja, quizá dobló de otra manera. Mira el paso de doblar: ¿dice qué bordes se juntan?"
+        },
+        "none": {
+          "en": "Ask your partner to show you the result. Does it match what you meant? “Fold it over” can be done several ways, so a finished sheet may still be folded a different way than you meant.",
+          "es": "Pide a tu pareja que te muestre el resultado. ¿Coincide con lo que querías? «Dóblalo» se puede hacer de varias maneras, así que una hoja terminada puede estar doblada de otra forma."
+        }
+      },
+      "hint": {
+        "en": "A literal follower can only use your words. Listen for “it”, “there”, “over” and other words that point at something nobody can see.",
+        "es": "Quien sigue al pie de la letra solo puede usar tus palabras. Fíjate en «lo», «ahí», «dóblalo» y otras palabras que señalan algo que nadie puede ver."
+      },
+      "examples": [
+        {
+          "en": "Partner: “Which edge do I fold: top, bottom or side?”",
+          "es": "Pareja: «¿Qué borde doblo: el de arriba, el de abajo o el del lado?»"
+        }
+      ]
+    },
+    {
+      "id": "rewrite",
+      "type": "rewrite",
+      "title": {
+        "en": "Rewrite that step and try again",
+        "es": "Corrige ese paso y vuelve a intentarlo"
+      },
+      "prompt": {
+        "en": "Rewrite the step so a literal follower can do it, then read the whole sequence to your partner again.",
+        "es": "Vuelve a escribir el paso para que alguien que sigue al pie de la letra pueda hacerlo; luego lee otra vez toda la secuencia a tu pareja."
+      },
+      "target": "B",
+      "notesLabel": {
+        "en": "Your rewritten step",
+        "es": "Tu paso corregido"
+      },
+      "notesHint": {
+        "en": "Type it here to see it in your sequence. Nothing you type is saved or sent; it clears when you leave.",
+        "es": "Escríbelo aquí para verlo en tu secuencia. Lo que escribas no se guarda ni se envía; se borra cuando sales."
+      },
+      "checkLegend": {
+        "en": "Does your step… (for you only; nothing is saved)",
+        "es": "¿Tu paso… (solo para ti; no se guarda nada)"
+      },
+      "compare": {
+        "en": "Compare your step with the checklist and the examples. Then read the new sequence aloud and watch your partner follow it.",
+        "es": "Compara tu paso con la lista y los ejemplos. Luego lee en voz alta la nueva secuencia y observa cómo la sigue tu pareja."
+      },
+      "checklist": [
+        {
+          "en": "name the edge or part that moves?",
+          "es": "nombra el borde o la parte que se mueve?"
+        },
+        {
+          "en": "name the action and the direction?",
+          "es": "nombra la acción y la dirección?"
+        },
+        {
+          "en": "say where the movement stops?",
+          "es": "dice dónde se detiene el movimiento?"
+        },
+        {
+          "en": "work for someone who can't see you?",
+          "es": "funciona para alguien que no te ve?"
+        }
+      ],
+      "hint": {
+        "en": "Name the edge, the direction and the endpoint. If it helps, add what it should look like when it's done.",
+        "es": "Nombra el borde, la dirección y el punto final. Si ayuda, agrega cómo debe verse al terminar."
+      },
+      "examples": [
+        {
+          "en": "“Fold the top edge of the paper down until it meets the bottom edge.”",
+          "es": "«Dobla el borde superior del papel hacia abajo hasta que toque el borde inferior»."
+        },
+        {
+          "en": "“Bring the top edge down to the bottom edge, so the paper is half as tall.”",
+          "es": "«Lleva el borde de arriba hasta el borde de abajo, para que el papel quede a la mitad de su altura»."
+        }
+      ]
+    },
+    {
+      "id": "reflect",
+      "type": "reflect",
+      "title": {
+        "en": "Plan your next rehearsal",
+        "es": "Planea tu próximo ensayo"
+      },
+      "prompt": {
+        "en": "Think about your own approved demonstration. Answer in your head, aloud to a partner, or in the box. Nothing is required.",
+        "es": "Piensa en tu propia demostración aprobada. Responde mentalmente, en voz alta con tu pareja de trabajo o en el cuadro. Nada es obligatorio."
+      },
+      "prompts": [
+        {
+          "en": "Which step in your own demonstration could a literal follower misread?",
+          "es": "¿Qué paso de tu propia demostración podría malinterpretar alguien que sigue al pie de la letra?"
+        },
+        {
+          "en": "What will a beginner see when each step is finished?",
+          "es": "¿Qué verá un principiante cuando termine cada paso?"
+        },
+        {
+          "en": "Who will you test your directions with before your speech?",
+          "es": "¿Con quién vas a probar tus instrucciones antes de tu discurso?"
+        }
+      ],
+      "notesLabel": {
+        "en": "Your plan (optional)",
+        "es": "Tu plan (opcional)"
+      },
+      "hint": {
+        "en": "Test the hardest step first, with real approved materials and a partner who hasn't seen your demonstration.",
+        "es": "Prueba primero el paso más difícil, con materiales autorizados reales y una pareja que no haya visto tu demostración."
+      },
+      "examples": [
+        {
+          "en": "“My step ‘put the soil in’ needs an amount and a stopping point. I'll test it with my partner tomorrow.”",
+          "es": "«Mi paso “pon la tierra” necesita una cantidad y un punto final. Lo probaré mañana con mi pareja»."
+        },
+        {
+          "en": "“I'll say what each step should look like before I move on, so listeners can check their own.”",
+          "es": "«Diré cómo debe verse cada paso antes de seguir, para que el público pueda revisar el suyo»."
+        }
+      ]
+    }
+  ]
+}

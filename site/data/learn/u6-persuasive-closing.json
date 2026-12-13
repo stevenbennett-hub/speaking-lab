@@ -1,0 +1,476 @@
+{
+  "schema": 1,
+  "id": "u6-persuasive-closing",
+  "version": "0.1.1",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C7 original bilingual draft; proposed placement w15d2; localized instructional graphics."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-27",
+      "by": "ChatGPT / Claude integration",
+      "note": "C10.10: added draft persuasive-speaking illustration(s) (c01); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Conclusions and calls to action",
+    "es": "Conclusiones y llamados a la acción"
+  },
+  "summary": {
+    "en": "What should listeners remember or do after a persuasive speech?",
+    "es": "¿Qué debe recordar o hacer el público después de un discurso persuasivo?"
+  },
+  "essentialQuestion": {
+    "en": "What should listeners remember or do after a persuasive speech?",
+    "es": "¿Qué debe recordar o hacer el público después de un discurso persuasivo?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 6,
+    "module": "persuasive",
+    "topic": "persuasive-closing",
+    "textbook": [
+      {
+        "chapter": 8
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can write a conclusion that restates my thesis and ends with a strong clincher.",
+      "es": "Puedo escribir una conclusión que repita mi tesis y termine con un cierre fuerte."
+    },
+    "lang": {
+      "en": "I can write a call to action with a strong verb.",
+      "es": "Puedo escribir un llamado a la acción con un verbo fuerte."
+    },
+    "college": {
+      "en": "I can write the visualization and action steps, ending with a specific ask: who, what and by when.",
+      "es": "Puedo escribir los pasos de visualización y acción, y terminar con una petición específica: quién, qué y para cuándo."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "term": {
+        "en": "Clincher",
+        "es": "Cierre memorable"
+      },
+      "def": {
+        "en": "A final line that reinforces the main message.",
+        "es": "Frase final que refuerza el mensaje principal."
+      }
+    },
+    {
+      "id": "term-2",
+      "term": {
+        "en": "Call to action",
+        "es": "Llamado a la acción"
+      },
+      "def": {
+        "en": "A specific request for a listener or decision-maker to do something.",
+        "es": "Petición concreta para que el público o quien decide haga algo."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts) — Chapter 8: Introductions and Conclusions and Transitions",
+      "author": "Kris Barton and Barbara G. Tucker, via GALILEO Open Learning Materials",
+      "publisher": "Open textbook registry",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/08:_Introductions_and_Conclusions_and_Transitions",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Edition 4.2 (OpenALG Manifold) — Chapter 8: Introductions and Conclusions",
+      "author": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
+      "publisher": "Open textbook registry",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/35f1f5a8-c9bc-4ee5-b5a3-1b08d361f50f",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 8,
+      "title": {
+        "en": "Introductions and Conclusions and Transitions",
+        "es": "Introductions and Conclusions and Transitions (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/08:_Introductions_and_Conclusions_and_Transitions",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 8,
+      "title": {
+        "en": "Introductions and Conclusions",
+        "es": "Introductions and Conclusions (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/35f1f5a8-c9bc-4ee5-b5a3-1b08d361f50f",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Conclusions and calls to action",
+        "es": "Conclusiones y llamados a la acción"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "What should listeners remember or do after a persuasive speech?",
+          "A high school conclusion restates the thesis in fresh words, reviews the main reasons briefly and ends with a memorable clincher."
+        ],
+        "es": [
+          "¿Qué debe recordar o hacer el público después de un discurso persuasivo?",
+          "Una conclusión de preparatoria reformula la tesis, repasa brevemente las razones principales y termina con un cierre memorable."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u6-persuasive-closing/u6-persuasive-closing-c01-c1010.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student gestures while speaking to peers beside raised garden beds outside.",
+          "es": "Una estudiante gesticula mientras habla con sus compañeros junto a bancales de un huerto al aire libre."
+        },
+        "caption": {
+          "en": "Illustration: a school garden proposal could conclude with a specific, realistic action that respects audience choice.",
+          "es": "Ilustración: una propuesta de huerto escolar podría concluir con una acción concreta y realista que respete la decisión del público."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "term-1",
+        "term-2"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "My main point is ___; remember ___; I ask ___ to ___ by ___."
+          ],
+          "es": [
+            "Mi idea principal es ___; recuerden ___; pido a ___ que ___ para ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Return to the main position",
+        "es": "Retoma la postura principal"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "A high school conclusion restates the thesis in fresh words, reviews the main reasons briefly and ends with a memorable clincher. A callback to the opening can create unity. Do not introduce a major new argument or evidence that the audience cannot evaluate in the remaining time."
+        ],
+        "es": [
+          "Una conclusión de preparatoria reformula la tesis, repasa brevemente las razones principales y termina con un cierre memorable. Retomar el inicio puede crear unidad. No introduzcas un argumento nuevo importante ni evidencia que el público no pueda evaluar en el tiempo restante."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-persuasive-closing/concept-1.en.svg",
+          "es": "media/learn/u6-persuasive-closing/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Return to the main position: Restate thesis; Review reasons; Clincher.",
+          "es": "Retoma la postura principal: Reformula la tesis; Repasa razones; Cierre memorable."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Make the action specific",
+        "es": "Haz concreta la acción"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "In Monroe’s sequence, visualization helps listeners picture realistic outcomes if the proposed solution is adopted or not. Action asks a decision-maker for a specific, feasible step: who should do what and by when. Distinguish a projected benefit from a guaranteed result; avoid exaggerating consequences or pressuring the audience."
+        ],
+        "es": [
+          "En la secuencia de Monroe, la visualización ayuda al público a imaginar resultados realistas si se adopta o no la solución. La acción pide a quien decide un paso concreto y viable: quién debe hacer qué y para cuándo. Distingue un beneficio previsto de un resultado garantizado; evita exagerar consecuencias o presionar al público."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-persuasive-closing/concept-2.en.svg",
+          "es": "media/learn/u6-persuasive-closing/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Make the action specific: Who?; What?; By when?.",
+          "es": "Haz concreta la acción: ¿Quién?; ¿Qué?; ¿Para cuándo?."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the examples",
+        "es": "Compara los ejemplos"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "text": {
+            "en": "For a hypothetical school transport proposal: “I ask the school transportation committee to review a later-bus pilot at its next scheduled meeting.”",
+            "es": "Para una propuesta hipotética de transporte escolar: «Pido al comité de transporte escolar que revise una prueba piloto de autobús tardío en su próxima reunión programada»."
+          },
+          "why": {
+            "en": "The request names a decision-maker, step and time; verify actual authority and schedule.",
+            "es": "La petición nombra a quien decide, el paso y el momento; verifica autoridad y horario reales."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "text": {
+            "en": "“Someone should do something soon.”",
+            "es": "«Alguien debería hacer algo pronto»."
+          },
+          "why": {
+            "en": "The request is too vague to guide action.",
+            "es": "La petición es demasiado vaga para orientar la acción."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which ending makes an action request most usable?",
+          "es": "¿Qué final hace más útil una petición de acción?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Promise that the proposal will solve every problem.",
+              "es": "Promete que la propuesta resolverá todos los problemas."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Do not promise outcomes the evidence cannot guarantee.",
+              "es": "No prometas resultados que la evidencia no puede garantizar."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Ask the authorized committee to consider a defined proposal at a specified meeting.",
+              "es": "Pide al comité autorizado considerar una propuesta definida en una reunión específica."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "A concrete request can be evaluated and acted on.",
+              "es": "Una petición concreta se puede evaluar y atender."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Ask everyone to care more without naming a step.",
+              "es": "Pide a todos preocuparse más sin nombrar un paso."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Concern alone does not specify an action.",
+              "es": "La preocupación por sí sola no especifica una acción."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "A concrete request can be evaluated and acted on.",
+          "es": "Una petición concreta se puede evaluar y atender."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it with a partner",
+        "es": "Pruébalo con un compañero"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Practice your closing with a partner. High school: restate the thesis and deliver a clincher. College: deliver a realistic visualization and specific ask.",
+        "es": "Practica tu cierre con un compañero. Preparatoria: reformula la tesis y pronuncia un cierre memorable. Universidad: presenta una visualización realista y una petición concreta."
+      },
+      "frames": {
+        "en": [
+          "My main point is ___; remember ___; I ask ___ to ___ by ___."
+        ],
+        "es": [
+          "Mi idea principal es ___; recuerden ___; pido a ___ que ___ para ___."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze your choices",
+        "es": "Universidad: analiza tus decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "path": "col",
+      "body": {
+        "en": [
+          "Evaluate whether your proposed action fits the decision-maker’s authority and timeline. Compare realistic outcomes under the proposal and the status quo, using verified evidence and noting uncertainty. The action step should follow logically from the documented need and feasible satisfaction step."
+        ],
+        "es": [
+          "Evalúa si tu acción propuesta se ajusta a la autoridad y el calendario de quien decide. Compara resultados realistas bajo la propuesta y la situación actual, usando evidencia verificada y señalando incertidumbre. El paso de acción debe derivarse lógicamente de la necesidad documentada y la solución viable."
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "A concrete request can be evaluated and acted on.",
+          "The conclusion reinforces the position and leaves a memorable idea."
+        ],
+        "es": [
+          "Una petición concreta se puede evaluar y atender.",
+          "La conclusión refuerza la postura y deja una idea memorable."
+        ]
+      }
+    }
+  ]
+}

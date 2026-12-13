@@ -407,10 +407,149 @@
     if (t.hasAttribute("data-ur-check")) { ST.check = ST.check || {}; ST.check[t.getAttribute("data-ur-check")] = t.checked; }
   }
   function onSubmit(e) { if (e.target && e.target.id === "ur-quiz") { e.preventDefault(); submitQuiz(); } }
+  /* ---------- Module 2 rehearsal "From Source to Speech" (PRIVATE, draft, Dec 12, 2026) ----------
+     When data/learn/review/u<N>.json has kind "rehearsal", this route shows a short, ungraded three-step rehearsal instead of
+     the Module Review quiz: (1) pick a credible source and name a clue, (2) say or type an oral citation, (3) choose or draft
+     an outline cue. Each step: try first, then feedback (choices only), a hint and examples; retry anytime; Next is always
+     available, so nobody has to type or record anything. State is page memory only (ST.rh): nothing is stored, sent,
+     graded or scored; no SkillScore, gate, award, microphone or audio. The production filter drops the draft file. */
+  /* Dec 12 (Module 3 spring path, PRIVATE draft): steps may name a type, so later modules reuse the same renderer:
+     "choose" (choices, optional clue), "say" (frame + "I said it out loud" + checklist), "pickDraft" (choices or a draft) and
+     "reflect" (prompts and a notes box; nothing required). Module 2's steps have no type and keep their behavior by id.
+     A file may add "semester" notes ({spring, fall}) chosen from the course calendar and a "guide" link. Still page memory only. */
+  /* Dec 12 (Module 4 demonstration rehearsal, PRIVATE draft): three more step types.
+     "order": put scrambled steps in order with Move up / Move down buttons (keyboard and touch; no dragging, no colour cues);
+     Check says in words which positions are in place, then shows the model order (hidden until a try).
+     "partner": read your steps aloud to a partner who follows them literally, then name where they got stuck; a solo
+     fallback shows a sample literal misunderstanding. "rewrite": rewrite the step where they got stuck, see the whole
+     sequence with the new step, and try again ("We tried it again"). All page memory only (ST.rh). */
+  /* Dec 12 (Module 5 turning-point rehearsal, PRIVATE draft): any step may show a short "passage" (a label and lines), and a
+     "partner" step may read its own list ("read": items) with its own legend, "nowhere" label and read-aloud label. */
+  var RH = null;
+  function rhNew(n) { return { unit: n, step: -1, pick: {}, clue: {}, text: {}, said: {}, open: {}, msg: {}, ord: {}, moved: {}, stuck: {}, solo: {}, live: "" }; }
+  function rhOrd(S) { var s = ST.rh; if (!s.ord[S.id]) s.ord[S.id] = arr(S.start).slice(); return s.ord[S.id]; }
+  function rhItem(S, iid) { return arr(S.items).filter(function (x) { return x.id === iid; })[0]; }
+  function rhSeq() {   // the order-step items in the student's current order (for the partner and rewrite steps)
+    var O = arr(RH.steps).filter(function (x) { return rhType(x) === "order"; })[0]; if (!O) return { S: null, ids: [] };
+    return { S: O, ids: ST.rh.ord[O.id] ? ST.rh.ord[O.id].slice() : arr(O.start).slice() }; }
+  function rhType(S) { return S.type || { source: "choose", cite: "say", cue: "pickDraft" }[S.id] || "choose"; }
+  function rhSemester() { try { var S = root.SLSchedule, D = root.SL_DATA; return S && D && D.calendar ? S.semesterOf(D.calendar, today()) : null; } catch (e) { return null; } }
+  function rhStepHtml(S, k) {
+    var s = ST.rh, U = RH.ui, id = S.id, ty = rhType(S), h = "", rv = s.open[id];
+    h += '<section class="ur-rh-step" aria-labelledby="rh-sh"><p class="app-eyebrow">' + esc(tx(U.stepOf).replace("{n}", k + 1).replace("{t}", RH.steps.length)) + '</p><h2 class="sl2-h2" id="rh-sh" tabindex="-1">' + esc(tx(S.title)) + "</h2><p>" + esc(tx(S.prompt)) + "</p>";
+    if (S.passage && arr(S.passage.lines).length) h += '<figure class="lr-pick-passage ur-rh-passage"><figcaption>' + esc(tx(S.passage.label)) + '</figcaption><ol class="ur-rh-seq">' + S.passage.lines.map(function (x) { return "<li>" + esc(tx(x)) + "</li>"; }).join("") + "</ol></figure>";
+    var pick = function () {
+      return '<fieldset class="lr-pick-choose"><legend>' + esc(L2("Choose one", "Elige una")) + '</legend><div class="lr-pick-items">' + S.items.map(function (it) {
+        return '<label class="lr-pick-item"><input type="radio" name="rh-' + id + '" value="' + esc(it.id) + '" data-rh-pick="' + id + '"' + (s.pick[id] === it.id ? " checked" : "") + '><span class="lr-pick-body"><span class="lr-pick-title">' + esc(it.id) + " · " + esc(tx(it.title)) + "</span>" +
+          (it.meta ? '<span class="lr-pick-meta">' + esc(tx(it.meta)) + "</span>" : "") + (it.detail ? '<span class="lr-pick-detail">' + esc(tx(it.detail)) + "</span>" : "") + "</span></label>"; }).join("") + "</div></fieldset>"; };
+    var notes = function (label) { return '<p class="lr-pick-revise ur-rh-notes"><label for="rh-t-' + id + '">' + esc(tx(label)) + '</label><textarea id="rh-t-' + id + '" rows="3" data-rh-text="' + id + '" autocomplete="off" spellcheck="true" aria-describedby="rh-th-' + id + '">' + esc(s.text[id] || "") + '</textarea><span class="lr-pick-hint" id="rh-th-' + id + '">' + esc(tx(S.notesHint || U.notSaved)) + "</span></p>"; };
+    if (ty === "choose") h += pick() + (S.clues ? '<fieldset class="lr-pick-clues"><legend>' + esc(tx(S.clues.legend)) + '</legend><div class="lr-pick-cluelist ur-rh-clues">' + S.clues.options.map(function (c) {
+      return '<label class="lr-pick-clue"><input type="radio" name="rh-clue-' + id + '" value="' + esc(c.id) + '" data-rh-clue="' + id + '"' + (s.clue[id] === c.id ? " checked" : "") + "><span>" + esc(tx(c.label)) + "</span></label>"; }).join("") + "</div></fieldset>" : "");
+    if (ty === "say") h += '<p class="lr-pick-search"><b>' + esc(tx(S.detail)) + '</b></p><div class="ur-rh-frame"><p>' + esc(tx(S.frame)) + "</p></div>" + notes(S.notesLabel);
+    if (ty === "pickDraft") h += pick() + notes(S.notesLabel);
+    if (ty === "order") { var od = rhOrd(S), n4 = od.length;
+      h += '<ol class="ur-rh-order" aria-label="' + esc(tx(S.listLabel)) + '">' + od.map(function (iid, i) { var it = rhItem(S, iid), t0 = tx(it.title);
+        return '<li class="ur-rh-orow" data-rh-row="' + esc(iid) + '"><span class="ur-rh-pos" aria-hidden="true">' + (i + 1) + '.</span><span class="ur-rh-otext">' + esc(t0) + '</span><span class="ur-rh-obtns">' +
+          '<button type="button" class="btn ur-rh-mv" data-rh-move="up" data-rh-item="' + esc(iid) + '"' + (i === 0 ? " disabled" : "") + ' aria-label="' + esc(tx(U.moveUp) + ": " + t0) + '">↑ ' + esc(tx(U.moveUp)) + "</button>" +
+          '<button type="button" class="btn ur-rh-mv" data-rh-move="down" data-rh-item="' + esc(iid) + '"' + (i === n4 - 1 ? " disabled" : "") + ' aria-label="' + esc(tx(U.moveDown) + ": " + t0) + '">↓ ' + esc(tx(U.moveDown)) + "</button></span></li>"; }).join("") + "</ol>" +
+        '<p class="sl2-small ur-rh-live" id="rh-live" role="status" aria-live="polite">' + esc(s.live || "") + "</p>"; }
+    if (ty === "partner") { var sq = arr(S.read).length ? { S: { items: S.read }, ids: S.read.map(function (x) { return x.id; }) } : rhSeq();
+      h += '<h3 class="lr-h4">' + esc(tx(S.readLabel || U.readAloud)) + '</h3><ol class="ur-rh-seq">' + sq.ids.map(function (iid) { return "<li>" + esc(tx(rhItem(sq.S, iid).title)) + "</li>"; }).join("") + "</ol>" +
+        '<ul class="ur-rh-prompts">' + arr(S.tips).map(function (x) { return "<li>" + esc(tx(x)) + "</li>"; }).join("") + "</ul>" +
+        '<fieldset class="lr-pick-clues"><legend>' + esc(tx(S.stuckLegend || U.stuckLegend)) + '</legend><div class="lr-pick-cluelist ur-rh-stuck">' + sq.ids.concat(["none"]).map(function (iid, i) {
+          var lab = iid === "none" ? tx(S.nowhere || U.nowhere) : (i + 1) + ". " + tx(rhItem(sq.S, iid).title);
+          return '<label class="lr-pick-clue"><input type="radio" name="rh-stuck-' + id + '" value="' + esc(iid) + '" data-rh-stuck="' + id + '"' + (s.stuck[id] === iid ? " checked" : "") + "><span>" + esc(lab) + "</span></label>"; }).join("") + "</div></fieldset>" +
+        '<p class="sl2-btns"><button type="button" class="btn" data-rh="solo" aria-expanded="' + !!s.solo[id] + '" aria-controls="rh-solo">' + esc(tx(U.soloBtn)) + "</button></p>" +
+        (s.solo[id] ? '<div class="ur-rh-frame ur-rh-solo" id="rh-solo"><p>' + esc(tx(S.solo)) + "</p></div>" : ""); }
+    if (ty === "rewrite") { var sq2 = rhSeq(), P0 = arr(RH.steps).filter(function (x) { return rhType(x) === "partner"; })[0], st0 = P0 && s.stuck[P0.id], tgt = st0 && st0 !== "none" ? st0 : S.target;
+      h += '<p class="lr-pick-search"><b>' + esc(tx(U.stuckStep)) + "</b> " + esc(tx(rhItem(sq2.S, tgt).title)) + "</p>" + notes(S.notesLabel); }
+    if (ty === "reflect") h += '<ol class="ur-rh-prompts">' + arr(S.prompts).map(function (x) { return "<li>" + esc(tx(x)) + "</li>"; }).join("") + "</ol>" + notes(S.notesLabel);
+    h += '<p class="lr-checkrow">' + (ty === "say" ? '<button type="button" class="btn" data-rh="said" aria-pressed="' + !!s.said[id] + '">' + esc(tx(U.saidIt)) + "</button> " : "") + '<button type="button" class="btn primary" data-rh="check" aria-controls="rh-fb" aria-expanded="' + !!rv + '">' + esc(tx(ty === "reflect" && U.compare ? U.compare : U.check)) + "</button></p>";
+    h += '<p class="lr-pick-need" role="status" aria-live="polite" id="rh-need">' + esc(s.msg[id] || "") + "</p>";
+    if (rv) {
+      var fb = [];
+      if (ty === "choose") { var it = S.items.filter(function (x) { return x.id === s.pick[id]; })[0], c = S.clues ? S.clues.options.filter(function (x) { return x.id === s.clue[id]; })[0] : null; if (it) fb.push(tx(it.feedback)); if (c) fb.push(tx(c.feedback)); }
+      if (ty === "order") { var oo = rhOrd(S), inPl = 0, rows = oo.map(function (iid, i) { var ok = S.model[i] === iid; if (ok) inPl++;
+          return "<li>" + esc(tx(rhItem(S, iid).title)) + " — <b>" + esc(tx(ok ? U.inPlace : U.notYet)) + "</b></li>"; });
+        fb.push(tx(U.placed).replace("{n}", inPl).replace("{t}", oo.length)); fb.push({ html: '<ol class="ur-rh-seq">' + rows.join("") + "</ol>" }); }
+      if (ty === "partner") { var sk = s.stuck[id]; if (sk) fb.push(tx((S.stuckFeedback || {})[sk] || {})); else if (s.solo[id]) fb.push(tx(S.soloFeedback)); }
+      if (ty === "rewrite") { var sq3 = rhSeq(), P1 = arr(RH.steps).filter(function (x) { return rhType(x) === "partner"; })[0], st1 = P1 && s.stuck[P1.id], tg = st1 && st1 !== "none" ? st1 : S.target;
+        fb.push(tx(S.compare)); fb.push({ html: '<h3 class="lr-h4">' + esc(tx(U.yourVersion)) + '</h3><ol class="ur-rh-seq" id="rh-new">' + sq3.ids.map(function (iid) {
+          return "<li>" + (iid === tg ? "<b>" + esc((s.text[id] || "").trim()) + "</b>" : esc(tx(rhItem(sq3.S, iid).title))) + "</li>"; }).join("") + '</ol><p class="sl2-btns"><button type="button" class="btn" data-rh="said" aria-pressed="' + !!s.said[id] + '">' + esc(tx(U.triedAgain)) + "</button></p>" }); }
+      if (ty === "pickDraft") { var ic = S.items.filter(function (x) { return x.id === s.pick[id]; })[0]; if (ic) fb.push(tx(ic.feedback)); if ((s.text[id] || "").trim()) fb.push(tx(S.draftFeedback)); }
+      h += '<div class="lr-pick-model ur-rh-fb" id="rh-fb" tabindex="-1">' + (fb.length ? '<h3 class="lr-h4">' + esc(tx(U.feedback)) + "</h3>" + fb.map(function (x) { return x && x.html ? x.html : "<p>" + esc(x) + "</p>"; }).join("") : "") +
+        '<h3 class="lr-h4">' + esc(tx(U.hint)) + "</h3><p>" + esc(tx(S.hint)) + "</p>" +
+        (ty === "order" ? '<h3 class="lr-h4">' + esc(tx(U.modelOrder)) + '</h3><ol class="ur-rh-seq" id="rh-model">' + S.model.map(function (iid) { return "<li>" + esc(tx(rhItem(S, iid).title)) + "</li>"; }).join("") + "</ol>" : "") +
+        ((ty === "say" || ty === "rewrite") && S.checklist ? '<fieldset class="ur-rh-check"><legend>' + esc(tx(S.checkLegend || U.selfCheck)) + "</legend>" + S.checklist.map(function (x, i) { return '<label class="app-check"><input type="checkbox" data-rh-self="' + i + '"> ' + esc(tx(x)) + "</label>"; }).join("") + "</fieldset>" : "") +
+        (arr(S.examples).length ? '<h3 class="lr-h4">' + esc(tx(U.example)) + '</h3><ul class="ur-rh-ex">' + S.examples.map(function (x) { return "<li>" + esc(tx(x)) + "</li>"; }).join("") + "</ul>" : "") +
+        '<p class="sl2-btns"><button type="button" class="btn" data-rh="retry">' + esc(tx(U.retry)) + "</button></p></div>";
+    }
+    var last = k === RH.steps.length - 1;
+    h += '<p class="sl2-btns ur-rh-nav">' + (k > 0 ? '<button type="button" class="btn" data-rh="prev">← ' + esc(tx(U.prev)) + "</button> " : "") + '<button type="button" class="btn' + (rv ? " primary" : "") + '" data-rh="next">' + esc(tx(last ? U.finishBtn : U.next)) + " →</button></p></section>";
+    return h;
+  }
+  function rhDraw(focusSel) {
+    var el = document.getElementById("ur-root"); if (!el || !RH) return;
+    var s = ST.rh, U = RH.ui, back = "#/concept/" + RH.backLesson, h = "";
+    h += '<div class="sl2-card ur-rh" data-ur-rehearsal="u' + RH.unit + '"><p class="sl2-back sl2-noprint"><a href="' + back + '" data-rh-exit="lesson">← ' + esc(tx(U.backLesson)) + '</a> · <a href="#/modules" data-rh-exit="modules">' + esc(tx(U.modules)) + "</a></p>" +
+      '<p class="app-eyebrow">' + esc(tx(RH.eyebrow)) + "</p>" + (RH.status !== "approved" ? '<p class="ur-rh-badge">' + esc(L2("Draft for review", "Borrador en revisión")) + "</p>" : "") +
+      '<h1 class="sl2-h1" id="rh-h" tabindex="-1">' + esc(tx(RH.title)) + "</h1>";
+    if (s.step < 0) h += "<p>" + esc(tx(RH.intro)) + "</p>";
+    if (s.step < 0 && RH.semester) { var sem = rhSemester(); if (sem && RH.semester[sem]) h += '<p class="ur-rh-sem" data-rh-sem="' + sem + '">' + esc(tx(RH.semester[sem])) + "</p>"; }
+    if (s.step < 0 && RH.guide && /^#\/unit\/\d\/guide$/.test(RH.guide.href || "")) h += '<p class="sl2-btns"><a class="btn" href="' + esc(RH.guide.href) + '">' + esc(tx(RH.guide.label)) + "</a></p>";
+    h += '<div class="lr-pick ur-rh-q"><p class="lr-pick-q"><b>' + esc(tx(RH.questionLabel)) + "</b> " + esc(tx(RH.question)) + '</p><p class="lr-pick-q"><b>' + esc(tx(RH.point)) + '</b></p><p class="lr-pick-note">' + esc(tx(RH.note)) + "</p></div>";
+    if (s.step < 0) h += '<p class="sl2-btns"><button type="button" class="btn primary" data-rh="start">' + esc(tx(U.start)) + " →</button></p>";
+    else if (s.step < RH.steps.length) h += rhStepHtml(RH.steps[s.step], s.step);
+    else h += '<section aria-labelledby="rh-done"><h2 class="sl2-h2" id="rh-done" tabindex="-1">' + esc(tx(U.doneHead)) + "</h2><p>" + esc(tx(U.doneBody)) + '</p><p class="sl2-btns"><button type="button" class="btn primary" data-rh="again">' + esc(tx(U.again)) + '</button> <a class="btn" href="' + back + '">' + esc(tx(U.backLesson)) + '</a> <a class="btn" href="#/modules">' + esc(tx(U.modules)) + "</a></p></section>";
+    if (s.step >= 0 && s.step < RH.steps.length) h += '<p class="sl2-btns ur-rh-exit"><a class="btn" href="' + back + '" data-rh-exit="lesson">' + esc(tx(U.exit)) + "</a></p>";
+    h += '<p class="sl2-small">' + esc(tx(U.noGrade)) + "</p></div>";
+    el.innerHTML = h;
+    if (focusSel) { var f = el.querySelector(focusSel); if (f) { try { f.focus({ preventScroll: false }); } catch (e) { f.focus(); } } }
+  }
+  function rhReady(S) { var s = ST.rh, id = S.id, ty = rhType(S);
+    if (ty === "choose") return !s.pick[id] ? "needChoose" : S.clues && !s.clue[id] ? "needClue" : "";
+    if (ty === "say") return s.said[id] || (s.text[id] || "").trim() ? "" : "needTry";
+    if (ty === "reflect") return "";
+    if (ty === "order") return s.moved[id] ? "" : "needOrder";
+    if (ty === "partner") return s.stuck[id] || s.solo[id] ? "" : "needPartner";
+    if (ty === "rewrite") return (s.text[id] || "").trim() ? "" : "needRewrite";
+    return s.pick[id] || (s.text[id] || "").trim() ? "" : "needCue"; }
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest("[data-rh]") : null; if (!t || !RH || !ST.rh || !document.querySelector("[data-ur-rehearsal]")) return;
+    var a = t.getAttribute("data-rh"), s = ST.rh, S = RH.steps[s.step];
+    if (a === "start") { s.step = 0; return rhDraw("#rh-sh"); }
+    if (a === "next" || a === "prev") s.live = "";
+    if (a === "said") { s.said[S.id] = !s.said[S.id]; s.msg[S.id] = ""; return rhDraw("[data-rh='said']"); }
+    if (a === "solo") { s.solo[S.id] = !s.solo[S.id]; s.msg[S.id] = ""; return rhDraw("[data-rh='solo']"); }
+    if (a === "check") { var need = rhReady(S); if (need) { s.msg[S.id] = tx(RH.ui[need]); return rhDraw("[data-rh='check']"); } s.msg[S.id] = ""; s.open[S.id] = true; return rhDraw("#rh-fb"); }
+    if (a === "retry") { delete s.pick[S.id]; delete s.clue[S.id]; s.text[S.id] = ""; s.open[S.id] = false; s.msg[S.id] = ""; s.said[S.id] = false; delete s.ord[S.id]; delete s.moved[S.id]; delete s.stuck[S.id]; s.solo[S.id] = false; s.live = ""; return rhDraw("#rh-sh"); }
+    if (a === "next") { s.step++; return rhDraw(s.step < RH.steps.length ? "#rh-sh" : "#rh-done"); }
+    if (a === "prev") { s.step = Math.max(0, s.step - 1); return rhDraw("#rh-sh"); }
+    if (a === "again") { ST.rh = rhNew(RH.unit); ST.rh.step = 0; return rhDraw("#rh-sh"); }
+  });
+  document.addEventListener("click", function (e) {   // Module 4 "order" steps: Move up / Move down (buttons work with keyboard and touch)
+    var t = e.target && e.target.closest ? e.target.closest("[data-rh-move]") : null; if (!t || t.disabled || !RH || !ST.rh || !document.querySelector("[data-ur-rehearsal]")) return;
+    var s = ST.rh, S = RH.steps[s.step]; if (!S || rhType(S) !== "order") return;
+    var od = rhOrd(S), iid = t.getAttribute("data-rh-item"), dir = t.getAttribute("data-rh-move"), i = od.indexOf(iid), j = dir === "up" ? i - 1 : i + 1;
+    if (i < 0 || j < 0 || j >= od.length) return;
+    od.splice(i, 1); od.splice(j, 0, iid); s.moved[S.id] = true; s.msg[S.id] = "";
+    s.live = tx(RH.ui.moved).replace("{t}", tx(rhItem(S, iid).title)).replace("{n}", j + 1).replace("{total}", od.length);
+    var keep = (dir === "up" && j === 0) ? "down" : (dir === "down" && j === od.length - 1) ? "up" : dir;
+    rhDraw("[data-rh-move='" + keep + "'][data-rh-item='" + iid + "']");
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target; if (!t || !RH || !ST.rh || !t.closest || !t.closest("[data-ur-rehearsal]")) return;
+    var s = ST.rh;
+    if (t.hasAttribute("data-rh-pick")) { s.pick[t.getAttribute("data-rh-pick")] = t.value; s.msg[t.getAttribute("data-rh-pick")] = ""; return rhDraw("input[data-rh-pick][value='" + t.value + "']"); }
+    if (t.hasAttribute("data-rh-stuck")) { var sk = t.getAttribute("data-rh-stuck"); s.stuck[sk] = t.value; s.msg[sk] = ""; return rhDraw("input[data-rh-stuck][value='" + t.value + "']"); }
+    if (t.hasAttribute("data-rh-clue")) { var cs = t.getAttribute("data-rh-clue"); s.clue[cs] = t.value; s.msg[cs] = ""; return rhDraw("input[data-rh-clue][value='" + t.value + "']"); }
+  });
+  document.addEventListener("input", function (e) { var t = e.target; if (t && t.hasAttribute && t.hasAttribute("data-rh-text") && ST.rh) ST.rh.text[t.getAttribute("data-rh-text")] = t.value; });
   function view() { return '<div class="wrap sl2 app-view ur-wrap cm-wide" id="sl2-main"><div id="ur-root" data-notr><p class="sl2-small">' + L2("Loading…", "Cargando…") + "</p></div></div>"; }
   function after(r) {
     var a = r && r.args && r.args[0], m = /^u(\d)$/.exec(a || "u1"), n = m ? Number(m[1]) : 1;
     if (n !== ST.unit) { ST = { step: 0, unit: n, quiz: null, conn: {} }; }
+    RH = null;
     // TA6.1 (D3): the formative Module Review opens with its module (closes the TA5-W02 gap: it had no date check).
     // SLLearn.moduleClosed uses SL2.unitOpen, so the teacher view and the development preview behave as before.
     var LN = root.SLLearn, mc = LN && LN.moduleClosed ? LN.moduleClosed("u" + n + "-review") : null;
@@ -421,6 +560,7 @@
     if (LN && LN.orientOf && LN.orientOf("u" + n + "-review")) { var el1 = document.getElementById("ur-root"); if (el1) { el1.innerHTML = '<div class="sl2-card">' + LN.orientHtml({ id: "u" + n + "-review" }) + "</div>"; var h1 = el1.querySelector("#lr-lock-h"); if (h1) h1.focus(); } return; }
     Promise.all([getJ("data/learn/review/u" + n + ".json"), getJ("data/lesson-badges.json")]).then(function (res) {
       var D = res[0], el = document.getElementById("ur-root"); ST.badges = res[1];
+      if (D && D.kind === "rehearsal" && D.schema === 1 && Array.isArray(D.steps) && D.steps.length) { R = null; RH = D; if (!ST.rh || ST.rh.unit !== n) ST.rh = rhNew(n); return rhDraw(ST.rh.step < 0 ? "#rh-h" : null); }   // Dec 12 private draft
       if (!D || validate(D).length) { R = null; if (el) el.innerHTML = '<div class="sl2-card lr-msg"><h1 class="sl2-h1">' + L2("Coming soon", "Próximamente") + "</h1><p>" + L2("The module review is being prepared.", "El repaso del módulo se está preparando.") + "</p></div>"; return; }
       R = D;
       return Promise.all(arr(R.lessons).map(function (l) { return LESSONS[l] ? null : getJ("data/learn/" + l + ".json").then(function (L) { if (L) LESSONS[l] = L; }); })).then(function () { return draw(); });

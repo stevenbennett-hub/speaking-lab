@@ -9,6 +9,20 @@
  },
  "badges": [
   {
+   "id": "respectful-listener",
+   "lesson": "u1-respectful-audience",
+   "unit": 1,
+   "name": {
+    "en": "Respectful Listener",
+    "es": "Escucha respetuosa"
+   },
+   "glyph": "ear",
+   "claim": {
+    "en": "Understands respectful audience behavior and why it helps speakers.",
+    "es": "Comprende la conducta respetuosa del público y por qué ayuda a quienes hablan."
+   }
+  },
+  {
    "id": "meaning-maker",
    "lesson": "u1-symbols-and-meaning",
    "unit": 1,
@@ -20,6 +34,34 @@
    "claim": {
     "en": "Explains how symbols carry shared definitions and personal associations, and chooses to clarify instead of assuming.",
     "es": "Explica cómo los símbolos tienen definiciones compartidas y asociaciones personales, y elige aclarar en lugar de suponer."
+   }
+  },
+  {
+   "id": "connected-communicator",
+   "lesson": "u1-transactional-communication",
+   "unit": 1,
+   "name": {
+    "en": "Connected Communicator",
+    "es": "Comunicador conectado"
+   },
+   "glyph": "bridge",
+   "claim": {
+    "en": "Understands communication as a two-way, transactional process.",
+    "es": "Comprende la comunicación como un proceso transaccional de doble vía."
+   }
+  },
+  {
+   "id": "communication-builder",
+   "lesson": "u1-communication-barriers",
+   "unit": 1,
+   "name": {
+    "en": "Communication Builder",
+    "es": "Constructor de la comunicación"
+   },
+   "glyph": "tools",
+   "claim": {
+    "en": "Recognizes communication barriers and chooses ways to reduce them.",
+    "es": "Reconoce las barreras de la comunicación y elige formas de reducirlas."
    }
   },
   {
@@ -48,6 +90,34 @@
    "claim": {
     "en": "Understands the vocal and nonverbal elements of delivery.",
     "es": "Comprende los elementos vocales y no verbales de la presentación."
+   }
+  },
+  {
+   "id": "ethics-in-communication",
+   "lesson": "u1-ethical-communication",
+   "unit": 1,
+   "name": {
+    "en": "Ethics in Communication",
+    "es": "Ética en la comunicación"
+   },
+   "glyph": "scale",
+   "claim": {
+    "en": "Understands the principles of ethical communication.",
+    "es": "Comprende los principios de la comunicación ética."
+   }
+  },
+  {
+   "id": "rehearsal-ready",
+   "lesson": "u1-keyword-rehearsal",
+   "unit": 1,
+   "name": {
+    "en": "Rehearsal Ready",
+    "es": "Listo para ensayar"
+   },
+   "glyph": "notes",
+   "claim": {
+    "en": "Understands how to rehearse from keywords instead of a full script.",
+    "es": "Comprende cómo ensayar con palabras clave en lugar de un guion completo."
    }
   }
  ],

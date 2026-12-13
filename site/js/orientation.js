@@ -40,13 +40,19 @@
   var md = function (s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); };
 
   /** Dec 1, 12:51 (§8): the eight core first-day situations come first, then the others as additional practice. Pure; tested. */
-  function order(data) { var core = (data.core || []).filter(function (id) { return data.readiness.some(function (r) { return r.id === id; }); });
-    return core.map(function (id) { return data.readiness.filter(function (r) { return r.id === id; })[0]; }).concat(data.readiness.filter(function (r) { return core.indexOf(r.id) < 0; })); }
-  /** Classroom Ready (proposed): every core situation completed. Participation in practice, never a behavior measure. Pure; tested. */
-  function ready(data, rec) { var core = data.core || []; return core.length > 0 && core.every(function (id) { return !!(rec && rec.done && rec.done[id]); }); }
+  // Dec 13, 2026 (Mr. Bennett's Day 1 walkthrough): a "parked" situation (r12, AI authorship → Research & Citation) stays in the
+  // data so its saved date is kept, but it is not shown in the Day 1 lab.
+  function order(data) { var shown = data.readiness.filter(function (r) { return !r.parked; }), core = (data.core || []).filter(function (id) { return shown.some(function (r) { return r.id === id; }); });
+    return core.map(function (id) { return shown.filter(function (r) { return r.id === id; })[0]; }).concat(shown.filter(function (r) { return core.indexOf(r.id) < 0; })); }
+  /** Classroom Ready (proposed): every core situation completed. Participation in practice, never a behavior measure. Pure; tested.
+      Dec 13: a student who completed an earlier core set (data.legacyCore) stays Classroom Ready after the core changed. */
+  function allDone(ids, rec) { return ids.length > 0 && ids.every(function (id) { return !!(rec && rec.done && rec.done[id]); }); }
+  function ready(data, rec) { return allDone(data.core || [], rec) || (data.legacyCore || []).some(function (set) { return allDone(set || [], rec); }); }
+  /** Core situations counted as done (all of them once Classroom Ready, including by an earlier core set). Pure; tested. */
+  function coreCount(data, rec) { var core = data.core || []; return ready(data, rec) ? core.length : core.filter(function (id) { return !!(rec && rec.done && rec.done[id]); }).length; }
   function readinessHtml(es) {
-    var R = order(D), n = R.length, i = Math.max(0, Math.min(RL.i, n - 1)), x = R[i], rec = load(), done = Object.keys(rec.done).length;
-    var core = D.core || [], nc = core.length, inCore = i < nc, coreDone = core.filter(function (id) { return rec.done[id]; }).length;
+    var R = order(D), n = R.length, i = Math.max(0, Math.min(RL.i, n - 1)), x = R[i], rec = load(), done = R.filter(function (r) { return rec.done[r.id]; }).length;
+    var core = D.core || [], nc = core.length, inCore = i < nc, coreDone = coreCount(D, rec);
     var a = RL.ans[x.id], tgt = D.recognition.target;
     var opts = x.options.map(function (op, j) {
       return '<li><label class="lr-choice"><input type="radio" name="or-' + x.id + '" value="' + esc(op.id) + '"' + (a && a.sel === op.id ? " checked" : "") + '> <span class="lr-letter" aria-hidden="true">' +
@@ -131,7 +137,7 @@
         if (s.value === x.correct) { var r = load(); if (!r.done[x.id]) { r.done[x.id] = today(); save(r); } }
         redraw("[data-or-lab]", "[data-or-check]"); return;
       }
-      if (b.hasAttribute("data-or-go")) { RL.i = Math.max(0, Math.min(D.readiness.length - 1, RL.i + Number(b.getAttribute("data-or-go")))); redraw("[data-or-lab]", "legend"); var lg = doc.querySelector("[data-or-lab] legend"); if (lg) { lg.setAttribute("tabindex", "-1"); lg.focus(); } return; }
+      if (b.hasAttribute("data-or-go")) { RL.i = Math.max(0, Math.min(order(D).length - 1, RL.i + Number(b.getAttribute("data-or-go")))); redraw("[data-or-lab]", "legend"); var lg = doc.querySelector("[data-or-lab] legend"); if (lg) { lg.setAttribute("tabindex", "-1"); lg.focus(); } return; }
       if (b.hasAttribute("data-or-preview")) { CP.preview = true; redraw("[data-or-comp]", "[data-or-preview]"); return; }
       if (b.hasAttribute("data-or-clear")) { CP = { sc: null, f: {}, ticks: {}, model: false, preview: false }; redraw("[data-or-comp]", "[data-or-clear]"); return; }
       if (b.hasAttribute("data-or-model")) { CP.model = !CP.model; redraw("[data-or-comp]", "[data-or-model]"); }
@@ -150,7 +156,7 @@
       (the lab's own badge) and recognition of completed formative practice. Read from the same ids-and-dates record; never a
       behavior score, discipline record, grade or requirement. Pure on (data, rec, es); tested. */
   function journeyState(data, rec, es) {
-    if (!data) return null; var core = data.core || [], n = core.filter(function (id) { return rec && rec.done && rec.done[id]; }).length, ok = ready(data, rec), R = data.recognition || {};
+    if (!data) return null; var core = data.core || [], n = coreCount(data, rec), ok = ready(data, rec), R = data.recognition || {};
     return { ready: ok, coreDone: n, core: core.length,
       standing: ok ? T(R.title, es) : (es ? "Preparación para la clase" : "Classroom Readiness"),
       practice: ok ? (es ? "Práctica formativa completada: " + n + " de " + core.length + " situaciones principales" : "Formative practice completed: " + n + " of " + core.length + " core situations")
@@ -191,7 +197,7 @@
       '<p><button type="button" class="btn" data-or-excuse="' + (es ? "es" : "en") + '">' + (es ? "Marcar como adaptada" : "Mark orientation accommodated") + "</button></p>" +
       '<p class="sl2-small" role="status" aria-live="polite" id="or-exc-msg"></p></details>';
   }
-  root.SLOrient = { html: html, clean: clean, order: order, ready: ready, data: function () { return D; }, KEY: KEY, LESSON: "u1-classroom-orientation",
+  root.SLOrient = { html: html, clean: clean, order: order, ready: ready, coreCount: coreCount, data: function () { return D; }, KEY: KEY, LESSON: "u1-classroom-orientation",
     required: function () { return on(); }, complete: complete, excuse: excuse, unexcuse: unexcuse, excuseHtml: excuseHtml,
     journeyState: journeyState, journey: function (es) { return on() ? journeyState(D, load(), es) : null; }, loaded: function () { return LOADP || Promise.resolve(); } };
 })(typeof window !== "undefined" ? window : globalThis);

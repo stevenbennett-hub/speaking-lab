@@ -60,6 +60,8 @@
   var APPROVED = false;
   function heldScene() {
     var review = doc.documentElement.getAttribute("data-sl-review") === "1";
+    // Dec 13 (Day 1 walkthrough): on Day 1 the finish picture sits once, above the notebook wrap-up (learn.js d1Wrap), not again in the lab.
+    if (doc.querySelector("[data-d1-finish]")) return;
     var box = doc.querySelector("[data-or-lab] .or-ready"); if (!box || box.parentNode.querySelector("[data-rb-held]")) return;
     if (!heldTried) { heldTried = true; root.fetch("data/learn/art/u1-classroom-orientation.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (A) { var ok = A && A.complete && A.complete.c20, c = ok || (review && A && A.held && A.held.c20); if (!c || !/^media\/learn\/u1-classroom-orientation\/[a-z0-9-]+\.webp$/.test(c.src)) return;
@@ -73,10 +75,61 @@
       "<figcaption><b>" + p(HELD.title) + "</b> · " + p(HELD.prompt) + '<br><span class="lr-small">' + p(HELD.credit) + "</span></figcaption>";
     box.parentNode.insertBefore(f, box.nextSibling);
   }
+  /* Dec 13, 2026 (Checkpoint B, Mr. Bennett's Day 1 walkthrough; wording and fluent Spanish review pending): the Classroom
+     Ready finish. When all eight core situations are done, the lab's small note becomes a larger, responsive completion panel.
+     One silent confetti burst plays only at the moment of first completion in this page: the ready state seen when the page
+     loads (a refresh, a revisit, a language switch) never replays it, and nothing new is stored. Reduced motion: no confetti,
+     a static check. The award also stays visible in My Progress. It recognizes practice, never behavior or a grade. */
+  var AW = { kick: ["Practice complete", "Práctica completada"], body: ["You practiced all 8 core situations. Every voice matters, including yours.", "Practicaste las 8 situaciones principales. Cada voz importa, incluida la tuya."],
+    note: ["This recognizes your practice, not your behavior. It is not a grade.", "Reconoce tu práctica, no tu conducta. No es una calificación."],
+    live: ["Classroom Ready. You practiced all 8 core situations.", "Listo para aprender. Practicaste las 8 situaciones principales."],
+    prog: ["Classroom Readiness Lab: all 8 core situations practiced.", "Laboratorio de preparación: practicaste las 8 situaciones principales."] };
+  var aw = function (k) { return AW[k][es() ? 1 : 0]; };
+  function record() { try { return JSON.parse(root.localStorage.getItem(O.KEY) || "null") || { done: {} }; } catch (e) { return { done: {} }; } }
+  function isReady() { var D = O.data(); return !!(D && O.ready(D, record())); }
+  var READY0 = null, BURST = false;
+  if (O.loaded) O.loaded().then(function () { if (READY0 === null) READY0 = isReady(); });
+  var SHIELD = '<svg viewBox="0 0 64 64" width="64" height="64" focusable="false" aria-hidden="true"><path d="M32 5 9 13v17c0 14 10 24 23 29 13-5 23-15 23-29V13z" fill="currentColor" opacity=".16"/><path d="M32 5 9 13v17c0 14 10 24 23 29 13-5 23-15 23-29V13z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path class="rb-check" d="m21 32 8 8 15-16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function awardHtml(burst) {
+    var D = O.data(), title = D && D.recognition ? (es() ? D.recognition.title.es : D.recognition.title.en) : "Classroom Ready", bits = "";
+    if (burst) for (var k = 0; k < 28; k++) bits += '<i style="--x:' + Math.round(4 + (k * 37) % 92) + "%;--h:" + ((k * 53) % 360) + ";--d:" + ((k % 7) * 0.05).toFixed(2) + "s;--r:" + (k % 2 ? 1 : -1) + '"></i>';
+    return '<section class="rb-award' + (burst ? " is-new" : "") + '" data-rb-award aria-labelledby="rb-award-h">' + (burst ? '<span class="rb-confetti" aria-hidden="true">' + bits + "</span>" : "") +
+      '<div class="rb-award-icon">' + SHIELD + '</div><div class="rb-award-txt"><p class="rb-award-kick">' + esc(aw("kick")) + '</p><h3 class="rb-award-h" id="rb-award-h">' + esc(title) + '</h3><p class="rb-award-body">' + esc(aw("body")) + "</p>" +
+      '<p class="lr-small rb-award-note">' + esc(aw("note")) + '</p></div><p class="sr" role="status" aria-live="polite" data-rb-award-live></p></section>';
+  }
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  function award() {
+    if (!O.data()) return;
+    var now = isReady();
+    if (READY0 === null) READY0 = now;
+    if (now && !READY0) { READY0 = true; BURST = true; }
+    Array.prototype.forEach.call(doc.querySelectorAll("[data-or-lab] .or-ready"), function (box) {
+      var w = doc.createElement("div"); w.innerHTML = awardHtml(BURST); var el = w.firstChild; box.replaceWith(el);
+      if (BURST) { BURST = false; root.setTimeout(function () { var lv = el.querySelector("[data-rb-award-live]"); if (lv) lv.textContent = aw("live"); }, 120); }
+    });
+  }
+  function progressAward() {
+    var host = doc.getElementById("m1b-recent"); if (!host || host.querySelector("[data-rb-award-prog]") || !/^#\/progress/.test(location.hash || "") || !isReady()) return;
+    var D = O.data(), title = D && D.recognition ? (es() ? D.recognition.title.es : D.recognition.title.en) : "Classroom Ready";
+    var d = doc.createElement("div"); d.className = "rb-award rb-award-prog"; d.setAttribute("data-rb-award-prog", "");
+    d.innerHTML = '<div class="rb-award-icon">' + SHIELD + '</div><div class="rb-award-txt"><p class="rb-award-kick">' + esc(aw("kick")) + '</p><h3 class="rb-award-h">' + esc(title) + '</h3><p class="rb-award-body">' + esc(aw("prog")) + '</p><p class="lr-small rb-award-note">' + esc(aw("note")) + "</p></div>";
+    host.appendChild(d);
+  }
   var css = doc.createElement("style");
-  css.textContent = ".rb-held{margin:12px 0;padding:10px;border:2px dashed #7A2E0E;border-radius:12px}.rb-held img{display:block;width:100%;height:auto;border-radius:8px}.rb-scene{margin:12px 0}.rb-scene img{display:block;width:100%;height:auto;border-radius:8px}.rb-held-tag{margin:0 0 8px;font-weight:700;color:#7A2E0E}";
+  css.textContent = ".rb-held{margin:12px 0;padding:10px;border:2px dashed #7A2E0E;border-radius:12px}.rb-held img{display:block;width:100%;height:auto;border-radius:8px}.rb-scene{margin:12px 0}.rb-scene img{display:block;width:100%;height:auto;border-radius:8px}.rb-held-tag{margin:0 0 8px;font-weight:700;color:#7A2E0E}" +
+    ".rb-award{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:16px 0;padding:20px 22px;border:2px solid var(--mod,#14666C);border-radius:18px;background:var(--app-surface-2,#F4F6FA);color:var(--app-text,#2A364F)}" +
+    ".rb-award-icon{color:var(--mod,#14666C);line-height:0}.rb-award-icon svg{width:72px;height:72px}" +
+    ".rb-award-kick{margin:0;font-size:.8em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--app-muted,#526079)}" +
+    ".rb-award-h{margin:2px 0 4px;font-size:1.6em;line-height:1.15;color:var(--app-ink,#172238)}.rb-award-body{margin:0 0 4px;font-size:1.05em}.rb-award-note{margin:0}" +
+    ".rb-award-prog{margin:16px 0 0}.rb-award-prog .rb-award-h{font-size:1.25em}.rb-award-prog .rb-award-icon svg{width:52px;height:52px}" +
+    "@media (max-width:520px){.rb-award{grid-template-columns:1fr;justify-items:start}}" +
+    ".rb-confetti{position:absolute;inset:0;pointer-events:none}.rb-confetti i{position:absolute;top:-12px;left:var(--x);width:8px;height:12px;border-radius:2px;background:hsl(var(--h) 75% 55%);opacity:0;animation:rb-fall 1.4s ease-out var(--d) 1 forwards}" +
+    "@keyframes rb-fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(150px) rotate(calc(var(--r) * 300deg))}}" +
+    ".rb-award.is-new .rb-check{stroke-dasharray:40;stroke-dashoffset:40;animation:rb-draw .5s ease-out .15s 1 forwards}@keyframes rb-draw{to{stroke-dashoffset:0}}" +
+    "@media (prefers-reduced-motion:reduce){.rb-confetti{display:none}.rb-award.is-new .rb-check{animation:none;stroke-dashoffset:0}}" +
+    ":root[data-motion='reduce'] .rb-confetti{display:none}:root[data-motion='reduce'] .rb-award.is-new .rb-check{animation:none;stroke-dashoffset:0}";
   doc.head.appendChild(css);
-  new MutationObserver(function () { tidy(); heldScene(); }).observe(doc.documentElement, { childList: true, subtree: true });
+  new MutationObserver(function () { tidy(); heldScene(); award(); progressAward(); }).observe(doc.documentElement, { childList: true, subtree: true });
   /** Resume at the first core situation not yet completed, using the lab's own Next control (the lab is unchanged). */
   function resume() {
     var D = O.data(); if (!D) return; var r = null; try { r = JSON.parse(root.localStorage.getItem(O.KEY) || "null"); } catch (e) {}

@@ -73,8 +73,10 @@
     var attrs = ' data-nr="' + esc(st.id) + '" data-nr-lang="' + lang + '" data-nr-src="' + esc(st.src) + '" data-nr-state="' + esc(st.state) + '" data-nr-verb="' + verb + '"' +
       // TA1-16 (Word Coach): a mini control may play the same approved recording more slowly (pitch preserved), so no
       // separate slow recording is needed. Only fixed, safe rates.
-      (o.kind === "mini" && (o.rate === 0.6 || o.rate === 0.75) ? ' data-nr-rate="' + o.rate + '"' : "");
-    var play = '<button type="button" class="btn nr-play" data-nr-act="toggle"><span class="nr-ico" aria-hidden="true">▶</span> <span class="nr-txt">' + ui(verb === "say" ? "sayIt" : verb === "play" ? "playEp" : "listen", lang) + '</span><span class="sr"> (' + esc(subject) + ")</span></button>";
+      (o.kind === "mini" && (o.rate === 0.6 || o.rate === 0.75) ? ' data-nr-rate="' + o.rate + '"' : "") +
+      // Dec 13 (Day 1 flip cards): an optional visible idle label ("Hear the word") for a mini control; Pause/Resume unchanged.
+      (o.kind === "mini" && o.idle ? ' data-nr-idle="' + esc(o.idle) + '"' : "");
+    var play = '<button type="button" class="btn nr-play" data-nr-act="toggle"><span class="nr-ico" aria-hidden="true">▶</span> <span class="nr-txt">' + (o.kind === "mini" && o.idle ? esc(o.idle) : ui(verb === "say" ? "sayIt" : verb === "play" ? "playEp" : "listen", lang)) + '</span><span class="sr"> (' + esc(subject) + ")</span></button>";
     // C10.2: a mini control also offers "Replay from the start", shown only once that item has started (so a student can
     // hear an instruction again without waiting for it to end; before it starts there is just one button).
     var again = '<button type="button" class="btn nr-replay nr-again" data-nr-act="replay" hidden><span aria-hidden="true">↺</span><span class="sr">' + ui("replayFrom", lang) + " (" + esc(subject) + ")</span></button>";
@@ -227,7 +229,7 @@
     var btn = b && b.querySelector(".nr-play"); if (!btn) return; var lang = b.getAttribute("data-nr-lang");
     btn.querySelector(".nr-ico").textContent = playing ? "❚❚" : "▶";
     var vb = b.getAttribute("data-nr-verb"), idle = vb === "say" ? "sayIt" : vb === "play" ? "playEp" : "listen";
-    btn.querySelector(".nr-txt").textContent = ui(playing ? "pause" : (b === box() && audio && audio.currentTime > 0 && !audio.ended ? "resume" : idle), lang);
+    btn.querySelector(".nr-txt").textContent = playing ? ui("pause", lang) : b === box() && audio && audio.currentTime > 0 && !audio.ended ? ui("resume", lang) : b.getAttribute("data-nr-idle") || ui(idle, lang);
     b.classList.toggle("is-playing", !!playing);
     var again = b.querySelector(".nr-again"); if (again) again.hidden = b !== box();
   }

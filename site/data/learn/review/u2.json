@@ -1,0 +1,461 @@
+{
+  "$comment": "Module 2 end-of-module rehearsal \"From Source to Speech\" (PRIVATE, draft, Dec 12, 2026; Mr. Bennett's request relayed in the project chat). Rendered by js/unitreview.js when kind is \"rehearsal\" (the Module Review route #/review/u2). A short, ungraded 5–8 minute rehearsal with the fictional mural question and the fictional sources already used in Credible Sources, Gale, Notes, Oral Citations, Outlines and Evidence. Three steps: pick a credible source and name a clue; say or write an oral citation; choose or draft an outline cue. Each step: try first, then a hint and an example; retry anytime; continue without typing or recording. Nothing is stored, sent, graded or scored; no SkillScore, completion gate, award, microphone or audio. Status draft: the production filter leaves it out; all copy needs instructor review and fluent Spanish review.",
+  "schema": 1,
+  "kind": "rehearsal",
+  "unit": 2,
+  "backLesson": "u2-supporting-evidence",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "reviewBasis": {
+    "instructor": "pending: Claude draft, not yet reviewed by Mr. Bennett",
+    "fluentSpanish": "pending: independent fluent Spanish review has not been done"
+  },
+  "title": {
+    "en": "From Source to Speech",
+    "es": "De la fuente al discurso"
+  },
+  "eyebrow": {
+    "en": "Module 2 rehearsal · about 5–8 minutes · not graded",
+    "es": "Ensayo del Módulo 2 · unos 5 a 8 minutos · sin calificación"
+  },
+  "intro": {
+    "en": "Take one research question all the way to your speech in three short steps: choose a source, credit it out loud, and turn it into an outline cue. Try each step first, then compare with a hint and an example. Nothing here is saved or graded.",
+    "es": "Lleva una pregunta de investigación hasta tu discurso en tres pasos cortos: elige una fuente, dale crédito en voz alta y conviértela en una pista del esquema. Intenta cada paso primero y luego compara con una pista y un ejemplo. Aquí nada se guarda ni se califica."
+  },
+  "questionLabel": {
+    "en": "Heritage Month practice question:",
+    "es": "Pregunta de práctica del Mes de la Herencia:"
+  },
+  "question": {
+    "en": "How did youth volunteers help design the Arroyo neighborhood mural?",
+    "es": "¿Cómo ayudaron los jóvenes voluntarios a diseñar el mural del barrio Arroyo?"
+  },
+  "point": {
+    "en": "Your main point: Youth volunteers shaped the design by listening first.",
+    "es": "Tu punto principal: Los jóvenes voluntarios dieron forma al diseño escuchando primero."
+  },
+  "note": {
+    "en": "All people, places, and sources in this rehearsal are fictional.",
+    "es": "Las personas, los lugares y las fuentes de este ensayo son ficticios."
+  },
+  "ui": {
+    "start": {
+      "en": "Start the rehearsal",
+      "es": "Empezar el ensayo"
+    },
+    "stepOf": {
+      "en": "Step {n} of {t}",
+      "es": "Paso {n} de {t}"
+    },
+    "check": {
+      "en": "Check my thinking",
+      "es": "Revisar mi razonamiento"
+    },
+    "needChoose": {
+      "en": "Choose an option first, or use Next step to move on.",
+      "es": "Primero elige una opción, o usa Siguiente paso para continuar."
+    },
+    "needClue": {
+      "en": "Now name the clue that convinced you.",
+      "es": "Ahora nombra la pista que te convenció."
+    },
+    "needTry": {
+      "en": "Say your citation out loud and press “I said it out loud”, or type it first.",
+      "es": "Di tu cita en voz alta y presiona «Lo dije en voz alta», o escríbela primero."
+    },
+    "needCue": {
+      "en": "Choose a cue or draft your own first.",
+      "es": "Primero elige una pista o escribe la tuya."
+    },
+    "saidIt": {
+      "en": "I said it out loud",
+      "es": "Lo dije en voz alta"
+    },
+    "feedback": {
+      "en": "Feedback",
+      "es": "Retroalimentación"
+    },
+    "hint": {
+      "en": "Hint",
+      "es": "Pista"
+    },
+    "example": {
+      "en": "Examples",
+      "es": "Ejemplos"
+    },
+    "retry": {
+      "en": "Try this step again",
+      "es": "Intentar este paso otra vez"
+    },
+    "next": {
+      "en": "Next step",
+      "es": "Siguiente paso"
+    },
+    "prev": {
+      "en": "Previous step",
+      "es": "Paso anterior"
+    },
+    "finishBtn": {
+      "en": "Finish",
+      "es": "Terminar"
+    },
+    "exit": {
+      "en": "Exit the rehearsal",
+      "es": "Salir del ensayo"
+    },
+    "backLesson": {
+      "en": "Back to the last lesson",
+      "es": "Volver a la última lección"
+    },
+    "modules": {
+      "en": "My Modules",
+      "es": "Mis módulos"
+    },
+    "again": {
+      "en": "Rehearse again",
+      "es": "Ensayar otra vez"
+    },
+    "doneHead": {
+      "en": "You took one question from source to speech",
+      "es": "Llevaste una pregunta de la fuente al discurso"
+    },
+    "doneBody": {
+      "en": "You chose a credible source and named why, credited it out loud, and turned it into a cue that shows how the evidence supports your point. Use the same three moves for your own topic.",
+      "es": "Elegiste una fuente confiable y explicaste por qué, le diste crédito en voz alta y la convertiste en una pista que muestra cómo la evidencia respalda tu punto. Usa los mismos tres pasos con tu propio tema."
+    },
+    "notSaved": {
+      "en": "Optional. Nothing you type is saved or sent; it clears when you leave.",
+      "es": "Opcional. Lo que escribas no se guarda ni se envía; se borra cuando sales."
+    },
+    "selfCheck": {
+      "en": "Did your citation include… (for you only; not saved or scored)",
+      "es": "¿Tu cita incluyó… (solo para ti; no se guarda ni se califica)"
+    },
+    "noGrade": {
+      "en": "Practice only: not graded, not saved, and it never affects SkillScore or your progress.",
+      "es": "Solo práctica: no se califica, no se guarda y nunca afecta tu SkillScore ni tu progreso."
+    }
+  },
+  "steps": [
+    {
+      "id": "source",
+      "title": {
+        "en": "Pick a credible source",
+        "es": "Elige una fuente confiable"
+      },
+      "prompt": {
+        "en": "Which source would you use to support your main point? Then name the clue that convinced you. More than one choice can work.",
+        "es": "¿Qué fuente usarías para respaldar tu punto principal? Luego nombra la pista que te convenció. Más de una opción puede funcionar."
+      },
+      "items": [
+        {
+          "id": "A",
+          "title": {
+            "en": "Arroyo Mural Oral History Project",
+            "es": "Proyecto de historia oral del mural de Arroyo"
+          },
+          "meta": {
+            "en": "Library collection · 2023",
+            "es": "Colección de la biblioteca · 2023"
+          },
+          "fit": "best",
+          "feedback": {
+            "en": "Strong choice. Recorded interviews with the youth volunteers are firsthand evidence about how the design was made.",
+            "es": "Buena elección. Las entrevistas grabadas a los jóvenes voluntarios son evidencia de primera mano sobre cómo se hizo el diseño."
+          },
+          "detail": {
+            "en": "Recorded interviews with six youth volunteers about planning the design.",
+            "es": "Entrevistas grabadas a seis jóvenes voluntarios sobre la planificación del diseño."
+          }
+        },
+        {
+          "id": "B",
+          "title": {
+            "en": "Neighbors unveil the Arroyo mural",
+            "es": "Los vecinos inauguran el mural de Arroyo"
+          },
+          "meta": {
+            "en": "Local news · 2024",
+            "es": "Noticias locales · 2024"
+          },
+          "fit": "good",
+          "feedback": {
+            "en": "Also reasonable. A recent local news story that quotes two teen designers can support the point, especially next to the interviews.",
+            "es": "También es razonable. Una noticia local reciente que cita a dos jóvenes diseñadores puede respaldar el punto, sobre todo junto a las entrevistas."
+          },
+          "detail": {
+            "en": "Quotes two teen designers and the project’s art teacher.",
+            "es": "Cita a dos jóvenes diseñadores y a la profesora de arte del proyecto."
+          }
+        },
+        {
+          "id": "C",
+          "title": {
+            "en": "The mural everyone loves",
+            "es": "El mural que todos adoran"
+          },
+          "meta": {
+            "en": "Unsigned tourism blog · 2025",
+            "es": "Blog turístico sin firma · 2025"
+          },
+          "fit": "weak",
+          "feedback": {
+            "en": "Hard to trust for this point: it's unsigned and gives no sources for who designed the mural. It's about visiting, not designing.",
+            "es": "Difícil de confiar para este punto: no tiene firma y no cita fuentes sobre quién diseñó el mural. Trata de visitarlo, no de diseñarlo."
+          },
+          "detail": {
+            "en": "Photos and visitor reactions.",
+            "es": "Fotos y reacciones de visitantes."
+          }
+        },
+        {
+          "id": "D",
+          "title": {
+            "en": "Murals of the world: an art history",
+            "es": "Murales del mundo: una historia del arte"
+          },
+          "meta": {
+            "en": "Reference book · 2019",
+            "es": "Libro de referencia · 2019"
+          },
+          "fit": "offTopic",
+          "feedback": {
+            "en": "Credible, but it doesn't fit: a world survey of murals says nothing about how Arroyo's volunteers designed this one. Good for background only.",
+            "es": "Es confiable, pero no encaja: un panorama mundial de murales no dice nada sobre cómo los voluntarios de Arroyo diseñaron este. Sirve solo como contexto."
+          },
+          "detail": {
+            "en": "Surveys famous murals in many countries.",
+            "es": "Recorre murales famosos de muchos países."
+          }
+        }
+      ],
+      "clues": {
+        "legend": {
+          "en": "Which clue convinced you?",
+          "es": "¿Qué pista te convenció?"
+        },
+        "options": [
+          {
+            "id": "firsthand",
+            "label": {
+              "en": "Firsthand evidence",
+              "es": "Evidencia de primera mano"
+            },
+            "strong": true,
+            "feedback": {
+              "en": "Firsthand evidence: people who did the work describe it themselves. That's the strongest clue here.",
+              "es": "Evidencia de primera mano: las personas que hicieron el trabajo lo describen. Es la pista más fuerte aquí."
+            }
+          },
+          {
+            "id": "author",
+            "label": {
+              "en": "A named author or creator",
+              "es": "Un autor o creador identificado"
+            },
+            "strong": true,
+            "feedback": {
+              "en": "A named author or creator: you can check who made it and why they know. The blog has none.",
+              "es": "Un autor o creador identificado: puedes verificar quién lo hizo y por qué lo sabe. El blog no tiene."
+            }
+          },
+          {
+            "id": "fit",
+            "label": {
+              "en": "It fits my point",
+              "es": "Encaja con mi punto"
+            },
+            "strong": true,
+            "feedback": {
+              "en": "Fit: a credible source still has to speak to your point. The art history book is credible but doesn't fit.",
+              "es": "Relación con el punto: una fuente confiable también tiene que hablar de tu punto. El libro de historia del arte es confiable pero no encaja."
+            }
+          },
+          {
+            "id": "photos",
+            "label": {
+              "en": "It has lots of photos",
+              "es": "Tiene muchas fotos"
+            },
+            "strong": false,
+            "feedback": {
+              "en": "Photos make a source attractive, but they don't show who designed the mural or how. Look for a stronger clue.",
+              "es": "Las fotos hacen atractiva una fuente, pero no muestran quién diseñó el mural ni cómo. Busca una pista más fuerte."
+            }
+          },
+          {
+            "id": "popular",
+            "label": {
+              "en": "Lots of people like it",
+              "es": "A mucha gente le gusta"
+            },
+            "strong": false,
+            "feedback": {
+              "en": "Popularity isn't credibility. A source can be widely shared and still unsigned or off-topic.",
+              "es": "Ser popular no es ser confiable. Una fuente puede compartirse mucho y aun así no tener firma o no tratar del tema."
+            }
+          }
+        ]
+      },
+      "hint": {
+        "en": "Ask two questions: Who made this, and how do they know? Does it speak to how the design was made?",
+        "es": "Hazte dos preguntas: ¿quién hizo esto y cómo lo sabe? ¿Habla de cómo se hizo el diseño?"
+      },
+      "examples": [
+        {
+          "en": "A, because it's firsthand evidence: recorded interviews with the volunteers who did the design work.",
+          "es": "A, porque es evidencia de primera mano: entrevistas grabadas a los voluntarios que hicieron el diseño."
+        },
+        {
+          "en": "B, because a named 2024 news story quotes teen designers, and it fits the point about the design.",
+          "es": "B, porque una noticia de 2024 identificada cita a jóvenes diseñadores y encaja con el punto sobre el diseño."
+        }
+      ]
+    },
+    {
+      "id": "cite",
+      "title": {
+        "en": "Credit it out loud",
+        "es": "Dale crédito en voz alta"
+      },
+      "prompt": {
+        "en": "Say one sentence that credits your source just before the detail: who, why they know, where, when. You can type it too, but you don't have to.",
+        "es": "Di una oración que le dé crédito a tu fuente justo antes del dato: quién, por qué lo sabe, dónde y cuándo. También puedes escribirla, pero no es obligatorio."
+      },
+      "frame": {
+        "en": "In a [year] [kind of source] from [where], [who], [why they know], said …",
+        "es": "En [tipo de fuente] de [año] de [dónde], [quién], [por qué lo sabe], dijo …"
+      },
+      "detail": {
+        "en": "The detail: the team held three listening sessions before sketching.",
+        "es": "El dato: el equipo hizo tres sesiones para escuchar antes de dibujar."
+      },
+      "notesLabel": {
+        "en": "Type your citation (optional)",
+        "es": "Escribe tu cita (opcional)"
+      },
+      "checklist": [
+        {
+          "en": "Who",
+          "es": "Quién"
+        },
+        {
+          "en": "Why they know (credentials)",
+          "es": "Por qué lo sabe (credenciales)"
+        },
+        {
+          "en": "Where it was published",
+          "es": "Dónde se publicó"
+        },
+        {
+          "en": "When",
+          "es": "Cuándo"
+        }
+      ],
+      "hint": {
+        "en": "Name the person or group, say why they know, say where it was published and when, and then give the detail. Leave web addresses out.",
+        "es": "Nombra a la persona o al grupo, di por qué lo sabe, dónde se publicó y cuándo, y luego da el dato. No digas direcciones web."
+      },
+      "examples": [
+        {
+          "en": "“In a 2023 interview for the Arroyo Mural Oral History Project, a library collection, Marisol Vega, one of the youth volunteers on the mural team, said they held three listening sessions before sketching.”",
+          "es": "«En una entrevista de 2023 para el Proyecto de historia oral del mural de Arroyo, una colección de la biblioteca, Marisol Vega, una de las jóvenes voluntarias del equipo del mural, dijo que hicieron tres sesiones para escuchar antes de dibujar»."
+        },
+        {
+          "en": "“A 2024 local news story, ‘Neighbors unveil the Arroyo mural,’ quotes two teen designers who say residents voted between two designs.”",
+          "es": "«Una noticia local de 2024, “Los vecinos inauguran el mural de Arroyo”, cita a dos jóvenes diseñadores que dicen que los residentes votaron entre dos diseños»."
+        }
+      ]
+    },
+    {
+      "id": "cue",
+      "title": {
+        "en": "Turn it into an outline cue",
+        "es": "Conviértelo en una pista del esquema"
+      },
+      "prompt": {
+        "en": "Choose the speaking-outline cue that shows how this evidence supports your point, or draft your own.",
+        "es": "Elige la pista del esquema de exposición que muestra cómo esta evidencia respalda tu punto, o escribe la tuya."
+      },
+      "items": [
+        {
+          "id": "A",
+          "title": {
+            "en": "Listening first — 3 sessions → vote — cite: Vega, Oral History Project, 2023 — so: residents shaped the design",
+            "es": "Escuchar primero — 3 sesiones → votación — citar: Vega, Proyecto de historia oral, 2023 — o sea: los residentes dieron forma al diseño"
+          },
+          "meta": null,
+          "fit": "best",
+          "feedback": {
+            "en": "Strong cue. Key words bring back the idea, the citation cue reminds you to credit the source, and “so:” links the evidence to your point.",
+            "es": "Buena pista. Las palabras clave te recuerdan la idea, la pista de la cita te recuerda dar crédito y «o sea:» relaciona la evidencia con tu punto."
+          }
+        },
+        {
+          "id": "B",
+          "title": {
+            "en": "Listening first — cite: Oral History Project, 2023",
+            "es": "Escuchar primero — citar: Proyecto de historia oral, 2023"
+          },
+          "meta": null,
+          "fit": "good",
+          "feedback": {
+            "en": "Workable. It keeps the idea and the source, but it doesn't remind you how the evidence supports the point. Add a short “so:” link.",
+            "es": "Funciona. Conserva la idea y la fuente, pero no te recuerda cómo la evidencia respalda el punto. Agrega un breve «o sea:»."
+          }
+        },
+        {
+          "id": "C",
+          "title": {
+            "en": "Mural is 120 feet — took six weeks",
+            "es": "El mural mide 120 pies — tardaron seis semanas"
+          },
+          "meta": null,
+          "fit": "weak",
+          "feedback": {
+            "en": "These are facts about the mural, but they don't support a point about how volunteers shaped the design.",
+            "es": "Son datos sobre el mural, pero no respaldan un punto sobre cómo los voluntarios dieron forma al diseño."
+          }
+        },
+        {
+          "id": "D",
+          "title": {
+            "en": "In a 2023 interview for the Arroyo Mural Oral History Project, Marisol Vega said the team held three listening sessions before sketching, and then residents voted between two designs, which shows…",
+            "es": "En una entrevista de 2023 para el Proyecto de historia oral del mural de Arroyo, Marisol Vega dijo que el equipo hizo tres sesiones para escuchar antes de dibujar y que luego los residentes votaron entre dos diseños, lo que muestra…"
+          },
+          "meta": null,
+          "fit": "long",
+          "feedback": {
+            "en": "This is your preparation outline. On a speaking outline you'd end up reading it. Keep only the words you need to remember.",
+            "es": "Esto va en tu esquema de preparación. En un esquema de exposición terminarías leyéndolo. Conserva solo las palabras que necesitas recordar."
+          }
+        }
+      ],
+      "notesLabel": {
+        "en": "Or draft your own cue (optional)",
+        "es": "O escribe tu propia pista (opcional)"
+      },
+      "draftFeedback": {
+        "en": "Compare your cue with the examples: does it have a few key words, a citation cue, and a short link to your point?",
+        "es": "Compara tu pista con los ejemplos: ¿tiene unas pocas palabras clave, una pista de la cita y un breve vínculo con tu punto?"
+      },
+      "hint": {
+        "en": "A useful cue has three parts: a few key words, who to cite, and a short “so:” that links the evidence to your point.",
+        "es": "Una pista útil tiene tres partes: unas pocas palabras clave, a quién citar y un breve «o sea:» que relaciona la evidencia con tu punto."
+      },
+      "examples": [
+        {
+          "en": "Listening first — 3 sessions → vote — cite: Vega, Oral History Project, 2023 — so: residents shaped the design",
+          "es": "Escuchar primero — 3 sesiones → votación — citar: Vega, Proyecto de historia oral, 2023 — o sea: los residentes dieron forma al diseño"
+        },
+        {
+          "en": "Residents' vote — cite: 2024 news, teen designers — so: volunteers listened first — pause",
+          "es": "Votación de los residentes — citar: noticia de 2024, jóvenes diseñadores — o sea: los voluntarios escucharon primero — pausa"
+        }
+      ]
+    }
+  ]
+}

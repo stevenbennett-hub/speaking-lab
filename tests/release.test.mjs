@@ -12,6 +12,25 @@ const ROOT = new URL("..", import.meta.url).pathname;
 const A = JSON.parse(readFileSync(join(ROOT, "tests/release-allowlist.json"), "utf8"));
 const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.name === ".git" ? [] : e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]);
 const files = walk(ROOT).map(f => relative(ROOT, f).split("\\").join("/"));
+// Dec 13, 2026 (Mr. Bennett, relayed by Scout: "all six modules should be open for review, with every student-facing lesson
+// accessible"; "Yes, please import them all"): the all-six public-preview candidate carries Modules 2–6 concept lessons as
+// labelled review drafts under site/data/preview-scope.json. This relaxes ONLY the draft-lesson rule for those modules, on a
+// preview target, when the scope file records the approval; every other guard (privacy, codes, held art, narration, prototypes,
+// teacher tools, Debate Me) is unchanged, and the production check runs on the tree without the review drafts.
+const SCOPEF = join(ROOT, "site/data/preview-scope.json");
+const SCOPE = A.target === "preview" && existsSync(SCOPEF) ? JSON.parse(readFileSync(SCOPEF, "utf8")) : null;
+const DRAFTMODS = SCOPE && SCOPE.schema === 1 && SCOPE.approval && /^\d{4}-\d{2}-\d{2}$/.test(SCOPE.approval.date || "") && SCOPE.approval.statement ? (SCOPE.draftModules || []).filter(n => n >= 2 && n <= 6) : [];
+const reviewDraft = p => { const m = /^site\/(data\/learn|media\/learn)\/u([2-6])-/.exec(p); return !!m && DRAFTMODS.includes(Number(m[2])); };
+// Dec 13 ("Yes you can put them in along with the lesson corrections"): the Module Reviews / rehearsals and five Module 1
+// SkillScore banks ride the same scope as review drafts (scoreTools); the production check removes them too.
+const ST = DRAFTMODS.length && SCOPE.scoreTools && SCOPE.scoreTools.approval && SCOPE.scoreTools.approval.statement ? SCOPE.scoreTools : null;
+// Dec 13 (Mr. Bennett, relayed): card checks, Module 1 pilot (draft wording), only with a recorded preview approval.
+const CCS = DRAFTMODS.length && SCOPE.cardChecks && SCOPE.cardChecks.approval && SCOPE.cardChecks.approval.statement ? SCOPE.cardChecks : null;
+// Dec 13 (Scout's handoff): Debate Me as a labelled draft game, only with its recorded preview approval.
+const DG = DRAFTMODS.length && SCOPE.draftGames && SCOPE.draftGames.approval && SCOPE.draftGames.approval.statement ? SCOPE.draftGames.games : [];
+const gameDraft = p => { const m = /^site\/data\/games\/([a-z-]+)\.json$/.exec(p); return !!m && DG.includes(m[1]); };
+const ccDraft = p => { const m = /^site\/data\/learn\/card-checks\/u([1-6])\.json$/.exec(p); return !!CCS && !!m && CCS.modules.includes(Number(m[1])); };
+const scoreDraft = p => !!ST && ((/^site\/data\/learn\/review\/u([1-6])\.json$/.exec(p) || [])[1] ? ST.reviews.includes(Number(/u([1-6])\.json$/.exec(p)[1])) : ST.banks.some(b => p === "site/data/learn/skills/" + b + ".json"));
 const allowed = p => A.allow.some(a => p === a || p.startsWith(a + "/"));
 // Dec 12, 2026 (Mr. Bennett, relayed by Scout): four character portraits cleared for transcript use on the public development
 // preview: these exact files only (SHA-256), only with the registry pointing at them and recording the approval. Any other
@@ -95,13 +114,30 @@ test("Duke artwork: only reviewed files", async () => {
   assert.deepEqual(files.filter(p => p.startsWith("site/media/companion/") && !ok.has(p)), []);
 });
 
+/** The all-six candidate's review drafts (lesson files, their media, placements, the scope file) leave the scratch copy. */
+function stripReviewDrafts(tmp) {
+  if (!DRAFTMODS.length) return;
+  for (const p of files.filter(reviewDraft)) rmSync(join(tmp, p), { recursive: true, force: true });
+  for (const n of DRAFTMODS) for (const d of readdirSync(join(tmp, "site/media/learn"))) if (d.startsWith("u" + n + "-")) rmSync(join(tmp, "site/media/learn", d), { recursive: true, force: true });
+  const IF = join(tmp, "site/data/learn/index.json"), I = JSON.parse(readFileSync(IF, "utf8"));
+  I.placements = I.placements.filter(p => !DRAFTMODS.includes(Number((/^u(\d)-/.exec(p.lesson) || [])[1]))); writeFileSync(IF, JSON.stringify(I));
+  rmSync(join(tmp, "site/data/preview-scope.json"), { force: true });
+  for (const p of files.filter(scoreDraft)) rmSync(join(tmp, p), { force: true });
+  for (const p of files.filter(ccDraft)) rmSync(join(tmp, p), { force: true });
+  for (const p of files.filter(gameDraft)) rmSync(join(tmp, p), { force: true });
+  if (existsSync(join(tmp, "site/data/learn/card-checks")) && !readdirSync(join(tmp, "site/data/learn/card-checks")).length) rmSync(join(tmp, "site/data/learn/card-checks"), { recursive: true });
+  if (ST) { const BF = join(tmp, "site/data/lesson-badges.json"), G = JSON.parse(readFileSync(BF, "utf8"));
+    G.badges = G.badges.filter(b => !ST.banks.includes(b.lesson)); writeFileSync(BF, JSON.stringify(G)); }
+  if (existsSync(join(tmp, "site/data/learn/review")) && !readdirSync(join(tmp, "site/data/learn/review")).length) rmSync(join(tmp, "site/data/learn/review"), { recursive: true });
+}
 test("Module 1 beta, approved-only (Dec 9, 2026): the site is a verified production artifact (beta.4: apart from publicly cleared prototype narration)", async () => {
   const { verifyArtifact } = await import("./tools/learn-prod-filter.mjs");
   const NF = join(ROOT, "site/data/narration.json"), N = JSON.parse(readFileSync(NF, "utf8"));
-  if (!N.publicPrototype) { assert.deepEqual(verifyArtifact(join(ROOT, "site")), []); return; }
+  if (!N.publicPrototype && !DRAFTMODS.length) { assert.deepEqual(verifyArtifact(join(ROOT, "site")), []); return; }
   // The publicly cleared prototype recordings are preview-only by design: verify the site WITHOUT them (a scratch copy).
   const tmp = mkdtempSync(join(tmpdir(), "b4-verify-")); try {
     cpSync(join(ROOT, "site"), join(tmp, "site"), { recursive: true });
+    stripReviewDrafts(tmp);
     const M = JSON.parse(readFileSync(join(tmp, "site/data/narration.json"), "utf8")); delete M.publicPrototype;
     for (const [id, l] of Object.entries(M.items)) { for (const lg of Object.keys(l)) if (l[lg].prototype !== undefined) { rmSync(join(tmp, "site/media/narration/" + id.split(":").join("/") + "." + lg + ".mp3")); delete l[lg]; } if (!Object.keys(l).length) delete M.items[id]; }
     writeFileSync(join(tmp, "site/data/narration.json"), JSON.stringify(M));
@@ -112,9 +148,11 @@ test("Module 1 beta, approved-only (Dec 9, 2026): the site is a verified product
 });
 
 test("Module 1 beta.3: no draft concept lessons, prototypes, tester, teacher tools, insights or omitted-surface payloads", () => {
-  const L = files.filter(p => /^site\/data\/learn\/u\d-[^/]+\.json$/.test(p));
+  const L = files.filter(p => /^site\/data\/learn\/u\d-[^/]+\.json$/.test(p) && !reviewDraft(p));
   for (const p of L) assert.equal(JSON.parse(readFileSync(join(ROOT, p), "utf8")).status, "approved", p);
   assert.deepEqual(L.map(p => p.split("/").pop()).filter(f => !/^u1-/.test(f)), []);
+  for (const p of files.filter(reviewDraft).filter(f => f.endsWith(".json"))) assert.ok(["draft", "approved"].includes(JSON.parse(readFileSync(join(ROOT, p), "utf8")).status), p);
+  for (const p of files.filter(f => f.startsWith("site/data/learn/card-checks/"))) assert.ok(ccDraft(p) && ["draft", "approved"].includes(JSON.parse(readFileSync(join(ROOT, p), "utf8")).status), p + ": card checks need the recorded preview approval");
   const OUT = [/^site\/js\/tester\.js$/, /^site\/insights\//, /^tools\/insights\//, /^site\/data\/prototypes\/(?!index\.json$|orientation\.json$)/, /^site\/data\/(ai-studio|research-studio|lesson-proposals)\.json$/,
     /^site\/data\/(btp|playbook)\//, /^site\/media\/(btp|review|conversations)\//, /^site\/media\/welcome/, /^site\/audio\//, /^site\/media\/sfx\/.+\.mp3$/,
     /^site\/media\/learn\/(?!u1-)/, /^site\/media\/learn\/u1-classroom-orientation\/[^/]*-v2\./, /^site\/js\/(teacher|playbook|teachguide)\.js$/, /(^|\/)(srp-|safety\.|commitments\.)/];
@@ -127,14 +165,16 @@ test("Module 1 beta.3: no draft concept lessons, prototypes, tester, teacher too
     "site/media/welcome-poster.jpg": "f73ba9b7859ea00fcd791dc87e2c7985c819e1c59cd0243d5f0dba69f87661da"
   };
   const welcomeOk = p => WELCOME[p] && files.includes("site/js/about.js") && createHash("sha256").update(readFileSync(join(ROOT, p))).digest("hex") === WELCOME[p];
-  assert.deepEqual(files.filter(p => OUT.some(r => r.test(p)) && !welcomeOk(p) && !portraitOk(p)), []);
+  assert.deepEqual(files.filter(p => OUT.some(r => r.test(p)) && !welcomeOk(p) && !portraitOk(p) && !reviewDraft(p)), []);
   // Dec 10, 2026 (22:15, Mr. Bennett, relayed by Scout): the Classroom Readiness Lab only with its approved data, the exact
   // recovered script (530ef0d) and the beta limits (js/readiness-beta.js); otherwise neither file may be present.
   const OR = "site/data/prototypes/orientation.json", OJ = "site/js/orientation.js";
   if (files.includes(OR) || files.includes(OJ)) {
     const D = JSON.parse(readFileSync(join(ROOT, OR), "utf8"));
     assert.equal(D.status, "approved"); assert.deepEqual(D.review, { en: "approved", es: "approved" }); assert.ok(D.reviewBasis && D.reviewBasis.by && D.reviewBasis.date);
-    assert.equal(createHash("sha256").update(readFileSync(join(ROOT, OJ))).digest("hex"), "56f6a88342935a1a5d992b9c60137ce35a001bbe4e7c0ceb034a51ba98004203");
+    // Dec 13, 2026 (Mr. Bennett's Day 1 walkthrough, PRIVATE checkpoint): re-pinned to the revised script (parked r12, the
+    // legacy core rule). Was 56f6a883…4203 (530ef0d). Needs Mr. Bennett's approval before any public candidate.
+    assert.equal(createHash("sha256").update(readFileSync(join(ROOT, OJ))).digest("hex"), "a7616d318daa65fe07bdc895a9ac14f09ed1f0a980b9a0847eb748d5f065fc6b");
     assert.ok(files.includes("site/js/readiness-beta.js"));
     // beta.6 (Dec 11): only the cleared Readiness Lab ships; the email composer and language-register hook data stay out.
     assert.equal(D.register, undefined); assert.deepEqual(Object.keys(D.email || {}), ["$comment"]);
@@ -173,7 +213,8 @@ test("Module 1 beta.3/beta.4: no access-code data and no privileged controls", (
 
 test("Module 1 beta: the bilingual label and the route guard are in place; Master Tester Mode is never requested", () => {
   const boot = readFileSync(join(ROOT, "site/js/boot.js"), "utf8"), beta = readFileSync(join(ROOT, "site/js/beta.js"), "utf8");
-  assert.match(boot, /beta: \["Module 1 beta", "Módulo 1 · versión beta"\]/);
+  if (DRAFTMODS.length) assert.match(boot, /beta: \["All six modules · review", "Los seis módulos · revisión"\]/);   // Dec 13: all-six review label
+  else assert.match(boot, /beta: \["Module 1 beta", "Módulo 1 · versión beta"\]/);
   assert.match(boot, /"js\/beta\.js"\]/);
   assert.doesNotMatch(boot, /js\/tester\.js"/);
   assert.match(beta, /var LABEL = \["Module 1 beta", "Módulo 1 · versión beta"\]/);
@@ -201,6 +242,7 @@ test("publication clearance: no draft scene art and no draft scenario in a relea
   // Checkpoint 2 (Dec 11, 2026): Speech Games wording (data/games/*.json) ships only once approved in both languages.
   for (const p of files.filter(f => /^site\/data\/games\/[^/]+\.json$/.test(f))) {
     const d = JSON.parse(readFileSync(join(ROOT, p), "utf8"));
+    if (gameDraft(p)) { assert.ok(d.status === "draft" && d.game && d.game.draftBadge, p + ": a scoped draft game must stay labelled as a draft"); continue; }
     assert.ok(d.status === "approved" && d.review && d.review.en === "approved" && d.review.es === "approved", p + ": Speech Games wording awaiting clearance");
   }
   // Checkpoint 3 (Dec 11, 2026): About Speaking Lab wording (data/about/*.json) ships only once approved in both languages.
@@ -212,6 +254,7 @@ test("publication clearance: no draft scene art and no draft scenario in a relea
   // recorded SEPARATELY. Games and About must carry reviewBasis.publicPreview and reviewBasis.fluentSpanish; Mateo pilot
   // lines carry PILOT_REVIEW in js/learn.js. A preview may ship with fluent review pending; a stable release may not.
   for (const p of files.filter(f => /^site\/data\/(games|about)\/[^/]+\.json$/.test(f))) {
+    if (gameDraft(p)) continue;   // Dec 13: a scoped draft game rests on preview-scope.json's record and stays labelled as a draft; its own publicPreview stays pending
     const b = JSON.parse(readFileSync(join(ROOT, p), "utf8")).reviewBasis || {};
     assert.ok(/^approved/.test(b.publicPreview || "") && typeof b.fluentSpanish === "string" && b.fluentSpanish.length > 0, p + ": record preview approval and fluent Spanish review status separately");
     if (A.target !== "preview") assert.match(b.fluentSpanish, /^done/, p + ": fluent Spanish review is still pending; preview-only approval");

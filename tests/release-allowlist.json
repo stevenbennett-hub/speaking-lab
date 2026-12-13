@@ -1,6 +1,7 @@
 {
  "target": "preview",
- "version": "preview-u1-m1-beta.7",
+ "version": "preview-all6-rc1",
+ "rollback": { "tag": "preview-u1-m1-rc2", "commit": "5fe0130963b68857f96353646e4807bd12980496" },
  "base": "07c94ce2e6ca01a6f162c9ac981bfb0c8b7bc473",
  "allow": [
   "README.md",

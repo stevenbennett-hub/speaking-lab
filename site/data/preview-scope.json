@@ -1,0 +1,69 @@
+{
+ "$comment": "Preview-only review scope (js/beta.js). Modules 2-6 concept lessons are shown on the development preview as labelled review drafts; their files keep status draft. Official dates, access and the student site are unchanged. Dec 13: the Module 1 Review, the Modules 2-6 rehearsals and five Module 1 SkillScore banks are included as review drafts too (scoreTools). Dec 13: card checks for Module 1 (cardChecks; private pilot, wording draft). Dec 13: Debate Me as a labelled draft game (draftGames).",
+ "schema": 1,
+ "modules": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "draftModules": [
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "approval": {
+  "by": "Mr. Bennett (relayed by Scout)",
+  "date": "2026-12-13",
+  "scope": "Next public development preview: all six modules open for review, every student-facing lesson accessible",
+  "statement": "Yes, please import them all (Modules 2-6 lessons as labelled review drafts, status left draft; release guard relaxed for this candidate only)",
+  "fluentSpanish": "pending"
+ },
+ "scoreTools": {
+  "reviews": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "banks": [
+   "u1-respectful-audience",
+   "u1-transactional-communication",
+   "u1-communication-barriers",
+   "u1-ethical-communication",
+   "u1-keyword-rehearsal"
+  ],
+  "approval": {
+   "date": "2026-12-13",
+   "statement": "Yes you can put them in along with the lesson corrections (Module Reviews, the Modules 2-6 rehearsals and the five Module 1 SkillScore banks, as review drafts)"
+  }
+ },
+ "cardChecks": {
+  "modules": [
+   1
+  ],
+  "approval": {
+   "date": "2026-12-13",
+   "statement": "Also add, every card would have some kind of check for understanding feature, true/false multiple guess and it would track their score (Module 1 pilot; share code for Canvas; flags for low first-try accuracy and answers faster than reading; check wording as review drafts)",
+   "wording": "Approved Dec 13, 2026 (Mr. Bennett, relayed): the wording of the 39 checks, the too-fast and accuracy limits, and the extra gating. Fluent Spanish review pending.",
+   "recording": "Approved Dec 13, 2026 (Mr. Bennett, relayed): keep first-try right/wrong and a too-fast flag on the device; never the choice. Replaces the earlier 'never record answers' rule for card checks."
+  }
+ },
+ "draftGames": {
+  "games": [
+   "debate-me"
+  ],
+  "approval": {
+   "date": "2026-12-13",
+   "statement": "Please include the existing bilingual scripted Debate Me as a labeled student-facing draft if it passes without a mic, saved responses, or live AI (Scout's handoff, Dec 13, 15:01)",
+   "conditions": "No microphone, no saved responses (notes are page memory only), no live AI (prewritten counterarguments); labelled 'Draft for review'.",
+   "approved": "Mr. Bennett approved including Debate Me in the public preview as a labelled draft, with no mic, saved responses or live AI (relayed Dec 13, 16:26). Preview only."
+  }
+ }
+}

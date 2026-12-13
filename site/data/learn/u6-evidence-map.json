@@ -1,0 +1,498 @@
+{
+  "schema": 1,
+  "id": "u6-evidence-map",
+  "version": "0.1.1",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C7 original bilingual draft; proposed placement w13d5; localized instructional graphics."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-27",
+      "by": "ChatGPT / Claude integration",
+      "note": "C10.10: added draft persuasive-speaking illustration(s) (c01); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Organizing evidence for persuasion",
+    "es": "Organizar evidencia para persuadir"
+  },
+  "summary": {
+    "en": "How do I connect each piece of evidence to the argument it supports?",
+    "es": "¿Cómo conecto cada evidencia con el argumento que apoya?"
+  },
+  "essentialQuestion": {
+    "en": "How do I connect each piece of evidence to the argument it supports?",
+    "es": "¿Cómo conecto cada evidencia con el argumento que apoya?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 6,
+    "module": "persuasive",
+    "topic": "evidence-map",
+    "textbook": [
+      {
+        "chapter": 5
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can organize my research so each argument has evidence and a citation.",
+      "es": "Puedo organizar mi investigación para que cada argumento tenga evidencia y una cita."
+    },
+    "lang": {
+      "en": "I can write interview or research questions that are open-ended.",
+      "es": "Puedo escribir preguntas de investigación o de entrevista abiertas."
+    },
+    "college": {
+      "en": "I can plan a local source or interview that adds evidence about my community problem.",
+      "es": "Puedo planear una fuente local o una entrevista que agregue evidencia sobre el problema de mi comunidad."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "term": {
+        "en": "Evidence map",
+        "es": "Mapa de evidencia"
+      },
+      "def": {
+        "en": "An organizer connecting claims with supporting evidence and citations.",
+        "es": "Organizador que conecta afirmaciones con evidencia de apoyo y citas."
+      }
+    },
+    {
+      "id": "term-2",
+      "term": {
+        "en": "Local source",
+        "es": "Fuente local"
+      },
+      "def": {
+        "en": "A source with information about the particular community or institution.",
+        "es": "Fuente con información sobre la comunidad o institución concreta."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts) — Chapter 5: Researching Your Speech Topic",
+      "author": "Kris Barton and Barbara G. Tucker, via GALILEO Open Learning Materials",
+      "publisher": "Open textbook registry",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/05:_Researching_Your_Speech_Topic",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Edition 4.2 (OpenALG Manifold) — Chapter 5: Researching Your Speeches",
+      "author": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
+      "publisher": "Open textbook registry",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/54c3fe7f-4867-494a-8c2f-61747d101c7d",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 5,
+      "title": {
+        "en": "Researching Your Speech Topic",
+        "es": "Researching Your Speech Topic (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/05:_Researching_Your_Speech_Topic",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 5,
+      "title": {
+        "en": "Researching Your Speeches",
+        "es": "Researching Your Speeches (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/54c3fe7f-4867-494a-8c2f-61747d101c7d",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Organizing evidence for persuasion",
+        "es": "Organizar evidencia para persuadir"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "How do I connect each piece of evidence to the argument it supports?",
+          "Create a row for each argument: claim, evidence, source and explanation."
+        ],
+        "es": [
+          "¿Cómo conecto cada evidencia con el argumento que apoya?",
+          "Crea una fila por argumento: afirmación, evidencia, fuente y explicación."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u6-evidence-map/u6-evidence-map-c01-c1010.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student writes notes while consulting a printed page and a laptop in a library.",
+          "es": "Una estudiante toma notas mientras consulta una hoja impresa y una computadora portátil en la biblioteca."
+        },
+        "caption": {
+          "en": "Connect each piece of evidence to the claim it supports; record the source and explanation. The pictured page is illustrative, not a source.",
+          "es": "Relaciona cada evidencia con la afirmación que apoya; anota la fuente y la explicación. La hoja de la imagen es ilustrativa, no una fuente."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "term-1",
+        "term-2"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "This source supports ___ because ___; I still need ___."
+          ],
+          "es": [
+            "Esta fuente apoya ___ porque ___; aún necesito ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Assign evidence to a purpose",
+        "es": "Asigna una función a la evidencia"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Create a row for each argument: claim, evidence, source and explanation. Mark what is still missing rather than making up a fact. Save the author, date, title and publication information while researching. Keep a quotation separate from your own paraphrase and check the original source before citing it."
+        ],
+        "es": [
+          "Crea una fila por argumento: afirmación, evidencia, fuente y explicación. Marca lo que falta en vez de inventar un dato. Guarda autor, fecha, título e información de publicación al investigar. Separa una cita textual de tu paráfrasis y consulta la fuente original antes de citarla."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-evidence-map/concept-1.en.svg",
+          "es": "media/learn/u6-evidence-map/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Assign evidence to a purpose: Argument; Evidence; Citation; Explanation.",
+          "es": "Asigna una función a la evidencia: Argumento; Evidencia; Cita; Explicación."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Research a local problem responsibly",
+        "es": "Investiga un problema local con responsabilidad"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "College students need at least one local source as part of the existing community-action assignment. An official report, a public meeting record or an appropriate interview can help establish local conditions. Plan interview questions in advance; ask permission and follow teacher and school requirements. Do not collect sensitive or identifying details unnecessarily."
+        ],
+        "es": [
+          "Los estudiantes universitarios necesitan al menos una fuente local dentro de la tarea de acción comunitaria. Un informe oficial, un acta pública o una entrevista apropiada puede ayudar a establecer las condiciones locales. Planifica preguntas de entrevista; pide permiso y sigue los requisitos del profesor y la escuela. No recopiles datos sensibles o identificativos innecesarios."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u6-evidence-map/concept-2.en.svg",
+          "es": "media/learn/u6-evidence-map/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Research a local problem responsibly: General research; Local evidence; What patterns exist?; Does the problem occur here?.",
+          "es": "Investiga un problema local con responsabilidad: Investigación general; Evidencia local; ¿Qué patrones existen?; ¿Ocurre aquí el problema?."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the examples",
+        "es": "Compara los ejemplos"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "text": {
+            "en": "Argument: access. Evidence needed: current activity bus schedules and participation data. Source: record exact report details.",
+            "es": "Argumento: acceso. Evidencia necesaria: horarios actuales del autobús y datos de participación. Fuente: anotar los datos exactos del informe."
+          },
+          "why": {
+            "en": "The organizer separates a claim from evidence still needed.",
+            "es": "El organizador separa la afirmación de la evidencia que aún falta."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "text": {
+            "en": "I found an article, so all three arguments are proven.",
+            "es": "Encontré un artículo, así que los tres argumentos están demostrados."
+          },
+          "why": {
+            "en": "Each argument needs relevant support.",
+            "es": "Cada argumento necesita apoyo pertinente."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "What should you do if your evidence map has an empty row?",
+          "es": "¿Qué debes hacer si tu mapa de evidencia tiene una fila vacía?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Copy evidence from an unrelated argument.",
+              "es": "Copia evidencia de otro argumento sin relación."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Check relevance rather than filling space.",
+              "es": "Comprueba la relevancia en vez de llenar espacio."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Mark the gap and research a source relevant to that claim.",
+              "es": "Marca la carencia e investiga una fuente pertinente para esa afirmación."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "A missing source is a research task, not a reason to fabricate.",
+              "es": "Una fuente que falta es una tarea de investigación, no una razón para inventar."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Invent a plausible statistic until you find one.",
+              "es": "Inventa una estadística plausible hasta encontrar una."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Never invent data.",
+              "es": "Nunca inventes datos."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "A missing source is a research task, not a reason to fabricate.",
+          "es": "Una fuente que falta es una tarea de investigación, no una razón para inventar."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it with a partner",
+        "es": "Pruébalo con un compañero"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Choose one argument and show a partner where its evidence and citation appear in your notes. College: propose one local source or appropriate interview question.",
+        "es": "Elige un argumento y muestra a un compañero dónde aparecen la evidencia y la cita en tus notas. Universidad: propón una fuente local o una pregunta apropiada de entrevista."
+      },
+      "frames": {
+        "en": [
+          "This source supports ___ because ___; I still need ___."
+        ],
+        "es": [
+          "Esta fuente apoya ___ porque ___; aún necesito ___."
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze your choices",
+        "es": "Universidad: analiza tus decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "path": "col",
+      "body": {
+        "en": [
+          "Compare what a peer-reviewed study and a local public record can each establish. A general study may explain a pattern; local data can establish whether that pattern applies here. Plan to cross-check evidence rather than treating one interview as representative of the whole community.",
+          "The current high school assignment requires three credible sources in APA; the college assignment requires five to seven, including at least two peer-reviewed sources from Gale and one local source. ProCon is background only for the college pathway."
+        ],
+        "es": [
+          "Compara qué puede establecer un estudio revisado por pares y un registro público local. Un estudio general puede explicar un patrón; los datos locales pueden establecer si se aplica aquí. Planifica contrastar evidencia en vez de tratar una entrevista como representativa de toda la comunidad.",
+          "La tarea actual de preparatoria exige tres fuentes creíbles en APA; la universitaria exige de cinco a siete, incluidas al menos dos fuentes revisadas por pares de Gale y una fuente local. ProCon solo sirve como contexto en la vía universitaria."
+        ]
+      }
+    },
+    {
+      "id": "c10",
+      "type": "lab",
+      "heading": {
+        "en": "Optional lab connection",
+        "es": "Conexión opcional con el laboratorio"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "links": [
+        {
+          "lab": "rlab",
+          "why": {
+            "en": "Review evidence and source choices in the existing research lab.",
+            "es": "Repasa evidencia y fuentes en el laboratorio de investigación existente."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "A missing source is a research task, not a reason to fabricate.",
+          "Link each source to its specific argumentative job."
+        ],
+        "es": [
+          "Una fuente que falta es una tarea de investigación, no una razón para inventar.",
+          "Vincula cada fuente con su función argumentativa concreta."
+        ]
+      }
+    }
+  ]
+}

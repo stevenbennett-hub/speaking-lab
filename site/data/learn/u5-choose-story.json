@@ -1,0 +1,495 @@
+{
+  "schema": 1,
+  "id": "u5-choose-story",
+  "version": "0.1.1",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-11-25",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "by": "ChatGPT",
+      "note": "C6 original bilingual draft; proposed placement w11d2; localized instructional graphics."
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-27",
+      "by": "ChatGPT / Claude integration",
+      "note": "C10.9: added draft narrative-speaking illustration(s) (c01, c07); no instructional content changed."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Choosing a true story",
+    "es": "Elegir una historia verdadera"
+  },
+  "summary": {
+    "en": "What story can I share honestly and comfortably?",
+    "es": "¿Qué historia puedo compartir con honestidad y comodidad?"
+  },
+  "essentialQuestion": {
+    "en": "What story can I share honestly and comfortably?",
+    "es": "¿Qué historia puedo compartir con honestidad y comodidad?"
+  },
+  "minutes": {
+    "hs": 8,
+    "col": 10
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 5,
+    "module": "narrative",
+    "topic": "choose-story",
+    "textbook": [
+      {
+        "chapter": 7
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can choose a true story I am comfortable sharing that has a clear lesson.",
+      "es": "Puedo elegir una historia real que me siento cómodo compartiendo y que tiene una lección clara."
+    },
+    "lang": {
+      "en": "I can state the lesson of a story in one sentence.",
+      "es": "Puedo decir la lección de una historia en una oración."
+    },
+    "college": {
+      "en": "I can choose a personal story I am comfortable sharing and state the single theme it will develop for my audience.",
+      "es": "Puedo elegir una historia personal que me sienta cómodo compartiendo y expresar el tema único que desarrollará para mi público."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "term": {
+        "en": "Theme",
+        "es": "Tema central"
+      },
+      "def": {
+        "en": "The insight a story develops.",
+        "es": "La idea que desarrolla una historia."
+      }
+    },
+    {
+      "id": "term-2",
+      "term": {
+        "en": "Boundary",
+        "es": "Límite personal"
+      },
+      "def": {
+        "en": "A decision about what you choose to share.",
+        "es": "Una decisión sobre lo que eliges compartir."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts) — Chapter 7: Incorporating Evidence into Your Speech",
+      "author": "Kris Barton and Barbara G. Tucker, via GALILEO Open Learning Materials",
+      "publisher": "Open textbook registry",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/07:_Incorporating_Evidence_into_Your_Speech",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Edition 4.2 (OpenALG Manifold) — Chapter 7: Supporting Your Speech Ideas",
+      "author": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
+      "publisher": "Open textbook registry",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/13ca710d-a99b-458e-befa-e9fc52bb2d20",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 7,
+      "title": {
+        "en": "Incorporating Evidence into Your Speech",
+        "es": "Incorporating Evidence into Your Speech (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/07:_Incorporating_Evidence_into_Your_Speech",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 7,
+      "title": {
+        "en": "Supporting Your Speech Ideas",
+        "es": "Supporting Your Speech Ideas (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/13ca710d-a99b-458e-befa-e9fc52bb2d20",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Choosing a true story",
+        "es": "Elegir una historia verdadera"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "What story can I share honestly and comfortably?",
+          "Choose a true experience from your own life with a beginning, a change and a lesson."
+        ],
+        "es": [
+          "¿Qué historia puedo compartir con honestidad y comodidad?",
+          "Elige una experiencia verdadera de tu vida con un inicio, un cambio y una enseñanza."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ],
+      "image": {
+        "src": "media/learn/u5-choose-story/u5-choose-story-c01-c109.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student reflects at home beside an open notebook and closed album.",
+          "es": "Una estudiante reflexiona en casa junto a un cuaderno abierto y un álbum cerrado."
+        },
+        "caption": {
+          "en": "Illustration: an ordinary memory can become a meaningful story. Choose an experience you feel comfortable sharing.",
+          "es": "Ilustración: un recuerdo cotidiano puede convertirse en una historia significativa. Elige una experiencia que te sientas a gusto compartiendo."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "hero",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "term-1",
+        "term-2"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "One event I could share is ___; its lesson is ___."
+          ],
+          "es": [
+            "Un suceso que podría compartir es ___; su enseñanza es ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Choose one event",
+        "es": "Elige un suceso"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Choose a true experience from your own life with a beginning, a change and a lesson. A game, a mistake, a small success or a funny misunderstanding can work. You do not need to reveal trauma, private family information or anything that makes you uncomfortable."
+        ],
+        "es": [
+          "Elige una experiencia verdadera de tu vida con un inicio, un cambio y una enseñanza. Un juego, un error, un pequeño logro o un malentendido gracioso pueden servir. No necesitas revelar traumas, información familiar privada ni nada que te incomode."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u5-choose-story/concept-1.en.svg",
+          "es": "media/learn/u5-choose-story/concept-1.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Choose one event: True; Focused; Comfortable; Meaningful.",
+          "es": "Elige un suceso: Verdadera; Concreta; Cómoda de compartir; Significativa."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c04",
+      "type": "concept",
+      "heading": {
+        "en": "Test your topic",
+        "es": "Pon a prueba tu tema"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "Ask whether you can tell the event clearly, whether it has a meaningful insight and whether you are comfortable sharing it. Change names or omit identifying details when appropriate, without inventing events. If a topic feels too private, choose another."
+        ],
+        "es": [
+          "Pregúntate si puedes contar el suceso con claridad, si tiene una enseñanza significativa y si te sientes cómodo al compartirlo. Omite datos identificativos cuando convenga, sin inventar sucesos. Si un tema es demasiado privado, elige otro."
+        ]
+      },
+      "image": {
+        "src": {
+          "en": "media/learn/u5-choose-story/concept-2.en.svg",
+          "es": "media/learn/u5-choose-story/concept-2.es.svg"
+        },
+        "present": true,
+        "kind": "diagram",
+        "alt": {
+          "en": "Test your topic: Too broad; Focused; My whole school life; The day I learned to ask for help.",
+          "es": "Pon a prueba tu tema: Demasiado amplio; Concreto; Toda mi vida escolar; El día que aprendí a pedir ayuda."
+        },
+        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
+        "license": "original"
+      }
+    },
+    {
+      "id": "c05",
+      "type": "example",
+      "heading": {
+        "en": "Compare the examples",
+        "es": "Compara los ejemplos"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "examples": [
+        {
+          "kind": "example",
+          "text": {
+            "en": "I learned to ask questions when I misunderstood a recipe.",
+            "es": "Aprendí a hacer preguntas cuando entendí mal una receta."
+          },
+          "why": {
+            "en": "A focused true event can support an insight.",
+            "es": "Un suceso verdadero y concreto puede apoyar una enseñanza."
+          }
+        },
+        {
+          "kind": "nonExample",
+          "text": {
+            "en": "My entire life from childhood until now.",
+            "es": "Toda mi vida desde la infancia hasta hoy."
+          },
+          "why": {
+            "en": "Too broad for a short narrative.",
+            "es": "Es demasiado amplio para una narración breve."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Which topic is suitable for this assignment?",
+          "es": "¿Qué tema es adecuado para esta tarea?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "A true, focused event you feel comfortable sharing.",
+              "es": "Un suceso verdadero y concreto que te sientas cómodo compartiendo."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Authenticity and choice are central.",
+              "es": "La autenticidad y la elección son fundamentales."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "A dramatic event invented for a stronger ending.",
+              "es": "Un suceso dramático inventado para mejorar el final."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The assignment calls for a true story.",
+              "es": "La tarea pide una historia verdadera."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "A private experience you feel pressured to reveal.",
+              "es": "Una experiencia privada que sientes presión por revelar."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "You control what you share.",
+              "es": "Tú decides qué compartir."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Authenticity and choice are central.",
+          "es": "La autenticidad y la elección son fundamentales."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it with a partner",
+        "es": "Pruébalo con un compañero"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Privately list two possible everyday stories. Share only a topic you choose, or discuss an invented practice example without using it as your actual speech.",
+        "es": "Anota en privado dos posibles historias cotidianas. Comparte solo un tema que elijas o comenta un ejemplo ficticio de práctica sin usarlo como tu discurso real."
+      },
+      "frames": {
+        "en": [
+          "One event I could share is ___; its lesson is ___."
+        ],
+        "es": [
+          "Un suceso que podría compartir es ___; su enseñanza es ___."
+        ]
+      },
+      "image": {
+        "src": "media/learn/u5-choose-story/u5-choose-story-c07-c109.webp",
+        "present": true,
+        "kind": "illustration",
+        "ai": true,
+        "alt": {
+          "en": "A student sits on porch steps with a notebook and pen, reflecting privately.",
+          "es": "Un estudiante está sentado en los escalones de un porche con un cuaderno y un bolígrafo, reflexionando en privado."
+        },
+        "caption": {
+          "en": "List two possible everyday stories privately. Share only a topic you choose.",
+          "es": "Anota en privado dos posibles historias cotidianas. Comparte solo un tema que elijas."
+        },
+        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
+        "license": "original",
+        "layout": "inline",
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "c08",
+      "type": "concept",
+      "heading": {
+        "en": "College: analyze your choices",
+        "es": "Universidad: analiza tus decisiones"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "path": "col",
+      "body": {
+        "en": [
+          "State one theme as a complete sentence. Explain which details advance it and which could distract from it. Consider audience relevance without giving up your boundaries."
+        ],
+        "es": [
+          "Expresa un tema central en una oración completa. Explica qué detalles lo desarrollan y cuáles distraen. Considera la relevancia para el público sin renunciar a tus límites."
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Authenticity and choice are central.",
+          "A focused true event respects your boundaries."
+        ],
+        "es": [
+          "La autenticidad y la elección son fundamentales.",
+          "Un suceso verdadero y concreto respeta tus límites."
+        ]
+      }
+    }
+  ]
+}
