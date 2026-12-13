@@ -218,7 +218,8 @@
       // Until likeness approval (G8), there is no portrait: a name badge (initial + name) takes its place and is still
       // marked while that character speaks. The name is in the caption, so the initial is hidden from screen readers.
       if (!c.portrait) return '<figure class="cv-person cv-badge" data-nr-speaker="' + esc(c.id) + '"' + accentVar(c) + '><span class="cv-initial" aria-hidden="true">' + esc(String(c.name).charAt(0)) + "</span><figcaption>" + esc(c.name) + "</figcaption></figure>";
-      return '<figure class="cv-person" data-nr-speaker="' + esc(c.id) + '"' + accentVar(c) + '><img src="' + esc(c.portrait) + '" alt="' + esc(pick(c.alt, lang)) + '" width="' + (c.width || 627) + '" height="' + (c.height || 627) + '" loading="lazy" decoding="async" data-initial="' + esc(String(c.name).charAt(0)) + '" data-fb="cv-initial" onerror="' + FALLBACK + '"><figcaption>' + esc(c.name) + "</figcaption></figure>"; }).join("");
+      // Dec 12, 2026: the caption names the character, so the header portrait is decorative (alt="") and the name is read once.
+      return '<figure class="cv-person" data-nr-speaker="' + esc(c.id) + '"' + accentVar(c) + '><img src="' + esc(c.portrait) + '" alt="" width="' + (c.width || 627) + '" height="' + (c.height || 627) + '" loading="lazy" decoding="async" data-initial="' + esc(String(c.name).charAt(0)) + '" data-fb="cv-initial" onerror="' + FALLBACK + '"><figcaption>' + esc(c.name) + "</figcaption></figure>"; }).join("");
     var st = audioState(ep, track, { local: !!o.local });
     var tracks = audioOn ? '<div class="cv-tracks" role="group" aria-label="' + ui("track", lang) + '">' + ["en", "es"].map(function (l) {
       return '<button type="button" class="btn cv-trackbtn" data-cv-track="' + l + '" aria-pressed="' + (l === track) + '" lang="' + l + '">' + (l === "en" ? "English" : "Español") + "</button>"; }).join("") + "</div>" : "";

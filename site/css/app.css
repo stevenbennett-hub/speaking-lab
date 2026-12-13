@@ -1933,7 +1933,13 @@ button.rc { cursor: pointer; } button.rc:focus-visible { outline: 3px solid var(
   .mw-drawer > summary { cursor: pointer; }
   .mw-drawer > summary::after { content: "▾"; float: right; color: var(--app-muted); }
   .mw-drawer[open] > summary::after { content: "▴"; }
+  /* Dec 12: an opened lesson list never fills the screen on a narrow window: it scrolls inside a capped panel, so the
+     lesson's heading and controls stay one short scroll away. */
+  .mw-drawer[open] > nav, .mw-drawer[open] > .mw-more { max-height: min(46vh, 380px); overflow: auto; overscroll-behavior: contain; }
+  .mw-drawer[open] > .mw-more { max-height: 30vh; }
+  .mw-drawer > summary { min-height: 44px; }
 }
+@media (max-width: 1000px) and (max-height: 500px) { .mw-drawer[open] > nav { max-height: 38vh; } .mw-drawer[open] > .mw-more { display: none; } }
 @media print { .mw-side { display: none; } .mw-shell { display: block; } }
 
 /* Phase 1 (Dec 10, 2026): the wrap-up's "Lesson complete. Nice work!" and its one-time confetti (js/skillscore.js doneHtml). */
@@ -1948,3 +1954,19 @@ button.rc { cursor: pointer; } button.rc:focus-visible { outline: 3px solid var(
 /* Dec 11 picture-led Day 1 pilot: the question and invitation under the Mateo scene on the opening activity. */
 .lr-pilot-q { margin: 12px 0; padding: 10px 14px; border-left: 4px solid var(--mod, var(--app-teal)); background: var(--app-surface-2); border-radius: 0 var(--r-md) var(--r-md) 0; }
 .lr-pilot-q p { margin: 0 0 4px; } .lr-pilot-q p:last-child { margin-bottom: 0; }
+/* Dec 12: Day 1 talk first. Three short practice reminders under the partner question; the card's explanation opens after the talk. */
+.lr-pilot-q .lr-pilot-prh { margin: 8px 0 2px; font-weight: 700; }
+.lr-pilot-practice { margin: 0; padding-left: 1.3em; } .lr-pilot-practice li { margin: 2px 0; }
+.lr-pilot-more { margin: 14px 0 0; } .lr-pilot-more > summary { display: inline-flex; list-style: none; cursor: pointer; }
+.lr-pilot-more > summary::-webkit-details-marker { display: none; }
+.lr-pilot-more[open] > summary { margin-bottom: 12px; }
+/* Dec 12: the Classroom Guide (Day 1's procedural cards, folded by topic) and its link from the lesson. */
+.lr-guidelink { margin: 8px 0 0; font-weight: 700; } .lr-guidelink a { color: var(--app-link, var(--app-teal)); }
+.lr-guide-list { display: grid; gap: 10px; margin: 16px 0; }
+.lr-guide-item { border: 1px solid var(--app-line); border-radius: var(--r-md, 12px); background: var(--app-surface); }
+.lr-guide-item > summary { cursor: pointer; padding: 12px 16px; min-height: 44px; list-style-position: inside; }
+.lr-guide-item > summary h2 { display: inline; margin: 0; font-size: 1.1em; }
+.lr-guide-item > summary:focus-visible { outline: 3px solid var(--app-teal); outline-offset: 2px; border-radius: var(--r-md, 12px); }
+.lr-guide-body { padding: 0 16px 14px; }
+.lr-guide-back { margin: 8px 0 0; } .lr-guide-safe { margin: 12px 0; }
+@media print { .lr-guide-item { border: 0; } .lr-guide-item > summary { padding: 0; list-style: none; } }

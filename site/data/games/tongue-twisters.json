@@ -1,0 +1,252 @@
+{
+ "$comment": "Tongue Twister Warm-Up / Trabalenguas (private checkpoint, Dec 12, 2026; Mr. Bennett's request relayed in the project chat). Optional Speech Games warm-up. Each language has its own short, school-appropriate phrases, written naturally in that language (never literal translations). One phrase at a time: choose easy or challenge, see it in short chunks, practice slowly, then repeat at a comfortable pace or move on. About clarity and confidence, never speed or accent. No score, no required timer, no microphone, no speech recognition, nothing stored or sent, no audio. Cleared for the public development preview (Dec 12, 2026; see reviewBasis); fluent Spanish review pending.",
+ "schema": 1,
+ "status": "approved",
+ "review": {
+  "en": "approved",
+  "es": "approved"
+ },
+ "reviewBasis": {
+  "publicPreview": "approved by Mr. Bennett for the public prototype preview ONLY: the exact wording of the Dec 12 private checkpoint (commit b5190c3, file SHA-256 fd3cf18bc8c453a6676762c13b9eeddd5bb63761da20e30ccb69a56673a8618c), English and Spanish",
+  "by": "Steven Bennett, Dec 12, 2026 (relayed in the project chat, 21:16 CT): include the existing bilingual Tongue Twisters / Trabalenguas warm-up in the next public preview",
+  "fluentSpanish": "pending: independent fluent Spanish review has not been done (preview only)",
+  "scope": "public development preview"
+ },
+ "game": {
+  "id": "tongue-twisters",
+  "title": {
+   "en": "Tongue Twister Warm-Up",
+   "es": "Trabalenguas para calentar"
+  },
+  "blurb": {
+   "en": "Warm up your mouth before you speak. Take one short phrase, say it slowly in chunks, then say it clearly at a pace that feels comfortable.",
+   "es": "Calienta la boca antes de hablar. Toma una frase corta, dila despacio por partes y luego dila con claridad a un ritmo cómodo."
+  },
+  "draftBadge": {
+   "en": "Draft for review",
+   "es": "Borrador en revisión"
+  },
+  "text": {
+   "chooseLevel": {
+    "en": "Choose a phrase",
+    "es": "Elige una frase"
+   },
+   "easy": {
+    "en": "Easy phrase",
+    "es": "Frase fácil"
+   },
+   "challenge": {
+    "en": "Challenge phrase",
+    "es": "Frase de reto"
+   },
+   "yourPhrase": {
+    "en": "Your phrase",
+    "es": "Tu frase"
+   },
+   "chunksHead": {
+    "en": "In short chunks",
+    "es": "Por partes cortas"
+   },
+   "slowHead": {
+    "en": "Practice slowly",
+    "es": "Practica despacio"
+   },
+   "slowStart": {
+    "en": "Practice slowly, one chunk at a time",
+    "es": "Practica despacio, una parte a la vez"
+   },
+   "chunkOf": {
+    "en": "Chunk {n} of {t}",
+    "es": "Parte {n} de {t}"
+   },
+   "slowCue": {
+    "en": "Say this chunk slowly. Open your mouth and land every sound.",
+    "es": "Di esta parte despacio. Abre bien la boca y pronuncia cada sonido."
+   },
+   "nextChunk": {
+    "en": "Next chunk",
+    "es": "Siguiente parte"
+   },
+   "prevChunk": {
+    "en": "Previous chunk",
+    "es": "Parte anterior"
+   },
+   "wholeSlow": {
+    "en": "Now say the whole phrase slowly, once.",
+    "es": "Ahora di la frase completa despacio, una vez."
+   },
+   "paceHead": {
+    "en": "At a comfortable pace",
+    "es": "A un ritmo cómodo"
+   },
+   "paceCue": {
+    "en": "Say it again at a pace that feels comfortable, as clearly as you can. Clear beats fast.",
+    "es": "Dila otra vez a un ritmo cómodo, con toda la claridad que puedas. Lo claro vale más que lo rápido."
+   },
+   "again": {
+    "en": "Say it again",
+    "es": "Decirla otra vez"
+   },
+   "nextPhrase": {
+    "en": "Next phrase",
+    "es": "Siguiente frase"
+   },
+   "changeLevel": {
+    "en": "Choose easy or challenge again",
+    "es": "Elegir de nuevo fácil o reto"
+   },
+   "tipsHead": {
+    "en": "Remember",
+    "es": "Recuerda"
+   },
+   "tips": [
+    {
+     "en": "This is about clear sounds and confidence, not speed.",
+     "es": "Se trata de sonidos claros y de confianza, no de velocidad."
+    },
+    {
+     "en": "Every accent is welcome. Aim to be understood, not to sound like someone else.",
+     "es": "Todos los acentos son bienvenidos. La meta es que te entiendan, no sonar como otra persona."
+    },
+    {
+     "en": "Stumbled? Smile, slow down and try that chunk again.",
+     "es": "¿Te trabaste? Sonríe, baja el ritmo y vuelve a intentar esa parte."
+    }
+   ],
+   "allDone": {
+    "en": "You've tried every phrase at this level. They start again from the first one.",
+    "es": "Ya probaste todas las frases de este nivel. Vuelven a empezar desde la primera."
+   },
+   "updated": {
+    "en": "New phrase shown.",
+    "es": "Se muestra una frase nueva."
+   }
+  },
+  "phrases": {
+   "en": [
+    {
+     "id": "en-swans",
+     "level": "easy",
+     "text": "Six sleek swans swam swiftly south.",
+     "chunks": [
+      "Six sleek swans",
+      "swam swiftly",
+      "south."
+     ]
+    },
+    {
+     "id": "en-leather",
+     "level": "easy",
+     "text": "Red leather, yellow leather.",
+     "chunks": [
+      "Red leather,",
+      "yellow leather."
+     ]
+    },
+    {
+     "id": "en-seashells",
+     "level": "easy",
+     "text": "She sells seashells by the seashore.",
+     "chunks": [
+      "She sells seashells",
+      "by the seashore."
+     ]
+    },
+    {
+     "id": "en-bug",
+     "level": "challenge",
+     "text": "A big black bug bit a big black bear.",
+     "chunks": [
+      "A big black bug",
+      "bit a big",
+      "black bear."
+     ]
+    },
+    {
+     "id": "en-fred",
+     "level": "challenge",
+     "text": "Fred fed Ted bread, and Ted fed Fred bread.",
+     "chunks": [
+      "Fred fed Ted bread,",
+      "and Ted fed",
+      "Fred bread."
+     ]
+    },
+    {
+     "id": "en-clam",
+     "level": "challenge",
+     "text": "How can a clam cram in a clean cream can?",
+     "chunks": [
+      "How can a clam",
+      "cram in",
+      "a clean cream can?"
+     ]
+    }
+   ],
+   "es": [
+    {
+     "id": "es-tigres",
+     "level": "easy",
+     "text": "Tres tristes tigres tragan trigo en un trigal.",
+     "chunks": [
+      "Tres tristes tigres",
+      "tragan trigo",
+      "en un trigal."
+     ]
+    },
+    {
+     "id": "es-pablito",
+     "level": "easy",
+     "text": "Pablito clavó un clavito. ¿Qué clavito clavó Pablito?",
+     "chunks": [
+      "Pablito clavó un clavito.",
+      "¿Qué clavito",
+      "clavó Pablito?"
+     ]
+    },
+    {
+     "id": "es-pepe",
+     "level": "easy",
+     "text": "Pepe Pecas pica papas con un pico.",
+     "chunks": [
+      "Pepe Pecas",
+      "pica papas",
+      "con un pico."
+     ]
+    },
+    {
+     "id": "es-cuentos",
+     "level": "challenge",
+     "text": "Cuando cuentes cuentos, cuenta cuántos cuentos cuentas.",
+     "chunks": [
+      "Cuando cuentes cuentos,",
+      "cuenta cuántos",
+      "cuentos cuentas."
+     ]
+    },
+    {
+     "id": "es-copas",
+     "level": "challenge",
+     "text": "Compré pocas copas, pocas copas compré, y como compré pocas copas, pocas copas pagué.",
+     "chunks": [
+      "Compré pocas copas,",
+      "pocas copas compré,",
+      "y como compré pocas copas,",
+      "pocas copas pagué."
+     ]
+    },
+    {
+     "id": "es-dicho",
+     "level": "challenge",
+     "text": "Me han dicho que has dicho un dicho que han dicho que he dicho yo.",
+     "chunks": [
+      "Me han dicho",
+      "que has dicho un dicho",
+      "que han dicho",
+      "que he dicho yo."
+     ]
+    }
+   ]
+  }
+ }
+}

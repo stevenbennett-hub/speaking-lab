@@ -13,6 +13,22 @@ const A = JSON.parse(readFileSync(join(ROOT, "tests/release-allowlist.json"), "u
 const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.name === ".git" ? [] : e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]);
 const files = walk(ROOT).map(f => relative(ROOT, f).split("\\").join("/"));
 const allowed = p => A.allow.some(a => p === a || p.startsWith(a + "/"));
+// Dec 12, 2026 (Mr. Bennett, relayed by Scout): four character portraits cleared for transcript use on the public development
+// preview: these exact files only (SHA-256), only with the registry pointing at them and recording the approval. Any other
+// portrait, or any change to these four, still fails.
+const PORTRAITS = {
+  "site/media/conversations/portraits/jordan.webp": "74f9eb4e94089d24ab777256b5e3a353e3aa67416d2e15ee2d78d64d15b6eec1",
+  "site/media/conversations/portraits/maya.webp": "5bb50252957c9e91395dbda721d08a5a9a2b4739c89bea8f9c816b7212b63833",
+  "site/media/conversations/portraits/imani.webp": "ba216de74582116156fcc760e507a3542b5780b721ef6bc36d5a05ac16048197",
+  "site/media/conversations/portraits/mateo.webp": "351994bd5e15752bebbfe570d69fedc6c1c2f3805ee8018a493a09f7d854a5df"
+};
+const portraitOk = p => {
+  if (!PORTRAITS[p] || A.target !== "preview") return false;
+  if (createHash("sha256").update(readFileSync(join(ROOT, p))).digest("hex") !== PORTRAITS[p]) return false;
+  const rf = join(ROOT, "site/data/learn/conversations/registry.json"); if (!existsSync(rf)) return false;
+  const c = (JSON.parse(readFileSync(rf, "utf8")).characters || []).filter(x => "site/" + x.portrait === p)[0];
+  return !!(c && c.status && /^approved 2026-12-12/.test(c.status.likeness || ""));
+};
 
 test("the tree holds only allowlisted paths", () => {
   const extra = files.filter(p => !allowed(p));
@@ -67,7 +83,9 @@ test("narration: only reviewed recordings or, on the development preview, record
   }
   if (P) { assert.equal(list.length, P.count); assert.equal(createHash("sha256").update(list.sort().join("\n") + "\n").digest("hex"), P.listSha256, "the entries are exactly the cleared list"); }
   assert.deepEqual(files.filter(p => p.startsWith("site/media/narration/") && !listed.has(p)), [], "every recording is listed");
-  assert.ok(!files.some(p => p.startsWith("site/media/conversations/portraits/")));
+  assert.deepEqual(files.filter(p => p.startsWith("site/media/conversations/portraits/") && !portraitOk(p)), [], "only the four cleared portraits (Dec 12)");
+  const RF = join(ROOT, "site/data/learn/conversations/registry.json");
+  if (existsSync(RF)) for (const c of JSON.parse(readFileSync(RF, "utf8")).characters || []) if (c.portrait) assert.ok(portraitOk("site/" + c.portrait), c.id + ": a portrait that is not one of the four cleared files");
 });
 
 test("Duke artwork: only reviewed files", async () => {
@@ -109,7 +127,7 @@ test("Module 1 beta.3: no draft concept lessons, prototypes, tester, teacher too
     "site/media/welcome-poster.jpg": "f73ba9b7859ea00fcd791dc87e2c7985c819e1c59cd0243d5f0dba69f87661da"
   };
   const welcomeOk = p => WELCOME[p] && files.includes("site/js/about.js") && createHash("sha256").update(readFileSync(join(ROOT, p))).digest("hex") === WELCOME[p];
-  assert.deepEqual(files.filter(p => OUT.some(r => r.test(p)) && !welcomeOk(p)), []);
+  assert.deepEqual(files.filter(p => OUT.some(r => r.test(p)) && !welcomeOk(p) && !portraitOk(p)), []);
   // Dec 10, 2026 (22:15, Mr. Bennett, relayed by Scout): the Classroom Readiness Lab only with its approved data, the exact
   // recovered script (530ef0d) and the beta limits (js/readiness-beta.js); otherwise neither file may be present.
   const OR = "site/data/prototypes/orientation.json", OJ = "site/js/orientation.js";

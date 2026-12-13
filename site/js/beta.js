@@ -32,18 +32,121 @@
   "use strict";
   var B = root.SLBuild || {}, doc = root.document;
   if (!B.preview || !root.SL2) return;
-  var LABEL = ["Module 1 beta", "Módulo 1 · versión beta"];
+  var LABEL = ["Module 1 beta", "Módulo 1 · versión beta"];   // the build's scope (preview bar); the navigation says My Modules
+  // Dec 12, 2026 (Mr. Bennett, approved after reviewing live Beta.7): the home is "My Modules" / "Mis módulos". It shows the
+  // course sequence with the course map's own module titles; Module 1 is the only open module, and Modules 2–6 are plain,
+  // noninteractive entries marked "Not in this preview" (no links, no reachable routes, no dates). Progress and Today's
+  // Learning are unchanged. The Spanish "No está en esta vista previa" is a draft (fluent review pending).
+  var NAVL = ["My Modules", "Mis módulos"], NOTIN = ["Not in this preview", "No está en esta vista previa"], OPEN1 = ["Open", "Abierto"];
   var TX = {   // Phase 1 checkpoint strings (approved by Mr. Bennett Dec 10, 22:15; Spanish fluent review signed off, relayed)
     progress: ["My Progress", "Mi progreso"], resources: ["Resources", "Recursos"],
     recent: ["Recently completed", "Completado recientemente"], none: ["No Module 1 lesson finished yet.", "Todavía no has terminado ninguna lección del Módulo 1."],
     finished: ["All cards finished", "Todas las tarjetas terminadas"], just: ["Just finished", "Recién terminada"],
     back: ["Return to this lesson", "Volver a esta lección"],
-    resLead: ["Approved Module 1 resources.", "Recursos aprobados del Módulo 1."], theory: ["Communication Theory Library", "Biblioteca de teorías de la comunicación"],
+    resLead: ["Module 1 resources, the course textbook and public tools.", "Recursos del Módulo 1, el libro de texto del curso y herramientas públicas."], theory: ["Communication Theory Library", "Biblioteca de teorías de la comunicación"],
     resNone: ["The Theory Library didn’t load. Refresh the page to try again.", "La Biblioteca de teorías no se cargó. Vuelve a cargar la página para intentarlo de nuevo."],
     // Dec 10 (22:34; new strings for approval; Spanish machine draft): Today's Learning outside the cleared Module 1 days.
     tlH: ["Today’s Learning", "El aprendizaje de hoy"],
     tlNote: ["In Module 1 beta, Today’s Learning follows the Module 1 class days. Today isn’t one of them, so nothing from another module is shown.", "En el Módulo 1 · versión beta, El aprendizaje de hoy sigue los días de clase del Módulo 1. Hoy no es uno de ellos, así que no se muestra nada de otro módulo."],
-    tlFirst: ["Open the first Module 1 class", "Abrir la primera clase del Módulo 1"], tlOr: ["Or choose a lesson from Module 1 beta.", "O elige una lección del Módulo 1 · versión beta."]
+    tlFirst: ["Open the first Module 1 class", "Abrir la primera clase del Módulo 1"], tlOr: ["Or choose a lesson from My Modules.", "O elige una lección en Mis módulos."]
+  };
+  /* Dec 12, 2026 (Mr. Bennett, after reviewing live Beta.7): Resources restores the official site's public student
+     resources (stevenbennett-hub/speaking-lab main 11bffe8, js/app.js AREAS and the classic #resources, #videos and
+     #references sections), each destination verified on Dec 12. Spanish comes from the official site's own dictionary where
+     it has the text (marked "main"); the rest is a draft for fluent review. Gale is listed as school access (Dec 12: Mr. Bennett confirms students use it on school computers). Held (not linked
+     here): Britannica ProCon (address didn't load), the Heritage Month Research Hub (#unit-3, a later module's anchor),
+     the Persuasive Speech Scorer (a teacher tool), the slide decks (Google sign-in copies; not approved for the preview), Ad
+     Detective (the preview sends it to the Ad Detective preview, which doesn't load), one named student's school video, the Voices of Change links that
+     didn't load or don't match their label (Sotomayor and Malala videos; the Dream text page), and the course-wide areas this preview omits (rubrics, pacing, due dates, assignment guides, course essentials). */
+  var RX = {
+    textbook: [
+      { href: "https://oer.galileo.usg.edu/communication-textbooks/1/", t: ["Textbook (free PDF)", "Libro de texto (PDF gratis)"], d: ["Exploring Public Speaking, Edition 4.2, by Tucker, Barton, and others. Download the full book.", "Exploring Public Speaking, edición 4.2, de Tucker, Barton y otros. Descarga el libro completo."] },
+      { href: "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)", t: ["Textbook (read online)", "Libro de texto (leer en línea)"], d: ["The same book, chapter by chapter, on LibreTexts. Works well on a phone.", "El mismo libro, capítulo por capítulo, en LibreTexts. Funciona bien en el celular."] }
+    ],
+    videos: [   // main VIDEOS[1]
+      ["Sender–Receiver Model of Communication", "https://www.youtube.com/watch?v=Btj94IHVc6I", ["Teacher pick · sender–receiver model", "Recomendado por el maestro · modelo emisor–receptor"]],
+      ["The Communication Process", "https://www.youtube.com/watch?v=7F2C5Z49zCo", ["Sender–receiver model", "Modelo emisor–receptor"]],
+      ["How Communication Works: The Communication Model Explained with Examples", "https://www.youtube.com/watch?v=RgmwgG2B9G8", ["Sender–receiver model with examples", "Modelo emisor–receptor con ejemplos"]],
+      ["Example: Self-Introduction Speech", "https://www.youtube.com/watch?v=Hc3CzrBuF8g", ["Student example", "Ejemplo de estudiante"]],
+      ["My Self Introduction Speech (College Course)", "https://www.youtube.com/watch?v=HGV81MfeMpI", ["College student example", "Ejemplo de estudiante universitario"]],
+      ["The Secret to Overcoming the Fear of Public Speaking", "https://www.youtube.com/watch?v=h0VesrxpscE", ["Sha Nacino · TEDxYouth", "Sha Nacino · TEDxYouth"]],
+      ["How I Overcame My Fear of Public Speaking", "https://www.youtube.com/watch?v=80UVjkcxGmA", ["Danish Dhamani · TEDxKids@SMU", "Danish Dhamani · TEDxKids@SMU"]]
+    ],
+    cite: [
+      { href: "https://www.mybib.com", t: ["MyBib", "MyBib"], d: ["Free APA citation builder. Paste a link, choose APA 7, copy the result.", "Generador gratuito de citas APA. Pega un enlace, elige APA 7 y copia el resultado."] },
+      { href: "https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/general_format.html", t: ["Purdue OWL: APA", "Purdue OWL: APA"], d: ["How to format APA 7 references (free, copyrighted guide).", "Cómo dar formato a referencias APA 7 (guía gratuita con derechos de autor)."] }
+    ],
+    research: [
+      ["https://scholar.google.com", "Google Scholar", ["Search scholarly articles; look for free PDF links.", "Busca artículos académicos; fíjate en los enlaces a PDF gratuitos."]],
+      ["https://core.ac.uk", "CORE", ["Millions of free, open-access research papers.", "Millones de artículos de investigación gratuitos y de acceso abierto."]],
+      ["https://doaj.org", "DOAJ", ["Directory of peer-reviewed open-access journals.", "Directorio de revistas de acceso abierto revisadas por pares."]],
+      ["https://pubmed.ncbi.nlm.nih.gov", "PubMed", ["Health and medical research from the U.S. National Library of Medicine.", "Investigación de salud y medicina de la Biblioteca Nacional de Medicina de EE. UU."]],
+      ["https://www.loc.gov", "Library of Congress", ["Primary sources: photos, letters, recordings, newspapers.", "Fuentes primarias: fotos, cartas, grabaciones, periódicos."]],
+      ["https://www.archives.gov", "National Archives", ["Historical government records and documents.", "Registros y documentos históricos del gobierno."]],
+      ["https://data.census.gov", "U.S. Census data", ["Official population and community statistics.", "Estadísticas oficiales de población y comunidades."]],
+      ["https://www.pewresearch.org", "Pew Research Center", ["Nonpartisan surveys on social issues and media.", "Encuestas imparciales sobre temas sociales y medios."]]
+    ],
+    refs: [   // main REFS (references stay in English, as on a References slide), Module 1 entries only
+      ["Barton, K., & Tucker, B. G. (2021). ", "Exploring public speaking", " (4th ed.). LibreTexts. ", "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)"],
+      ["MyBib. (n.d.). ", "MyBib", " [Citation generator]. ", "https://www.mybib.com"],
+      ["Tucker, B., Barton, K., Burger, A., Drye, J., Hunsicker, C., Mendes, A., & LeHew, M. (2019). ", "Exploring public speaking", " (4.2 ed.). University System of Georgia. ", "https://oer.galileo.usg.edu/communication-textbooks/1"]
+    ],
+    voc: [   // main SPEECHES (spring semester version of the Module 3 entry), each link verified Dec 12; held links omitted (see header)
+      ["gettysburg", 1, ["The Gettysburg Address", "El Discurso de Gettysburg"], "Abraham Lincoln", "1863", ["The Gettysburg Address, as read by Max McLean", "El Discurso de Gettysburg, leído por Max McLean", "https://www.youtube.com/watch?v=avVwQXIUpYM"], ["No recording of Lincoln exists (1863). This is a modern reading.", "No existe ninguna grabación de Lincoln (1863). Esta es una lectura moderna."], ["Abraham Lincoln Online (Bliss copy)", "Abraham Lincoln Online (copia Bliss)", "https://www.abrahamlincolnonline.org/lincoln/speeches/gettysburg.htm"]],
+      ["sotomayor", 2, ["Opening Statement at Her Supreme Court Confirmation Hearing", "Declaración inicial en su audiencia de confirmación a la Corte Suprema"], "Sonia Sotomayor", "2009", null, null, ["Full statement as prepared (hearing transcript, PDF)", "Declaración completa preparada (transcripción de la audiencia, PDF)", "https://epic.org/wp-content/uploads/privacy/sotomayor/sotomoyor_transcript.pdf"]],
+      ["infamy", 2, ["“A Date Which Will Live in Infamy”", "“Una fecha que vivirá en la infamia”"], "Franklin D. Roosevelt", "1941", ["President Franklin Roosevelt’s “Day of Infamy” Speech", "Discurso del “Día de la infamia” del presidente Franklin Roosevelt", "https://www.youtube.com/watch?v=cnCkUY7jJ6k"], null, ["National Archives", "Archivos Nacionales", "https://www.archives.gov/milestone-documents/joint-address-to-congress-declaration-of-war-against-japan"]],
+      ["menchu", 2, ["Nobel Peace Prize Lecture", "Discurso del Premio Nobel de la Paz"], "Rigoberta Menchú Tum", "1992", ["Rigoberta Menchú Tum: Nobel Lecture (NobelPrize.org)", "Rigoberta Menchú Tum: Discurso Nobel (NobelPrize.org)", "https://www.nobelprize.org/prizes/peace/1992/tum/lecture/"], ["Official Nobel page with the lecture. It was given in Spanish; an English translation is available there.", "Página oficial del Nobel con el discurso. Lo pronunció en español; ahí también hay una traducción al inglés."], null],
+      ["heritage", 3, ["“What to the Slave Is the Fourth of July?”", "“¿Qué es para el esclavo el 4 de julio?”"], "Frederick Douglass", "1852", ["“What to the Slave Is the Fourth of July?” Descendants read Frederick Douglass’ speech (NPR)", "“¿Qué es para el esclavo el 4 de julio?” Descendientes leen el discurso de Frederick Douglass (NPR)", "https://www.youtube.com/watch?v=NBe5qbnkqoM"], ["No recording of Douglass exists (1852). This is a modern reading by his descendants.", "No existe ninguna grabación de Douglass (1852). Esta es una lectura moderna hecha por sus descendientes."], ["Full text (Dickinson College, House Divided)", "Texto completo (Dickinson College, House Divided)", "https://housedivided.dickinson.edu/sites/teagle/texts/frederick-douglass-fifth-of-july-speech-1852/"]],
+      ["moon", 4, ["“We Choose to Go to the Moon”", "“Elegimos ir a la Luna”"], "John F. Kennedy", "1962", ["Archive Clip: JFK at Rice University, Sept. 12, 1962", "Clip de archivo: JFK en la Universidad Rice, 12 de septiembre de 1962", "https://www.youtube.com/watch?v=iQV9CAJWlVY"], null, ["Full transcript (The American Presidency Project)", "Transcripción completa (The American Presidency Project)", "https://www.presidency.ucsb.edu/documents/address-rice-university-houston-the-nations-space-effort"]],
+      ["challenger", 5, ["Address on the Challenger Disaster", "Discurso sobre el desastre del Challenger"], "Ronald Reagan", "1986", ["President Reagan’s Address on the Space Shuttle Challenger Disaster", "Mensaje del presidente Reagan sobre el desastre del transbordador espacial Challenger", "https://www.youtube.com/watch?v=OkJZDxX4w6k"], null, ["Ronald Reagan Presidential Library", "Biblioteca Presidencial Ronald Reagan", "https://www.reaganlibrary.gov/archives/speech/address-nation-explosion-space-shuttle-challenger"]],
+      ["oneil", 5, ["Baseball Hall of Fame Induction Speech", "Discurso de ingreso al Salón de la Fama del Béisbol"], "Buck O’Neil", "2006", ["Buck O’Neil Hall of Fame speech, 2006", "Discurso de Buck O’Neil en el Salón de la Fama, 2006", "https://www.youtube.com/watch?v=LtE2I6jsung"], null, ["Full text (Speakola)", "Texto completo (Speakola)", "https://speakola.com/sports/buck-oneil-hall-of-fame-2006"]],
+      ["hope", 5, ["“The Hope Speech”", "“El discurso de la esperanza”"], "Harvey Milk", "1978", ["Harvey Milk: Hope Speech, San Francisco, 1978", "Harvey Milk: Discurso de la esperanza, San Francisco, 1978", "https://www.youtube.com/watch?v=P7wpvL9q4fc"], null, ["Full text (University of Maryland, PDF)", "Texto completo (University of Maryland, PDF)", "https://terpconnect.umd.edu/~jklumpp/ARD/MilkSpeech.pdf"]],
+      ["huerta", 6, ["“How to End Racism”", "“Cómo acabar con el racismo”"], "Dolores Huerta", "TEDx", ["How to End Racism | Dolores Huerta | TEDxOakland", "How to End Racism | Dolores Huerta | TEDxOakland", "https://www.youtube.com/watch?v=MZpIZUsyHZg"], null, null],
+      ["malala", 6, ["Speech to the United Nations Youth Assembly", "Discurso ante la Asamblea Juvenil de las Naciones Unidas"], "Malala Yousafzai", "2013", null, null, ["Full text (Malala Fund)", "Texto completo (Malala Fund)", "https://malala.org/news-and-voices/malala-un-speech"]],
+      ["overcome", 6, ["“We Shall Overcome”", "“Venceremos” (“We Shall Overcome”)"], "Lyndon B. Johnson", "1965", ["Mar. 15, 1965 | LBJ Message to Congress", "15 de marzo de 1965 | Mensaje de LBJ al Congreso", "https://www.youtube.com/watch?v=Rd5MoUk-VXM"], null, ["Full transcript (The American Presidency Project)", "Transcripción completa (The American Presidency Project)", "https://www.presidency.ucsb.edu/documents/special-message-the-congress-the-american-promise"]],
+      ["hamer", 6, ["Testimony Before the Credentials Committee", "Testimonio ante el Comité de Credenciales"], "Fannie Lou Hamer", "1964", ["Fannie Lou Hamer testimony, Democratic National Convention", "Testimonio de Fannie Lou Hamer, Convención Nacional Demócrata", "https://www.youtube.com/watch?v=1EcrotlsH_8"], ["The video title says 1968, but this testimony was given August 22, 1964.", "El título del video dice 1968, pero este testimonio se dio el 22 de agosto de 1964."], ["Full text (American RadioWorks, “Say It Plain”)", "Texto completo (American RadioWorks, “Say It Plain”)", "https://americanradioworks.publicradio.org/features/sayitplain/flhamer.html"]],
+      ["dream", 6, ["“I Have a Dream”", "“Tengo un sueño”"], "Martin Luther King Jr.", "1963", ["Martin Luther King Jr.’s “I Have a Dream” speech in full", "El discurso “Tengo un sueño” de Martin Luther King Jr. completo", "https://www.youtube.com/watch?v=vW8IsNGEDmQ"], null, null],
+      ["mountaintop", 6, ["“I’ve Been to the Mountaintop”", "“He estado en la cima de la montaña”"], "Martin Luther King Jr.", "1968", ["“I’ve Been to the Mountaintop”: In Final Speech, MLK Spoke of Reaching “Promised Land” of Equality", "“I’ve Been to the Mountaintop”: en su último discurso, MLK habló de llegar a la “tierra prometida” de la igualdad", "https://www.youtube.com/watch?v=v5YWS_fYREw"], ["Preview before class.", "Revísalo antes de clase."], ["Full text (AFSCME, licensed from the King Estate)", "Texto completo (AFSCME, con licencia del patrimonio de King)", "https://afscme.org/about/history/mlk/mountaintop/"]],
+      ["ballot", 6, ["“The Ballot or the Bullet”", "“El voto o la bala”"], "Malcolm X", "1964", ["Malcolm X | The Ballot or the Bullet | Historic Speech (1964)", "Malcolm X | The Ballot or the Bullet | Historic Speech (1964)", "https://www.youtube.com/watch?v=F36JI0fhiE4"], null, ["Full text (Teaching American History)", "Texto completo (Teaching American History)", "https://teachingamericanhistory.org/document/the-ballot-or-the-bullet-2/"]]
+    ],
+    later: [   // main VIDEOS[2..6]: public videos for later modules, clearly apart from course lessons
+      [2, [["How to Speak So That People Want to Listen", "https://www.youtube.com/watch?v=eIho2S0ZahI", ["Julian Treasure · TED", "Julian Treasure · TED"]],
+        ["TED’s Secret to Great Public Speaking", "https://www.youtube.com/watch?v=-FOCpMAww28", ["Chris Anderson · TED · building an idea in your listeners’ minds", "Chris Anderson · TED · construir una idea en la mente de tu audiencia"]]]],
+      [3, [["Informative Speech Example by College Student", "https://www.youtube.com/watch?v=XX6AFtF4dYg", ["College student example", "Ejemplo de estudiante universitario"]],
+        ["Informative Speech Example: Know Your Family History", "https://www.youtube.com/watch?v=VoniHhIIiGs", ["Student example", "Ejemplo de estudiante"]],
+        ["Black History Is American History", "https://www.youtube.com/watch?v=9VINtKSpbXw", ["Okalani Dawkins · TEDxYouth@MVHS · student speaker · teacher pick", "Okalani Dawkins · TEDxYouth@MVHS · estudiante orador · recomendado por el maestro"]],
+        ["The Magical Science of Storytelling", "https://www.youtube.com/watch?v=Nj-hdQMa3uA", ["David JP Phillips · TEDx · teacher pick", "David JP Phillips · TEDx · recomendado por el maestro"]]]],
+      [4, [["Demonstration Speech Example", "https://www.youtube.com/watch?v=4qxl8AdW8GQ", ["Student example", "Ejemplo de estudiante"]],
+        ["COMM 110 Demonstration Speech", "https://www.youtube.com/watch?v=NZseFG4p__4", ["College student example", "Ejemplo de estudiante universitario"]],
+        ["Sample Student Demonstration Speeches", "https://courses.lumenlearning.com/publicspeakingprinciples/chapter/heather-pedersons-demonstration-speech-how-to-make-kimbap-cc-by-nc-nd/", ["Lumen Learning · how to make kimbap", "Lumen Learning · cómo hacer kimbap"]]]],
+      [5, [["The Magical Science of Storytelling", "https://www.youtube.com/watch?v=Nj-hdQMa3uA", ["David JP Phillips · TEDx · teacher pick", "David JP Phillips · TEDx · recomendado por el maestro"]]]],
+      [6, [["Monroe’s Motivated Sequence Explained", "https://www.youtube.com/watch?v=NdrJX5b4R-0", ["Communication Studies · best for College", "Communication Studies · ideal para universidad"]],
+        ["Sample Persuasive Speech with Commentary", "https://www.youtube.com/watch?v=oCTk6xzO0Ks", ["Monroe’s sequence, annotated", "La secuencia de Monroe, con comentarios"]],
+        ["Persuasive Speech Example for College Students", "https://www.youtube.com/watch?v=Juv_T-rtZ4Y", ["Monroe’s sequence · best for College", "La secuencia de Monroe · ideal para universidad"]]]]
+    ]
+  };
+  var RTX = {   // headings and notes: "main" = the official site's own wording; the rest are drafts (fluent review pending)
+    textbook: ["Textbook", "Libro de texto"], guide: ["Classroom Guide", "Guía de la clase"],
+    guideD: ["Day 1 routines and procedures: materials, the journal, attendance, leaving the room, deadlines, technology and email.", "Rutinas y procedimientos del primer día: materiales, el diario, la asistencia, salir del salón, fechas de entrega, tecnología y correo."],
+    videos: ["Module 1 example videos", "Videos de ejemplo del Módulo 1"],
+    videosLead: ["Watch real speeches before you write yours. Videos open on YouTube in a new tab. Notice what works and what you would do differently.", "Mira discursos reales antes de escribir el tuyo. Los videos se abren en YouTube en una pestaña nueva (en inglés). Fíjate en lo que funciona y en lo que harías diferente."],   // main
+    cite: ["Citation tools", "Herramientas para citar"], howCite: ["How to cite the textbook in your speech", "Cómo citar el libro de texto en tu discurso"],   // main (howCite)
+    inWriting: ["In writing:", "Por escrito:"], outLoud: ["Out loud:", "En voz alta:"], according: ["“According to ", "“Según "], byTucker: [", a textbook by Barbara Tucker and her colleagues, …”", ", un libro de texto de Barbara Tucker y sus colegas, …”"],   // main
+    research: ["Research without a district account", "Investigar sin cuenta del distrito"],   // main
+    gale: ["Gale In Context: Opposing Viewpoints", "Gale In Context: Opposing Viewpoints"],
+    galeD: ["Our research database. Use the Peer-Reviewed filter for scholarly articles and the Cite tool for APA.", "Nuestra base de datos de investigación. Usa el filtro Peer-Reviewed para artículos académicos y la herramienta Cite para APA."],   // main
+    galeTag: ["School access", "Acceso escolar"], galeNote: ["Open it on a school computer. It isn’t open to the public without the school’s access.", "Ábrela en una computadora de la escuela. No está abierta al público sin el acceso de la escuela."],
+    schoolH: ["School research database", "Base de datos de investigación de la escuela"],
+    researchNote: ["Public websites outside Speaking Lab. Research assignments begin in a later module.", "Sitios web públicos fuera de Speaking Lab. Las tareas de investigación empiezan en un módulo posterior."],
+    library: ["Your public library", "Tu biblioteca pública"], libraryD: ["A free library card often unlocks databases from home. Ask your local library.", "Una tarjeta de biblioteca gratuita a menudo da acceso a bases de datos desde casa. Pregunta en tu biblioteca local."],   // main
+    refs: ["Reference list", "Lista de referencias"],
+    refsLead: ["Sources this page uses, in APA 7 format. Your References slide should look like this.", "Fuentes que usa esta página, en formato APA 7. Tu diapositiva de Referencias debe verse así. (Las referencias se dejan en inglés, como en tu diapositiva.)"],
+    later: ["Beyond Module 1: public example videos", "Más allá del Módulo 1: videos públicos de ejemplo"],
+    laterNote: ["Public videos for the speeches in later modules. They are outside links, not course lessons; those modules aren’t in this preview.", "Videos públicos para los discursos de módulos posteriores. Son enlaces externos, no lecciones del curso; esos módulos no están en esta vista previa."],
+    voc: ["Voices of Change", "Voces del cambio"],   // main
+    vocLead: ["Speeches that changed the world, each matched to a module (Modules 2–6 aren’t in this preview). Outside links: watch the speech, then read it at its source.", "Discursos que cambiaron el mundo, cada uno relacionado con un módulo (los módulos 2 a 6 no están en esta vista previa). Enlaces externos: mira el discurso y luego léelo en su fuente."],
+    watch: ["Watch", "Ver"], read: ["Read", "Leer"],   // main
+    module: ["Module ", "Módulo "], newTab: [" (opens in a new tab)", " (se abre en una pestaña nueva)"]
   };
   var es = function () { return (doc.documentElement.lang || "").indexOf("es") === 0; };
   var t = function (k) { return TX[k][es() ? 1 : 0]; };
@@ -72,7 +175,16 @@
     "html.sl-m1beta #sl2 .app-ach>.sl2-btns>:not([data-mywork]){display:none!important}" +
     // Dec 10 (22:34): the unit line ("Communication Essentials … Module 1 Review") needs Module Review, which this beta omits.
     "html.sl-m1beta .sk-unitline{display:none!important}" +
-    ".m1b-note{max-width:760px;margin:24px auto;padding:0 16px}.m1b-note .btn{margin-top:8px}";
+    ".m1b-note{max-width:760px;margin:24px auto;padding:0 16px}.m1b-note .btn{margin-top:8px}" +
+    // Dec 12: My Modules (Module 1 open; Modules 2–6 plain entries, no links).
+    ".m1b-mods{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}.m1b-mod{padding:14px 16px;border:1px solid var(--line,#C9CED8);border-radius:14px;background:var(--app-surface,#fff)}" +
+    ".m1b-mod.is-open{border-left:5px solid var(--accent,#14666C)}.m1b-modh{margin:0;font-size:1.1em;font-weight:800}.m1b-modn{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--app-muted,inherit)}" +
+    ".m1b-mod.is-open .m1b-list{margin-top:12px}.m1b-mod.is-off{background:transparent;border-style:dashed}.m1b-mod.is-off .m1b-modh{font-weight:700;color:var(--app-muted,inherit)}.m1b-not{margin:4px 0 0;font-size:14px;font-weight:700;color:var(--app-muted,inherit)}" +
+    // Dec 12: restored Resources (outside links with a short description; one column on a phone).
+    ".m1b-res{max-width:880px}.m1b-res section{margin:0 0 28px}.m1b-rl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}" +
+    ".m1b-rl li{padding:12px 16px;border:1px solid var(--line,#C9CED8);border-radius:12px;background:var(--app-surface,#fff);display:grid;gap:4px;min-width:0}" +
+    ".m1b-rl a{font-weight:700;overflow-wrap:anywhere}.m1b-rd{font-size:15px;color:var(--app-muted,inherit)}" +
+    ".m1b-res .sl2-h3{margin:18px 0 0}.m1b-howcite{margin-top:14px}.m1b-refs p{padding-left:2em;text-indent:-2em;overflow-wrap:anywhere}";
   doc.head.appendChild(css);
   function hasPath() { try { return !!localStorage.getItem("speakup-path"); } catch (e) { return false; } }
   function allowed(h) {
@@ -82,7 +194,7 @@
     if (p[0] === "m1beta" || p[0] === "start" || p[0] === "today") return true;
     if (p[0] === "progress") return true;                                         // Phase 1: My Progress
     if (p[0] === "preferences" && !p[1]) return true;
-    if (p[0] === "games" && (!p[1] || /^(impromptu|switch-sides|back-to-back)$/.test(p[1])) && !p[2]) return true;   // checkpoint 2: Speech Games (js/games.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
+    if (p[0] === "games" && (!p[1] || /^(impromptu|switch-sides|back-to-back|tongue-twisters)$/.test(p[1])) && !p[2]) return true;   // checkpoint 2: Speech Games (js/games.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
     if (p[0] === "about" && !p[1] && root.SLAbout) return true;                   // checkpoint 3: About Speaking Lab (js/about.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
     if (p[0] === "resources" && !p[1]) return true;                               // Phase 1: Resources (this file's approved-only view)
     if (p[0] === "unit" && p[1] === "1" && (p[2] === "today" || (p[2] === "day" && /^\d{4}-\d{2}-\d{2}$/.test(p[3] || "")))) return true;
@@ -107,7 +219,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function homeLink() {
     var nav = doc.querySelector("header nav.links"), a = nav && nav.querySelector("a[href='#/'], a[href='#/m1beta']");
-    if (a) { a.setAttribute("href", "#/m1beta"); a.textContent = LABEL[es() ? 1 : 0]; }
+    if (a) { a.setAttribute("href", "#/m1beta"); a.textContent = NAVL[es() ? 1 : 0]; }
     var brand = doc.querySelector("header .brand"); if (brand) brand.setAttribute("href", "#/m1beta");
     if (nav && a) {
       var td = nav.querySelector("a[data-m1b-today]");
@@ -131,8 +243,14 @@
   root.SL2.addRoute("m1beta", {
     view: function () {
       var e = es() ? 1 : 0;
-      return '<section class="m1b-home" aria-labelledby="m1b-h"><h1 id="m1b-h">' + esc(LABEL[e]) + '</h1><p><a class="btn primary" href="#/today" data-m1b-start>' + esc(e ? "Empezar el aprendizaje de hoy" : "Start Today’s Learning") + ' →</a>' + (root.SLGames ? ' <a class="btn" href="#/games" data-m1b-games-home>' + esc(e ? "Juegos de expresión oral" : "Speech Games") + " →</a>" : "") + '</p><ul class="m1b-list">' +
-        LESSONS.map(function (l) { return '<li><a href="#/concept/' + encodeURIComponent(l.id) + '" lang="' + (e ? "es" : "en") + '">' + esc((l.title && (e ? l.title.es : l.title.en)) || l.id) + "</a></li>"; }).join("") + "</ul></section>";
+      var X = root.SL2, mt = function (n) { var u = X && X.unitById ? X.unitById(n) : null; return u ? (e && u.titleEs ? u.titleEs : (X.trText ? X.trText(u.title) : u.title)) : ""; };
+      var mod = function (n) { return (e ? "Módulo " : "Module ") + n; };
+      return '<section class="m1b-home" aria-labelledby="m1b-h"><h1 id="m1b-h">' + esc(NAVL[e]) + '</h1><p><a class="btn primary" href="#/today" data-m1b-start>' + esc(e ? "Empezar el aprendizaje de hoy" : "Start Today’s Learning") + ' →</a>' + (root.SLGames ? ' <a class="btn" href="#/games" data-m1b-games-home>' + esc(e ? "Juegos de expresión oral" : "Speech Games") + " →</a>" : "") + "</p>" +
+        '<ol class="m1b-mods">' +
+        '<li class="m1b-mod is-open" data-m1b-mod="1"><h2 class="m1b-modh" id="m1b-m1-h"><span class="m1b-modn">' + esc(mod(1)) + '</span> <span data-notr>' + esc(mt(1)) + '</span> <span class="m1b-tag">' + esc(OPEN1[e]) + '</span></h2><ul class="m1b-list" aria-labelledby="m1b-m1-h">' +
+        LESSONS.map(function (l) { return '<li><a href="#/concept/' + encodeURIComponent(l.id) + '" lang="' + (e ? "es" : "en") + '">' + esc((l.title && (e ? l.title.es : l.title.en)) || l.id) + "</a></li>"; }).join("") + "</ul></li>" +
+        [2, 3, 4, 5, 6].map(function (n) { return '<li class="m1b-mod is-off" data-m1b-mod="' + n + '"><p class="m1b-modh"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span></p><p class="m1b-not">' + esc(NOTIN[e]) + "</p></li>"; }).join("") +
+        "</ol></section>";
     },
     after: function () { homeLink(); var h = doc.getElementById("m1b-h"); if (h) { h.setAttribute("tabindex", "-1"); } }
   });
@@ -146,11 +264,43 @@
     view: function () {
       var e = es() ? 1 : 0, list = theoryEntries();
       return '<div class="wrap sl2 app-view app-res m1b-res" id="sl2-main" data-notr><h1 class="sl2-h1">' + esc(t("resources")) + '</h1><p class="sl2-lead">' + esc(t("resLead")) + "</p>" +
+        resTop(e) +
         '<section aria-labelledby="m1b-th-h"><h2 class="sl2-h2" id="m1b-th-h">' + esc(t("theory")) + "</h2>" +
         (list ? '<ul class="m1b-list">' + list.map(function (x) { return '<li><a href="#/theory/' + encodeURIComponent(x.id) + '" lang="' + (e ? "es" : "en") + '">' + esc((x.title && (e ? x.title.es : x.title.en)) || x.id) + "</a></li>"; }).join("") + "</ul>"
-          : '<p class="sl2-small">' + esc(t("resNone")) + "</p>") + "</section></div>";
+          : '<p class="sl2-small">' + esc(t("resNone")) + "</p>") + "</section>" + resRest(e) + "</div>";
     }
   });
+
+  function ext(href, label, e, en) {   // an outside link: new tab, said in words for screen readers
+    return '<a href="' + esc(href) + '" target="_blank" rel="noopener"' + (en && e ? ' lang="en"' : "") + ">" + esc(label) + ' <span aria-hidden="true">↗</span><span class="sr">' + esc(RTX.newTab[e]) + "</span></a>";
+  }
+  function sec(id, title, inner, lead) { return '<section class="m1b-rsec" aria-labelledby="m1b-' + id + '-h"><h2 class="sl2-h2" id="m1b-' + id + '-h">' + esc(title) + "</h2>" + (lead ? '<p class="sl2-small">' + esc(lead) + "</p>" : "") + inner + "</section>"; }
+  function card(a, d, attr) { return "<li" + (attr || "") + ">" + a + (d ? '<span class="m1b-rd">' + esc(d) + "</span>" : "") + "</li>"; }
+  function vidList(L, e, attr) { return '<ul class="m1b-rl">' + L.map(function (v) { return card(ext(v[1], v[0], e, true), v[2][e], attr); }).join("") + "</ul>"; }
+  function resTop(e) {
+    return sec("tb", RTX.textbook[e], '<ul class="m1b-rl">' + RX.textbook.map(function (x) { return card(ext(x.href, x.t[e], e) , x.d[e], ' data-m1b-res="textbook"'); }).join("") + "</ul>") +
+      sec("cg", RTX.guide[e], '<ul class="m1b-rl"><li><a href="#/concept/u1-classroom-orientation/guide" data-m1b-guide>' + esc(RTX.guide[e]) + ' →</a><span class="m1b-rd">' + esc(RTX.guideD[e]) + "</span></li></ul>");
+  }
+  function resRest(e) {
+    var X = root.SL2, title = function (n) { var u = X && X.unitById ? X.unitById(n) : null; return u ? (e && u.titleEs ? u.titleEs : (X.trText ? X.trText(u.title) : u.title)) : ""; };
+    return sec("vid", RTX.videos[e], vidList(RX.videos, e, ' data-m1b-res="video1"'), RTX.videosLead[e]) +
+      sec("ci", RTX.cite[e], '<ul class="m1b-rl">' + RX.cite.map(function (x) { return card(ext(x.href, x.t[e], e), x.d[e], ' data-m1b-res="cite"'); }).join("") + "</ul>" +
+        '<div class="m1b-howcite"><h3 class="sl2-h3">' + esc(RTX.howCite[e]) + "</h3><p><b>" + esc(RTX.inWriting[e]) + "</b> (Tucker et al., 2019)</p><p><b>" + esc(RTX.outLoud[e]) + "</b> " + esc(RTX.according[e]) + '<i lang="en">Exploring Public Speaking</i>' + esc(RTX.byTucker[e]) + "</p></div>") +
+      // Dec 12 (Mr. Bennett): students use Gale routinely on school computers; labeled as school access, never as public access.
+      sec("gl", RTX.schoolH[e], '<ul class="m1b-rl"><li data-m1b-res="gale">' + ext("https://go.gale.com/ps/start.do?p=OVIC&u=kans93560", RTX.gale[e], e, true) + ' <span class="m1b-tag">' + esc(RTX.galeTag[e]) + '</span><span class="m1b-rd">' + esc(RTX.galeD[e]) + '</span><span class="m1b-rd"><b>' + esc(RTX.galeNote[e]) + "</b></span></li></ul>") +
+      sec("rs", RTX.research[e], '<ul class="m1b-rl">' + RX.research.map(function (x) { return card(ext(x[0], x[1], e, true), x[2][e], ' data-m1b-res="research"'); }).join("") +
+        "<li><b>" + esc(RTX.library[e]) + '</b><span class="m1b-rd">' + esc(RTX.libraryD[e]) + "</span></li></ul>", RTX.researchNote[e]) +
+      sec("rf", RTX.refs[e], '<div class="m1b-refs" lang="en">' + RX.refs.map(function (r) { return '<p data-m1b-res="ref">' + esc(r[0]) + "<i>" + esc(r[1]) + "</i>" + esc(r[2]) + ext(r[3], r[3], 0) + "</p>"; }).join("") + "</div>", RTX.refsLead[e]) +
+      sec("vc", RTX.voc[e], [1, 2, 3, 4, 5, 6].map(function (n) {
+        var L = RX.voc.filter(function (v) { return v[1] === n; }); if (!L.length) return "";
+        return '<h3 class="sl2-h3">' + esc(RTX.module[e] + n + (title(n) ? ": " + title(n) : "")) + '</h3><ul class="m1b-rl">' + L.map(function (v) {
+          return '<li data-m1b-res="voc" data-voc="' + esc(v[0]) + '"><b>' + esc(v[2][e]) + '</b><span class="m1b-rd">' + esc(v[3] + " · " + v[4]) + "</span>" +
+            (v[5] ? '<span>' + esc(RTX.watch[e]) + ": " + ext(v[5][2], v[5][e], e, v[5][0] === v[5][1]) + "</span>" : "") + (v[6] ? '<span class="m1b-rd">' + esc(v[6][e]) + "</span>" : "") +
+            (v[7] ? '<span>' + esc(RTX.read[e]) + ": " + ext(v[7][2], v[7][e], e, v[7][0] === v[7][1]) + "</span>" : "") + "</li>";
+        }).join("") + "</ul>";
+      }).join(""), RTX.vocLead[e]) +
+      sec("lt", RTX.later[e], RX.later.map(function (g) { return '<h3 class="sl2-h3">' + esc(RTX.module[e] + g[0] + (title(g[0]) ? ": " + title(g[0]) : "")) + "</h3>" + vidList(g[1], e, ' data-m1b-res="later"'); }).join(""), RTX.laterNote[e]);
+  }
 
   /* ---------- Dec 10 (22:34): Today's Learning only on the cleared Module 1 class days ----------
      The beta's cleared class days are w01d1–w02d5 (beta.3). On any other date (before the term starts, after Module 1, a
@@ -272,6 +422,7 @@
     doc.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-sl2-path]")) setTimeout(guard, 0); });
     if (!allowed(location.hash)) location.replace(landing(location.hash)); else if (/^#\/(m1beta|progress|resources)/.test(location.hash)) root.SL2.refresh && root.SL2.refresh();
     fixProgress(); fixToday(); fixPrefs(); fixTheory();
-    new MutationObserver(function () { homeLink(); }).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    // Dec 12: Resources and My Modules are drawn in the reader's language, so a language switch draws them again.
+    new MutationObserver(function () { homeLink(); if (/^#\/(resources|m1beta)\/?$/.test(location.hash) && root.SL2.refresh) root.SL2.refresh(); }).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] });
   });
 })(window);

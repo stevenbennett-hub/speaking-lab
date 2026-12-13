@@ -51,7 +51,34 @@
   function textsOf(v) { return Array.isArray(v) ? v.map(String) : str(v) ? [v] : []; }
   // TA6.2 (Mr. Bennett, Dec 2, 15:29): a card with sequence: false stays in the file (its id, records and links stay valid)
   // but is no longer part of the lesson's sequence (orientation c17 moved to the interview lesson).
-  function cardsFor(lesson, path) { return (lesson.cards || []).filter(function (c) { var p = c.path || "all"; return c.sequence !== false && (p === "all" || p === path); }); }
+  function cardsFor(lesson, path) {
+    var cs = (lesson.cards || []).filter(function (c) { var p = c.path || "all"; return c.sequence !== false && (p === "all" || p === path); });
+    return lesson.id === DAY1.lesson ? day1Order(lesson, cs.filter(function (c) { return DAY1.guide.indexOf(c.id) < 0; })) : cs;
+  }
+  /* Dec 12, 2026 (Mr. Bennett, after reviewing live Beta.7): Day 1 gets students talking in the first two minutes. The lesson
+     file is unchanged (its cleared text, card ids, saved records and recordings stay valid). Only the order the cards are
+     shown in changes: the picture-led Mateo card (c02) follows the opening card, and the procedural cards (materials, the
+     journal routine, attendance, leaving the room, our space, deadlines, speeches, technology, email) move word for word to
+     the Classroom Guide (#/concept/u1-classroom-orientation/guide), linked from the lesson and from Resources. Safety (c14),
+     academic integrity, words, presence, respect for speakers and the Readiness Lab stay on Day 1. */
+  var DAY1 = { lesson: "u1-classroom-orientation", order: ["c01", "c02", "c18", "c19", "c16", "c03", "c07", "c13", "c14", "c20"], guide: ["c04", "c05", "c06", "c08", "c09", "c10", "c11", "c12", "c15"] };
+  function day1Order(L, cs) {
+    var all = L.cards || [], rank = function (c) { var k = DAY1.order.indexOf(c.id); return k < 0 ? DAY1.order.length + all.indexOf(c) : k; };
+    return cs.slice().sort(function (a, b) { return rank(a) - rank(b); });
+  }
+  /** The Classroom Guide's cards (Day 1's procedural cards, in their original order), on this pathway. */
+  function guideCards(L, path) {
+    if (!L || L.id !== DAY1.lesson) return [];
+    return (L.cards || []).filter(function (c) { var p = c.path || "all"; return DAY1.guide.indexOf(c.id) >= 0 && (p === "all" || p === path); });
+  }
+  /** A saved place on a card that moved to the Classroom Guide resumes at the next Day 1 card after it (original order). */
+  function resumeCard(L, saved, cards) {
+    if (!L || L.id !== DAY1.lesson || !saved || DAY1.guide.indexOf(saved) < 0) return saved;
+    var all = L.cards || [], ids = cards.map(function (c) { return c.id; }), k = -1;
+    all.forEach(function (c, j) { if (c.id === saved) k = j; });
+    for (var j = k + 1; j < all.length; j++) if (ids.indexOf(all[j].id) >= 0) return all[j].id;
+    return saved;
+  }
 
   /* ---------- validation ---------- */
   /** A collector: errors block publishing; warnings are for review. Each entry is "where: what". */
@@ -1006,7 +1033,16 @@
     practiceNote: ["Practice: try as many times as you like. It isn't graded.", "Práctica: inténtalo las veces que quieras. No se califica."],
     checkBtn: ["Check my response", "Comprobar mi respuesta"],
     // Nov 28 (finding 003): scenario questions on example cards (data/learn/scenarios/, draft until approved).
-    scenKick: ["Try it · What would you do?", "Inténtalo · ¿Qué harías?"], sceneThink: ["Think about it:", "Piénsalo:"], pilotQ: ["What could you do to help without taking over?", "¿Qué podrías hacer para ayudar sin quitarle la palabra?"], pilotTry: ["Answer with a partner, or jot a quick note.", "Responde con un compañero o escribe una nota breve."], sceneDesc: ["Picture description", "Descripción de la imagen"], sceneDlg: ["Short scene (optional)", "Escena breve (opcional)"], afterHead: ["What happened next", "Lo que pasó después"], scenCompare: ["Compare two examples from the lesson", "Compara dos ejemplos de la lección"], chooseFirst: ["Choose an answer first, then check it.", "Primero elige una respuesta y luego revísala."],
+    scenKick: ["Try it · What would you do?", "Inténtalo · ¿Qué harías?"], sceneThink: ["Think about it:", "Piénsalo:"], pilotQ: ["What could you do to help without taking over?", "¿Qué podrías hacer para ayudar sin quitarle la palabra?"], pilotTry: ["Answer with a partner, or jot a quick note.", "Responde con un compañero o escribe una nota breve."],
+    // Dec 12 (Day 1 talk first; new wording, instructor and fluent Spanish review pending: DAY1_REVIEW).
+    pilotPracH: ["While you talk, practice:", "Mientras conversan, practiquen:"], pilotListen: ["Listen to your partner.", "Escucha a tu compañero."],
+    pilotWait: ["Let your partner finish before you answer.", "Deja que tu compañero termine antes de responder."], pilotDisagree: ["If you disagree, say so respectfully.", "Si no estás de acuerdo, dilo con respeto."],
+    pilotMore: ["We talked. Show the explanation", "Ya conversamos. Mostrar la explicación"],
+    guideLink: ["Classroom Guide: materials, passes, devices, deadlines and emailing your teacher", "Guía de la clase: materiales, permisos para salir, dispositivos, fechas de entrega y correo a tu profesor"],
+    guideH: ["Classroom Guide", "Guía de la clase"], guideEyebrow: ["Module 1 · How our classroom runs", "Módulo 1 · Cómo funciona nuestra clase"],
+    guideLead: ["Routines and procedures from Day 1, in the same words, so you can look them up any time. Open a topic to read it.", "Rutinas y procedimientos del primer día, con las mismas palabras, para que los consultes cuando quieras. Abre un tema para leerlo."],
+    guideSafety: ["Emergency procedures stay in the Day 1 lesson:", "Los procedimientos de emergencia siguen en la lección del primer día:"], guideSafetyLink: ["A Safe Classroom", "Un salón seguro"],
+    guideBack: ["Back to where you were", "Volver adonde estabas"], guideBackLesson: ["Back to the lesson", "Volver a la lección"],sceneDesc: ["Picture description", "Descripción de la imagen"], sceneDlg: ["Short scene (optional)", "Escena breve (opcional)"], afterHead: ["What happened next", "Lo que pasó después"], scenCompare: ["Compare two examples from the lesson", "Compara dos ejemplos de la lección"], chooseFirst: ["Choose an answer first, then check it.", "Primero elige una respuesta y luego revísala."],
     // Finding 011: Check the Goal must be answered correctly before the lesson; feedback guides without giving the answer away.
     tryAgainGate: ["Look back at the learning objective, then choose again. Try as many times as you need; it's never graded.", "Vuelve a leer el objetivo de aprendizaje y elige otra vez. Inténtalo las veces que necesites; nunca se califica."],
     right: ["Correct.", "Correcto."], notYet: ["Not yet.", "Todavía no."], yourChoice: ["Your choice", "Tu elección"],
@@ -1107,7 +1143,10 @@
     var prompt = a.prompt ? '<p class="lr-scene-prompt"><b>' + ui("sceneThink", o) + "</b> " + esc(pick(a.prompt)) + "</p>" : "";
     // Dec 11 pilot (picture-led Day 1, Mr. Bennett): on the pilot card the question and a partner-or-note invitation come
     // right after the picture, before the card's own takeaway text.
-    if (o.pilotScene && !forPrint) prompt = '<div class="lr-scene-prompt lr-pilot-q"><p><b>' + ui("pilotQ", o) + '</b></p><p>' + ui("pilotTry", o) + "</p></div>";
+    // Dec 12: listening, giving the speaker time and respectful disagreement are named as three short things to practice
+    // while partners talk (the explanation itself follows the talk: cardBody).
+    if (o.pilotScene && !forPrint) prompt = '<div class="lr-scene-prompt lr-pilot-q"><p><b>' + ui("pilotQ", o) + '</b></p><p>' + ui("pilotTry", o) + "</p>" +
+      '<p class="lr-pilot-prh">' + ui("pilotPracH", o) + '</p><ul class="lr-pilot-practice"><li>' + ui("pilotListen", o) + "</li><li>" + ui("pilotWait", o) + "</li><li>" + ui("pilotDisagree", o) + "</li></ul></div>";
     if (forPrint) return '<section class="lr-scene" data-lr-scene="' + esc(slot || "") + '"><h3 class="lr-h4">' + esc(pick(a.title)) + "</h3>" + fig + prompt + "</section>";
     var desc = '<details class="lr-scene-desc"' + (o.pilotScene ? " open" : "") + '><summary>' + ui("sceneDesc", o) + '</summary><p lang="' + l2 + '">' + esc(pick(a.alt)) + "</p></details>";
     var dlg = a.dialogue && Array.isArray(a.dialogue[l2]) ? '<details class="lr-scene-dlg"><summary>' + ui("sceneDlg", o) + '</summary><ol class="lr-scene-lines" lang="' + l2 + '">' +
@@ -1364,6 +1403,25 @@
   var PILOT = { "u1-classroom-orientation/c02": true };   // Dec 11 picture-led Day 1 pilot (one card)
   // Pilot wording (pilotQ/pilotTry, EN+ES): approved by Mr. Bennett for the public prototype preview only, Dec 12, 2026; independent fluent Spanish review pending (follows the preview). The release test reads this record.
   var PILOT_REVIEW = { publicPreview: "approved 2026-12-12", fluentSpanish: "pending" };
+  // Dec 12 (Day 1 talk first, Classroom Guide): the change was approved by Mr. Bennett; the new strings (pilotPrac*,
+  // pilotMore, guide*) are Claude's drafts awaiting his wording review and independent fluent Spanish review.
+  var DAY1_REVIEW = { change: "approved 2026-12-12", wording: "pending", fluentSpanish: "pending" };
+  function pilotArtOf(L, c, o, forPrint) { return PILOT[(L && L.id) + "/" + c.id] && !forPrint && L && o.art && o.art[L.id] && o.art[L.id].scenes ? o.art[L.id].scenes[c.id] : null; }
+  /** Day 1's Classroom Guide: the procedural cards, word for word, each folded under its heading, with the same Listen
+      control (the same recordings: the text is unchanged). Reference only: nothing is recorded, required or scored. */
+  function guideHtml(L, o, back) {
+    var cards = guideCards(L, o.path);
+    return '<div class="lr-lesson lr-guide" data-notr data-lr-guide="' + esc(L.id) + '">' +
+      '<div class="lr-head"><p class="app-eyebrow">' + ui("guideEyebrow", o) + '</p><h1 class="sl2-h1 lr-title" id="lr-guide-h" tabindex="-1">' + ui("guideH", o) + "</h1>" +
+      '<p class="lr-summary">' + ui("guideLead", o) + '</p><p class="lr-guide-back sl2-noprint"><a href="' + esc(back || "#/concept/" + L.id) + '" data-lr-guide-back>← ' + ui(back ? "guideBack" : "guideBackLesson", o) + "</a></p></div>" +
+      '<div class="lr-guide-list">' + cards.map(function (c) {
+        return '<details class="lr-guide-item" data-lr-gcard="' + esc(c.id) + '"><summary><h2 class="lr-h3">' + esc(plain(c.heading, o)) + "</h2></summary>" +
+          '<div class="lr-guide-body">' + narr(o, "concept:" + L.id + ":" + c.id, "card") + '<div class="lr-content">' + cardBody(L, c, o, false) + "</div></div></details>";
+      }).join("") + "</div>" +
+      '<p class="lr-guide-safe" role="note"><b>' + ui("guideSafety", o) + '</b> <a href="#/concept/' + esc(L.id) + '/card/c14">' + ui("guideSafetyLink", o) + "</a></p>" +
+      '<p class="sr" role="status" aria-live="polite" id="lr-live"></p></div>';
+  }
+  function guideLinkHtml(L, o) { return L && L.id === DAY1.lesson ? '<p class="lr-guidelink sl2-noprint"><a href="#/concept/' + esc(L.id) + '/guide" data-lr-guidelink>' + ui("guideLink", o) + " →</a></p>" : ""; }
   function cardBody(L, c, o, forPrint) {
     var vocab = {}; (L.vocabulary || []).forEach(function (v) { vocab[v.id] = v; });
     var out = [];
@@ -1378,7 +1436,10 @@
     // this card; every other card keeps its order. Narration still reads the card's own text, unchanged.
     var pilotArt = PILOT[(L && L.id) + "/" + c.id] && !forPrint && L && o.art && o.art[L.id] && o.art[L.id].scenes ? o.art[L.id].scenes[c.id] : null;
     if (pilotArt) out.push(sceneHtml(pilotArt, Object.assign({}, o, { pilotScene: true }), forPrint, L.id + "/" + c.id));
-    if (c.body) out.push(T("p", chunkBody(c.body), o));
+    // Dec 12 (Day 1 talk first): on the pilot card the partner response comes before the explanation. The card's own text
+    // (unchanged) and its Listen control (the same recording) open after the talk; print shows the text as always.
+    if (pilotArt && c.body) out.push('<details class="lr-pilot-more"><summary class="btn">' + ui("pilotMore", o) + "</summary>" + narr(o, "concept:" + L.id + ":" + c.id, "card") + T("p", chunkBody(c.body), o) + "</details>");
+    else if (c.body) out.push(T("p", chunkBody(c.body), o));
     // Finding 027 (Nov 29, draft): The Bulldog Speaking Way poster and Duke's per-skill coaching panels (SLSpeakingWay).
     if (root.SLSpeakingWay && c.speakingWay) out.push(root.SLSpeakingWay.graphic(o.lang === "es" ? "es" : "en", { idx: c.id, links: !!c.speakingWayLinks && !forPrint }));
     if (root.SLSpeakingWay && c.speakingWayLetter) out.push(root.SLSpeakingWay.coach(c.speakingWayLetter, o.lang === "es" ? "es" : "en", { forPrint: !!forPrint }));
@@ -1529,14 +1590,15 @@
         // visible on a district laptop without scrolling; Enlarge shows it full size. The approved file is unchanged.
         (c.image && c.image.layout === "hero" ? figure(o.scenarios && o.scenarios[L.id + ":" + c.id] && o.scenarios[L.id + ":" + c.id].hook ? Object.assign({}, c.image, { hook: true }) : c.image, o, false) : "") +
         (c.path === "col" ? '<p class="lr-kicker lr-colkick">' + ui("college", o) + "</p>" : "") + reviewIntro +
-        T("h2", c.heading, o, "lr-h2", true).replace("<h2", '<h2 id="lr-h" tabindex="-1"') + narr(o, "concept:" + L.id + ":" + c.id, "card") +
+        T("h2", c.heading, o, "lr-h2", true).replace("<h2", '<h2 id="lr-h" tabindex="-1"') + (pilotArtOf(L, c, o, false) && c.body ? "" : narr(o, "concept:" + L.id + ":" + c.id, "card")) +   // Dec 12: the pilot card's Listen opens with its explanation
+
         '<div class="lr-content">' + cardBody(L, c, o, false) + "</div>" + (o.lsBox || "") /* Finding 019: the student's learning supports (js/supports.js) */ +
         (o.teacher ? tnotes(o, '<p class="lr-meta">' + esc(c.id) + " · " + esc(c.type) + (c.path && c.path !== "all" ? " · " + esc(c.path) : "") + " · " + (c.sourceIds || []).map(esc).join(", ") + "</p>") : "") + "</article>";
     var nav = '<div class="lr-nav sl2-noprint"><button type="button" class="btn lr-back" data-lr-go="' + (i - 1) + '"' + (i === 0 ? " disabled" : "") + ">← " + ui("back", o) + "</button>" +
       (end ? "" : '<button type="button" class="btn primary lr-next" data-lr-go="' + (i + 1) + '">' + ui(i === n - 1 ? "finish" : "cont", o) + " →</button>") + "</div>";
     return '<div class="lr-lesson" data-notr data-lr-lesson="' + esc(L.id) + '" data-lr-index="' + i + '">' +
       '<div class="lr-head"><p class="app-eyebrow">' + (P.kind === "extended" ? ui("extended", o) : o.lang === "es" ? "Aprende el concepto de hoy" : "Learn Today's Concept") + (mins ? " · " + ui("about", o) + " " + mins + " " + ui("min", o) : "") + "</p>" +
-      T("h1", L.title, o, "sl2-h1 lr-title", true) + T("p", L.summary, o, "lr-summary", true) + chips(L, o, P) + assignedBlock(o.assigned, o, false) + "</div>" +
+      T("h1", L.title, o, "sl2-h1 lr-title", true) + T("p", L.summary, o, "lr-summary", true) + chips(L, o, P) + assignedBlock(o.assigned, o, false) + guideLinkHtml(L, o) + "</div>" +
       // C12 Phase E: the optional Speaking Lab Conversation (js/conversations.js fills the slot), first card of a first-time
       // placement only: never on review placements, later cards or the end panel, never a step and never required.
       (i === 0 && o.convo && P.kind !== "review" ? o.convo : "") +
@@ -1856,6 +1918,7 @@
       // C12 Phase C: ".../card/cNN" opens that card (the Unit Review's study plan links to the card to revisit).
       var ci = a.indexOf("card"), card = ci >= 0 && /^c\d{2}$/.test(String(a[ci + 1])) ? a[ci + 1] : null;
       if (a.indexOf("challenge") > 0) card = "__end"; // Finding 010: …/challenge opens the lesson wrap-up (the SkillScore Challenge)
+      if (a.length === 2 && a[1] === "guide") return { page: "guide", id: a[0], key: null, kind: "initial", card: null };   // Dec 12: Day 1's Classroom Guide
       return { page: a[a.length - 1] === "print" ? "print" : "lesson", id: m ? m[1] : a[0], key: m ? m[2] : null, kind: EXT_ID_RE.test(String(a[0])) ? "extended" : a[1] === "review" ? "review" : "initial", card: card };
     }
     /* ---------- L3: where practice is kept ---------- */
@@ -1959,6 +2022,12 @@
     function drawInner(el, r, o) {
       if (!CUR.L) { el.innerHTML = '<div class="sl2-card lr-msg"><h1 class="sl2-h1">' + Lx("Lesson not found", "Lección no encontrada") + "</h1><p>" + Lx("There is no concept lesson with that name on the site yet.", "Todavía no hay una lección de concepto con ese nombre en el sitio.") + ' <a href="#/concept">' + Lx("All concept lessons", "Todas las lecciones de concepto") + "</a></p></div>"; return; }
       if (CUR.v.errors.length) { el.innerHTML = toolbar(r, o) + '<div class="sl2-card lr-msg"><h1 class="sl2-h1">' + view.esc(CUR.L.id || r.id) + "</h1><p>" + Lx("This lesson has validation errors, so it isn't shown. Fix them (or report them to the content author) and open it again.", "Esta lección tiene errores de validación, por eso no se muestra. Corrígelos (o infórmalos al autor del contenido) y vuelve a abrirla.") + "</p></div>" + problems(CUR.v); return; }
+      // Dec 12: the Classroom Guide is reference material: no gate, lock or Check the Goal stands in front of it, and it records nothing.
+      if (r.page === "guide") {
+        el.innerHTML = guideCards(CUR.L, o.path).length ? guideHtml(CUR.L, o, GUIDE_FROM) : '<div class="sl2-card lr-msg"><h1 class="sl2-h1">' + Lx("Lesson not found", "Lección no encontrada") + "</h1></div>";
+        var gh = el.querySelector("#lr-guide-h"); if (gh) gh.focus();
+        return;
+      }
       o.assigned = assignedFor(CUR.L, r, o.path);
       // Finding 010: a lesson whose previous lesson is not complete yet (SkillScore 80 or a teacher's authorization) shows
       // the lock panel instead of its cards or printable version, on every route (bookmarks, links, Full Lesson view).
@@ -1982,7 +2051,7 @@
       if (r.card) { var want = r.card === "__end" ? cards.length : -1; cards.forEach(function (c, j) { if (c.id === r.card) want = j; }); if (want >= 0) { POS[key] = want; RESUMED[key] = false; } r.card = null; }
       if (POS[key] == null) {
         // Resume at the saved card when it still exists (a MAJOR revision resets it: core.summary/entry).
-        var saved = summary(P, pid, L, []).card, at = -1;
+        var saved = resumeCard(L, summary(P, pid, L, []).card, cards), at = -1;   // Dec 12: a card moved to the Classroom Guide resumes at the next Day 1 card
         cards.forEach(function (c, j) { if (c.id === saved) at = j; });
         POS[key] = at > 0 ? at : 0; RESUMED[key] = at > 0;
       }
@@ -2127,6 +2196,39 @@
         if (root.matchMedia && root.matchMedia("(max-width: 1000px)").matches) { var d = s2.querySelector("details"); if (d) d.open = false; }
       });
     }
+    /* Dec 12, 2026 (release-blocking; Mr. Bennett narrowed a desktop window and the lesson seemed to disappear): the lesson
+       list's open state was chosen only when the sidebar was drawn, so a list opened on a wide window stayed open, above the
+       lesson and a screen tall, after the window crossed 1000px. Now crossing the breakpoint (either way, without a refresh)
+       only toggles the drawer: narrow = compact (closed), wide = open beside the lesson. The lesson is never redrawn, so the
+       card, answers and progress stay; the lesson's position on screen is kept when the list closes; focus inside the list
+       moves to its summary. On a narrow window the student can still open the list (summary), and Esc closes it. Today's
+       Learning's course map (an overlay under 1000px) is closed when the window crosses the breakpoint too. */
+    var MWQ = root.matchMedia ? root.matchMedia("(max-width: 1000px)") : null;
+    function mwSync(narrow) {
+      var d = root.document.querySelector("#mw-side > details.mw-drawer");
+      if (d && d.open === narrow) {
+        var a = $("lr-root"), y0 = a ? a.getBoundingClientRect().top : 0, ae = root.document.activeElement, sum = d.querySelector("summary");
+        var inside = !!(ae && d.contains(ae) && ae !== sum);
+        d.open = !narrow;
+        if (narrow && a) { var dy = a.getBoundingClientRect().top - y0; if (dy && root.scrollY > 0) root.scrollBy(0, dy); }
+        if (narrow && inside && sum) sum.focus();
+      }
+      var mp = $("cm-map"); if (mp && mp.classList.contains("is-open")) { mp.classList.remove("is-open"); var tg = root.document.querySelector(".cm-maptoggle"); if (tg) tg.setAttribute("aria-expanded", "false"); }
+    }
+    if (MWQ) { var mwOn = function (e) { mwSync(!!e.matches); }; if (MWQ.addEventListener) MWQ.addEventListener("change", mwOn); else if (MWQ.addListener) MWQ.addListener(mwOn); }
+    root.document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !MWQ || !MWQ.matches) return;
+      var d = root.document.querySelector("#mw-side > details.mw-drawer[open]"); if (!d || !d.contains(root.document.activeElement)) return;
+      d.open = false; var sm = d.querySelector("summary"); if (sm) sm.focus();
+    });
+    /* Dec 12: the Classroom Guide's "Back" returns to the address the student came from (Today's Learning, a lesson card,
+       Resources), kept in page memory only; opened directly, it returns to the lesson. */
+    var GUIDE_FROM = null;
+    root.addEventListener("hashchange", function (e) {
+      var to = root.location.hash || "", from = String(e.oldURL || "").split("#")[1];
+      if (/^#\/concept\/[^/]+\/guide$/.test(to)) { if (from != null && !/\/guide$/.test(from)) GUIDE_FROM = "#" + from; } else GUIDE_FROM = null;
+    });
+    root.addEventListener("beforeprint", function () { Array.prototype.forEach.call(root.document.querySelectorAll(".lr-guide-item"), function (d) { d.open = true; }); });
     function viewConcept(r) {
       var a0 = parseArgs(r.args);
       var mwN = a0.page === "lesson" && moduleOf(a0.id);   // TA6.2: module lessons get the module's lesson sidebar

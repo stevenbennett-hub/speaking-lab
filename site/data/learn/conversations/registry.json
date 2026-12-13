@@ -230,15 +230,15 @@
     "en": "Jordan, a fictional student with short twists and a navy hoodie.",
     "es": "Jordan, estudiante ficticio de cabello corto con rizos y sudadera azul marino."
    },
-   "portrait": null,
-   "width": 112,
-   "height": 112,
+   "portrait": "media/conversations/portraits/jordan.webp",
+   "width": 360,
+   "height": 360,
    "style": {
     "accent": "#14666C",
     "edge": "solid"
    },
    "status": {
-    "likeness": "reference crop; instructor likeness approval pending",
+    "likeness": "approved 2026-12-12 by Mr. Bennett (relayed): these exact files, for transcript use on the public development preview; SHA-256 pinned in tests/release.test.mjs",
     "voice": "selected by instructor; pronunciation, suitability and license verification pending"
    }
   },
@@ -252,15 +252,15 @@
     "en": "Maya, a fictional student with long wavy hair and a burgundy sweater.",
     "es": "Maya, estudiante ficticia de cabello largo ondulado y suéter color borgoña."
    },
-   "portrait": null,
-   "width": 112,
-   "height": 112,
+   "portrait": "media/conversations/portraits/maya.webp",
+   "width": 360,
+   "height": 360,
    "style": {
     "accent": "#5B7BB8",
     "edge": "double"
    },
    "status": {
-    "likeness": "reference crop; instructor likeness approval pending",
+    "likeness": "approved 2026-12-12 by Mr. Bennett (relayed): these exact files, for transcript use on the public development preview; SHA-256 pinned in tests/release.test.mjs",
     "voice": "selected by instructor; pronunciation, suitability and license verification pending"
    }
   },
@@ -274,15 +274,15 @@
     "en": "Imani, a fictional student with long braids and a green sweater.",
     "es": "Imani, estudiante ficticia de trenzas largas y suéter verde."
    },
-   "portrait": null,
-   "width": 112,
-   "height": 112,
+   "portrait": "media/conversations/portraits/imani.webp",
+   "width": 360,
+   "height": 360,
    "style": {
     "accent": "#8A5A12",
     "edge": "dashed"
    },
    "status": {
-    "likeness": "reference crop; instructor likeness approval pending",
+    "likeness": "approved 2026-12-12 by Mr. Bennett (relayed): these exact files, for transcript use on the public development preview; SHA-256 pinned in tests/release.test.mjs",
     "voice": "selected by instructor; pronunciation, suitability and license verification pending"
    }
   },
@@ -296,15 +296,15 @@
     "en": "Mateo, a fictional student with dark curly hair and a gray hoodie.",
     "es": "Mateo, estudiante ficticio de cabello oscuro rizado y sudadera gris."
    },
-   "portrait": null,
-   "width": 112,
-   "height": 112,
+   "portrait": "media/conversations/portraits/mateo.webp",
+   "width": 360,
+   "height": 360,
    "style": {
     "accent": "#4A5468",
     "edge": "dotted"
    },
    "status": {
-    "likeness": "reference crop; instructor likeness approval pending",
+    "likeness": "approved 2026-12-12 by Mr. Bennett (relayed): these exact files, for transcript use on the public development preview; SHA-256 pinned in tests/release.test.mjs",
     "voice": "selected by instructor; pronunciation, suitability and license verification pending"
    }
   }

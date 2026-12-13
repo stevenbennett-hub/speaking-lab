@@ -61,10 +61,17 @@ export function check(site, { preview = false, allow = ALLOW() } = {}) {
     if (/\.html?$/i.test(f) && /<html[^>]*data-sl-review="1"/.test(t)) fails.push(r + ": an instructor review build (never published)");
     for (const [re, what] of ACCOUNTING) if (re.test(t)) fails.push(r + ": " + what + " (production accounting is private)");
   }
-  // Character likenesses: none while no likeness is approved.
+  // Character likenesses: none while no likeness is approved. Dec 12, 2026 (Mr. Bennett, relayed by Scout): the four
+  // portraits cleared for transcript use on the preview, as these exact files (SHA-256), with the registry recording it.
+  const CLEARED = { "jordan.webp": "74f9eb4e94089d24ab777256b5e3a353e3aa67416d2e15ee2d78d64d15b6eec1", "maya.webp": "5bb50252957c9e91395dbda721d08a5a9a2b4739c89bea8f9c816b7212b63833",
+    "imani.webp": "ba216de74582116156fcc760e507a3542b5780b721ef6bc36d5a05ac16048197", "mateo.webp": "351994bd5e15752bebbfe570d69fedc6c1c2f3805ee8018a493a09f7d854a5df" };
+  const pdir = join(site, "media/conversations/portraits"), cleared = f => preview && CLEARED[f] && existsSync(join(pdir, f)) && createHash("sha256").update(readFileSync(join(pdir, f))).digest("hex") === CLEARED[f];
   const regF = join(site, "data/learn/conversations/registry.json");
-  if (existsSync(regF)) for (const c of JSON.parse(readFileSync(regF, "utf8")).characters || []) if (c.portrait) fails.push("registry: " + c.id + " has a portrait (likeness approval G8 is pending)");
-  if (existsSync(join(site, "media/conversations/portraits")) && readdirSync(join(site, "media/conversations/portraits")).length) fails.push("media/conversations/portraits: portraits present before likeness approval");
+  if (existsSync(regF)) for (const c of JSON.parse(readFileSync(regF, "utf8")).characters || []) if (c.portrait) {
+    const f = String(c.portrait).replace(/^media\/conversations\/portraits\//, "");
+    if (!(c.portrait === "media/conversations/portraits/" + f && cleared(f) && /^approved 2026-12-12/.test((c.status && c.status.likeness) || ""))) fails.push("registry: " + c.id + " has a portrait that is not a cleared file (likeness approval G8)");
+  }
+  if (existsSync(pdir)) for (const f of readdirSync(pdir)) if (!cleared(f)) fails.push("media/conversations/portraits/" + f + ": not a cleared portrait");
   // Narration: only approved (reviewed) recordings.
   const NF = join(site, "data/narration.json"), N = existsSync(NF) ? JSON.parse(readFileSync(NF, "utf8")) : { items: {} }, listed = new Set();
   for (const [id, langs] of Object.entries(N.items || {})) for (const [lg, it] of Object.entries(langs || {})) {

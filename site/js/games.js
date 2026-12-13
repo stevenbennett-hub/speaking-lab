@@ -11,8 +11,20 @@
   "use strict";
   var X = root.SL2, doc = root.document; if (!X || !X.addRoute) return;
   var D = null, TKEY = "speakup-games-timer";
-  var ready = root.fetch("data/games/speech-games.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
-    .then(function (d) { D = d && d.schema === 1 && Array.isArray(d.games) ? d : null; var r = X.route && X.route(); if (r && r.name === "games") X.refresh(); return !!D; });
+  // Private checkpoints (Dec 12, 2026): optional extra games, each in its own file (data/games/<id>.json, one "game"), so the
+  // approved speech-games.json stays unchanged. A draft extra shows only in a review build (data-sl-review) or on this
+  // computer (localhost); the release gate refuses any games file that is not approved, so drafts never reach a public build.
+  var EXTRA = ["tongue-twisters"];
+  var reviewOk = function () { return doc.documentElement.getAttribute("data-sl-review") === "1" || /^(localhost|127\.0\.0\.1)$/.test(root.location.hostname); };
+  var getJson = function (u) { return root.fetch(u, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+  var ready = getJson("data/games/speech-games.json")
+    .then(function (d) {
+      D = d && d.schema === 1 && Array.isArray(d.games) ? d : null; if (!D) return null;
+      return Promise.all(EXTRA.map(function (id) { return getJson("data/games/" + id + ".json"); })).then(function (xs) {
+        xs.forEach(function (x) { if (x && x.schema === 1 && x.game && x.game.id && (x.status === "approved" || reviewOk())) D.games.push(Object.assign({ draft: x.status !== "approved" }, x.game)); });
+      });
+    })
+    .then(function () { var r = X.route && X.route(); if (r && r.name === "games") X.refresh(); return !!D; });
   var es = function () { try { var S = typeof SL !== "undefined" ? SL : root.SL; if (S && S.isEs) return S.isEs(); } catch (e) {} return /^es/.test(doc.documentElement.lang || ""); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var tx = function (v) { return v ? (es() ? v.es || v.en : v.en) : ""; };
@@ -28,7 +40,8 @@
   function resetImp() { S.imp = { prompt: null, seen: [], step: "draw", think: (game("impromptu") || {}).thinkDefault || 30, starter: false }; }
   function resetWs() { S.ws = { pair: null, seen: [], choice: null, step: "draw", alone: false }; }
   function resetB2b() { S.b2b = { version: null, role: null, round: 1, show: false, cmp: false, grid: {}, pic: 0 }; }
-  resetImp(); resetWs(); resetB2b();
+  function resetTt() { S.tt = { lang: null, level: null, idx: { easy: 0, challenge: 0 }, step: "see", chunk: 0, wrapped: false }; }
+  resetImp(); resetWs(); resetB2b(); resetTt();
   function draw(list, seen) { var n = list.length, pool = []; for (var i = 0; i < n; i++) if (seen.indexOf(i) < 0) pool.push(i); if (!pool.length) { seen.length = 0; for (i = 0; i < n; i++) pool.push(i); } var k = pool[Math.floor(Math.random() * pool.length)]; seen.push(k); return k; }
   function topics() { var g = game("impromptu"), all = root.IMP_TOPICS || []; return all.filter(function (t) { return g && g.categories.indexOf(t.c) >= 0; }); }
 
@@ -77,7 +90,7 @@
   /* ---------- hub ---------- */
   function hub() {
     return frame(U("tab"), '<p class="sl2-lead">' + esc(U("lead")) + "</p>" + timerToggle() + '<ul class="gm-cards">' +
-      D.games.map(function (g) { return '<li class="app-card gm-card"><h2 class="sl2-h2">' + esc(tx(g.title)) + "</h2><p>" + esc(tx(g.blurb)) + '</p><p><a class="btn primary" href="#/games/' + g.id + '" data-gm-play="' + g.id + '">' + esc(U("play")) + '<span class="sr">: ' + esc(tx(g.title)) + "</span> →</a></p></li>"; }).join("") + "</ul>");
+      D.games.map(function (g) { return '<li class="app-card gm-card"><h2 class="sl2-h2">' + esc(tx(g.title)) + "</h2>" + (g.draft ? '<p class="gm-badge">' + esc(tx(g.draftBadge)) + "</p>" : "") + "<p>" + esc(tx(g.blurb)) + '</p><p><a class="btn primary" href="#/games/' + g.id + '" data-gm-play="' + g.id + '">' + esc(U("play")) + '<span class="sr">: ' + esc(tx(g.title)) + "</span> →</a></p></li>"; }).join("") + "</ul>");
   }
 
   /* ---------- 1. Impromptu Lab ---------- */
@@ -210,15 +223,47 @@
     return frame(tx(g.title), b, "back-to-back");
   }
 
+  /* ---------- 4. Tongue Twister Warm-Up / Trabalenguas (private checkpoint, Dec 12, 2026; draft) ----------
+     One phrase at a time from the current language's own set; choose easy or challenge, see the chunks, practice slowly chunk
+     by chunk, say the whole phrase slowly, then again at a comfortable pace, or move on. No timer, score, microphone, audio or
+     storage: state is page memory only. */
+  function ttPhrases(g, level) { var L = es() ? "es" : "en"; return (g.phrases[L] || []).filter(function (p) { return p.level === level; }); }
+  function tongueTwisters() {
+    var g = game("tongue-twisters"), s = S.tt, L = es() ? "es" : "en", b = "";
+    if (s.lang !== L) { s.lang = L; s.idx = { easy: 0, challenge: 0 }; s.step = "see"; s.chunk = 0; s.wrapped = false; }   // each language has its own phrases
+    b += (g.draft ? '<p class="gm-badge">' + esc(tx(g.draftBadge)) + "</p>" : "") + '<p class="sl2-lead">' + esc(tx(g.blurb)) + "</p>";
+    b += '<fieldset class="app-fs gm-fs"><legend>' + esc(G(g, "chooseLevel")) + "</legend>" +
+      [["easy", "easy"], ["challenge", "challenge"]].map(function (v) { return '<label class="app-radio"><input type="radio" name="gm-lvl" value="' + v[0] + '" data-gm-lvl' + (s.level === v[0] ? " checked" : "") + "> " + esc(G(g, v[1])) + "</label>"; }).join("") + "</fieldset>";
+    if (s.level) {
+      var list = ttPhrases(g, s.level), p = list[s.idx[s.level] % list.length], n = p.chunks.length;
+      b += '<section class="gm-prompt" aria-labelledby="gm-tph"><p class="app-eyebrow" id="gm-tph">' + esc(G(g, "yourPhrase")) + '</p><p class="gm-big gm-tt-phrase" id="gm-phrase" tabindex="-1" lang="' + L + '">' + esc(p.text) + "</p>" +
+        '<p class="gm-cap">' + esc(G(g, "chunksHead")) + '</p><ol class="gm-chunks" lang="' + L + '">' + p.chunks.map(function (c, i) { var cur = s.step === "slow" && s.chunk === i; return '<li' + (cur ? ' class="is-now" aria-current="step"' : "") + ">" + esc(c) + "</li>"; }).join("") + "</ol>" +
+        (s.wrapped ? '<p class="sl2-small">' + esc(G(g, "allDone")) + "</p>" : "") + "</section>";
+      if (s.step === "see") b += '<p class="sl2-btns"><button type="button" class="btn primary" data-gm="tt-slow">' + esc(G(g, "slowStart")) + "</button></p>";
+      if (s.step === "slow") {
+        b += '<section class="gm-step" aria-labelledby="gm-tts"><h2 class="sl2-h2" id="gm-tts">' + esc(G(g, "slowHead")) + "</h2>";
+        if (s.chunk < n) b += '<p class="app-eyebrow">' + esc(G(g, "chunkOf").replace("{n}", s.chunk + 1).replace("{t}", n)) + '</p><p class="gm-big gm-chunk-now" id="gm-chunk" tabindex="-1" lang="' + L + '">' + esc(p.chunks[s.chunk]) + "</p><p>" + esc(G(g, "slowCue")) + "</p>" +
+          '<p class="sl2-btns">' + (s.chunk > 0 ? '<button type="button" class="btn" data-gm="tt-prev">' + esc(G(g, "prevChunk")) + "</button> " : "") + '<button type="button" class="btn primary" data-gm="tt-next">' + esc(G(g, "nextChunk")) + "</button></p>";
+        else b += '<p class="gm-big" id="gm-chunk" tabindex="-1">' + esc(G(g, "wholeSlow")) + '</p><p class="sl2-btns"><button type="button" class="btn" data-gm="tt-prev">' + esc(G(g, "prevChunk")) + '</button> <button type="button" class="btn primary" data-gm="tt-pace">' + esc(G(g, "paceHead")) + " →</button></p>";
+        b += "</section>";
+      }
+      if (s.step === "pace") b += '<section class="gm-step" aria-labelledby="gm-ttp"><h2 class="sl2-h2" id="gm-ttp" tabindex="-1">' + esc(G(g, "paceHead")) + "</h2><p>" + esc(G(g, "paceCue")) + "</p>" +
+        '<p class="sl2-btns"><button type="button" class="btn" data-gm="tt-again">' + esc(G(g, "again")) + '</button> <button type="button" class="btn primary" data-gm="tt-nextp">' + esc(G(g, "nextPhrase")) + '</button> <button type="button" class="btn" data-gm="tt-level">' + esc(G(g, "changeLevel")) + "</button></p></section>";
+      b += '<div class="gm-frame"><p class="gm-frame-h">' + esc(G(g, "tipsHead")) + "</p><ul>" + g.text.tips.map(function (x) { return "<li>" + esc(tx(x)) + "</li>"; }).join("") + "</ul></div>";
+    }
+    b += '<p class="sl2-btns gm-restart"><button type="button" class="btn" data-gm="restart">' + esc(U("startOver")) + "</button></p>";
+    return frame(tx(g.title), b, "tongue-twisters");
+  }
+
   /* ---------- route ---------- */
-  var VIEWS = { impromptu: impromptu, "switch-sides": switchSides, "back-to-back": backToBack };
+  var VIEWS = { impromptu: impromptu, "switch-sides": switchSides, "back-to-back": backToBack, "tongue-twisters": tongueTwisters };
   var lastGame = null;
   X.addRoute("games", {
     view: function (r) {
       if (!D) return '<div class="wrap sl2 app-view" id="sl2-main"><p class="sl2-small" role="status">…</p></div>';
       var id = r.args && r.args[0];
       if (id !== lastGame) { if (T) stopTimer(); lastGame = id; }   // leaving a game stops its timer; nothing else changes
-      return id && VIEWS[id] && !r.args[1] ? VIEWS[id]() : hub();
+      return id && VIEWS[id] && game(id) && !r.args[1] ? VIEWS[id]() : hub();
     },
     after: function () { var f = doc.querySelector("[data-gm-focus]"); if (f) f.removeAttribute("data-gm-focus"); }
   });
@@ -230,7 +275,7 @@
     var a = t.getAttribute("data-gm"), si = S.imp, sw = S.ws, sb = S.b2b, gi = game("impromptu"), gw = game("switch-sides");
     if (a === "pause" && T) { if (T.paused) { T.end = Date.now() + T.left; T.paused = false; } else { T.left = T.end - Date.now(); T.paused = true; } rerender("[data-gm='pause']"); return; }
     if (a === "skiptimer" && T) { var f = T.onEnd; stopTimer(); if (f) f(true); rerender("#gm-st, #gm-r1, #gm-r2"); return; }
-    if (a === "restart") { stopTimer(); var gid = doc.querySelector(".gm-view").getAttribute("data-gm-game"); if (gid === "impromptu") resetImp(); if (gid === "switch-sides") resetWs(); if (gid === "back-to-back") resetB2b(); rerender("#gm-h"); say(U("startOver")); return; }
+    if (a === "restart") { stopTimer(); var gid = doc.querySelector(".gm-view").getAttribute("data-gm-game"); if (gid === "impromptu") resetImp(); if (gid === "switch-sides") resetWs(); if (gid === "back-to-back") resetB2b(); if (gid === "tongue-twisters") resetTt(); rerender("#gm-h"); say(U("startOver")); return; }
     // Impromptu Lab
     if (a === "imp-draw") { stopTimer(); si.prompt = draw(topics(), si.seen); si.step = "think"; si.thinkOver = false; si.timeUp = false; rerender("#gm-prompt"); return; }
     if (a === "imp-again") { si.step = "think"; si.thinkOver = false; si.timeUp = false; rerender("#gm-st"); return; }
@@ -245,6 +290,15 @@
     if (a === "ws-talk") { var k = t.getAttribute("data-k"); sw.timeUp = null; startTimer(k, gw.speakSec, function (skipped) { if (!skipped) { sw.timeUp = k; say(G(gw, "talkOver")); } }); return; }
     if (a === "ws-r2") { stopTimer(); sw.step = "r2"; sw.timeUp = null; rerender("#gm-r2"); return; }
     if (a === "ws-finish") { stopTimer(); sw.step = "wrap"; rerender("#gm-w"); return; }
+    // Tongue Twister Warm-Up
+    var st = S.tt, gt = game("tongue-twisters");
+    if (a === "tt-slow") { st.step = "slow"; st.chunk = 0; rerender("#gm-chunk"); return; }
+    if (a === "tt-next") { st.chunk++; rerender("#gm-chunk"); return; }
+    if (a === "tt-prev") { st.chunk = Math.max(0, st.chunk - 1); rerender("#gm-chunk"); return; }
+    if (a === "tt-pace") { st.step = "pace"; rerender("#gm-ttp"); return; }
+    if (a === "tt-again") { rerender("#gm-phrase"); say(G(gt, "paceCue")); return; }
+    if (a === "tt-nextp") { var n = ttPhrases(gt, st.level).length; st.idx[st.level]++; st.wrapped = st.idx[st.level] % n === 0; st.step = "see"; st.chunk = 0; rerender("#gm-phrase"); say(G(gt, "updated")); return; }
+    if (a === "tt-level") { st.level = null; st.step = "see"; st.chunk = 0; st.wrapped = false; rerender("[data-gm-lvl]"); return; }
     // Back-to-Back
     if (a === "b2b-show") { sb.show = !sb.show; rerender("[data-gm='b2b-show']"); return; }
     if (a === "b2b-compare") { sb.cmp = true; sb.show = false; rerender("#gm-cmp"); return; }
@@ -258,6 +312,7 @@
     if (t.matches("[data-gm-alone]")) { S.ws.alone = t.checked; rerender("[data-gm-alone]"); return; }
     if (t.matches("[data-gm-ver]")) { var r = S.b2b.role; resetB2b(); S.b2b.version = t.value; S.b2b.role = r; rerender("[data-gm-ver][value='" + t.value + "']"); return; }
     if (t.matches("[data-gm-role]")) { var v = S.b2b.version; resetB2b(); S.b2b.version = v; S.b2b.role = t.value; rerender("[data-gm-role][value='" + t.value + "']"); return; }
+    if (t.matches("[data-gm-lvl]")) { S.tt.level = t.value; S.tt.step = "see"; S.tt.chunk = 0; S.tt.wrapped = false; rerender("[data-gm-lvl][value='" + t.value + "']"); say(G(game("tongue-twisters"), "updated")); return; }
     if (t.matches("[data-gm-cell]")) { S.b2b.grid[t.getAttribute("data-gm-cell")] = t.value; var td = t.closest("td"), svg = td && td.querySelector("svg"); if (td) { if (svg) svg.remove(); td.insertAdjacentHTML("afterbegin", shapeSvg(t.value)); } return; }   // no re-render: focus stays put
   });
 
@@ -274,7 +329,12 @@
     ".gm-view .gm-grid{border-collapse:collapse;margin:8px 0;table-layout:fixed;width:min(100%,330px);min-width:0}.gm-view .gm-grid td{width:33.33%;height:88px;border:2px solid var(--line,#999);text-align:center;vertical-align:middle;padding:4px;overflow:hidden}.gm-view .gm-grid svg{display:block;margin:0 auto}" +
     ".gm-view .gm-grid td.gm-diff{outline:3px dashed var(--accent-ink,#A8361A);outline-offset:-6px}.gm-view .gm-cell-t{display:block;font-size:.8rem}" +
     ".gm-view .gm-pick td select{width:100%;max-width:100%;font:inherit;font-size:16px;min-height:44px}.gm-view .gm-two{display:flex;flex-wrap:wrap;gap:20px}.gm-view .gm-cap{font-weight:700;margin:8px 0 2px}" +
-    ".gm-view .gm-choices .btn{min-width:10em;max-width:100%}.gm-view .gm-two>div{min-width:0;flex:1 1 220px}@media (max-width:480px){.gm-view .gm-grid td{height:80px}.gm-view .iw-big{font-size:52px}}";
+    ".gm-view .gm-choices .btn{min-width:10em;max-width:100%}.gm-view .gm-two>div{min-width:0;flex:1 1 220px}@media (max-width:480px){.gm-view .gm-grid td{height:80px}.gm-view .iw-big{font-size:52px}}" +
+    // private checkpoints (Dec 12, 2026): draft badge; tongue twister chunks (large, one per line, the current one marked)
+    ".gm-view .gm-badge{display:inline-block;margin:4px 0 8px;padding:2px 10px;border:1px dashed currentColor;border-radius:999px;font-size:.85rem;font-weight:700}" +
+    ".gm-view .gm-tt-phrase{font-size:1.6rem}.gm-view .gm-chunks{margin:4px 0 8px;padding-left:1.6em}.gm-view .gm-chunks li{font-size:1.25rem;font-weight:600;line-height:1.5;margin:4px 0;padding:2px 8px;border-radius:8px}" +
+    ".gm-view .gm-chunks li.is-now{outline:3px solid var(--m1,#14666C);outline-offset:1px}.gm-view .gm-chunk-now{font-size:2rem;line-height:1.3;overflow-wrap:anywhere}" +
+    "@media (max-width:480px){.gm-view .gm-tt-phrase{font-size:1.35rem}.gm-view .gm-chunk-now{font-size:1.6rem}}";
   doc.head.appendChild(css);
   root.SLGames = { ready: ready };
 })(window);
