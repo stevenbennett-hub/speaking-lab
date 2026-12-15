@@ -4,7 +4,8 @@
   "designArtFolders": [
     "media/phase1/",
     "media/home-polish/",
-    "media/module-art/"
+    "media/module-art/",
+    "media/expedition/"
   ],
   "placements": [
     {
@@ -671,6 +672,58 @@
           "time": "20:48 CT",
           "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
         }
+      }
+    },
+    {
+      "file": "media/expedition/expedition-sunrise.webp",
+      "use": "My Progress, The Speaking Expedition hero (Prism Light); described by the hero's role=img label (\"Duke at Everest Base Camp\")",
+      "sourceOriginal": {
+        "name": "Speaking-Lab-Everest-v2.html (embedded WebP, compressed by the design handoff)",
+        "sha256": "fffe5d5e9aadeff1d5e288569b265dd9408fd9919c9aef5778f564fbdc388f84",
+        "provenance": "ChatGPT Everest V2 design reference; Mr. Bennett's sunrise and moonlit renderings (Dec 14 concept package)"
+      },
+      "derivation": "Extracted byte-for-byte from the V2 file's embedded data URI (no re-encoding, resizing or cropping); 1672×941",
+      "sha256": "b069a5bcb8772e56950809dde3b9c3d5fec18fe2a6dcb864c1bbbe06ae3b3514",
+      "content": "Duke with his red backpack and bandana at Everest Base Camp at sunrise; tents, prayer flags, flowers; no lettering",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by the user",
+        "date": "2026-12-15",
+        "scope": "My Progress / Achievements: The Speaking Expedition V2 hero artwork",
+        "statement": "Steven Bennett has approved The Speaking Expedition V2 for release in the NEXT LIVE PUBLIC PREVIEW BUILD (speaking-lab-preview). … Use V2 as the design baseline. Preserve the compressed sunrise and moonlit artwork, Duke’s headlamp, Light/Dark controls and bilingual layout."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by the user",
+        "date": "2026-12-15",
+        "scope": "The next live public development preview build (speaking-lab-preview) only, after the outstanding fixes and checks. Not the official student site; deployment is coordinated with Scout.",
+        "statement": "Steven Bennett has approved The Speaking Expedition V2 for release in the NEXT LIVE PUBLIC PREVIEW BUILD (speaking-lab-preview). … Use V2 as the design baseline. Preserve the compressed sunrise and moonlit artwork, Duke’s headlamp, Light/Dark controls and bilingual layout."
+      }
+    },
+    {
+      "file": "media/expedition/expedition-moonlit.webp",
+      "use": "My Progress, The Speaking Expedition hero (Obsidian Dark); described by the hero's role=img label (\"Duke at Everest Base Camp\" / with his headlamp on)",
+      "sourceOriginal": {
+        "name": "Speaking-Lab-Everest-v2.html (embedded WebP, compressed by the design handoff)",
+        "sha256": "fffe5d5e9aadeff1d5e288569b265dd9408fd9919c9aef5778f564fbdc388f84",
+        "provenance": "ChatGPT Everest V2 design reference; Mr. Bennett's sunrise and moonlit renderings (Dec 14 concept package)"
+      },
+      "derivation": "Extracted byte-for-byte from the V2 file's embedded data URI (no re-encoding, resizing or cropping); 1672×941",
+      "sha256": "6a104516bd40e515773f58b28c89b67cd651e29f2ece7f218784d5480078b26e",
+      "content": "The same scene at night under a full moon, Duke with his headlamp on; identical geometry to the sunrise artwork; no lettering",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by the user",
+        "date": "2026-12-15",
+        "scope": "My Progress / Achievements: The Speaking Expedition V2 hero artwork",
+        "statement": "Steven Bennett has approved The Speaking Expedition V2 for release in the NEXT LIVE PUBLIC PREVIEW BUILD (speaking-lab-preview). … Use V2 as the design baseline. Preserve the compressed sunrise and moonlit artwork, Duke’s headlamp, Light/Dark controls and bilingual layout."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by the user",
+        "date": "2026-12-15",
+        "scope": "The next live public development preview build (speaking-lab-preview) only, after the outstanding fixes and checks. Not the official student site; deployment is coordinated with Scout.",
+        "statement": "Steven Bennett has approved The Speaking Expedition V2 for release in the NEXT LIVE PUBLIC PREVIEW BUILD (speaking-lab-preview). … Use V2 as the design baseline. Preserve the compressed sunrise and moonlit artwork, Duke’s headlamp, Light/Dark controls and bilingual layout."
       }
     }
   ]

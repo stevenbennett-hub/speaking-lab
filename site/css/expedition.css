@@ -1,0 +1,80 @@
+/* The Speaking Expedition (V2) on My Progress (js/expedition.js). Design-system tokens for colour, type and focus, so
+   Prism Light and Obsidian Dark both come from css/ds-tokens.css. The two artworks share identical geometry, so the
+   route and camps sit in the same place in both themes. Phones and narrow windows: a stacked layout with the primary
+   action first, above the mountain. Wide windows: the V2 overlay on the artwork. DOM order = keyboard order everywhere:
+   heading → primary action → statistics → camps → journal → badges. */
+#xpd-exp { margin: 0 0 var(--ds-space-5, 24px); color: var(--ds-ink); }
+#xpd-exp .xpd-hero { display: flex; flex-direction: column; gap: 12px; }
+#xpd-exp .xpd-card { background: var(--ds-surface); border: 1px solid var(--ds-line); border-radius: var(--ds-radius-card, 16px); padding: 14px 16px; box-shadow: var(--ds-shadow-1, none); min-width: 0; overflow-wrap: anywhere; }
+#xpd-exp .xpd-micro { display: block; font-size: var(--ds-fs-xs, 12px); font-weight: var(--ds-fw-bold, 700); text-transform: uppercase; letter-spacing: .08em; color: var(--ds-brand); }
+#xpd-exp .xpd-h { margin: 4px 0 6px; font-family: var(--ds-font-display, inherit); font-size: clamp(24px, 3vw, 44px); font-weight: var(--ds-fw-heavy, 800); font-style: italic; letter-spacing: -.03em; line-height: 1.1; }
+#xpd-exp .xpd-lead { margin: 0; color: var(--ds-ink); font-weight: var(--ds-fw-semibold, 600); }
+#xpd-exp .xpd-small, #xpd-exp small { display: block; font-size: var(--ds-fs-small, 14px); color: var(--ds-muted); }
+#xpd-exp .xpd-next .xpd-nh { margin: 6px 0 4px; font-size: var(--ds-fs-card, 20px); line-height: 1.2; }
+#xpd-exp .xpd-next p { margin: 0 0 10px; color: var(--ds-muted); }
+#xpd-exp .xpd-primary { display: flex; justify-content: center; align-items: center; gap: 6px; width: 100%; min-height: var(--ds-target-min, 44px); text-align: center; white-space: normal; }
+#xpd-exp .xpd-quiet { display: block; width: 100%; margin-top: 6px; min-height: var(--ds-target-min, 44px); background: transparent; border: 1px solid transparent; border-radius: var(--ds-radius-control, 10px); color: var(--ds-brand); font: inherit; font-weight: var(--ds-fw-semibold, 600); cursor: pointer; }
+#xpd-exp .xpd-stats { display: flex; flex-direction: row; justify-content: space-evenly; align-items: center; gap: 12px; text-align: center; }
+#xpd-exp .xpd-stats strong { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+#xpd-exp .xpd-scene { width: 100%; aspect-ratio: 1672 / 941; border-radius: var(--ds-radius-card, 16px); background: #9bb6f3 url("../media/expedition/expedition-sunrise.webp") center / cover no-repeat; }
+:root[data-theme="dark"] #xpd-exp .xpd-scene { background-color: #0d1020; background-image: url("../media/expedition/expedition-moonlit.webp"); }
+#xpd-exp .xpd-route svg { display: none; }
+#xpd-exp .xpd-camps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+#xpd-exp .xpd-camp { display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--ds-target-min, 44px); padding: 10px 12px; text-align: left; font: inherit; color: var(--ds-ink); background: var(--ds-surface); border: 1px solid var(--ds-line); border-radius: 14px; cursor: pointer; }
+#xpd-exp .xpd-camp small { margin-top: 2px; font-size: 12px; font-weight: var(--ds-fw-semibold, 600); }
+#xpd-exp .xpd-cn { font-weight: var(--ds-fw-bold, 700); }
+#xpd-exp .xpd-cl { display: grid; min-width: 0; }
+#xpd-exp .xpd-num { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ds-brand-tint, var(--ds-surface-2)); color: var(--ds-brand); font-weight: var(--ds-fw-bold, 700); }
+#xpd-exp .xpd-camp.is-current { border: 2px solid var(--ds-brand); background: var(--ds-brand-tint, var(--ds-surface)); }
+#xpd-exp .xpd-camp.is-current .xpd-num { background: var(--ds-brand-fill, var(--ds-brand)); color: var(--ds-on-brand, #fff); }
+#xpd-exp .xpd-camp.is-reached .xpd-num { background: var(--ds-success-bg); color: var(--ds-success-label); }
+#xpd-exp .xpd-duke p { margin: 6px 0; color: var(--ds-ink); }
+#xpd-exp .xpd-duke a { font-weight: var(--ds-fw-bold, 700); }
+#xpd-exp .xpd-shelf { margin-top: 12px; }
+#xpd-exp .xpd-shelfh h3 { margin: 0; text-align: left; }
+#xpd-exp .xpd-shelf, #xpd-exp .xpd-shelfh { text-align: left; }
+#xpd-exp .xpd-card { flex-direction: column; }
+#xpd-exp .xpd-stats.xpd-card { flex-direction: row; }
+#xpd-exp .xpd-badges { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+#xpd-exp .xpd-badge { width: 100%; min-height: var(--ds-target-min, 44px); padding: 6px 2px; background: transparent; border: 1px solid transparent; border-radius: 12px; font: inherit; font-size: 13px; color: var(--ds-muted); cursor: pointer; overflow-wrap: normal; word-break: normal; hyphens: manual; }
+#xpd-exp .xpd-badge.is-won { color: var(--ds-success-label); font-weight: var(--ds-fw-semibold, 600); }
+#xpd-exp .xpd-medal { display: grid; place-items: center; width: clamp(46px, 5vw, 72px); aspect-ratio: 1; margin: 0 auto 6px; clip-path: polygon(50% 0, 96% 24%, 96% 76%, 50% 100%, 4% 76%, 4% 24%); background: var(--ds-surface-2); color: var(--ds-muted); }
+#xpd-exp .xpd-badge.is-won .xpd-medal { background: var(--ds-brand-fill, var(--ds-brand)); color: var(--ds-on-brand, #fff); }
+#xpd-exp .xpd-medal svg { width: 54%; height: 54%; }
+#xpd-exp .xpd-dlg { width: min(540px, 94vw); max-height: 86dvh; padding: 20px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-large, 20px); background: var(--ds-surface); color: var(--ds-ink); }
+#xpd-exp .xpd-dlg::backdrop { background: rgba(8, 9, 34, .6); }
+#xpd-exp .xpd-dlgrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+#xpd-exp .xpd-dlg h3, #xpd-exp .xpd-dlg h4 { margin: 8px 0; }
+#xpd-exp .xpd-facts { margin: 8px 0; padding-left: 1.2rem; }
+#xpd-exp a:focus-visible, #xpd-exp button:focus-visible { outline: var(--ds-focus, 3px solid var(--ds-brand)); outline-offset: var(--ds-focus-offset, 3px); }
+@media (max-width: 560px) { #xpd-exp .xpd-badges { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Wide windows: the V2 overlay. The artwork is the hero; the cards and camps sit on it. */
+@media (min-width: 1100px) {
+  #xpd-exp .xpd-hero { position: relative; display: block; aspect-ratio: 1672 / 941; border-radius: var(--ds-radius-large, 22px); overflow: hidden; isolation: isolate; }
+  #xpd-exp .xpd-scene { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; z-index: -2; }
+  #xpd-exp .xpd-scene::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 42% 71% at 0 0, rgba(255, 252, 255, .94), transparent); }
+  :root[data-theme="dark"] #xpd-exp .xpd-scene::after { background: radial-gradient(ellipse 44% 70% at 0 0, rgba(9, 12, 35, .93), transparent); }
+  #xpd-exp .xpd-intro { position: absolute; top: 4%; left: 3%; width: 27%; }
+  #xpd-exp .xpd-stats { position: absolute; top: 31%; left: 3%; width: 22%; padding: 10px 12px; }
+  #xpd-exp .xpd-stats strong { font-size: 22px; }
+  #xpd-exp .xpd-ut { display: none; }
+  #xpd-exp .xpd-next { position: absolute; top: 4%; right: 2.5%; width: 25%; }
+  #xpd-exp .xpd-duke { position: absolute; bottom: 4%; left: 18%; width: 17%; font-size: 14px; }
+  #xpd-exp .xpd-duke p { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  #xpd-exp .xpd-card { background: color-mix(in srgb, var(--ds-surface) 94%, transparent); backdrop-filter: blur(10px); }
+  #xpd-exp .xpd-route, #xpd-exp .xpd-route svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #xpd-exp .xpd-route svg { display: block; overflow: visible; }
+  #xpd-exp .xpd-trail-under { stroke: #fff; stroke-width: 8; }
+  #xpd-exp .xpd-trail { stroke: #d83228; stroke-width: 5; stroke-dasharray: 9 6; stroke-linecap: round; }
+  :root[data-theme="dark"] #xpd-exp .xpd-trail { stroke: #be7bff; }
+  #xpd-exp .xpd-camps { display: block; }
+  #xpd-exp .xpd-camps li { position: absolute; left: var(--x); top: var(--y); transform: translateY(-50%); max-width: 22%; }
+  #xpd-exp .xpd-camp { pointer-events: auto; width: max-content; max-width: 100%; padding: 6px 14px 6px 7px; border-radius: 30px; box-shadow: 0 4px 16px rgba(11, 16, 51, .33); background: color-mix(in srgb, var(--ds-surface) 94%, transparent); }
+  #xpd-exp .xpd-camp small { font-size: 11px; }
+  #xpd-exp .xpd-shelf.xpd-card { display: flex; flex-direction: row; align-items: center; gap: 20px; }
+  #xpd-exp .xpd-shelfh { flex: 1; min-width: 150px; }
+  #xpd-exp .xpd-badges { flex: 4; margin: 0; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { #xpd-exp * { scroll-behavior: auto !important; } }
+@media print { #xpd-exp .xpd-scene, #xpd-exp .xpd-route svg { display: none; } }

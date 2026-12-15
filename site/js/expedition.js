@@ -1,0 +1,230 @@
+/* The Speaking Expedition (V2) on My Progress: PRIVATE integration build (Dec 15, 2026).
+   Approved by Mr. Bennett for the next public development preview after the outstanding fixes and checks; built here on
+   preview-phase1.1-rc1 (8c18877). The official student site never loads this file's view (beta builds only: html.sl-m1beta).
+   Design baseline: Speaking-Lab-Everest-v2.html (SHA-256 fffe5d5e…8f84). Its sample data, mock lessons, illustrative
+   reader, invented tips/labels and handoff controls are NOT carried over. Everything shown comes from existing records:
+     - lessons and their titles: SLLearn.moduleProgress(1) / moduleEntry(1) (speakup-learn-v1; completion = each lesson's
+       own requirement, with `by` kept: score, alternative, kept, override = teacher authorization, readiness);
+     - the saved place: the lesson record's own card (SLLearn.core.resumeCard). "Continue where you left off" appears ONLY
+       when that saved position exists; otherwise "Start lesson" opens the lesson, which begins with Check the Goal;
+     - badges: data/lesson-badges.json names and claims; earned = this pathway's own badge date (SLSkill.gate().proficient).
+       A teacher authorization completes a lesson but never awards its badge. No SkillScore numbers appear here;
+     - camps: data/units.json titles and blurbs (the site's own Spanish dictionary through SL2.trText). Module 1 is the only
+       tracked camp; Modules 2–6 are previews with their description only: no lesson entry, no links, no padlocks;
+     - the journal prompt: the student's class journal (data/journals.json) for today's class meeting or the next one.
+   It reads; it never writes storage, sends anything, adds rewards or changes scoring. Keyboard order: the primary action
+   comes before the camps on every screen size. */
+(function (root) {
+  "use strict";
+  var doc = root.document; if (!doc) return;
+  var X = function () { return root.SL2 || {}; };
+  function es() { return /^es/.test(doc.documentElement.lang || ""); }
+  function dark() { return doc.documentElement.getAttribute("data-theme") === "dark"; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function pick(v) { if (!v) return ""; if (typeof v === "string") return v; return es() ? (v.es || v.en) : v.en; }
+  function tr(s) { try { return X().trText ? X().trText(s) : s; } catch (e) { return s; } }
+
+  /* New student-facing wording (DRAFT; English from the approved V2 design where it exists; Spanish pending fluent review). */
+  var T = {
+    kick: ["My Progress · Mount Everest", "Mi progreso · Monte Everest"],
+    h: ["The Speaking Expedition", "La expedición de oratoria"],
+    lead: ["Public speaking can feel like a mountain. Take it one step at a time.", "Hablar en público puede parecer una montaña. Avanza paso a paso."],
+    base: ["Module 1 · Base Camp", "Módulo 1 · Campamento base"],
+    start: ["Start lesson", "Empezar la lección"],
+    cont: ["Continue where you left off", "Continuar donde lo dejé"],
+    startNote: ["Opens with Check the Goal.", "Empieza con «Revisa la meta»."],
+    card: ["Card {k} of {n}", "Tarjeta {k} de {n}"],
+    allDone: ["Module 1 complete", "Módulo 1 completo"],
+    allDoneNote: ["Every Module 1 lesson is complete. Your teacher will guide the move to Module 2.", "Todas las lecciones del Módulo 1 están completas. Tu docente guiará el paso al Módulo 2."],
+    review: ["Review Module 1", "Repasar el Módulo 1"],
+    details: ["View lesson details", "Ver lecciones"],
+    lessons: ["Lessons complete", "Lecciones completas"],
+    badges: ["Badges earned", "Insignias obtenidas"],
+    route: ["Expedition route", "Ruta de la expedición"],
+    module: ["Module", "Módulo"],
+    current: ["Current", "Actual"], reached: ["Reached", "Alcanzado"], preview: ["Preview", "Vista previa"],
+    previewNote: ["Route preview only. Your teacher sets the next module.", "Vista previa. Tu docente decide cuándo empezar el próximo módulo."],
+    m1Progress: ["{d} of {n} lessons complete", "{d} de {n} lecciones completas"],
+    journal: ["Class journal", "Diario de clase"],
+    journalN: ["Journal {n}", "Diario {n}"],
+    journalToday: ["Today's prompt", "Tema de hoy"], journalNext: ["Next class", "Próxima clase"],
+    journalWrite: ["Write it by hand in your journal notebook.", "Escríbelo a mano en tu cuaderno de diario."],
+    journalNone: ["Choose your class periods on Today's Learning to see your journal prompt.", "Elige tus periodos de clase en El aprendizaje de hoy para ver el tema de tu diario."],
+    shelf: ["My badges", "Mis insignias"],
+    shelfLead: ["Module 1 · Select a badge for details.", "Módulo 1 · Selecciona una insignia."],
+    earned: ["Earned", "Obtenida"], notYet: ["Not yet earned", "Aún no obtenida"],
+    badgeEarned: ["Badge earned", "Insignia obtenida"], badgeNot: ["Badge not yet earned", "Insignia aún no obtenida"],
+    lessonDone: ["Lesson complete", "Lección completada"], lessonGoing: ["In progress", "En curso"], lessonNew: ["Not started", "Sin empezar"],
+    close: ["Close", "Cerrar"],
+    scene: ["Duke at Everest Base Camp", "Duke en el campamento base del Everest"], sceneDark: [" with his headlamp on", " con la linterna encendida"],
+    camps: [["Base Camp", "Charting the Course", "Exploration Ridge", "The Ascent", "Discovery Point", "The Summit"],
+      ["Campamento base", "Trazando el rumbo", "Cresta de exploración", "El ascenso", "Punto de descubrimiento", "La cumbre"]]
+  };
+  /* Approved wording reused from the site (skillscore.js, G-1 Dec 7): a teacher authorization, kept apart from the badge. */
+  var OVR = ["Teacher-authorized", "Autorizado por el profesor"], OVR2 = ["Complete; badge still to earn.", "Completada; insignia por ganar."];
+  function t(k, vars) { var v = T[k]; var s = Array.isArray(v[0]) ? v[es() ? 1 : 0] : v[es() ? 1 : 0]; if (vars) Object.keys(vars).forEach(function (q) { s = s.split("{" + q + "}").join(vars[q]); }); return s; }
+
+  var POINTS = [[36, 87], [44, 74], [39, 61], [46, 48], [42, 35], [50, 20]];   // the V2 route (percent of the artwork)
+  var PATH = "M36 94 L36 87 C36 81 44 80 44 74 S39 67 39 61 S46 54 46 48 S42 41 42 35 S50 26 50 20 L50 13";
+  var ICONS = ["M4 4h24v17H14l-7 6v-6H4z M10 11h12m-12 5h7", "M4 26L15 5h3l10 21m-18-9h13", "M4 8h17l-5-5m5 5-5 5m12 11H11l5-5m-5 5 5 5", "M3 16h6l4-10 6 20 4-10h6", "M16 28S-2 15 6 7q5-4 10 2 5-6 10-2 8 8-10 21z", "M10 6a6 6 0 0 1 12 0v9a6 6 0 0 1-12 0zM5 14a11 11 0 0 0 22 0M16 25v5M10 30h12", "M16 3l11 4v9q0 8-11 13Q5 24 5 16V7zM10 15l4 4 8-8", "M4 6q5-2 12 3 7-5 12-3v21q-5-2-12 2-7-4-12-2zM16 9v20"];
+
+  var BADGES = null;
+  function badgesP() { return BADGES || (BADGES = (root.fetch ? root.fetch("data/lesson-badges.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : { badges: [] }; }) : Promise.resolve({ badges: [] })).catch(function () { return { badges: [] }; })); }
+  function path() { try { return X().path && X().path() === "col" ? "col" : "hs"; } catch (e) { return "hs"; } }
+
+  /* ---------- read the records (nothing is written) ---------- */
+  function model() {
+    var API = root.SLLearn; if (!API || !API.ready) return Promise.resolve(null);
+    var pth = path();
+    return API.ready.then(function () {
+      return Promise.all([API.moduleProgress(1, pth), API.moduleEntry(1), badgesP(), root.SLSkill && root.SLSkill.ready ? root.SLSkill.ready.then(null, function () {}) : null]);
+    }).then(function (v) {
+      var P = v[0] || { lessons: [] }, E = v[1] || {}, G = v[2] || { badges: [] };
+      var lessons = (P.lessons || []).map(function (x) {
+        var rec = x.rec || {}, cards = [], k = -1, at = null;
+        try { cards = API.core.cardsFor(x.L, pth); at = rec.card ? API.core.resumeCard(x.L, rec.card, cards) : null; } catch (e) { cards = []; }
+        cards.forEach(function (c, i) { if (c.id === at) k = i; });
+        var g = null; try { g = root.SLSkill && root.SLSkill.gate ? root.SLSkill.gate(x.lesson, pth) : null; } catch (e) { g = null; }
+        return { id: x.lesson, title: pick(x.L.title), complete: !!x.complete, by: x.by || null, viewed: !!rec.viewed, finished: !!rec.finished,
+          saved: k >= 0 ? k + 1 : null, total: cards.length, badgeOn: g && g.proficient ? g.proficient : null, authorized: !!(g && g.by === "override") };
+      });
+      var byId = {}; lessons.forEach(function (l) { byId[l.id] = l; });
+      var badges = (G.badges || []).filter(function (b) { return b.unit === 1; }).map(function (b, i) {
+        var l = byId[b.lesson] || null; return { id: b.id, lesson: b.lesson, name: pick(b.name), claim: pick(b.claim), icon: ICONS[i % ICONS.length], earned: !!(l && l.badgeOn), on: l && l.badgeOn, L: l };
+      });
+      var nextL = E.lesson ? byId[E.lesson] : null;
+      if (!nextL) nextL = lessons.filter(function (l) { return !l.complete; })[0] || null;
+      var done = lessons.filter(function (l) { return l.complete; }).length;
+      return { lessons: lessons, total: P.total || lessons.length, done: done, badges: badges, earned: badges.filter(function (b) { return b.earned; }).length, next: nextL, allDone: lessons.length > 0 && done === lessons.length };
+    });
+  }
+  function journal() {
+    var D = root.SL_DATA || {}, S = root.SLSchedule, g = X().group ? X().group() : null, C = D.calendar || {};
+    if (!g || !S || !S.meetings || !C.semesterStart) return null;
+    var today = X().today ? X().today() : null, sem = today && today >= C.semesterStart.spring ? "spring" : "fall";
+    var ms = []; try { ms = S.meetings({ start: C.semesterStart[sem], group: g, cal: C, units: D.units.units, journals: D.journals.journals, overrides: D.overrides }); } catch (e) { ms = []; }
+    var m = ms.filter(function (x) { return x.date === today && x.journal; })[0], when = "journalToday";
+    if (!m) { m = ms.filter(function (x) { return x.date > today && x.journal; })[0]; when = "journalNext"; }
+    return m ? { j: m.journal, when: when } : null;
+  }
+
+  /* ---------- draw ---------- */
+  function units() { return ((root.SL_DATA || {}).units || {}).units || []; }
+  function primaryHtml(M) {
+    var l = M.next, h, note, btn, href;
+    if (M.allDone || !l) { h = t("allDone"); note = t("allDoneNote"); btn = t("review"); href = "#/m1beta"; }
+    else if (l.saved) { h = l.title; note = t("card", { k: l.saved, n: l.total }); btn = t("cont"); href = "#/concept/" + encodeURIComponent(l.id); }
+    else { h = l.title; note = t("startNote"); btn = t("start"); href = "#/concept/" + encodeURIComponent(l.id); }
+    return '<div class="xpd-card xpd-next" data-xpd-next><span class="xpd-micro">' + esc(t("base")) + '</span><h3 class="xpd-nh">' + esc(h) + "</h3><p>" + esc(note) + "</p>" +
+      '<a class="btn primary xpd-primary" href="' + href + '" data-xpd-primary data-xpd-kind="' + (M.allDone || !l ? "done" : l.saved ? "continue" : "start") + '">' + esc(btn) + ' <span aria-hidden="true">→</span></a>' +
+      '<button type="button" class="xpd-quiet" data-xpd-details>' + esc(t("details")) + ' <span aria-hidden="true">→</span></button></div>';
+  }
+  function statsHtml(M) {
+    return '<div class="xpd-card xpd-stats"><div><strong>' + M.done + " / " + M.total + "</strong><small>" + esc(t("lessons")) + "</small></div><div><strong>" + M.earned + " / " + M.badges.length + "</strong><small>" + esc(t("badges")) + "</small></div></div>";
+  }
+  function campsHtml(M) {
+    var U = units(), names = T.camps[es() ? 1 : 0];
+    return '<ol class="xpd-camps" aria-label="' + esc(t("route")) + '">' + POINTS.map(function (p, i) {
+      var u = U[i] || { id: i + 1, title: "" }, st = i === 0 ? (M.allDone ? "reached" : "current") : "preview";
+      return '<li style="--x:' + (p[0] + 2) + "%;--y:" + p[1] + '%"><button type="button" class="xpd-camp is-' + st + '" data-xpd-camp="' + (i + 1) + '"' + (i === 0 && !M.allDone ? ' aria-current="step"' : "") + '>' +
+        '<span class="xpd-num" aria-hidden="true">' + (st === "reached" ? "✓" : i + 1) + '</span><span class="xpd-cl"><span class="xpd-cn">' + esc(names[i]) + "</span><small>" + esc(t("module")) + " " + u.id + '<span class="xpd-ut"> · ' + esc(tr(u.title)) + "</span> · " + esc(t(st)) + "</small></span></button></li>";
+    }).join("") + "</ol>";
+  }
+  function journalHtml() {
+    var J = journal();
+    if (!J) return '<div class="xpd-card xpd-duke"><b>' + esc(t("journal")) + "</b><p>" + esc(t("journalNone")) + ' <a href="#/today">→</a></p></div>';
+    return '<div class="xpd-card xpd-duke"><b>' + esc(t("journal")) + '</b> <span class="xpd-small">' + esc(t(J.when)) + " · " + esc(t("journalN", { n: J.j.n })) + "</span><p>" + esc(pick(J.j.prompt)) + '</p><small class="xpd-small">' + esc(t("journalWrite")) + "</small></div>";
+  }
+  function shelfHtml(M) {
+    return '<div class="xpd-card xpd-shelf"><div class="xpd-shelfh"><h3>' + esc(t("shelf")) + '</h3><p class="xpd-small">' + esc(t("shelfLead")) + '</p></div><ul class="xpd-badges">' + M.badges.map(function (b, j) {
+      return '<li><button type="button" class="xpd-badge' + (b.earned ? " is-won" : "") + '" data-xpd-badge="' + esc(b.id) + '"><span class="xpd-medal" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="' + b.icon + '"/></svg></span>' +
+        '<span class="xpd-bn">' + (b.earned ? '<span aria-hidden="true">✓ </span>' : "") + esc(b.name) + '</span><span class="sr"> · ' + esc(b.earned ? t("earned") : t("notYet")) + "</span></button></li>";
+    }).join("") + "</ul></div>";
+  }
+  function html(M) {
+    var label = t("scene") + (dark() ? t("sceneDark") : "");
+    return '<div class="xpd-hero">' +
+      '<div class="xpd-intro"><span class="xpd-micro">' + esc(t("kick")) + '</span><h2 class="xpd-h" id="xpd-h">' + esc(t("h")) + '</h2><p class="xpd-lead">' + esc(t("lead")) + "</p></div>" +
+      primaryHtml(M) + statsHtml(M) +
+      '<div class="xpd-scene" role="img" aria-label="' + esc(label) + '"></div>' +
+      '<div class="xpd-route"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="' + PATH + '" class="xpd-trail-under" vector-effect="non-scaling-stroke" fill="none"/><path d="' + PATH + '" class="xpd-trail" vector-effect="non-scaling-stroke" fill="none"/></svg>' + campsHtml(M) + "</div>" +
+      journalHtml() + "</div>" + shelfHtml(M) +
+      '<dialog class="xpd-dlg" id="xpd-dlg" aria-labelledby="xpd-dlg-h"><div class="xpd-dlgrow"><h3 id="xpd-dlg-h"></h3><button type="button" class="btn xpd-close" data-xpd-close></button></div><div id="xpd-dlg-b"></div></dialog>';
+  }
+
+  /* ---------- dialogs: camps and badges ---------- */
+  var LAST = null, OPENER = null;
+  function show(title, body, opener) {
+    var d = doc.getElementById("xpd-dlg"); if (!d) return;
+    OPENER = opener || doc.activeElement;
+    doc.getElementById("xpd-dlg-h").textContent = title; doc.getElementById("xpd-dlg-b").innerHTML = body;
+    var c = d.querySelector("[data-xpd-close]"); c.textContent = t("close");
+    if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute("open", "");
+    c.focus();
+  }
+  function lessonState(l) {
+    if (!l) return "";
+    if (l.complete) return l.by === "override" ? t("lessonDone") + " · " + OVR[es() ? 1 : 0] : t("lessonDone");
+    return l.viewed ? t("lessonGoing") + (l.saved ? " · " + t("card", { k: l.saved, n: l.total }) : "") : t("lessonNew");
+  }
+  function campBody(i, M) {
+    var u = units()[i - 1] || {};
+    var b = '<p class="xpd-micro">' + esc(t("module")) + " " + i + "</p><h4>" + esc(tr(u.title)) + "</h4><p>" + esc(tr(u.blurb)) + "</p>";
+    if (i === 1) b += "<p><b>" + esc(t("m1Progress", { d: M.done, n: M.total })) + '</b></p><p><button type="button" class="btn primary" data-xpd-details>' + esc(t("details")) + "</button></p>";
+    else b += '<p class="xpd-small">' + esc(t("previewNote")) + "</p>";
+    return b;
+  }
+  function badgeBody(b) {
+    var lines = "<p>" + esc(b.claim) + "</p><ul class=\"xpd-facts\">" +
+      "<li>" + esc(b.earned ? t("badgeEarned") + (b.on && X().fmtLong ? " · " + X().fmtLong(b.on) : "") : t("badgeNot")) + "</li>" +
+      "<li>" + esc((b.L ? b.L.title + ": " : "") + lessonState(b.L)) + "</li>" +
+      (b.L && b.L.complete && b.L.by === "override" && !b.earned ? "<li>" + esc(OVR2[es() ? 1 : 0]) + "</li>" : "") + "</ul>" +
+      (b.L ? '<p><a class="btn" href="#/concept/' + encodeURIComponent(b.L.id) + '">' + esc(b.L.title) + " →</a></p>" : "");
+    return lines;
+  }
+  function toDetails() {
+    var d = doc.getElementById("xpd-dlg"); if (d && d.open) d.close();
+    var h = doc.getElementById("sk-journey-h") || doc.getElementById("sk-journey");
+    if (h) { if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1"); h.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true }); }
+  }
+  doc.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-xpd-camp],[data-xpd-badge],[data-xpd-close],[data-xpd-details]") : null; if (!el || !LAST) return;
+    if (el.hasAttribute("data-xpd-details")) { e.preventDefault(); toDetails(); return; }
+    if (el.hasAttribute("data-xpd-close")) { var d = doc.getElementById("xpd-dlg"); if (d) d.close(); return; }
+    if (el.hasAttribute("data-xpd-camp")) { var i = Number(el.getAttribute("data-xpd-camp")); show(T.camps[es() ? 1 : 0][i - 1], campBody(i, LAST), el); return; }
+    var b = LAST.badges.filter(function (x) { return x.id === el.getAttribute("data-xpd-badge"); })[0]; if (b) show(b.name, badgeBody(b), el);
+  });
+  doc.addEventListener("close", function (e) { if (e.target && e.target.id === "xpd-dlg" && OPENER && OPENER.focus && doc.contains(OPENER)) OPENER.focus(); }, true);
+
+  /* ---------- placement on My Progress ---------- */
+  var KEY = "", BUSY = false;
+  function place() {
+    if (!doc.documentElement.classList.contains("sl-m1beta")) return;            // beta/preview builds only
+    if (!/^#\/progress(\/|$)/.test(location.hash || "")) return;
+    var main = doc.querySelector("#sl2 .app-ach"); if (!main || BUSY) return;
+    var box = doc.getElementById("xpd-exp"), k = (es() ? "es" : "en") + "|" + (dark() ? "d" : "l") + "|" + (location.hash || "");
+    var rc = doc.getElementById("m1b-recent");   // the Expedition leads the page: before "Recently completed" (js/beta.js)
+    if (box && rc && rc.parentNode === main && (box.compareDocumentPosition(rc) & 2)) main.insertBefore(box, rc);
+    if (box && box.getAttribute("data-k") === k) return;
+    if (!box) {
+      box = doc.createElement("section"); box.id = "xpd-exp"; box.className = "ex"; box.setAttribute("aria-labelledby", "xpd-h");
+      var h1 = main.querySelector(":scope > h1"), at = main.querySelector(":scope > .sl2-meta") || h1;
+      if (rc && rc.parentNode === main) main.insertBefore(box, rc); else if (at && at.nextSibling) main.insertBefore(box, at.nextSibling); else main.insertBefore(box, main.firstChild);
+    }
+    box.setAttribute("data-k", k); BUSY = true;
+    model().then(function (M) {
+      BUSY = false; if (!M) return;
+      var b = doc.getElementById("xpd-exp"); if (!b) return;
+      LAST = M; b.innerHTML = html(M); b.setAttribute("data-xpd-ready", "1");
+    }, function (er) { BUSY = false; try { console.warn("expedition", er); } catch (x) {} });
+  }
+  if (root.MutationObserver) {
+    new root.MutationObserver(function () { place(); }).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang", "data-theme"] });
+    var mo = new root.MutationObserver(function () { if (!doc.getElementById("xpd-exp") || !doc.getElementById("xpd-exp").isConnected) KEY = ""; place(); });
+    var watch = function () { var s = doc.getElementById("sl2") || doc.body; if (s) mo.observe(s, { childList: true, subtree: false }); };
+    if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", watch); else watch();
+  }
+  root.addEventListener("hashchange", function () { setTimeout(place, 0); });
+  setTimeout(place, 0);
+  root.SLExpedition = { model: model, place: place };
+})(typeof window !== "undefined" ? window : globalThis);

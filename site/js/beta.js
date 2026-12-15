@@ -200,7 +200,7 @@
     // completed, the introduction, Back up my progress and My Learning Journey (Module 1's 10 lessons and 3 lesson badges)
     // stay; the course-wide counters, the six-module table, the 14 course badges and the certificate, portfolio, print and
     // growth panels are hidden on this build. Nothing is computed, stored or scored differently.
-    "html.sl-m1beta #sl2 .app-ach>:not(.app-eyebrow):not(h1):not(.sl2-meta):not(#m1b-recent):not(.sl2-lead):not(.sl2-btns):not(#sk-journey){display:none!important}" +
+    "html.sl-m1beta #sl2 .app-ach>:not(.app-eyebrow):not(h1):not(.sl2-meta):not(#m1b-recent):not(#xpd-exp):not(.sl2-lead):not(.sl2-btns):not(#sk-journey){display:none!important}" +
     "html.sl-m1beta #sl2 .app-ach>.sl2-btns>:not([data-mywork]){display:none!important}" +
     // Dec 10 (22:34): the unit line ("Communication Essentials … Module 1 Review") needs Module Review, which this beta omits.
     "html.sl-m1beta .sk-unitline{display:none!important}" +
