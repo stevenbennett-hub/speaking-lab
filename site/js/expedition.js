@@ -197,7 +197,7 @@
   doc.addEventListener("close", function (e) { if (e.target && e.target.id === "xpd-dlg" && OPENER && OPENER.focus && doc.contains(OPENER)) OPENER.focus(); }, true);
 
   /* ---------- placement on My Progress ---------- */
-  var KEY = "", BUSY = false;
+  var BUSY = false;
   function place() {
     if (!doc.documentElement.classList.contains("sl-m1beta")) return;            // beta/preview builds only
     if (!/^#\/progress(\/|$)/.test(location.hash || "")) return;
@@ -220,8 +220,10 @@
   }
   if (root.MutationObserver) {
     new root.MutationObserver(function () { place(); }).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang", "data-theme"] });
-    var mo = new root.MutationObserver(function () { if (!doc.getElementById("xpd-exp") || !doc.getElementById("xpd-exp").isConnected) KEY = ""; place(); });
-    var watch = function () { var s = doc.getElementById("sl2") || doc.body; if (s) mo.observe(s, { childList: true, subtree: false }); };
+    // A reload or bookmark on #/progress draws My Progress after this file loads, anywhere under <body>: watch the whole
+    // body, at most once per animation frame (place() returns at once when nothing changed).
+    var queued = false, mo = new root.MutationObserver(function () { if (queued) return; queued = true; (root.requestAnimationFrame || setTimeout)(function () { queued = false; place(); }); });
+    var watch = function () { if (doc.body) mo.observe(doc.body, { childList: true, subtree: true }); };
     if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", watch); else watch();
   }
   root.addEventListener("hashchange", function () { setTimeout(place, 0); });
