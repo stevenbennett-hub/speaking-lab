@@ -1,0 +1,677 @@
+{
+  "$comment": "Dec 14, 2026 (Mr. Bennett): artwork used in a NEW placement needs its own placement approval, even when the file is a byte-for-byte copy of art that already exists elsewhere (approved or draft). Every file under media/phase*/ is listed here, and any copy of draft art anywhere in the site must be listed. Statuses (Mr. Bennett's terms): \"recommended\" = proposed by ChatGPT, Claude or Scout, awaiting instructor approval; \"instructor-approved\" = explicitly approved by Mr. Bennett for the stated placement (fill approval {by, date YYYY-MM-DD, scope, statement}). Authorization for deployment is a separate, site-level decision and is not recorded here. tests/release.test.mjs fails while a listed placement is not instructor-approved. sha256 is the file's own; source is the file it was copied from (its bytes must match). An approval covers only this placement: the source file keeps its own status. Dec 14 (Mr. Bennett): new or transformed design artwork must live in a registered design-art folder (designArtFolders); a new, resized, re-encoded or copied image anywhere else fails the release check even if it has a record. A record with \"release\": \"none\" is approved for private work only and fails the release check until the approval covers release. Dec 14, 15:59 CT (Mr. Bennett): Module 2-6 artwork uses Placement B only (a thumbnail in Today's current-module project panel); Placement A (module guide) is not used. Modules 2 and 4 artwork stays in the private artwork collection (not in the site) pending ChatGPT refinements. Dec 14, 16:10 CT (Mr. Bennett): proceed with private integration of Placement B for Modules 2-6, using ChatGPT's refined Module 2 and 4 photographs (natural ~1.16:1 aspect, never stretched or cropped); the earlier Module 2 and 4 images stay in the private artwork collection. Dec 14, 20:44 CT (Mr. Bennett): the homepage hero, module icons, Imani Today banner and Modules 2-6 artwork are cleared for the public development preview only (release: public-preview with a releaseApproval record); a stable or official release stays blocked by the guard.",
+  "schema": 1,
+  "designArtFolders": [
+    "media/phase1/",
+    "media/home-polish/",
+    "media/module-art/"
+  ],
+  "placements": [
+    {
+      "file": "media/phase1/home-group.webp",
+      "use": "My Modules hero, Phase 1 (concept 04); decorative, alt=\"\"",
+      "source": "media/art/m1/maya-presents-960.webp",
+      "sourceStatus": "draft Module 1 slot art (data/art-slots.json)",
+      "sha256": "218811e25ec6438a17cd6f119934ffeb4a2cb042994a92f6b74b99126941636d",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "My Modules welcome banner (hero) only; not the source file's other uses; not authorization for deployment",
+        "statement": "Approve the home group artwork for its placement in the My Modules welcome banner."
+      }
+    },
+    {
+      "file": "media/phase1/today-maya.webp",
+      "use": "Today's Learning agenda header, Phase 1 (concept 04); decorative, alt=\"\"",
+      "source": "media/conversations/portraits/maya.webp",
+      "sourceStatus": "approved portrait (cleared Dec 12 for transcript use); new placement",
+      "sha256": "5bb50252957c9e91395dbda721d08a5a9a2b4739c89bea8f9c816b7212b63833",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Today's Learning agenda header only; not the source file's other uses; not authorization for deployment",
+        "statement": "Approve Maya's existing portrait for its new placement in Today's Learning."
+      }
+    },
+    {
+      "file": "media/home-polish/hero-1600.webp",
+      "use": "My Modules welcome banner (Phase 1.1 hero, responsive 1600w); decorative, alt=\"\"",
+      "sourceOriginal": {
+        "name": "instructor-selected-original.png (kept out of the site)",
+        "sha256": "6fc384e367f04df719d38803900937c6eabd54b0ad06aa00b437a4132a67f585",
+        "size": [
+          1916,
+          821
+        ],
+        "provenance": "uploaded by Mr. Bennett; supplied unchanged in ChatGPT's Phase 1.1 handoff (package SHA-256 96091c40…)"
+      },
+      "derivation": "WebP resize of the original to 1600 px wide, same aspect ratio, no retouching (verified: mean difference about 2/255 against a resize of the original)",
+      "sha256": "2b52bc7ed69d4df04136ea8c6555bea235026b30b3ffe1021df4c7b06af5945e",
+      "status": "instructor-approved",
+      "note": "Selected by Mr. Bennett (Dec 14, 13:48 CT); Instructor Approved for the private implementation (13:56 CT). Implementation reviewed and approved at 052c2c0 (Dec 14, 15:59 CT); deployment remains unauthorized. Cleared for the public development preview only (Dec 14, 20:44 CT).",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "private implementation of the Phase 1.1 My Modules homepage only; not cleared for any release; not authorization for deployment",
+        "statement": "The selected natural classroom hero artwork and homepage visual direction are Instructor Approved for this private implementation. Preserve the exact selected image, module icons, accent colors and coded reference layout."
+      },
+      "release": "public-preview",
+      "implementationReview": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "build": "052c2c0",
+        "statement": "The Phase 1.1 private review build at 052c2c0 has been reviewed. I approve the homepage visual implementation."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    },
+    {
+      "file": "media/home-polish/hero-960.webp",
+      "use": "My Modules welcome banner (Phase 1.1 hero, responsive 960w); decorative, alt=\"\"",
+      "sourceOriginal": {
+        "name": "instructor-selected-original.png (kept out of the site)",
+        "sha256": "6fc384e367f04df719d38803900937c6eabd54b0ad06aa00b437a4132a67f585",
+        "size": [
+          1916,
+          821
+        ],
+        "provenance": "uploaded by Mr. Bennett; supplied unchanged in ChatGPT's Phase 1.1 handoff (package SHA-256 96091c40…)"
+      },
+      "derivation": "WebP resize of the original to 960 px wide, same aspect ratio, no retouching (verified: mean difference about 2/255 against a resize of the original)",
+      "sha256": "c1a44ec7dacfb93fa89b088a914606bb8c834928da8c4bd1269a3189a5db57f8",
+      "status": "instructor-approved",
+      "note": "Selected by Mr. Bennett (Dec 14, 13:48 CT); Instructor Approved for the private implementation (13:56 CT). Implementation reviewed and approved at 052c2c0 (Dec 14, 15:59 CT); deployment remains unauthorized. Cleared for the public development preview only (Dec 14, 20:44 CT).",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "private implementation of the Phase 1.1 My Modules homepage only; not cleared for any release; not authorization for deployment",
+        "statement": "The selected natural classroom hero artwork and homepage visual direction are Instructor Approved for this private implementation. Preserve the exact selected image, module icons, accent colors and coded reference layout."
+      },
+      "release": "public-preview",
+      "implementationReview": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "build": "052c2c0",
+        "statement": "The Phase 1.1 private review build at 052c2c0 has been reviewed. I approve the homepage visual implementation."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    },
+    {
+      "file": "media/home-polish/icons/m1.svg",
+      "use": "My Modules card symbol, Module 1 · Communication; decorative CSS mask, colour from the module's existing --m1-ink token",
+      "lineage": "existing SIOP conversation symbol (js/siop.js IC.bubbles; starter kit v1.1 06-icons/siop/bubbles.svg) with only the SVG namespace added; geometry unchanged",
+      "sha256": "b51c2cf5ba2b5d9f8e8accd794fd5cbab3d894d9beba723f4d7cc8dbdd618283",
+      "status": "instructor-approved",
+      "note": "Part of the homepage visual direction Instructor Approved for the private implementation (Dec 14, 13:56 CT). Implementation reviewed and approved at 052c2c0 (Dec 14, 15:59 CT); deployment remains unauthorized. Cleared for the public development preview only (Dec 14, 20:44 CT).",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "private implementation of the Phase 1.1 My Modules homepage only; not cleared for any release; not authorization for deployment",
+        "statement": "The selected natural classroom hero artwork and homepage visual direction are Instructor Approved for this private implementation. Preserve the exact selected image, module icons, accent colors and coded reference layout."
+      },
+      "release": "public-preview",
+      "implementationReview": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "build": "052c2c0",
+        "statement": "The Phase 1.1 private review build at 052c2c0 has been reviewed. I approve the homepage visual implementation."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    },
+    {
+      "file": "media/home-polish/icons/m2.svg",
+      "use": "My Modules card symbol, Module 2 · Audience, Research & Structure; decorative CSS mask, colour from the module's existing --m2-ink token",
+      "lineage": "new line icon (search) proposed by ChatGPT",
+      "sha256": "8dbf5b24dec832510a372af5977dfdcc0737dd2950e9b30f6f412b7d5eaaf88b",
+      "status": "instructor-approved",
+      "note": "Part of the homepage visual direction Instructor Approved for the private implementation (Dec 14, 13:56 CT). Implementation reviewed and approved at 052c2c0 (Dec 14, 15:59 CT); deployment remains unauthorized. Cleared for the public development preview only (Dec 14, 20:44 CT).",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "private implementation of the Phase 1.1 My Modules homepage only; not cleared for any release; not authorization for deployment",
+        "statement": "The selected natural classroom hero artwork and homepage visual direction are Instructor Approved for this private implementation. Preserve the exact selected image, module icons, accent colors and coded reference layout."
+      },
+      "release": "public-preview",
+      "implementationReview": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "build": "052c2c0",
+        "statement": "The Phase 1.1 private review build at 052c2c0 has been reviewed. I approve the homepage visual implementation."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    },
+    {
+      "file": "media/home-polish/icons/m3.svg",
+      "use": "My Modules card symbol, Module 3 · Informative Speech; decorative CSS mask, colour from the module's existing --m3-ink token",
+      "lineage": "new line icon (open book) proposed by ChatGPT",
+      "sha256": "d20551389a23842d9bdff0707d58fe63836de593d1bf8d80789fcce712dc458f",
+      "status": "instructor-approved",
+      "note": "Part of the homepage visual direction Instructor Approved for the private implementation (Dec 14, 13:56 CT). Implementation reviewed and approved at 052c2c0 (Dec 14, 15:59 CT); deployment remains unauthorized. Cleared for the public development preview only (Dec 14, 20:44 CT).",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "private implementation of the Phase 1.1 My Modules homepage only; not cleared for any release; not authorization for deployment",
+        "statement": "The selected natural classroom hero artwork and homepage visual direction are Instructor Approved for this private implementation. Preserve the exact selected image, module icons, accent colors and coded reference layout."
+      },
+      "release": "public-preview",
+      "implementationReview": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "build": "052c2c0",
+        "statement": "The Phase 1.1 private review build at 052c2c0 has been reviewed. I approve the homepage visual implementation."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    },
+    {
+      "file": "media/home-polish/icons/m4.svg",
+      "use": "My Modules card symbol, Module 4 · How-To / Demonstration Speech; decorative CSS mask, colour from the module's existing --m4-ink token",
+      "lineage": "new line icon (demonstration / play) proposed by ChatGPT",
+      "sha256": "3088ce7b736623a8de51b69305d4d0d6964bc4613f045e5cb41da8b08c141a17",
+      "status": "instructor-approved",
+      "note": "Part of the homepage visual direction Instructor Approved for the private implementation (Dec 14, 13:56 CT). Implementation reviewed and approved at 052c2c0 (Dec 14, 15:59 CT); deployment remains unauthorized. Cleared for the public development preview only (Dec 14, 20:44 CT).",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "private implementation of the Phase 1.1 My Modules homepage only; not cleared for any release; not authorization for deployment",
+        "statement": "The selected natural classroom hero artwork and homepage visual direction are Instructor Approved for this private implementation. Preserve the exact selected image, module icons, accent colors and coded reference layout."
+      },
+      "release": "public-preview",
+      "implementationReview": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "build": "052c2c0",
+        "statement": "The Phase 1.1 private review build at 052c2c0 has been reviewed. I approve the homepage visual implementation."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    },
+    {
+      "file": "media/home-polish/icons/m5.svg",
+      "use": "My Modules card symbol, Module 5 · Narrative Speech; decorative CSS mask, colour from the module's existing --m5-ink token",
+      "lineage": "new line icon (story notebook) proposed by ChatGPT",
+      "sha256": "e16dafa828e0c5fd1649fc7a2005eb8ac16b370fbac7024b3f168443a93e6f64",
+      "status": "instructor-approved",
+      "note": "Part of the homepage visual direction Instructor Approved for the private implementation (Dec 14, 13:56 CT). Implementation reviewed and approved at 052c2c0 (Dec 14, 15:59 CT); deployment remains unauthorized. Cleared for the public development preview only (Dec 14, 20:44 CT).",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "private implementation of the Phase 1.1 My Modules homepage only; not cleared for any release; not authorization for deployment",
+        "statement": "The selected natural classroom hero artwork and homepage visual direction are Instructor Approved for this private implementation. Preserve the exact selected image, module icons, accent colors and coded reference layout."
+      },
+      "release": "public-preview",
+      "implementationReview": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "build": "052c2c0",
+        "statement": "The Phase 1.1 private review build at 052c2c0 has been reviewed. I approve the homepage visual implementation."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    },
+    {
+      "file": "media/home-polish/icons/m6.svg",
+      "use": "My Modules card symbol, Module 6 · Persuasive Speech; decorative CSS mask, colour from the module's existing --m6-ink token",
+      "lineage": "new line icon (megaphone) proposed by ChatGPT",
+      "sha256": "e50ae322bac65304c70373f9d31288cc1af8d44a9b8fabe5f29b93a1a4cdd86e",
+      "status": "instructor-approved",
+      "note": "Part of the homepage visual direction Instructor Approved for the private implementation (Dec 14, 13:56 CT). Implementation reviewed and approved at 052c2c0 (Dec 14, 15:59 CT); deployment remains unauthorized. Cleared for the public development preview only (Dec 14, 20:44 CT).",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "private implementation of the Phase 1.1 My Modules homepage only; not cleared for any release; not authorization for deployment",
+        "statement": "The selected natural classroom hero artwork and homepage visual direction are Instructor Approved for this private implementation. Preserve the exact selected image, module icons, accent colors and coded reference layout."
+      },
+      "release": "public-preview",
+      "implementationReview": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "build": "052c2c0",
+        "statement": "The Phase 1.1 private review build at 052c2c0 has been reviewed. I approve the homepage visual implementation."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    },
+    {
+      "file": "media/phase1/today-plan-1600.webp",
+      "use": "Today's Learning agenda banner ('Here's the plan for today'), responsive 1600w; decorative, alt=\"\" (the HTML heading beside it states its purpose)",
+      "sourceOriginal": {
+        "name": "today-plan.png (kept out of the site)",
+        "sha256": "b400fbee72ae46b0d43b92b0db1a6329e42c8e72ba622c8931128c40ea974576",
+        "size": [
+          1916,
+          821
+        ],
+        "provenance": "ChatGPT Phase 1.1 Complete Artwork Handoff (package SHA-256 fef7e299…); generated photo-style artwork of the fictional recurring students"
+      },
+      "derivation": "WebP resize to 1600 px wide supplied by ChatGPT; verified against a fresh resize of the original (mean difference about 2/255)",
+      "sha256": "bde899a7f52aa737602a7780e5fd9934b99e27b061c924f829b159f0271c37f6",
+      "draftAlt": {
+        "en": "Imani reviews a notebook with Maya, Jordan and Mateo at a classroom table.",
+        "es": "Imani revisa un cuaderno con Maya, Jordan y Mateo en una mesa del aula.",
+        "note": "draft (not used: decorative placement)"
+      },
+      "status": "instructor-approved",
+      "note": "Reviewed in the private build 052c2c0; Instructor Approved Dec 14, 15:59 CT. Kept private-only (release: none) until Mr. Bennett says the approval covers release; today-maya.webp stays as the rollback asset. Cleared for the public development preview only (Dec 14, 20:44 CT).",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Today's Learning 'Here's the plan for today' banner only (replaces the Maya portrait there); not the source's other uses; recorded for the private Phase 1.1 checkpoint; not authorization for deployment",
+        "statement": "I approve the homepage visual implementation and the Imani companion banner placement for Today's Learning."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    },
+    {
+      "file": "media/phase1/today-plan-960.webp",
+      "use": "Today's Learning agenda banner ('Here's the plan for today'), responsive 960w; decorative, alt=\"\" (the HTML heading beside it states its purpose)",
+      "sourceOriginal": {
+        "name": "today-plan.png (kept out of the site)",
+        "sha256": "b400fbee72ae46b0d43b92b0db1a6329e42c8e72ba622c8931128c40ea974576",
+        "size": [
+          1916,
+          821
+        ],
+        "provenance": "ChatGPT Phase 1.1 Complete Artwork Handoff (package SHA-256 fef7e299…); generated photo-style artwork of the fictional recurring students"
+      },
+      "derivation": "WebP resize to 960 px wide supplied by ChatGPT; verified against a fresh resize of the original (mean difference about 2/255)",
+      "sha256": "dde9707ab209c7fd1cc772b1a4a6c959da60f5a47398463e505d9ffb7429daee",
+      "draftAlt": {
+        "en": "Imani reviews a notebook with Maya, Jordan and Mateo at a classroom table.",
+        "es": "Imani revisa un cuaderno con Maya, Jordan y Mateo en una mesa del aula.",
+        "note": "draft (not used: decorative placement)"
+      },
+      "status": "instructor-approved",
+      "note": "Reviewed in the private build 052c2c0; Instructor Approved Dec 14, 15:59 CT. Kept private-only (release: none) until Mr. Bennett says the approval covers release; today-maya.webp stays as the rollback asset. Cleared for the public development preview only (Dec 14, 20:44 CT).",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Today's Learning 'Here's the plan for today' banner only (replaces the Maya portrait there); not the source's other uses; recorded for the private Phase 1.1 checkpoint; not authorization for deployment",
+        "statement": "I approve the homepage visual implementation and the Imani companion banner placement for Today's Learning."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    },
+    {
+      "file": "media/module-art/module-03-informative-1600.webp",
+      "use": "Today's Learning, current-module project panel (Placement B), Module 3 · Informative Speech: Heritage Month only, responsive 1600w; decorative, alt=\"\" (the project heading beside it states its purpose)",
+      "sourceOriginal": {
+        "name": "module-03-informative.png (kept out of the site, in the private artwork collection)",
+        "sha256": "fb19138aac875da32fce0b8aa2e1be3c49cad7ed28b84612006a19f183515c98",
+        "size": [
+          1916,
+          821
+        ],
+        "provenance": "ChatGPT Phase 1.1 Complete Artwork Handoff (package SHA-256 fef7e299…); generated photo-style artwork of the fictional recurring students"
+      },
+      "derivation": "WebP resize to 1600 px wide supplied by ChatGPT, installed byte-for-byte (manifest SHA-256 matched); verified against a fresh resize of the original (mean difference about 2/255)",
+      "sha256": "c1f84bc3e9d61901ee2b61814fa875af5adb8200fa656b4133d2ad796ffa534d",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Placement B only: the thumbnail in Today's Learning current-module project panel when Module 3 is the current module; not the module guide (Placement A); recorded for the private Phase 1.1 checkpoint; not authorization for deployment",
+        "statement": "For Module 2–6 artwork, proceed with Placement B as our preferred design direction. Module 3: Instructor Approved for Placement B."
+      },
+      "release": "public-preview",
+      "note": " Cleared for the public development preview only (Dec 14, 20:44 CT).",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    },
+    {
+      "file": "media/module-art/module-03-informative-960.webp",
+      "use": "Today's Learning, current-module project panel (Placement B), Module 3 · Informative Speech: Heritage Month only, responsive 960w; decorative, alt=\"\" (the project heading beside it states its purpose)",
+      "sourceOriginal": {
+        "name": "module-03-informative.png (kept out of the site, in the private artwork collection)",
+        "sha256": "fb19138aac875da32fce0b8aa2e1be3c49cad7ed28b84612006a19f183515c98",
+        "size": [
+          1916,
+          821
+        ],
+        "provenance": "ChatGPT Phase 1.1 Complete Artwork Handoff (package SHA-256 fef7e299…); generated photo-style artwork of the fictional recurring students"
+      },
+      "derivation": "WebP resize to 960 px wide supplied by ChatGPT, installed byte-for-byte (manifest SHA-256 matched); verified against a fresh resize of the original (mean difference about 2/255)",
+      "sha256": "4e52c98037abbe6fc731e0e64eb990b952c6fabc1410ba9f4249b9b4eef69b51",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Placement B only: the thumbnail in Today's Learning current-module project panel when Module 3 is the current module; not the module guide (Placement A); recorded for the private Phase 1.1 checkpoint; not authorization for deployment",
+        "statement": "For Module 2–6 artwork, proceed with Placement B as our preferred design direction. Module 3: Instructor Approved for Placement B."
+      },
+      "release": "public-preview",
+      "note": " Cleared for the public development preview only (Dec 14, 20:44 CT).",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    },
+    {
+      "file": "media/module-art/module-05-narrative-1600.webp",
+      "use": "Today's Learning, current-module project panel (Placement B), Module 5 · Narrative Speech only, responsive 1600w; decorative, alt=\"\" (the project heading beside it states its purpose)",
+      "sourceOriginal": {
+        "name": "module-05-narrative.png (kept out of the site, in the private artwork collection)",
+        "sha256": "8da8dea594dbc28d07138e8c98f65e1f2b6ea7b7158f009241a7707383553103",
+        "size": [
+          1916,
+          821
+        ],
+        "provenance": "ChatGPT Phase 1.1 Complete Artwork Handoff (package SHA-256 fef7e299…); generated photo-style artwork of the fictional recurring students"
+      },
+      "derivation": "WebP resize to 1600 px wide supplied by ChatGPT, installed byte-for-byte (manifest SHA-256 matched); verified against a fresh resize of the original (mean difference about 2/255)",
+      "sha256": "4327fdf2dc8a0217510c07618899243f0d2b332d88bfcc4023199e80ffadc24c",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Placement B only: the thumbnail in Today's Learning current-module project panel when Module 5 is the current module; not the module guide (Placement A); recorded for the private Phase 1.1 checkpoint; not authorization for deployment",
+        "statement": "For Module 2–6 artwork, proceed with Placement B as our preferred design direction. Module 5: Instructor Approved for Placement B."
+      },
+      "release": "public-preview",
+      "note": " Cleared for the public development preview only (Dec 14, 20:44 CT).",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    },
+    {
+      "file": "media/module-art/module-05-narrative-960.webp",
+      "use": "Today's Learning, current-module project panel (Placement B), Module 5 · Narrative Speech only, responsive 960w; decorative, alt=\"\" (the project heading beside it states its purpose)",
+      "sourceOriginal": {
+        "name": "module-05-narrative.png (kept out of the site, in the private artwork collection)",
+        "sha256": "8da8dea594dbc28d07138e8c98f65e1f2b6ea7b7158f009241a7707383553103",
+        "size": [
+          1916,
+          821
+        ],
+        "provenance": "ChatGPT Phase 1.1 Complete Artwork Handoff (package SHA-256 fef7e299…); generated photo-style artwork of the fictional recurring students"
+      },
+      "derivation": "WebP resize to 960 px wide supplied by ChatGPT, installed byte-for-byte (manifest SHA-256 matched); verified against a fresh resize of the original (mean difference about 2/255)",
+      "sha256": "2d66a6926541a541c6bdf56c26ac770ca975fcd31e1d63f17895ef64d65caaa5",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Placement B only: the thumbnail in Today's Learning current-module project panel when Module 5 is the current module; not the module guide (Placement A); recorded for the private Phase 1.1 checkpoint; not authorization for deployment",
+        "statement": "For Module 2–6 artwork, proceed with Placement B as our preferred design direction. Module 5: Instructor Approved for Placement B."
+      },
+      "release": "public-preview",
+      "note": " Cleared for the public development preview only (Dec 14, 20:44 CT).",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    },
+    {
+      "file": "media/module-art/module-06-persuasive-1600.webp",
+      "use": "Today's Learning, current-module project panel (Placement B), Module 6 · Persuasive Speech only, responsive 1600w; decorative, alt=\"\" (the project heading beside it states its purpose)",
+      "sourceOriginal": {
+        "name": "module-06-persuasive.png (kept out of the site, in the private artwork collection)",
+        "sha256": "4762552f56dc050f092b0b874c2d902bf01a5f2fc535b0bc17cdd165890fd949",
+        "size": [
+          1915,
+          821
+        ],
+        "provenance": "ChatGPT Phase 1.1 Complete Artwork Handoff (package SHA-256 fef7e299…); generated photo-style artwork of the fictional recurring students"
+      },
+      "derivation": "WebP resize to 1600 px wide supplied by ChatGPT, installed byte-for-byte (manifest SHA-256 matched); verified against a fresh resize of the original (mean difference about 2/255)",
+      "sha256": "8d442b7210cacd02ce45c68f4bd3728fdaf18ff742466d11ab17b412e06c3041",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Placement B only: the thumbnail in Today's Learning current-module project panel when Module 6 is the current module; not the module guide (Placement A); recorded for the private Phase 1.1 checkpoint; not authorization for deployment",
+        "statement": "For Module 2–6 artwork, proceed with Placement B as our preferred design direction. Module 6: Instructor Approved for Placement B."
+      },
+      "release": "public-preview",
+      "note": " Cleared for the public development preview only (Dec 14, 20:44 CT).",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    },
+    {
+      "file": "media/module-art/module-06-persuasive-960.webp",
+      "use": "Today's Learning, current-module project panel (Placement B), Module 6 · Persuasive Speech only, responsive 960w; decorative, alt=\"\" (the project heading beside it states its purpose)",
+      "sourceOriginal": {
+        "name": "module-06-persuasive.png (kept out of the site, in the private artwork collection)",
+        "sha256": "4762552f56dc050f092b0b874c2d902bf01a5f2fc535b0bc17cdd165890fd949",
+        "size": [
+          1915,
+          821
+        ],
+        "provenance": "ChatGPT Phase 1.1 Complete Artwork Handoff (package SHA-256 fef7e299…); generated photo-style artwork of the fictional recurring students"
+      },
+      "derivation": "WebP resize to 960 px wide supplied by ChatGPT, installed byte-for-byte (manifest SHA-256 matched); verified against a fresh resize of the original (mean difference about 2/255)",
+      "sha256": "c2bac38f9896f11b79dde73ec85aa7f7b86ebdaf50db1cc254580c46f6ba129f",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Placement B only: the thumbnail in Today's Learning current-module project panel when Module 6 is the current module; not the module guide (Placement A); recorded for the private Phase 1.1 checkpoint; not authorization for deployment",
+        "statement": "For Module 2–6 artwork, proceed with Placement B as our preferred design direction. Module 6: Instructor Approved for Placement B."
+      },
+      "release": "public-preview",
+      "note": " Cleared for the public development preview only (Dec 14, 20:44 CT).",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    },
+    {
+      "file": "media/module-art/module-02-research-refined.webp",
+      "use": "Today's Learning, current-module project panel (Placement B), Module 2 · Audience, Research & Structure only; decorative, alt=\"\" (the project heading beside it states its purpose)",
+      "sourceOriginal": {
+        "name": "module-02-research-refined.png (kept out of the site); cropped by ChatGPT from reference-composite.png (SHA-256 35a44ab1…, 1916×821, two-panel generation)",
+        "sha256": "3fd239fa9b104949125f28df54197d60d6e3b670852493d8dd4cc2995c9a6191",
+        "size": [
+          950,
+          821
+        ],
+        "provenance": "ChatGPT Module 2–4 Refinement Handoff (package SHA-256 36704d6b…); generated photo-style artwork of the fictional recurring students"
+      },
+      "derivation": "WebP supplied by ChatGPT at the master's full size, installed byte-for-byte (package SHA256SUMS matched); natural aspect about 1.16:1, shown whole (no stretching or cropping)",
+      "sha256": "0b2ef76e24a288051448b331c6e0029a93c2d462297a5fa7ddc46043ca1036dc",
+      "refines": "module-02-research (earlier image, kept in the private artwork collection, not in the site)",
+      "content": "Mateo researches at a laptop, without headphones",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Placement B only: the thumbnail in Today's Learning current-module project panel when Module 2 is the current module; not the module guide (Placement A)",
+        "statement": "The refined Module 2 and Module 4 photographs are Instructor Approved for Placement B. Retain all five module photographs in their current implementation."
+      },
+      "note": "Refined image Instructor Approved for Placement B (Dec 14, 20:44 CT); cleared for the public development preview only (release: public-preview).",
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    },
+    {
+      "file": "media/module-art/module-04-demonstration-refined.webp",
+      "use": "Today's Learning, current-module project panel (Placement B), Module 4 · How-To / Demonstration Speech only; decorative, alt=\"\" (the project heading beside it states its purpose)",
+      "sourceOriginal": {
+        "name": "module-04-demonstration-refined.png (kept out of the site); cropped by ChatGPT from reference-composite.png (SHA-256 35a44ab1…, 1916×821, two-panel generation)",
+        "sha256": "38981015d8f10c4d0fdf40ae077c1c3292e6ff2145cc21e00801f5462969c2e3",
+        "size": [
+          949,
+          821
+        ],
+        "provenance": "ChatGPT Module 2–4 Refinement Handoff (package SHA-256 36704d6b…); generated photo-style artwork of the fictional recurring students"
+      },
+      "derivation": "WebP supplied by ChatGPT at the master's full size, installed byte-for-byte (package SHA256SUMS matched); natural aspect about 1.16:1, shown whole (no stretching or cropping)",
+      "sha256": "22f4eddaa81a9ae4fc6e55ab3b1d6c3f9727318f196a627c9d2354bdf57e7c4c",
+      "refines": "module-04-demonstration (earlier image, kept in the private artwork collection, not in the site)",
+      "content": "Mateo demonstrates a camera; the classroom display carries no project wording",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Placement B only: the thumbnail in Today's Learning current-module project panel when Module 4 is the current module; not the module guide (Placement A)",
+        "statement": "The refined Module 2 and Module 4 photographs are Instructor Approved for Placement B. Retain all five module photographs in their current implementation."
+      },
+      "note": "Refined image Instructor Approved for Placement B (Dec 14, 20:44 CT); cleared for the public development preview only (release: public-preview).",
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-14",
+        "scope": "Public development preview website only. Not the official classroom release; not authorization to deploy (deployment needs Mr. Bennett's separate, explicit authorization).",
+        "statement": "I approve the homepage hero, module icons, Imani Today banner and Modules 2–6 artwork for the public preview website.",
+        "confirmed": {
+          "date": "2026-12-14",
+          "time": "20:48 CT",
+          "statement": "All seven photographs, module icons, colors and Phase 1.1 design implementations are approved for publication to the preview website."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+/* Concept 04 — private, route scoped. Dec 14: connected to the approved Design System v1.0 tokens (css/ds-tokens.css) with the same
+   computed values as the supplied file, except: the hero heading follows the approved page scale (max 40px, was 42px) and headings
+   use the --ds-fs-* clamps (identical at 390 and 1280 wide; may differ by a few px in between). Radii 18/16/12/9px and the 2px focus
+   offset stay as supplied (no matching token). */
+#sl2 .ds-home{max-width:1200px;margin:26px auto;padding:0 24px;color:var(--ds-ink)}
+#sl2 .ds-home h1,#sl2 .ds-today-entry .sl2-h1,#sl2 .cm-shell[data-cm-screen="agenda"] .cm-title{font:700 var(--ds-fs-page)/1.12 var(--ds-font-display);letter-spacing:-.025em;margin:0 0 16px}
+#sl2 .ds-home-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch;min-height:224px;border:1px solid var(--ds-line);border-radius:18px;overflow:hidden;background:var(--ds-brand-soft)}
+#sl2 .ds-hero-copy{padding:clamp(20px,3vw,38px);align-self:center;min-width:0}
+#sl2 .ds-hero-copy h2{font:800 var(--ds-fs-page)/1.09 var(--ds-font-display);letter-spacing:-.025em;margin:0 0 10px;color:var(--ds-ink)}
+#sl2 .ds-hero-copy p{font-size:var(--ds-fs-body);line-height:1.5;margin:0 0 18px;color:var(--ds-text)}
+#sl2 .ds-hero-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#sl2 .ds-home-art{display:block;width:100%;height:100%;min-height:224px;max-height:300px;object-fit:cover;object-position:55% 46%}
+#sl2 .ds-home .m1b-mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:14px;margin:18px 0 0;padding:0;list-style:none}
+#sl2 .ds-home .m1b-mod{min-width:0;padding:18px;background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:var(--ds-radius-card);box-shadow:var(--ds-shadow-1)}
+#sl2 .ds-home .m1b-mod.ds-featured{border:2px solid var(--ds-brand);background:var(--ds-surface)}
+#sl2 .ds-home .m1b-mod.is-off{border-style:dashed;box-shadow:none}
+#sl2 .ds-home .m1b-modh{font:700 var(--ds-fs-card)/1.24 var(--ds-font-display);margin:0;color:var(--ds-ink);overflow-wrap:anywhere}
+#sl2 .ds-home .m1b-modn{display:block;font:800 var(--ds-fs-xs)/1.4 var(--ds-font-body);letter-spacing:.07em;text-transform:uppercase;color:var(--ds-brand);margin:0 0 6px}
+#sl2 .ds-home .m1b-tag{display:inline-block;font:700 var(--ds-fs-xs)/1.4 var(--ds-font-body);margin-top:9px;padding:4px 9px;border-radius:var(--ds-radius-pill);white-space:normal}
+#sl2 .ds-home .m1b-drafttag{background:var(--ds-surface-2)!important;color:var(--ds-ink)!important;border:1px solid var(--ds-line)}
+#sl2 .ds-home .ds-module-lessons{margin:12px 0 0;border-top:1px solid var(--ds-line);padding-top:4px;min-width:0}
+#sl2 .ds-home .ds-module-lessons summary{font-size:var(--ds-fs-small);font-weight:700;color:var(--ds-brand);cursor:pointer;min-height:var(--ds-target-min);padding:12px 2px;overflow-wrap:anywhere}
+#sl2 .ds-home .m1b-list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+#sl2 .ds-home .m1b-list a{display:flex;align-items:center;min-height:var(--ds-target-min);padding:9px 11px;font-size:var(--ds-fs-small);line-height:1.35;border:1px solid var(--ds-line);border-radius:9px;background:var(--ds-surface-2);color:var(--ds-ink);overflow-wrap:anywhere}
+/* Integration fix (Dec 14): the supplied display:inline-flex outranked the app's own hiding rules ([hidden] and the desktop-hidden
+   course-map toggle), revealing controls the base build keeps hidden. It no longer applies to those, so the base rules decide them as before. */
+#sl2 .ds-home .btn:not([hidden]):not(.cm-maptoggle):not(.cm-mapclose),#sl2 .ds-today-entry .btn:not([hidden]):not(.cm-maptoggle):not(.cm-mapclose),#sl2 .cm-shell[data-cm-screen="agenda"] .btn:not([hidden]):not(.cm-maptoggle):not(.cm-mapclose){min-height:var(--ds-target-min);display:inline-flex;align-items:center;justify-content:center;white-space:normal;line-height:1.25;border-radius:var(--ds-radius-control);text-align:center}
+#sl2 .ds-home .btn.primary,#sl2 .ds-today-entry .btn.primary,#sl2 .cm-shell[data-cm-screen="agenda"] .btn.primary{background:var(--ds-brand-fill);color:var(--ds-on-brand);border-color:var(--ds-brand-fill)}
+#sl2 .ds-home :focus-visible,#sl2 .ds-today-entry :focus-visible,#sl2 .cm-shell[data-cm-screen="agenda"] :focus-visible{outline:var(--ds-focus);outline-offset:2px}
+#sl2 .cm-shell[data-cm-screen="agenda"]{gap:20px}
+#sl2 .cm-shell[data-cm-screen="agenda"] .cm-map{background:var(--ds-surface-2);border-radius:var(--ds-radius-card);padding:14px}
+#sl2 .cm-shell[data-cm-screen="agenda"] .cm-maplink{min-height:var(--ds-target-min)}
+#sl2 .cm-shell[data-cm-screen="agenda"] .cm-title{margin-bottom:8px}
+#sl2 .cm-shell[data-cm-screen="agenda"] .cm-card{border:1px solid var(--ds-line);border-radius:16px;padding:clamp(16px,2.2vw,26px);box-shadow:var(--ds-shadow-1);min-height:0}
+#sl2 .cm-shell[data-cm-screen="agenda"] .cm-ph.is-here{border-color:var(--ds-brand);background:var(--ds-brand-soft)}
+#sl2 .cm-shell[data-cm-screen="agenda"] .cm-ph.is-here .cm-ph-n{background:var(--ds-brand-fill);color:var(--ds-on-brand)}
+#sl2 .ds-agenda-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,148px);align-items:center;gap:12px;min-height:110px;border-radius:12px;background:var(--ds-brand-soft);overflow:hidden;margin:12px 0}
+#sl2 .ds-agenda-hero>div{padding:16px;min-width:0}
+#sl2 .ds-agenda-hero .cm-ch{font:700 var(--ds-fs-section)/1.2 var(--ds-font-display);margin:4px 0 0;color:var(--ds-ink)}
+#sl2 .ds-agenda-hero img{width:100%;height:100%;max-height:138px;min-height:110px;object-fit:cover;object-position:center 38%;display:block}
+#sl2 .cm-shell[data-cm-screen="agenda"] .cm-goal{border:1px solid var(--ds-line);border-left:4px solid var(--ds-brand);border-radius:12px;padding:14px 16px;background:var(--ds-brand-soft)}
+#sl2 .cm-shell[data-cm-screen="agenda"] .cm-goal-t{font-size:var(--ds-fs-body);line-height:1.5;color:var(--ds-ink)}
+#sl2 .cm-shell[data-cm-screen="agenda"] .cm-agenda{gap:8px;margin:16px 0 0}
+#sl2 .cm-shell[data-cm-screen="agenda"] .cm-agenda li{padding:11px 13px;border:1px solid var(--ds-line);border-radius:var(--ds-radius-control);align-items:center;background:var(--ds-surface-2);min-width:0;gap:12px}
+#sl2 .cm-shell[data-cm-screen="agenda"] .cm-num{width:34px;height:34px;background:var(--ds-brand-soft);color:var(--ds-brand);border:1px solid var(--ds-line);font-size:var(--ds-fs-small)}
+#sl2 .cm-shell[data-cm-screen="agenda"] .cm-at{margin:0;font-size:var(--ds-fs-body);line-height:1.35;overflow-wrap:anywhere}
+#sl2 .cm-shell[data-cm-screen="agenda"] .cm-ad{margin:3px 0 0;font-size:var(--ds-fs-small);line-height:1.45;overflow-wrap:anywhere}
+#sl2 .ds-project{padding:16px;border:1px solid var(--ds-line);border-radius:12px;background:var(--ds-surface-2);margin:16px 0;min-width:0}
+#sl2 .ds-project-k{font-size:var(--ds-fs-xs);text-transform:uppercase;letter-spacing:.07em;color:var(--ds-brand);font-weight:800;margin:0 0 4px}
+#sl2 .ds-project h3{font:700 var(--ds-fs-card)/1.25 var(--ds-font-display);color:var(--ds-ink);margin:0 0 6px;overflow-wrap:anywhere}
+#sl2 .ds-project p:not(.ds-project-k){font-size:var(--ds-fs-small);color:var(--ds-muted);margin:0 0 10px}
+#sl2 .ds-today-entry .sl2-card{border-radius:var(--ds-radius-card);background:var(--ds-surface);border:1px solid var(--ds-line);padding:clamp(16px,2vw,24px);box-shadow:var(--ds-shadow-1)}
+@media(min-width:901px){#sl2 .ds-home .m1b-mod.ds-featured{grid-row:span 3}}
+@media(max-width:900px){#sl2 .ds-home .m1b-mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#sl2 .ds-home{padding:0 14px;margin:18px auto}#sl2 .ds-home-hero{grid-template-columns:minmax(0,1fr);min-height:0}#sl2 .ds-hero-copy{padding:20px}#sl2 .ds-home-art{height:150px;min-height:0;max-height:150px}#sl2 .ds-home .m1b-mods{grid-template-columns:minmax(0,1fr)}#sl2 .ds-home .m1b-mod{padding:16px}#sl2 .ds-agenda-hero{grid-template-columns:minmax(0,1fr) 86px;gap:6px;min-height:90px}#sl2 .ds-agenda-hero img{min-height:90px;max-height:120px}#sl2 .ds-agenda-hero>div{padding:12px}#sl2 .cm-shell[data-cm-screen="agenda"] .cm-card{padding:14px}#sl2 .cm-shell[data-cm-screen="agenda"] .cm-agenda li{padding:10px;gap:9px}}
+@media(prefers-reduced-motion:reduce){#sl2 .ds-home *,#sl2 .ds-today-entry *,#sl2 .cm-shell[data-cm-screen="agenda"] *{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
+#sl2 .ds-home .ds-more{list-style:none}
+#sl2 .ds-home .ds-more summary{padding:11px 4px;min-height:var(--ds-target-min)}
+#sl2 .ds-home .m1b-list a{text-decoration:none;font-weight:650}
+#sl2 .ds-home .m1b-list a:hover{text-decoration:underline}

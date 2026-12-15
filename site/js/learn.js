@@ -121,19 +121,36 @@
     // the explanation. act: "respond" (self-reported taps), "choice" (one attempt opens Continue; never stored), "flip".
     cards: {
       c02: { scene: "c02", setup: ["Halfway through his speech, Mateo loses his place. He looks down at his note card and pauses. You're in the audience.", "A mitad de su discurso, Mateo pierde el hilo. Mira su tarjeta de notas y hace una pausa. Tú estás en el público."],
-        question: ["What could you do to help without taking over?", "¿Qué podrías hacer para ayudar sin quitarle la palabra?"], ask: ["Answer with a partner, or jot a quick note.", "Responde con un compañero o escribe una nota breve."],
-        act: "respond", explain: true, graphic: "habits" },
+        question: ["What could you do to help without taking over?", "¿Qué podrías hacer para ayudar sin quitarle la palabra?"],
+        // Dec 14 (next preview, Mr. Bennett): a real choice with short feedback after any attempt; no right-answer gate, no
+        // typing, no timer. Four Habits stays in the explanation, after the choice, so it never gives the answer away.
+        act: "choice", explain: true, graphic: "habits",
+        options: [["a", "Give him a moment.", "Darle un momento."], ["b", "Whisper his next line.", "Susurrarle su siguiente línea."], ["c", "Ask a question to fill the silence.", "Hacer una pregunta para llenar el silencio."]],
+        fbBy: { a: ["That helps.", "Eso ayuda.", "Waiting quietly gives Mateo room to find his place. Most speakers recover in a few seconds.", "Esperar en silencio le da a Mateo espacio para encontrar el hilo. La mayoría de las personas se recupera en unos segundos."],
+          b: ["Kind idea, but it takes over.", "Buena intención, pero le quita la palabra.", "A whisper can pull his attention, and everyone else's, toward you. Waiting lets him finish in his own words.", "Un susurro puede llevar su atención, y la de todos, hacia ti. Esperar le permite terminar con sus propias palabras."],
+          c: ["That fills the silence for him.", "Eso llena el silencio por él.", "A question interrupts and changes the topic. Save questions for when he's finished.", "Una pregunta interrumpe y cambia el tema. Guarda las preguntas para cuando termine."] } },
       c18: { act: "flip" },
-      c16: { act: "respond", notebook: true, graphic: "words", reminders: true },
-      c21: { scene: "c16", setup: ["Maya needs a quiet place to rehearse her speech. How she asks depends on who she's talking to.", "Maya necesita un lugar tranquilo para ensayar su discurso. La forma de pedirlo depende de con quién habla."],
-        question: ["Maya needs the principal's permission to use a quiet room after school. Which request fits?", "Maya necesita el permiso del director para usar un salón tranquilo después de clases. ¿Qué petición es la más adecuada?"],
+      // Dec 14 (next preview): the frustrated reaction first, a rewrite in the notebook, then the model request (after the
+      // attempt). The four-part reference diagram stays in the Classroom Guide (the full card). Art: placeholder until the
+      // supplied "From frustration to respectful requests" image arrives (see the art manifest).
+      c16: { scene: "placeholder", placeholder: ["Picture coming: a frustrated student stuck on an assignment (supplied art, not yet received).", "Imagen prevista: un estudiante frustrado con una tarea (ilustración enviada, aún no recibida)."],
+        setup: ["A student is stuck on an assignment. Frustrated, they say out loud: “This assignment is stupid.”", "Un estudiante está atascado en una tarea. Frustrado, dice en voz alta: «Esta tarea es una tontería»."],
+        question: ["How could they ask for what they need instead?", "¿Cómo podría pedir lo que necesita?"],
+        act: "respond", notebook: true, graphic: "wordsAfter", reminders: true },
+      // Dec 14 (next preview, Mr. Bennett): one purpose (asking someone to repeat what she missed) in three labelled settings;
+      // choose what fits an interview, then say the same request to a friend.
+      c21: { scene: "c16", setup: ["Maya missed part of what someone said, and she wants them to repeat it. The same request changes with the setting.", "Maya no escuchó parte de lo que alguien dijo y quiere que se lo repitan. La misma petición cambia según la situación."],
+        settings: [["Friend", "Amigo o amiga"], ["Teacher", "Profesor o profesora"], ["Interviewer", "Entrevistador o entrevistadora"]], settingOn: 2,
+        question: ["In a job interview, Maya didn't catch the interviewer's question. What could she say?", "En una entrevista de trabajo, Maya no entendió la pregunta del entrevistador. ¿Qué podría decir?"],
         act: "choice", best: "b",
-        options: [["a", "“Could we find somewhere quiet to practice together?”", "«¿Podríamos buscar un lugar tranquilo para practicar juntos?»"],
-          ["b", "“Is there a room I could use to rehearse after school?”", "«¿Hay algún salón que pueda usar para ensayar después de clases?»"],
-          ["c", "“Could you give us two quiet minutes to practice before we share?”", "«¿Nos podrías dar dos minutos de silencio para practicar antes de compartir?»"]],
-        feedback: ["B fits best: it names what Maya needs and when. All three are respectful. A fits a friend, and C fits classmates before a share.", "La B es la más adecuada: dice lo que Maya necesita y cuándo. Las tres son respetuosas. La A sirve con un amigo, y la C, con los compañeros antes de compartir."],
-        after: [["Speaking professionally depends on your audience and purpose, not on your accent, your dialect or who you are.", "Hablar de manera profesional depende del público y del propósito, no de tu acento, tu dialecto ni de quién eres."],
-          ["Optional with a partner: take turns asking for something you need, first as you would ask a friend, then as you would ask a teacher.", "Opcional, en pareja: túrnense para pedir algo que necesiten, primero como se lo pedirían a un amigo y luego como se lo pedirían a un profesor."]] },
+        options: [["a", "“What? Say that again.”", "«¿Qué? Dilo otra vez.»"],
+          ["b", "“I'm sorry, could you repeat the question, please?”", "«Disculpe, ¿podría repetir la pregunta, por favor?»"],
+          ["c", "“Huh? I zoned out.”", "«¿Eh? Me distraje.»"]],
+        feedback: ["B fits an interview: it is polite and names exactly what she needs. A and C are how some people talk with friends, but they can sound careless to an interviewer.", "La B es adecuada para una entrevista: es cortés y dice exactamente lo que necesita. La A y la C son formas en que algunas personas hablan con sus amigos, pero ante un entrevistador pueden sonar descuidadas."],
+        // Dec 14: the generic verdict for a non-best choice ("Respectful, but…") misdescribed A and C; each choice names its fit.
+        fbBy: { a: ["That fits a friend, not an interview.", "Eso es para un amigo, no para una entrevista.", "B fits an interview: it is polite and names exactly what she needs. A and C are how some people talk with friends, but they can sound careless to an interviewer.", "La B es adecuada para una entrevista: es cortés y dice exactamente lo que necesita. La A y la C son formas en que algunas personas hablan con sus amigos, pero ante un entrevistador pueden sonar descuidadas."], b: ["That fits an interview.", "Eso es adecuado para una entrevista.", "B fits an interview: it is polite and names exactly what she needs. A and C are how some people talk with friends, but they can sound careless to an interviewer.", "La B es adecuada para una entrevista: es cortés y dice exactamente lo que necesita. La A y la C son formas en que algunas personas hablan con sus amigos, pero ante un entrevistador pueden sonar descuidadas."], c: ["That fits a friend, not an interview.", "Eso es para un amigo, no para una entrevista.", "B fits an interview: it is polite and names exactly what she needs. A and C are how some people talk with friends, but they can sound careless to an interviewer.", "La B es adecuada para una entrevista: es cortés y dice exactamente lo que necesita. La A y la C son formas en que algunas personas hablan con sus amigos, pero ante un entrevistador pueden sonar descuidadas."] },
+        after: [["Now say the same request to a friend, out loud or in your head. Something like “Wait, what did you say?” works with a friend. Same purpose, different words.", "Ahora di la misma petición a un amigo, en voz alta o mentalmente. Algo como «Espera, ¿qué dijiste?» funciona con un amigo. El mismo propósito, otras palabras."],
+          ["Speaking professionally depends on your audience and purpose, not on your accent, your dialect or who you are.", "Hablar de manera profesional depende del público y del propósito, no de tu acento, tu dialecto ni de quién eres."]] },
       c03: { scene: "placeholder", setup: ["Maya gives her speech opening. Afterward, Jordan says, “I wasn't sure what your speech was about.” Maya tries her opening again.", "Maya presenta la introducción de su discurso. Después, Jordan le dice: «No me quedó claro de qué trataba tu discurso». Maya vuelve a intentar su introducción."],
         question: ["What is one thing Maya could change on her second try?", "¿Qué es algo que Maya podría cambiar en su segundo intento?"],
         act: "choice", options: [["a", "Name her topic in her first sentence.", "Decir su tema en la primera oración."],
@@ -182,7 +199,8 @@
       habitsH: ["Four Habits for Learning", "Cuatro hábitos para aprender"], habitsSub: ["What they sound and look like in speech class.", "Cómo se ponen en práctica en la clase de oratoria."], habitsFoot: ["Every voice matters", "Cada voz importa"],
       wmH: ["Words Matter", "Las palabras importan"], wmSub: ["Pause. Consider who's listening. Ask for what you need.", "Haz una pausa. Piensa en quién te escucha. Pide lo que necesitas."],
       wmBefore: ["First reaction", "Primera reacción"], wmAfter: ["Respectful request", "Petición respetuosa"],
-      wmB: ["“You're talking too fast.”", "«Hablas demasiado rápido»."], wmA: ["“Could you repeat that last point a little more slowly?”", "«¿Podrías repetir ese último punto un poco más despacio?»"],
+      wmB: ["“This assignment is stupid.”", "«Esta tarea es una tontería»."], wmA: ["“Could you help me understand the first step?”", "«¿Me podría ayudar a entender el primer paso?»"],   // Dec 14: the model for the Day 1 exercise
+      settingsL: ["Settings", "Situaciones"], modelH: ["One way to say it", "Una forma de decirlo"],
       rulesH: ["Rules & Norms", "Reglas y normas"], routinesH: ["Routines & Procedures", "Rutinas y procedimientos"], wordsH: ["Classroom words", "Palabras de la clase"]
     },
     habits: [["Be Kind", "Sé amable", "If someone loses their place, give them a moment.", "Si alguien pierde el hilo, dale un momento."],
@@ -213,7 +231,11 @@
       "u1-respectful-audience": { batch: 1, exit: ["Name one thing you did to help your partner finish their introduction.", "Menciona algo que hiciste para ayudar a tu compañero a terminar su presentación."], exitOn: "c09",
         cards: {
           c01: { question: ["Look at the picture. What is one thing these listeners are doing that helps the speaker?", "Mira la imagen. ¿Qué hace este público para ayudar a quien habla?"], act: "respond", fold: "more" },
-          c10: { after: [["Taking notes or looking away can still be respectful listening. Save nonurgent questions for later.", "Tomar notas o mirar hacia otro lado también puede ser escuchar con respeto. Guarda las preguntas que no son urgentes para después."]] },
+          // Dec 14 (next preview, Mr. Bennett): a bigger picture (CSS) with the open laptops as the clue; what a listener could
+          // change; why a pause doesn't mean she's finished. No required eye contact; accommodations always apply.
+          c10: { setup: ["Look closely at the picture: two listeners still have their laptops open. What could a listener change to help her?", "Mira la imagen con atención: dos oyentes todavía tienen la computadora abierta. ¿Qué podría cambiar un oyente para ayudarla?"],
+            after: [["A pause doesn't mean she's finished. Speakers pause to find their place, take a breath or let an idea land. Set the distraction aside and give her time.", "Una pausa no significa que haya terminado. Las personas que hablan hacen pausas para encontrar el hilo, respirar o dejar que una idea se asiente. Deja de lado la distracción y dale tiempo."],
+              ["Taking notes or looking away can still be respectful listening, and approved accommodations always apply. Save nonurgent questions for later.", "Tomar notas o mirar hacia otro lado también puede ser escuchar con respeto, y las adaptaciones autorizadas siempre se respetan. Guarda las preguntas que no son urgentes para después."]] },
           c02: { flip: true },
           c03: { setup: ["A classmate is about to give a speech. Your laptop is open and your earbuds are on the desk.", "Un compañero está a punto de dar un discurso. Tu computadora está abierta y tus auriculares están sobre la mesa."],
             question: ["What do you do before the speech starts?", "¿Qué haces antes de que empiece el discurso?"], act: "choice", best: "a",
@@ -1342,7 +1364,7 @@
     card: ["Card", "Tarjeta"], of: ["of", "de"], back: ["Back", "Atrás"], cont: ["Continue", "Continuar"], finish: ["Finish", "Terminar"],
     start: ["Start again", "Empezar de nuevo"], cards: ["Cards in this lesson", "Tarjetas de esta lección"], progScope: ["Lesson progress", "Progreso de la lección"], goTo: ["Go to card", "Ir a la tarjeta"],
     eq: ["Essential question", "Pregunta esencial"], learn: ["I can…", "Puedo…"], lobj: ["Today's goal", "Meta de hoy"], // C10.4: the label the narration reads (Mr. Bennett, Nov 26)
-    langobj: ["Language goal", "Meta de lenguaje"], colobj: ["College goal", "Meta universitaria"], about: ["About", "Unos"], min: ["minutes", "minutos"],
+    langobj: ["Language goal", "Meta de lenguaje"], colobj: ["College goal", "Meta universitaria"], about: ["About", "Unos"], min: ["minutes", "minutos"], lessonEst: ["Lesson estimate: about {m} min", "Estimación de la lección: unos {m} min"],
     example: ["Example", "Ejemplo"], nonExample: ["Not an example", "No es un ejemplo"], why: ["Why?", "¿Por qué?"],
     takeaways: ["Key takeaways", "Ideas clave"], apply: ["Apply your learning", "Aplica lo que aprendiste"], frames: ["Sentence starters", "Inicios de oración"],
     tip: ["Language tip", "Consejo de lenguaje"], visual: ["Picture it", "Imagínalo"], help: ["Language help", "Ayuda de lenguaje"],
@@ -1831,6 +1853,7 @@
     if (!sel) return "";
     var es = o.lang === "es", v = d.best ? (sel === d.best ? d1s(d.lw ? "rightV" : "fitsBest", o) : d1s(d.lw ? "notQuite" : "fitsOther", o)) : d1s("anyFits", o);
     if (sel === "tapOwn") v = d1s("anyFits", o);
+    if (d.fbBy && d.fbBy[sel]) return '<div class="lr-fbbox is-ok"><p class="lr-verdict"><b>' + esc(d.fbBy[sel][es ? 1 : 0]) + "</b></p><p>" + esc(d.fbBy[sel][es ? 3 : 2]) + "</p></div>";   // Dec 14: feedback for the choice made
     return '<div class="lr-fbbox is-ok"><p class="lr-verdict"><b>' + esc(v) + "</b></p><p>" + esc(d.feedback[es ? 1 : 0]) + "</p></div>";
   }
   function d1Choice(cid, d, o, forPrint) {
@@ -1866,6 +1889,7 @@
   function d1Body(L, c, o, d, forPrint, vocab) {
     var es = o.lang === "es", out = [], pend = !forPrint && o.d1pend === c.id, hide = pend ? " hidden" : "";
     if (d.scene) out.push(d1Scene(L, c, o, d, forPrint));
+    if (d.settings && !forPrint) out.push('<ul class="d1-settings" aria-label="' + esc(d1s("settingsL", o)) + '">' + d.settings.map(function (x, i) { return '<li' + (i === d.settingOn ? ' class="is-on" aria-current="true"' : "") + ">" + esc(x[es ? 1 : 0]) + "</li>"; }).join("") + "</ul>");
     if (d.notebook) out.push('<div class="d1-note"><h3 class="lr-h4">' + esc(d1s("notebookH", o)) + '</h3><p class="d1-note-task">' + esc(d1s("notebookTask", o)) + "</p></div>");
     if (d.act === "flip") {
       if (forPrint) return null;   // print keeps the card as written
@@ -1881,6 +1905,7 @@
     (d.after || []).forEach(function (x) { after.push('<p class="d1-afternote">' + esc(x[es ? 1 : 0]) + "</p>"); });
     if (d.explain && c.body) after.push('<div class="d1-explain"><h3 class="lr-h4">' + esc(d1s("explainH", o)) + "</h3>" + (forPrint ? "" : narr(o, "concept:" + L.id + ":" + c.id, "card")) + T("p", chunkBody(c.body), o) + "</div>");
     if (d.graphic === "habits") after.push(d1Habits(o));
+    else if (d.graphic === "wordsAfter") after.push(d1Words(o));
     else if (c.image && d.explain && !(c.image.layout === "hero")) after.push(figure(c.image, o, forPrint));
     if (after.length) out.push('<div class="d1-after" data-d1-after="' + c.id + '"' + hide + ">" + after.join("") + "</div>");
     if (d.graphic === "words") out.push(d1Words(o));
@@ -2099,7 +2124,7 @@
       // Dec 13 (Day 1): a teaching card's quick activity opens Continue; any answer counts and nothing is stored (page memory).
       "</div>" + (!end && o.d1pend === (c && c.id) ? '<p class="lr-small d1-gatehint sl2-noprint" id="d1-gatehint">' + esc(d1s("gateHint", o)) + "</p>" : "");
     return '<div class="lr-lesson" data-notr data-lr-lesson="' + esc(L.id) + '" data-lr-index="' + i + '">' +
-      '<div class="lr-head"><p class="app-eyebrow">' + (P.kind === "extended" ? ui("extended", o) : o.lang === "es" ? "Aprende el concepto de hoy" : "Learn Today's Concept") + (mins ? " · " + ui("about", o) + " " + mins + " " + ui("min", o) : "") + "</p>" +
+      '<div class="lr-head"><p class="app-eyebrow">' + (P.kind === "extended" ? ui("extended", o) : o.lang === "es" ? "Aprende el concepto de hoy" : "Learn Today's Concept") + (mins ? " · " + ui("lessonEst", o).replace("{m}", mins) : "") + "</p>" +   // Dec 14: says it is this lesson's estimate, not the class meeting's length
       T("h1", L.title, o, "sl2-h1 lr-title", true) + T("p", L.summary, o, "lr-summary", true) + chips(L, o, P) + assignedBlock(o.assigned, o, false) + guideLinkHtml(L, o) + "</div>" +
       // C12 Phase E: the optional Speaking Lab Conversation (js/conversations.js fills the slot), first card of a first-time
       // placement only: never on review placements, later cards or the end panel, never a step and never required.
@@ -2406,6 +2431,8 @@
     function ccHeld(L, cards, c, key) { var g = L.id === DAY1.lesson ? DAY1W.gated : lwGated(L, cards, api.scenarios || {}); return g.indexOf(c.id) >= 0 && !d1mem(key).act[c.id] && !d1tried(c, key); }
     /** The scored check ids on this path: authored checks, and walkthrough choices that have one right answer. */
     function ccIds(L, cards) { var C = CC(); if (!C) return []; return cards.filter(function (c) { var w = L.id === DAY1.lesson ? DAY1W.cards[c.id] : lwOf(L, c); return C.of(L.id, c.id) || (w && w.act === "choice" && w.best) || (c.type === "check" && c.check); }).map(function (c) { return c.id; }); }
+    var CCIDS = {};  // page memory: each lesson's scored check ids on this student's path (set when the lesson draws)
+    api.ccWrap = function (items, lang) { var C = CC(); if (!C || !C.wrapHtml) return ""; return C.wrapHtml(items.map(function (it) { var ids = CCIDS[it.lid]; if (!ids) { try { var st = JSON.parse(root.localStorage.getItem(C.KEY) || "null"); ids = st && st.l && st.l[it.lid] ? Object.keys(st.l[it.lid]) : []; } catch (e) { ids = []; } } return { lid: it.lid, ids: ids, title: it.title }; }), lang); };
     var CCAT = {};   // page memory: when each card was shown (for the "very fast" flag; never stored)
     function ccFast(cid) { var C = CC(), st = root.document.querySelector('[data-lr-card="' + cid + '"]'); return !!(C && CCAT[cid] && Date.now() - CCAT[cid] < C.fastLimit(CUR.L.id, C.wordsIn(st))); }
     /** A check or scenario question already tried (this page, or a check attempt in the saved record) counts as tried. */
@@ -2626,6 +2653,7 @@
       o.lsBox = LS && i < cards.length ? LS.cardHtml(L.id, cards[i].id) : ""; o.lsEnd = LS && i >= cards.length ? LS.endHtml(L.id) : "";
       var CCx = CC() && CUR.src === "site" ? CC() : null, ccM = d1mem(key);
       o.ccBox = CCx && i < cards.length ? CCx.html(L.id, cards[i].id, o.lang, d1on && ccHeld(L, cards, cards[i], key), ccM.ccSel[cards[i].id]) : "";
+      if (CCx) CCIDS[L.id] = ccIds(L, cards);   // Dec 14: remembered so the class wrap-up can list this lesson's code
       o.ccEnd = CCx && i >= cards.length && !o.teacher ? CCx.endHtml(L.id, ccIds(L, cards), o.lang) : "";
       if (i < cards.length && CUR.ccShown !== key + ":" + cards[i].id) { CUR.ccShown = key + ":" + cards[i].id; CCAT[cards[i].id] = Date.now(); }
       el.innerHTML = toolbar(r, o) + problems(CUR.v) + view.guided(L, o, i);
@@ -3090,7 +3118,7 @@
       map: ["Course map", "Mapa del curso"], myCourse: ["My course", "Mi curso"], lessons: ["lessons", "lecciones"], agendaLink: ["Today's agenda", "Agenda de hoy"],
       prev: ["Previous", "Anterior"], cont: ["Continue", "Continuar"], again: ["Start the class again", "Volver al inicio de la clase"],
       meeting: ["Class meeting", "Reunión de clase"], lessonOf: ["Lesson {n} of {t} · today", "Lección {n} de {t} · hoy"], stepOf: ["Step {n} of {t}", "Paso {n} de {t}"],
-      cardOf: ["Card {n} of {t}", "Tarjeta {n} de {t}"], endPanel: ["Lesson wrap-up", "Cierre de la lección"], about: ["about {m} min", "unos {m} min"],
+      cardOf: ["Card {n} of {t}", "Tarjeta {n} de {t}"], endPanel: ["Lesson wrap-up", "Cierre de la lección"], about: ["about {m} min", "unos {m} min"], aboutLesson: ["lesson: about {m} min", "lección: unos {m} min"], meetingLen: ["Class meeting: {m} minutes. Lesson times are estimates.", "Reunión de clase: {m} minutos. Los tiempos de las lecciones son estimaciones."],
       today: ["Today", "Hoy"], hs: ["High school", "Preparatoria"], col: ["College", "Universidad"], opens: ["Opens {d}", "Se abre el {d}"], locked: ["Locked", "Bloqueada"],
       soon: ["Coming soon", "Próximamente"], done: ["Earlier class", "Clase anterior"], openUnit: ["Open this module", "Abrir este módulo"], current: ["Current module", "Módulo actual"],
       full: ["One-page view of today", "Ver todo el día en una página"], unitLinks: ["Lessons and journals", "Lecciones y diarios"], guide: ["Module guide", "Guía del módulo"], labs: ["Labs and studios", "Laboratorios y estudios"],
@@ -3413,8 +3441,20 @@
       if (GL.screens.some(function (s) { return s.screen === "apply"; })) rows.push([tl(TITLES.apply), cmx("applyT")]);
       rows.push([cmx("wrap"), cmx("wrapT")]);
       var n = GL.screens.filter(function (s) { return s.screen === "concept"; }).length;
-      return '<p class="cm-kick">' + view.esc(cmx("yourMeeting")) + '</p><h2 class="cm-ch">' + view.esc(cmx("planH")) + "</h2>" + cmGoal() + "<p>" + view.esc(n === 1 ? cmx("planLead1") : cmx("planLead", { n: n })) + "</p>" +
-        '<ol class="cm-agenda">' + rows.map(function (r, j) { return '<li><span class="cm-num" aria-hidden="true">' + (j + 1) + '</span><div><p class="cm-at">' + view.esc(r[0]) + "</p>" + (r[1] ? '<p class="cm-ad">' + view.esc(r[1]) + "</p>" : "") + "</div></li>"; }).join("") + "</ol>" +
+      var D0 = root.SL_DATA || {}, blk = D0.calendar && D0.calendar.block && D0.calendar.block.minutes;   // Dec 14: the meeting length, from the calendar
+      // Phase 1: presentation-only, one project for this meeting's module and pathway.
+      var unit = ((D0.units && D0.units.units) || []).filter(function (u) { return u.id === GL.pieces.unit; })[0];
+      var asg = unit && unit.assign && unit.assign[GL.F.path === "col" ? "col" : "hs"];
+      // Phase 1.1 (Dec 14, Mr. Bennett): Placement B, a decorative thumbnail of the current module's artwork in this one project panel.
+      // Modules 2-6 (data/art-placements.json; 3, 5, 6 Instructor Approved; refined 2 and 4 for private review). Module 1 shows none.
+      // Each photo keeps its natural aspect ratio (wide 2.33:1 for 3/5/6, about 1.16:1 for the refined 2/4), never stretched or cropped.
+      var MODART = { 2: ["module-02-research-refined.webp", null, "tall"], 3: ["module-03-informative-960.webp", "module-03-informative-1600.webp"],
+        4: ["module-04-demonstration-refined.webp", null, "tall"], 5: ["module-05-narrative-960.webp", "module-05-narrative-1600.webp"], 6: ["module-06-persuasive-960.webp", "module-06-persuasive-1600.webp"] };
+      var art = unit && MODART[unit.id];
+      var artImg = art ? '<img class="ds-project-art' + (art[2] ? ' is-tall' : '') + '" src="media/module-art/' + art[0] + '"' + (art[1] ? ' srcset="media/module-art/' + art[0] + ' 960w, media/module-art/' + art[1] + ' 1600w" sizes="(max-width: 620px) 100vw, 240px"' : '') + ' alt="" decoding="async">' : '';
+      var project = asg && asg.name ? '<aside class="ds-project' + (art ? ' ds-has-art' : '') + '" aria-label="' + view.esc(Lx("Current module project", "Proyecto del módulo actual")) + '"><p class="ds-project-k">' + view.esc(Lx("Current module project", "Proyecto del módulo actual")) + '</p><h3>' + view.esc(tlx(asg.name)) + '</h3>' + (Array.isArray(asg.meta) ? '<p>' + asg.meta.map(function (x) { return view.esc(tlx(x)); }).join(" · ") + '</p>' : '') + '<a class="btn" href="#/unit/' + unit.id + '/guide">' + view.esc(Lx("Requirements and rubric", "Requisitos y rúbrica")) + ' →</a>' + artImg + '</aside>' : '';
+      return '<div class="ds-agenda-hero"><div><p class="cm-kick">' + view.esc(cmx("yourMeeting")) + '</p><h2 class="cm-ch">' + view.esc(cmx("planH")) + '</h2></div><img src="media/phase1/today-plan-960.webp" srcset="media/phase1/today-plan-960.webp 960w, media/phase1/today-plan-1600.webp 1600w" sizes="(max-width: 620px) 100vw, 560px" alt="" decoding="async"></div>' + cmGoal() + "<p>" + view.esc(n === 1 ? cmx("planLead1") : cmx("planLead", { n: n })) + "</p>" + (blk ? '<p class="lr-small cm-meetlen">' + view.esc(cmx("meetingLen", { m: blk })) + "</p>" : "") +
+        '<ol class="cm-agenda">' + rows.map(function (r, j) { return '<li><span class="cm-num" aria-hidden="true">' + (j + 1) + '</span><div><p class="cm-at">' + view.esc(r[0]) + "</p>" + (r[1] ? '<p class="cm-ad">' + view.esc(r[1]) + "</p>" : "") + "</div></li>"; }).join("") + "</ol>" + project +
         // 001: the teacher's own agenda keeps its recorded narration (day:<key>:agenda), exactly the words it reads.
         (function () { var au = cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":agenda", Lx("the agenda", "la agenda")]; }));
           return '<details class="cm-fold"' + (P.speech ? " open" : "") + "><summary>" + cmx(au ? "teacherAgenda" : "teacherAgendaPlain") + "</summary>" + (P.agenda || "") + au + "</details>"; })();
@@ -3478,12 +3518,25 @@
     function cmWrap() {
       var P = GL.pieces;
       return '<p class="cm-kick">' + view.esc(cmx("wrapKick")) + '</p><h2 class="cm-ch">' + view.esc(cmx("wrapH")) + "</h2>" +
-        (P.exit ? '<p><b>' + gx("exitRefl") + ":</b> " + view.esc(P.exit) + "</p>" + cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":exit", gx("exitRefl")]; })) : "<p>" + gx("exitCheck") + "</p>") +
-        (P.success ? '<h3 class="sl2-h3">' + gx("success") + "</h3>" + P.success + cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":success", gx("success")]; })) : "") +
+        (P.exit ? '<p><b>' + gx("exitRefl") + ":</b> " + view.esc(P.exit) + "</p>" + wrapAud(cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":exit", gx("exitRefl")]; }))) : "<p>" + gx("exitCheck") + "</p>") +
+        (P.success ? '<h3 class="sl2-h3">' + gx("success") + "</h3>" + P.success + wrapAud(cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":success", gx("success")]; }))) : "") +
         // 006/007 and finding 12: Canvas is named only when this meeting has assigned work; never a pretend submission.
         (P.canvas ? '<div class="cm-assigned"><p class="cm-kick">' + cmx("assigned") + "</p>" + P.canvas + "</div>" : '<p class="cm-note">' + cmx("noAssigned") + "</p>") +
         (GL.pieces.tasks ? '<div class="cm-tasks">' + GL.pieces.tasks(GL.day, !!GL.tasksOpen) + "</div>" : "") +
-        '<p class="cm-note">' + gx("noGrade") + "</p>" + finishedEarly();
+        '<p class="cm-note">' + gx("noGrade") + "</p>" + wrapCodes() + finishedEarly();
+    }
+    /** Dec 14 (next preview): the wrap-up showed a second Listen (the success criteria) beside the step's Listen, which already
+        plays the directions and then the success criteria. The section's own control is folded into the step's Listen whenever
+        that Listen is shown (narration.js hides [data-nr-seqonly] then and still plays it in the sequence); with only one
+        recording on the screen it shows on its own. No recording is dropped. */
+    function wrapAud(h) { return h ? '<div data-nr-seqonly>' + h + "</div>" : ""; }
+    /** Dec 14 (next preview): today's Quick Check codes, so the copy step is easy to find from the class wrap-up. */
+    function wrapCodes() {
+      if (!api.ccWrap || (typeof ctx === "function" && ctx().teacher)) return "";
+      var seen = {}, items = GL.screens.filter(function (s) { return s.screen === "concept" && s.placement; }).map(function (s) {
+        var lid = s.placement.split("@")[0], L = (typeof LCACHE !== "undefined" && LCACHE[lid]) || s.lessonData || {};
+        return { lid: lid, title: L.title ? (lng() === "es" ? L.title.es || L.title.en : L.title.en) : lid }; }).filter(function (x) { return /^u1-/.test(x.lid) && (seen[x.lid] ? false : (seen[x.lid] = true)); });
+      return items.length ? api.ccWrap(items, lng()) : "";
     }
     /** The heading block: eyebrow, title, subtitle, what this screen is part of, one progress bar. */
     function cmHead(s, i) {
@@ -3503,7 +3556,9 @@
         else { at = GL.screens.filter(function (x, n) { return n <= i && x.lessonNo === s.lessonNo; }).length; right = tl(s.title); }
         if (cmLock(s)) { at = 0; right = cmx("unlock80"); sub = s.lessonData ? tl(s.lessonData.summary) : ""; } // Finding 010: a lock panel is not "today's goals"
         var mins = s.lessonData ? placementMinutes(s.lessonData, { kind: "initial" }, GL.F.path) : 0;
-        if (mins) right += " · " + cmx("about", { m: mins });
+        // Dec 14 (next preview): lesson time is named as lesson time, once (on the lesson's goals screen), so it is never
+        // read as the length of the class meeting (named on the agenda from the calendar). No estimate is invented.
+        if (mins && s.screen === "goals") right += " · " + cmx("aboutLesson", { m: mins });
         left = cmx("lessonOf", { n: s.lessonNo, t: s.lessonCount }); pct = Math.round(100 * at / total);
       } else {
         var ms = GL.screens.filter(function (x) { return x.screen !== "goals" && x.screen !== "check" && x.screen !== "concept"; }), mi = ms.indexOf(s);

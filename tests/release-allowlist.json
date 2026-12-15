@@ -1,7 +1,7 @@
 {
  "target": "preview",
- "version": "preview-all6-rc1",
- "rollback": { "tag": "preview-u1-m1-rc2", "commit": "5fe0130963b68857f96353646e4807bd12980496" },
+ "version": "preview-phase1.1-rc1",
+ "rollback": { "tag": "preview-all6-rc1", "commit": "c3672e1 (public commit; same tree as 16f1024d4fe32975cabdfb4d9a71741035db1575)" },
  "base": "07c94ce2e6ca01a6f162c9ac981bfb0c8b7bc473",
  "allow": [
   "README.md",
@@ -29,6 +29,7 @@
   "site",
   "tests/release.test.mjs",
   "tests/release-allowlist.json",
+  "tests/media-baseline.json",
   ".github/workflows/deploy.yml",
   "RELEASE_NOTES.md"
  ]

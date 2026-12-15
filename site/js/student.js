@@ -465,7 +465,7 @@
     return `<fieldset class="sl2-support"><legend>${L("Language support", "Apoyo de idioma")}</legend>
       <div class="sl2-supopts">${SUPPORT_LEVELS.map(v => `<label title="${h(es() ? SUPPORT_TXT[v][1][1] : SUPPORT_TXT[v][1][0])}"><input type="radio" name="sl2-suplv" value="${v}" data-sl2-suplv${lv === v ? " checked" : ""}> ${es() ? SUPPORT_TXT[v][0][1] : SUPPORT_TXT[v][0][0]}</label>`).join("")}</div>
       <p class="sl2-small">${h(es() ? SUPPORT_TXT[lv][1][1] : SUPPORT_TXT[lv][1][0])}</p>
-      <label class="sl2-suptr"><input type="checkbox" data-sl2-support ${on ? "checked" : ""} ${lv === "guided" ? "disabled" : ""}> ${L("Show Spanish (English) side by side", "Mostrar inglés (español) lado a lado")}</label>
+      <label class="sl2-suptr"><input type="checkbox" data-sl2-support ${on ? "checked" : ""} ${lv === "guided" ? "disabled" : ""}> ${L("Show Spanish next to English", "Mostrar el inglés junto al español")}</label>
       <p class="sl2-small">${L("A learning preference, not a language level. Change it anytime; your progress stays.", "Es una preferencia de aprendizaje, no un nivel de idioma. Cámbiala cuando quieras; tu progreso se conserva.")}</p>
       <p class="sl2-small">${L("Every level has the same goals and the same work. Narration, translation, vocabulary, accommodations and every other support stay available at every level, and using them never lowers your SkillScore.", "Todos los niveles tienen las mismas metas y el mismo trabajo. La narración, la traducción, el vocabulario, las adaptaciones y todos los demás apoyos siguen disponibles en cada nivel, y usarlos nunca baja tu SkillScore.")}</p></fieldset>`;
   }
@@ -491,7 +491,7 @@
       const body = route.day ? viewDay(u, route.day, true) : viewToday(u);
       if (window.SLGuided && SLGuided.mode() === "guided" && body.includes('id="gl-root"')) return `<div class="wrap sl2 sl2-unit app-view cm-page" style="--acc: var(--m${u.id}, var(--u${u.id}))" data-module="${u.id}" id="sl2-main"><div data-notr>${i.preview ? teacherNote(i.at) : ""}${body}</div></div>`;
     }
-    return `<div class="wrap sl2 sl2-unit" style="--acc: var(--m${u.id}, var(--u${u.id}))" data-module="${u.id}" id="sl2-main">
+    return `<div class="wrap sl2 sl2-unit${route.tab === "today" && !route.day ? " ds-today-entry" : ""}" style="--acc: var(--m${u.id}, var(--u${u.id}))" data-module="${u.id}" id="sl2-main">
       <div data-notr>${head}
       <nav class="sl2-tabs" aria-label="${L("Module sections", "Secciones del módulo")}">${tabs.map(([k, t, p]) => `<a href="#/unit/${u.id}${p}"${route.tab === k ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav></div>
       <div class="sl2-panel" id="sl2-panel">${route.tab === "enter" ? `<div data-notr id="mw-enter" data-unit="${u.id}"><p class="sl2-small">${L("Opening this module’s Guided Learning…", "Abriendo el aprendizaje guiado de este módulo…")}</p></div>` : route.tab === "today" ? `<div data-notr>${route.day ? viewDay(u, route.day, true) : viewToday(u)}</div>` : route.tab === "lessons" ? `<div data-notr>${viewArchive(u)}</div>` : route.tab === "labs" ? `<div data-notr>${viewStudios(u)}</div><div id="sl2-slot-labs"></div>` : `<div id="sl2-slot-units"></div>`}</div>
@@ -570,7 +570,7 @@
     // Nov 28 (visual design handoff): the class meeting is its own full-width view (course map, heading, one card, one
     // navigation pair); the page heading, checklist panel and tabs are not repeated above it.
     if (guidedLesson) return `<div class="wrap sl2 sl2-unit app-view cm-page" style="--acc: var(--m${u.id}, var(--u${u.id}))" data-module="${u.id}" id="sl2-main"><div data-notr>${i.preview ? teacherNote(i.at) : ""}${body}</div></div>`;
-    return `<div class="wrap sl2 sl2-unit app-view app-today" style="--acc: var(--m${u.id}, var(--u${u.id}))" data-module="${u.id}" id="sl2-main"><div data-notr>
+    return `<div class="wrap sl2 sl2-unit app-view app-today ds-today-entry" style="--acc: var(--m${u.id}, var(--u${u.id}))" data-module="${u.id}" id="sl2-main"><div data-notr>
       <p class="app-eyebrow">${L("Module", "Módulo")} ${u.id} · ${L("Today", "Hoy")} · ${h(fmtLong(today()))}</p>
       <h1 class="sl2-h1">${L("Today’s Lesson", "Lección de hoy")}</h1>
       <p class="sl2-meta">${h(trText(u.title))} · <a href="#/unit/${u.id}/lessons">${L("Lessons and journals", "Lecciones y diarios")}</a> · <a href="#/unit/${u.id}/guide">${L("Module guide", "Guía del módulo")}</a></p>

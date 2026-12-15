@@ -1,0 +1,18 @@
+/* Phase 1.1 companion artwork: agenda screen only. Load after phase1-design.css. */
+#sl2 .cm-shell[data-cm-screen="agenda"] .ds-agenda-hero {
+  position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr);
+  min-height:164px; gap:0; background:var(--ds-brand-soft); overflow:hidden;
+}
+#sl2 .cm-shell[data-cm-screen="agenda"] .ds-agenda-hero>div {
+  position:relative; z-index:1; width:44%; min-width:0; padding:20px; overflow-wrap:anywhere;
+}
+#sl2 .cm-shell[data-cm-screen="agenda"] .ds-agenda-hero img {
+  position:absolute; inset:0 0 0 auto; width:68%; height:100%; min-height:0; max-height:none;
+  object-fit:cover; object-position:right center; mask-image:linear-gradient(90deg,transparent 0%,#000 30%);
+  pointer-events:none;
+}
+@media(max-width:620px), (forced-colors:active) {
+  #sl2 .cm-shell[data-cm-screen="agenda"] .ds-agenda-hero {min-height:0;}
+  #sl2 .cm-shell[data-cm-screen="agenda"] .ds-agenda-hero>div {width:100%; padding:14px; box-sizing:border-box;}
+  #sl2 .cm-shell[data-cm-screen="agenda"] .ds-agenda-hero img {position:static;width:100%;height:auto;object-fit:contain;mask-image:none;}
+}

@@ -469,5 +469,15 @@
         }
       ]
     }
-  ]
+  ],
+  "hub": {
+    "spring": {
+      "en": "Open the Research Hub: Black History Month speaker list",
+      "es": "Abrir el Centro de investigación: lista de personas del Mes de la Historia Afroamericana"
+    },
+    "fall": {
+      "en": "Open the Research Hub: Hispanic Heritage Month list",
+      "es": "Abrir el Centro de investigación: lista del Mes de la Herencia Hispana"
+    }
+  }
 }

@@ -1,0 +1,300 @@
+{
+  "$comment": "Dec 14, 2026 (Mr. Bennett): interface-wording approval register for design-system areas, kept like the artwork register (data/art-placements.json) and the instructional-content reviews (reviewBasis in data/games and data/about). Each entry is one bilingual string exactly as it appears in its file, in the pair form the code uses (ternary: e ? \"es\" : \"en\"; Lx: Lx(\"en\", \"es\")). Statuses (Mr. Bennett's terms): recommended = proposed by ChatGPT, Claude or Scout; instructor-approved = explicitly approved for the stated scope. Authorization for deployment is a separate, site-level decision. tests/release.test.mjs checks that every entry is present verbatim, that English is instructor-approved, and that Spanish is not released before its approval covers release (release: \"public-preview\") or fluent review is done; a stable release needs fluent review done. New design-system wording is added here as recommended before it ships.",
+  "schema": 1,
+  "strings": [
+    {
+      "id": "home-hero-heading",
+      "file": "js/beta.js",
+      "form": "ternary",
+      "where": "My Modules hero heading",
+      "en": "Every voice matters.",
+      "es": "Cada voz importa.",
+      "status": {
+        "en": "instructor-approved",
+        "es": "instructor-approved"
+      },
+      "approval": {
+        "en": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "Phase 1 My Modules and Today's Learning interface wording",
+          "statement": "Approve all six new English interface strings."
+        },
+        "es": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "private development and integration only; not cleared for any release until fluent Spanish review is done",
+          "statement": "Approve the Spanish wording for private development and integration. Fluent Spanish review remains required before final release."
+        }
+      },
+      "release": {
+        "es": "public-preview"
+      },
+      "fluentSpanish": "pending",
+      "languageReview": {
+        "by": "ChatGPT (AI language review), reported by Mr. Bennett",
+        "date": "2026-12-14",
+        "result": "passed",
+        "note": "Not the human fluent review: fluentSpanish stays pending and release.es stays none."
+      },
+      "releaseApproval": {
+        "es": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "These six strings, Spanish, on the public development preview website only. Not the official classroom release; human fluent review still required.",
+          "statement": "ChatGPT has reviewed the six registered Spanish interface strings. I authorize these six strings specifically for the public preview website while retaining the pending human fluent-review requirement for the official classroom release. Do not record human review as completed.",
+          "confirmed": {
+            "date": "2026-12-14",
+            "time": "20:48 CT",
+            "statement": "The six registered Spanish interface strings are approved for preview publication based on ChatGPT's language review. Human fluent review remains pending for the official classroom release."
+          }
+        }
+      }
+    },
+    {
+      "id": "home-hero-line",
+      "file": "js/beta.js",
+      "form": "ternary",
+      "where": "My Modules hero line",
+      "en": "Build confidence. Find your voice. Communicate with purpose.",
+      "es": "Gana confianza. Encuentra tu voz. Comunícate con propósito.",
+      "status": {
+        "en": "instructor-approved",
+        "es": "instructor-approved"
+      },
+      "approval": {
+        "en": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "Phase 1 My Modules and Today's Learning interface wording",
+          "statement": "Approve all six new English interface strings."
+        },
+        "es": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "private development and integration only; not cleared for any release until fluent Spanish review is done",
+          "statement": "Approve the Spanish wording for private development and integration. Fluent Spanish review remains required before final release."
+        }
+      },
+      "release": {
+        "es": "public-preview"
+      },
+      "fluentSpanish": "pending",
+      "languageReview": {
+        "by": "ChatGPT (AI language review), reported by Mr. Bennett",
+        "date": "2026-12-14",
+        "result": "passed",
+        "note": "Not the human fluent review: fluentSpanish stays pending and release.es stays none."
+      },
+      "releaseApproval": {
+        "es": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "These six strings, Spanish, on the public development preview website only. Not the official classroom release; human fluent review still required.",
+          "statement": "ChatGPT has reviewed the six registered Spanish interface strings. I authorize these six strings specifically for the public preview website while retaining the pending human fluent-review requirement for the official classroom release. Do not record human review as completed.",
+          "confirmed": {
+            "date": "2026-12-14",
+            "time": "20:48 CT",
+            "statement": "The six registered Spanish interface strings are approved for preview publication based on ChatGPT's language review. Human fluent review remains pending for the official classroom release."
+          }
+        }
+      }
+    },
+    {
+      "id": "home-module-lessons",
+      "file": "js/beta.js",
+      "form": "ternary",
+      "where": "My Modules: each module card's lesson disclosure",
+      "en": "Module lessons",
+      "es": "Lecciones del módulo",
+      "status": {
+        "en": "instructor-approved",
+        "es": "instructor-approved"
+      },
+      "approval": {
+        "en": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "Phase 1 My Modules and Today's Learning interface wording",
+          "statement": "Approve all six new English interface strings."
+        },
+        "es": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "private development and integration only; not cleared for any release until fluent Spanish review is done",
+          "statement": "Approve the Spanish wording for private development and integration. Fluent Spanish review remains required before final release."
+        }
+      },
+      "release": {
+        "es": "public-preview"
+      },
+      "fluentSpanish": "pending",
+      "languageReview": {
+        "by": "ChatGPT (AI language review), reported by Mr. Bennett",
+        "date": "2026-12-14",
+        "result": "passed",
+        "note": "Not the human fluent review: fluentSpanish stays pending and release.es stays none."
+      },
+      "releaseApproval": {
+        "es": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "These six strings, Spanish, on the public development preview website only. Not the official classroom release; human fluent review still required.",
+          "statement": "ChatGPT has reviewed the six registered Spanish interface strings. I authorize these six strings specifically for the public preview website while retaining the pending human fluent-review requirement for the official classroom release. Do not record human review as completed.",
+          "confirmed": {
+            "date": "2026-12-14",
+            "time": "20:48 CT",
+            "statement": "The six registered Spanish interface strings are approved for preview publication based on ChatGPT's language review. Human fluent review remains pending for the official classroom release."
+          }
+        }
+      }
+    },
+    {
+      "id": "home-more-lessons",
+      "file": "js/beta.js",
+      "form": "ternary",
+      "where": "My Modules: the featured module's lessons 4 and later",
+      "en": "More lessons",
+      "es": "Más lecciones",
+      "status": {
+        "en": "instructor-approved",
+        "es": "instructor-approved"
+      },
+      "approval": {
+        "en": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "Phase 1 My Modules and Today's Learning interface wording",
+          "statement": "Approve all six new English interface strings."
+        },
+        "es": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "private development and integration only; not cleared for any release until fluent Spanish review is done",
+          "statement": "Approve the Spanish wording for private development and integration. Fluent Spanish review remains required before final release."
+        }
+      },
+      "release": {
+        "es": "public-preview"
+      },
+      "fluentSpanish": "pending",
+      "languageReview": {
+        "by": "ChatGPT (AI language review), reported by Mr. Bennett",
+        "date": "2026-12-14",
+        "result": "passed",
+        "note": "Not the human fluent review: fluentSpanish stays pending and release.es stays none."
+      },
+      "releaseApproval": {
+        "es": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "These six strings, Spanish, on the public development preview website only. Not the official classroom release; human fluent review still required.",
+          "statement": "ChatGPT has reviewed the six registered Spanish interface strings. I authorize these six strings specifically for the public preview website while retaining the pending human fluent-review requirement for the official classroom release. Do not record human review as completed.",
+          "confirmed": {
+            "date": "2026-12-14",
+            "time": "20:48 CT",
+            "statement": "The six registered Spanish interface strings are approved for preview publication based on ChatGPT's language review. Human fluent review remains pending for the official classroom release."
+          }
+        }
+      }
+    },
+    {
+      "id": "today-project-label",
+      "file": "js/learn.js",
+      "form": "Lx",
+      "where": "Today agenda: project panel label and its accessible name",
+      "en": "Current module project",
+      "es": "Proyecto del módulo actual",
+      "status": {
+        "en": "instructor-approved",
+        "es": "instructor-approved"
+      },
+      "approval": {
+        "en": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "Phase 1 My Modules and Today's Learning interface wording",
+          "statement": "Approve all six new English interface strings."
+        },
+        "es": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "private development and integration only; not cleared for any release until fluent Spanish review is done",
+          "statement": "Approve the Spanish wording for private development and integration. Fluent Spanish review remains required before final release."
+        }
+      },
+      "release": {
+        "es": "public-preview"
+      },
+      "fluentSpanish": "pending",
+      "languageReview": {
+        "by": "ChatGPT (AI language review), reported by Mr. Bennett",
+        "date": "2026-12-14",
+        "result": "passed",
+        "note": "Not the human fluent review: fluentSpanish stays pending and release.es stays none."
+      },
+      "releaseApproval": {
+        "es": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "These six strings, Spanish, on the public development preview website only. Not the official classroom release; human fluent review still required.",
+          "statement": "ChatGPT has reviewed the six registered Spanish interface strings. I authorize these six strings specifically for the public preview website while retaining the pending human fluent-review requirement for the official classroom release. Do not record human review as completed.",
+          "confirmed": {
+            "date": "2026-12-14",
+            "time": "20:48 CT",
+            "statement": "The six registered Spanish interface strings are approved for preview publication based on ChatGPT's language review. Human fluent review remains pending for the official classroom release."
+          }
+        }
+      }
+    },
+    {
+      "id": "today-project-link",
+      "file": "js/learn.js",
+      "form": "Lx",
+      "where": "Today agenda: project panel link to the module guide",
+      "en": "Requirements and rubric",
+      "es": "Requisitos y rúbrica",
+      "status": {
+        "en": "instructor-approved",
+        "es": "instructor-approved"
+      },
+      "approval": {
+        "en": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "Phase 1 My Modules and Today's Learning interface wording",
+          "statement": "Approve all six new English interface strings."
+        },
+        "es": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "private development and integration only; not cleared for any release until fluent Spanish review is done",
+          "statement": "Approve the Spanish wording for private development and integration. Fluent Spanish review remains required before final release."
+        }
+      },
+      "release": {
+        "es": "public-preview"
+      },
+      "fluentSpanish": "pending",
+      "languageReview": {
+        "by": "ChatGPT (AI language review), reported by Mr. Bennett",
+        "date": "2026-12-14",
+        "result": "passed",
+        "note": "Not the human fluent review: fluentSpanish stays pending and release.es stays none."
+      },
+      "releaseApproval": {
+        "es": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "These six strings, Spanish, on the public development preview website only. Not the official classroom release; human fluent review still required.",
+          "statement": "ChatGPT has reviewed the six registered Spanish interface strings. I authorize these six strings specifically for the public preview website while retaining the pending human fluent-review requirement for the official classroom release. Do not record human review as completed.",
+          "confirmed": {
+            "date": "2026-12-14",
+            "time": "20:48 CT",
+            "statement": "The six registered Spanish interface strings are approved for preview publication based on ChatGPT's language review. Human fluent review remains pending for the official classroom release."
+          }
+        }
+      }
+    }
+  ]
+}

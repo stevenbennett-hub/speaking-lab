@@ -1,0 +1,103 @@
+/* Speaking Lab Design System v1.0 — token layer (Dec 14, 2026; private preparatory step, approved by Mr. Bennett).
+   DEFINITIONS ONLY. This file declares --ds-* custom properties and nothing else: no selector here styles an element, so
+   loading it changes no page. New visual standards take effect only when an area's approved design handoff uses these
+   tokens in its own scoped stylesheet (css/ds-<area>.css, loaded after this file).
+   Loaded after css/theme-prism.css. Aliases point at the existing theme tokens, so Prism Light / Obsidian Dark and the
+   high-contrast setting (data-ls-contrast) stay the single source for those values. Literal values below are the SIOP v2
+   semantic colours, adopted for the foundation.
+   Breakpoints for new work (custom properties cannot be used inside @media): 480px, 760px, 1000px.
+   Removing this <link> restores the previous build exactly. */
+
+:root {
+  /* Brand — Prism violet #5B3FD0 (Light); Obsidian values come from theme-prism.css */
+  --ds-brand: var(--pz-brand);              /* text, icons, outlines, focus */
+  --ds-brand-fill: var(--pz-btn);           /* filled controls (primary button) */
+  --ds-brand-fill-hover: var(--pz-btn-hover);
+  --ds-on-brand: var(--pz-btn-ink);         /* label on a filled control */
+  --ds-brand-soft: var(--accent-soft);      /* soft violet fill */
+  --ds-brand-bar: var(--pz-bar);
+  --ds-brand-tint: color-mix(in srgb, var(--ds-brand) 12%, var(--ds-brand-soft));   /* stronger soft accent (e.g. a hero gradient's start) */
+  --ds-brand-line: color-mix(in srgb, var(--ds-brand) 85%, var(--ds-surface));      /* decorative brand outline (≥ 3:1 on the surface) */
+
+  /* Neutrals */
+  --ds-page: var(--app-bg);
+  --ds-surface: var(--app-surface);
+  --ds-surface-2: var(--app-surface-2);
+  --ds-ink: var(--app-ink);                 /* headings */
+  --ds-text: var(--app-text);               /* body */
+  --ds-muted: var(--app-muted);             /* secondary text (still ≥ 4.5:1) */
+  --ds-line: var(--app-line);
+  --ds-outline: var(--pz-outline);
+  --ds-outline-hover: var(--pz-outline-hover);
+
+  /* Semantic colours (SIOP v2): learning objective, language objective, success criteria, Notice, highlights */
+  --ds-learn-bg: #EEF4FE;   --ds-learn-line: #9DBDF0;   --ds-learn-label: #1D4FA8;   --ds-learn-icon: #2F5FC4;
+  --ds-lang-bg: #FFF7E8;    --ds-lang-line: #E7C27A;    --ds-lang-label: #7E4C00;    --ds-lang-icon: #A66300;
+  --ds-success-bg: #EEF8F1; --ds-success-line: #9ED1AE; --ds-success-label: #1C6B37; --ds-success-icon: #23803F;
+  --ds-notice-bg: #EAF7F6;  --ds-notice-line: #8CCFC9;  --ds-notice-icon: #0E6B65;
+  --ds-hl-purpose: #E6DEFF; --ds-hl-specific: #DCEAFF;  --ds-hl-respectful: #FFE7BD;
+
+  /* Type — SL Inter (body) and SL Inter Display (headings) */
+  --ds-font-body: var(--body);
+  --ds-font-display: var(--display);
+  --ds-fs-page: clamp(28px, calc(20.3px + 1.97vw), 40px);   /* page heading: 28px at 390 wide → 40px from ~1000 wide */
+  --ds-fs-section: clamp(22px, calc(18.2px + 0.98vw), 28px);/* major section heading: ≈28px on desktop */
+  --ds-fs-card: 20px;                                         /* card heading */
+  --ds-fs-body: 16px;
+  --ds-fs-small: 14px;
+  --ds-fs-xs: 12px;
+  --ds-lh-tight: 1.2;  --ds-lh-heading: 1.25;  --ds-lh-body: 1.5;
+  --ds-fw-regular: 400; --ds-fw-semibold: 600; --ds-fw-control: 650; --ds-fw-bold: 700; --ds-fw-heavy: 800;
+
+  /* Spacing (4-point scale) */
+  --ds-space-1: var(--sp-1);  /*  4 */
+  --ds-space-2: var(--sp-2);  /*  8 */
+  --ds-space-3: var(--sp-3);  /* 12 */
+  --ds-space-4: var(--sp-4);  /* 16 */
+  --ds-space-5: var(--sp-5);  /* 24 */
+  --ds-space-6: var(--sp-6);  /* 32 */
+  --ds-space-7: var(--sp-7);  /* 48 */
+
+  /* Radii */
+  --ds-radius-control: 10px;   /* buttons, selects, inputs */
+  --ds-radius-card: 14px;      /* cards and panels */
+  --ds-radius-large: 20px;     /* speech bubbles, large feature panels */
+  --ds-radius-pill: 999px;
+
+  /* Content widths */
+  --ds-width-reading: 760px;
+  --ds-width-lesson: 1040px;
+  --ds-width-wide: 1240px;
+  --ds-gutter: 16px;           /* phone side gutter; 24px from 760 wide (set by each area stylesheet) */
+
+  /* Interaction */
+  --ds-focus-color: var(--ds-brand);
+  --ds-focus-width: 3px;
+  --ds-focus-offset: 3px;
+  --ds-focus: var(--ds-focus-width) solid var(--ds-focus-color);
+  --ds-target-min: 44px;
+  --ds-disabled-opacity: .55;
+
+  /* Elevation and motion */
+  --ds-shadow-1: var(--sh-1);
+  --ds-shadow-2: var(--sh-2);
+  --ds-dur-fast: var(--t-fast);
+  --ds-dur-med: var(--t-med);
+  --ds-dur-slow: var(--t-slow);
+  --ds-ease: var(--ease);
+}
+
+/* Obsidian Dark: semantic colours. Measured on their own backgrounds: labels ≥ 9.3:1, icons ≥ 7.6:1, body text ≥ 8.1:1
+   (Light: labels ≥ 6.0:1, icons ≥ 4.48:1 — icons are decorative graphics, 3:1 required — body text ≥ 10.9:1). */
+:root[data-theme="dark"] {
+  --ds-learn-bg: #17223A;   --ds-learn-line: #3E5F99;   --ds-learn-label: #A9C8FF;   --ds-learn-icon: #8DB4FF;
+  --ds-lang-bg: #2B2210;    --ds-lang-line: #7A5A1E;    --ds-lang-label: #F3CB7E;    --ds-lang-icon: #F0B85A;
+  --ds-success-bg: #132A1C; --ds-success-line: #2F6B44; --ds-success-label: #97E0B0; --ds-success-icon: #6FD394;
+  --ds-notice-bg: #12292A;  --ds-notice-line: #2F6E6A;  --ds-notice-icon: #7FD8CF;
+  --ds-hl-purpose: #3A2F66; --ds-hl-specific: #1E3358;  --ds-hl-respectful: #4A3714;
+}
+
+/* Reduced motion: tokens collapse to no duration, so new components animate only when motion is welcome */
+@media (prefers-reduced-motion: reduce) {
+  :root { --ds-dur-fast: 0ms; --ds-dur-med: 0ms; --ds-dur-slow: 0ms; }
+}

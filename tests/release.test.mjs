@@ -283,3 +283,93 @@ test("publication clearance: no draft scene art and no draft scenario in a relea
     assert.equal(b.length, s.bytes, f); assert.equal(createHash("sha256").update(b).digest("hex"), s.sha256, f);
   }
 });
+
+// Dec 14, 2026 (Mr. Bennett): copying draft artwork into another folder (or renaming it) must not bypass publication
+// approval. Draft images are identified by the SHA-256 of their exact bytes, not by path:
+//   - Module 1 art-slot files (data/art-slots.json) unless the register or the slot is approved;
+//   - Duke candidate files not marked reviewed (data/companion.json);
+//   - lesson scene art in a non-approved art file, and every held scene (data/learn/art/*.json);
+//   - the SIOP pilot's own art (media/siop-visual/), which has no publication approval.
+// Any image anywhere under site/ with the same bytes as a draft image, at another path, needs its own placement record in
+// data/art-placements.json with status "instructor-approved" (Mr. Bennett's term, Dec 14) and a recorded approval. Every file in a design-system placement folder
+// (media/phase*/) must be recorded there too, whatever its source. Records must match their file (and source) byte for byte.
+test("artwork placements: a copy of draft art, or new design-system art, needs its own recorded approval", () => {
+  const IMG = /\.(webp|png|jpe?g|gif|avif|svg)$/i;
+  const sha = p => createHash("sha256").update(readFileSync(join(ROOT, p))).digest("hex");
+  const rd = p => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
+  const problemsEarly = [];
+  const draft = new Map(), addDraft = (p, why) => { if (files.includes(p)) { const h = sha(p); if (!draft.has(h)) draft.set(h, { home: new Set(), why }); draft.get(h).home.add(p); } };
+  if (files.includes("site/data/art-slots.json")) {
+    const S = rd("site/data/art-slots.json");
+    for (const s of S.slots || []) if (S.status !== "approved" && s.status !== "approved" && s.file)
+      for (const w of s.widths || []) addDraft("site/" + s.file + "-" + w + ".webp", "draft art slot " + s.id);
+  }
+  if (files.includes("site/data/companion.json")) for (const [k, a] of Object.entries(rd("site/data/companion.json").art || {}))
+    if (a && a.reviewed !== true) for (const v of Object.values(a.candidate || {})) if (typeof v === "string" && IMG.test(v)) addDraft("site/" + v, "unreviewed Duke " + k);
+  for (const p of files.filter(f => /^site\/data\/learn\/art\/[^/]+\.json$/.test(f))) {
+    const d = rd(p);
+    if (d.status !== "approved") for (const [k, s] of Object.entries(Object.assign({}, d.scenes, d.complete))) if (k !== "$comment" && s && s.src) addDraft("site/" + s.src, p + " " + k);
+    for (const s of Object.values(d.held || {})) if (s && s.src) addDraft("site/" + s.src, "held scene");
+  }
+  for (const p of files.filter(f => f.startsWith("site/media/siop-visual/") && IMG.test(f))) addDraft(p, "SIOP pilot art (pilot only)");
+  const PF = "site/data/art-placements.json", rec = new Map(), FOLDERS = [];
+  if (files.includes(PF)) { const P = rd(PF); for (const r of P.placements || []) rec.set("site/" + r.file, r);
+    // Dec 14 (Mr. Bennett): new or transformed design art lives ONLY in registered design-art folders (under media/).
+    for (const f of P.designArtFolders || []) { if (/^media\/[a-z0-9][a-z0-9._-]*\/$/.test(f)) FOLDERS.push("site/" + f); else problemsEarly.push("design-art folder must be media/<name>/: " + f); } }
+  const inFolder = p => FOLDERS.some(f => p.startsWith(f));
+  const problems = problemsEarly;
+  const cleared = r => r && r.status === "instructor-approved" && r.approval && r.approval.by && /^\d{4}-\d{2}-\d{2}$/.test(r.approval.date || "") && r.approval.scope && r.approval.statement;   // Dec 14: "Instructor Approved" for the stated placement
+  // Dec 14 (Phase 1.1): a new folder name must not escape the guard either. Every image that is new or changed since the
+  // recorded inventory (tests/media-baseline.json) needs a placement record, unless an existing registry already approves it.
+  const MB = files.includes("tests/media-baseline.json") ? rd("tests/media-baseline.json").images : null;
+  const approvedElsewhere = new Set(Object.keys(PORTRAITS).filter(portraitOk));
+  if (files.includes("site/data/companion.json")) for (const a of Object.values(rd("site/data/companion.json").art || {})) if (a && a.reviewed === true && a.src) approvedElsewhere.add("site/" + a.src);
+  for (const p of files.filter(f => /^site\/data\/learn\/art\/[^/]+\.json$/.test(f))) { const d = rd(p); if (d.status === "approved") for (const [k, s] of Object.entries(Object.assign({}, d.scenes, d.complete))) if (k !== "$comment" && s && s.src) approvedElsewhere.add("site/" + s.src); }
+  for (const p of files.filter(f => f.startsWith("site/") && IMG.test(f))) {
+    const placementFolder = inFolder(p) || /^site\/media\/phase[0-9][0-9.]*\//.test(p), h = sha(p), d = draft.get(h);
+    const copy = d && !d.home.has(p);
+    const fresh = !!MB && MB[p] !== h && !approvedElsewhere.has(p);   // new or changed, and not approved by another registry
+    if (!copy && !placementFolder && !fresh) continue;
+    // new, transformed (resized / re-encoded) or copied art outside a registered design-art folder fails even with a record
+    if ((fresh || copy) && !inFolder(p)) { problems.push(p + ": " + (copy ? "copy of " + [...d.home][0] + " (" + d.why + ")" : "new or changed image") + " outside the registered design-art folders (" + FOLDERS.map(f => f.slice(5)).join(", ") + ")"); continue; }
+    const r = rec.get(p);
+    if (!r) { problems.push(p + (copy ? ": copy of " + [...d.home][0] + " (" + d.why + ")" : fresh && !placementFolder ? ": new or changed since the recorded image inventory" : "") + ": no placement record"); continue; }
+    if (r.sha256 !== h) { problems.push(p + ": placement record does not match the file"); continue; }
+    if (r.source && (!files.includes("site/" + r.source) || sha("site/" + r.source) !== h)) { problems.push(p + ": does not match its recorded source " + r.source); continue; }
+    if (r.status === "instructor-approved" && !cleared(r)) problems.push(p + ": approval record incomplete (needs by, date YYYY-MM-DD, scope and statement)");
+    else if (cleared(r) && r.release === "none") problems.push(p + ": Instructor Approved for private work only (" + r.approval.scope + "); not cleared for release");
+    // Dec 14, 20:44 (Mr. Bennett): preview-only clearance. "public-preview" needs its own complete releaseApproval record and
+    // passes only on the preview target; a stable or official release stays blocked. Any other release value fails.
+    else if (cleared(r) && r.release === "public-preview" && !cleared({ status: "instructor-approved", approval: r.releaseApproval })) problems.push(p + ": public-preview clearance record incomplete (needs by, date, scope and statement)");
+    else if (cleared(r) && r.release === "public-preview" && A.target !== "preview") problems.push(p + ": cleared for the public development preview only; not for a stable or official release");
+    else if (cleared(r) && r.release !== undefined && r.release !== "public-preview") problems.push(p + ": unknown release value " + JSON.stringify(r.release));
+    else if (!cleared(r)) problems.push(p + ": placement " + (r.status || "unrecorded") + (copy ? " (copy of " + d.why + ")" : "") + ", awaiting instructor approval");
+  }
+  for (const [p] of rec) { if (!files.includes(p)) problems.push(p + ": recorded placement has no file"); if (!inFolder(p)) problems.push(p + ": a placement record must point into a registered design-art folder"); }
+  assert.deepEqual(problems, [], "artwork placements awaiting approval or not recorded");
+});
+
+// Dec 14, 2026 (Mr. Bennett): interface-wording approval register for design-system areas (data/interface-copy.json),
+// consistent with the artwork register and the reviewBasis records of instructional content. Every registered string
+// must appear verbatim in its file as the same English/Spanish pair; English needs an instructor approval; Spanish may
+// not ship in a release until its approval covers release or fluent review is done; a stable release needs fluent review.
+test("interface wording: registered design-system strings match the code and carry their approvals", () => {
+  const F = "site/data/interface-copy.json"; if (!files.includes(F)) return;
+  const R = JSON.parse(readFileSync(join(ROOT, F), "utf8")), bad = [], seen = new Set();
+  const ok = a => a && a.by && /^\d{4}-\d{2}-\d{2}$/.test(a.date || "") && a.scope && a.statement;
+  const lit = s => JSON.stringify(s);
+  for (const s of R.strings || []) {
+    if (!s.id || seen.has(s.id)) { bad.push((s.id || "?") + ": missing or duplicate id"); continue; } seen.add(s.id);
+    const src = files.includes("site/" + s.file) ? readFileSync(join(ROOT, "site/" + s.file), "utf8") : null;
+    if (!src) { bad.push(s.id + ": file not found " + s.file); continue; }
+    const pair = s.form === "Lx" ? "Lx(" + lit(s.en) + ", " + lit(s.es) + ")" : s.form === "ternary" ? lit(s.es) + " : " + lit(s.en) : null;
+    if (!pair || !src.includes(pair)) bad.push(s.id + ": the English/Spanish pair is not in " + s.file + " exactly as registered");
+    if (!(s.status && s.status.en === "instructor-approved" && ok(s.approval && s.approval.en))) bad.push(s.id + ": English " + ((s.status || {}).en || "unrecorded") + ", awaiting instructor approval");
+    if (!(s.status && s.status.es === "instructor-approved" && ok(s.approval && s.approval.es))) bad.push(s.id + ": Spanish " + ((s.status || {}).es || "unrecorded") + ", awaiting instructor approval");
+    const fluent = /^done/.test(s.fluentSpanish || "");
+    if (A.target !== "preview" && !fluent) bad.push(s.id + ": fluent Spanish review is still pending; not for a stable release");
+    if (!fluent && (s.release || {}).es === "public-preview" && !ok(((s.releaseApproval || {}).es))) bad.push(s.id + ": Spanish public-preview clearance record incomplete (needs by, date, scope and statement)");
+    if (!fluent && !((s.release || {}).es === "public-preview")) bad.push(s.id + ": Spanish not cleared for release (approved scope: " + ((((s.approval || {}).es || {}).scope) || "none") + ")");
+  }
+  assert.deepEqual(bad, [], "interface wording awaiting approval or clearance");
+});

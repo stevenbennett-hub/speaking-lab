@@ -1,0 +1,10 @@
+/* Phase 1.1 module artwork, Placement B only (Mr. Bennett, Dec 14): a decorative thumbnail in Today's single
+   current-module project panel. Whole photograph, never cropped. Load after today-art.css. */
+#sl2 .ds-project.ds-has-art{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:6px 16px;align-items:start}
+#sl2 .ds-project.ds-has-art>*{grid-column:1}
+#sl2 .ds-project.ds-has-art .ds-project-art{grid-column:2;grid-row:1 / span 4;align-self:center;width:240px;height:auto;border-radius:10px;display:block}
+/* Refined Modules 2 and 4 are about 1.16:1: a narrower column keeps the whole photo beside the text without stretching the panel. */
+#sl2 .ds-project.ds-has-art:has(.is-tall){grid-template-columns:minmax(0,1fr) 180px;grid-template-rows:auto auto auto 1fr}
+#sl2 .ds-project.ds-has-art .ds-project-art.is-tall{width:180px;grid-row:1 / -1}
+@media(max-width:620px){#sl2 .ds-project.ds-has-art{grid-template-columns:minmax(0,1fr)}#sl2 .ds-project.ds-has-art:has(.is-tall){grid-template-columns:minmax(0,1fr);grid-template-rows:none}#sl2 .ds-project.ds-has-art .ds-project-art,#sl2 .ds-project.ds-has-art .ds-project-art.is-tall{grid-column:1;grid-row:auto;width:100%;order:-1}}
+@media(forced-colors:active){#sl2 .ds-project.ds-has-art .ds-project-art{border:1px solid CanvasText}}

@@ -1,0 +1,290 @@
+{
+  "$comment": "Dec 14 (next preview): Module 1 art slots for the illustrations Scout holds. Nothing is drawn, scraped or substituted here. A slot shows only when present is true: the original was received, its SHA-256 recorded and the responsive WebP files (file-480/960/1600.webp) made from it. Alt text is a draft until checked against the received image; 'text' (the words in the picture, EN and ES, selectable) is transcribed on receipt for art that contains English text. Placement is inserted by js/beta.js (fixArt). Wording here is draft and pending Mr. Bennett's approval; Spanish fluent review pending.",
+  "schema": 1,
+  "status": "draft",
+  "credits": {
+    "chatgpt": {
+      "en": "This illustration was generated with ChatGPT for The Speaking Lab. It depicts fictional students and a fictional classroom.",
+      "es": "Esta ilustración se generó con ChatGPT para The Speaking Lab. Muestra estudiantes ficticios y un salón de clases ficticio."
+    }
+  },
+  "reference": {
+    "source": "Speaking Lab learning objectives(1).png",
+    "use": "styling reference for the objective icons only; not shipped"
+  },
+  "slots": [
+    {
+      "id": "d1-journal-speaker",
+      "source": "Teen speaker, attentive classmates(1).png",
+      "where": "Day 1 · Connect · Daily Learning Journal #1, above the handwritten prompt",
+      "file": "media/art/m1/d1-journal-speaker",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "width": 1672,
+      "height": 941,
+      "present": true,
+      "sha256": "e51eae14538190e4d757f4363db4fe54f6678a5e6b44cf6d8fdd8cfd73fc2934",
+      "placement": {
+        "sel": "#cm-card.cm-s-journal:has([data-nr^='journal:j01:']) .cm-jmain > p.sl2-prompt",
+        "pos": "before"
+      },
+      "alt": {
+        "en": "In a sunny classroom, a student stands and speaks with open hands while three classmates at a table smile and listen; one takes notes.",
+        "es": "En un salón soleado, una estudiante de pie habla con las manos abiertas mientras tres compañeros sentados a una mesa sonríen y escuchan; uno toma notas."
+      },
+      "altStatus": "written from the received image; draft wording, pending approval and fluent Spanish review",
+      "hasEnglishText": false,
+      "text": null,
+      "credit": "chatgpt",
+      "received": "2026-12-13 (Scout handoff zip; SHA-256 matched its SHA256SUMS.txt)"
+    },
+    {
+      "id": "d1-stand-share",
+      "source": "Stand and share classroom conversation(1).png",
+      "where": "Day 1 · Connect · Stand & Share, above the one-partner directions",
+      "file": "media/art/m1/d1-stand-share",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "width": 1672,
+      "height": 941,
+      "present": true,
+      "sha256": "e6d774baddf98a16ec1e94d4f9af30fd1250555f9e80b0d2757de5880a2c9fde",
+      "placement": {
+        "sel": "#cm-card.cm-s-share:has([data-nr='journal:j01:share']) > .sl2-share",
+        "pos": "before"
+      },
+      "alt": {
+        "en": "Two students stand facing each other in a classroom and talk; one holds an open book and the other holds a notebook and listens.",
+        "es": "Dos estudiantes de pie, frente a frente en un salón, conversan; uno sostiene un libro abierto y la otra sostiene un cuaderno y escucha."
+      },
+      "altStatus": "written from the received image; draft wording, pending approval and fluent Spanish review",
+      "hasEnglishText": false,
+      "text": null,
+      "credit": "chatgpt",
+      "received": "2026-12-13 (Scout handoff zip; SHA-256 matched its SHA256SUMS.txt)"
+    },
+    {
+      "id": "golden-principle",
+      "source": "The Golden Principle_ Shared Learning.png",
+      "where": "We Are Here to Learn (c01) · Golden Principle: classroom scene first, before the principle's wording",
+      "file": "media/art/m1/golden-principle",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "width": 1672,
+      "height": 941,
+      "present": true,
+      "sha256": "4c200fddff95b7d2522cbd376ef404ce21ead94122a3bc6cda33206e45a6e397",
+      "placement": {
+        "sel": "[data-lr-lesson='u1-classroom-orientation'] article[data-lr-card='c01'] .lr-content > ul.lr-goals",
+        "pos": "after"
+      },
+      "alt": {
+        "en": "Poster: The Golden Principle. A teacher and six students talk around a sunny classroom table, listening to one another.",
+        "es": "Póster: El Principio de oro. Una maestra y seis estudiantes conversan alrededor de una mesa en un salón soleado y se escuchan unos a otros."
+      },
+      "altStatus": "written from the received image; draft wording, pending approval and fluent Spanish review",
+      "hasEnglishText": true,
+      "text": {
+        "en": "The Golden Principle\nTwo rights, one shared responsibility.\nTeachers have the right to teach | Students have the right to learn\nTogether we protect both rights",
+        "es": "El Principio de oro\nDos derechos, una responsabilidad compartida.\nEl profesorado tiene derecho a enseñar | El alumnado tiene derecho a aprender\nJuntos protegemos ambos derechos"
+      },
+      "credit": "chatgpt",
+      "printable": true,
+      "received": "2026-12-13 (Scout handoff zip; SHA-256 matched its SHA256SUMS.txt)"
+    },
+    {
+      "id": "four-habits",
+      "source": "Speaking Lab_ Four Habits for Learning.png",
+      "where": "Be Kind. Be Respectful. (c02) · Four Habits, after the Mateo choice (the live Four Habits list stays below it)",
+      "file": "media/art/m1/four-habits",
+      "widths": [
+        480,
+        960,
+        1536
+      ],
+      "width": 1536,
+      "height": 1024,
+      "present": true,
+      "sha256": "c87195dd77681012acbd51448d798ce1ba94214e8651f3de330bda50fae7d1d7",
+      "placement": {
+        "sel": "[data-lr-lesson='u1-classroom-orientation'] [data-d1-after='c02'] > .d1-habits",
+        "pos": "before"
+      },
+      "alt": {
+        "en": "Poster: Four Habits for Learning, with one classroom scene for each habit.",
+        "es": "Póster: Cuatro hábitos para aprender, con una escena de clase para cada hábito."
+      },
+      "altStatus": "written from the received image; draft wording, pending approval and fluent Spanish review",
+      "hasEnglishText": true,
+      "text": {
+        "en": "Speaking Lab · Day 1\nFour Habits for Learning\nWhat they sound and look like in speech class.\nBe Kind: If someone loses their place, give them a moment.\nBe Respectful: Let the speaker finish. If you disagree, respond to the idea.\nBe Present: Set distractions aside. Listen for the speaker's main idea.\nDo Your Best: After feedback, try your opening one more time.\nEvery Voice Matters",
+        "es": "Speaking Lab · Día 1\nCuatro hábitos para aprender\nCómo se ponen en práctica en la clase de oratoria.\nSé amable: Si alguien pierde el hilo, dale un momento.\nSé respetuoso: Deja que la persona termine. Si no estás de acuerdo, responde a la idea.\nMantente presente: Deja de lado las distracciones. Escucha para captar la idea principal.\nDa lo mejor de ti: Después de recibir comentarios, intenta tu introducción una vez más.\nCada voz importa"
+      },
+      "credit": "chatgpt",
+      "received": "2026-12-13 (Scout handoff zip; SHA-256 matched its SHA256SUMS.txt)"
+    },
+    {
+      "id": "words-frustration",
+      "source": "From frustration to respectful requests(1).png",
+      "where": "Words Matter (c16, Day 1) · revealed with the model request, after the notebook attempt",
+      "file": "media/art/m1/words-frustration",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "width": 1752,
+      "height": 897,
+      "present": true,
+      "sha256": "3ea7900c2f2bbb0eb7df62111b0f80568a056071dcd1720254c2fe9190304201",
+      "placement": {
+        "sel": "[data-lr-lesson='u1-classroom-orientation'] [data-d1-after='c16']",
+        "pos": "prepend"
+      },
+      "alt": {
+        "en": "Two panels: a frustrated student rests his head on his hand over an assignment; then the same student points to the assignment and calmly asks his teacher for help.",
+        "es": "Dos escenas: un estudiante frustrado apoya la cabeza en la mano frente a una tarea; después, el mismo estudiante señala la tarea y le pide ayuda con calma a su maestra."
+      },
+      "altStatus": "written from the received image; draft wording, pending approval and fluent Spanish review",
+      "hasEnglishText": true,
+      "text": {
+        "en": "Words Matter\nPause. Consider who's listening. Ask for what you need.\nAssignment: 1. Read the article. 2. Take notes. 3. Write a short response.\nFirst reaction: “This assignment is stupid.”\nRespectful request: “Could you help me understand the first step?”",
+        "es": "Las palabras importan\nHaz una pausa. Piensa en quién te escucha. Pide lo que necesitas.\nTarea: 1. Lee el artículo. 2. Toma notas. 3. Escribe una respuesta breve.\nPrimera reacción: «Esta tarea es una tontería».\nPetición respetuosa: «¿Me podría ayudar a entender el primer paso?»"
+      },
+      "credit": "chatgpt",
+      "note": "Checked on receipt: the picture shows both the first reaction and the model request, so it appears only after the notebook attempt, above the live text version. The Day 1 model line now matches the picture's words (“Could you help me understand the first step?”).",
+      "received": "2026-12-13 (Scout handoff zip; SHA-256 matched its SHA256SUMS.txt)"
+    },
+    {
+      "id": "guide-words-matter",
+      "source": "Speaking Lab_ Words Matter.png",
+      "where": "Classroom Guide · Rules & Norms · Words Matter: replaces the Think / Audience / Setting / Respect diagram",
+      "file": "media/art/m1/guide-words-matter",
+      "widths": [
+        480,
+        960,
+        1536
+      ],
+      "width": 1536,
+      "height": 1024,
+      "present": true,
+      "sha256": "3443a373599a31cfd8a33cf5719e7dc30df16b688d11a44dba3f70be5019ce2d",
+      "placement": {
+        "sel": "[data-lr-guide] [data-lr-gcard='c16'] .lr-content > figure.lr-figure:not(.lr-figure--scene)",
+        "pos": "replace"
+      },
+      "alt": {
+        "en": "Poster: Words Matter, with four classroom scenes for Think, Audience, Setting and Respect.",
+        "es": "Póster: Las palabras importan, con cuatro escenas de clase: Piensa, Público, Situación y Respeto."
+      },
+      "altStatus": "written from the received image; draft wording, pending approval and fluent Spanish review",
+      "hasEnglishText": true,
+      "text": {
+        "en": "The Speaking Lab · Module 1\nWords Matter\nThink before you speak.\nThink: Pause and choose words.\nAudience: Consider who can hear you.\nSetting: Use school-appropriate language.\nRespect: No profanity, slurs or degrading remarks in class.",
+        "es": "The Speaking Lab · Módulo 1\nLas palabras importan\nPiensa antes de hablar.\nPiensa: Haz una pausa y elige tus palabras.\nPúblico: Considera quién te puede escuchar.\nSituación: Usa lenguaje apropiado para la escuela.\nRespeto: Sin groserías, insultos racistas ni expresiones denigrantes en clase."
+      },
+      "credit": "chatgpt",
+      "received": "2026-12-13 (Scout handoff zip; SHA-256 matched its SHA256SUMS.txt)"
+    },
+    {
+      "id": "maya-presents",
+      "source": "Maya Presents, Classmates Listen(1).png",
+      "where": "We Are Here to Learn · Card 6 \"Be Present. Do Your Best.\" (c03): replaces the placeholder above the scenario (whole image, no poster crop)",
+      "file": "media/art/m1/maya-presents",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "width": 1902,
+      "height": 827,
+      "present": true,
+      "sha256": "1519cb86a61fdb404db9d62e1de3440b2c0ae0878e2ff410a4917602976cc3a8",
+      "placement": {
+        "sel": "[data-lr-lesson='u1-classroom-orientation'] article[data-lr-card='c03'] [data-d1-placeholder]",
+        "pos": "replace"
+      },
+      "alt": {
+        "en": "Maya stands holding a note card and speaks; Jordan, Imani and Mateo sit at a table, smiling and listening.",
+        "es": "Maya, de pie con una tarjeta de notas, habla; Jordan, Imani y Mateo, sentados a una mesa, sonríen y escuchan."
+      },
+      "altStatus": "written from the received image; draft wording, pending approval and fluent Spanish review",
+      "hasEnglishText": false,
+      "text": null,
+      "credit": "chatgpt",
+      "received": "2026-12-13 (Scout handoff zip; SHA-256 matched its SHA256SUMS.txt)"
+    },
+    {
+      "id": "why-mateo",
+      "source": "image(20261214-004101).png",
+      "where": "Be Kind. Be Respectful. (c02) · Why it matters: Mateo speaking, above the text; the card's Listen and transcript stay",
+      "file": "media/art/m1/why-mateo",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "width": 1902,
+      "height": 827,
+      "present": true,
+      "sha256": "596f0be3c81433d02f46c81429a6b20f6f7226b9dfcdac0231f79e0f04b23555",
+      "placement": {
+        "sel": "[data-lr-lesson='u1-classroom-orientation'] [data-d1-after='c02'] > .d1-explain > h3",
+        "pos": "after"
+      },
+      "alt": {
+        "en": "Mateo stands holding a note card and speaks to Imani, Jordan and Maya, who listen with their laptops closed; a teacher with a clipboard listens in the background.",
+        "es": "Mateo, de pie con una tarjeta de notas, les habla a Imani, Jordan y Maya, que escuchan con sus computadoras cerradas; al fondo, una maestra con un portapapeles escucha."
+      },
+      "altStatus": "written from the received image; draft wording, pending approval and fluent Spanish review",
+      "hasEnglishText": false,
+      "text": null,
+      "credit": "chatgpt",
+      "received": "2026-12-13 (Scout handoff zip; SHA-256 matched its SHA256SUMS.txt)"
+    },
+    {
+      "id": "safety-sample-map",
+      "source": "image(20261214-004514).png",
+      "where": "Classroom Guide · Rules & Norms · A Safe Classroom (Safety First), after the drill list",
+      "file": "media/art/m1/safety-sample-map",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "width": 1902,
+      "height": 827,
+      "present": true,
+      "sha256": "8ddb97fc1b2f80dbe87d87da78d6f3e492b2d5fd1370da91be665b81412d94e1",
+      "placement": {
+        "sel": "[data-lr-guide] [data-lr-gcard='c14'] .lr-content > ul.lr-list",
+        "pos": "after"
+      },
+      "alt": {
+        "en": "A teacher points to a poster labeled Fire Drill Sample Map, with an arrow leading to an exit; four students at their desks listen.",
+        "es": "Una maestra señala un póster titulado Fire Drill Sample Map (mapa de muestra para simulacro de incendio), con una flecha hacia una salida; cuatro estudiantes en sus pupitres escuchan."
+      },
+      "altStatus": "written from the received image; draft wording, pending approval and fluent Spanish review",
+      "hasEnglishText": true,
+      "text": {
+        "en": "Fire Drill\nSample Map\nExit",
+        "es": "Simulacro de incendio\nMapa de muestra\nSalida"
+      },
+      "credit": "chatgpt",
+      "label": {
+        "en": "Illustrative sample map only. This is not a school route; follow your school's posted procedures.",
+        "es": "Mapa de muestra, solo ilustrativo. No es una ruta de la escuela; sigue los procedimientos publicados de tu escuela."
+      },
+      "received": "2026-12-13 (Scout handoff zip; SHA-256 matched its SHA256SUMS.txt)"
+    }
+  ]
+}

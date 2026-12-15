@@ -496,6 +496,8 @@
       '<h1 class="sl2-h1" id="rh-h" tabindex="-1">' + esc(tx(RH.title)) + "</h1>";
     if (s.step < 0) h += "<p>" + esc(tx(RH.intro)) + "</p>";
     if (s.step < 0 && RH.semester) { var sem = rhSemester(); if (sem && RH.semester[sem]) h += '<p class="ur-rh-sem" data-rh-sem="' + sem + '">' + esc(tx(RH.semester[sem])) + "</p>"; }
+    // Dec 14 (next preview): the Research Hub, opened at this semester's person list (spring: Black History Month).
+    if (s.step < 0 && RH.hub) { var hs = rhSemester(); h += '<p class="sl2-btns"><a class="btn primary" href="#/research-hub/' + (hs === "fall" ? "hisp" : "black") + '" data-rh-hub>' + esc(tx(hs === "fall" ? RH.hub.fall : RH.hub.spring)) + "</a></p>"; }
     if (s.step < 0 && RH.guide && /^#\/unit\/\d\/guide$/.test(RH.guide.href || "")) h += '<p class="sl2-btns"><a class="btn" href="' + esc(RH.guide.href) + '">' + esc(tx(RH.guide.label)) + "</a></p>";
     h += '<div class="lr-pick ur-rh-q"><p class="lr-pick-q"><b>' + esc(tx(RH.questionLabel)) + "</b> " + esc(tx(RH.question)) + '</p><p class="lr-pick-q"><b>' + esc(tx(RH.point)) + '</b></p><p class="lr-pick-note">' + esc(tx(RH.note)) + "</p></div>";
     if (s.step < 0) h += '<p class="sl2-btns"><button type="button" class="btn primary" data-rh="start">' + esc(tx(U.start)) + " →</button></p>";

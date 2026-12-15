@@ -24,7 +24,15 @@
     endNudge: ["Next time, read each card all the way through before you answer.", "La próxima vez, lee cada tarjeta completa antes de responder."],
     endCode: ["Your quick-check code", "Tu código de comprobación"], endHow: ["Copy this code and paste it into the Google assignment your teacher provided. When it is complete, turn it in on Canvas.", "Copia este código y pégalo en la tarea de Google que te dio tu docente. Cuando termines, entrégala en Canvas."],   // approved by Mr. Bennett, Dec 13 (16:26)
     copy: ["Copy code", "Copiar código"], copied: ["Copied.", "Copiado."], copyFail: ["Select the code and copy it.", "Selecciona el código y cópialo."],
-    priv: ["The code shows only your score. It is saved on this device; nothing is sent.", "El código solo muestra tu resultado. Se guarda en este dispositivo; no se envía nada."]
+    priv: ["The code shows only your score. It is saved on this device; nothing is sent.", "El código solo muestra tu resultado. Se guarda en este dispositivo; no se envía nada."],
+    // Dec 14 (next preview; draft wording, fluent review pending): how the score works, and the codes on the class wrap-up
+    howH: ["How Quick Checks count", "Cómo cuentan las comprobaciones rápidas"],
+    how1: ["Your first answer to each Quick Check is the one that is recorded, on this device only.", "Tu primera respuesta a cada comprobación rápida es la que se registra, solo en este dispositivo."],
+    how2: ["You can answer again to practice. Retries never change your recorded first try.", "Puedes volver a responder para practicar. Los nuevos intentos nunca cambian tu primer intento registrado."],
+    how3: ["Other activities, like Check the Goal, flip cards and partner talk, are practice and are never scored.", "Las demás actividades, como Revisa la meta, las tarjetas para voltear y la conversación con un compañero, son práctica y nunca se califican."],
+    wrapH: ["Your Quick Check codes", "Tus códigos de comprobación rápida"],
+    wrapNone: ["No Quick Check codes yet. Each lesson gives its code on its last screen, after its cards.", "Todavía no tienes códigos. Cada lección da su código en su última pantalla, después de sus tarjetas."],
+    wrapRow: ["{t}: {r} of {n} right on the first try", "{t}: {r} de {n} correctas al primer intento"]
   };
   function s(k, lang) { return STR[k][lang === "es" ? 1 : 0]; }
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -94,14 +102,22 @@
     return '<section class="cc-end" aria-labelledby="cc-end-h"><h3 class="lr-h4" id="cc-end-h">' + esc(s("endH", lang)) + '</h3><p class="cc-score"><b>' + esc(s("endScore", lang).replace("{r}", S.right).replace("{n}", S.answered)) + "</b>" +
       (S.fast ? " · " + esc(s("endFast", lang).replace("{f}", S.fast)) : "") + (S.answered < S.n ? " · " + esc(s("endPart", lang).replace("{a}", S.answered).replace("{n}", S.n)) : "") + "</p>" +
       (S.flag ? '<p class="cc-nudge" role="note">' + esc(s("endNudge", lang)) + "</p>" : "") +
-      '<p class="cc-codeh">' + esc(s("endCode", lang)) + '</p><p class="cc-coderow"><code class="cc-code" id="cc-code" lang="en">' + esc(c) + '</code> <button type="button" class="btn cc-copy" data-cc-copy>' + esc(s("copy", lang)) + '</button></p><p class="lr-small">' + esc(s("endHow", lang)) + '</p><p class="lr-small cc-priv">' + esc(s("priv", lang)) + '</p><p class="sr" role="status" aria-live="polite" id="cc-copied"></p></section>';
+      '<div data-cc-codebox><p class="cc-codeh">' + esc(s("endCode", lang)) + '</p><p class="cc-coderow"><code class="cc-code" id="cc-code" data-cc-code lang="en">' + esc(c) + '</code> <button type="button" class="btn cc-copy" data-cc-copy>' + esc(s("copy", lang)) + '</button></p><p class="sr" role="status" aria-live="polite" id="cc-copied" data-cc-live></p></div><p class="lr-small">' + esc(s("endHow", lang)) + '</p>' + howHtml(lang) + '<p class="lr-small cc-priv">' + esc(s("priv", lang)) + "</p></section>";
+  }
+  function howHtml(lang) { return '<details class="cc-how"><summary>' + esc(s("howH", lang)) + "</summary><ul><li>" + esc(s("how1", lang)) + "</li><li>" + esc(s("how2", lang)) + "</li><li>" + esc(s("how3", lang)) + "</li></ul></details>"; }
+  /** Dec 14: the class wrap-up lists today's lessons with their codes (items: [{ lid, ids, title }]). */
+  function wrapHtml(items, lang) {
+    var rows = items.map(function (it) { var S = summary(it.lid, it.ids); if (!S.answered) return ""; var c = code(it.lid, S);
+      return '<li class="cc-wraprow" data-cc-codebox data-cc-lesson="' + esc(it.lid) + '"><span>' + esc(s("wrapRow", lang).replace("{t}", it.title).replace("{r}", S.right).replace("{n}", S.answered)) + (S.fast ? " · " + esc(s("endFast", lang).replace("{f}", S.fast)) : "") + '</span><span class="cc-coderow"><code class="cc-code" data-cc-code lang="en">' + esc(c) + '</code> <button type="button" class="btn cc-copy" data-cc-copy>' + esc(s("copy", lang)) + '</button></span><span class="sr" role="status" aria-live="polite" data-cc-live></span></li>'; }).join("");
+    return '<section class="cc-end cc-wrap" aria-labelledby="cc-wrap-h"><h3 class="lr-h4" id="cc-wrap-h">' + esc(s("wrapH", lang)) + "</h3>" +
+      (rows ? '<ul class="cc-wraplist">' + rows + '</ul><p class="lr-small">' + esc(s("endHow", lang)) + "</p>" : '<p class="lr-small">' + esc(s("wrapNone", lang)) + "</p>") + howHtml(lang) + '<p class="lr-small cc-priv">' + esc(s("priv", lang)) + "</p></section>";
   }
   root.document.addEventListener("click", function (e) {
     var t = e.target && e.target.closest ? e.target.closest("[data-cc-copy]") : null; if (!t) return;
-    var el = root.document.getElementById("cc-code"), lv = root.document.getElementById("cc-copied"), lang = (root.document.documentElement.getAttribute("lang") || "").indexOf("es") === 0 ? "es" : "en";
+    var box = t.closest("[data-cc-codebox]"), el = (box && box.querySelector("[data-cc-code]")) || root.document.getElementById("cc-code"), lv = (box && box.querySelector("[data-cc-live]")) || root.document.getElementById("cc-copied"), lang = (root.document.documentElement.getAttribute("lang") || "").indexOf("es") === 0 ? "es" : "en";
     var done = function (ok) { if (lv) lv.textContent = s(ok ? "copied" : "copyFail", lang); t.textContent = s(ok ? "copied" : "copy", lang); if (!ok && el && root.getSelection) { var r = root.document.createRange(); r.selectNodeContents(el); var g = root.getSelection(); g.removeAllRanges(); g.addRange(r); } };
     try { if (root.navigator.clipboard && root.navigator.clipboard.writeText) root.navigator.clipboard.writeText(el.textContent).then(function () { done(true); }, function () { done(false); }); else done(false); } catch (x) { done(false); }
   });
 
-  root.SLCardChecks = { of: of, html: html, verdict: verdict, record: record, rec: rec, fastLimit: fastLimit, wordsIn: wordsIn, summary: summary, code: code, verify: verify, endHtml: endHtml, ready: function (id) { var n = modOf(id); return n ? load(n) : null; }, KEY: KEY };
+  root.SLCardChecks = { of: of, html: html, verdict: verdict, record: record, rec: rec, fastLimit: fastLimit, wordsIn: wordsIn, summary: summary, code: code, verify: verify, endHtml: endHtml, wrapHtml: wrapHtml, ready: function (id) { var n = modOf(id); return n ? load(n) : null; }, KEY: KEY };
 })(window);

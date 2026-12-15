@@ -26,7 +26,7 @@
     thinkNote: ["You don't need to write or share your answers.", "No necesitas escribir ni compartir tus respuestas."],
     note: ["Read it now, later, or skip it. It never affects your SkillScore or your progress.", "Léela ahora, después o sáltala. Nunca afecta tu SkillScore ni tu progreso."],
     goal: ["Connects to today's goal:", "Se relaciona con la meta de hoy:"], cont: ["Continues from Episode", "Continúa del episodio"],
-    with: ["with", "con"], and: ["and", "y"], listen: ["this conversation", "esta conversación"],
+    with: ["with", "con"], and: ["and", "y"], listen: ["the conversation", "la conversación"],
     // TA1-24 (Nov 30): teacher information sits in one closed "Teacher Instructional Notes" panel, and its status lines are
     // read from the data (content approval per language, narration per language), never fixed draft wording.
     tNotes: ["Teacher Instructional Notes", "Notas de instrucción para el profesor"],
@@ -224,7 +224,7 @@
     var tracks = audioOn ? '<div class="cv-tracks" role="group" aria-label="' + ui("track", lang) + '">' + ["en", "es"].map(function (l) {
       return '<button type="button" class="btn cv-trackbtn" data-cv-track="' + l + '" aria-pressed="' + (l === track) + '" lang="' + l + '">' + (l === "en" ? "English" : "Español") + "</button>"; }).join("") + "</div>" : "";
     var player = audioOn && typeof o.player === "function" ? tracks + (st.state === "none" ? '<p class="cv-small">' + ui("noTrack", lang) + "</p>" :
-      o.player(st, { lang: track, kind: "episode", verb: "play", subject: ui("listen", track), label: pick(ep.title, track), teacher: !!o.teacher, cues: cuesFor(ep, track), words: wordsFor(ep, track) })) : "";
+      o.player(st, { lang: track, kind: "episode", verb: "listen", subject: ui("listen", track), label: pick(ep.title, track), teacher: !!o.teacher, cues: cuesFor(ep, track), words: wordsFor(ep, track) })) : "";
     // Read-along (Nov 28): three display modes and an auto-scroll switch, shown with a recording. "Follow each word" only
     // when this track has measured word timings. Choices are page memory (o.follow, o.autoscroll).
     var worded = audioOn && wordsFor(ep, track).length > 0;

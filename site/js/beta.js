@@ -47,6 +47,11 @@
     DNOTE = ["Review draft: this lesson's wording, pictures and Spanish are not final yet.", "Borrador para revisión: el texto, las imágenes y el español de esta lección todavía no son definitivos."];
   var REV1 = ["Module 1 Review", "Repaso del Módulo 1"], REVN = ["End-of-module rehearsal", "Ensayo de fin de módulo"];
   function modOf(id) { var m = /^u([1-6])-/.exec(id || ""); return m ? Number(m[1]) : 0; }
+  var PTX = {   // Dec 14 (next preview): DRAFT wording, not yet approved; fluent Spanish review pending
+    lead: ["See which Module 1 lessons you have finished. A Quick Check records your first answer; answering again is practice and never changes it. Canvas remains the official gradebook.", "Mira qué lecciones del Módulo 1 has terminado. Una comprobación rápida registra tu primera respuesta; volver a responder es práctica y nunca la cambia. Canvas sigue siendo el registro oficial de calificaciones."],
+    scope: ["This page tracks Module 1 only. Modules 2–6 are review drafts in this preview and are not tracked here.", "Esta página solo registra el Módulo 1. Los Módulos 2 a 6 son borradores de revisión en esta versión preliminar y no se registran aquí."],
+    kept: ["What each column means", "Qué significa cada columna"]
+  };
   var TX = {   // Phase 1 checkpoint strings (approved by Mr. Bennett Dec 10, 22:15; Spanish fluent review signed off, relayed)
     progress: ["My Progress", "Mi progreso"], resources: ["Resources", "Recursos"],
     recent: ["Recently completed", "Completado recientemente"], none: ["No Module 1 lesson finished yet.", "Todavía no has terminado ninguna lección del Módulo 1."],
@@ -136,6 +141,11 @@
     ]
   };
   var RTX = {   // headings and notes: "main" = the official site's own wording; the rest are drafts (fluent review pending)
+    // Dec 14 (Checkpoint A, draft wording pending approval; Spanish fluent review pending)
+    saH: ["Speech assignments and rubrics", "Discursos asignados y rúbricas"], saD: ["The module guide: each speech's requirements.", "La guía del módulo: los requisitos de cada discurso."],
+    draftNote: ["(review draft)", "(borrador de revisión)"], rubH: ["Rubrics", "Rúbricas"], rubD: ["The performance criteria for every speech.", "Los criterios de evaluación de cada discurso."],
+    vocAll: ["Voices of Change: all sixteen speeches", "Voces del cambio: los dieciséis discursos"], vocAllD: ["Watch, read and analyze each speech.", "Mira, lee y analiza cada discurso."],
+    labBack: ["Back to where you were", "Volver a donde estabas"],
     textbook: ["Textbook", "Libro de texto"], guide: ["Classroom Guide", "Guía de la clase"],
     guideD: ["Day 1 routines and procedures: materials, the journal, attendance, leaving the room, deadlines, technology and email.", "Rutinas y procedimientos del primer día: materiales, el diario, la asistencia, salir del salón, fechas de entrega, tecnología y correo."],
     videos: ["Module 1 example videos", "Videos de ejemplo del Módulo 1"],
@@ -147,6 +157,10 @@
     galeD: ["Our research database. Use the Peer-Reviewed filter for scholarly articles and the Cite tool for APA.", "Nuestra base de datos de investigación. Usa el filtro Peer-Reviewed para artículos académicos y la herramienta Cite para APA."],   // main
     galeTag: ["School access", "Acceso escolar"], galeNote: ["Open it on a school computer. It isn’t open to the public without the school’s access.", "Ábrela en una computadora de la escuela. No está abierta al público sin el acceso de la escuela."],
     schoolH: ["School research database", "Base de datos de investigación de la escuela"],
+    // Dec 14 (next preview; draft wording, fluent review pending)
+    hubH: ["Module 3 Research Hub", "Centro de investigación del Módulo 3"], hub: ["Heritage Month Research Hub", "Centro de investigación del Mes de la Herencia"],
+    hubD: ["Choose your person, find credible sources step by step, and use Gale for your Heritage Month speech.", "Elige a tu persona, encuentra fuentes confiables paso a paso y usa Gale para tu discurso del Mes de la Herencia."],
+    hubBlack: ["Black History Month speaker list", "Lista de personas del Mes de la Historia Afroamericana"], hubBlackD: ["The approved list of people for the 2nd-semester speech, with search and filters.", "La lista aprobada de personas para el discurso del 2.º semestre, con búsqueda y filtros."],
     researchNote: ["Public websites outside Speaking Lab. Research assignments begin in a later module.", "Sitios web públicos fuera de Speaking Lab. Las tareas de investigación empiezan en un módulo posterior."],
     library: ["Your public library", "Tu biblioteca pública"], libraryD: ["A free library card often unlocks databases from home. Ask your local library.", "Una tarjeta de biblioteca gratuita a menudo da acceso a bases de datos desde casa. Pregunta en tu biblioteca local."],   // main
     refs: ["Reference list", "Lista de referencias"],
@@ -166,10 +180,15 @@
   doc.documentElement.setAttribute("data-m1beta", "on");
   var css = doc.createElement("style");
   css.textContent = "html.sl-m1beta header nav.links > a:not([href='#/m1beta']):not([data-m1b-today]):not([href='#/progress']):not([href='#/resources']):not([data-m1b-games]):not([data-m1b-about]),html.sl-m1beta .app-today .sl2-meta,html.sl-m1beta header nav.links .navmore,html.sl-m1beta header .navmore{display:none!important}" +
-    "html.sl-m1beta .mw-more-h,html.sl-m1beta .mw-more{display:none!important}" +   // the module sidebar's links to omitted surfaces
+    "html.sl-m1beta .mw-more-h,html.sl-m1beta .mw-more{display:none!important}" +
+    // Dec 14 (next preview): restored module pages keep teacher-only parts and the held AI Coaching Studio out
+    "html.sl-m1beta #audience-refresher,html.sl-m1beta #listening-refresher,html.sl-m1beta a[href='#audience-refresher'],html.sl-m1beta a[href='#listening-refresher'],html.sl-m1beta .rf-teacher,html.sl-m1beta #sl2 a[href='#/ai'],html.sl-m1beta #sl2 li:has(> a[href='#/ai']){display:none!important}" +   // the module sidebar's links to omitted surfaces
     // Phone: the four destinations as two rows of two, so none is scrolled out of sight (Mr. Bennett's iPhone walkthrough).
     "@media (max-width:480px),(max-height:500px){html.sl-m1beta header{position:static!important}}" +   // RC: on phones and short (landscape) screens the tall header scrolls away instead of staying pinned
     "@media (max-width:480px){html.sl-m1beta header nav.links{display:grid!important;grid-template-columns:1fr 1fr;overflow:visible;gap:0}html.sl-m1beta header nav.links>a{text-align:center;white-space:normal;padding:10px 4px}html.sl-m1beta header nav.links:has(>a[data-m1b-games]){grid-template-columns:repeat(6,1fr)}html.sl-m1beta header nav.links:has(>a[data-m1b-games])>a{grid-column:span 2;font-size:14px;padding:8px 2px}html.sl-m1beta header nav.links:has(>a[data-m1b-games])>a[data-m1b-games]{grid-column:span 4}html.sl-m1beta header nav.links:has(>a[data-m1b-about]):not(:has(>a[data-m1b-games])){grid-template-columns:repeat(6,1fr)}html.sl-m1beta header nav.links:has(>a[data-m1b-about])>a{grid-column:span 2;font-size:14px;padding:8px 2px}html.sl-m1beta header nav.links:has(>a[data-m1b-about]):not(:has(>a[data-m1b-games]))>a[data-m1b-about]{grid-column:span 4}html.sl-m1beta header nav.links:has(>a[data-m1b-games]):has(>a[data-m1b-about])>a,html.sl-m1beta header nav.links:has(>a[data-m1b-games]):has(>a[data-m1b-about])>a[data-m1b-games]{grid-column:span 2}}" +
+    // Dec 14 (next preview): phones in landscape (481–900 px wide) wrapped nothing, so Speech Games and About sat off the right
+    // edge of a sideways-scrolling tab row. The row now wraps onto a second line; every tab is on screen without swiping.
+    "@media (min-width:481px) and (max-width:900px){html.sl-m1beta header nav.links{flex-wrap:wrap!important;overflow-x:visible!important;row-gap:2px}}" +
     ".m1b-home{max-width:760px;margin:24px auto;padding:0 16px}.m1b-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}" +
     ".m1b-list a{display:block;padding:14px 16px;border:1px solid var(--line,#C9CED8);border-radius:12px;background:var(--app-surface,#fff);color:inherit;font-weight:700;text-decoration:none}" +
     ".m1b-list a:hover,.m1b-list a:focus-visible{border-color:var(--accent,#14666C);outline:3px solid var(--accent,#14666C);outline-offset:2px}" +
@@ -185,6 +204,12 @@
     "html.sl-m1beta #sl2 .app-ach>.sl2-btns>:not([data-mywork]){display:none!important}" +
     // Dec 10 (22:34): the unit line ("Communication Essentials … Module 1 Review") needs Module Review, which this beta omits.
     "html.sl-m1beta .sk-unitline{display:none!important}" +
+    ".art-slot{margin:0 0 16px}.art-slot img{display:block;width:100%;height:auto;border-radius:12px}.art-slot figcaption{margin-top:6px;font-size:14px}.art-label{font-weight:700;margin:4px 0}" +
+    ".art-words{margin:6px 0;padding:8px 10px;border:1px solid var(--line,#C9CED8);border-radius:10px}.art-wordsh{margin:0 0 4px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.art-lang{min-height:36px;padding:4px 10px}.art-lang[aria-pressed=true]{outline:2px solid var(--accent,#14666C)}.art-wordst{margin:0;white-space:pre-line;user-select:text}" +
+    ".art-credit summary{cursor:pointer}.art-credit summary:focus-visible,.art-lang:focus-visible{outline:3px solid var(--accent,#14666C);outline-offset:2px}" +
+    ".obj-ico{display:inline-flex;vertical-align:-4px;margin-right:6px;color:var(--accent,#14666C)}.obj-ico svg{flex:none}" +
+    ".m1b-kept{margin:8px 0}.m1b-kept summary{cursor:pointer;font-weight:700}" +
+    "@media (max-width:560px){html.sl-m1beta table.m1b-stack,html.sl-m1beta table.m1b-stack tbody,html.sl-m1beta table.m1b-stack tr,html.sl-m1beta table.m1b-stack th,html.sl-m1beta table.m1b-stack td{display:block;width:auto;min-width:0!important}html.sl-m1beta table.m1b-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}html.sl-m1beta table.m1b-stack tr{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line,#C9CED8);border-radius:12px}html.sl-m1beta table.m1b-stack th,html.sl-m1beta table.m1b-stack td{border:0;padding:3px 0;text-align:left}html.sl-m1beta table.m1b-stack td:empty{display:none}html.sl-m1beta table.m1b-stack td[data-label]::before{content:attr(data-label) \": \";font-weight:700}}" +
     ".m1b-note{max-width:760px;margin:24px auto;padding:0 16px}.m1b-note .btn{margin-top:8px}" +
     // Dec 12: My Modules (Module 1 open; Modules 2–6 plain entries, no links).
     ".m1b-mods{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}.m1b-mod{padding:14px 16px;border:1px solid var(--line,#C9CED8);border-radius:14px;background:var(--app-surface,#fff)}" +
@@ -208,24 +233,53 @@
     if (p[0] === "games" && (!p[1] || /^(impromptu|switch-sides|back-to-back|tongue-twisters)$/.test(p[1]) || (p[1] === "debate-me" && SCOPE && SCOPE.draftGames && SCOPE.draftGames.games.indexOf("debate-me") >= 0)) && !p[2]) return true;   // checkpoint 2: Speech Games (js/games.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
     if (p[0] === "about" && !p[1] && root.SLAbout) return true;                   // checkpoint 3: About Speaking Lab (js/about.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
     if (p[0] === "resources" && !p[1]) return true;                               // Phase 1: Resources (this file's approved-only view)
+    // Dec 14 (preview-to-official plan, Checkpoint A): the official site's own Rubrics and Voices of Change sections, hosted
+    // unchanged; the three labs reconnected from their lessons and the original Impromptu wheel (Speech Games).
+    if (p[0] === "resources" && /^(rubrics|voices)$/.test(p[1] || "") && !p[2]) return true;
+    if (p[0] === "labs" && OPENLABS.indexOf(p[1] || "") >= 0 && !p[2]) return true;
     if (p[0] === "unit" && p[1] === "1" && (p[2] === "today" || (p[2] === "day" && /^\d{4}-\d{2}-\d{2}$/.test(p[3] || "")))) return true;
+    // Dec 14 (next preview, Mr. Bennett): the module pages students reach from Today and the class days, for every module in
+    // this review: the module page, Today, Lessons and journals, the Module guide, Labs and studios, and each class day.
+    if (p[0] === "unit" && modOpen(Number(p[1])) && (!p[2] || /^(today|lessons|guide|labs)$/.test(p[2]) && !p[3] || (p[2] === "day" && /^\d{4}-\d{2}-\d{2}$/.test(p[3] || "") && !p[4]))) return true;
+    if (p[0] === "reflect" && p[1] === "u1" && !p[2]) return true;                 // After the Podium (Module 1's approved reflection)
+    if (p[0] === "research-hub" && (!p[1] || /^(black|hisp)$/.test(p[1])) && !p[2]) return true;   // the Module 3 Heritage Month Research Hub
     if (p[0] === "theory" && p[1]) return true;
+    if (p[0] === "siop" && p[1] === "u1-settings" && !p[2] && root.SLSiop) return true;   // Dec 14: the one-lesson SIOP pilot (private review)
     if (p[0] === "review" && /^u[1-6]$/.test(p[1] || "") && !p[2] && SCOPE && SCOPE.scoreTools && SCOPE.scoreTools.reviews.indexOf(Number(p[1].slice(1))) >= 0) return true;   // Dec 13: Module Review (1) and the rehearsals (2–6), review drafts   // a Theory Library entry linked from an approved lesson (the library keeps approved entries only)
     if (p[0] === "concept" && p[1]) { var id = decodeURIComponent(p[1]).split("@")[0]; return LESSONS.some(function (l) { return l.id === id; }); }
     return false;
   }
   function home() { return hasPath() ? "#/m1beta" : "#/"; }
+  /** A module is open in this review when it is Module 1 or a review-draft module recorded in data/preview-scope.json. */
+  function modOpen(n) { return n === 1 || !!(SCOPE && SCOPE.draftModules && SCOPE.draftModules.indexOf(n) >= 0); }
+  var OPENLABS = ["mlab", "audlab", "rlab", "implab"];   // Communication Model, Respectful Audience, Research & Source, Impromptu wheel
+  var OLDLAB = { "lab-research": "rlab", "outline-builder": "obuild", "lab-persuasion": "plab", "lab-model": "mlab", "lab-body-language": "nvlab", "lab-nonverbal": "nvclab", "lab-group": "glab", "lab-impromptu": "implab", "lab-story": "storylab", "lab-audience": "audlab", "lab-listening": "listenlab" };   // the official site's old lab links
+  var LABRET = null; try { LABRET = JSON.parse(root.sessionStorage.getItem("slpreview:labret") || "null"); } catch (er) {}
+  var LASTU = 1, PREV = "", NEXT = "", RESGO = "";   // the module a student last opened, and the address before this one (for Today's hand-off)
+  root.addEventListener("hashchange", function (e) { PREV = (e.oldURL || "").split("#")[1] ? "#" + e.oldURL.split("#")[1] : ""; NEXT = (e.newURL || "").split("#")[1] ? "#" + e.newURL.split("#")[1] : ""; var m = /^#\/(?:unit\/(\d)|concept\/u(\d)-|review\/u(\d))/.exec(location.hash); if (m) { var n = Number(m[1] || m[2] || m[3]); if (modOpen(n)) LASTU = n; }
+    var lm = /^#\/labs\/([a-z]+)$/.exec(NEXT);   // a lab opened from a lesson, a class day or Speech Games remembers where to go back to
+    if (lm && /^#\/(concept|unit|games|review|resources)\b/.test(PREV)) { LABRET = { lab: lm[1], to: PREV.replace(/\/card\/c\d+$/, "") }; try { root.sessionStorage.setItem("slpreview:labret", JSON.stringify(LABRET)); } catch (er) {} } }, true);
   /** Phase 1: where an address this beta doesn't carry should land (intentional, never a silent jump to an unrelated page). */
   function landing(h) {
     if (!hasPath()) return home();
     var p = (h || "").replace(/^#\/?/, "").split("/");
+    if (OLDLAB[p[0]] && !p[1]) return OPENLABS.indexOf(OLDLAB[p[0]]) >= 0 ? "#/labs/" + OLDLAB[p[0]] : "#/unit/" + LASTU + "/labs";   // old links such as #lab-impromptu keep working
     if (p[0] === "achievements") return "#/progress" + (p.length > 1 ? "/" + p.slice(1).join("/") : "");
     // Checkpoint 3: the existing links to the instructor page keep working on the beta and open About Speaking Lab: the course
     // welcome (#/course: Mr. Bennett's welcome video and introduction) and the classic #about anchor, which the site's router
     // sends to #/course/overview (the page that hosts Meet Mr. Bennett). The other Course Essentials sections (grading,
     // expectations, schedule, AI, progress) stay out of the beta.
     if (root.SLAbout && ((p[0] === "about" && !p[1]) || (p[0] === "course" && (!p[1] || (p[1] === "overview" && !p[2]))))) return "#/about";
-    return home();   // #/modules, #/unit/1 (the module page) and everything omitted: the beta home, which is Module 1
+    // Dec 14 (next preview): addresses that used to bounce to My Modules now land where the link means.
+    if (p[0] === "" && (/^#\/today/.test(PREV) || /^#\/today/.test(NEXT))) return "#/unit/" + LASTU + "/today";   // no open module today (between terms): that module's Today, which asks for class periods and offers the latest lesson
+    if (p[0] === "labs" || p[0] === "lab") {   // "All Learning Labs": this module's Labs and studios; a named lab: the Labs page of the module whose lesson linked it
+      var fromL = /^#\/(?:concept\/u|review\/u|unit\/)([1-6])/.exec(PREV || "");
+      return "#/unit/" + (p[1] && fromL ? fromL[1] : LASTU) + "/labs";
+    }
+    if (p[0] === "concept" && !p[1]) { var fromR = /^#\/(?:concept\/u|review\/u|unit\/)([1-6])/.exec(PREV || ""); return "#/unit/" + (fromR ? fromR[1] : LASTU) + "/lessons"; }             // "Module lessons" without a lesson: that module's lesson list
+    if (p[0] === "resources") { RESGO = p[1] || ""; return "#/resources"; }              // #/resources/speeches, /videos: the Resources page, at that section
+    if (p[0] === "reflect" && /^u[2-6]$/.test(p[1] || "")) return "#/review/" + p[1];    // only Module 1 has an After the Podium reflection
+    return home();   // #/modules and everything omitted: the beta home
   }
   function guard() { if (ready && !allowed(location.hash)) location.replace(landing(location.hash)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -257,14 +311,16 @@
       var e = es() ? 1 : 0;
       var X = root.SL2, mt = function (n) { var u = X && X.unitById ? X.unitById(n) : null; return u ? (e && u.titleEs ? u.titleEs : (X.trText ? X.trText(u.title) : u.title)) : ""; };
       var mod = function (n) { return (e ? "Módulo " : "Module ") + n; };
-      return '<section class="m1b-home" aria-labelledby="m1b-h"><h1 id="m1b-h">' + esc(NAVL[e]) + '</h1><p><a class="btn primary" href="#/today" data-m1b-start>' + esc(e ? "Empezar el aprendizaje de hoy" : "Start Today’s Learning") + ' →</a>' + (root.SLGames ? ' <a class="btn" href="#/games" data-m1b-games-home>' + esc(e ? "Juegos de expresión oral" : "Speech Games") + " →</a>" : "") + "</p>" +
+      var active = X.currentUnitId ? X.currentUnitId() : null;
+      var featured = active && modOpen(active) ? active : (modOpen(LASTU) ? LASTU : 1);
+      return '<section class="m1b-home ds-home" data-notr aria-labelledby="m1b-h"><h1 id="m1b-h">' + esc(NAVL[e]) + '</h1><section class="ds-home-hero"><div class="ds-hero-copy"><h2>' + esc(e ? "Cada voz importa." : "Every voice matters.") + '</h2><p>' + esc(e ? "Gana confianza. Encuentra tu voz. Comunícate con propósito." : "Build confidence. Find your voice. Communicate with purpose.") + '</p><div class="ds-hero-actions"><a class="btn primary" href="#/today" data-m1b-start>' + esc(e ? "Empezar el aprendizaje de hoy" : "Start Today’s Learning") + ' →</a>' + (root.SLGames ? ' <a class="btn" href="#/games" data-m1b-games-home>' + esc(e ? "Juegos de expresión oral" : "Speech Games") + " →</a>" : "") + '</div></div><img class="ds-home-art" src="media/home-polish/hero-1600.webp" srcset="media/home-polish/hero-960.webp 960w, media/home-polish/hero-1600.webp 1600w" sizes="(max-width:700px) 100vw, 68vw" alt="" decoding="async"></section>' +
         '<ol class="m1b-mods">' +
         [1, 2, 3, 4, 5, 6].map(function (n) {
           var L = LESSONS.filter(function (l) { return l.mod === n; }), dr = L.some(function (l) { return l.draft; });
           if (!L.length) return '<li class="m1b-mod is-off" data-m1b-mod="' + n + '"><p class="m1b-modh"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span></p><p class="m1b-not">' + esc(NOTIN[e]) + "</p></li>";
-          return '<li class="m1b-mod is-open" data-m1b-mod="' + n + '"><h2 class="m1b-modh" id="m1b-m' + n + '-h"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span> <span class="m1b-tag' + (dr ? " m1b-drafttag" : "") + '">' + esc(dr ? DRAFT[e] : OPEN1[e]) + '</span></h2><ul class="m1b-list" aria-labelledby="m1b-m' + n + '-h">' +
-            L.map(function (l) { return '<li><a href="#/concept/' + encodeURIComponent(l.id) + '" lang="' + (e ? "es" : "en") + '">' + esc((l.title && (e ? l.title.es : l.title.en)) || l.id) + "</a></li>"; }).join("") +
-            (SCOPE && SCOPE.scoreTools && SCOPE.scoreTools.reviews.indexOf(n) >= 0 ? '<li class="m1b-revlink"><a href="#/review/u' + n + '" data-m1b-review="' + n + '">' + esc((n === 1 ? REV1 : REVN)[e]) + " →</a> <span class=\"m1b-tag m1b-drafttag\">" + esc(DRAFT[e]) + "</span></li>" : "") + "</ul></li>";
+          return '<li class="m1b-mod is-open' + (n === featured ? " ds-featured" : "") + '" data-m1b-mod="' + n + '"><h2 class="m1b-modh" id="m1b-m' + n + '-h"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span> <span class="m1b-tag' + (dr ? " m1b-drafttag" : "") + '">' + esc(dr ? DRAFT[e] : OPEN1[e]) + '</span></h2><details class="ds-module-lessons"' + (n === featured ? ' open' : '') + '><summary>' + esc(e ? "Lecciones del módulo" : "Module lessons") + '</summary><ul class="m1b-list" aria-labelledby="m1b-m' + n + '-h">' +
+            L.map(function (l, j) { return (n === featured && j === 3 ? '<li class="ds-more"><details><summary>' + esc(e ? "Más lecciones" : "More lessons") + '</summary><ul class="m1b-list">' : "") + '<li><a href="#/concept/' + encodeURIComponent(l.id) + '" lang="' + (e ? "es" : "en") + '">' + esc((l.title && (e ? l.title.es : l.title.en)) || l.id) + "</a></li>"; }).join("") + (n === featured && L.length > 3 ? "</ul></details></li>" : "") +
+            (SCOPE && SCOPE.scoreTools && SCOPE.scoreTools.reviews.indexOf(n) >= 0 ? '<li class="m1b-revlink"><a href="#/review/u' + n + '" data-m1b-review="' + n + '">' + esc((n === 1 ? REV1 : REVN)[e]) + " →</a> <span class=\"m1b-tag m1b-drafttag\">" + esc(DRAFT[e]) + "</span></li>" : "") + "</ul></details></li>";
         }).join("") +
         "</ol></section>";
     },
@@ -277,13 +333,20 @@
     return T && Array.isArray(T.entries) ? T.entries.filter(function (x) { return x && x.status === "approved" && x.primaryModule === 1 && x.pathway !== "college"; }) : null;
   }
   root.SL2.addRoute("resources", {   // replaces the full Resources page on this build only (js/app.js keeps it for the student site)
-    view: function () {
-      var e = es() ? 1 : 0, list = theoryEntries();
+    view: function (r) {
+      var e = es() ? 1 : 0, list = theoryEntries(), sub = r && r.args && r.args[0];
+      if (sub === "rubrics" || sub === "voices")   // Dec 14: the official site's own section, hosted unchanged (no copy)
+        return '<div class="wrap sl2 app-view app-reshost m1b-res" id="sl2-main"><nav class="sl2-back app-crumbs" data-notr><a href="#/resources">← ' + esc(t("resources")) + "</a></nav>" +
+          '<div id="m1b-slot-res" class="app-slot" data-m1b-host="' + (sub === "rubrics" ? "rubrics" : "speeches") + '"></div><p class="sl2-back sl2-noprint" data-notr><a href="#/resources">← ' + esc(t("resources")) + "</a></p></div>";
       return '<div class="wrap sl2 app-view app-res m1b-res" id="sl2-main" data-notr><h1 class="sl2-h1">' + esc(t("resources")) + '</h1><p class="sl2-lead">' + esc(t("resLead")) + "</p>" +
         resTop(e) +
         '<section aria-labelledby="m1b-th-h"><h2 class="sl2-h2" id="m1b-th-h">' + esc(t("theory")) + "</h2>" +
         (list ? '<ul class="m1b-list">' + list.map(function (x) { return '<li><a href="#/theory/' + encodeURIComponent(x.id) + '" lang="' + (e ? "es" : "en") + '">' + esc((x.title && (e ? x.title.es : x.title.en)) || x.id) + "</a></li>"; }).join("") + "</ul>"
           : '<p class="sl2-small">' + esc(t("resNone")) + "</p>") + "</section>" + resRest(e) + "</div>";
+    },
+    after: function () {
+      var slot = doc.getElementById("m1b-slot-res"); if (!slot || !root.SL2.host) return;
+      var id = slot.getAttribute("data-m1b-host"); if (!slot.querySelector("#" + id)) root.SL2.host(id, slot);   // the section is already drawn by the official page
     }
   });
 
@@ -303,6 +366,11 @@
       sec("ci", RTX.cite[e], '<ul class="m1b-rl">' + RX.cite.map(function (x) { return card(ext(x.href, x.t[e], e), x.d[e], ' data-m1b-res="cite"'); }).join("") + "</ul>" +
         '<div class="m1b-howcite"><h3 class="sl2-h3">' + esc(RTX.howCite[e]) + "</h3><p><b>" + esc(RTX.inWriting[e]) + "</b> (Tucker et al., 2019)</p><p><b>" + esc(RTX.outLoud[e]) + "</b> " + esc(RTX.according[e]) + '<i lang="en">Exploring Public Speaking</i>' + esc(RTX.byTucker[e]) + "</p></div>") +
       // Dec 12 (Mr. Bennett): students use Gale routinely on school computers; labeled as school access, never as public access.
+      // Dec 14 (next preview): the Module 3 Heritage Month Research Hub (its person lists, sources and Gale), restored.
+      // Dec 14 (Checkpoint A): speech assignment guides (each module's guide), the official rubrics and the full Voices of Change.
+      sec("sa", RTX.saH[e], '<ul class="m1b-rl">' + [1, 2, 3, 4, 5, 6].filter(modOpen).map(function (n) { return '<li data-m1b-res="guide' + n + '"><a href="#/unit/' + n + '/guide">' + esc(RTX.module[e] + n + (title(n) ? ": " + title(n) : "")) + ' →</a><span class="m1b-rd">' + esc(RTX.saD[e]) + (n > 1 ? " " + esc(RTX.draftNote[e]) : "") + "</span></li>"; }).join("") +
+        '<li data-m1b-res="rubrics"><a href="#/resources/rubrics">' + esc(RTX.rubH[e]) + ' →</a><span class="m1b-rd">' + esc(RTX.rubD[e]) + '</span></li><li data-m1b-res="voices"><a href="#/resources/voices">' + esc(RTX.vocAll[e]) + ' →</a><span class="m1b-rd">' + esc(RTX.vocAllD[e]) + "</span></li></ul>") +
+      sec("hh", RTX.hubH[e], '<ul class="m1b-rl"><li data-m1b-res="hub"><a href="#/research-hub" data-m1b-hub>' + esc(RTX.hub[e]) + ' →</a><span class="m1b-rd">' + esc(RTX.hubD[e]) + '</span></li><li data-m1b-res="hub-black"><a href="#/research-hub/black" data-m1b-hub-black>' + esc(RTX.hubBlack[e]) + ' →</a><span class="m1b-rd">' + esc(RTX.hubBlackD[e]) + "</span></li></ul>") +
       sec("gl", RTX.schoolH[e], '<ul class="m1b-rl"><li data-m1b-res="gale">' + ext("https://go.gale.com/ps/start.do?p=OVIC&u=kans93560", RTX.gale[e], e, true) + ' <span class="m1b-tag">' + esc(RTX.galeTag[e]) + '</span><span class="m1b-rd">' + esc(RTX.galeD[e]) + '</span><span class="m1b-rd"><b>' + esc(RTX.galeNote[e]) + "</b></span></li></ul>") +
       sec("rs", RTX.research[e], '<ul class="m1b-rl">' + RX.research.map(function (x) { return card(ext(x[0], x[1], e, true), x[2][e], ' data-m1b-res="research"'); }).join("") +
         "<li><b>" + esc(RTX.library[e]) + '</b><span class="m1b-rd">' + esc(RTX.libraryD[e]) + "</span></li></ul>", RTX.researchNote[e]) +
@@ -327,7 +395,8 @@
   function inScope() {
     var X = root.SL2, g = X.group && X.group(); if (!g) return true;   // the class-period question comes first
     var m = null; try { m = X.lessonModel(X.today(), g); } catch (e) {}
-    return !!(m && m.unit === 1 && (m.keys || []).length && (m.keys || []).every(function (k) { return CLEARED.test(k); }));
+    // Dec 14 (next preview): Today's Learning and the journals are restored for every module in this review.
+    return !!(m && modOpen(m.unit) && (m.keys || []).length);
   }
   /** The first Module 1 class for the student's periods: the first class meeting of the semester whose course starts on
       the calendar's spring start (data/calendar-2026-27.json), from the site's own schedule (js/schedule.js). The site's
@@ -420,6 +489,24 @@
       if (/\bbtn\b/.test(a.className)) { a.hidden = true; a.style.setProperty("display", "none", "important"); a.setAttribute("data-m1b-off", ""); return; }
       var s = doc.createElement("span"); s.className = "m1b-off"; s.setAttribute("data-m1b-off", ""); s.innerHTML = a.innerHTML; a.parentNode.replaceChild(s, a);
     });
+    /* Dec 14 (next preview, DRAFT wording pending Mr. Bennett's approval): the page's lead said "Retry any check as often as
+       you like; your best score counts", which contradicts the approved Quick Check rule (the first try is recorded). The
+       lead now says what this page shows; the long "Different things, kept apart" list is folded under a short summary; a
+       scope note says that only Module 1 is tracked while Modules 2–6 are review drafts; on phones the journey table reads
+       as one card per lesson. Display only: nothing is computed, stored or scored differently. */
+    var e2 = es() ? 1 : 0, lead = main.querySelector(":scope > .sl2-lead");
+    if (lead && lead.getAttribute("data-m1b-lead") !== String(e2)) { lead.textContent = PTX.lead[e2]; lead.setAttribute("data-m1b-lead", String(e2)); }
+    if (!box.querySelector("[data-m1b-scope]")) { var sc = doc.createElement("p"); sc.className = "sl2-small"; sc.setAttribute("data-m1b-scope", ""); sc.textContent = PTX.scope[e2]; box.appendChild(sc); }
+    var jr = doc.getElementById("sk-journey"), jp = jr && jr.querySelector(":scope > p.sl2-small");
+    if (jp && !jr.querySelector("[data-m1b-kept]") && /kept apart|por separado/.test(jp.textContent)) {
+      var dd = doc.createElement("details"); dd.className = "m1b-kept"; dd.setAttribute("data-m1b-kept", "");
+      dd.innerHTML = "<summary>" + esc(PTX.kept[e2]) + "</summary>"; jp.parentNode.insertBefore(dd, jp); dd.appendChild(jp);
+    }
+    Array.prototype.forEach.call(main.querySelectorAll("#sk-journey table"), function (tb) {
+      var hd = Array.prototype.map.call(tb.querySelectorAll("thead th"), function (x) { return x.textContent.trim(); });
+      Array.prototype.forEach.call(tb.querySelectorAll("tbody tr"), function (r) { Array.prototype.forEach.call(r.children, function (c, i) { if (hd[i] && c.getAttribute("data-label") !== hd[i]) c.setAttribute("data-label", hd[i]); }); });
+      tb.classList.add("m1b-stack");
+    });
   }
   /** Dec 13: a review-draft lesson says so under its title (Modules 2–6 on this preview only). */
   function markDraft() {
@@ -434,9 +521,147 @@
     var p = doc.createElement("p"); p.className = "m1b-draftnote"; p.setAttribute("role", "note"); p.setAttribute("data-m1b-draft", ""); p.textContent = DNOTE[es() ? 1 : 0];
     h.parentNode.insertBefore(p, h.nextSibling);
   }
+  /* Dec 14 (next preview): Module 1 art slots (data/art-slots.json). A slot is drawn only when its manifest entry says the
+     received original is present; until then nothing changes on the page. Each picture is a responsive <picture> (WebP at
+     480/960/1600 px), alt text in the reader's language, the words in the picture as selectable EN/ES text for art that
+     contains English, an optional label (the sample map), and the credit folded in a keyboard-operable <details>.
+     Wording is draft, pending Mr. Bennett's approval; Spanish fluent review pending. */
+  var ART = null, ARTP = null, ARTLANG = {};
+  function artLoad() {
+    if (ART || ARTP) return; ARTP = (root.fetch ? root.fetch("data/art-slots.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }) : Promise.resolve(null))
+      .catch(function () { return null; }).then(function (m) { ART = m && Array.isArray(m.slots) ? m : { slots: [] }; fixArt(); });
+  }
+  var ATX = { words: ["Words in this picture", "Palabras en esta imagen"], credit: ["Image credit", "Crédito de la imagen"], print: ["Open the full English version (printable)", "Abrir la versión completa en inglés (para imprimir)"] };
+  function artHtml(sl, e) {
+    var f = sl.file, ws = sl.widths || [480, 960, 1600], set = ws.map(function (w) { return f + "-" + w + ".webp " + w + "w"; }).join(", ");
+    var mid = f + "-" + (ws[1] || ws[0]) + ".webp", lg = e ? "es" : "en", cr = (ART.credits || {})[sl.credit] || null;
+    var t = sl.text && sl.text.en ? sl.text : null, tl = ARTLANG[sl.id] || lg;
+    return '<figure class="art-slot" data-art="' + esc(sl.id) + '"><picture><source type="image/webp" srcset="' + esc(set) + '" sizes="(max-width: 760px) 100vw, 720px">' +
+      '<img class="art-img" src="' + esc(mid) + '" alt="' + esc((sl.alt || {})[lg] || "") + '"' + (sl.width ? ' width="' + sl.width + '" height="' + sl.height + '"' : "") + ' loading="lazy" decoding="async"></picture>' +
+      ((sl.label || sl.text || sl.printable || cr) ? "<figcaption>" : "") +
+      (sl.label ? '<p class="art-label" lang="' + lg + '">' + esc(sl.label[lg]) + "</p>" : "") +
+      (t ? '<div class="art-words"><p class="art-wordsh">' + esc(ATX.words[e ? 1 : 0]) + ' <span class="art-langs" role="group" aria-label="' + esc(ATX.words[e ? 1 : 0]) + '">' +
+        ["en", "es"].map(function (l) { return '<button type="button" class="btn art-lang" data-art-lang="' + l + '" data-art-for="' + esc(sl.id) + '" aria-pressed="' + (tl === l) + '" lang="' + l + '">' + (l === "en" ? "English" : "Español") + "</button>"; }).join(" ") +
+        '</span></p><p class="art-wordst" lang="' + tl + '">' + esc(t[tl] || t.en) + "</p></div>" : "") +
+      (sl.printable ? '<p class="art-print"><a href="' + esc(f) + '-print.png" target="_blank" rel="noopener">' + esc(ATX.print[e ? 1 : 0]) + "</a></p>" : "") +
+      (cr ? '<details class="art-credit"><summary>' + esc(ATX.credit[e ? 1 : 0]) + '</summary><p lang="' + lg + '">' + esc(cr[lg] || cr.en) + "</p></details>" : "") +
+      ((sl.label || sl.text || sl.printable || cr) ? "</figcaption>" : "") + "</figure>";
+  }
+  function fixArt() {
+    if (!ART) { artLoad(); return; }
+    var e = es() ? 1 : 0;
+    ART.slots.forEach(function (sl) {
+      if (!sl.present || !sl.placement) return;
+      var at; try { at = doc.querySelector(sl.placement.sel); } catch (er) { return; }
+      if (!at) return;
+      var key = sl.id + "|" + e, done = at.getAttribute("data-art-at");
+      if (done === key) return;
+      if (done) { var old = doc.querySelector('[data-art="' + sl.id + '"]'); if (old) old.parentNode.removeChild(old); }   // language changed
+      var wrap = doc.createElement("div"); wrap.innerHTML = artHtml(sl, e); var fig = wrap.firstChild, pos = sl.placement.pos;
+      if (pos === "before" || pos === "replace") at.parentNode.insertBefore(fig, at);
+      else if (pos === "after") at.parentNode.insertBefore(fig, at.nextSibling);
+      else if (pos === "prepend") at.insertBefore(fig, at.firstChild);
+      if (pos === "replace") { at.hidden = true; at.style.setProperty("display", "none", "important"); }
+      at.setAttribute("data-art-at", key);
+    });
+  }
+  doc.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest && ev.target.closest("[data-art-lang]"); if (!b) return;
+    var id = b.getAttribute("data-art-for"), l = b.getAttribute("data-art-lang"), sl = ART && ART.slots.filter(function (x) { return x.id === id; })[0]; if (!sl || !sl.text) return;
+    ARTLANG[id] = l; var fig = b.closest("[data-art]"), p = fig && fig.querySelector(".art-wordst"); if (!p) return;
+    p.textContent = sl.text[l] || sl.text.en; p.setAttribute("lang", l);
+    Array.prototype.forEach.call(fig.querySelectorAll("[data-art-lang]"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+  });
+  /* Dec 14 (next preview): objective icons on every module's lessons, class days and class meetings, both languages. The
+     label text stays live; the icon is decorative (aria-hidden): a bullseye for the learning objective (Today's goal), two
+     overlapping speech bubbles for the language objective, a checklist for success criteria. */
+  var OBJSVG = {
+    learn: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
+    lang: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5h11v7H8l-3 3v-3H3z"/><path d="M10 15h6l3 3v-3h2V9h-4"/></svg>',
+    success: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l1.5 1.5L8 5"/><path d="M4 12l1.5 1.5L8 11"/><path d="M4 18l1.5 1.5L8 17"/><path d="M11 6h9M11 12h9M11 18h9"/></svg>'
+  };
+  var OBJRE = [[/^(Learning objectives?|Today's goal|Today’s goal|Objetivos? de aprendizaje|Meta de hoy)\b/i, "learn"], [/^(Language objective|Language goal|Objetivo de lenguaje|Meta de lenguaje)/i, "lang"], [/^(Success criteria|Criterios de éxito)/i, "success"]];
+  function markObj() {
+    Array.prototype.forEach.call(doc.querySelectorAll("#sl2 .cm-objk, #sl2 .lr-goals li > b, #sl2 .sl2-obj > h3, #sl2 h2, #sl2 h3, #sl2 .app-eyebrow"), function (el) {
+      if (el.querySelector(":scope > .obj-ico") || el.closest(".spv")) return;   // the SIOP pilot's cards carry their own icons
+      var tx = (el.textContent || "").trim().replace(/^\d+\s*·\s*/, ""), k = null;
+      for (var i = 0; i < OBJRE.length; i++) if (OBJRE[i][0].test(tx)) { k = OBJRE[i][1]; break; }
+      if (!k) return;
+      var sp = doc.createElement("span"); sp.className = "obj-ico obj-ico--" + k; sp.setAttribute("aria-hidden", "true"); sp.innerHTML = OBJSVG[k]; el.insertBefore(sp, el.firstChild);
+    });
+  }
   var host = doc.getElementById("sl2");
-  if (host) new MutationObserver(function () { if (ready) { fixProgress(); fixToday(); fixPrefs(); fixTheory(); markGames(); markAbout(); markDraft(); } }).observe(host, { childList: true, subtree: true });
+  if (host) new MutationObserver(function () { if (ready) { fixProgress(); fixToday(); fixPrefs(); fixTheory(); markGames(); markAbout(); markDraft(); fixRestored(); fixArt(); markObj(); } }).observe(host, { childList: true, subtree: true });
 
+  /* ---------- Dec 14 (next preview): restored module pages ----------
+     - The Heritage Month Research Hub (Module 3) as its own page, #/research-hub[/black|/hisp], drawn by the site's own hub
+       (window.HHub from the classic page: person lists, credible sources, Gale, the approval request). Its "Next steps"
+       lab buttons open Module 3's Labs and studios here instead of the hidden classic page.
+     - In-page jump links on the module pages (Goals, Assignment, Research hub…) scroll on the page instead of bouncing.
+     - Teacher-only parts of those pages stay out (the 60-second refreshers, the reflection's teacher record), and so does
+       the held AI Coaching Studio. */
+  var HUBT = { h: ["Heritage Month Research Hub", "Centro de investigación del Mes de la Herencia"], back: ["Resources", "Recursos"], guide: ["Module 3 guide", "Guía del Módulo 3"] };
+  if (root.SL2 && root.SL2.addRoute) root.SL2.addRoute("research-hub", {
+    view: function () { var e = es() ? 1 : 0; return '<div class="wrap sl2 app-view m1b-hubpage" id="sl2-main" data-notr><p class="sl2-back sl2-noprint"><a href="#/resources">← ' + esc(HUBT.back[e]) + '</a> · <a href="#/unit/3/guide">' + esc(HUBT.guide[e]) + '</a></p><h1 class="sl2-h1 sr" id="m1b-hub-h" tabindex="-1">' + esc(HUBT.h[e]) + '</h1><div class="hhub" id="m1b-hhub"></div></div>'; },
+    after: function (r) {
+      var el = doc.getElementById("m1b-hhub"); if (!el || !root.HHub) return;
+      try { root.HHub.mount(el); var k = r && r.args && r.args[0]; var b = k && el.querySelector('[data-hh="' + k + '"]'); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); } catch (x) {}
+    }
+  });
+  doc.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+    var hl = t.closest("#m1b-hhub [data-hhlab]"); if (hl) { e.preventDefault(); e.stopPropagation(); location.hash = "#/unit/3/labs"; return; }
+    var a = t.closest("#sl2 a[href^='#']"); if (!a) return;
+    var h = a.getAttribute("href"); if (/^#\//.test(h) || h === "#") return;
+    var id = h.slice(1), tgt = doc.getElementById(id);
+    e.preventDefault(); e.stopPropagation();
+    if (tgt && doc.getElementById("sl2").contains(tgt)) { tgt.scrollIntoView({ block: "start" }); if (!tgt.hasAttribute("tabindex")) tgt.setAttribute("tabindex", "-1"); try { tgt.focus({ preventScroll: true }); } catch (x) {} return; }
+    if (/^lab-/.test(id)) location.hash = "#/unit/" + LASTU + "/labs";   // a lab on another tab: this module's Labs and studios
+  }, true);
+  /* Dec 14 (next preview): links inside lessons and rehearsals to surfaces this preview holds (Duke's Speaking Way pages,
+     the Research Studio) read as plain text instead of sending the student to My Modules. Same words, nothing added. */
+  function heldLink(h) { return hasPath() && !/^#\/(resources|labs?|today|concept|reflect|achievements|about|course)\b/.test(h) && !allowed(h) && landing(h) === home() && !/^#\/(modules|m1beta)?\/?$/.test(h); }
+  function fixHeld() {
+    Array.prototype.forEach.call(doc.querySelectorAll("#sl2 a[href^='#/']"), function (a) {
+      if (!heldLink(a.getAttribute("href"))) return;
+      var s = doc.createElement("span"); s.className = "m1b-off"; s.setAttribute("data-m1b-off", a.getAttribute("href")); s.innerHTML = a.innerHTML;
+      a.parentNode.replaceChild(s, a);
+    });
+  }
+  /* Dec 14 (Checkpoint A): a lab opened from a lesson (or a class day, or Speech Games) shows one link back to that place.
+     The lesson reopens on the card the student was on (its own saved place); language and theme are site settings, untouched. */
+  function fixLabBack() {
+    var m = /^#\/labs\/([a-z]+)$/.exec(location.hash), main = doc.querySelector("#sl2 #sl2-main");
+    if (!m || !main || !LABRET || LABRET.lab !== m[1]) return;
+    var bar = main.querySelector("[data-m1b-labback]"), e = es() ? 1 : 0;
+    if (bar && bar.getAttribute("href") === LABRET.to && bar.getAttribute("data-l") === String(e)) return;
+    if (bar) bar.parentNode.removeChild(bar);
+    var a = doc.createElement("a"); a.className = "btn m1b-labback"; a.setAttribute("data-m1b-labback", ""); a.setAttribute("data-l", String(e)); a.setAttribute("href", LABRET.to); a.textContent = "← " + RTX.labBack[e];
+    main.insertBefore(a, main.firstChild);
+  }
+  root.addEventListener("hashchange", function () { if (/^#\/(labs|games)\b/.test(location.hash)) [0, 300, 1200].forEach(function (ms) { setTimeout(function () { fixLabBack(); fixGames(); }, ms); }); });   // the Spanish page can redraw after the last pass
+  function fixGames() {   // the original Impromptu Speaking Challenge (wheel, bilingual prompts, timer, reflection) on Speech Games
+    if (!/^#\/games\/?$/.test(location.hash)) return;
+    var ul = doc.querySelector("#sl2 .gm-cards"); if (!ul || ul.querySelector("[data-m1b-wheel]")) return;
+    var e = es() ? 1 : 0, li = doc.createElement("li"); li.className = "app-card gm-card"; li.setAttribute("data-m1b-wheel", "");
+    li.innerHTML = '<h2 class="sl2-h2">' + esc(GTX.wheelH[e]) + "</h2><p>" + esc(GTX.wheelD[e]) + '</p><p><a class="btn primary" href="#/labs/implab">' + esc(GTX.wheelGo[e]) + "</a></p>";
+    ul.appendChild(li);
+  }
+  var GTX = { wheelH: ["Impromptu Speaking Challenge: the wheel", "Reto de discurso improvisado: la ruleta"], wheelD: ["The original wheel: spin for a topic, plan with the timer, speak, then reflect.", "La ruleta original: gira para obtener un tema, planea con el temporizador, habla y luego reflexiona."], wheelGo: ["Spin the wheel", "Girar la ruleta"] };   // draft wording
+  /* Dec 14 (SIOP pilot, private review): on the learning-English path, the regular Same Person, Different Settings card
+     (Day 1, c21) offers the language-support version of the lesson. The regular card is unchanged. */
+  function fixSiop() {
+    if (!root.SLSiop || !root.SL2 || !root.SL2.path || root.SL2.path() !== "eld") return;
+    var art = doc.querySelector("[data-lr-lesson='u1-classroom-orientation'] article[data-lr-card='c21'] .lr-content");
+    if (!art || art.querySelector("[data-m1b-siop]")) return;
+    var e = es() ? 1 : 0, p = doc.createElement("p"); p.className = "sl2-btns"; p.setAttribute("data-m1b-siop", "");
+    p.innerHTML = '<a class="btn" href="#/siop/u1-settings">' + esc(["Try this lesson with language support", "Haz esta lección con apoyo de idioma"][e]) + " →</a>";
+    art.insertBefore(p, art.firstChild);
+  }
+  function fixRestored() {
+    fixHeld(); fixLabBack(); fixGames(); fixSiop();
+    if (RESGO && /^#\/resources\/?$/.test(location.hash)) { var g = doc.getElementById(RESGO === "speeches" ? "m1b-vc-h" : RESGO === "videos" ? "m1b-vid-h" : ""); if (g) { RESGO = ""; g.scrollIntoView({ block: "start" }); } }
+  }
   homeLink();   // Phase 1: the header is the beta header from the first paint, not only after the lesson list loads
   fetch("data/preview-scope.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (S) {
     SCOPE = S && S.schema === 1 && Array.isArray(S.draftModules) && S.approval && S.approval.date ? S : null;
@@ -453,7 +678,7 @@
     // Choosing High school or College on the entrance re-draws without a hash change: check the address again afterwards.
     doc.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-sl2-path]")) setTimeout(guard, 0); });
     if (!allowed(location.hash)) location.replace(landing(location.hash)); else if (/^#\/(m1beta|progress|resources)/.test(location.hash)) root.SL2.refresh && root.SL2.refresh();
-    fixProgress(); fixToday(); fixPrefs(); fixTheory();
+    fixProgress(); fixToday(); fixPrefs(); fixTheory(); fixArt(); markObj();
     // Dec 12: Resources and My Modules are drawn in the reader's language, so a language switch draws them again.
     // Dec 13 fix: only an actual language change redraws. Re-setting the same lang value (the page dictionary does this while
     // drawing) used to start a redraw loop that froze the tab in Spanish (found on #/modules → #/m1beta).
