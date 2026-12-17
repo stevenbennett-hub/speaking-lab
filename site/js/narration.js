@@ -22,6 +22,8 @@
     // C12 Phase E: the conversation ("episode") player.
     position: ["Position", "Posición"], volume: ["Volume", "Volumen"], of2: ["of", "de"],
     hearAgain: ["Hear this line again", "Escuchar esta línea otra vez"],
+    // PRIVATE pilot (Dec 15): skip and start over on the conversation player.
+    back5: ["Back 5 seconds", "Retroceder 5 segundos"], fwd5: ["Forward 5 seconds", "Avanzar 5 segundos"], over: ["Start over", "Empezar de nuevo"],
     seq: ["Listen to this entire step", "Escuchar todo este paso"], seqStop: ["Stop listening to this step", "Dejar de escuchar este paso"],
     seqOf: ["Playing part {i} of {n}.", "Reproduciendo la parte {i} de {n}."], seqDone: ["Finished the whole step.", "Terminaste todo el paso."],
     seqHint: ["Plays this step's recordings one after another.", "Reproduce las grabaciones de este paso una tras otra."],
@@ -98,7 +100,10 @@
       recording itself is the content); the marks are visual only and respect reduced motion (CSS). */
   function episodeHtml(st, o, lang, label, attrs, play, tn) {
     var cues = Array.isArray(o.cues) ? o.cues.filter(function (c) { return c && isFinite(c.start) && isFinite(c.end) && c.end > c.start; }).map(function (c) { return [Math.round(c.start * 1000) / 1000, Math.round(c.end * 1000) / 1000, c.turn | 0, String(c.speaker || "").replace(/[^a-z0-9-]/g, "")]; }) : [];
-    var speeds = SPEEDS.map(function (s) { return '<option value="' + s + '"' + (s === DEFAULT_SPEED ? " selected" : "") + ">" + speedLabel(s) + "</option>"; }).join("");
+    var list = Array.isArray(o.speeds) && o.speeds.length ? o.speeds.filter(function (s) { return SPEEDS.indexOf(s) >= 0; }) : SPEEDS;   // PRIVATE pilot: 0.75–1.5×
+    var speeds = list.map(function (s) { return '<option value="' + s + '"' + (s === DEFAULT_SPEED ? " selected" : "") + ">" + speedLabel(s) + "</option>"; }).join("");
+    var ul = o.uiLang === "es" || o.uiLang === "en" ? o.uiLang : lang;   // labels in the reader's language (the recording may be English)
+    var skip = o.skip ? ' <button type="button" class="btn nr-skip" data-nr-act="back5" aria-label="' + ui("back5", ul) + '">−5 s</button> <button type="button" class="btn nr-skip" data-nr-act="fwd5" aria-label="' + ui("fwd5", ul) + '">+5 s</button> <button type="button" class="btn nr-skip" data-nr-act="over">↺ ' + ui("over", ul) + "</button>" : "";
     // Read-along (Nov 28): o.words = [[turn, word, start, end], ...] MEASURED per language (tests/tools/conversation-align.py).
     var words = Array.isArray(o.words) ? o.words.filter(function (w) { return Array.isArray(w) && isFinite(w[2]) && isFinite(w[3]) && w[3] >= w[2]; })
       .map(function (w) { return [Math.round(w[2] * 1000) / 1000, Math.round(w[3] * 1000) / 1000, w[0] | 0, w[1] | 0]; }).sort(function (a, b) { return a[0] - b[0]; }) : [];
@@ -107,7 +112,8 @@
       '<input type="range" class="nr-seek" data-nr-act="seek" min="0" max="1000" step="1" value="0" aria-label="' + ui("position", lang) + '" aria-valuetext="0:00">' +
       ' <span class="nr-time" aria-hidden="true">0:00</span>' +
       // Optional (Nov 28): replay the line being spoken (or the one just heard) from its start. Never required.
-      (cues.length ? ' <button type="button" class="btn nr-again-line" data-nr-act="line">↺ ' + ui("hearAgain", lang) + "</button>" : "") + "</div>" +
+      (cues.length && !o.skip ? ' <button type="button" class="btn nr-again-line" data-nr-act="line">↺ ' + ui("hearAgain", lang) + "</button>" : "") + "</div>" +
+      (skip ? '<div class="nr-ep-row nr-ep-skip">' + skip + "</div>" : "") +
       '<div class="nr-ep-row nr-ep-more"><label class="nr-speed">' + ui("speed", lang) + ' <select data-nr-act="speed">' + speeds + "</select></label>" +
       ' <label class="nr-vol">' + ui("volume", lang) + ' <input type="range" data-nr-act="volume" min="0" max="100" step="5" value="100"></label>' +
       '<span class="sr nr-status" role="status" aria-live="polite"></span></div>' + (tn ? '<p class="nr-tline">' + tn + "</p>" : "") + "</div>";
@@ -138,6 +144,12 @@
   /* ---------- the browser player ---------- */
   var doc = root.document, audio = null, cur = null, speed = DEFAULT_SPEED, volume = 1, failed = {}, seq = null; // seq: { keys, i, btn scope }
   var seeking = false, pendingSeek = null; // C12 Phase E: the episode player's position slider
+  var stopAt = null, stopRaf = 0;          // PRIVATE pilot (Dec 15): "replay this line" plays exactly one line, then pauses
+  function watchStop() {
+    stopRaf = 0; if (stopAt == null || !audio || audio.paused) return;
+    if (audio.currentTime >= stopAt) { var at = stopAt; stopAt = null; audio.pause(); try { audio.currentTime = at; } catch (e) {} time(); return; }
+    stopRaf = root.requestAnimationFrame ? root.requestAnimationFrame(watchStop) : setTimeout(watchStop, 30);
+  }
   function el() {
     if (audio) return audio;
     audio = doc.createElement("audio");
@@ -243,6 +255,7 @@
   }
   /** Stop and forget the current recording (card, route or language changed). */
   function stop(keepSeq) {
+    stopAt = null;
     if (keepSeq !== true) seqEnd(false);
     var b = box(); cur = null;
     if (audio) { try { audio.pause(); } catch (e) {} audio.removeAttribute("src"); }
@@ -324,14 +337,37 @@
     seqShow(true); seqNext();
   }
   function toggle(b) {
+    stopAt = null;
     var same = cur && cur.id === b.getAttribute("data-nr") && cur.lang === b.getAttribute("data-nr-lang") && (cur.rate || 0) === (Number(b.getAttribute("data-nr-rate")) || 0);
     if (same && audio && !audio.paused) { audio.pause(); return; }
     start(b, same && audio && audio.ended);
+  }
+  /* PRIVATE pilot (Dec 15): a transcript line's "Replay" plays that line of the scope's episode from its start to the next
+     line's start, then pauses (Play continues from there). Any other control cancels the stop point. */
+  function cueLine(btn) {
+    var sc = btn.closest("[data-nr-cue-scope]"), b = sc && sc.querySelector(".nr-episode[data-nr-cues]"); if (!b) return;
+    var cues = parsed(b, "data-nr-cues", "_nrCues"), k = Number(btn.getAttribute("data-nr-turn")), c = null;
+    for (var i = 0; i < cues.length; i++) if (cues[i][2] === k) { c = cues[i]; break; }
+    if (!c) return;
+    var same = cur && cur.id === b.getAttribute("data-nr") && cur.lang === b.getAttribute("data-nr-lang");
+    if (!same) { if (!start(b, false)) return; }
+    var a = el(), go = function () { try { a.currentTime = c[0]; } catch (e) {} stopAt = c[1] - 0.02; time(); if (a.paused) start(b, false); if (!stopRaf) watchStop(); };
+    if (isFinite(a.duration) && a.duration > 0) go(); else a.addEventListener("loadedmetadata", function once() { a.removeEventListener("loadedmetadata", once); go(); });
+  }
+  function skipBy(btn, kind) {
+    var b = btn.closest("[data-nr]"); if (!b) return; stopAt = null;
+    var same = cur && cur.id === b.getAttribute("data-nr") && cur.lang === b.getAttribute("data-nr-lang");
+    if (kind === "over") { if (same && audio) { audio.pause(); audio.currentTime = 0; time(); if (b.hasAttribute("data-nr-cues")) mark(b, 0, true); } return; }   // back to the start, paused
+    if (!same || !audio) return;   // skipping does nothing before the recording has been started (never autoplays)
+    var d = isFinite(audio.duration) ? audio.duration : 0;
+    audio.currentTime = Math.max(0, Math.min(d || audio.currentTime + 5, audio.currentTime + (kind === "back5" ? -5 : 5))); time();
   }
   doc.addEventListener("click", function (e) {
     var t = e.target && e.target.closest ? e.target.closest("[data-nr-act]") : null; if (!t || t.tagName === "SELECT") return;
     if (t.getAttribute("data-nr-act") === "seq") { seqToggle(t); return; }
     if (t.getAttribute("data-nr-act") === "seqrestart") { var pb = t.parentNode.querySelector("[data-nr-primary]"); if (pb) seqToggle(pb, true); return; }
+    if (t.getAttribute("data-nr-act") === "cueline") { cueLine(t); return; }   // PRIVATE pilot (Dec 15)
+    var sk = t.getAttribute("data-nr-act"); if (sk === "back5" || sk === "fwd5" || sk === "over") { skipBy(t, sk); return; }
     var b = t.closest("[data-nr]"); if (!b) return;
     if (t.getAttribute("data-nr-act") === "toggle") toggle(b); else if (t.getAttribute("data-nr-act") === "replay") start(b, true);
     else if (t.getAttribute("data-nr-act") === "line") againLine(b);
@@ -343,6 +379,7 @@
     var act = t.getAttribute("data-nr-act");
     if (act === "volume") { volume = Math.max(0, Math.min(1, Number(t.value) / 100)); if (audio) audio.volume = volume; var vs = doc.querySelectorAll('input[data-nr-act="volume"]'); for (var i = 0; i < vs.length; i++) if (vs[i] !== t) vs[i].value = String(Math.round(volume * 100)); return; }
     if (act !== "seek") return;
+    stopAt = null;
     var b = t.closest("[data-nr]"); if (!b) return;
     var f = Math.max(0, Math.min(1, Number(t.value) / 1000));
     var same = cur && cur.id === b.getAttribute("data-nr") && cur.lang === b.getAttribute("data-nr-lang");
@@ -360,7 +397,10 @@
   root.addEventListener("hashchange", stop); // the event is not true, so a step sequence ends too
   doc.addEventListener("visibilitychange", function () { if (doc.hidden && audio && !audio.paused) audio.pause(); });
   // Language changes (the page sets <html lang>) stop narration, so English and Spanish never overlap.
-  try { new root.MutationObserver(function () { if (cur && (doc.documentElement.lang || "en").slice(0, 2) !== cur.lang) stop(); }).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] }); } catch (e) {}
+  // PRIVATE pilot (Dec 15): stop on a real change of the page language only. An English recording heard on the Spanish page
+  // (the conversation pilot) must not be stopped when the page merely rewrites the same lang value.
+  var pageLang = (doc.documentElement.lang || "en").slice(0, 2);
+  try { new root.MutationObserver(function () { var l = (doc.documentElement.lang || "en").slice(0, 2); if (l === pageLang) return; pageLang = l; if (cur) stop(); }).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] }); } catch (e) {}
   /** After a view redraws: keep playing only if the same item (same id and language) is still on the page, and restore its
       controls; otherwise stop. Also restore the speed choice and failed notes. */
   function sync() {

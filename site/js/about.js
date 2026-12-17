@@ -21,7 +21,7 @@
         '<p class="ab-motto">' + D.motto.map(function (m) { return "<span>" + esc(tx(m)) + "</span>"; }).join(" ") + "</p></section>" +
       '<div class="ab-grid"><div class="ab-video" id="ab-slot-video"></div>' +
         '<section class="ab-meet" aria-labelledby="ab-m"><h2 class="sl2-h2" id="ab-m">' + esc(tx(D.meetTitle)) + '</h2><div class="ab-who"><div id="ab-slot-photo"></div><div>' +
-          D.meet.map(function (p) { return "<p>" + esc(tx(p)) + "</p>"; }).join("") + '<div id="ab-slot-role"></div></div></div>' +
+          D.meet.map(function (p) { return "<p>" + esc(tx(p)) + "</p>"; }).join("") + '<div id="ab-slot-role"></div></div></div><div id="ab-slot-candid"></div>' +
           '<details class="ab-more"><summary>' + esc(tx(D.more)) + '</summary><div id="ab-slot-bio"></div><div id="ab-slot-philo"></div></details>' +
         '<p class="sl2-btns"><a class="btn primary" href="#/today">' + esc(tx(D.start)) + " →</a></p></section></div></div>";
   }
@@ -33,6 +33,7 @@
   function after() {
     X.host("welcomeFig", doc.getElementById("ab-slot-video"));
     X.host("aboutPhoto", doc.getElementById("ab-slot-photo")); X.host("aboutRole", doc.getElementById("ab-slot-role"));
+    X.host("aboutCandid", doc.getElementById("ab-slot-candid"));   // Dec 16 (Mr. Bennett, relayed by Scout): secondary candid photo, the headshot stays primary
     X.host("aboutBio", doc.getElementById("ab-slot-bio")); X.host("aboutPhilo", doc.getElementById("ab-slot-philo"));
     var v = doc.getElementById("welcomeVid"); if (v) { v.removeAttribute("autoplay"); v.autoplay = false; v.preload = "none"; }
     if (typeof applyLang === "function") try { applyLang(); } catch (e) {}   // the hosted elements' own Spanish (as js/course.js does)
@@ -45,7 +46,7 @@
     ".ab-view .ab-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start;margin-top:18px}" +
     ".ab-view .ab-video .welcome-vid{margin:0;max-width:320px}.ab-view .ab-video video{width:100%;height:auto;border-radius:12px}" +
     ".ab-view .ab-who{display:flex;gap:16px;align-items:flex-start}.ab-view .ab-who img{width:120px;height:120px;object-fit:cover;border-radius:50%;flex:none}" +
-    ".ab-view video:focus-visible,.ab-view video:focus,.ab-view video:focus-within{outline:3px solid var(--m1,#14666C);outline-offset:3px}.ab-view .ab-more{margin:14px 0}.ab-view .ab-more summary{cursor:pointer;font-weight:700}.ab-view .ab-more .philo{margin:12px 0}" +
+    ".ab-view video:focus-visible,.ab-view video:focus,.ab-view video:focus-within{outline:3px solid var(--m1,#14666C);outline-offset:3px}.ab-view #ab-slot-candid .acandid{margin:16px 0 4px;max-width:420px}.ab-view .ab-more{margin:14px 0}.ab-view .ab-more summary{cursor:pointer;font-weight:700}.ab-view .ab-more .philo{margin:12px 0}" +
     "@media (max-width:720px){.ab-view .ab-grid{grid-template-columns:1fr}.ab-view .ab-video .welcome-vid{max-width:100%}.ab-view .ab-who{flex-direction:column}}";
   doc.head.appendChild(css);
   root.SLAbout = { ready: ready };

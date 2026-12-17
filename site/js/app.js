@@ -197,7 +197,7 @@
       <p class="sl2-back sl2-noprint" data-notr><a href="#/resources">← ${L("Back to Resources", "Volver a Recursos")}</a></p></div>`;
   }
   X.addRoute("resources", {
-    view: r => (r.args && r.args[0] ? viewArea(r) : viewResources()),
+    view: r => (r.args && r.args[0] ? viewArea(r) : window.SLResV2 && window.SLResV2.on() ? window.SLResV2.view() : viewResources()),   // Dec 16: Resources V2 (js/resources-v2.js) behind its private switch
     after: r => { const a = r.args && AREAS.find(x => x.id === r.args[0]), slot = $id("app-slot-res"); if (a && a.host && slot) { a.host.forEach(id => X.host(id, slot)); applyLang(); } },
   });
 
@@ -216,7 +216,7 @@
       <section class="app-card" aria-labelledby="pf-learn"><p class="app-eyebrow">${L("Learning preferences", "Preferencias de aprendizaje")}</p><h2 class="sl2-h2" id="pf-learn">${L("Course pathway", "Ruta del curso")}</h2>
         <fieldset class="app-fs"><legend class="sr">${L("Course pathway", "Ruta del curso")}</legend>
           ${radio("app-path", "hs", p, L("High School Speech", "Oratoria de preparatoria"), " data-app-path")}
-          ${radio("app-path", "eld", p, L("High School Speech with language supports (learning English)", "Oratoria con apoyos de idioma (aprendo inglés)"), " data-app-path")}
+          ${radio("app-path", "eld", p, L("High School Speech with English language support", "Oratoria de preparatoria con apoyo para aprender inglés"), " data-app-path")}
           ${radio("app-path", "col", p, `College Public Speaking <span class="sl2-small">· ${X.colEnabled() ? L("instructor authorization required", "se requiere autorización del maestro") : L("not offered at this time", "no se ofrece en este momento")}</span>`, " data-app-path")}
         </fieldset>
         <p class="sl2-small">${L("Choosing the college pathway does not enroll you in a college course or award college credit.", "Elegir el nivel universitario no te inscribe en un curso universitario ni otorga créditos universitarios.")}</p>
@@ -229,15 +229,16 @@
         <h3 class="sl2-h3">${L("Appearance", "Apariencia")}</h3>
         <fieldset class="app-fs"><legend class="sr">${L("Appearance", "Apariencia")}</legend>${radio("app-theme", "light", dark ? "dark" : "light", L("Light", "Claro"), " data-app-theme")}${radio("app-theme", "dark", dark ? "dark" : "light", L("Dark", "Oscuro"), " data-app-theme")}</fieldset>
       </section>
-      <section class="app-card" aria-labelledby="pf-sound"><p class="app-eyebrow">${L("Sound and motion", "Sonido y movimiento")}</p><h2 class="sl2-h2" id="pf-sound">${L("Sound and motion", "Sonido y movimiento")}</h2>
+      <section class="app-card" aria-labelledby="pf-sound"><h2 class="sl2-h2" id="pf-sound">${L("Sound and motion", "Sonido y movimiento")}</h2>
         <p class="sl2-btns"><button type="button" class="btn primary" data-app-quiet>${L("Quiet Classroom: all sounds off", "Salón en silencio: sin sonidos")}</button></p>
+        ${n === 0 ? `<p class="sl2-small">${L("Interface and achievement sounds are not included in this preview, so there are no sound settings to change yet. Narration and conversation audio are separate and play from their own Listen buttons.", "Los sonidos de la interfaz y de logros no están incluidos en esta versión preliminar, así que todavía no hay ajustes de sonido que cambiar. La narración y el audio de las conversaciones son aparte y se reproducen con sus propios botones de Escuchar.")}</p>` : `
         <p class="sl2-small">${L("Sound is off unless you turn it on. Speaking Lab never plays sound during videos, recordings or presentations. Everything shown with sound is also shown on screen.", "El sonido está apagado a menos que lo actives. Speaking Lab nunca suena durante videos, grabaciones o presentaciones. Todo lo que suena también se muestra en pantalla.")}</p>
         ${check("sound", `<b>${L("Sound", "Sonido")}</b>`)}
         <div class="app-sub">${check("ui", L("Interface sounds (opening a studio, saving a backup, header links)", "Sonidos de la interfaz (abrir un estudio, guardar una copia, enlaces del encabezado)"), !P.sound)}
         ${check("ach", L("Learning feedback and achievement sounds", "Sonidos de logros y retroalimentación"), !P.sound)}
         <label class="app-range">${L("Volume", "Volumen")} <input type="range" min="0" max="100" step="10" value="${P.volume}" data-app-pref="volume"${P.sound ? "" : " disabled"} aria-valuetext="${P.volume}%"> <span>${P.volume}%</span></label>
         <p class="sl2-btns"><button type="button" class="btn" data-app-sample="correct"${P.sound && n ? "" : " disabled"}>${L("Try a sound", "Probar un sonido")}</button></p>
-        <p class="sl2-small">${n === 0 ? L("Interface and achievement sounds are not included in this preview, so nothing will play. Narration and conversation audio are separate and play from their own Listen buttons.", "Los sonidos de la interfaz y de logros no están incluidos en esta versión preliminar, así que no sonará nada. La narración y el audio de las conversaciones son aparte y se reproducen con sus propios botones de Escuchar.") : n == null ? "" : L(`${n} sounds available.`, `${n} sonidos disponibles.`)}</p></div>
+        <p class="sl2-small">${n === 0 ? L("Interface and achievement sounds are not included in this preview, so nothing will play. Narration and conversation audio are separate and play from their own Listen buttons.", "Los sonidos de la interfaz y de logros no están incluidos en esta versión preliminar, así que no sonará nada. La narración y el audio de las conversaciones son aparte y se reproducen con sus propios botones de Escuchar.") : n == null ? "" : L(`${n} sounds available.`, `${n} sonidos disponibles.`)}</p></div>`}
         ${check("anim", `<b>${L("Achievement animations", "Animaciones de logros")}</b>`)}
         <fieldset class="app-fs"><legend>${L("Motion", "Movimiento")}</legend>${radio("app-motion", "device", P.motion, L("Follow my device setting", "Seguir el ajuste de mi dispositivo"), " data-app-motion")}${radio("app-motion", "reduce", P.motion, L("Reduce motion", "Reducir el movimiento"), " data-app-motion")}</fieldset>
         <fieldset class="app-fs"><legend>${L("Duke, your learning companion", "Duke, tu compañero de aprendizaje")}</legend>${radio("app-duke", "on", P.companion || "on", L("Show welcomes, tips and encouragement", "Mostrar bienvenidas, consejos y ánimo"), " data-app-duke")}${radio("app-duke", "celebrate", P.companion || "on", L("Only celebrations", "Solo celebraciones"), " data-app-duke")}${radio("app-duke", "off", P.companion || "on", L("Off", "Desactivado"), " data-app-duke")}</fieldset>

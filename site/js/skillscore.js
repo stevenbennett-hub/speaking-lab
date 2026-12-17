@@ -998,6 +998,14 @@
   }
   ui.journey = function (lang) {
     var el = root.document.getElementById("sk-journey"), api = root.SLLearn; if (!el || !api || !api.ready) return Promise.resolve();
+    /* Dec 17 (Scout's release checks, Dec 16 grading policy): the Quick Check (Practice) state, from the same records as the
+       lesson's end screen. Completion-based: every question answered = complete, whatever the score; SkillScore is apart. */
+    function qcCell(lid) { var q = api.ccStatus ? api.ccStatus(lid) : { state: "none" };
+      if (q.state === "complete") return '<td data-qc="complete">✓ ' + L2("Complete", "Completa") + '<br><span class="sl2-small">' + L2("Full Practice credit after you submit the code in Canvas: ", "Crédito completo de Práctica cuando entregues el código en Canvas: ") + esc(q.where) + "</span></td>";
+      if (q.state === "honored") return '<td data-qc="honored">✓ ' + L2("Completed earlier", "Completada antes") + '<br><span class="sl2-small">' + L2("Your earlier code still counts. Canvas: ", "Tu código anterior sigue contando. Canvas: ") + esc(q.where) + "</span></td>";
+      if (q.state === "partial") return '<td data-qc="partial">' + L2(q.answered + " of " + q.n + " answered", q.answered + " de " + q.n + " respondidas") + '<br><span class="sl2-small">' + L2("The code appears when every question is answered.", "El código aparece cuando respondas todas las preguntas.") + "</span></td>";
+      if (q.state === "todo") return '<td data-qc="todo">' + L2("Not started", "Sin empezar") + "</td>";
+      return '<td data-qc="none">—</td>'; }
     ENV = Object.assign({}, ENV || {}, { lang: lang || (ENV && ENV.lang) || "en", path: (root.SL2 && root.SL2.path && root.SL2.path() === "col") ? "col" : "hs" });
     return api.ready.then(function () {
       var units = [1], rows = [];
@@ -1008,7 +1016,8 @@
         rows = rows.concat(list.map(function (p) { return { u: u, p: p }; }));
       });
       var OR = root.SLOrient, orWait = OR && OR.loaded ? OR.loaded() : null;   // TA3 decisions §4: the orientation's Classroom Readiness state
-      return Promise.all([badges()].concat(rows.map(function (x) { return api.lesson(x.p.lesson); })).concat(rows.map(function (x) { return bank(x.p.lesson); })).concat([orWait])).then(function (v) {
+      var ccWait = root.SLCardChecks && root.SLCardChecks.ready ? root.SLCardChecks.ready("u1-") : null;   // Dec 17: Quick Check status column
+      return Promise.all([badges()].concat(rows.map(function (x) { return api.lesson(x.p.lesson); })).concat(rows.map(function (x) { return bank(x.p.lesson); })).concat([orWait, ccWait])).then(function (v) {
         v = v.slice(0, 1 + 2 * rows.length);
         var G = v[0], Ls = v.slice(1, 1 + rows.length), Bs = v.slice(1 + rows.length);
         var shown = rows.map(function (x, i) { return { u: x.u, p: x.p, L: Ls[i], B: Bs[i] }; }).filter(function (x) { return x.L; });
@@ -1024,7 +1033,7 @@
             if (root.SLRecognition) RC.push({ id: x.L.id, title: tx(x.L.title), href: "#/concept/" + x.L.id, level: "readiness", readiness: OS, score: null, best: 0, date: "", finished: !!(prO && prO.finished), viewed: !!(prO && prO.viewed), standing: OS.standing, badge: "" });
             return "<tr><th scope=\"row\"><a href=\"#/concept/" + esc(x.L.id) + "\">" + esc(tx(x.L.title)) + "</a></th>" +
               "<td>" + (OS.ready ? "✓ " : "") + esc(OS.standing) + "</td><td>" + esc(OS.practice) + '<br><span class="sl2-small">' + esc(OS.note) + "</span></td>" +
-              "<td>—</td><td>" + (prO && prO.finished ? "✓ " + L2("Cards finished", "Tarjetas terminadas") : "—") + "</td><td>" + (OS.emblem || "—") + "</td><td></td></tr>";
+              qcCell(x.L.id) + "<td>—</td><td>" + (prO && prO.finished ? "✓ " + L2("Cards finished", "Tarjetas terminadas") : "—") + "</td><td>" + (OS.emblem || "—") + "</td><td></td></tr>";
           }
           var r = rec(x.L.id), s = x.B ? status(x.B, r, ENV.path) : null, b = badgeOf(x.L.id, G), pr = api.placementRecord ? api.placementRecord(x.L.id + "@" + x.p.key) : null;
           var tk = s || track(null, r, ENV.path); if (tk.badge) earned++;
@@ -1038,12 +1047,13 @@
             // D-014: one student-centered description of where the student is (Ready to learn … Proficiency demonstrated).
             "<td>" + (function () { var g0 = x.B ? gate(x.B, r, ENV.path) : null, st = standing(g0, !!(pr && pr.finished), !!(pr && pr.viewed));
               return (st === "proficient" || st === "alternative" ? "✓ " : "") + esc(standingLabel(st, ENV.lang)); })() + "</td>" +
+            qcCell(x.L.id) +
             "<td>" + (!x.B ? '<span class="sl2-small">' + L2("Challenge coming", "Desafío próximamente") + "</span>" : r.seen.length ? "<b>" + s.score + "</b> · " + esc(lvl(s.level)) + (s.best > s.score ? '<br><span class="sl2-small">' + L2("Highest ", "Más alto ") + s.best + "</span>" : "") : L2("Not started", "Sin empezar")) + "</td>" +
             // Finding 014: advancement (what opens the next lesson) and proficiency (SkillScore 80 on this pathway) are
             // separate columns; a teacher's authorization or a high school result never shows as proficiency.
             (function () { var g = x.B ? gate(x.B, r, ENV.path) : null;
               if (!g) return "<td>—</td><td>" + (pr && pr.finished ? "✓ " + L2("Cards finished", "Tarjetas terminadas") : "—") + "</td>";
-              var adv = !g.met ? '<span class="sl2-small">' + L2("At SkillScore 80", "Con SkillScore 80") + "</span>"
+              var adv = !g.met ? '<span class="sl2-small">' + L2("Mastery at SkillScore 80", "Dominio con SkillScore 80") + "<br>" + L2("Separate from Quick Check completion and Canvas Practice credit", "Aparte de completar la comprobación rápida y del crédito de Práctica en Canvas") + "</span>"   // Dec 17: Scout's release check
                 : "✓ " + (g.by === "score" ? L2("By SkillScore", "Por SkillScore") : g.by === "alternative" ? L2("Alternative assessment", "Evaluación alternativa") : g.by === "override" ? L2("Teacher-authorized", "Autorizado por el profesor") + '<br><span class="sl2-small sk-g1">' + L2("Complete; badge still to earn.", "Completada; insignia por ganar.") + "</span>" : L2("High school result", "Resultado de preparatoria"));   // G-1 (Dec 7, approved)
               var prof = g.proficient ? "✓ " + L2("Demonstrated", "Demostrada") + '<br><span class="sl2-small">' + esc(fmtDate(g.proficient)) + "</span>"
                 : '<span class="sl2-small">' + L2("Pending", "Pendiente") + (g.hsEarned ? "<br>" + L2("High school: demonstrated (" + esc(fmtDate(g.hsEarned)) + ")", "Preparatoria: demostrada (" + esc(fmtDate(g.hsEarned)) + ")") : "") + "</span>";
@@ -1061,12 +1071,13 @@
           return;
         }
         el.innerHTML = '<h2 class="sl2-h2" id="sk-journey-h">' + L2("My Learning Journey", "Mi recorrido de aprendizaje") + "</h2>" +
+          '<p class="sl2-small">' + L2("Quick Checks are Practice: answer every question and submit the full code in Canvas for full Practice credit, whatever your score.", "Las comprobaciones rápidas son Práctica: responde todas las preguntas y entrega el código completo en Canvas para obtener el crédito completo de Práctica, sin importar tu resultado.") + "</p>" +
           '<p class="sl2-small">' + L2("Different things, kept apart: finishing a lesson's cards, completing the lesson (SkillScore 80, or your teacher's authorization; a lower score never stops you from going on to the next lesson), proficiency (SkillScore 80 on your pathway), badges for understanding its concepts, and speaking performances, which your teacher assesses in class and in Canvas, not here.",
             "Cosas distintas, por separado: terminar las tarjetas de una lección, completar la lección (SkillScore 80 o la autorización de tu profesor; una puntuación menor nunca te impide pasar a la siguiente lección), la competencia (SkillScore 80 en tu ruta), las insignias por comprender sus conceptos y las presentaciones orales, que tu profesor evalúa en clase y en Canvas, no aquí.") + "</p>" +
           '<p><b>' + L2("Module 1 lesson badges: " + earned + " of " + nBadge, "Insignias de lección del módulo 1: " + earned + " de " + nBadge) + "</b> " +
           unitLine(earned, nBadge) + "</p>" +
           '<div class="sl2-tablewrap"><table class="sl2-table"><caption class="sr">' + L2("Module 1 concept lessons", "Lecciones de concepto del módulo 1") + '</caption><thead><tr><th scope="col">' + L2("Lesson", "Lección") + '</th><th scope="col">' + L2("Where I am", "Dónde estoy") +
-          '</th><th scope="col">SkillScore</th><th scope="col">' + L2("Lesson complete", "Lección completada") + '</th><th scope="col">' + L2("Proficiency", "Competencia") + '</th><th scope="col">' + L2("Lesson badge", "Insignia de lección") + '</th><th scope="col">' + L2("Suggested review", "Repaso sugerido") + "</th></tr></thead><tbody>" + tr + "</tbody></table></div>" +
+          '</th><th scope="col">' + L2("Quick Check (Practice credit)", "Comprobación rápida (crédito de Práctica)") + '</th><th scope="col">SkillScore</th><th scope="col">' + L2("Lesson complete", "Lección completada") + '</th><th scope="col">' + L2("Proficiency", "Competencia") + '</th><th scope="col">' + L2("Lesson badge", "Insignia de lección") + '</th><th scope="col">' + L2("Suggested review", "Repaso sugerido") + "</th></tr></thead><tbody>" + tr + "</tbody></table></div>" +
           '<p class="sl2-small">' + L2("SkillScore is practice, not a grade. It is saved only in this browser; clearing browser data removes it unless you back up your progress.", "SkillScore es práctica, no una calificación. Se guarda solo en este navegador; si borras los datos del navegador se pierde, salvo que copies tu progreso.") + "</p>";
       });
     });

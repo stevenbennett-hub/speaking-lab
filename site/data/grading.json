@@ -1,0 +1,78 @@
+{
+ "$comment": "Approved course grading policy (Steven Bennett, Dec 16, 2026, relayed by Scout). The record for js/checklist.js CATEGORY, the calendar and js/cardchecks.js wording. Canvas is the gradebook; Speaking Lab submits nothing and computes no grade.",
+ "schema": 1,
+ "status": "approved",
+ "approved": {
+  "by": "Steven Bennett (instructor), relayed by Scout",
+  "date": "2026-12-16",
+  "scope": "all six Speaking Lab modules"
+ },
+ "categories": {
+  "practice": {
+   "weight": 30,
+   "name": {
+    "en": "Practice",
+    "es": "Práctica"
+   },
+   "includes": {
+    "en": [
+     "assigned journal entries",
+     "Learning Studio lessons",
+     "Quick Checks",
+     "guided practice",
+     "rehearsals"
+    ],
+    "es": [
+     "entradas de diario asignadas",
+     "lecciones del taller",
+     "comprobaciones rápidas",
+     "práctica guiada",
+     "ensayos"
+    ]
+   },
+   "rule": {
+    "en": "Required practice earns full credit for completion, regardless of accuracy. Optional exercises are not graded.",
+    "es": "La práctica obligatoria recibe crédito completo al completarse, sin importar la precisión. Los ejercicios opcionales no se califican."
+   }
+  },
+  "performance": {
+   "weight": 70,
+   "name": {
+    "en": "Performance",
+    "es": "Desempeño"
+   },
+   "includes": {
+    "en": [
+     "speeches",
+     "tests"
+    ],
+    "es": [
+     "discursos",
+     "pruebas"
+    ]
+   },
+   "rule": {
+    "en": "Scored with the existing rubrics or assessment criteria.",
+    "es": "Se califica con las rúbricas o criterios de evaluación existentes."
+   }
+  }
+ },
+ "journals": {
+  "category": "practice",
+  "rule": "completion-based; existing journal submission instructions unchanged"
+ },
+ "quickChecks": {
+  "category": "practice",
+  "required": "every question answered (answers at any accuracy; advancing is never blocked by accuracy)",
+  "submission": "one full verification code per required lesson: Canvas → Modules → Speaking Lab → the matching numbered assignment; never automatic",
+  "review": "first-attempt accuracy and fast-response flags are for teacher review only, never grade penalties",
+  "feedback": "immediate"
+ },
+ "redesignedChecks": {
+  "u1-speaking-way": "1.8 PVLEGS V6 Voice and Gestures",
+  "u1-ethical-communication": "1.9 Ethics Studio V3",
+  "u1-keyword-rehearsal": "1.10 School Improvement Pitch V8",
+  "college": "college-specific checks retained",
+  "history": "earlier answers, completion, codes and badges are preserved (never deleted); a finished earlier code is still shown and verifies"
+ }
+}

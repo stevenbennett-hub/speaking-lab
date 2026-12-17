@@ -122,6 +122,12 @@
   function statsHtml(M) {
     return '<div class="xpd-card xpd-stats"><div><strong>' + M.done + " / " + M.total + "</strong><small>" + esc(t("lessons")) + "</small></div><div><strong>" + M.earned + " / " + M.badges.length + "</strong><small>" + esc(t("badges")) + "</small></div></div>";
   }
+  function mapHtml(M) {
+    return '<div class="xpd-map" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="' + PATH + '" class="xpd-trail-under" vector-effect="non-scaling-stroke" fill="none"/><path d="' + PATH + '" class="xpd-trail" vector-effect="non-scaling-stroke" fill="none"/></svg>' + POINTS.map(function (p, i) {
+      var state = i ? 'preview' : (M.allDone ? 'reached' : 'current');
+      return '<span class="xpd-pin is-' + state + '" style="left:' + p[0] + '%;top:' + p[1] + '%">' + (i+1) + '</span>';
+    }).join('') + '</div>';
+  }
   function campsHtml(M) {
     var U = units(), names = T.camps[es() ? 1 : 0];
     return '<ol class="xpd-camps" aria-label="' + esc(t("route")) + '">' + POINTS.map(function (p, i) {
@@ -146,8 +152,8 @@
     return '<div class="xpd-hero">' +
       '<div class="xpd-intro"><span class="xpd-micro">' + esc(t("kick")) + '</span><h2 class="xpd-h" id="xpd-h">' + esc(t("h")) + '</h2><p class="xpd-lead">' + esc(t("lead")) + "</p></div>" +
       primaryHtml(M) + statsHtml(M) +
-      '<div class="xpd-scene" role="img" aria-label="' + esc(label) + '"></div>' +
-      '<div class="xpd-route"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="' + PATH + '" class="xpd-trail-under" vector-effect="non-scaling-stroke" fill="none"/><path d="' + PATH + '" class="xpd-trail" vector-effect="non-scaling-stroke" fill="none"/></svg>' + campsHtml(M) + "</div>" +
+      '<div class="xpd-scene" role="img" aria-label="' + esc(label) + '">' + mapHtml(M) + '</div>' +
+      '<div class="xpd-route">' + campsHtml(M) + "</div>" +
       journalHtml() + "</div>" + shelfHtml(M) +
       '<dialog class="xpd-dlg" id="xpd-dlg" aria-labelledby="xpd-dlg-h"><div class="xpd-dlgrow"><h3 id="xpd-dlg-h"></h3><button type="button" class="btn xpd-close" data-xpd-close></button></div><div id="xpd-dlg-b"></div></dialog>';
   }

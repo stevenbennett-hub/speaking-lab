@@ -35,7 +35,7 @@
         "by": "ChatGPT (AI language review), reported by Mr. Bennett",
         "date": "2026-12-14",
         "result": "passed",
-        "note": "Not the human fluent review: fluentSpanish stays pending and release.es stays none."
+        "note": "AI language review, not the human fluent review: fluentSpanish stays pending. (Release scope since Dec 14, 20:48: release.es public-preview, preview only.)"
       },
       "releaseApproval": {
         "es": {
@@ -84,7 +84,7 @@
         "by": "ChatGPT (AI language review), reported by Mr. Bennett",
         "date": "2026-12-14",
         "result": "passed",
-        "note": "Not the human fluent review: fluentSpanish stays pending and release.es stays none."
+        "note": "AI language review, not the human fluent review: fluentSpanish stays pending. (Release scope since Dec 14, 20:48: release.es public-preview, preview only.)"
       },
       "releaseApproval": {
         "es": {
@@ -133,7 +133,7 @@
         "by": "ChatGPT (AI language review), reported by Mr. Bennett",
         "date": "2026-12-14",
         "result": "passed",
-        "note": "Not the human fluent review: fluentSpanish stays pending and release.es stays none."
+        "note": "AI language review, not the human fluent review: fluentSpanish stays pending. (Release scope since Dec 14, 20:48: release.es public-preview, preview only.)"
       },
       "releaseApproval": {
         "es": {
@@ -182,7 +182,7 @@
         "by": "ChatGPT (AI language review), reported by Mr. Bennett",
         "date": "2026-12-14",
         "result": "passed",
-        "note": "Not the human fluent review: fluentSpanish stays pending and release.es stays none."
+        "note": "AI language review, not the human fluent review: fluentSpanish stays pending. (Release scope since Dec 14, 20:48: release.es public-preview, preview only.)"
       },
       "releaseApproval": {
         "es": {
@@ -231,7 +231,7 @@
         "by": "ChatGPT (AI language review), reported by Mr. Bennett",
         "date": "2026-12-14",
         "result": "passed",
-        "note": "Not the human fluent review: fluentSpanish stays pending and release.es stays none."
+        "note": "AI language review, not the human fluent review: fluentSpanish stays pending. (Release scope since Dec 14, 20:48: release.es public-preview, preview only.)"
       },
       "releaseApproval": {
         "es": {
@@ -280,7 +280,7 @@
         "by": "ChatGPT (AI language review), reported by Mr. Bennett",
         "date": "2026-12-14",
         "result": "passed",
-        "note": "Not the human fluent review: fluentSpanish stays pending and release.es stays none."
+        "note": "AI language review, not the human fluent review: fluentSpanish stays pending. (Release scope since Dec 14, 20:48: release.es public-preview, preview only.)"
       },
       "releaseApproval": {
         "es": {
@@ -293,6 +293,84 @@
             "time": "20:48 CT",
             "statement": "The six registered Spanish interface strings are approved for preview publication based on ChatGPT's language review. Human fluent review remains pending for the official classroom release."
           }
+        }
+      }
+    },
+    {
+      "id": "header-theme-to-dark",
+      "file": "index.html",
+      "form": "ternary",
+      "en": "Switch to dark theme",
+      "es": "Cambiar al tema oscuro",
+      "status": {
+        "en": "instructor-approved",
+        "es": "instructor-approved"
+      },
+      "approval": {
+        "en": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "Header quick theme toggle: accessible name and tooltip",
+          "statement": "I approve the header Light/Dark theme toggle and both registered English and Spanish interface labels for preview use."
+        },
+        "es": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "Header quick theme toggle: accessible name and tooltip; preview use; human fluent review still required for the classroom release",
+          "statement": "I approve the header Light/Dark theme toggle and both registered English and Spanish interface labels for preview use."
+        }
+      },
+      "release": {
+        "es": "public-preview"
+      },
+      "fluentSpanish": "pending",
+      "note": "Approved Dec 14, 23:30 CT for preview use. Fluent Spanish review pending (not done).",
+      "where": "Header quick Light/Dark toggle: accessible name and tooltip (the button is icon-only)",
+      "releaseApproval": {
+        "es": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "Public development preview website only. Not the official classroom release; human fluent review still required.",
+          "statement": "I approve the header Light/Dark theme toggle and both registered English and Spanish interface labels for preview use."
+        }
+      }
+    },
+    {
+      "id": "header-theme-to-light",
+      "file": "index.html",
+      "form": "ternary",
+      "en": "Switch to light theme",
+      "es": "Cambiar al tema claro",
+      "status": {
+        "en": "instructor-approved",
+        "es": "instructor-approved"
+      },
+      "approval": {
+        "en": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "Header quick theme toggle: accessible name and tooltip",
+          "statement": "I approve the header Light/Dark theme toggle and both registered English and Spanish interface labels for preview use."
+        },
+        "es": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "Header quick theme toggle: accessible name and tooltip; preview use; human fluent review still required for the classroom release",
+          "statement": "I approve the header Light/Dark theme toggle and both registered English and Spanish interface labels for preview use."
+        }
+      },
+      "release": {
+        "es": "public-preview"
+      },
+      "fluentSpanish": "pending",
+      "note": "Approved Dec 14, 23:30 CT for preview use. Fluent Spanish review pending (not done).",
+      "where": "Header quick Light/Dark toggle: accessible name and tooltip (the button is icon-only)",
+      "releaseApproval": {
+        "es": {
+          "by": "Steven Bennett (instructor), relayed by Scout",
+          "date": "2026-12-14",
+          "scope": "Public development preview website only. Not the official classroom release; human fluent review still required.",
+          "statement": "I approve the header Light/Dark theme toggle and both registered English and Spanish interface labels for preview use."
         }
       }
     }

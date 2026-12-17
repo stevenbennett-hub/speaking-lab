@@ -47,13 +47,17 @@
     if (!unit || !unit.assign) return null;
     const a = unit.assign[pathOf(level)] || unit.assign.hs; if (!a) return null;
     const pts = (a.meta || []).map(x => /^(\d+)\s*points$/i.exec(String(x).trim())).find(Boolean);
-    return { id: `u${unit.id}-speech`, unit: unit.id, status: "approved", derived: "modules.json", points: pts ? Number(pts[1]) : null,
+    return { id: `u${unit.id}-speech`, unit: unit.id, status: "approved", derived: "modules.json", points: pts ? Number(pts[1]) : null, category: "performance",
       title: { en: a.name, es: tr(a.name) }, rubric: `#/unit/${unit.id}/guide`,
       what: { en: (a.meta || []).filter(x => !/points$/i.test(x)).join(" · "), es: (a.meta || []).filter(x => !/points$/i.test(x)).map(tr).join(" · ") },
       canvas: { en: "Present in class on your speech day. Mr. Bennett scores speeches with the rubric in Canvas; there is nothing to upload here.", es: "Presenta en clase el día de tu discurso. El Sr. Bennett califica los discursos con la rúbrica en Canvas; aquí no hay nada que subir." } };
   }
+  /* Dec 16 grading policy (Steven Bennett; record: data/grading.json): Practice 30% (journals, Learning Studio lessons, Quick
+     Checks, guided practice and rehearsals; full credit for completion, whatever the accuracy) and Performance 70% (speeches and
+     tests, with their rubrics or assessment criteria). Only these two categories exist. */
+  const CATEGORY = { practice: { en: "Practice (30%) · full credit for completion", es: "Práctica (30 %) · crédito completo al completarla" }, performance: { en: "Performance (70%)", es: "Desempeño (70 %)" } };
   /** A journal set (approved rule: every 10 journals make one 100-point set). Collection dates are announced by Mr. Bennett. */
-  const journalSet = set => ({ id: `journal-set-${set}`, status: "approved", derived: "journal rule", points: 100,
+  const journalSet = set => ({ id: `journal-set-${set}`, status: "approved", derived: "journal rule", points: 100, category: "practice",
     title: { en: `Daily Learning Journal set ${set} (Journals ${(set - 1) * 10 + 1}–${set * 10})`, es: `Grupo ${set} del diario de aprendizaje (Diarios ${(set - 1) * 10 + 1}–${set * 10})` },
     what: { en: "This week you write the last journal of the set.", es: "Esta semana escribes el último diario del grupo." },
     canvas: { en: "Journals are handwritten and checked by Mr. Bennett; he announces when a set is collected. Typed journals (with his permission) go in Canvas.", es: "Los diarios se escriben a mano y los revisa el Sr. Bennett; él avisa cuándo se recoge un grupo. Los diarios escritos en la computadora (con su permiso) se entregan en Canvas." } });
@@ -167,7 +171,7 @@
     return i < 0 ? null : { w: i + 1, days: v.weeks[i], monday: v.mons[i], next: monOf(v.weeks[i][0]) !== monOf(today) };
   }
 
-  const core = { KEY, TKEY, readStore, toggle, meetingTasks, completion, weekGrading, weekFor, speechAssessment, journalSet, pathOf };
+  const core = { KEY, TKEY, readStore, toggle, meetingTasks, completion, weekGrading, weekFor, speechAssessment, journalSet, pathOf, CATEGORY };
 
   /* ======================= browser ======================= */
   const X = root.SL2, D = root.SL_DATA, S = root.SLSchedule;
@@ -231,7 +235,7 @@
     const kinds = t.kinds.filter(k => k !== "graded" || graded || opts.teacher).map(k => kindChip(k, k === "graded" && !graded)).join("");
     const meta = [!t.req ? `<span class="ck-opt">${L("Optional", "Opcional")}</span>` : `<span class="ck-req">${L("Required", "Obligatorio")}</span>`, mins(t.min), opts.due ? `${L("Due", "Fecha")}: ${h(fmtDay(t.date))}` : ""].filter(Boolean).join(" · ");
     const title = href ? `<a href="${h(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${h(T(t.title))}${ext ? `<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗` : ""}</a>` : h(T(t.title));
-    const submit = graded || (a && opts.teacher) ? `<p class="ck-canvas"><b>${L("How to turn it in:", "Cómo entregarlo:")}</b> ${h(T(a.canvas))}${a.points != null && graded ? ` <span class="ck-pts">${L(`${a.points} points`, `${a.points} puntos`)}</span>` : ""}</p>` : t.report === "canvas" ? `<p class="ck-canvas"><b>${L("Canvas:", "Canvas:")}</b> ${L("turn it in through Canvas when Mr. Bennett posts the assignment.", "entrégalo en Canvas cuando el Sr. Bennett publique la tarea.")}</p>` : "";
+    const submit = graded || (a && opts.teacher) ? `<p class="ck-canvas"><b>${L("How to turn it in:", "Cómo entregarlo:")}</b> ${h(T(a.canvas))}${a.points != null && graded ? ` <span class="ck-pts">${L(`${a.points} points`, `${a.points} puntos`)}</span>` : ""}${a.category && graded ? ` <span class="ck-cat">${h(T(CATEGORY[a.category]))}</span>` : ""}</p>` : t.report === "canvas" ? `<p class="ck-canvas"><b>${L("Canvas:", "Canvas:")}</b> ${L("turn it in through Canvas when Mr. Bennett posts the assignment.", "entrégalo en Canvas cuando el Sr. Bennett publique la tarea.")}</p>` : "";
     const note = c.how === "canvas" && c.done ? `<p class="ck-state is-self">${L("You reported submitting this in Canvas. Speaking Lab can't see Canvas, so check Canvas to confirm your submission.", "Indicaste que lo entregaste en Canvas. Speaking Lab no puede ver Canvas; revisa Canvas para confirmar tu entrega.")}</p>`
       : c.how === "self" && c.done ? `<p class="ck-state is-self">${t.speech ? L("You checked this off. Your speech score comes from Mr. Bennett in Canvas.", "Lo marcaste. La calificación de tu discurso viene del Sr. Bennett en Canvas.") : L("You checked this off.", "Lo marcaste.")}</p>` : "";
     const badge = t.badge && (D.achievements.badges.find(b => b.id === t.badge) || null);

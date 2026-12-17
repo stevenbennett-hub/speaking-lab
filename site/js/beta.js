@@ -57,7 +57,7 @@
     recent: ["Recently completed", "Completado recientemente"], none: ["No Module 1 lesson finished yet.", "Todavía no has terminado ninguna lección del Módulo 1."],
     finished: ["All cards finished", "Todas las tarjetas terminadas"], just: ["Just finished", "Recién terminada"],
     back: ["Return to this lesson", "Volver a esta lección"],
-    resLead: ["Module 1 resources, the course textbook and public tools.", "Recursos del Módulo 1, el libro de texto del curso y herramientas públicas."], theory: ["Communication Theory Library", "Biblioteca de teorías de la comunicación"],
+    resLead: ["Module 1 resources, reference reading and public tools.", "Recursos del Módulo 1, lecturas de referencia y herramientas públicas."], theory: ["Communication Theory Library", "Biblioteca de teorías de la comunicación"],
     resNone: ["The Theory Library didn’t load. Refresh the page to try again.", "La Biblioteca de teorías no se cargó. Vuelve a cargar la página para intentarlo de nuevo."],
     // Dec 10 (22:34; new strings for approval; Spanish machine draft): Today's Learning outside the cleared Module 1 days.
     tlH: ["Today’s Learning", "El aprendizaje de hoy"],
@@ -75,8 +75,23 @@
      didn't load or don't match their label (Sotomayor and Malala videos; the Dream text page), and the course-wide areas this preview omits (rubrics, pacing, due dates, assignment guides, course essentials). */
   var RX = {
     textbook: [
-      { href: "https://oer.galileo.usg.edu/communication-textbooks/1/", t: ["Textbook (free PDF)", "Libro de texto (PDF gratis)"], d: ["Exploring Public Speaking, Edition 4.2, by Tucker, Barton, and others. Download the full book.", "Exploring Public Speaking, edición 4.2, de Tucker, Barton y otros. Descarga el libro completo."] },
-      { href: "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)", t: ["Textbook (read online)", "Libro de texto (leer en línea)"], d: ["The same book, chapter by chapter, on LibreTexts. Works well on a phone.", "El mismo libro, capítulo por capítulo, en LibreTexts. Funciona bien en el celular."] }
+      // Dec 17 (Steven's curriculum direction): Speaking Lab is the primary instruction. High school reference text first.
+      // Editions verified Dec 17 at each destination: LibreTexts "Exploring Public Speaking 4e (Barton and Tucker)",
+      // CC BY-NC-SA 4.0; GALILEO PDF "Exploring Public Speaking: Edition 4.2" (Summer 2019, Tucker, Barton and others,
+      // Dalton State College), CC BY-NC-SA 4.0; OpenALG "Exploring Public Speaking, 4th Edition", version 4.2, CC BY-NC-SA 4.0.
+      { href: "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)", t: ["Exploring Public Speaking 4e (Barton and Tucker) · read online", "Exploring Public Speaking 4e (Barton y Tucker) · leer en línea"],
+        tag: ["High school reference text", "Texto de referencia de preparatoria"],
+        d: ["Chapter by chapter on LibreTexts. Works well on a phone. Your Speaking Lab lessons are the main instruction; use the book to read more.", "Capítulo por capítulo en LibreTexts. Funciona bien en el celular. Tus lecciones de Speaking Lab son la instrucción principal; usa el libro para leer más."] },
+      { href: "https://oer.galileo.usg.edu/communication-textbooks/1/", t: ["Exploring Public Speaking, Edition 4.2 · free PDF", "Exploring Public Speaking, edición 4.2 · PDF gratis"],
+        d: ["The University System of Georgia's PDF of the book (Edition 4.2, 2019; about 30 MB). Download the full book.", "El PDF del libro del Sistema Universitario de Georgia (edición 4.2, 2019; unos 30 MB). Descarga el libro completo."] },
+      { href: "https://alg.manifoldapp.org/projects/exploring-public-speaking", en: true, col: true, t: ["Exploring Public Speaking 4.2 · OpenALG", "Exploring Public Speaking 4.2 · OpenALG"],
+        tag: ["College pathway text", "Texto del programa universitario"],
+        d: ["The college pathway's text: Exploring Public Speaking, 4th edition, version 4.2, on OpenALG (Manifold).", "El texto del programa universitario: Exploring Public Speaking, 4.ª edición, versión 4.2, en OpenALG (Manifold)."] },
+      // Dec 17 (Scout for Steven Bennett): optional supplemental reading; Exploring Public Speaking stays the primary text.
+      // Title verified Dec 17 at the destination: "Principles of Public Speaking" (Lumen Learning; 17 modules; licenses per page).
+      { href: "https://courses.lumenlearning.com/publicspeakingprinciples/", t: ["Principles of Public Speaking (Lumen Learning)", "Principles of Public Speaking (Lumen Learning)"], en: true, supp: true,
+        tag: ["Optional · supplemental · in English · no assignment", "Opcional · complementaria · en inglés · no es una tarea"],
+        d: ["Try a second explanation or find another example while planning your speech.", "Prueba una segunda explicación o busca otro ejemplo mientras planeas tu discurso."] }
     ],
     videos: [   // main VIDEOS[1]
       ["Sender–Receiver Model of Communication", "https://www.youtube.com/watch?v=Btj94IHVc6I", ["Teacher pick · sender–receiver model", "Recomendado por el maestro · modelo emisor–receptor"]],
@@ -146,7 +161,7 @@
     draftNote: ["(review draft)", "(borrador de revisión)"], rubH: ["Rubrics", "Rúbricas"], rubD: ["The performance criteria for every speech.", "Los criterios de evaluación de cada discurso."],
     vocAll: ["Voices of Change: all sixteen speeches", "Voces del cambio: los dieciséis discursos"], vocAllD: ["Watch, read and analyze each speech.", "Mira, lee y analiza cada discurso."],
     labBack: ["Back to where you were", "Volver a donde estabas"],
-    textbook: ["Textbook", "Libro de texto"], guide: ["Classroom Guide", "Guía de la clase"],
+    textbook: ["Textbook and readings", "Libro de texto y lecturas"], guide: ["Classroom Guide", "Guía de la clase"],
     guideD: ["Day 1 routines and procedures: materials, the journal, attendance, leaving the room, deadlines, technology and email.", "Rutinas y procedimientos del primer día: materiales, el diario, la asistencia, salir del salón, fechas de entrega, tecnología y correo."],
     videos: ["Module 1 example videos", "Videos de ejemplo del Módulo 1"],
     videosLead: ["Watch real speeches before you write yours. Videos open on YouTube in a new tab. Notice what works and what you would do differently.", "Mira discursos reales antes de escribir el tuyo. Los videos se abren en YouTube en una pestaña nueva (en inglés). Fíjate en lo que funciona y en lo que harías diferente."],   // main
@@ -220,6 +235,7 @@
     ".m1b-res{max-width:880px}.m1b-res section{margin:0 0 28px}.m1b-rl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}" +
     ".m1b-rl li{padding:12px 16px;border:1px solid var(--line,#C9CED8);border-radius:12px;background:var(--app-surface,#fff);display:grid;gap:4px;min-width:0}" +
     ".m1b-rl a{font-weight:700;overflow-wrap:anywhere}.m1b-rd{font-size:15px;color:var(--app-muted,inherit)}" +
+    ".m1b-supp{display:inline-block;margin-left:6px;font-size:13px;font-weight:600;padding:1px 8px;border:1px dashed var(--app-line,currentColor);border-radius:999px;color:var(--app-muted,inherit)}" +   // Dec 17: optional supplemental reading tag
     ".m1b-res .sl2-h3{margin:18px 0 0}.m1b-howcite{margin-top:14px}.m1b-refs p{padding-left:2em;text-indent:-2em;overflow-wrap:anywhere}";
   doc.head.appendChild(css);
   function hasPath() { try { return !!localStorage.getItem("speakup-path"); } catch (e) { return false; } }
@@ -228,6 +244,7 @@
     if (!hasPath()) return !h || h === "#" || h === "#/" || p[0] === "start";   // first visit: the entrance (High school / College) comes first
     if (!/^#\//.test(h || "")) return false;
     if (p[0] === "m1beta" || p[0] === "start" || p[0] === "today") return true;
+    if (p[0] === "learning" && root.SLSelfPace && (!p[1] || (p[1] === "sample" && p[2] && !p[4]))) return true;   // Dec 15 PRIVATE prototype: Today's Learning (js/selfpace.js sends students to #/today when its switch is off)
     if (p[0] === "progress") return true;                                         // Phase 1: My Progress
     if (p[0] === "preferences" && !p[1]) return true;
     if (p[0] === "games" && (!p[1] || /^(impromptu|switch-sides|back-to-back|tongue-twisters)$/.test(p[1]) || (p[1] === "debate-me" && SCOPE && SCOPE.draftGames && SCOPE.draftGames.games.indexOf("debate-me") >= 0)) && !p[2]) return true;   // checkpoint 2: Speech Games (js/games.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
@@ -236,6 +253,8 @@
     // Dec 14 (preview-to-official plan, Checkpoint A): the official site's own Rubrics and Voices of Change sections, hosted
     // unchanged; the three labs reconnected from their lessons and the original Impromptu wheel (Speech Games).
     if (p[0] === "resources" && /^(rubrics|voices)$/.test(p[1] || "") && !p[2]) return true;
+    // Dec 16 (Resources V2, private): the review's full resource list moves to #/resources/library (optionally at a section)
+    if (p[0] === "resources" && p[1] === "library" && (!p[2] || /^(tb|cg|th|vid|ci|sa|hh|gl|rs|rf|vc|lt)$/.test(p[2])) && !p[3]) return true;
     if (p[0] === "labs" && OPENLABS.indexOf(p[1] || "") >= 0 && !p[2]) return true;
     if (p[0] === "unit" && p[1] === "1" && (p[2] === "today" || (p[2] === "day" && /^\d{4}-\d{2}-\d{2}$/.test(p[3] || "")))) return true;
     // Dec 14 (next preview, Mr. Bennett): the module pages students reach from Today and the class days, for every module in
@@ -259,6 +278,19 @@
   root.addEventListener("hashchange", function (e) { PREV = (e.oldURL || "").split("#")[1] ? "#" + e.oldURL.split("#")[1] : ""; NEXT = (e.newURL || "").split("#")[1] ? "#" + e.newURL.split("#")[1] : ""; var m = /^#\/(?:unit\/(\d)|concept\/u(\d)-|review\/u(\d))/.exec(location.hash); if (m) { var n = Number(m[1] || m[2] || m[3]); if (modOpen(n)) LASTU = n; }
     var lm = /^#\/labs\/([a-z]+)$/.exec(NEXT);   // a lab opened from a lesson, a class day or Speech Games remembers where to go back to
     if (lm && /^#\/(concept|unit|games|review|resources)\b/.test(PREV)) { LABRET = { lab: lm[1], to: PREV.replace(/\/card\/c\d+$/, "") }; try { root.sessionStorage.setItem("slpreview:labret", JSON.stringify(LABRET)); } catch (er) {} } }, true);
+  /** Dec 17 (Scout's UI fix): a link inside the page to a lab this preview doesn't open (for example The Art of Listening in
+      the Respectful Audience lab) used to land back on the same labs page. It now reads as plain text marked
+      "not available in this preview". Opening the lab stays a separate decision. */
+  function markClosedLabs() {
+    var es = (doc.documentElement.getAttribute("lang") || "").indexOf("es") === 0;
+    [].forEach.call(doc.querySelectorAll('#sl2 a[href^="#lab-"], #sl2 a[href="#outline-builder"]'), function (a) {
+      var id = a.getAttribute("href").slice(1), lab = OLDLAB[id]; if (!lab || OPENLABS.indexOf(lab) >= 0) return;
+      var sp = doc.createElement("span"); sp.className = "m1b-labna"; sp.setAttribute("data-m1b-labna", lab);
+      sp.innerHTML = "<b></b> <small></small>"; sp.firstChild.textContent = a.textContent;
+      sp.lastChild.textContent = es ? "(no está disponible en esta vista previa)" : "(not available in this preview)";
+      a.parentNode.replaceChild(sp, a);
+    });
+  }
   /** Phase 1: where an address this beta doesn't carry should land (intentional, never a silent jump to an unrelated page). */
   function landing(h) {
     if (!hasPath()) return home();
@@ -277,10 +309,12 @@
       return "#/unit/" + (p[1] && fromL ? fromL[1] : LASTU) + "/labs";
     }
     if (p[0] === "concept" && !p[1]) { var fromR = /^#\/(?:concept\/u|review\/u|unit\/)([1-6])/.exec(PREV || ""); return "#/unit/" + (fromR ? fromR[1] : LASTU) + "/lessons"; }             // "Module lessons" without a lesson: that module's lesson list
-    if (p[0] === "resources") { RESGO = p[1] || ""; return "#/resources"; }              // #/resources/speeches, /videos: the Resources page, at that section
+    if (p[0] === "resources") { if (root.SLResV2 && root.SLResV2.on()) { var SEC = { speeches: "vc", videos: "vid", textbook: "tb", research: "ci", references: "rf", theory: "th", guide: "cg" }[p[1] || ""]; return "#/resources/library" + (SEC ? "/" + SEC : ""); }   // Dec 16: Resources V2 keeps old section links working
+      RESGO = p[1] || ""; return "#/resources"; }              // #/resources/speeches, /videos: the Resources page, at that section
     if (p[0] === "reflect" && /^u[2-6]$/.test(p[1] || "")) return "#/review/" + p[1];    // only Module 1 has an After the Podium reflection
     return home();   // #/modules and everything omitted: the beta home
   }
+  root.SLBeta = { allowed: function (h) { return allowed(h); } };   // Dec 16: Resources V2 asks which addresses this review carries
   function guard() { if (ready && !allowed(location.hash)) location.replace(landing(location.hash)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function homeLink() {
@@ -335,16 +369,19 @@
   root.SL2.addRoute("resources", {   // replaces the full Resources page on this build only (js/app.js keeps it for the student site)
     view: function (r) {
       var e = es() ? 1 : 0, list = theoryEntries(), sub = r && r.args && r.args[0];
+      if (!sub && root.SLResV2 && root.SLResV2.on()) return root.SLResV2.view();   // Dec 16: Resources V2 (private switch); the full list stays at #/resources/library
+      var libSec = sub === "library" ? (r.args[1] || "") : "";
       if (sub === "rubrics" || sub === "voices")   // Dec 14: the official site's own section, hosted unchanged (no copy)
         return '<div class="wrap sl2 app-view app-reshost m1b-res" id="sl2-main"><nav class="sl2-back app-crumbs" data-notr><a href="#/resources">← ' + esc(t("resources")) + "</a></nav>" +
           '<div id="m1b-slot-res" class="app-slot" data-m1b-host="' + (sub === "rubrics" ? "rubrics" : "speeches") + '"></div><p class="sl2-back sl2-noprint" data-notr><a href="#/resources">← ' + esc(t("resources")) + "</a></p></div>";
-      return '<div class="wrap sl2 app-view app-res m1b-res" id="sl2-main" data-notr><h1 class="sl2-h1">' + esc(t("resources")) + '</h1><p class="sl2-lead">' + esc(t("resLead")) + "</p>" +
+      return '<div class="wrap sl2 app-view app-res m1b-res" id="sl2-main" data-notr' + (libSec ? ' data-m1b-libsec="' + esc(libSec) + '"' : "") + ">" + (sub === "library" ? '<nav class="sl2-back app-crumbs" data-notr><a href="#/resources">← ' + esc(t("resources")) + "</a></nav>" : "") + '<h1 class="sl2-h1">' + esc(t("resources")) + '</h1><p class="sl2-lead">' + esc(t("resLead")) + "</p>" +
         resTop(e) +
         '<section aria-labelledby="m1b-th-h"><h2 class="sl2-h2" id="m1b-th-h">' + esc(t("theory")) + "</h2>" +
         (list ? '<ul class="m1b-list">' + list.map(function (x) { return '<li><a href="#/theory/' + encodeURIComponent(x.id) + '" lang="' + (e ? "es" : "en") + '">' + esc((x.title && (e ? x.title.es : x.title.en)) || x.id) + "</a></li>"; }).join("") + "</ul>"
           : '<p class="sl2-small">' + esc(t("resNone")) + "</p>") + "</section>" + resRest(e) + "</div>";
     },
     after: function () {
+      var ls = doc.querySelector("[data-m1b-libsec]"); if (ls) { var hh = doc.getElementById("m1b-" + ls.getAttribute("data-m1b-libsec") + "-h"); if (hh) { hh.setAttribute("tabindex", "-1"); setTimeout(function () { hh.scrollIntoView({ block: "start" }); hh.focus({ preventScroll: true }); }, 60); } }   // after the router's own focus on the page heading
       var slot = doc.getElementById("m1b-slot-res"); if (!slot || !root.SL2.host) return;
       var id = slot.getAttribute("data-m1b-host"); if (!slot.querySelector("#" + id)) root.SL2.host(id, slot);   // the section is already drawn by the official page
     }
@@ -357,7 +394,9 @@
   function card(a, d, attr) { return "<li" + (attr || "") + ">" + a + (d ? '<span class="m1b-rd">' + esc(d) + "</span>" : "") + "</li>"; }
   function vidList(L, e, attr) { return '<ul class="m1b-rl">' + L.map(function (v) { return card(ext(v[1], v[0], e, true), v[2][e], attr); }).join("") + "</ul>"; }
   function resTop(e) {
-    return sec("tb", RTX.textbook[e], '<ul class="m1b-rl">' + RX.textbook.map(function (x) { return card(ext(x.href, x.t[e], e) , x.d[e], ' data-m1b-res="textbook"'); }).join("") + "</ul>") +
+    var colOn = (function () { try { return typeof level !== "undefined" && level === "col" && typeof colUnlocked === "function" && colUnlocked(); } catch (er) { return false; } })();   // college text only on an unlocked college pathway (the preview keeps college closed)
+    return sec("tb", RTX.textbook[e], '<p class="m1b-rd m1b-primary">' + esc(e ? "Speaking Lab es tu instrucción principal. Estos libros son lecturas de referencia; ninguno es una tarea nueva." : "Speaking Lab is your main instruction. These books are reference reading; none of them is a new assignment.") + '</p><ul class="m1b-rl">' + RX.textbook.filter(function (x) { return !x.col || colOn; }).map(function (x) { return card(ext(x.href, x.t[e], e, x.en) + (x.tag ? ' <span class="m1b-supp">' + esc(x.tag[e]) + "</span>" : ""), x.d[e], x.supp ? ' data-m1b-res="supplemental"' : x.col ? ' data-m1b-res="college"' : ' data-m1b-res="textbook"'); }).join("") + "</ul>" +
+      '<p class="m1b-rd m1b-attr" data-m1b-attr>' + esc(e ? "Atribución: Exploring Public Speaking, de Kris Barton y Barbara G. Tucker (4.ª ed.; edición 4.2 de Barbara Tucker y colegas, Dalton State College), Sistema Universitario de Georgia, GALILEO Open Learning Materials, licencia CC BY-NC-SA 4.0. Principles of Public Speaking, Lumen Learning: cada página indica sus propias licencias y atribuciones." : "Attribution: Exploring Public Speaking by Kris Barton and Barbara G. Tucker (4th ed.; Edition 4.2 by Barbara Tucker and colleagues, Dalton State College), University System of Georgia, GALILEO Open Learning Materials, licensed CC BY-NC-SA 4.0. Principles of Public Speaking, Lumen Learning: each page lists its own licenses and attributions.") + "</p>") +
       sec("cg", RTX.guide[e], '<ul class="m1b-rl"><li><a href="#/concept/u1-classroom-orientation/guide" data-m1b-guide>' + esc(RTX.guide[e]) + ' →</a><span class="m1b-rd">' + esc(RTX.guideD[e]) + "</span></li></ul>");
   }
   function resRest(e) {
@@ -497,7 +536,7 @@
     var e2 = es() ? 1 : 0, lead = main.querySelector(":scope > .sl2-lead");
     if (lead && lead.getAttribute("data-m1b-lead") !== String(e2)) { lead.textContent = PTX.lead[e2]; lead.setAttribute("data-m1b-lead", String(e2)); }
     if (!box.querySelector("[data-m1b-scope]")) { var sc = doc.createElement("p"); sc.className = "sl2-small"; sc.setAttribute("data-m1b-scope", ""); sc.textContent = PTX.scope[e2]; box.appendChild(sc); }
-    var jr = doc.getElementById("sk-journey"), jp = jr && jr.querySelector(":scope > p.sl2-small");
+    var jr = doc.getElementById("sk-journey"), jp = jr && Array.prototype.filter.call(jr.querySelectorAll(":scope > p.sl2-small"), function (p) { return /kept apart|por separado/.test(p.textContent); })[0];   // Dec 17: a Quick Check line now comes first
     if (jp && !jr.querySelector("[data-m1b-kept]") && /kept apart|por separado/.test(jp.textContent)) {
       var dd = doc.createElement("details"); dd.className = "m1b-kept"; dd.setAttribute("data-m1b-kept", "");
       dd.innerHTML = "<summary>" + esc(PTX.kept[e2]) + "</summary>"; jp.parentNode.insertBefore(dd, jp); dd.appendChild(jp);
@@ -591,7 +630,7 @@
     });
   }
   var host = doc.getElementById("sl2");
-  if (host) new MutationObserver(function () { if (ready) { fixProgress(); fixToday(); fixPrefs(); fixTheory(); markGames(); markAbout(); markDraft(); fixRestored(); fixArt(); markObj(); } }).observe(host, { childList: true, subtree: true });
+  if (host) new MutationObserver(function () { if (ready) { fixProgress(); fixToday(); fixPrefs(); fixTheory(); markGames(); markAbout(); markDraft(); fixRestored(); fixArt(); markObj(); markClosedLabs(); } }).observe(host, { childList: true, subtree: true });
 
   /* ---------- Dec 14 (next preview): restored module pages ----------
      - The Heritage Month Research Hub (Module 3) as its own page, #/research-hub[/black|/hisp], drawn by the site's own hub

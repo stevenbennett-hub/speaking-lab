@@ -1,0 +1,58 @@
+/* PRIVATE pilots v2 (Dec 15, 2026): Practice Studio (.ps), Readiness Lab groups (.rg-*), Conversations pilot additions.
+   Design-system tokens only, so Prism Light and Obsidian Dark both come from css/ds-tokens.css. */
+/* ---------- Practice Studio ---------- */
+.ps { margin: 12px 0; color: var(--ds-ink); }
+.ps-kick { margin: 0 0 4px; font-size: var(--ds-fs-xs, 12px); font-weight: var(--ds-fw-bold, 700); letter-spacing: .08em; text-transform: uppercase; color: var(--ds-brand); }
+.ps-intro { margin: 0 0 12px; }
+.ps-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .ps-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+.ps-levels { margin: 0; padding: 12px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-card, 16px); background: var(--ds-surface); min-width: 0; }
+.ps-levels legend { padding: 0 4px; font-weight: var(--ds-fw-bold, 700); }
+.ps-level { display: flex; align-items: center; gap: 10px; min-height: var(--ds-target-min, 44px); margin: 6px 0; padding: 8px 10px; border: 1px solid var(--ds-line); border-radius: 12px; cursor: pointer; background: var(--ds-surface); }
+.ps-level input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ps-level.is-on, .ps-level:has(input:checked) { border: 2px solid var(--ds-brand); background: var(--ds-brand-tint, var(--ds-surface-2)); }
+.ps-level:has(input:focus-visible) { outline: var(--ds-focus-width, 3px) solid var(--ds-focus-color, var(--ds-brand)); outline-offset: 2px; }
+.ps-n { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ds-surface-2); color: var(--ds-brand); font-weight: var(--ds-fw-bold, 700); }
+.ps-level.is-on .ps-n, .ps-level:has(input:checked) .ps-n { background: var(--ds-brand-fill, var(--ds-brand)); color: var(--ds-on-brand, #fff); }
+.ps-lt { display: grid; min-width: 0; } .ps-lt small { color: var(--ds-muted); font-size: 13px; }
+.ps-work { min-width: 0; padding: 14px 16px; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-card, 16px); background: var(--ds-surface); overflow-wrap: anywhere; }
+.ps-aud { margin: 0; font-size: 13px; font-weight: var(--ds-fw-bold, 700); color: var(--ds-brand); text-transform: uppercase; letter-spacing: .06em; }
+.ps-h { margin: 4px 0 6px; font-size: var(--ds-fs-card, 20px); }
+.ps-prompt { font-size: 1.05rem; font-weight: var(--ds-fw-semibold, 600); }
+.ps-box { margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: var(--ds-surface-2); }
+.ps-h4 { margin: 0 0 6px; font-size: 1rem; } .ps-frames { margin: 0; padding-left: 1.2rem; }
+.ps-ex summary { cursor: pointer; min-height: var(--ds-target-min, 44px); display: flex; align-items: center; font-weight: var(--ds-fw-semibold, 600); color: var(--ds-brand); }
+.ps-timer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0 4px; }
+.ps-tl { font-weight: var(--ds-fw-semibold, 600); width: 100%; }
+.ps-clock { font-size: 2.2rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -1px; min-width: 4ch; }
+.ps-timer .btn { min-height: var(--ds-target-min, 44px); }
+.ps-small { font-size: var(--ds-fs-small, 14px); color: var(--ds-muted); margin: 4px 0; }
+.ps-coach, .rg-coach { display: flex; align-items: center; gap: 12px; margin: 12px 0 8px; padding: 12px; border-radius: 14px; background: var(--ds-brand-tint, var(--ds-surface-2)); }
+.ps-coach img, .rg-coach img { flex: none; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+.ps-coach p, .rg-coach p { margin: 0; color: var(--ds-ink); }
+.ps-reflect { font-weight: var(--ds-fw-semibold, 600); }
+/* ---------- Readiness Lab groups ---------- */
+.rg-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.rg-tab { min-height: var(--ds-target-min, 44px); }
+.rg-tab[aria-pressed="true"] { border: 2px solid var(--ds-brand); background: var(--ds-brand-tint, var(--ds-surface-2)); color: var(--ds-ink); }
+.rg-count { font-size: 13px; color: var(--ds-muted); font-variant-numeric: tabular-nums; }
+.rg-step { margin: 8px 0 4px; font-size: 12px; font-weight: var(--ds-fw-bold, 700); letter-spacing: .08em; text-transform: uppercase; color: var(--ds-brand); }
+.rg-pic { display: block; width: 100%; max-height: 220px; object-fit: cover; border-radius: 14px; margin: 6px 0 8px; }
+@media (max-width: 600px) { .rg-pic { max-height: 140px; } }
+.rg-speak { margin: 10px 0; padding: 12px 14px; border-radius: 12px; background: var(--ds-surface-2); }
+.rg-speak h4 { margin: 0 0 4px; }
+.rg-dots { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.rg-dot { min-width: var(--ds-target-min, 44px); min-height: var(--ds-target-min, 44px); }
+.rg-dot[aria-current="step"] { border: 2px solid var(--ds-brand); }
+.rg-reflect { padding: 12px 0; } .rg-jq { padding-left: 1.3rem; } .rg-jq li { margin: 6px 0; }
+/* ---------- Conversations pilot ---------- */
+.cv-audiolabel { margin: 8px 0 4px; font-weight: var(--ds-fw-semibold, 600); }
+.nr-ep-skip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.nr-skip { min-height: var(--ds-target-min, 44px); }
+.cv-lineplay, .cv-lineplay.btn.sm { margin-top: 6px; min-height: var(--ds-target-min, 44px); }
+.cv-card .nr-seek { min-height: var(--ds-target-min, 44px); }
+[data-nr-cue-scope] .cv-turn .cv-sp .cv-av { display: inline-block; }   /* a portrait beside every line, phones included */
+@media (max-width: 400px) { [data-nr-cue-scope] .cv-av { width: 40px; height: 40px; } }
+/* Sprint (Dec 15): the volume slider and the conversation options were 15–16 px tall on phones; give them a full touch target */
+.nr-vol input[type="range"] { min-height: var(--ds-target-min, 44px); }
+.cv-card label:has(> input[type="radio"]), .cv-card label:has(> input[type="checkbox"]), .cv-auto { min-height: var(--ds-target-min, 44px); display: inline-flex; align-items: center; gap: 8px; }

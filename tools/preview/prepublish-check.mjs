@@ -91,6 +91,16 @@ export function check(site, { preview = false, allow = ALLOW() } = {}) {
     if ("credits" in it) fails.push(path + ": credits on the manifest entry (production accounting is private)");
     if (!existsSync(join(site, path))) fails.push(path + ": marked present but the file is missing");
   }
+  // Dec 16, 2026 (Steven Bennett): listening-approved English conversation recordings, development preview only, exact files.
+  const CA = join(site, "data/conversation-audio.json");
+  if (existsSync(CA)) for (const r of JSON.parse(readFileSync(CA, "utf8")).recordings || []) {
+    const a = r && r.approval, path = r && r.src;
+    if (!(a && a.status === "listening-approved" && a.scope === "public-development-preview" && a.by && /^\d{4}-\d{2}-\d{2}$/.test(a.date || "") && a.statement && /^media\/narration\/conversation\/[a-z0-9-]+\.(en|es)\.mp3$/.test(path || ""))) { fails.push("data/conversation-audio.json: incomplete approval record for " + (r && r.id)); continue; }
+    if (!existsSync(join(site, path))) continue;
+    if (!preview) { fails.push(path + ": conversation listening approval is for the development preview only"); continue; }
+    if (createHash("sha256").update(readFileSync(join(site, path))).digest("hex") !== r.sha256) { fails.push(path + ": file does not match its approved SHA-256"); continue; }
+    listed.add(path);
+  }
   for (const f of files.filter(f => /\/media\/narration\/.+\.mp3$/.test(f.split("\\").join("/")))) if (!listed.has(rel(f))) fails.push(rel(f) + ": a recording not listed as approved in data/narration.json");
   // Preview marking.
   const pf = join(site, "data/preview.json");

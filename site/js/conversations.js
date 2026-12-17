@@ -132,14 +132,16 @@
     return '<span class="cv-av cv-av-i" aria-hidden="true"' + accentVar(c) + ">" + ini + "</span>";
   }
   function turnStyle(c) { var st = c && c.style; return st && /^#[0-9a-f]{6}$/i.test(st.accent || "") && /^(solid|double|dashed|dotted)$/.test(st.edge || "") ? ' style="border-left-color:' + st.accent + ";border-left-style:" + st.edge + '"' : ""; }
-  function turnsHtml(ep, lang, cued, worded, R) {
+  function turnsHtml(ep, lang, cued, worded, R, replay) {
     var vm = vocabMatcher(ep.vocab, lang), o = { words: !!worded, vm: vm, seen: {}, lang: lang, idp: "cv-d-" + esc(ep.id) + "-" + lang };
     var marked = worded || Object.keys(vm).length > 0;
     return '<ol class="cv-turns" lang="' + lang + '">' + arr(ep.turns).map(function (t, i) {
       var c = charOf(R, t.speaker);
       // data-speaker (TA5-W01): the speaking character on every line, ready for active-speaker marking once narrated
       // conversations arrive (narration.js already marks the playing line with .is-now and its avatar's ring).
-      return '<li class="cv-turn cv-' + esc(String(t.speaker).toLowerCase()) + '" data-speaker="' + esc(c ? c.id : String(t.speaker).toLowerCase()) + '"' + turnStyle(c) + (cued ? ' data-nr-cue="' + i + '"' : "") + '><span class="cv-sp">' + (R ? avatar(c, t.speaker) : "") + esc(t.speaker) + '</span> <span class="cv-said">' + (marked ? sayHtml(t[lang], i, o) : lineHtml(t[lang])) + "</span></li>"; }).join("") + "</ol>";
+      return '<li class="cv-turn cv-' + esc(String(t.speaker).toLowerCase()) + '" data-speaker="' + esc(c ? c.id : String(t.speaker).toLowerCase()) + '"' + turnStyle(c) + (cued ? ' data-nr-cue="' + i + '"' : "") + '><span class="cv-sp">' + (R ? avatar(c, t.speaker) : "") + esc(t.speaker) + '</span> <span class="cv-said">' + (marked ? sayHtml(t[lang], i, o) : lineHtml(t[lang])) + "</span>" +
+        // PRIVATE pilot (Dec 15): replay exactly this line, then pause (js/narration.js "cueline").
+        (replay ? ' <button type="button" class="btn sm cv-lineplay" data-nr-act="cueline" data-nr-turn="' + i + '">↻ ' + esc(replay.label[replay.lang === "es" ? 1 : 0]) + '<span class="sr"> · ' + esc(t.speaker) + " · " + (i + 1) + "</span></button>" : "") + "</li>"; }).join("") + "</ol>";
   }
   /* TA1-28 (Mr. Bennett, Nov 30, 23:41): one rule for vocabulary language support, shared by every vocabulary renderer
      (conversations, Guided Learning vocabulary cards, Remember & Explore, the Module Review), from the student's own global
@@ -204,7 +206,9 @@
   function card(ep, R, o) {
     o = o || {}; var lang = o.lang === "es" ? "es" : "en", other = lang === "es" ? "en" : "es";
     var audioOn = hasAudio(ep), track = audioOn && (o.track === "en" || o.track === "es") ? o.track : lang;
-    var first = audioOn ? track : lang, second = first === "es" ? "en" : "es";
+    var PL = ep.pilotPlayer || null;   // PRIVATE pilot (Dec 15): one English recording; the transcript stays in the reader's language
+    if (PL) track = PL.lang;
+    var first = audioOn && !PL ? track : lang, second = first === "es" ? "en" : "es";
     var entry = arr(R.lessons).filter(function (l) { return l.episode === ep.id; })[0] || {};
     var closing = ep.kind === "closing";
     // A foundational episode (Symbols and Meaning candidate, Nov 29) is never numbered, so Episodes 2–7 keep their numbers.
@@ -221,14 +225,15 @@
       // Dec 12, 2026: the caption names the character, so the header portrait is decorative (alt="") and the name is read once.
       return '<figure class="cv-person" data-nr-speaker="' + esc(c.id) + '"' + accentVar(c) + '><img src="' + esc(c.portrait) + '" alt="" width="' + (c.width || 627) + '" height="' + (c.height || 627) + '" loading="lazy" decoding="async" data-initial="' + esc(String(c.name).charAt(0)) + '" data-fb="cv-initial" onerror="' + FALLBACK + '"><figcaption>' + esc(c.name) + "</figcaption></figure>"; }).join("");
     var st = audioState(ep, track, { local: !!o.local });
-    var tracks = audioOn ? '<div class="cv-tracks" role="group" aria-label="' + ui("track", lang) + '">' + ["en", "es"].map(function (l) {
+    var tracks = PL ? '<p class="cv-audiolabel"><span aria-hidden="true">🎧</span> ' + esc(PL.label[lang === "es" ? 1 : 0]) + "</p>" : audioOn ? '<div class="cv-tracks" role="group" aria-label="' + ui("track", lang) + '">' + ["en", "es"].map(function (l) {
       return '<button type="button" class="btn cv-trackbtn" data-cv-track="' + l + '" aria-pressed="' + (l === track) + '" lang="' + l + '">' + (l === "en" ? "English" : "Español") + "</button>"; }).join("") + "</div>" : "";
     var player = audioOn && typeof o.player === "function" ? tracks + (st.state === "none" ? '<p class="cv-small">' + ui("noTrack", lang) + "</p>" :
-      o.player(st, { lang: track, kind: "episode", verb: "listen", subject: ui("listen", track), label: pick(ep.title, track), teacher: !!o.teacher, cues: cuesFor(ep, track), words: wordsFor(ep, track) })) : "";
+      o.player(st, { lang: track, kind: "episode", verb: "listen", subject: ui("listen", track), label: pick(ep.title, track), teacher: !!o.teacher, cues: cuesFor(ep, track), words: wordsFor(ep, track),
+        speeds: PL ? PL.speeds : null, skip: !!PL, uiLang: lang })) : "";
     // Read-along (Nov 28): three display modes and an auto-scroll switch, shown with a recording. "Follow each word" only
     // when this track has measured word timings. Choices are page memory (o.follow, o.autoscroll).
     var worded = audioOn && wordsFor(ep, track).length > 0;
-    var follow = o.follow === "word" && !worded ? "speaker" : (o.follow || (worded ? "word" : "speaker")), autoscroll = o.autoscroll !== false;
+    var follow = o.follow === "word" && !worded ? "speaker" : (o.follow || (worded ? "word" : "speaker")), autoscroll = PL ? o.autoscroll === true : o.autoscroll !== false;   // pilot: following starts off
     var fid = "cv-f-" + esc(ep.id);
     var modes = audioOn && st.state !== "none" ? '<fieldset class="cv-follow"><legend>' + ui("follow", lang) + "</legend>" +
       (worded ? [["word", "fWord"], ["speaker", "fSpeaker"], ["none", "fListen"]] : [["speaker", "fSpeaker"], ["none", "fListen"]]).map(function (m) {
@@ -269,7 +274,7 @@
       (ep.objectives && ep.objectives.learn ? '<p class="cv-goal"><b>' + ui("goal", lang) + "</b> " + esc(pick(ep.objectives.learn, lang)) + "</p>" : "") + "</div></div>" +
       player +
       wordsToKnow(ep, lang, o.support) +
-      '<details class="cv-read"><summary>' + ui("read", lang) + ' <span class="cv-small">(' + ui("about", lang) + ")</span></summary>" + turnsHtml(ep, first, audioOn, worded, R) +
+      '<details class="cv-read"' + (PL ? " open" : "") + "><summary>" + ui("read", lang) + ' <span class="cv-small">(' + ui("about", lang) + ")</span></summary>" + turnsHtml(ep, first, audioOn, worded && first === track, R, PL ? { lang: lang, label: PL.replay } : null) +
       '<details class="cv-other"' + (sideBySide ? " open" : "") + "><summary lang=\"" + (first === "es" ? "en" : "es") + "\">" + ui(first === "es" ? "toEn" : "toEs", lang) + "</summary>" + turnsHtml(ep, second, false, false, R) + "</details>" + refl + "</details>" +
       checksHtml(ep, o.checks, lang, o.checkState) +
       (closing ? takeHtml(ep, lang, o.support) : "") +
@@ -353,7 +358,7 @@
   if (typeof document === "undefined") return;
 
   // ---- Browser part ----
-  var REG = null, REGP = null, EPS = {}, TRACK = {}, FOLLOW = null, AUTOSCROLL = true;   // read-along choices: page memory   // TRACK: the chosen audio language per episode (page memory only)
+  var REG = null, REGP = null, EPS = {}, TRACK = {}, FOLLOW = null, AUTOSCROLL = null;   // null = not chosen yet: on as before; the PRIVATE pilot starts it off   // read-along choices: page memory   // TRACK: the chosen audio language per episode (page memory only)
   var CKS = null, CKP = null, CKST = {};   // TA1 follow-up: conversation checks (CKST = answers, page memory only)
   /** TA1 follow-up: the checks file (shown to students only when approved; teacher view and a local copy see the draft). */
   function checksFor(id, ctx) {
@@ -362,8 +367,11 @@
   }   // read-along choices: page memory   // TRACK: the chosen audio language per episode (page memory only)
   var getJ = function (u) { return root.fetch(u, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
   function registry() { return REG ? Promise.resolve(REG) : REGP || (REGP = getJ("data/learn/conversations/registry.json").then(function (R) { REG = R && R.schema === 1 ? R : null; REGP = null; return REG; })); }
-  function episode(id) { return EPS[id] ? Promise.resolve(EPS[id]) : getJ("data/learn/conversations/" + id + ".json").then(function (E) { if (E && E.id === id && arr(E.turns).length) EPS[id] = E; return EPS[id] || null; }); }
+  function episode(id) { return EPS[id] ? Promise.resolve(EPS[id]) : getJ("data/learn/conversations/" + id + ".json").then(function (E) { if (E && E.id === id && arr(E.turns).length) EPS[id] = E; return EPS[id] || null; })
+    .then(function (E) { return E && root.SLConvPilot && root.SLConvPilot.adapt ? root.SLConvPilot.adapt(E) : E; }); }   // PRIVATE pilot (Dec 15): js/conv-pilot.js
   /** learn.js view.guided puts this slot on the first card of a first-time placement (o.convo). */
+  /** PRIVATE pilot (Dec 15): the card the lesson's conversation sits on (the pilot's card, e.g. c03), or null (= first card). */
+  api.at = function (lessonId) { return root.SLConvPilot && root.SLConvPilot.at ? root.SLConvPilot.at(lessonId) : null; };
   api.slot = function (lessonId) { return '<div class="cv-slot" data-cv-slot="' + esc(lessonId) + '"></div>'; };
   /** Beyond the Lesson: learn.js puts this slot on the end panel, after the last card and before the SkillScore Challenge. */
   api.recapSlot = function (lessonId) { return '<div class="cv-slot cv-recap-slot" data-cv-recap="' + esc(lessonId) + '"></div>'; };
@@ -375,7 +383,7 @@
     Array.prototype.forEach.call(rs, function (s) {
       var id = s.getAttribute("data-cv-recap");
       registry().then(function (R) {
-        var r = R && arr(R.recaps).filter(function (x) { return x.lesson === id && (x.pilot || ctx.instructor); })[0];
+        var r = R && arr(R.recaps).filter(function (x) { return x.lesson === id && (x.pilot || ctx.instructor || (root.SLConvPilot && root.SLConvPilot.showRecap && root.SLConvPilot.showRecap(x.id))); })[0];
         if (!r) return null;
         return episode(r.id).then(function (E) { if (!E) return; return checksFor(E.id, ctx).then(function (C) { if (!s.isConnected) return; s._cv = { E: E, R: R, ctx: ctx, checks: C }; render(s); }); });
       });

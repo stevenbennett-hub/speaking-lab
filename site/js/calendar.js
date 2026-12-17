@@ -53,7 +53,7 @@
           title: { en: `Module ${m.unit} begins${U ? `: ${U.title}` : ""}`, es: `Empieza el Módulo ${m.unit}${U ? `: ${tr(U.title)}` : ""}` } }); }
       prevUnit = m.unit || prevUnit;
       if (m.number && m.number % 10 === 0) { const js = ck.journalSet(m.set);
-        add({ id: `journal-set-${m.set}`, type: "journal", cat: "journal", date: m.date, unit: m.unit, graded: { status: "approved", points: 100 },
+        add({ id: `journal-set-${m.set}`, type: "journal", cat: "journal", date: m.date, unit: m.unit, graded: { status: "approved", points: 100, category: "practice" },
           title: { en: `Journal set ${m.set} complete (Journals ${(m.set - 1) * 10 + 1}–${m.set * 10})`, es: `Grupo ${m.set} de diarios completo (Diarios ${(m.set - 1) * 10 + 1}–${m.set * 10})` },
           note: { en: "You write the last journal of the set in this class. Mr. Bennett announces when the set is collected.", es: "En esta clase escribes el último diario del grupo. El Sr. Bennett avisa cuándo se recoge." },
           canvas: js.canvas }); }
@@ -78,7 +78,7 @@
     for (const [uid, ds] of Object.entries(speech)) {
       const U = u(Number(uid)), a = ck.speechAssessment(U, ctx.level, tr); if (!ds.length) continue;
       add({ id: `speech-${uid}`, type: "speech", cat: "speech", date: ds[0], end: ds[ds.length - 1], days: ds, unit: Number(uid),
-        graded: a ? { status: "approved", points: a.points } : null, link: `#/unit/${uid}/guide`, task: a ? a.id : null,
+        graded: a ? { status: "approved", points: a.points, category: "performance" } : null, link: `#/unit/${uid}/guide`, task: a ? a.id : null,
         title: { en: `Speeches: ${a ? a.title.en : `Module ${uid}`}`, es: `Discursos: ${a ? a.title.es : `Módulo ${uid}`}` },
         note: { en: `Performance window for your class: ${ds.length} class day${ds.length > 1 ? "s" : ""}. Mr. Bennett sets the speaking order.`, es: `Periodo de presentaciones de tu clase: ${ds.length} día${ds.length > 1 ? "s" : ""} de clase. El Sr. Bennett decide el orden.` },
         canvas: a ? a.canvas : null });
@@ -215,7 +215,7 @@
     const list = upcoming(ev.filter(e => !ST.off.has(e.cat)), t, 6);
     return `<section class="sl2-card cal-dead" aria-labelledby="calDeadH"><h2 class="sl2-h3" id="calDeadH">${L("Upcoming deadlines", "Próximas fechas")}</h2>
       ${list.length ? `<ul class="cal-dlist">${list.map(e => `<li><button type="button" class="linkbtn cal-dl" data-cal-ev="${h(e.id)}" data-cal-go="${h(e.date)}">${icon(e.cat)} <b>${h(T(e.title))}</b></button>
-        <span class="cal-dmeta">${h(T(TYPE[e.type] || LABEL[e.cat]))} · ${h(span(e))}${e.graded && e.graded.status === "approved" ? ` · <b class="cal-g">${L("Graded", "Calificado")}</b>${e.graded.points != null ? ` ${e.graded.points} ${L("pts", "pts")}` : ""}` : ""}</span>
+        <span class="cal-dmeta">${h(T(TYPE[e.type] || LABEL[e.cat]))} · ${h(span(e))}${e.graded && e.graded.status === "approved" ? ` · <b class="cal-g">${L("Graded", "Calificado")}</b>${e.graded.points != null ? ` ${e.graded.points} ${L("pts", "pts")}` : ""}${e.graded.category && root.SLChecklist && CK().CATEGORY ? ` · ${h(T(CK().CATEGORY[e.graded.category]))}` : ""}` : ""}</span>
         ${e.canvas ? `<span class="cal-dmeta">${h(T(e.canvas))}</span>` : ""}${e.link && /guide$/.test(e.link) ? `<a class="cal-dmeta" href="${h(e.link)}">${L("Requirements and rubric", "Requisitos y rúbrica")} →</a>` : ""}</li>`).join("")}</ul>` : `<p class="sl2-small">${L("Nothing coming up this semester.", "No hay nada próximo este semestre.")}</p>`}
       <p class="sl2-small">${L("Only work Mr. Bennett has designated as graded is marked Graded. Canvas is the official place for assignments, submissions and grades.", "Solo el trabajo que el Sr. Bennett designó como calificado aparece como Calificado. Canvas es el lugar oficial para tareas, entregas y calificaciones.")}</p></section>`;
   }

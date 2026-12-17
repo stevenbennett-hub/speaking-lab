@@ -1,0 +1,4521 @@
+{
+  "$comment": "Learning Studio (Phase 2 pilot, Dec 15, 2026; Mr. Bennett authorized a one-lesson PRIVATE pilot on Dec 14, 23:30 CT). Only lessons listed here use the studio layout; every other lesson uses the existing Guided Learning view, and any student can switch back to it with 'Classic view'. The studio is a presentation layer over the existing lesson reader: lesson files, card IDs, wording, narration, card checks, SkillScore, achievements and saved progress are not changed. Success criteria, the support-option names and the independent practice are Mr. Bennett's proposed direction (Dec 14, 23:34 CT) and stay drafts until he approves the exact English and Spanish. Support-panel text marked 'draft' is Claude's draft for Mr. Bennett's review (Spanish meanings await fluent review); frames marked 'lesson' are the lesson's own approved frames. Text in {en:…} is English inside Spanish text and is marked lang=\"en\" on screen. Not for any release until approved.",
+  "schema": 1,
+  "status": "private-pilot",
+  "lessons": {
+    "u1-respectful-audience": {
+      "on": false,
+      "criteria": {
+        "status": "proposed by Mr. Bennett (Dec 14, 23:34 CT); English his wording; Spanish drafted by Claude, awaiting review",
+        "items": [
+          {
+            "en": "I can recognize respectful and distracting audience behaviors.",
+            "es": "Puedo reconocer conductas del público respetuosas y conductas que distraen."
+          },
+          {
+            "en": "I can identify a detail shared by another speaker.",
+            "es": "Puedo identificar un detalle que compartió otra persona al hablar."
+          },
+          {
+            "en": "I can demonstrate a response that helps a speaker feel heard and respected.",
+            "es": "Puedo demostrar una respuesta que ayude a quien habla a sentirse escuchado y respetado."
+          }
+        ]
+      },
+      "supports": {
+        "c07": {
+          "status": {
+            "model": "draft (English example; Spanish meaning)",
+            "frame": "lesson (the card's own frames; English shown for practice, Spanish meaning beside it in the Spanish interface)",
+            "bank": "draft",
+            "hint": "draft",
+            "optionNames": "Mr. Bennett's labels (Dec 15, 07:12 CT) and Spanish wording (Dec 15, 08:32 CT: Muéstrame un ejemplo / Dame frases para empezar / Dame una pista / Déjame intentarlo por mi cuenta); fluent review pending"
+          },
+          "model": {
+            "en": [
+              "I am Maya, and I play the drums.",
+              "I heard you say drawing helps you relax."
+            ],
+            "es": [
+              "Soy Maya y toco la batería.",
+              "Te escuché decir que dibujar te ayuda a relajarte."
+            ]
+          },
+          "bank": {
+            "en": [
+              "I am",
+              "I like",
+              "because",
+              "I heard you say",
+              "it helps you",
+              "thank you"
+            ]
+          },
+          "hint": {
+            "en": "Your name and one detail. Then: “I heard you say …” and one detail the speaker shared.",
+            "es": "Tu nombre y un detalle. Luego di {en:“I heard you say …”} y un detalle que compartió quien habló."
+          }
+        }
+      },
+      "practice": {
+        "c07": {
+          "status": "Study 04 independent practice (ChatGPT draft), adapted: 'Read or listen' became 'Read' (no recording of Jordan's line exists); Spanish interface keeps Jordan's line in English, marked lang=en, with its meaning (Dec 15 refinement); awaiting review",
+          "steps": [
+            {
+              "en": "Read this fictional introduction: “I am Jordan. I like drawing because it helps me relax.”",
+              "es": "Lee esta presentación ficticia en inglés: {en:“I am Jordan. I like drawing because it helps me relax.”} (Significa: «Soy Jordan. Me gusta dibujar porque me ayuda a relajarme».)"
+            },
+            {
+              "en": "Say or write one detail Jordan shared, without adding a guess about him.",
+              "es": "Di o escribe en inglés un detalle que Jordan compartió, sin hacer suposiciones sobre él."
+            },
+            {
+              "en": "Practice your own one-sentence introduction, aloud or in writing.",
+              "es": "Practica en inglés tu propia presentación de una oración, en voz alta o por escrito."
+            }
+          ]
+        }
+      },
+      "rcHeld": "Lesson-inclusive preview RC (Dec 17): Learning Studio view off. Its new English wording has no recorded Instructor Approval (Dec 16 review = recommendations). The approved lesson itself is unchanged and fully available. Smallest fix: Steven approves the Studio wording, then set on: true."
+    },
+    "u1-transactional-communication": {
+      "on": false,
+      "status": "second PRIVATE pilot (Mr. Bennett, Dec 15, 08:32 CT): the proposed instructional sequence, vocabulary in context, earlier Quick Checks, interactive models and the Communication Model Lab return. Card ids, recorded scripts, academic content, scoring and saved progress unchanged.",
+      "order": {
+        "status": "proposed sequence (Phase 2 plan, Dec 14) with no rewording: 'Which model fits?' (c15) right after the linear model and its words; 'Identify the feedback' (c06) right after the transactional model and its words; the encoding/decoding/worldview words (c16) after 'Experience shapes interpretation' (c13). Classic view keeps the file's order.",
+        "cards": [
+          "c01",
+          "c11",
+          "c02",
+          "c15",
+          "c12",
+          "c04",
+          "c03",
+          "c06",
+          "c13",
+          "c16",
+          "c05",
+          "c14",
+          "c07",
+          "c08",
+          "c09",
+          "c10"
+        ]
+      },
+      "criteria": {
+        "status": "Claude's draft from the lesson's approved objectives, for Mr. Bennett's review; Spanish awaiting fluent review",
+        "items": [
+          {
+            "en": "I can label the parts of the linear and transactional models.",
+            "es": "Puedo identificar las partes de los modelos lineal y transaccional."
+          },
+          {
+            "en": "I can explain how both people send and receive at the same time.",
+            "es": "Puedo explicar cómo ambas personas envían y reciben al mismo tiempo."
+          },
+          {
+            "en": "I can define sender, receiver, message, channel, noise, feedback and context in my own words.",
+            "es": "Puedo definir emisor, receptor, mensaje, canal, ruido, retroalimentación y contexto con mis propias palabras."
+          }
+        ]
+      },
+      "terms": {
+        "status": "vocabulary in context: the lesson's own bold terms open the lesson's own definitions (approved text); nothing reworded",
+        "cards": [
+          "c01",
+          "c11",
+          "c12",
+          "c04",
+          "c13",
+          "c05",
+          "c14"
+        ],
+        "forms": {
+          "encoding": [
+            "encodes",
+            "encode",
+            "codifica",
+            "codifican"
+          ],
+          "decoding": [
+            "decodes",
+            "decode",
+            "decodifica",
+            "decodifican"
+          ],
+          "feedback": [
+            "retroalimentación"
+          ],
+          "context": [
+            "contexto"
+          ],
+          "worldview": [
+            "visión del mundo"
+          ]
+        }
+      },
+      "explore": {
+        "status": "interactive models from the lesson's own vocabulary definitions (approved text); the original diagrams are unchanged",
+        "c11": {
+          "kind": "trace",
+          "parts": [
+            "sender",
+            "encoding",
+            "message",
+            "channel",
+            "decoding",
+            "receiver"
+          ]
+        },
+        "c04": {
+          "kind": "explore",
+          "parts": [
+            "sender",
+            "receiver",
+            "message",
+            "channel",
+            "feedback",
+            "noise",
+            "context"
+          ]
+        }
+      },
+      "practice": {
+        "c07": {
+          "status": "Claude's draft independent practice for review",
+          "steps": [
+            {
+              "en": "Choose one of the seven terms: sender, receiver, message, channel, noise, feedback or context.",
+              "es": "Elige uno de los siete términos en inglés: {en:sender, receiver, message, channel, noise, feedback} o {en:context}."
+            },
+            {
+              "en": "Say or write what it means in your own words, then give a fictional example.",
+              "es": "Di o escribe en inglés qué significa con tus propias palabras y luego da un ejemplo ficticio."
+            },
+            {
+              "en": "Read your explanation as a listener would. Write one question a listener might ask, and answer it.",
+              "es": "Lee tu explicación como la leería quien escucha. Escribe una pregunta que podría hacer y respóndela."
+            }
+          ]
+        }
+      },
+      "supports": {
+        "c07": {
+          "status": {
+            "model": "draft (English example; Spanish meaning)",
+            "frame": "lesson (the card's own frames)",
+            "bank": "draft",
+            "hint": "draft",
+            "optionNames": "as Respectful Classroom Communication"
+          },
+          "model": {
+            "en": [
+              "Feedback means a response that shows how a message is received.",
+              "An example is a classmate who nods while I explain."
+            ],
+            "es": [
+              "Retroalimentación significa una respuesta que muestra cómo se recibe un mensaje.",
+              "Un ejemplo es alguien de la clase que asiente mientras explico."
+            ]
+          },
+          "bank": {
+            "en": [
+              "means",
+              "An example is",
+              "For example",
+              "a response",
+              "the circumstances",
+              "What would you add?"
+            ]
+          },
+          "hint": {
+            "en": "Pick one term. Say what it means, give one example, then ask, “What would you add?”",
+            "es": "Elige un término. Di qué significa, da un ejemplo y luego pregunta {en:“What would you add?”}"
+          }
+        }
+      },
+      "rcHeld": "Lesson-inclusive preview RC (Dec 17): Learning Studio view off. Its new English wording has no recorded Instructor Approval (Dec 16 review = recommendations). The approved lesson itself is unchanged and fully available. Smallest fix: Steven approves the Studio wording, then set on: true."
+    },
+    "u1-communication-barriers": {
+      "on": false,
+      "status": "third PRIVATE pilot (Mr. Bennett, Dec 15, 17:53 CT): Communication Barriers and Feedback as an integrated Learning Studio, from the design study and CLAUDE-HANDOFF brief. Card ids, approved lesson text (except the textbook sentences now in the optional Dig Deeper note), Quick Checks, scoring and saved progress unchanged. All new wording is Claude's draft for review; Spanish awaits fluent review.",
+      "order": {
+        "status": "proposed: the college-only check card (c07) moves ahead of the partner practice so the lesson ends with Try It Aloud and the takeaways. High school path unchanged except for that move (it has no c07). Classic view keeps the file's order.",
+        "cards": [
+          "c01",
+          "c02",
+          "c11",
+          "c03",
+          "c04",
+          "c05",
+          "c07",
+          "c06",
+          "c08"
+        ]
+      },
+      "stages": [
+        {
+          "name": {
+            "en": "Fix the mix-up",
+            "es": "Aclara el mensaje"
+          },
+          "cards": [
+            "c01",
+            "c02"
+          ]
+        },
+        {
+          "name": {
+            "en": "Spot the noise",
+            "es": "Detecta el ruido"
+          },
+          "cards": [
+            "c11",
+            "c03"
+          ]
+        },
+        {
+          "name": {
+            "en": "Quick Check",
+            "es": "Repaso rápido"
+          },
+          "cards": [
+            "c04",
+            "c05",
+            "c07"
+          ]
+        },
+        {
+          "name": {
+            "en": "Try it aloud",
+            "es": "Practica en voz alta"
+          },
+          "cards": [
+            "c06",
+            "c08"
+          ]
+        }
+      ],
+      "criteria": {
+        "status": "Claude's draft from the lesson's approved objectives, for Mr. Bennett's review; Spanish awaiting fluent review",
+        "items": [
+          {
+            "en": "I can identify physical, physiological, psychological and semantic noise.",
+            "es": "Puedo identificar el ruido físico, fisiológico, psicológico y semántico."
+          },
+          {
+            "en": "I can ask a clarifying question instead of guessing.",
+            "es": "Puedo hacer una pregunta aclaratoria en lugar de adivinar."
+          },
+          {
+            "en": "I can revise a direction so it names the object, the side and the viewpoint.",
+            "es": "Puedo reformular una instrucción para que indique el objeto, el lado y el punto de vista."
+          }
+        ]
+      },
+      "practice": {
+        "c06": {
+          "status": "from the design study (Mr. Bennett's approved direction); Claude's adaptation for review",
+          "steps": [
+            {
+              "en": "Look at the drawing, then hide it.",
+              "es": "Mira el dibujo y ocúltalo."
+            },
+            {
+              "en": "Say your direction aloud and sketch what your words describe.",
+              "es": "Di la instrucción en voz alta y dibuja lo que describen tus palabras."
+            },
+            {
+              "en": "Ask yourself, “Did I say which side, and whether the shapes touch?” Reveal the drawing, compare and try again.",
+              "es": "Pregúntate: «¿Dije de qué lado va y si las figuras se tocan?». Muestra el dibujo, compara y vuelve a intentarlo."
+            }
+          ]
+        }
+      },
+      "interact": {
+        "status": "components from the design study (js/studio-kit.js); page memory only, never scored, stored or required",
+        "c01": {
+          "kind": "mixup",
+          "place": "top",
+          "convo": true,
+          "label": {
+            "en": "Fix the mix-up",
+            "es": "Aclara el mensaje"
+          },
+          "kick": {
+            "en": "Before the drawing game",
+            "es": "Antes del juego de dibujo"
+          },
+          "speaker": "Maya",
+          "listener": "Jordan",
+          "say": {
+            "en": "Put the pencil beside my notebook.",
+            "es": "Pon el lápiz junto a mi cuaderno."
+          },
+          "red": {
+            "en": "Red",
+            "es": "Rojo"
+          },
+          "blue": {
+            "en": "Blue",
+            "es": "Azul"
+          },
+          "predictQ": {
+            "en": "Which notebook will Jordan choose?",
+            "es": "¿Qué cuaderno va a elegir Jordan?"
+          },
+          "predict": {
+            "en": [
+              "The red notebook",
+              "The blue notebook",
+              "He can’t tell, so he will guess"
+            ],
+            "es": [
+              "El cuaderno rojo",
+              "El cuaderno azul",
+              "No lo sabe, así que va a adivinar"
+            ]
+          },
+          "predictAnswer": 2,
+          "predictNote": {
+            "en": "Make a prediction first. Then see what Jordan does.",
+            "es": "Primero haz una predicción. Luego mira lo que hace Jordan."
+          },
+          "predictRight": {
+            "en": "Yes. “My notebook” doesn’t say which one, so Jordan has to guess.",
+            "es": "Sí. «Mi cuaderno» no dice cuál, así que Jordan tiene que adivinar."
+          },
+          "predictOther": {
+            "en": "Jordan picks the red one, but only as a guess. “My notebook” doesn’t say which one.",
+            "es": "Jordan elige el rojo, pero solo adivina. «Mi cuaderno» no dice cuál."
+          },
+          "happened": {
+            "en": "I missed a few words with everyone talking. I put it by the red one.",
+            "es": "Con tanta gente hablando, no oí todo. Lo puse junto al rojo."
+          },
+          "spots": {
+            "en": {
+              "none": "Two notebooks on a table: red on the left, blue on the right.",
+              "red": "The pencil is beside the red notebook.",
+              "blue-right": "The pencil is right of the blue notebook.",
+              "blue-left": "The pencil is left of the blue notebook."
+            },
+            "es": {
+              "none": "Dos cuadernos en una mesa: el rojo a la izquierda y el azul a la derecha.",
+              "red": "El lápiz está junto al cuaderno rojo.",
+              "blue-right": "El lápiz está a la derecha del cuaderno azul.",
+              "blue-left": "El lápiz está a la izquierda del cuaderno azul."
+            }
+          },
+          "wrongSpot": "red",
+          "yourTurn": {
+            "en": "You’re Maya. Which direction works?",
+            "es": "Tú eres Maya. ¿Qué instrucción funciona?"
+          },
+          "goal": {
+            "en": "From Jordan’s seat, the pencil should be just left of the blue notebook. Try a direction and watch what changes.",
+            "es": "Quieres el lápiz a la izquierda del cuaderno azul, desde el punto de vista de Jordan. Prueba una instrucción y observa qué cambia."
+          },
+          "dirs": [
+            {
+              "say": {
+                "en": "“Put it beside my notebook!” (louder)",
+                "es": "«¡Ponlo junto a mi cuaderno!» (más fuerte)"
+              },
+              "spot": "red",
+              "reply": {
+                "en": "I heard you this time. Is the red one yours?",
+                "es": "Ahora sí te oí. ¿El rojo es el tuyo?"
+              },
+              "why": {
+                "en": "Volume helped him hear. He still needs a color and a side. Try again.",
+                "es": "El volumen ayudó. Aún le faltan el color y el lado. Inténtalo otra vez."
+              }
+            },
+            {
+              "say": {
+                "en": "“Put it by the blue notebook.”",
+                "es": "«Ponlo junto al cuaderno azul»."
+              },
+              "spot": "blue-right",
+              "reply": {
+                "en": "I chose the right side. Is that what you meant?",
+                "es": "Elegí el lado derecho. ¿Eso querías?"
+              },
+              "why": {
+                "en": "Now he knows which notebook. Name the side and whose viewpoint to use.",
+                "es": "Ya sabe qué cuaderno usar. Indica el lado y el punto de vista."
+              }
+            },
+            {
+              "say": {
+                "en": "“From your seat, put it to the left of the blue notebook. Where will it go?”",
+                "es": "«Desde tu asiento, ponlo a la izquierda del cuaderno azul. ¿Dónde lo vas a poner?»"
+              },
+              "spot": "blue-left",
+              "best": true,
+              "reply": {
+                "en": "On my left, beside the blue one. Like this?",
+                "es": "A mi izquierda, junto al azul. ¿Así?"
+              },
+              "why": {
+                "en": "You named the object and the viewpoint. Jordan’s reply lets you check the meaning.",
+                "es": "Indicaste el objeto y el punto de vista. La respuesta de Jordan te permite comprobar lo que entendió."
+              }
+            }
+          ]
+        },
+        "c03": [
+          {
+            "kind": "noise",
+            "place": "beforeend",
+            "label": {
+              "en": "Spot the noise",
+              "es": "Detecta el ruido"
+            },
+            "casesLabel": {
+              "en": "Cases",
+              "es": "Casos"
+            },
+            "caseLabel": {
+              "en": "Case",
+              "es": "Caso"
+            },
+            "names": {
+              "en": {
+                "physical": "Physical · surroundings",
+                "physiological": "Physiological · body",
+                "psychological": "Psychological · thoughts and emotions",
+                "semantic": "Semantic · meaning and interpretation"
+              },
+              "es": {
+                "physical": "Físico · entorno",
+                "physiological": "Fisiológico · cuerpo",
+                "psychological": "Psicológico · pensamientos y emociones",
+                "semantic": "Semántico · significado e interpretación"
+              }
+            },
+            "clueQ": {
+              "en": "What got in the way? Choose the strongest clue.",
+              "es": "¿Qué interfirió? Elige la pista principal."
+            },
+            "repairQ": {
+              "en": "How could you help?",
+              "es": "¿Cómo ayudarías?"
+            },
+            "tryAgain": {
+              "en": "Try another answer.",
+              "es": "Prueba otra respuesta."
+            },
+            "sayIt": {
+              "en": "Now say the repair in your own words.",
+              "es": "Ahora dilo con tus propias palabras."
+            },
+            "tryOther": {
+              "en": "Try the other response.",
+              "es": "Prueba la otra respuesta."
+            },
+            "nextCase": {
+              "en": "Next case",
+              "es": "Caso siguiente"
+            },
+            "cases": [
+              {
+                "name": "Jordan",
+                "kind": "physical",
+                "order": [
+                  "psychological",
+                  "physical",
+                  "semantic",
+                  "physiological"
+                ],
+                "story": {
+                  "en": "Someone was talking beside me. I missed the word “left.”",
+                  "es": "Alguien hablaba a mi lado. No oí la palabra «izquierda»."
+                },
+                "clue": {
+                  "en": "Listen for a sound in the room.",
+                  "es": "Fíjate en los sonidos del salón."
+                },
+                "repairs": {
+                  "en": [
+                    "Repeat it while the other conversation keeps going.",
+                    "Wait for a quieter moment and repeat the missing direction."
+                  ],
+                  "es": [
+                    "Repítelo mientras sigue la otra conversación.",
+                    "Espera un momento de silencio y repite la instrucción que faltó."
+                  ]
+                },
+                "fix": 1,
+                "replies": {
+                  "en": [
+                    "I still can’t hear which side.",
+                    "Now I hear “left.” I’ll draw it there."
+                  ],
+                  "es": [
+                    "Todavía no oigo de qué lado.",
+                    "Ahora oigo «izquierda». Lo dibujaré ahí."
+                  ]
+                }
+              },
+              {
+                "name": "Imani",
+                "kind": "physiological",
+                "order": [
+                  "semantic",
+                  "psychological",
+                  "physical",
+                  "physiological"
+                ],
+                "story": {
+                  "en": "The room was quiet. My head hurt so much I missed the second step.",
+                  "es": "Había silencio. Me dolía tanto la cabeza que perdí el segundo paso."
+                },
+                "clue": {
+                  "en": "Notice the discomfort in her body. The room was quiet.",
+                  "es": "Fíjate en el malestar del cuerpo. El salón estaba en silencio."
+                },
+                "repairs": {
+                  "en": [
+                    "Offer a pause. Ask if one step at a time would help.",
+                    "Repeat all five steps faster."
+                  ],
+                  "es": [
+                    "Ofrece una pausa. Pregunta si le ayudaría ir paso a paso.",
+                    "Repite los cinco pasos más rápido."
+                  ]
+                },
+                "fix": 0,
+                "replies": {
+                  "en": [
+                    "Thanks. I’m ready for just the first step.",
+                    "I lost track even sooner."
+                  ],
+                  "es": [
+                    "Gracias. Solo el primer paso, por favor.",
+                    "Me perdí aún más rápido."
+                  ]
+                }
+              },
+              {
+                "name": "Mateo",
+                "kind": "psychological",
+                "order": [
+                  "psychological",
+                  "physiological",
+                  "semantic",
+                  "physical"
+                ],
+                "story": {
+                  "en": "I kept thinking, “Everyone will laugh if I get it wrong.” I missed the directions.",
+                  "es": "No dejaba de pensar: «Se van a reír si me equivoco». Me perdí las instrucciones."
+                },
+                "clue": {
+                  "en": "Notice the worried thought that took over.",
+                  "es": "Identifica el pensamiento de preocupación que lo distrajo."
+                },
+                "repairs": {
+                  "en": [
+                    "Give a longer explanation to the whole group.",
+                    "Offer a private first try and ask what he heard."
+                  ],
+                  "es": [
+                    "Da una explicación más larga a todo el grupo.",
+                    "Ofrece un primer intento en privado y pregunta qué entendió."
+                  ]
+                },
+                "fix": 1,
+                "replies": {
+                  "en": [
+                    "I’m still worried about everyone watching.",
+                    "I can try that. I heard “draw a square.” What’s next?"
+                  ],
+                  "es": [
+                    "Aún me preocupa que todos me miren.",
+                    "Puedo intentarlo. Oí «dibuja un cuadrado». ¿Qué sigue?"
+                  ]
+                }
+              },
+              {
+                "name": "Maya",
+                "kind": "semantic",
+                "order": [
+                  "physical",
+                  "psychological",
+                  "semantic",
+                  "physiological"
+                ],
+                "story": {
+                  "en": "You said “above.” I drew the triangle touching the top of the square. You meant a gap.",
+                  "es": "Dijiste «arriba». Dibujé el triángulo tocando el cuadrado. Querías un espacio."
+                },
+                "clue": {
+                  "en": "Both people heard the word. They pictured different things.",
+                  "es": "Las dos personas oyeron la palabra, pero imaginaron cosas distintas."
+                },
+                "repairs": {
+                  "en": [
+                    "Say, “Leave a finger-width gap,” and ask her to describe the spacing.",
+                    "Repeat “above” more slowly."
+                  ],
+                  "es": [
+                    "Di «Deja un espacio de un dedo» y pídele que describa la distancia.",
+                    "Repite «arriba» más despacio."
+                  ]
+                },
+                "fix": 0,
+                "replies": {
+                  "en": [
+                    "One finger of blank space between the shapes. Got it.",
+                    "I still think they should touch."
+                  ],
+                  "es": [
+                    "Un dedo de espacio entre las figuras. Entendido.",
+                    "Todavía creo que deben tocarse."
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "kind": "textbook",
+            "hideListen": true,
+            "status": "Mr. Bennett's approved terminology decision (CLAUDE-HANDOFF, Dec 15): replaces the card's textbook sentences; English and Spanish as supplied; Spanish awaits fluent review",
+            "startsWith": {
+              "en": "Your textbook names",
+              "es": "Tu libro de texto nombra"
+            },
+            "hideSentences": {
+              "en": [
+                "contextual noise",
+                "In Speaking Lab, physical means"
+              ],
+              "es": [
+                "ruido contextual",
+                "En Speaking Lab, físico"
+              ]
+            },
+            "keepText": {
+              "en": "Watching unrelated media on a school computer divides attention. Technology should support the current learning task, not compete with it.",
+              "es": "Ver contenidos ajenos a la clase en una computadora escolar divide la atención. La tecnología debe apoyar la tarea actual, no competir con ella."
+            },
+            "summary": {
+              "en": "Dig deeper: why does my textbook use different words?",
+              "es": "Profundiza: ¿por qué mi libro usa otras palabras?"
+            },
+            "title": {
+              "en": "A Note About Your Textbook",
+              "es": "Una nota sobre tu libro de texto"
+            },
+            "intro": {
+              "en": "Communication textbooks sometimes use different names for the same ideas. Speaking Lab uses a widely taught four-category model. Use the Speaking Lab terms for activities, Quick Checks and assessments.",
+              "es": "Los libros de comunicación a veces usan nombres distintos para las mismas ideas. Speaking Lab usa un modelo de cuatro categorías que se enseña en muchos cursos. Usa los términos de Speaking Lab en las actividades, las comprobaciones rápidas y las evaluaciones."
+            },
+            "table": {
+              "en": {
+                "head": [
+                  "What gets in the way?",
+                  "Speaking Lab",
+                  "Exploring Public Speaking, 4th ed., §1.3"
+                ],
+                "rows": [
+                  [
+                    "Something around you, like a loud hallway",
+                    "Physical noise",
+                    "Contextual noise"
+                  ],
+                  [
+                    "Something in your body, like a headache",
+                    "Physiological noise",
+                    "Physical noise"
+                  ],
+                  [
+                    "Thoughts or feelings, like worry",
+                    "Psychological noise",
+                    "Psychological noise"
+                  ],
+                  [
+                    "Words that mean different things to different people",
+                    "Semantic noise",
+                    "No separate category in this list"
+                  ]
+                ]
+              },
+              "es": {
+                "head": [
+                  "¿Qué interfiere con la comunicación?",
+                  "Speaking Lab",
+                  "Exploring Public Speaking, 4.ª ed., §1.3"
+                ],
+                "rows": [
+                  [
+                    "Algo a tu alrededor, como el ruido del pasillo",
+                    "Ruido físico",
+                    "Ruido contextual"
+                  ],
+                  [
+                    "Algo que sientes en el cuerpo, como un dolor de cabeza",
+                    "Ruido fisiológico",
+                    "Ruido físico"
+                  ],
+                  [
+                    "Pensamientos o emociones, como la preocupación",
+                    "Ruido psicológico",
+                    "Ruido psicológico"
+                  ],
+                  [
+                    "Palabras que significan cosas distintas para cada persona",
+                    "Ruido semántico",
+                    "Sin categoría propia en esta lista"
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "c06": {
+          "kind": "drawing",
+          "place": "beforeend",
+          "label": {
+            "en": "Drawing challenge",
+            "es": "Reto de dibujo"
+          },
+          "kick": {
+            "en": "Speaker’s drawing",
+            "es": "Dibujo de quien habla"
+          },
+          "title": {
+            "en": "Can you draw what I see?",
+            "es": "¿Puedes dibujar lo que veo?"
+          },
+          "sides": {
+            "en": [
+              "above",
+              "to the right of",
+              "below",
+              "to the left of"
+            ],
+            "es": [
+              "arriba del",
+              "a la derecha del",
+              "debajo del",
+              "a la izquierda del"
+            ]
+          },
+          "drawLabel": {
+            "en": "A small triangle {side} the square, with a gap",
+            "es": "Un triángulo pequeño {side} cuadrado, con un espacio"
+          },
+          "hiddenNote": {
+            "en": "Drawing hidden. Give the direction from memory.",
+            "es": "Dibujo oculto. Da la instrucción de memoria."
+          },
+          "hide": {
+            "en": "Hide drawing",
+            "es": "Ocultar dibujo"
+          },
+          "reveal": {
+            "en": "Show drawing",
+            "es": "Mostrar dibujo"
+          },
+          "newDrawing": {
+            "en": "New drawing (switch roles)",
+            "es": "Otro dibujo (cambien de papel)"
+          },
+          "example0": {
+            "en": "Give your direction and draw first. Then compare with an example.",
+            "es": "Primero da la instrucción y dibuja. Después compara con un ejemplo."
+          },
+          "tried": {
+            "en": "I tried it. Show an example",
+            "es": "Ya lo intenté. Ver un ejemplo"
+          },
+          "triedOn": {
+            "en": "Hide the example",
+            "es": "Ocultar el ejemplo"
+          },
+          "modelSpeaker": "Mateo",
+          "model": {
+            "en": "Draw a square. Add a smaller triangle directly {side} the square. Leave a gap between them.",
+            "es": "Dibuja un cuadrado. Añade un triángulo más pequeño justo {side} cuadrado. Deja un espacio entre las figuras."
+          },
+          "reflectH": {
+            "en": "Reflect",
+            "es": "Reflexiona"
+          },
+          "reflect": {
+            "en": "What changed between your first direction and your second? Name one word or question that helped.",
+            "es": "¿Qué cambió entre tu primera instrucción y la segunda? Nombra una palabra o pregunta que ayudó."
+          },
+          "reflectNote": {
+            "en": "Think, talk or write. Nothing is saved.",
+            "es": "Piénsalo, coméntalo o escríbelo. No se guarda nada."
+          }
+        }
+      },
+      "rcHeld": "Lesson-inclusive preview RC (Dec 17): Learning Studio view off. Its new English wording has no recorded Instructor Approval (Dec 16 review = recommendations). The approved lesson itself is unchanged and fully available. Smallest fix: Steven approves the Studio wording, then set on: true."
+    },
+    "u1-speech-anxiety": {
+      "on": false,
+      "status": "fourth PRIVATE pilot (sprint, Dec 15, 21:11 CT): Speech Anxiety and Confidence as an integrated Learning Studio, from ChatGPT's Version 2 prototype (Scout and Duet feedback). Card ids, approved lesson text, card checks, scoring and saved progress unchanged. Component wording is the prototype's (EN/ES as supplied); Spanish awaits fluent review.",
+      "stages": [
+        {
+          "name": {
+            "en": "Opening scene",
+            "es": "Escena inicial"
+          },
+          "cards": [
+            "c01",
+            "c02"
+          ]
+        },
+        {
+          "name": {
+            "en": "Notice the signs",
+            "es": "Reconoce las señales"
+          },
+          "cards": [
+            "c03"
+          ]
+        },
+        {
+          "name": {
+            "en": "Strategy workshop",
+            "es": "Taller de estrategias"
+          },
+          "cards": [
+            "c04",
+            "c05"
+          ]
+        },
+        {
+          "name": {
+            "en": "Quick Check",
+            "es": "Comprobación rápida"
+          },
+          "cards": [
+            "c06"
+          ]
+        },
+        {
+          "name": {
+            "en": "Practice Studio",
+            "es": "Estudio de práctica"
+          },
+          "cards": [
+            "c07",
+            "c08"
+          ]
+        },
+        {
+          "name": {
+            "en": "My speaking plan",
+            "es": "Mi plan"
+          },
+          "cards": [
+            "c09"
+          ]
+        }
+      ],
+      "criteria": {
+        "status": "Claude's draft from the lesson's approved objectives, for Mr. Bennett's review; Spanish awaiting fluent review",
+        "items": [
+          {
+            "en": "I can explain why speaking nerves are normal.",
+            "es": "Puedo explicar por qué los nervios al hablar son normales."
+          },
+          {
+            "en": "I can choose two strategies to manage nerves.",
+            "es": "Puedo elegir dos estrategias para manejar los nervios."
+          },
+          {
+            "en": "I can practice a short opening at a level I choose.",
+            "es": "Puedo ensayar un inicio breve en el nivel que elija."
+          }
+        ]
+      },
+      "practice": {
+        "c07": {
+          "status": "from the Speech Anxiety v2 prototype (Confidence Ladder, level 1); Claude's adaptation for review",
+          "steps": [
+            {
+              "en": "Choose an object you’re comfortable talking about.",
+              "es": "Elige un objeto del que te sientas cómodo hablando."
+            },
+            {
+              "en": "Say your opening twice privately. On the second try, pause before your first word.",
+              "es": "Ensaya dos veces a solas. La segunda vez, haz una pausa antes de la primera palabra."
+            },
+            {
+              "en": "Use an approved alternative if you need one.",
+              "es": "Usa una alternativa autorizada si la necesitas."
+            }
+          ]
+        }
+      },
+      "interact": {
+        "status": "components from the Speech Anxiety v2 prototype (js/studio-kit.js); page memory only, never scored, stored or required. replaces = the card's unscored quick activity (picture, setup, question) is set aside and the component's first choice counts as its one try.",
+        "c01": {
+          "kind": "scenario",
+          "place": "top",
+          "replaces": true,
+          "label": {
+            "en": "Opening scene",
+            "es": "Escena inicial"
+          },
+          "image": {
+            "src": "media/art/m1/why-mateo-960.webp",
+            "srcset": "media/art/m1/why-mateo-480.webp 480w, media/art/m1/why-mateo-960.webp 960w, media/art/m1/why-mateo-1600.webp 1600w",
+            "w": 960,
+            "h": 417,
+            "alt": {
+              "en": "Mateo holds a note card as his classmates listen.",
+              "es": "Mateo sostiene una tarjeta frente a sus compañeros."
+            }
+          },
+          "quote": {
+            "text": {
+              "en": "“Mateo, you’re up.”",
+              "es": "«Mateo, te toca»."
+            },
+            "by": {
+              "en": "Mr. Bennett",
+              "es": "Mr. Bennett"
+            }
+          },
+          "kick": {
+            "en": "It’s your turn.",
+            "es": "Es tu turno."
+          },
+          "story": {
+            "en": "Mateo stands up. His heart is racing. He looks at the faces in front of him and forgets his first sentence.",
+            "es": "Mateo se pone de pie. El corazón le late rápido. Mira a sus compañeros y se le olvida la primera frase."
+          },
+          "question": {
+            "en": "What would you try first?",
+            "es": "¿Qué intentarías primero?"
+          },
+          "options": {
+            "en": [
+              "Wait until the nerves disappear.",
+              "Pause and look at one key word.",
+              "Rush through the opening."
+            ],
+            "es": [
+              "Esperar a que se vayan los nervios.",
+              "Hacer una pausa y mirar una palabra clave.",
+              "Decir el inicio muy rápido."
+            ]
+          },
+          "note": {
+            "en": "Explore any choice.",
+            "es": "Explora cualquier opción."
+          },
+          "feedback": {
+            "en": [
+              "Mateo waits. His heart is still racing. What could help him begin while he still feels nervous?",
+              "His card says “Grandma.” Now he remembers the story behind the key. He can start even with a racing heart.",
+              "Mateo gets the words out, but a listener misses why the key matters. Try giving the first sentence more room."
+            ],
+            "es": [
+              "Mateo espera. El corazón aún le late rápido. ¿Qué le ayudaría a empezar aunque siga nervioso?",
+              "Su tarjeta dice «Abuela». Recuerda la historia de la llave. Puede empezar aunque le lata rápido el corazón.",
+              "Mateo habla, pero alguien no entiende por qué importa la llave. Intenta darle más tiempo a la primera frase."
+            ]
+          }
+        },
+        "c03": {
+          "kind": "explore",
+          "place": "top",
+          "replaces": true,
+          "label": {
+            "en": "Notice the signs",
+            "es": "Reconoce las señales"
+          },
+          "image": {
+            "src": "media/conversations/portraits/mateo.webp",
+            "alt": {
+              "en": "Mateo",
+              "es": "Mateo"
+            },
+            "spots": [
+              [
+                80,
+                22
+              ],
+              [
+                73,
+                88
+              ],
+              [
+                27,
+                68
+              ]
+            ]
+          },
+          "intro": {
+            "en": "Speech anxiety means feeling nervous or afraid about speaking in front of others. Explore what Mateo notices.",
+            "es": "La ansiedad al hablar es sentir nervios o miedo al hablar ante otras personas. Explora lo que nota Mateo."
+          },
+          "question": {
+            "en": "What’s happening to me?",
+            "es": "¿Qué me pasa?"
+          },
+          "items": {
+            "en": [
+              {
+                "label": "Worried thoughts",
+                "say": "“What if I forget?” Mateo looks at one word on his card. It brings him back to his story."
+              },
+              {
+                "label": "Racing heart",
+                "say": "“My heart is pounding.” Mateo takes a comfortable breath. He can begin before the feeling fades."
+              },
+              {
+                "label": "Shaky voice",
+                "say": "“My voice sounds different.” Mateo slows down and finishes one sentence. His idea still comes through."
+              }
+            ],
+            "es": [
+              {
+                "label": "Pensamientos de preocupación",
+                "say": "«¿Y si se me olvida?» Mateo mira una palabra de su tarjeta y recuerda la historia."
+              },
+              {
+                "label": "Latidos rápidos",
+                "say": "«Me late muy rápido el corazón». Mateo respira con calma. Puede empezar aunque siga nervioso."
+              },
+              {
+                "label": "Voz temblorosa",
+                "say": "«Mi voz suena diferente». Mateo baja el ritmo y termina una frase. Se entiende su idea."
+              }
+            ]
+          },
+          "after": {
+            "en": "People feel nerves differently. You can keep your feelings private.",
+            "es": "Cada persona siente los nervios de manera distinta. Puedes guardar tus sentimientos para ti."
+          }
+        },
+        "c04": {
+          "kind": "explore",
+          "place": "top",
+          "replaces": true,
+          "label": {
+            "en": "Strategy workshop",
+            "es": "Taller de estrategias"
+          },
+          "speaker": "Mateo",
+          "intro": {
+            "en": "A strategy is a plan for handling a challenge. Try each strategy to see what Mateo could do.",
+            "es": "Una estrategia es un plan para afrontar un reto. Prueba cada estrategia para ver qué podría hacer Mateo."
+          },
+          "question": {
+            "en": "Give Mateo a next step.",
+            "es": "Ayuda a Mateo a dar el siguiente paso."
+          },
+          "items": {
+            "en": [
+              {
+                "label": "Prepare a short opening",
+                "say": "“This key reminds me of my grandma because she taught me how to fix bikes.”"
+              },
+              {
+                "label": "Rehearse it twice aloud",
+                "say": "“I’ll say it once with my card, then try again looking up.”"
+              },
+              {
+                "label": "Pause and breathe comfortably",
+                "say": "“I’ll plant my feet, breathe comfortably and take a moment before I speak.”"
+              },
+              {
+                "label": "Use helpful self-talk",
+                "say": "“I can start with one sentence. If I lose my place, I can check my card.”"
+              },
+              {
+                "label": "Focus on one message",
+                "say": "“I want them to remember how Grandma taught me to keep trying.”"
+              }
+            ],
+            "es": [
+              {
+                "label": "Preparar un inicio breve",
+                "say": "«Esta llave me recuerda a mi abuela porque ella me enseñó a reparar bicicletas.»"
+              },
+              {
+                "label": "Ensayarlo dos veces en voz alta",
+                "say": "«Lo diré una vez con la tarjeta y luego intentaré decirlo mirando al frente»."
+              },
+              {
+                "label": "Hacer una pausa y respirar con calma",
+                "say": "«Apoyaré los pies en el suelo, respiraré con calma y haré una pausa»."
+              },
+              {
+                "label": "Hablarme con amabilidad",
+                "say": "«Puedo empezar con una frase. Si me pierdo, puedo mirar la tarjeta»."
+              },
+              {
+                "label": "Centrarme en una idea",
+                "say": "«Quiero que recuerden cómo mi abuela me enseñó a seguir intentando»."
+              }
+            ]
+          },
+          "after": {
+            "en": "Rehearsal means practicing before you present. If speaking feels too difficult, talk privately with your teacher about support.",
+            "es": "Ensayar es practicar antes de presentar. Si hablar te resulta demasiado difícil, habla en privado con tu profesor para buscar apoyo."
+          }
+        },
+        "c06": {
+          "kind": "check",
+          "place": "top",
+          "label": {
+            "en": "Practice question",
+            "es": "Pregunta de práctica"
+          },
+          "status": "the prototype's new scenario question (its Quick Check item 1). Held as PRACTICE, not scored: adding it to the M1L06 score changes the approved card-check set and the code for both views (decision for Mr. Bennett).",
+          "kick": {
+            "en": "Warm-up · Mateo’s note card",
+            "es": "Calentamiento · La tarjeta de Mateo"
+          },
+          "prompt": {
+            "en": "Mateo forgets his first sentence but sees “Grandma” on his note card. What could he do next?",
+            "es": "Mateo olvida su primera frase, pero ve «Abuela» en su tarjeta. ¿Qué podría hacer?"
+          },
+          "options": {
+            "en": [
+              "Keep searching for the exact sentence he memorized.",
+              "Pause and tell the story of the key in his own words.",
+              "Skip the story and describe only the shape of the key."
+            ],
+            "es": [
+              "Seguir buscando la frase exacta que memorizó.",
+              "Hacer una pausa y contar la historia de la llave con sus propias palabras.",
+              "Omitir la historia y describir solo la forma de la llave."
+            ]
+          },
+          "best": 1,
+          "right": {
+            "en": "That’s right.",
+            "es": "Correcto."
+          },
+          "retry": {
+            "en": "Take another look.",
+            "es": "Revisa tu respuesta."
+          },
+          "feedback": {
+            "en": "“Grandma” reminds him why the key matters. He can use that idea even if the words come out differently.",
+            "es": "«Abuela» le recuerda por qué importa la llave. Puede usar esa idea aunque cambie las palabras."
+          },
+          "note": {
+            "en": "Practice only: this question is not part of your score. The Quick Check below works as before.",
+            "es": "Solo práctica: esta pregunta no cuenta en tu resultado. La comprobación de abajo funciona como siempre."
+          }
+        },
+        "c07": {
+          "kind": "ladder",
+          "place": "top",
+          "label": {
+            "en": "Confidence Ladder",
+            "es": "Escalera de confianza"
+          },
+          "title": {
+            "en": "Confidence Ladder",
+            "es": "Escalera de confianza"
+          },
+          "levels": [
+            {
+              "name": {
+                "en": "Just me",
+                "es": "A solas"
+              },
+              "task": {
+                "en": "Say your opening twice privately. On the second try, pause before your first word.",
+                "es": "Ensaya dos veces a solas. La segunda vez, haz una pausa antes de la primera palabra."
+              }
+            },
+            {
+              "name": {
+                "en": "One listener",
+                "es": "Una persona"
+              },
+              "task": {
+                "en": "Tell a partner. Ask what they remember about your object, then switch roles.",
+                "es": "Habla con una persona. Pregúntale qué recuerda de tu objeto y cambien de papel."
+              }
+            },
+            {
+              "name": {
+                "en": "Small group",
+                "es": "Grupo pequeño"
+              },
+              "task": {
+                "en": "Speak to two or three classmates. Ask one listener to describe the connection they heard.",
+                "es": "Habla ante dos o tres compañeros. Pide a alguien que explique la conexión que escuchó."
+              }
+            },
+            {
+              "name": {
+                "en": "Ready to share",
+                "es": "Ante la clase"
+              },
+              "task": {
+                "en": "If you want to, volunteer to share with the class. Start with your opening and pause.",
+                "es": "Si quieres, comparte con la clase. Di tu frase inicial y haz una pausa."
+              }
+            }
+          ],
+          "intro": {
+            "en": "Choose an object you’re comfortable talking about. Keep the same opening for each audience.",
+            "es": "Elige un objeto del que te sientas cómodo hablando. Usa el mismo inicio con cada público."
+          },
+          "frame": {
+            "en": "“This ___ represents ___ because ___.”",
+            "es": "«Este objeto representa ___ porque ___»."
+          },
+          "tried": {
+            "en": "I tried it",
+            "es": "Ya lo intenté"
+          },
+          "again": {
+            "en": "I tried it again",
+            "es": "Lo intenté otra vez"
+          },
+          "triedCount": {
+            "en": "tried {n}×",
+            "es": "ensayado {n}×"
+          },
+          "after": {
+            "en": "What helped you begin? Try again here or choose another audience.",
+            "es": "¿Qué te ayudó a empezar? Inténtalo otra vez o elige otro público."
+          },
+          "note": {
+            "en": "Any level or approved alternative is fine. Start anywhere, repeat any level, and stop when you’re ready. You never have to share how you feel. No mic or grade. Class presentations are separate.",
+            "es": "Puedes elegir cualquier nivel o una alternativa autorizada. Empieza donde quieras, repite cualquier nivel y para cuando quieras. Nunca tienes que contar cómo te sientes. Sin micrófono ni nota. Las presentaciones de clase son aparte."
+          },
+          "counts": true
+        },
+        "c09": {
+          "kind": "plan",
+          "place": "top",
+          "pick": 2,
+          "label": {
+            "en": "My speaking plan",
+            "es": "Mi plan"
+          },
+          "title": {
+            "en": "What will you try?",
+            "es": "¿Qué vas a intentar?"
+          },
+          "intro": {
+            "en": "Choose two strategies. Select one again to remove it.",
+            "es": "Elige dos estrategias. Vuelve a elegir una para quitarla."
+          },
+          "options": {
+            "en": [
+              "Prepare a short opening",
+              "Rehearse it twice aloud",
+              "Pause and breathe comfortably",
+              "Use helpful self-talk",
+              "Focus on one message"
+            ],
+            "es": [
+              "Preparar un inicio breve",
+              "Ensayarlo dos veces en voz alta",
+              "Hacer una pausa y respirar con calma",
+              "Hablarme con amabilidad",
+              "Centrarme en una idea"
+            ]
+          },
+          "summaryTitle": {
+            "en": "My next speech",
+            "es": "Mi próximo discurso"
+          },
+          "journal": {
+            "en": "Write both in your class journal. When will you use each one?",
+            "es": "Anota ambas en tu diario de clase. ¿Cuándo usarás cada una?"
+          },
+          "story": {
+            "skip": {
+              "en": "Read how Mateo’s story ends",
+              "es": "Lee cómo termina la historia de Mateo"
+            },
+            "image": {
+              "src": "media/art/m1/why-mateo-960.webp",
+              "srcset": "media/art/m1/why-mateo-480.webp 480w, media/art/m1/why-mateo-960.webp 960w, media/art/m1/why-mateo-1600.webp 1600w",
+              "w": 960,
+              "h": 417,
+              "alt": {
+                "en": "Mateo holds a note card as his classmates listen.",
+                "es": "Mateo sostiene una tarjeta frente a sus compañeros."
+              }
+            },
+            "kick": {
+              "en": "Back in class",
+              "es": "De vuelta en clase"
+            },
+            "title": {
+              "en": "Mateo begins.",
+              "es": "Mateo empieza."
+            },
+            "text": {
+              "en": "His heart is still racing. Mateo takes a breath, glances at “Grandma” on his card and looks up.",
+              "es": "El corazón aún le late rápido. Mateo respira, mira la palabra «Abuela» en su tarjeta y levanta la vista."
+            },
+            "quote": {
+              "text": {
+                "en": "“This key reminds me of my grandma because she taught me how to fix bikes.”",
+                "es": "«Esta llave me recuerda a mi abuela porque ella me enseñó a reparar bicicletas.»"
+              }
+            },
+            "duke": {
+              "name": {
+                "en": "The Bulldog Speaking Way",
+                "es": "El estilo Bulldog"
+              },
+              "portrait": "media/companion/duke-portrait-640.webp",
+              "text": {
+                "en": "“Confidence doesn’t mean you aren’t nervous. It means you’re willing to take the next step, even when you are.”",
+                "es": "«Tener confianza no significa que no sientas nervios. Significa que estás dispuesto a dar el siguiente paso incluso cuando los sientes»."
+              }
+            }
+          }
+        }
+      },
+      "rcHeld": "Lesson-inclusive preview RC (Dec 17): Learning Studio view off. Its new English wording has no recorded Instructor Approval (Dec 16 review = recommendations). The approved lesson itself is unchanged and fully available. Smallest fix: Steven approves the Studio wording, then set on: true."
+    },
+    "u1-delivery-fundamentals": {
+      "on": false,
+      "status": "fifth PRIVATE pilot (overnight sprint, Dec 16): Delivery Fundamentals (Lesson 1.7) as an integrated Learning Studio from ChatGPT's Version 2 design and Mr. Bennett's START-HERE brief: See it. Hear it. Try it. Reflect on it. Card ids, approved lesson text, scored checks, scoring and saved progress unchanged. Take B (the old recording) is rejected and never used; the three dedicated Maya examples are text alternatives until cleared recordings exist. Wording is the design's (EN/ES) except where marked; Spanish awaits fluent review.",
+      "stages": [
+        {
+          "name": {
+            "en": "See it",
+            "es": "Míralo"
+          },
+          "cards": [
+            "c01",
+            "c02"
+          ]
+        },
+        {
+          "name": {
+            "en": "Hear it",
+            "es": "Escúchalo"
+          },
+          "cards": [
+            "c03"
+          ]
+        },
+        {
+          "name": {
+            "en": "Try it",
+            "es": "Pruébalo"
+          },
+          "cards": [
+            "c04",
+            "c05",
+            "c06",
+            "c07",
+            "c08"
+          ]
+        },
+        {
+          "name": {
+            "en": "Reflect on it",
+            "es": "Reflexiona"
+          },
+          "cards": [
+            "c09"
+          ]
+        }
+      ],
+      "criteria": {
+        "status": "Claude's draft from the lesson's approved objectives and the proposed revised objective (not applied), for Mr. Bennett's review; Spanish awaiting fluent review",
+        "items": [
+          {
+            "en": "I can use my voice, pace and pauses to make the key idea easy to hear.",
+            "es": "Puedo usar la voz, el ritmo y las pausas para que la idea clave se oiga bien."
+          },
+          {
+            "en": "I can choose a posture and a way to connect with my audience that fit me and my message.",
+            "es": "Puedo elegir una postura y una forma de conectar con el público que vayan conmigo y con mi mensaje."
+          },
+          {
+            "en": "I can ask a listener what came through instead of guessing from a glance.",
+            "es": "Puedo preguntar a quien escucha qué entendió en lugar de adivinarlo por una mirada."
+          }
+        ]
+      },
+      "practice": {
+        "c07": {
+          "status": "from the Delivery Fundamentals v2 design (One opening. Two takes.); Claude's adaptation for review",
+          "steps": [
+            {
+              "en": "Choose one adjustment.",
+              "es": "Elige un ajuste."
+            },
+            {
+              "en": "Say your opening once as you normally would, then again with the change. Keep the words the same.",
+              "es": "Di tu inicio una vez como siempre y otra vez con el cambio. Usa las mismas palabras."
+            },
+            {
+              "en": "Which detail was easiest to notice? Say that part from memory.",
+              "es": "¿Qué detalle destacaba más? Repite esa parte de memoria."
+            }
+          ]
+        }
+      },
+      "interact": {
+        "status": "components from the Delivery Fundamentals v2 design (js/studio-kit.js); page memory only, never scored, stored or required. Scored walkthrough questions on c01, c03, c04 and c05 are kept as they are; components sit beside them.",
+        "c01": {
+          "kind": "takes",
+          "place": "top",
+          "speaker": "Maya",
+          "label": {
+            "en": "Four or five?",
+            "es": "¿Las cuatro o las cinco?"
+          },
+          "intro": {
+            "en": "Maya makes a club announcement. Jordan writes down 5:00. Compare three takes of the same two sentences, then decide.",
+            "es": "Maya anuncia una reunión del club. Jordan anota las 5:00. Compara tres intentos de las mismas dos oraciones y decide."
+          },
+          "takesLabel": {
+            "en": "Maya’s takes",
+            "es": "Intentos de Maya"
+          },
+          "listen": {
+            "en": "Listen",
+            "es": "Escuchar"
+          },
+          "takes": [
+            {
+              "id": "A",
+              "label": {
+                "en": "Take A",
+                "es": "Intento A"
+              },
+              "words": {
+                "en": [
+                  {
+                    "w": "The",
+                    "fast": true
+                  },
+                  {
+                    "w": "meeting",
+                    "fast": true
+                  },
+                  {
+                    "w": "starts",
+                    "fast": true
+                  },
+                  {
+                    "w": "at",
+                    "fast": true
+                  },
+                  {
+                    "w": "four.",
+                    "fast": true
+                  },
+                  {
+                    "w": "Bring",
+                    "fast": true
+                  },
+                  {
+                    "w": "your",
+                    "fast": true
+                  },
+                  {
+                    "w": "notebook.",
+                    "fast": true
+                  }
+                ],
+                "es": [
+                  {
+                    "w": "La",
+                    "fast": true
+                  },
+                  {
+                    "w": "reunión",
+                    "fast": true
+                  },
+                  {
+                    "w": "empieza",
+                    "fast": true
+                  },
+                  {
+                    "w": "a",
+                    "fast": true
+                  },
+                  {
+                    "w": "las",
+                    "fast": true
+                  },
+                  {
+                    "w": "cuatro.",
+                    "fast": true
+                  },
+                  {
+                    "w": "Trae",
+                    "fast": true
+                  },
+                  {
+                    "w": "tu",
+                    "fast": true
+                  },
+                  {
+                    "w": "cuaderno.",
+                    "fast": true
+                  }
+                ]
+              },
+              "desc": {
+                "en": "Slightly rushed: “The meeting starts at four. Bring your notebook.” No pause between the sentences.",
+                "es": "Un poco apresurado: «La reunión empieza a las cuatro. Trae tu cuaderno». Sin pausa entre las oraciones."
+              }
+            },
+            {
+              "id": "B",
+              "label": {
+                "en": "Take B",
+                "es": "Intento B"
+              },
+              "words": {
+                "en": [
+                  {
+                    "w": "The"
+                  },
+                  {
+                    "w": "meeting"
+                  },
+                  {
+                    "w": "starts"
+                  },
+                  {
+                    "w": "at"
+                  },
+                  {
+                    "w": "four.",
+                    "stress": true,
+                    "pause": "1 s"
+                  },
+                  {
+                    "w": "Bring"
+                  },
+                  {
+                    "w": "your"
+                  },
+                  {
+                    "w": "notebook."
+                  }
+                ],
+                "es": [
+                  {
+                    "w": "La"
+                  },
+                  {
+                    "w": "reunión"
+                  },
+                  {
+                    "w": "empieza"
+                  },
+                  {
+                    "w": "a"
+                  },
+                  {
+                    "w": "las"
+                  },
+                  {
+                    "w": "cuatro.",
+                    "stress": true,
+                    "pause": "1 s"
+                  },
+                  {
+                    "w": "Trae"
+                  },
+                  {
+                    "w": "tu"
+                  },
+                  {
+                    "w": "cuaderno."
+                  }
+                ]
+              },
+              "desc": {
+                "en": "Clear: emphasis on “four,” then a one-second pause before “Bring your notebook.”",
+                "es": "Claro: énfasis en «cuatro» y una pausa de un segundo antes de «Trae tu cuaderno»."
+              }
+            },
+            {
+              "id": "C",
+              "label": {
+                "en": "Take C",
+                "es": "Intento C"
+              },
+              "words": {
+                "en": [
+                  {
+                    "w": "The"
+                  },
+                  {
+                    "w": "meeting"
+                  },
+                  {
+                    "w": "starts"
+                  },
+                  {
+                    "w": "at"
+                  },
+                  {
+                    "w": "four."
+                  },
+                  {
+                    "w": "Bring"
+                  },
+                  {
+                    "w": "your",
+                    "stress": true
+                  },
+                  {
+                    "w": "notebook."
+                  }
+                ],
+                "es": [
+                  {
+                    "w": "La"
+                  },
+                  {
+                    "w": "reunión"
+                  },
+                  {
+                    "w": "empieza"
+                  },
+                  {
+                    "w": "a"
+                  },
+                  {
+                    "w": "las"
+                  },
+                  {
+                    "w": "cuatro."
+                  },
+                  {
+                    "w": "Trae"
+                  },
+                  {
+                    "w": "tu",
+                    "stress": true
+                  },
+                  {
+                    "w": "cuaderno."
+                  }
+                ]
+              },
+              "desc": {
+                "en": "Emphasis on “your”: “Bring your notebook,” not someone else’s.",
+                "es": "Énfasis en «tu»: «Trae tu cuaderno», no el de otra persona."
+              }
+            }
+          ],
+          "question": {
+            "en": "What time should Jordan arrive?",
+            "es": "¿A qué hora debe llegar Jordan?"
+          },
+          "options": {
+            "en": [
+              "4:00",
+              "5:00",
+              "I missed the time"
+            ],
+            "es": [
+              "4:00",
+              "5:00",
+              "No capté la hora"
+            ]
+          },
+          "best": 0,
+          "feedback": {
+            "en": [
+              "Four. What helped you catch it? Compare Take A and Take B and look at the space after “four.”",
+              "Jordan thought so too, after a rushed announcement. Open Take B and look at the pause after “four.”",
+              "Open Take B: the emphasis and the pause make the time easy to catch. Take C moves the stress to what to bring."
+            ],
+            "es": [
+              "A las cuatro. ¿Qué te ayudó a entenderlo? Compara el intento A y el B y fíjate en el espacio después de «cuatro».",
+              "Jordan también lo pensó, tras un anuncio apresurado. Abre el intento B y fíjate en la pausa después de «cuatro».",
+              "Abre el intento B: el énfasis y la pausa hacen que la hora se capte. El intento C pasa el énfasis a lo que hay que traer."
+            ]
+          },
+          "qa": {
+            "en": "Take audio held: the original Take B clip is rejected (Mr. Bennett, Dec 15: “dot” before four, too little stress). Replacement scripts A/B/C await approval; students see text alternatives only.",
+            "es": "Audio de los intentos retenido: el intento B original fue rechazado. Los guiones de reemplazo esperan aprobación."
+          }
+        },
+        "c03": {
+          "kind": "rehearse",
+          "place": "top",
+          "label": {
+            "en": "Voice controls",
+            "es": "Controles de voz"
+          },
+          "cardLabel": {
+            "en": "REHEARSAL CARD",
+            "es": "TARJETA DE ENSAYO"
+          },
+          "words": {
+            "en": [
+              "The",
+              "meeting",
+              "starts",
+              "at",
+              "four.",
+              "Bring",
+              "your",
+              "notebook."
+            ],
+            "es": [
+              "La",
+              "reunión",
+              "empieza",
+              "a",
+              "las",
+              "cuatro.",
+              "Trae",
+              "tu",
+              "cuaderno."
+            ]
+          },
+          "stressAt": {
+            "en": [
+              4,
+              7
+            ],
+            "es": [
+              5,
+              8
+            ]
+          },
+          "guide": {
+            "en": "Guide my reading",
+            "es": "Guiar mi lectura"
+          },
+          "stop": {
+            "en": "Stop",
+            "es": "Detener"
+          },
+          "stressNote": {
+            "en": [
+              "Stress “four” when someone asks when to arrive.",
+              "Stress “notebook” when someone asks what to bring."
+            ],
+            "es": [
+              "Destaca «cuatro» si preguntan a qué hora llegar.",
+              "Destaca «cuaderno» si preguntan qué llevar."
+            ]
+          },
+          "volumeNote": {
+            "en": "Changing the word you stress is one way to vary your voice. Try it at a comfortable volume a listener can hear.",
+            "es": "Cambiar la palabra que destacas es una forma de variar la voz. Usa un volumen cómodo y audible."
+          },
+          "slidersTitle": {
+            "en": "Set the pace of your reading guide",
+            "es": "Ajusta el ritmo de la guía de lectura"
+          },
+          "paceLabel": {
+            "en": "Pace",
+            "es": "Ritmo"
+          },
+          "gapLabel": {
+            "en": "Pause before “Bring”",
+            "es": "Pausa antes de «Trae»"
+          },
+          "slidersNote": {
+            "en": "The guide highlights each word at this pace, with the pause after the first sentence. Read along aloud. No audio and no recording.",
+            "es": "La guía resalta cada palabra a este ritmo, con la pausa después de la primera oración. Lee en voz alta. Sin audio y sin grabación."
+          },
+          "focusTitle": {
+            "en": "Your turn to add emphasis",
+            "es": "Te toca dar énfasis"
+          },
+          "focusOptions": {
+            "en": [
+              "Meeting time",
+              "What to bring"
+            ],
+            "es": [
+              "Hora de la reunión",
+              "Qué llevar"
+            ]
+          },
+          "qa": {
+            "en": "The design's remix of Maya's second take used the rejected Take B audio; here the sliders drive the visual reading guide only.",
+            "es": "La mezcla del diseño usaba el audio rechazado; aquí los controles solo mueven la guía visual."
+          }
+        },
+        "c04": {
+          "kind": "explore",
+          "place": "top",
+          "label": {
+            "en": "Four ways to connect",
+            "es": "Cuatro formas de conectar"
+          },
+          "question": {
+            "en": "Try one way to connect.",
+            "es": "Prueba una forma de conectar."
+          },
+          "tryLabel": {
+            "en": "Try it",
+            "es": "Inténtalo"
+          },
+          "items": {
+            "en": [
+              {
+                "label": "Gaze",
+                "img": "media/learn-studio/u1-delivery-v2-connect-gaze.webp",
+                "alt": "Maya looks up from her note card toward a classmate and gestures with her open hand.",
+                "say": "Choose a comfortable spot in the room. Look up from your notes as you say “four.” Direct eye contact is optional."
+              },
+              {
+                "label": "Posture",
+                "img": "media/learn-studio/u1-delivery-v2-connect-posture.webp",
+                "alt": "Maya stands with her feet apart and her shoulders relaxed, holding a note card.",
+                "say": "Sit or stand in a stable position. Relax your shoulders and try the announcement again."
+              },
+              {
+                "label": "Gesture",
+                "img": "media/learn-studio/u1-delivery-v2-connect-gesture.webp",
+                "alt": "Maya holds up a blue notebook and points to it.",
+                "say": "Say “Bring your notebook.” Point to a notebook as you name it. How does the gesture help?"
+              },
+              {
+                "label": "Volume",
+                "img": "media/learn-studio/u1-delivery-v2-connect-volume.webp",
+                "alt": "Maya speaks toward classmates at the back of the room, one hand raised beside her mouth.",
+                "say": "Ask someone in the back row, “What time did you hear?” If needed, move closer or use a microphone. Keep your voice comfortable."
+              }
+            ],
+            "es": [
+              {
+                "label": "Mirada",
+                "img": "media/learn-studio/u1-delivery-v2-connect-gaze.webp",
+                "alt": "Maya levanta la vista de su tarjeta hacia un compañero y hace un gesto con la mano abierta.",
+                "say": "Elige un punto cómodo del salón. Levanta la vista al decir «cuatro». El contacto visual es opcional."
+              },
+              {
+                "label": "Postura",
+                "img": "media/learn-studio/u1-delivery-v2-connect-posture.webp",
+                "alt": "Maya está de pie con los pies separados y los hombros relajados, con una tarjeta en la mano.",
+                "say": "Busca una posición estable, de pie o en una silla. Relaja los hombros y repite el anuncio."
+              },
+              {
+                "label": "Gesto",
+                "img": "media/learn-studio/u1-delivery-v2-connect-gesture.webp",
+                "alt": "Maya levanta un cuaderno azul y lo señala.",
+                "say": "Di «Trae tu cuaderno». Señala un cuaderno al nombrarlo. ¿Cómo ayuda el gesto?"
+              },
+              {
+                "label": "Volumen",
+                "img": "media/learn-studio/u1-delivery-v2-connect-volume.webp",
+                "alt": "Maya habla hacia los compañeros del fondo del salón, con una mano junto a la boca.",
+                "say": "Pregunta a alguien de la última fila: «¿Qué hora escuchaste?». Si hace falta, acércate o usa un micrófono. Evita forzar la voz."
+              }
+            ]
+          },
+          "context": {
+            "en": "Gaze and movement vary across people and cultures. Use your approved supports.",
+            "es": "La mirada y el movimiento varían según la persona y la cultura. Usa tus apoyos autorizados."
+          },
+          "after": {
+            "en": "**What does a glance tell you?** Jordan looks down. He might be writing the time or thinking. Ask what he heard before drawing a conclusion.",
+            "es": "**¿Qué te dice una mirada?** Jordan mira hacia abajo. Quizá está anotando la hora o pensando. Pregúntale qué oyó antes de sacar conclusiones."
+          },
+          "status": "Volume photo (hand by the mouth) accepted by the user as symbolic, Dec 16 07:09 CT; the release guard still needs a recorded art approval for the four photos before any preview."
+        },
+        "c06": {
+          "kind": "check",
+          "place": "top",
+          "label": {
+            "en": "Practice question",
+            "es": "Pregunta de práctica"
+          },
+          "status": "the design's new Quick Check item 3. Held as PRACTICE, not scored: adding it to M1L07 changes the approved card-check set and the code (decision).",
+          "kick": {
+            "en": "Warm-up · What came through?",
+            "es": "Calentamiento · ¿Qué se entendió?"
+          },
+          "prompt": {
+            "en": "Jordan looks away while Maya speaks. How could Maya find out what came through?",
+            "es": "Jordan aparta la mirada mientras Maya habla. ¿Cómo puede Maya averiguar qué entendió?"
+          },
+          "options": {
+            "en": [
+              "Assume Jordan lost interest.",
+              "Ask Jordan to look directly at her the whole time.",
+              "Ask, “What time did you hear?”"
+            ],
+            "es": [
+              "Suponer que Jordan perdió el interés.",
+              "Pedirle que la mire todo el tiempo.",
+              "Preguntar: «¿Qué hora escuchaste?»"
+            ]
+          },
+          "best": 2,
+          "right": {
+            "en": "That’s right.",
+            "es": "Correcto."
+          },
+          "retry": {
+            "en": "Take another look.",
+            "es": "Revisa tu respuesta."
+          },
+          "feedback": {
+            "en": "A glance can mean many things. Asking about the time checks the message directly.",
+            "es": "Una mirada puede significar muchas cosas. Preguntar la hora permite comprobar el mensaje directamente."
+          },
+          "note": {
+            "en": "Practice only: this question is not part of your score. The Quick Check below works as before.",
+            "es": "Solo práctica: esta pregunta no cuenta en tu resultado. La comprobación de abajo funciona como siempre."
+          }
+        },
+        "c07": {
+          "kind": "twotakes",
+          "place": "top",
+          "counts": true,
+          "label": {
+            "en": "One opening. Two takes.",
+            "es": "Un inicio. Dos intentos."
+          },
+          "pickTitle": {
+            "en": "Pick one adjustment.",
+            "es": "Elige un ajuste."
+          },
+          "adjust": {
+            "en": [
+              "Pause after the time",
+              "Emphasize what to bring",
+              "Use a gesture",
+              "Adjust posture or gaze",
+              "Adjust volume or pace"
+            ],
+            "es": [
+              "Pausa después de la hora",
+              "Destaca qué llevar",
+              "Usa un gesto",
+              "Ajusta la postura o la mirada",
+              "Ajusta el volumen o el ritmo"
+            ]
+          },
+          "modeLabel": {
+            "en": "How you’ll practice",
+            "es": "Cómo vas a practicar"
+          },
+          "modes": {
+            "en": [
+              "Solo",
+              "Partner"
+            ],
+            "es": [
+              "A solas",
+              "En pareja"
+            ]
+          },
+          "line": {
+            "en": "“Meet me in the library at three. Bring your first draft.”",
+            "es": "«Nos vemos en la biblioteca a las tres. Trae tu primer borrador»."
+          },
+          "own": {
+            "en": "Or use your own speech opening.",
+            "es": "También puedes usar tu propio inicio."
+          },
+          "rounds": {
+            "en": [
+              "Take 1",
+              "Take 2",
+              "Compare"
+            ],
+            "es": [
+              "Intento 1",
+              "Intento 2",
+              "Compara"
+            ]
+          },
+          "round1": {
+            "en": "Say the opening as you normally would.",
+            "es": "Di el inicio como lo harías normalmente."
+          },
+          "round2suffix": {
+            "en": ". Keep the words the same.",
+            "es": ". Usa las mismas palabras."
+          },
+          "compare": {
+            "en": [
+              "Which detail was easiest to notice? Say that part from memory.",
+              "Ask which idea stood out and why. Switch roles."
+            ],
+            "es": [
+              "¿Qué detalle destacaba más? Repite esa parte de memoria.",
+              "Pregunta qué idea destacó y por qué. Cambien de papel."
+            ]
+          },
+          "next": {
+            "en": [
+              "Try the change",
+              "Compare takes",
+              "Repeat"
+            ],
+            "es": [
+              "Prueba el cambio",
+              "Compara",
+              "Repetir"
+            ]
+          },
+          "note": {
+            "en": "No recording or grade. Approved alternatives welcome.",
+            "es": "Sin grabación ni nota. Puedes usar una alternativa autorizada."
+          }
+        },
+        "c09": {
+          "kind": "closing",
+          "place": "top",
+          "label": {
+            "en": "Reflect on it",
+            "es": "Reflexiona"
+          },
+          "who": {
+            "en": "The Bulldog Speaking Way",
+            "es": "El estilo Bulldog"
+          },
+          "portrait": "media/companion/duke-portrait-640.webp",
+          "title": {
+            "en": "Make the important part easy to hear.",
+            "es": "Haz que se entienda lo importante."
+          },
+          "promptH": {
+            "en": "In your journal",
+            "es": "En tu diario"
+          },
+          "prompt": {
+            "en": "Finish this thought: “I want listeners to remember ___. I’ll help by ___.”",
+            "es": "Completa: «Quiero que recuerden ___. Para ayudar, voy a ___»."
+          },
+          "note": {
+            "en": "Think, talk or write. Nothing is saved.",
+            "es": "Piénsalo, coméntalo o escríbelo. No se guarda nada."
+          }
+        }
+      },
+      "rcHeld": "Lesson-inclusive preview RC (Dec 17): Learning Studio view off. Its new English wording has no recorded Instructor Approval (Dec 16 review = recommendations). The approved lesson itself is unchanged and fully available. Smallest fix: Steven approves the Studio wording, then set on: true."
+    },
+    "u1-speaking-way": {
+      "on": true,
+      "status": "sixth PRIVATE pilot (Dec 16, Steven Bennett's approved implementation round): 1.8 PVLEGS V6 as an integrated Learning Studio over the existing lesson (u1-speaking-way, code M1L08). Card ids, approved lesson text and saved progress are unchanged; earlier answers are never deleted. V6's two first-try checks (Voice, Gestures) replace the outdated M1L08 checks under the Dec 16 grading policy (data/learn/card-checks/u1.json lessons.u1-speaking-way.staged, scoring \"replace\"; college c05 kept; earlier finished codes still shown). No pilot storage is read or imported. Device voice is provisional. The design's scene and Duke artwork are not used (no publication approval); Maya's cleared portrait and the existing Duke portrait are.",
+      "heading": {
+        "number": "1.8",
+        "title": {
+          "en": "PVLEGS",
+          "es": "PVLEGS"
+        },
+        "subtitle": {
+          "en": "The Bulldog Speaking Way",
+          "es": "La manera Bulldog de hablar"
+        }
+      },
+      "stages": [
+        {
+          "name": {
+            "en": "Meet PVLEGS",
+            "es": "Conoce PVLEGS"
+          },
+          "cards": [
+            "c01"
+          ]
+        },
+        {
+          "name": {
+            "en": "Model",
+            "es": "Modelo"
+          },
+          "cards": [
+            "c02"
+          ]
+        },
+        {
+          "name": {
+            "en": "Try each skill",
+            "es": "Prueba cada habilidad"
+          },
+          "cards": [
+            "c03"
+          ]
+        },
+        {
+          "name": {
+            "en": "Practice Studio",
+            "es": "Taller de práctica"
+          },
+          "cards": [
+            "c04"
+          ]
+        },
+        {
+          "name": {
+            "en": "Apply and reflect",
+            "es": "Aplica y reflexiona"
+          },
+          "cards": [
+            "c05",
+            "c06"
+          ]
+        }
+      ],
+      "criteria": {
+        "status": "Claude's draft from the lesson's approved objectives and the V6 design, for Mr. Bennett's review; Spanish awaiting fluent review",
+        "items": [
+          {
+            "en": "I can name the six PVLEGS skills and what each one does for the audience.",
+            "es": "Puedo nombrar las seis habilidades de PVLEGS y lo que cada una hace por el público."
+          },
+          {
+            "en": "I can rehearse one short speech and strengthen two skills in each round.",
+            "es": "Puedo ensayar un discurso corto y fortalecer dos habilidades en cada ronda."
+          },
+          {
+            "en": "I can name one strength and one skill to try next, for myself or a classmate.",
+            "es": "Puedo nombrar una fortaleza y una habilidad para intentar después, para mí o para un compañero."
+          }
+        ]
+      },
+      "interact": {
+        "c01": {
+          "kind": "deck",
+          "place": "top",
+          "label": {
+            "en": "The six PVLEGS skills",
+            "es": "Las seis habilidades de PVLEGS"
+          },
+          "status": "from the 1.8 PVLEGS V6 design (Dec 16, supersedes earlier designs); Spanish draft, fluent review pending",
+          "intro": {
+            "en": "How do you help a whole room follow your speech? These six letters stand for six skills you can practice. You’ll try each one with Maya’s speech, then give your own.",
+            "es": "¿Cómo logras que todo el salón siga tu discurso? Las seis letras vienen de los nombres en inglés. Practicarás cada habilidad con el discurso de Maya y luego darás el tuyo."
+          },
+          "skills": [
+            {
+              "name": {
+                "en": "Poise",
+                "es": "Compostura"
+              },
+              "line": 0,
+              "def": {
+                "en": "Settle before you begin and recover if you lose your place.",
+                "es": "Prepárate antes de empezar y recupera el hilo si te pierdes."
+              },
+              "tryit": {
+                "en": "Take a breath. Settle into a comfortable position. Wait one beat before your opening question.",
+                "es": "Respira. Busca una postura cómoda. Espera un momento antes de la pregunta inicial."
+              },
+              "why": {
+                "en": "A steady start gives the room time to settle with you.",
+                "es": "Un inicio tranquilo da tiempo al grupo para concentrarse."
+              },
+              "check": {
+                "en": "Did you give yourself a moment before your first word? Lose your place on purpose: pause, find “bench” in your notes and pick up there.",
+                "es": "¿Te diste un momento antes de la primera palabra? Pierde el hilo a propósito: haz una pausa, busca «banca» en tus notas y continúa."
+              }
+            },
+            {
+              "name": {
+                "en": "Voice",
+                "es": "Voz"
+              },
+              "line": 1,
+              "def": {
+                "en": "Speak clearly enough for the back row to hear every word.",
+                "es": "Habla con claridad para que se oiga cada palabra hasta el fondo."
+              },
+              "tryit": {
+                "en": "Aim the last word at the back row. Keep your volume steady through the end. Use a mic if helpful.",
+                "es": "Dirige la última palabra al fondo del salón. Mantén el volumen hasta el final. Usa un micrófono si te ayuda."
+              },
+              "why": {
+                "en": "The final word tells us why the bench matters.",
+                "es": "La última palabra explica por qué importa la banca."
+              },
+              "check": {
+                "en": "Was “empty” as clear as “bench”? With a partner, ask them to repeat the last word from across the room.",
+                "es": "¿Se oyó «vacía» tan bien como «banca»? En pareja, pide que repitan la última palabra desde el fondo."
+              }
+            },
+            {
+              "name": {
+                "en": "Life",
+                "es": "Expresión"
+              },
+              "line": 2,
+              "def": {
+                "en": "Use your tone to show how you feel about an idea.",
+                "es": "Usa el tono para expresar lo que sientes sobre una idea."
+              },
+              "tryit": {
+                "en": "Let us hear your surprise. Give “twelve” a lift in pitch and stretch it just a little.",
+                "es": "Deja que se oiga tu sorpresa. Sube un poco el tono y alarga la palabra «doce»."
+              },
+              "why": {
+                "en": "A change in pitch lets the audience hear what surprised you.",
+                "es": "Un cambio de tono permite oír lo que te sorprendió."
+              },
+              "check": {
+                "en": "Could someone hear your surprise on “twelve”? Try it once as ordinary news and once as a discovery.",
+                "es": "¿Se oyó la sorpresa al decir «doce»? Dilo primero como algo común y luego como un descubrimiento."
+              }
+            },
+            {
+              "name": {
+                "en": "Eye contact",
+                "es": "Mirada"
+              },
+              "line": 3,
+              "def": {
+                "en": "Direct your message toward different parts of the room. Direct eye contact is optional.",
+                "es": "Dirige tu mensaje a distintas zonas del salón. El contacto visual directo es opcional."
+              },
+              "tryit": {
+                "en": "Glance at “board” on your notes. Deliver the sentence toward a different section of the room. A landmark works too.",
+                "es": "Busca «tablero» en tus notas. Di la oración hacia otra zona del salón. También puedes mirar un punto fijo."
+              },
+              "why": {
+                "en": "Turning toward another section helps include more of the room.",
+                "es": "Al orientarte hacia otra zona, incluyes a más personas."
+              },
+              "check": {
+                "en": "Could you share the thought toward the room using your notes as needed? Use two room landmarks or turn your body toward the audience; direct eye contact is optional.",
+                "es": "¿Pudiste dirigir la idea al público y usar tus notas cuando te hizo falta? Usa dos puntos del salón u orienta el cuerpo hacia el público; el contacto visual directo es opcional."
+              }
+            },
+            {
+              "name": {
+                "en": "Gestures",
+                "es": "Gestos"
+              },
+              "line": 2,
+              "def": {
+                "en": "Use movement to help people picture an idea.",
+                "es": "Usa movimientos para que el público imagine una idea."
+              },
+              "tryit": {
+                "en": "Spread your hands on “twelve” to show growth, or point to a drawing of the group.",
+                "es": "Separa las manos al decir «doce» para mostrar el crecimiento o señala un dibujo del grupo."
+              },
+              "why": {
+                "en": "Your hands can show how quickly the club grew.",
+                "es": "Tus manos pueden mostrar lo rápido que creció el club."
+              },
+              "check": {
+                "en": "Did the movement match “twelve”? Time it to the word, then rest.",
+                "es": "¿Coincidió el movimiento con «doce»? Hazlo al decir la palabra y luego descansa."
+              }
+            },
+            {
+              "name": {
+                "en": "Speed",
+                "es": "Ritmo"
+              },
+              "line": 0,
+              "def": {
+                "en": "Choose when to slow down, speed up or pause.",
+                "es": "Elige cuándo hablar más despacio, acelerar o hacer una pausa."
+              },
+              "tryit": {
+                "en": "Ask the question. Count two silent beats before you say “On Monday…”",
+                "es": "Haz la pregunta. Cuenta dos tiempos en silencio antes de decir «El lunes…»."
+              },
+              "why": {
+                "en": "Silence gives people time to picture their own answer.",
+                "es": "El silencio da tiempo para imaginar una respuesta."
+              },
+              "check": {
+                "en": "Could someone imagine the bench before you went on? Where else would a pause help?",
+                "es": "¿Hubo tiempo para imaginar la banca antes de seguir? ¿Dónde más ayudaría una pausa?"
+              }
+            }
+          ]
+        },
+        "c02": {
+          "kind": "pausetakes",
+          "place": "top",
+          "label": {
+            "en": "Same speech. Two takes.",
+            "es": "Un discurso. Dos versiones."
+          },
+          "status": {
+            "en": "Read aloud moves a highlight at reading pace. Say the words yourself.",
+            "es": "Leer en voz alta mueve el resaltado al ritmo de lectura. Di tú las palabras."
+          },
+          "speaker": "Maya",
+          "deviceVoice": true,
+          "qa": {
+            "en": "Device voice is provisional (Dec 16): the Listen button uses the browser's own voice and appears only where one exists. No recording is used.",
+            "es": "La voz del dispositivo es provisional (16 dic.)."
+          },
+          "intro": {
+            "en": "Maya is telling her class how a chess club began. Try the first two sentences both ways. Read only the words in quotation marks. The circles are silent beats.",
+            "es": "Maya cuenta a su clase cómo nació un club de ajedrez. Prueba las dos primeras oraciones de ambas formas. Lee solo lo que está entre comillas. Los círculos indican tiempos de silencio."
+          },
+          "speech": {
+            "en": [
+              "What could you do with one empty bench?",
+              "On Monday, the bench outside our library was empty.",
+              "By Friday, twelve students had joined our lunchtime chess club.",
+              "It started with one board and a handwritten sign."
+            ],
+            "es": [
+              "¿Qué podrías hacer con una banca vacía?",
+              "El lunes, la banca frente a la biblioteca estaba vacía.",
+              "El viernes, doce estudiantes ya se habían unido al club de ajedrez del almuerzo.",
+              "Todo empezó con un tablero y un letrero escrito a mano."
+            ]
+          },
+          "takeWord": {
+            "en": "Take",
+            "es": "Versión"
+          },
+          "takeA": {
+            "en": "Go straight on",
+            "es": "Sigue de inmediato"
+          },
+          "takeB": {
+            "en": "Wait two beats",
+            "es": "Espera dos tiempos"
+          },
+          "silence": {
+            "en": "Silence",
+            "es": "Silencio"
+          },
+          "noPause": {
+            "en": "No extra pause",
+            "es": "Sin pausa adicional"
+          },
+          "readAloud": {
+            "en": "Read aloud",
+            "es": "Leer en voz alta"
+          },
+          "listen": {
+            "en": "Listen",
+            "es": "Escuchar"
+          },
+          "stop": {
+            "en": "Stop",
+            "es": "Parar"
+          },
+          "stopped": {
+            "en": "Stopped.",
+            "es": "Detenido."
+          },
+          "statusVoice": {
+            "en": "Read aloud follows a highlight. Listen uses your device’s voice.",
+            "es": "Lee siguiendo el texto resaltado. Escuchar usa la voz del dispositivo."
+          },
+          "sentence": {
+            "en": "Sentence",
+            "es": "Oración"
+          },
+          "finished": {
+            "en": "Finished",
+            "es": "Fin"
+          },
+          "beat1": {
+            "en": "Silent beat 1 of 2",
+            "es": "Silencio 1 de 2"
+          },
+          "beat2": {
+            "en": "Silent beat 2 of 2",
+            "es": "Silencio 2 de 2"
+          },
+          "voiceOff": {
+            "en": "Voice unavailable. Select Read aloud to follow the highlights yourself.",
+            "es": "Voz no disponible. Elige Leer en voz alta para seguir el texto resaltado."
+          },
+          "fullSpeech": {
+            "en": "Maya’s full speech · All four sentences",
+            "es": "Discurso completo de Maya · Las cuatro oraciones"
+          },
+          "question": {
+            "en": "Why pause?",
+            "es": "¿Por qué hacer una pausa?"
+          },
+          "questionIntro": {
+            "en": "Maya wants everyone to picture the bench before she tells the story. What does the pause in Take B give them?",
+            "es": "Maya quiere que todos imaginen la banca antes de contar la historia. ¿Qué les da la pausa de la versión B?"
+          },
+          "options": {
+            "en": [
+              "A louder final word.",
+              "A moment to imagine their own answer.",
+              "More details about the chess club."
+            ],
+            "es": [
+              "Una última palabra más fuerte.",
+              "Un momento para imaginar su propia respuesta.",
+              "Más detalles sobre el club de ajedrez."
+            ]
+          },
+          "best": 1,
+          "feedback": {
+            "en": [
+              "Volume affects how clearly people hear. The pause gives them thinking time.",
+              "Exactly. Your audience can picture an answer before the story starts.",
+              "The words stayed the same. The audience gained time to think."
+            ],
+            "es": [
+              "El volumen influye en lo que se oye. La pausa da tiempo para pensar.",
+              "Exacto. El público puede imaginar una respuesta antes de que empiece la historia.",
+              "Las palabras no cambiaron. El público ganó tiempo para pensar."
+            ]
+          },
+          "after": {
+            "en": "That’s Speed, the S in PVLEGS.",
+            "es": "Esa es la S de Speed, el ritmo."
+          },
+          "note": {
+            "en": "Practice question: not scored.",
+            "es": "Pregunta de práctica: no cuenta para la nota."
+          }
+        },
+        "c03": {
+          "kind": "skilltabs",
+          "place": "top",
+          "label": {
+            "en": "Try each skill",
+            "es": "Prueba cada habilidad"
+          },
+          "status": "from the 1.8 PVLEGS V6 design (Dec 16, supersedes earlier designs); Spanish draft, fluent review pending",
+          "speech": {
+            "en": [
+              "What could you do with one empty bench?",
+              "On Monday, the bench outside our library was empty.",
+              "By Friday, twelve students had joined our lunchtime chess club.",
+              "It started with one board and a handwritten sign."
+            ],
+            "es": [
+              "¿Qué podrías hacer con una banca vacía?",
+              "El lunes, la banca frente a la biblioteca estaba vacía.",
+              "El viernes, doce estudiantes ya se habían unido al club de ajedrez del almuerzo.",
+              "Todo empezó con un tablero y un letrero escrito a mano."
+            ]
+          },
+          "skills": [
+            {
+              "name": {
+                "en": "Poise",
+                "es": "Compostura"
+              },
+              "line": 0,
+              "def": {
+                "en": "Settle before you begin and recover if you lose your place.",
+                "es": "Prepárate antes de empezar y recupera el hilo si te pierdes."
+              },
+              "tryit": {
+                "en": "Take a breath. Settle into a comfortable position. Wait one beat before your opening question.",
+                "es": "Respira. Busca una postura cómoda. Espera un momento antes de la pregunta inicial."
+              },
+              "why": {
+                "en": "A steady start gives the room time to settle with you.",
+                "es": "Un inicio tranquilo da tiempo al grupo para concentrarse."
+              },
+              "check": {
+                "en": "Did you give yourself a moment before your first word? Lose your place on purpose: pause, find “bench” in your notes and pick up there.",
+                "es": "¿Te diste un momento antes de la primera palabra? Pierde el hilo a propósito: haz una pausa, busca «banca» en tus notas y continúa."
+              }
+            },
+            {
+              "name": {
+                "en": "Voice",
+                "es": "Voz"
+              },
+              "line": 1,
+              "def": {
+                "en": "Speak clearly enough for the back row to hear every word.",
+                "es": "Habla con claridad para que se oiga cada palabra hasta el fondo."
+              },
+              "tryit": {
+                "en": "Aim the last word at the back row. Keep your volume steady through the end. Use a mic if helpful.",
+                "es": "Dirige la última palabra al fondo del salón. Mantén el volumen hasta el final. Usa un micrófono si te ayuda."
+              },
+              "why": {
+                "en": "The final word tells us why the bench matters.",
+                "es": "La última palabra explica por qué importa la banca."
+              },
+              "check": {
+                "en": "Was “empty” as clear as “bench”? With a partner, ask them to repeat the last word from across the room.",
+                "es": "¿Se oyó «vacía» tan bien como «banca»? En pareja, pide que repitan la última palabra desde el fondo."
+              }
+            },
+            {
+              "name": {
+                "en": "Life",
+                "es": "Expresión"
+              },
+              "line": 2,
+              "def": {
+                "en": "Use your tone to show how you feel about an idea.",
+                "es": "Usa el tono para expresar lo que sientes sobre una idea."
+              },
+              "tryit": {
+                "en": "Let us hear your surprise. Give “twelve” a lift in pitch and stretch it just a little.",
+                "es": "Deja que se oiga tu sorpresa. Sube un poco el tono y alarga la palabra «doce»."
+              },
+              "why": {
+                "en": "A change in pitch lets the audience hear what surprised you.",
+                "es": "Un cambio de tono permite oír lo que te sorprendió."
+              },
+              "check": {
+                "en": "Could someone hear your surprise on “twelve”? Try it once as ordinary news and once as a discovery.",
+                "es": "¿Se oyó la sorpresa al decir «doce»? Dilo primero como algo común y luego como un descubrimiento."
+              }
+            },
+            {
+              "name": {
+                "en": "Eye contact",
+                "es": "Mirada"
+              },
+              "line": 3,
+              "def": {
+                "en": "Direct your message toward different parts of the room. Direct eye contact is optional.",
+                "es": "Dirige tu mensaje a distintas zonas del salón. El contacto visual directo es opcional."
+              },
+              "tryit": {
+                "en": "Glance at “board” on your notes. Deliver the sentence toward a different section of the room. A landmark works too.",
+                "es": "Busca «tablero» en tus notas. Di la oración hacia otra zona del salón. También puedes mirar un punto fijo."
+              },
+              "why": {
+                "en": "Turning toward another section helps include more of the room.",
+                "es": "Al orientarte hacia otra zona, incluyes a más personas."
+              },
+              "check": {
+                "en": "Could you share the thought toward the room using your notes as needed? Use two room landmarks or turn your body toward the audience; direct eye contact is optional.",
+                "es": "¿Pudiste dirigir la idea al público y usar tus notas cuando te hizo falta? Usa dos puntos del salón u orienta el cuerpo hacia el público; el contacto visual directo es opcional."
+              }
+            },
+            {
+              "name": {
+                "en": "Gestures",
+                "es": "Gestos"
+              },
+              "line": 2,
+              "def": {
+                "en": "Use movement to help people picture an idea.",
+                "es": "Usa movimientos para que el público imagine una idea."
+              },
+              "tryit": {
+                "en": "Spread your hands on “twelve” to show growth, or point to a drawing of the group.",
+                "es": "Separa las manos al decir «doce» para mostrar el crecimiento o señala un dibujo del grupo."
+              },
+              "why": {
+                "en": "Your hands can show how quickly the club grew.",
+                "es": "Tus manos pueden mostrar lo rápido que creció el club."
+              },
+              "check": {
+                "en": "Did the movement match “twelve”? Time it to the word, then rest.",
+                "es": "¿Coincidió el movimiento con «doce»? Hazlo al decir la palabra y luego descansa."
+              }
+            },
+            {
+              "name": {
+                "en": "Speed",
+                "es": "Ritmo"
+              },
+              "line": 0,
+              "def": {
+                "en": "Choose when to slow down, speed up or pause.",
+                "es": "Elige cuándo hablar más despacio, acelerar o hacer una pausa."
+              },
+              "tryit": {
+                "en": "Ask the question. Count two silent beats before you say “On Monday…”",
+                "es": "Haz la pregunta. Cuenta dos tiempos en silencio antes de decir «El lunes…»."
+              },
+              "why": {
+                "en": "Silence gives people time to picture their own answer.",
+                "es": "El silencio da tiempo para imaginar una respuesta."
+              },
+              "check": {
+                "en": "Could someone imagine the bench before you went on? Where else would a pause help?",
+                "es": "¿Hubo tiempo para imaginar la banca antes de seguir? ¿Dónde más ayudaría una pausa?"
+              }
+            }
+          ],
+          "nudge": {
+            "en": "Try all six. ✓ means you opened the skill.",
+            "es": "Prueba las seis. ✓ indica que abriste la habilidad."
+          },
+          "from": {
+            "en": "From Maya’s speech · Sentence {n} of 4",
+            "es": "Del discurso de Maya · Oración {n} de 4"
+          },
+          "whole": {
+            "en": "See the whole speech",
+            "es": "Ver el discurso completo"
+          },
+          "tryH": {
+            "en": "Try this",
+            "es": "Prueba esto"
+          },
+          "whyH": {
+            "en": "Why it matters",
+            "es": "Por qué importa"
+          },
+          "checkH": {
+            "en": "Check yourself",
+            "es": "Revisa tu práctica"
+          },
+          "tryNext": {
+            "en": "Try",
+            "es": "Practica"
+          }
+        },
+        "c04": [
+          {
+            "kind": "rounds",
+            "place": "top",
+            "counts": true,
+            "label": {
+              "en": "One speech. Three rounds.",
+              "es": "Un discurso. Tres rondas."
+            },
+            "status": "from the 1.8 PVLEGS V6 design (Dec 16, supersedes earlier designs); Spanish draft, fluent review pending",
+            "seconds": 30,
+            "intro": {
+              "en": "Choose one topic for a 30-second speech. Keep the same words in each round. You can rehearse alone or invite others. Use your usual communication supports.",
+              "es": "Elige un tema para hablar durante 30 segundos. Repite las mismas palabras en cada ronda. Puedes practicar a solas o con otras personas. Usa tus apoyos habituales."
+            },
+            "topicH": {
+              "en": "Your topic",
+              "es": "Tu tema"
+            },
+            "topics": {
+              "en": [
+                "Pitch a new school club.",
+                "Teach a move from a game.",
+                "Tell us about a first try."
+              ],
+              "es": [
+                "Propón un club escolar.",
+                "Enseña una jugada.",
+                "Cuenta tu primera experiencia con algo."
+              ]
+            },
+            "outlines": {
+              "en": [
+                "What’s missing? What would the club do? Invite us to join.",
+                "Name the goal. Show the move. Explain when it helps.",
+                "Set the scene. What surprised you? What changed?"
+              ],
+              "es": [
+                "¿Qué falta? ¿Qué haría el club? Invítanos.",
+                "Explica la meta. Muestra la jugada. ¿Cuándo sirve?",
+                "Describe la escena. ¿Qué te sorprendió? ¿Qué cambió?"
+              ]
+            },
+            "modeH": {
+              "en": "Practice setting",
+              "es": "Forma de practicar"
+            },
+            "modes": {
+              "en": [
+                "On my own",
+                "With a partner",
+                "In a small group"
+              ],
+              "es": [
+                "A solas",
+                "En pareja",
+                "En grupo pequeño"
+              ]
+            },
+            "roundsLabel": {
+              "en": "Rounds",
+              "es": "Rondas"
+            },
+            "roundNames": {
+              "en": [
+                "Round 1",
+                "Round 2",
+                "Round 3"
+              ],
+              "es": [
+                "Ronda 1",
+                "Ronda 2",
+                "Ronda 3"
+              ]
+            },
+            "rounds": [
+              {
+                "skills": {
+                  "en": "Poise and Voice",
+                  "es": "Compostura y voz"
+                },
+                "task": {
+                  "en": "Settle before you start. Send the final word to the back row.",
+                  "es": "Prepárate antes de empezar. Proyecta la última palabra hasta el fondo."
+                },
+                "ask": {
+                  "en": "Was the last word clear?",
+                  "es": "¿Se oyó la última palabra?"
+                }
+              },
+              {
+                "skills": {
+                  "en": "Life and Eye contact",
+                  "es": "Expresión y mirada"
+                },
+                "task": {
+                  "en": "Repeat the speech. Give one word extra expression and face two areas of the room.",
+                  "es": "Repite el discurso. Destaca una palabra con emoción y oriéntate hacia dos zonas."
+                },
+                "ask": {
+                  "en": "Which word sounded important?",
+                  "es": "¿Qué palabra destacó?"
+                }
+              },
+              {
+                "skills": {
+                  "en": "Gestures and Speed",
+                  "es": "Gestos y ritmo"
+                },
+                "task": {
+                  "en": "Repeat it once more. Show one idea with a gesture, then pause.",
+                  "es": "Repite una vez más. Muestra una idea con un gesto y luego haz una pausa."
+                },
+                "ask": {
+                  "en": "What idea stood out after the pause?",
+                  "es": "¿Qué idea se destacó tras la pausa?"
+                }
+              }
+            ],
+            "askWho": {
+              "en": [
+                "Ask yourself",
+                "Ask your partner",
+                "Ask your group"
+              ],
+              "es": [
+                "Pregúntate",
+                "Pregunta a tu pareja",
+                "Pregunta al grupo"
+              ]
+            },
+            "startTimer": {
+              "en": "Start timer",
+              "es": "Iniciar reloj"
+            },
+            "reset": {
+              "en": "Reset",
+              "es": "Reiniciar"
+            },
+            "note": {
+              "en": "Optional timer · No recording or grade · Direct eye contact is optional",
+              "es": "Reloj opcional · Sin grabación ni nota · El contacto visual directo es opcional"
+            }
+          },
+          {
+            "kind": "check",
+            "stagedCheck": "voice",
+            "label": {
+              "en": "Practice check: Voice",
+              "es": "Práctica: voz"
+            },
+            "status": "from the 1.8 PVLEGS V6 design (Dec 16, supersedes earlier designs); Spanish draft, fluent review pending",
+            "kick": {
+              "en": "Quick Check · Voice",
+              "es": "Comprobación rápida · Voz"
+            },
+            "prompt": {
+              "en": "Maya’s sentence: “On Monday, the bench outside our library was empty.” The back row hears “bench” clearly, but Maya’s voice fades on “empty.” What should she try first?",
+              "es": "La oración de Maya: «El lunes, la banca frente a la biblioteca estaba vacía». La última fila oye «banca» con claridad, pero la voz de Maya se apaga al decir «vacía». ¿Qué debería probar primero?"
+            },
+            "options": {
+              "en": [
+                "Pause longer before starting the sentence.",
+                "Keep her volume steady through the last word.",
+                "Point toward the bench as she speaks."
+              ],
+              "es": [
+                "Hacer una pausa más larga antes de empezar.",
+                "Mantener el volumen hasta la última palabra.",
+                "Señalar la banca mientras habla."
+              ]
+            },
+            "best": 1,
+            "right": {
+              "en": "Correct.",
+              "es": "Correcto."
+            },
+            "retry": {
+              "en": "The best choice is steady volume.",
+              "es": "La mejor opción es mantener el volumen."
+            },
+            "feedback": {
+              "en": "This is Voice. The last word carries the point, so the back row needs to hear it too.",
+              "es": "Es la voz. La última palabra comunica la idea central y también debe oírse al fondo."
+            },
+            "note": {
+              "en": "Practice for now: this question is not in your Quick Check code yet.",
+              "es": "Práctica por ahora: esta pregunta todavía no forma parte de tu código."
+            }
+          }
+        ],
+        "c06": [
+          {
+            "kind": "check",
+            "stagedCheck": "gestures",
+            "label": {
+              "en": "Practice check: Gestures",
+              "es": "Práctica: gestos"
+            },
+            "status": "from the 1.8 PVLEGS V6 design (Dec 16, supersedes earlier designs); Spanish draft, fluent review pending",
+            "kick": {
+              "en": "Quick Check · Gestures",
+              "es": "Comprobación rápida · Gestos"
+            },
+            "prompt": {
+              "en": "Jordan says, “After the storm, the narrow creek got wider.” Which movement would help the audience picture the change?",
+              "es": "Jordan dice: «Después de la tormenta, el arroyo se hizo más ancho». ¿Qué movimiento ayudaría al público a imaginar el cambio?"
+            },
+            "options": {
+              "en": [
+                "Point to the floor each time he says “creek.”",
+                "Keep both hands far apart throughout the story.",
+                "Start with his hands close together and spread them as he says “wider.”"
+              ],
+              "es": [
+                "Señalar el suelo cada vez que dice «arroyo».",
+                "Mantener las manos muy separadas durante todo el relato.",
+                "Empezar con las manos juntas y separarlas al decir «más ancho»."
+              ]
+            },
+            "best": 2,
+            "right": {
+              "en": "Correct.",
+              "es": "Correcto."
+            },
+            "retry": {
+              "en": "Try showing both widths.",
+              "es": "Prueba mostrar ambos anchos."
+            },
+            "feedback": {
+              "en": "Moving from narrow to wide lets the audience see the change as Jordan describes it. That’s Gestures.",
+              "es": "Al separar las manos, Jordan muestra el cambio mientras lo describe. Así se usan los gestos."
+            },
+            "note": {
+              "en": "Practice for now: this question is not in your Quick Check code yet.",
+              "es": "Práctica por ahora: esta pregunta todavía no forma parte de tu código."
+            }
+          },
+          {
+            "kind": "closing",
+            "label": {
+              "en": "Apply and reflect",
+              "es": "Aplica y reflexiona"
+            },
+            "status": "from the 1.8 PVLEGS V6 design (Dec 16, supersedes earlier designs); Spanish draft, fluent review pending",
+            "who": {
+              "en": "Duke",
+              "es": "Duke"
+            },
+            "portrait": "media/companion/duke-portrait-640.webp",
+            "title": {
+              "en": "Which PVLEGS skill helped your audience most?",
+              "es": "¿Qué habilidad de PVLEGS ayudó más al público?"
+            },
+            "promptH": {
+              "en": "Class journal",
+              "es": "Diario de clase"
+            },
+            "prompt": {
+              "en": "“When I tried ___, the audience could ___. Next time I’ll ___.”",
+              "es": "«Cuando probé ___, el público pudo ___. La próxima vez voy a ___»."
+            },
+            "note": {
+              "en": "Think, talk or write. Nothing is saved.",
+              "es": "Piénsalo, coméntalo o escríbelo. No se guarda nada."
+            }
+          }
+        ]
+      }
+    },
+    "u1-ethical-communication": {
+      "on": true,
+      "status": "seventh PRIVATE pilot (Dec 16 overnight round, Steven Bennett): 1.9 Ethics Studio V3 over the existing lesson u1-ethical-communication (M1L09). Card ids, approved lesson text, the scored set (c01–c07; college c09), code, saved progress and badges are unchanged. The design's two Quick Check questions are staged in data/learn/card-checks/u1.json; since the Dec 16 grading policy they replace the outdated checks (scoring \"replace\"; college card kept; earlier finished codes still shown). Practice notes are kept only on this device (speakup-studio-practice-v1); the design's own storage (private-studio-9) is never read. Maya's existing art; no new art or audio; the c10 recap recording matches the design's recap text.",
+      "heading": {
+        "number": "1.9",
+        "title": {
+          "en": "Ethics, attribution and responsible AI",
+          "es": "Ética, atribución y uso responsable de la IA"
+        }
+      },
+      "stages": [
+        {
+          "name": {
+            "en": "Explore",
+            "es": "Explora"
+          },
+          "cards": [
+            "c01",
+            "c02",
+            "c03",
+            "c04",
+            "c05",
+            "c06",
+            "c07"
+          ]
+        },
+        {
+          "name": {
+            "en": "Practice Studio",
+            "es": "Taller de práctica"
+          },
+          "cards": [
+            "c08"
+          ]
+        },
+        {
+          "name": {
+            "en": "Apply",
+            "es": "Aplica"
+          },
+          "cards": [
+            "c09",
+            "c10"
+          ]
+        }
+      ],
+      "interact": {
+        "c01": {
+          "kind": "blocks",
+          "place": "top",
+          "label": {
+            "en": "Whose words are these?",
+            "es": "¿De quién son estas palabras?"
+          },
+          "status": "from 1.9 Ethics Studio V3 (approved Dec 16, Steven Bennett; corrected Bike Club report); Spanish draft, fluent review pending (the design marks Step 1 and the Quick Check choices as a Spanish revision)",
+          "qa": {
+            "en": "Step 1 feedback clarified Dec 17 (approved by Steven Bennett, relayed by Scout): the best answer now says Maya needs to name the report whether she quotes it or puts the idea in her own words (earlier: “name the report or put the idea in her own words,” which could suggest a paraphrase needs no credit). Spanish is a draft translation of the approved English, fluent review pending.",
+            "es": "Revisión docente: ver nota en inglés."
+          },
+          "blocks": [
+            {
+              "t": "h",
+              "text": {
+                "en": "Whose words are these?",
+                "es": "¿De quién son estas palabras?"
+              }
+            },
+            {
+              "t": "pair",
+              "items": [
+                {
+                  "t": "stack",
+                  "items": [
+                    {
+                      "t": "p",
+                      "text": {
+                        "en": "Maya is giving a speech asking the school to start a Friday bike repair table.",
+                        "es": "Maya está dando un discurso para pedir que la escuela instale una mesa de reparación de bicicletas los viernes."
+                      }
+                    },
+                    {
+                      "t": "p",
+                      "text": {
+                        "en": "While planning, she read the Bike Club's April report. Here is one sentence from it.",
+                        "es": "Al preparar su discurso, leyó el informe de abril del Club de Ciclismo. Esta es una oración del informe."
+                      }
+                    },
+                    {
+                      "t": "p",
+                      "text": {
+                        "en": "Now read what Maya says in her speech. Compare the two sentences word by word.",
+                        "es": "Ahora lee lo que dice Maya en su discurso. Compara las dos oraciones palabra por palabra."
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "t": "stack",
+              "items": [
+                {
+                  "t": "source",
+                  "label": {
+                    "en": "Fictional source",
+                    "es": "Fuente ficticia"
+                  },
+                  "text": {
+                    "en": "“In April, the Bike Club fixed 12 bikes.”",
+                    "es": "«En abril, el Club de Ciclismo reparó 12 bicicletas»."
+                  },
+                  "h": {
+                    "en": "The report says",
+                    "es": "El informe dice"
+                  }
+                },
+                {
+                  "t": "box",
+                  "h": {
+                    "en": "Maya says in her speech",
+                    "es": "Maya dice en su discurso"
+                  },
+                  "text": {
+                    "en": "“The Bike Club fixed 12 bikes in April.”",
+                    "es": "«El Club de Ciclismo reparó 12 bicicletas en abril»."
+                  }
+                }
+              ]
+            },
+            {
+              "t": "ask",
+              "h": {
+                "en": "Did Maya write this sentence herself?",
+                "es": "¿Maya escribió esta oración por su cuenta?"
+              },
+              "options": {
+                "en": [
+                  "Yes. She changed the order of the words.",
+                  "No. She used the report's words and didn't say where they came from."
+                ],
+                "es": [
+                  "Sí. Cambió el orden de las palabras.",
+                  "No. Usó las palabras del informe y no dijo de dónde venían."
+                ]
+              },
+              "feedback": {
+                "en": [
+                  "Look again. Almost every word comes from the report, and Maya never says so.",
+                  "Right. Moving a few words around doesn’t make them hers. Maya needs to name the report whether she quotes it or puts the idea in her own words."
+                ],
+                "es": [
+                  "Fíjate de nuevo. Casi todas las palabras vienen del informe y Maya nunca lo menciona.",
+                  "Exacto. Cambiar el orden de algunas palabras no las convierte en suyas. Maya tiene que mencionar el informe, ya sea que lo cite o que exprese la idea con sus propias palabras."
+                ]
+              },
+              "best": 1
+            }
+          ]
+        },
+        "c03": {
+          "kind": "blocks",
+          "place": "top",
+          "label": {
+            "en": "Two honest ways to use a source",
+            "es": "Dos maneras de usar una fuente con honestidad"
+          },
+          "status": "from 1.9 Ethics Studio V3 (approved Dec 16, Steven Bennett; corrected Bike Club report); Spanish draft, fluent review pending (the design marks Step 1 and the Quick Check choices as a Spanish revision)",
+          "blocks": [
+            {
+              "t": "h",
+              "text": {
+                "en": "Two honest ways to use a source",
+                "es": "Dos maneras de usar una fuente con honestidad"
+              }
+            },
+            {
+              "t": "source",
+              "label": {
+                "en": "FICTIONAL SOURCE · Bike Club · April report",
+                "es": "FUENTE FICTICIA · Club de Ciclismo · Informe de abril"
+              },
+              "text": {
+                "en": "“In April, the Bike Club fixed 12 bikes.”",
+                "es": "«En abril, el Club de Ciclismo reparó 12 bicicletas»."
+              }
+            },
+            {
+              "t": "pair",
+              "items": [
+                {
+                  "t": "box",
+                  "h": {
+                    "en": "Quote the exact words",
+                    "es": "Cita las palabras exactas"
+                  },
+                  "text": {
+                    "en": "The Bike Club’s April report says, “In April, the Bike Club fixed 12 bikes.”",
+                    "es": "El informe de abril del Club de Ciclismo dice: «En abril, el Club de Ciclismo reparó 12 bicicletas»."
+                  }
+                },
+                {
+                  "t": "box",
+                  "h": {
+                    "en": "Paraphrase the idea",
+                    "es": "Parafrasea la idea"
+                  },
+                  "text": {
+                    "en": "According to the Bike Club’s April report, members repaired a dozen bikes that month.",
+                    "es": "Según el informe de abril del Club de Ciclismo, sus integrantes repararon una docena de bicicletas ese mes."
+                  }
+                }
+              ]
+            },
+            {
+              "t": "p",
+              "text": {
+                "en": "Attribution means telling listeners where an idea came from. Say the source aloud either way. Passing off someone else’s words or ideas as your own is plagiarism.",
+                "es": "Atribuir significa decir de dónde viene una idea. Nombra la fuente en voz alta en ambos casos. Presentar palabras o ideas ajenas como propias es plagio."
+              }
+            },
+            {
+              "t": "ask",
+              "h": {
+                "en": "If you use your own words, what do you still need to say?",
+                "es": "Si usas tus propias palabras, ¿qué debes mencionar de todos modos?"
+              },
+              "options": {
+                "en": [
+                  "Where the information came from.",
+                  "Just the number of bikes."
+                ],
+                "es": [
+                  "De dónde viene la información.",
+                  "Solo la cantidad de bicicletas."
+                ]
+              },
+              "feedback": {
+                "en": [
+                  "Yes. The words are yours, but the club reported the number.",
+                  "How would listeners know who counted the bikes? Try again."
+                ],
+                "es": [
+                  "Sí. Las palabras son tuyas, pero el club informó la cifra.",
+                  "¿Cómo sabría el público quién contó las bicicletas? Inténtalo de nuevo."
+                ]
+              },
+              "best": 0
+            }
+          ]
+        },
+        "c04": {
+          "kind": "blocks",
+          "place": "top",
+          "label": {
+            "en": "What can the report prove?",
+            "es": "¿Qué demuestra el informe?"
+          },
+          "status": "from 1.9 Ethics Studio V3 (approved Dec 16, Steven Bennett; corrected Bike Club report); Spanish draft, fluent review pending (the design marks Step 1 and the Quick Check choices as a Spanish revision)",
+          "blocks": [
+            {
+              "t": "h",
+              "text": {
+                "en": "What can the report prove?",
+                "es": "¿Qué demuestra el informe?"
+              }
+            },
+            {
+              "t": "pair",
+              "items": [
+                {
+                  "t": "stack",
+                  "items": [
+                    {
+                      "t": "source",
+                      "label": {
+                        "en": "FICTIONAL SOURCE · Bike Club · April report",
+                        "es": "FUENTE FICTICIA · Club de Ciclismo · Informe de abril"
+                      },
+                      "text": {
+                        "en": "“In April, the Bike Club fixed 12 bikes.”",
+                        "es": "«En abril, el Club de Ciclismo reparó 12 bicicletas»."
+                      }
+                    },
+                    {
+                      "t": "quote",
+                      "text": {
+                        "en": "“We helped 12 different students ride home.”",
+                        "es": "«Ayudamos a 12 estudiantes distintos a volver a casa en bicicleta»."
+                      }
+                    }
+                  ]
+                },
+                {
+                  "t": "ask",
+                  "h": {
+                    "en": "Can Maya say this as a fact?",
+                    "es": "¿Puede Maya afirmarlo como un hecho?"
+                  },
+                  "options": {
+                    "en": [
+                      "Yes. One bike means one student.",
+                      "No. It counts bikes, not riders."
+                    ],
+                    "es": [
+                      "Sí. Cada bicicleta representa a un estudiante.",
+                      "No. Cuenta bicicletas, no ciclistas."
+                    ]
+                  },
+                  "feedback": {
+                    "en": [
+                      "Could one person own two bikes? We only know the repair count.",
+                      "Exactly. Keep “12 bikes” and leave out the trip home unless another source confirms it."
+                    ],
+                    "es": [
+                      "¿Una persona podría tener dos bicicletas? Solo sabemos cuántas se repararon.",
+                      "Exacto. Conserva «12 bicicletas» y omite el viaje a casa sin otra fuente que lo confirme."
+                    ]
+                  },
+                  "best": 1
+                }
+              ]
+            }
+          ]
+        },
+        "c05": {
+          "kind": "blocks",
+          "place": "top",
+          "label": {
+            "en": "Who wrote the opening?",
+            "es": "¿Quién escribió el inicio?"
+          },
+          "status": "from 1.9 Ethics Studio V3 (approved Dec 16, Steven Bennett; corrected Bike Club report); Spanish draft, fluent review pending (the design marks Step 1 and the Quick Check choices as a Spanish revision)",
+          "blocks": [
+            {
+              "t": "h",
+              "text": {
+                "en": "Who wrote the opening?",
+                "es": "¿Quién escribió el inicio?"
+              }
+            },
+            {
+              "t": "pair",
+              "items": [
+                {
+                  "t": "source",
+                  "label": {
+                    "en": "For this assignment",
+                    "es": "Para esta tarea"
+                  },
+                  "text": {
+                    "en": "AI may flag spelling and grammar only. Write your own speech and disclose any permitted help.",
+                    "es": "La IA solo puede señalar errores de ortografía y gramática. Escribe tu discurso e indica qué ayuda permitida usaste."
+                  }
+                },
+                {
+                  "t": "ask",
+                  "h": {
+                    "en": "Maya wants a stronger opening. Which request fits?",
+                    "es": "Maya quiere mejorar el inicio. ¿Qué petición cumple la regla?"
+                  },
+                  "options": {
+                    "en": [
+                      "“Write a hook. I’ll credit you.”",
+                      "“Flag grammar errors in my opening.”"
+                    ],
+                    "es": [
+                      "«Escribe un inicio. Te daré crédito».",
+                      "«Señala errores gramaticales en mi inicio»."
+                    ]
+                  },
+                  "feedback": {
+                    "en": [
+                      "Disclosure cannot make an unapproved use okay. Maya needs to write her own hook.",
+                      "Yes. She decides what to fix and can explain each change."
+                    ],
+                    "es": [
+                      "Declarar el uso no lo autoriza. Maya debe escribir el inicio.",
+                      "Sí. Ella decide qué corregir y puede explicar cada cambio."
+                    ]
+                  },
+                  "best": 1
+                }
+              ]
+            },
+            {
+              "t": "box",
+              "text": {
+                "en": "Example disclosure — “I used AI to flag grammar errors. I made the edits myself.” Check the instructions before using a translation tool.",
+                "es": "Ejemplo de declaración — «Usé IA para detectar errores gramaticales. Hice las correcciones por mi cuenta». Consulta las instrucciones antes de usar un traductor."
+              }
+            }
+          ]
+        },
+        "c08": [
+          {
+            "kind": "notes",
+            "place": "top",
+            "counts": true,
+            "label": {
+              "en": "Give credit out loud",
+              "es": "Da crédito en voz alta"
+            },
+            "status": "from 1.9 Ethics Studio V3 (approved Dec 16, Steven Bennett; corrected Bike Club report); Spanish draft, fluent review pending (the design marks Step 1 and the Quick Check choices as a Spanish revision)",
+            "blocks": [
+              {
+                "t": "h",
+                "text": {
+                  "en": "Give credit out loud",
+                  "es": "Da crédito en voz alta"
+                }
+              },
+              {
+                "t": "source",
+                "label": {
+                  "en": "FICTIONAL SOURCE · Bike Club · April report",
+                  "es": "FUENTE FICTICIA · Club de Ciclismo · Informe de abril"
+                },
+                "text": {
+                  "en": "“In April, the Bike Club fixed 12 bikes.”",
+                  "es": "«En abril, el Club de Ciclismo reparó 12 bicicletas»."
+                }
+              },
+              {
+                "t": "box",
+                "text": {
+                  "en": "Write three short parts. Name the report, paraphrase the fact, then signal your own idea with “I think…”",
+                  "es": "Escribe tres partes breves. Nombra el informe, parafrasea el dato e introduce tu idea con «Creo que…»."
+                }
+              }
+            ],
+            "fields": [
+              {
+                "en": "Your spoken source credit",
+                "es": "Cómo nombrarás la fuente"
+              },
+              {
+                "en": "The fact in your own words",
+                "es": "El dato en tus palabras"
+              },
+              {
+                "en": "Your own idea",
+                "es": "Tu propia idea"
+              }
+            ],
+            "saved": {
+              "en": "Practice on this device only. Paper works too.",
+              "es": "Práctica solo en este dispositivo. También puedes usar papel."
+            },
+            "paper": {
+              "en": "Copy to paper before leaving.",
+              "es": "Copia en papel antes de salir."
+            }
+          },
+          {
+            "kind": "blocks",
+            "label": {
+              "en": "Where does your idea begin?",
+              "es": "¿Dónde empieza tu idea?"
+            },
+            "status": "from 1.9 Ethics Studio V3 (approved Dec 16, Steven Bennett; corrected Bike Club report); Spanish draft, fluent review pending (the design marks Step 1 and the Quick Check choices as a Spanish revision)",
+            "blocks": [
+              {
+                "t": "h",
+                "text": {
+                  "en": "Where does your idea begin?",
+                  "es": "¿Dónde empieza tu idea?"
+                }
+              },
+              {
+                "t": "pair",
+                "items": [
+                  {
+                    "t": "notesquote",
+                    "count": 3,
+                    "empty": {
+                      "en": "Use your paper notes.",
+                      "es": "Usa tus notas en papel."
+                    }
+                  },
+                  {
+                    "t": "stack",
+                    "items": [
+                      {
+                        "t": "p",
+                        "text": {
+                          "en": "Say the three parts alone or to a partner. Can you point to the exact words where you stop reporting and start proposing?",
+                          "es": "Di las tres partes a solas o en pareja. ¿Dónde dejas de informar y empiezas a proponer?"
+                        }
+                      },
+                      {
+                        "t": "details",
+                        "summary": {
+                          "en": "After you try, compare with Maya",
+                          "es": "Después de practicar, compara con Maya"
+                        },
+                        "text": {
+                          "en": "“According to the Bike Club’s April report, members repaired a dozen bikes that month. I think we should set up a repair table every Friday.”",
+                          "es": "«Según el informe de abril del Club de Ciclismo, sus integrantes repararon una docena de bicicletas ese mes. Creo que deberíamos poner una mesa de reparación cada viernes»."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "check",
+            "stagedCheck": true,
+            "label": {
+              "en": "Quick Check practice: credit",
+              "es": "Práctica: atribución"
+            },
+            "status": "from 1.9 Ethics Studio V3 (approved Dec 16, Steven Bennett; corrected Bike Club report); Spanish draft, fluent review pending (the design marks Step 1 and the Quick Check choices as a Spanish revision)",
+            "kick": {
+              "en": "Quick Check",
+              "es": "Comprobación rápida"
+            },
+            "prompt": {
+              "en": "You paraphrase a library survey about reading. What should listeners hear?",
+              "es": "Parafraseas una encuesta de la biblioteca sobre la lectura. ¿Qué debe oír el público?"
+            },
+            "options": {
+              "en": [
+                "The result alone, since you used your own words.",
+                "The result first and the source only if someone asks.",
+                "The name of the library’s survey and its result."
+              ],
+              "es": [
+                "Solo el resultado, porque usaste tus propias palabras.",
+                "El resultado y la fuente solo si alguien pregunta.",
+                "El nombre de la encuesta de la biblioteca y su resultado."
+              ]
+            },
+            "best": 2,
+            "right": {
+              "en": "Correct.",
+              "es": "Correcto."
+            },
+            "retry": {
+              "en": "Review the highlighted answer.",
+              "es": "Revisa la respuesta resaltada."
+            },
+            "feedback": {
+              "en": "A borrowed idea needs spoken credit even in your own words.",
+              "es": "Una idea ajena requiere atribución oral aunque uses tus palabras."
+            },
+            "note": {
+              "en": "Practice for now: this question is not in your Quick Check code yet.",
+              "es": "Práctica por ahora: esta pregunta todavía no forma parte de tu código."
+            }
+          }
+        ],
+        "c10": [
+          {
+            "kind": "blocks",
+            "place": "top",
+            "label": {
+              "en": "One last rehearsal",
+              "es": "Un último ensayo"
+            },
+            "status": "from 1.9 Ethics Studio V3 (approved Dec 16, Steven Bennett; corrected Bike Club report); Spanish draft, fluent review pending (the design marks Step 1 and the Quick Check choices as a Spanish revision)",
+            "qa": {
+              "en": "The lesson recap is this card’s own Listen recording (concept c10), whose text matches the design’s recap list exactly. Not listening-approved (development-preview clearance only).",
+              "es": "El resumen es la grabación del propio card."
+            },
+            "blocks": [
+              {
+                "t": "h",
+                "text": {
+                  "en": "One last rehearsal",
+                  "es": "Un último ensayo"
+                }
+              },
+              {
+                "t": "h",
+                "text": {
+                  "en": "Class journal",
+                  "es": "Diario de clase"
+                }
+              },
+              {
+                "t": "p",
+                "text": {
+                  "en": "Write one sentence that credits a source. Underline the words that tell the audience where the idea came from. Read it aloud.",
+                  "es": "Escribe una oración que dé crédito a una fuente. Subraya las palabras que indican de dónde viene la idea. Léela en voz alta."
+                }
+              },
+              {
+                "t": "small",
+                "text": {
+                  "en": "Practice only. Keep your notes.",
+                  "es": "Solo práctica. Conserva tus notas."
+                }
+              }
+            ]
+          },
+          {
+            "kind": "check",
+            "stagedCheck": true,
+            "label": {
+              "en": "Quick Check practice: AI",
+              "es": "Práctica: IA"
+            },
+            "status": "from 1.9 Ethics Studio V3 (approved Dec 16, Steven Bennett; corrected Bike Club report); Spanish draft, fluent review pending (the design marks Step 1 and the Quick Check choices as a Spanish revision)",
+            "kick": {
+              "en": "Quick Check",
+              "es": "Comprobación rápida"
+            },
+            "prompt": {
+              "en": "AI may only flag spelling and grammar errors. Which choice follows this rule?",
+              "es": "La IA solo puede señalar errores de ortografía y gramática. ¿Qué opción cumple esta regla?"
+            },
+            "options": {
+              "en": [
+                "Write the conclusion yourself, ask AI to flag typos and disclose its help.",
+                "Ask AI to write the conclusion, then name the tool at the end of your speech.",
+                "Ask AI for the main arguments, then rewrite each one in your own words."
+              ],
+              "es": [
+                "Escribe tú la conclusión, pide a la IA que señale errores ortográficos y declara su ayuda.",
+                "Pide a la IA que escriba la conclusión y menciona la herramienta al final del discurso.",
+                "Pide a la IA los argumentos principales y luego expresa cada uno con tus propias palabras."
+              ]
+            },
+            "best": 0,
+            "right": {
+              "en": "Correct.",
+              "es": "Correcto."
+            },
+            "retry": {
+              "en": "Review the highlighted answer.",
+              "es": "Revisa la respuesta resaltada."
+            },
+            "feedback": {
+              "en": "You own the reasoning and wording. Disclosure does not expand the permission.",
+              "es": "El razonamiento y la redacción son tuyos. Declarar el uso no amplía el permiso."
+            },
+            "note": {
+              "en": "Practice for now: this question is not in your Quick Check code yet.",
+              "es": "Práctica por ahora: esta pregunta todavía no forma parte de tu código."
+            }
+          }
+        ]
+      },
+      "rcArtHeld": "Lesson-inclusive preview RC (Dec 17): Maya's picture (media/art/m1/maya-presents-960.webp, draft Module 1 slot art) is left out of this lesson: a new placement needs its own approval (art-placements rule, Dec 14). Smallest fix: Steven approves the placement; the private build keeps it."
+    },
+    "u1-keyword-rehearsal": {
+      "on": true,
+      "holdCardAudio": {
+        "c08": "Dec 17 (Steven Bennett, approval 4): this card's Listen recording reads the lesson's earlier takeaways, not the approved V8 written recap shown in the studio. Playback is withheld; both recording files are kept unchanged; a new recording is deferred. Classic view unchanged."
+      },
+      "status": "eighth PRIVATE pilot (Dec 16 overnight round, Steven Bennett): 1.10 School Improvement Pitch V8 over the existing lesson u1-keyword-rehearsal (M1L10). Card ids, approved lesson text, the scored set (c01, c02, c09–c12, c03, c04, c05; college c07), code, saved progress and badges are unchanged. The design's two Quick Check questions are staged; since the Dec 16 grading policy they replace the outdated checks (scoring \"replace\"; college card kept; earlier finished codes still shown). Topic and keyword notes are kept only on this device (speakup-studio-practice-v1); the design's own storage (private-studio-10) is never read. The c08 recap recording reads the lesson's earlier takeaways, not the design's revised recap (held; see qa).",
+      "heading": {
+        "number": "1.10",
+        "title": {
+          "en": "Keyword Rehearsal",
+          "es": "Ensayo con palabras clave"
+        }
+      },
+      "stages": [
+        {
+          "name": {
+            "en": "Explore",
+            "es": "Explora"
+          },
+          "cards": [
+            "c01",
+            "c02",
+            "c09",
+            "c10",
+            "c11",
+            "c12",
+            "c03",
+            "c04",
+            "c05"
+          ]
+        },
+        {
+          "name": {
+            "en": "Practice Studio",
+            "es": "Taller de práctica"
+          },
+          "cards": [
+            "c06"
+          ]
+        },
+        {
+          "name": {
+            "en": "Apply",
+            "es": "Aplica"
+          },
+          "cards": [
+            "c07",
+            "c08"
+          ]
+        }
+      ],
+      "interact": {
+        "c01": {
+          "kind": "blocks",
+          "place": "top",
+          "label": {
+            "en": "Your 30-second school improvement pitch",
+            "es": "Tu propuesta de 30 segundos para mejorar la escuela"
+          },
+          "status": "from 1.10 School Improvement Pitch V8 (approved Dec 16, Steven Bennett); Spanish draft, fluent review pending",
+          "blocks": [
+            {
+              "t": "h",
+              "text": {
+                "en": "Your 30-second school improvement pitch",
+                "es": "Tu propuesta de 30 segundos para mejorar la escuela"
+              }
+            },
+            {
+              "t": "pair",
+              "items": [
+                {
+                  "t": "stack",
+                  "items": [
+                    {
+                      "t": "source",
+                      "label": {
+                        "en": "What would you change at school?",
+                        "es": "¿Qué cambiarías en la escuela?"
+                      },
+                      "text": {
+                        "en": "Imagine you have 30 seconds with your principal. Explain one problem, offer a solution and ask for permission to try it. That short speech is a pitch.",
+                        "es": "Imagina que tienes 30 segundos para hablar con la dirección. Explica un problema, ofrece una solución y pide permiso para probarla. Ese breve discurso es una propuesta."
+                      }
+                    },
+                    {
+                      "t": "p",
+                      "text": {
+                        "en": "Practice alone or with a partner. You’ll speak twice from keywords. No research, written script, recording or graded presentation. Only your Quick Check code goes to Canvas.",
+                        "es": "Practica a solas o en pareja. Harás dos ensayos con palabras clave. No necesitas investigar, escribir un guion ni grabarte. La presentación no se califica. Solo entregas el código de la comprobación rápida en Canvas."
+                      }
+                    }
+                  ]
+                },
+                {
+                  "t": "stack",
+                  "items": [
+                    {
+                      "t": "p",
+                      "text": {
+                        "en": "Maya wants to help students who bike to school. Here are her notes for the principal.",
+                        "es": "Maya quiere ayudar a quienes van a la escuela en bicicleta. Estos son sus apuntes para hablar con la dirección."
+                      }
+                    },
+                    {
+                      "t": "quote",
+                      "text": {
+                        "en": "Flat tire? · Walk home · Repair table · Try it Friday",
+                        "es": "¿Llanta pinchada? · Volver a pie · Mesa de reparación · Probar el viernes"
+                      }
+                    },
+                    {
+                      "t": "ask",
+                      "h": {
+                        "en": "What change does Maya want?",
+                        "es": "¿Qué cambio propone Maya?"
+                      },
+                      "options": {
+                        "en": [
+                          "Talk about bikes.",
+                          "Set up a Friday repair table."
+                        ],
+                        "es": [
+                          "Hablar de bicicletas.",
+                          "Poner una mesa de reparación los viernes."
+                        ]
+                      },
+                      "feedback": {
+                        "en": [
+                          "Bikes are the topic. What is she asking for?",
+                          "Yes. That’s her central idea."
+                        ],
+                        "es": [
+                          "Las bicicletas son el tema. ¿Qué pide Maya?",
+                          "Sí. Esa es su idea central."
+                        ]
+                      },
+                      "best": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "t": "terms",
+              "h": {
+                "en": "Words you’ll use",
+                "es": "Palabras que usarás"
+              },
+              "items": [
+                [
+                  {
+                    "en": "Central idea",
+                    "es": "Idea central"
+                  },
+                  {
+                    "en": "The one thing you want people to remember or do.",
+                    "es": "Lo que quieres que el público recuerde o haga."
+                  }
+                ],
+                [
+                  {
+                    "en": "Pattern",
+                    "es": "Orden"
+                  },
+                  {
+                    "en": "How you arrange your points.",
+                    "es": "La forma de organizar tus ideas."
+                  }
+                ],
+                [
+                  {
+                    "en": "Keyword",
+                    "es": "Palabra clave"
+                  },
+                  {
+                    "en": "One or two words that remind you what to say next.",
+                    "es": "Una o dos palabras que te recuerdan qué decir después."
+                  }
+                ],
+                [
+                  {
+                    "en": "Transition",
+                    "es": "Transición"
+                  },
+                  {
+                    "en": "A phrase that leads to your next point, like “One solution…”",
+                    "es": "Una frase que te lleva al siguiente punto, como «Una solución…»."
+                  }
+                ],
+                [
+                  {
+                    "en": "Speech parts",
+                    "es": "Partes del discurso"
+                  },
+                  {
+                    "en": "The hook is your introduction. The problem and solution form the body. The call to action is your conclusion.",
+                    "es": "El gancho es tu introducción. El problema y la solución forman el desarrollo. El llamado a la acción es tu conclusión."
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "c11": {
+          "kind": "blocks",
+          "place": "top",
+          "label": {
+            "en": "Which pattern makes the need clear?",
+            "es": "¿Qué orden muestra la necesidad?"
+          },
+          "status": "from 1.10 School Improvement Pitch V8 (approved Dec 16, Steven Bennett); Spanish draft, fluent review pending",
+          "blocks": [
+            {
+              "t": "h",
+              "text": {
+                "en": "Which pattern makes the need clear before offering a fix?",
+                "es": "¿Qué orden muestra la necesidad antes de ofrecer una solución?"
+              }
+            },
+            {
+              "t": "pair",
+              "items": [
+                {
+                  "t": "source",
+                  "label": {
+                    "en": "Maya’s central idea",
+                    "es": "La idea central de Maya"
+                  },
+                  "text": {
+                    "en": "“Our school should run a Friday bike repair table.”",
+                    "es": "«La escuela debería tener una mesa de reparación los viernes»."
+                  }
+                },
+                {
+                  "t": "ask",
+                  "h": {
+                    "en": "Choose a pattern",
+                    "es": "Elige un orden"
+                  },
+                  "options": {
+                    "en": [
+                      "Time order (step by step) · How to fix a tire, step by step",
+                      "Topical (by category) · Tools, costs and volunteers",
+                      "Spatial (by place) · From the entrance to the repair area",
+                      "Problem and solution (need, then fix) · Flat tires, then a repair table"
+                    ],
+                    "es": [
+                      "Cronológico (paso a paso) · Cómo reparar una llanta paso a paso",
+                      "Temático (por categoría) · Herramientas, costos y voluntarios",
+                      "Espacial (por lugar) · Desde la entrada hasta la zona de reparación",
+                      "Problema y solución (necesidad y luego solución) · Llantas pinchadas y luego una mesa de reparación"
+                    ]
+                  },
+                  "feedback": {
+                    "en": [
+                      "That teaches a process. What problem needs solving?",
+                      "These are categories. Which order starts with a need?",
+                      "This guides a tour. Try beginning with the problem.",
+                      "Yes. The need gives the audience a reason to care about the fix."
+                    ],
+                    "es": [
+                      "Eso enseña un proceso. ¿Qué problema hay que resolver?",
+                      "Son categorías. ¿Qué orden empieza con una necesidad?",
+                      "Eso guía un recorrido. Empieza con el problema.",
+                      "Sí. La necesidad explica por qué importa la solución."
+                    ]
+                  },
+                  "best": 3
+                }
+              ]
+            }
+          ],
+          "qa": {
+            "en": "“Choose a pattern” is a screen-reader group label only (the design has no visible heading over the choices).",
+            "es": "Etiqueta de grupo para lectores de pantalla."
+          }
+        },
+        "c12": [
+          {
+            "kind": "blocks",
+            "place": "top",
+            "label": {
+              "en": "Match each sentence to its role",
+              "es": "Relaciona cada oración con su función"
+            },
+            "status": "from 1.10 School Improvement Pitch V8 (approved Dec 16, Steven Bennett); Spanish draft, fluent review pending",
+            "blocks": [
+              {
+                "t": "h",
+                "text": {
+                  "en": "Match each sentence to its role",
+                  "es": "Relaciona cada oración con su función"
+                }
+              },
+              {
+                "t": "p",
+                "text": {
+                  "en": "Maya is speaking to the principal. How does she get attention, explain the need and ask for a decision?",
+                  "es": "Maya habla con la dirección. ¿Cómo capta la atención, explica la necesidad y pide una decisión?"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "match",
+            "label": {
+              "en": "Maya’s sentences and speech parts",
+              "es": "Oraciones de Maya y partes del discurso"
+            },
+            "status": "from 1.10 School Improvement Pitch V8 (approved Dec 16, Steven Bennett); Spanish draft, fluent review pending",
+            "how": {
+              "en": "Drag each sentence to its speech part. You can also select a sentence, then select its part.",
+              "es": "Arrastra cada oración a la parte del discurso que le corresponde. También puedes seleccionar una oración y luego su parte."
+            },
+            "leftH": {
+              "en": "Maya’s sentences",
+              "es": "Oraciones de Maya"
+            },
+            "rightH": {
+              "en": "Speech parts",
+              "es": "Partes del discurso"
+            },
+            "lines": {
+              "en": [
+                "Will you let us try the repair table this Friday?",
+                "What if a student’s bike had a flat tire after school?",
+                "One solution is a Friday repair table.",
+                "That student might have to walk all the way home."
+              ],
+              "es": [
+                "¿Nos permite probar la mesa de reparación este viernes?",
+                "¿Y si a un estudiante se le pinchara una llanta al salir de clase?",
+                "Una solución es una mesa de reparación los viernes.",
+                "Ese estudiante tal vez tendría que volver a casa a pie."
+              ]
+            },
+            "roles": {
+              "en": [
+                "Hook",
+                "Problem",
+                "Solution",
+                "Call to action"
+              ],
+              "es": [
+                "Gancho",
+                "Problema",
+                "Solución",
+                "Llamado a la acción"
+              ]
+            },
+            "correct": [
+              1,
+              3,
+              2,
+              0
+            ],
+            "dropHere": {
+              "en": "Drop here or select",
+              "es": "Suelta aquí o selecciona"
+            },
+            "start": {
+              "en": "Choose any sentence to start.",
+              "es": "Elige cualquier oración para empezar."
+            },
+            "chooseSlot": {
+              "en": "Choose a speech part.",
+              "es": "Elige una parte del discurso."
+            },
+            "chooseFirst": {
+              "en": "Choose a sentence first.",
+              "es": "Primero elige una oración."
+            },
+            "correctMsg": {
+              "en": "Correct! Choose another sentence.",
+              "es": "¡Correcto! Elige otra oración."
+            },
+            "allDone": {
+              "en": "All four match! Read Maya’s speech aloud from top to bottom.",
+              "es": "¡Las cuatro son correctas! Lee el discurso de Maya en voz alta de arriba abajo."
+            },
+            "hints": {
+              "en": [
+                "The hook catches attention with a question.",
+                "The problem explains what could go wrong.",
+                "The solution offers a way to help.",
+                "The call to action asks the principal to approve a trial."
+              ],
+              "es": [
+                "El gancho llama la atención con una pregunta.",
+                "El problema explica qué podría salir mal.",
+                "La solución propone una forma de ayudar.",
+                "El llamado a la acción pide permiso para hacer una prueba."
+              ]
+            },
+            "reset": {
+              "en": "Start over",
+              "es": "Volver a empezar"
+            }
+          }
+        ],
+        "c04": {
+          "kind": "blocks",
+          "place": "top",
+          "label": {
+            "en": "Turn a sentence into keywords",
+            "es": "Convierte una oración en palabras clave"
+          },
+          "status": "from 1.10 School Improvement Pitch V8 (approved Dec 16, Steven Bennett); Spanish draft, fluent review pending",
+          "blocks": [
+            {
+              "t": "h",
+              "text": {
+                "en": "Turn a sentence into keywords",
+                "es": "Convierte una oración en palabras clave"
+              }
+            },
+            {
+              "t": "box",
+              "text": {
+                "en": "Maya turns “That student might have to walk all the way home” into **walk home**. A glance reminds her what to say.",
+                "es": "Maya resume «Ese estudiante tal vez tendría que volver a casa a pie» con **volver a pie**. Una mirada le recuerda qué decir."
+              }
+            },
+            {
+              "t": "p",
+              "text": {
+                "en": "You don’t need research for this pitch. If you use a fact from a report, keep the source on your card and say it aloud.",
+                "es": "No necesitas investigar para esta propuesta. Si usas un dato de un informe, anota la fuente en tu tarjeta y menciónala en voz alta."
+              }
+            },
+            {
+              "t": "pair",
+              "items": [
+                {
+                  "t": "stack",
+                  "items": [
+                    {
+                      "t": "source",
+                      "label": {
+                        "en": "FICTIONAL SOURCE · Bike Club · April report",
+                        "es": "FUENTE FICTICIA · Club de Ciclismo · Informe de abril"
+                      },
+                      "text": {
+                        "en": "“In April, the Bike Club fixed 12 bikes.”",
+                        "es": "«En abril, el Club de Ciclismo reparó 12 bicicletas»."
+                      }
+                    },
+                    {
+                      "t": "quote",
+                      "text": {
+                        "en": "“According to the Bike Club’s April report, members repaired a dozen bikes that month.”",
+                        "es": "«Según el informe de abril del Club de Ciclismo, sus integrantes repararon una docena de bicicletas ese mes»."
+                      }
+                    }
+                  ]
+                },
+                {
+                  "t": "ask",
+                  "h": {
+                    "en": "Which set of keywords helps you remember both the source and the fact?",
+                    "es": "¿Qué palabras clave te recuerdan la fuente y el dato?"
+                  },
+                  "options": {
+                    "en": [
+                      "12 bikes",
+                      "Bike Club · April report · 12 bikes"
+                    ],
+                    "es": [
+                      "12 bicicletas",
+                      "Club de Ciclismo · informe de abril · 12 bicicletas"
+                    ]
+                  },
+                  "feedback": {
+                    "en": [
+                      "You have the fact. Who reported it?",
+                      "Yes. Glance down, then say the credit and fact in your own words."
+                    ],
+                    "es": [
+                      "Tienes el dato. ¿Quién lo informó?",
+                      "Sí. Mira la tarjeta y expresa la atribución y el dato con tus palabras."
+                    ]
+                  },
+                  "best": 1
+                }
+              ]
+            }
+          ]
+        },
+        "c06": [
+          {
+            "kind": "notes",
+            "place": "top",
+            "counts": true,
+            "label": {
+              "en": "Build your pitch card",
+              "es": "Prepara tu tarjeta"
+            },
+            "status": "from 1.10 School Improvement Pitch V8 (approved Dec 16, Steven Bennett); Spanish draft, fluent review pending",
+            "ideas": {
+              "en": [
+                "Choose an idea…",
+                "Friday bike repair table",
+                "Outdoor lunch seating",
+                "Student clothing closet",
+                "Quiet study space",
+                "More after-school activities",
+                "My own idea"
+              ],
+              "es": [
+                "Elige una idea…",
+                "Mesa de reparación de bicicletas los viernes",
+                "Mesas al aire libre para el almuerzo",
+                "Ropero escolar",
+                "Espacio tranquilo para estudiar",
+                "Más actividades después de clases",
+                "Mi propia idea"
+              ]
+            },
+            "pickH": {
+              "en": "My school improvement",
+              "es": "Mi propuesta para la escuela"
+            },
+            "ownH": {
+              "en": "Name your idea",
+              "es": "Escribe tu idea"
+            },
+            "blocks": [
+              {
+                "t": "p",
+                "text": {
+                  "en": "Use Maya’s idea or choose your own. Write a few keywords per line here or on paper. Include a transition like “One solution…” and end with a request.",
+                  "es": "Usa la idea de Maya o elige la tuya. Escribe unas palabras clave por línea aquí o en papel. Incluye una transición como «Una solución…» y termina con una petición."
+                }
+              },
+              {
+                "t": "box",
+                "h": {
+                  "en": "Maya’s example",
+                  "es": "Ejemplo de Maya"
+                },
+                "items": [
+                  {
+                    "en": "**Hook** · flat tire? ",
+                    "es": "**Gancho** · ¿llanta pinchada?"
+                  },
+                  {
+                    "en": "**Problem** · walk home",
+                    "es": "**Problema** · caminar a casa"
+                  },
+                  {
+                    "en": "**Solution** · One solution… · repair table · Bike Club April report · 12 bikes",
+                    "es": "**Solución** · Una solución… · mesa de reparación · informe de abril del Club de Ciclismo · 12 bicicletas"
+                  },
+                  {
+                    "en": "**Call to action** · approve Friday trial",
+                    "es": "**Llamado a la acción** · autorizar prueba el viernes"
+                  }
+                ]
+              },
+              {
+                "t": "small",
+                "text": {
+                  "en": "Maya uses the fictional report from Step 4. You can leave out the number and report.",
+                  "es": "Maya usa el informe ficticio del paso 4. Puedes omitir la cifra y el informe."
+                }
+              },
+              {
+                "t": "details",
+                "summary": {
+                  "en": "Read Maya’s full pitch",
+                  "es": "Lee la propuesta completa de Maya"
+                },
+                "text": {
+                  "en": "“What if a student’s bike had a flat tire after school? That student might have to walk all the way home. One solution is a Friday repair table. According to the Bike Club’s April report, members fixed 12 bikes that month. Will you let us try the repair table this Friday?”",
+                  "es": "«¿Y si a un estudiante se le pinchara una llanta al salir de clase? Ese estudiante tal vez tendría que volver a casa a pie. Una solución es una mesa de reparación los viernes. Según el informe de abril del Club de Ciclismo, sus integrantes repararon 12 bicicletas ese mes. ¿Nos permite probar la mesa este viernes?»"
+                }
+              }
+            ],
+            "fieldsH": {
+              "en": "Your keywords",
+              "es": "Tus palabras clave"
+            },
+            "fields": [
+              {
+                "en": "Hook · Get attention",
+                "es": "Gancho · Capta la atención"
+              },
+              {
+                "en": "Problem · What gets in the way?",
+                "es": "Problema · ¿Qué dificultad hay?"
+              },
+              {
+                "en": "Solution · What would help?",
+                "es": "Solución · ¿Qué ayudaría?"
+              },
+              {
+                "en": "Call to action · Ask the principal",
+                "es": "Llamado a la acción · Haz una petición a la dirección"
+              }
+            ],
+            "saved": {
+              "en": "Practice on this device only. Paper works too.",
+              "es": "Práctica solo en este dispositivo. También puedes usar papel."
+            },
+            "paper": {
+              "en": "Copy to paper before leaving.",
+              "es": "Copia en papel antes de salir."
+            },
+            "qa": {
+              "en": "“Step 4” in the note refers to the design’s step numbering (the keyword step is this lesson’s card “From sentence to cue”).",
+              "es": "Ver nota en inglés."
+            }
+          },
+          {
+            "kind": "pitch",
+            "label": {
+              "en": "Pitch twice. Change one keyword.",
+              "es": "Ensaya dos veces. Cambia una palabra clave."
+            },
+            "status": "from 1.10 School Improvement Pitch V8 (approved Dec 16, Steven Bennett); Spanish draft, fluent review pending",
+            "seconds": 30,
+            "ideas": {
+              "en": [
+                "Choose an idea…",
+                "Friday bike repair table",
+                "Outdoor lunch seating",
+                "Student clothing closet",
+                "Quiet study space",
+                "More after-school activities",
+                "My own idea"
+              ],
+              "es": [
+                "Elige una idea…",
+                "Mesa de reparación de bicicletas los viernes",
+                "Mesas al aire libre para el almuerzo",
+                "Ropero escolar",
+                "Espacio tranquilo para estudiar",
+                "Más actividades después de clases",
+                "Mi propia idea"
+              ]
+            },
+            "fields": [
+              {
+                "en": "Hook · Get attention",
+                "es": "Gancho · Capta la atención"
+              },
+              {
+                "en": "Problem · What gets in the way?",
+                "es": "Problema · ¿Qué dificultad hay?"
+              },
+              {
+                "en": "Solution · What would help?",
+                "es": "Solución · ¿Qué ayudaría?"
+              },
+              {
+                "en": "Call to action · Ask the principal",
+                "es": "Llamado a la acción · Haz una petición a la dirección"
+              }
+            ],
+            "reminder": {
+              "en": "Your 30-second pitch to the principal",
+              "es": "Tu propuesta de 30 segundos para la dirección"
+            },
+            "memory": {
+              "en": "Speak from memory for one thought.",
+              "es": "Expresa una idea de memoria."
+            },
+            "empty": {
+              "en": "Use your paper card or go back to build one.",
+              "es": "Usa tu tarjeta en papel o vuelve para crear una."
+            },
+            "hide": {
+              "en": "Hide keywords",
+              "es": "Ocultar palabras clave"
+            },
+            "show": {
+              "en": "Show keywords",
+              "es": "Mostrar palabras clave"
+            },
+            "rounds": [
+              {
+                "h": {
+                  "en": "Round 1 · Speak from your keywords",
+                  "es": "Ronda 1 · Habla con tus palabras clave"
+                },
+                "text": {
+                  "en": "Imagine your partner is the principal, or practice alone. Aim for 30 seconds. Where did you lose your place?",
+                  "es": "Imagina que tu compañero dirige la escuela o practica a solas. Intenta hablar durante 30 segundos. ¿Dónde perdiste el hilo?"
+                }
+              },
+              {
+                "h": {
+                  "en": "Round 2 · Fix one keyword",
+                  "es": "Ronda 2 · Mejora una palabra clave"
+                },
+                "text": {
+                  "en": "Edit one keyword below or on paper. Restart the timer and give the same pitch again. Was your request clear?",
+                  "es": "Cambia una palabra clave abajo o en papel. Reinicia el reloj y repite tu propuesta. ¿Quedó clara tu petición?"
+                }
+              }
+            ],
+            "startTimer": {
+              "en": "Start / restart",
+              "es": "Iniciar / reiniciar"
+            },
+            "note": {
+              "en": "Optional timer · No recording or grade",
+              "es": "Reloj opcional · Sin grabación ni nota"
+            },
+            "editH": {
+              "en": "Edit your card",
+              "es": "Editar tarjeta"
+            },
+            "revised": {
+              "en": "Show revised card",
+              "es": "Ver tarjeta revisada"
+            },
+            "saved": {
+              "en": "Practice on this device only. Paper works too.",
+              "es": "Práctica solo en este dispositivo. También puedes usar papel."
+            },
+            "paper": {
+              "en": "Copy to paper before leaving.",
+              "es": "Copia en papel antes de salir."
+            }
+          },
+          {
+            "kind": "check",
+            "stagedCheck": true,
+            "label": {
+              "en": "Quick Check practice: pattern",
+              "es": "Práctica: orden"
+            },
+            "status": "from 1.10 School Improvement Pitch V8 (approved Dec 16, Steven Bennett); Spanish draft, fluent review pending",
+            "kick": {
+              "en": "Quick Check",
+              "es": "Comprobación rápida"
+            },
+            "prompt": {
+              "en": "You describe a mural from the left edge to the center and then to the right. Which pattern fits?",
+              "es": "Describes un mural de izquierda a centro y luego a derecha. ¿Qué orden usas?"
+            },
+            "options": {
+              "en": [
+                "Time order",
+                "Spatial",
+                "Problem and solution"
+              ],
+              "es": [
+                "Cronológico",
+                "Espacial",
+                "Problema y solución"
+              ]
+            },
+            "best": 1,
+            "right": {
+              "en": "Correct.",
+              "es": "Correcto."
+            },
+            "retry": {
+              "en": "Review the highlighted answer.",
+              "es": "Revisa la respuesta resaltada."
+            },
+            "feedback": {
+              "en": "Each transition follows a location on the wall.",
+              "es": "Cada transición sigue una ubicación en la pared."
+            },
+            "note": {
+              "en": "Practice for now: this question is not in your Quick Check code yet.",
+              "es": "Práctica por ahora: esta pregunta todavía no forma parte de tu código."
+            }
+          }
+        ],
+        "c08": [
+          {
+            "kind": "blocks",
+            "place": "top",
+            "label": {
+              "en": "What changed in round 2?",
+              "es": "¿Qué cambió en la segunda ronda?"
+            },
+            "status": "from 1.10 School Improvement Pitch V8 (approved Dec 16, Steven Bennett); Spanish draft, fluent review pending",
+            "qa": {
+              "en": "Dec 17 (Steven Bennett, approval 4): the approved V8 written recap is shown in both languages. This card's Listen recording reads the earlier takeaways, so its playback is withheld here (holdCardAudio); the recording files are kept and a new recording is deferred. Dec 17 (Scout's UI fix for review): the card's earlier takeaway list is hidden in the studio view so only the V8 recap shows; Classic view keeps it.",
+              "es": "Resumen escrito aprobado (V8). La grabación anterior no se reproduce aquí."
+            },
+            "blocks": [
+              {
+                "t": "h",
+                "text": {
+                  "en": "What changed in round 2?",
+                  "es": "¿Qué cambió en la segunda ronda?"
+                }
+              },
+              {
+                "t": "box",
+                "h": {
+                  "en": "Lesson recap",
+                  "es": "Resumen de la lección"
+                },
+                "items": [
+                  {
+                    "en": "Topic → central idea → main points → notes → rehearsal.",
+                    "es": "Tema → idea central → puntos principales → notas → ensayo."
+                  },
+                  {
+                    "en": "The hook is your introduction. The problem and solution form the body. The call to action is your conclusion.",
+                    "es": "El gancho es tu introducción. El problema y la solución forman el desarrollo. El llamado a la acción es tu conclusión."
+                  },
+                  {
+                    "en": "Use keywords instead of a full script.",
+                    "es": "Usa palabras clave en lugar de un guion completo."
+                  },
+                  {
+                    "en": "Rehearse aloud with a partner and revise your notes.",
+                    "es": "Ensaya en voz alta con un compañero y revisa tus notas."
+                  }
+                ]
+              },
+              {
+                "t": "h",
+                "text": {
+                  "en": "Class journal",
+                  "es": "Diario de clase"
+                }
+              },
+              {
+                "t": "box",
+                "items": [
+                  {
+                    "en": "**What Maya writes**",
+                    "es": "**Lo que escribe Maya**"
+                  },
+                  {
+                    "en": "“I changed my keyword from ‘table’ to ‘repair table.’ That helped me remember to explain how students could get a flat tire fixed.”",
+                    "es": "«Cambié mi palabra clave de “mesa” a “mesa de reparación”. Eso me ayudó a recordar que debía explicar cómo los estudiantes podrían arreglar una llanta pinchada»."
+                  },
+                  {
+                    "en": "**What Maya says aloud**",
+                    "es": "**Lo que dice Maya en voz alta**"
+                  },
+                  {
+                    "en": "“**One solution is** a Friday repair table where students can get a flat tire fixed.”",
+                    "es": "«**Una solución es** poner una mesa de reparación los viernes para que los estudiantes puedan arreglar una llanta pinchada»."
+                  }
+                ]
+              },
+              {
+                "t": "p",
+                "text": {
+                  "en": "**1. Write in your journal.** I changed ___ to ___. That helped me ___.",
+                  "es": "**1. Escribe en tu diario.** Cambié ___ por ___. Eso me ayudó a ___."
+                }
+              },
+              {
+                "t": "p",
+                "text": {
+                  "en": "**2. Say it aloud.** Look at your keywords, then look up. Use a transition to introduce your next point in your own words.",
+                  "es": "**2. Practica en voz alta.** Mira tus palabras clave y luego levanta la vista. Usa una transición para presentar el siguiente punto con tus propias palabras."
+                }
+              },
+              {
+                "t": "small",
+                "text": {
+                  "en": "Practice only. Keep your notes.",
+                  "es": "Solo práctica. Conserva tus notas."
+                }
+              },
+              {
+                "t": "p",
+                "text": {
+                  "en": "Keep your pitch card and journal. Submit only the full Quick Check code to Canvas assignment 1.10.",
+                  "es": "Conserva tu tarjeta y tu diario. Entrega solo el código completo de la comprobación rápida en la tarea 1.10 de Canvas."
+                }
+              }
+            ],
+            "recap": "V8 recap text copied exactly from the approved design (recap list, both languages); the design's 'Listen to the lesson recap' heading is shortened to 'Lesson recap' because no matching recording plays.",
+            "hideTakeaways": true
+          },
+          {
+            "kind": "check",
+            "stagedCheck": true,
+            "label": {
+              "en": "Quick Check practice: revision",
+              "es": "Práctica: revisión"
+            },
+            "status": "from 1.10 School Improvement Pitch V8 (approved Dec 16, Steven Bennett); Spanish draft, fluent review pending",
+            "kick": {
+              "en": "Quick Check",
+              "es": "Comprobación rápida"
+            },
+            "prompt": {
+              "en": "In round 1, you jump from the problem to the repair table. Listeners miss how the two connect. What should you try in round 2?",
+              "es": "En la primera ronda, pasas del problema a la mesa de reparación. El público no entiende la relación. ¿Qué puedes probar en la segunda ronda?"
+            },
+            "options": {
+              "en": [
+                "Repeat the problem before describing the table.",
+                "Pause longer before describing the repair table.",
+                "Add “One solution is…” before the table."
+              ],
+              "es": [
+                "Repetir el problema antes de describir la mesa.",
+                "Hacer una pausa más larga antes de describir la mesa.",
+                "Añadir «Una solución es…» antes de hablar de la mesa."
+              ]
+            },
+            "best": 2,
+            "right": {
+              "en": "Correct.",
+              "es": "Correcto."
+            },
+            "retry": {
+              "en": "Review the highlighted answer.",
+              "es": "Revisa la respuesta resaltada."
+            },
+            "feedback": {
+              "en": "“One solution is…” tells listeners how the table could solve the problem.",
+              "es": "«Una solución es…» indica cómo la mesa podría resolver el problema."
+            },
+            "note": {
+              "en": "Practice for now: this question is not in your Quick Check code yet.",
+              "es": "Práctica por ahora: esta pregunta todavía no forma parte de tu código."
+            }
+          }
+        ]
+      },
+      "rcArtHeld": "Lesson-inclusive preview RC (Dec 17): Maya's picture (media/art/m1/maya-presents-960.webp, draft Module 1 slot art) is left out of this lesson: a new placement needs its own approval (art-placements rule, Dec 14). Smallest fix: Steven approves the placement; the private build keeps it."
+    }
+  }
+}

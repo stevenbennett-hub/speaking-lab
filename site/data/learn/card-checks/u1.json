@@ -10,7 +10,9 @@
   "gating": "approved 2026-12-13 (vocabulary flip cards and Day 1 c22/c23 hold Continue until the check is answered)",
   "fluentSpanish": "pending",
   "recording": "approved 2026-12-13 (Mr. Bennett, relayed): keep each check's first try right or not and a too-fast flag on the student's device; never the choice",
-  "directions": "approved 2026-12-13 16:26 (Mr. Bennett, relayed): 'Copy this code and paste it into the Google assignment your teacher provided. When it is complete, turn it in on Canvas.' / 'Copia este código y pégalo en la tarea de Google que te dio tu docente. Cuando termines, entrégala en Canvas.'"
+  "directions": "superseded 2026-12-16 (Steven Bennett, standing rule, relayed by ChatGPT): every required submission goes straight into Canvas → Modules → Speaking Lab → the matching numbered assignment; no intermediate Google assignment; one assignment per lesson; Canvas is the official gradebook; practice has no turn-in. Wording from the 1.8 PVLEGS V6 design (js/cardchecks.js endHow, manual, priv, wrapHow); Spanish is draft (fluent review pending). Earlier direction (Dec 13, 16:26) named a Google assignment and is retired.",
+  "canvasTitles": "Only 1.8 PVLEGS is confirmed (2026-12-16; same name in English and Spanish). Every other lesson is directed by its number (the assignment numbered 1.N) until Mr. Bennett confirms its name.",
+  "gradingPolicy": "approved 2026-12-16 (Steven Bennett, relayed by Scout): Quick Checks are Practice (30%), full credit for completion at any accuracy; every question must be answered; one full code per required lesson; first-try accuracy and fast flags are review cues only (data/grading.json)."
  },
  "rules": {
   "fastWordsPerSecond": 6,
@@ -714,6 +716,16 @@
   },
   "u1-speaking-way": {
    "code": "M1L08",
+   "canvas": {
+    "title": "1.8 PVLEGS",
+    "confirmed": true,
+    "subtitle": {
+     "en": "The Bulldog Speaking Way",
+     "es": "La manera Bulldog de hablar"
+    },
+    "by": "Steven Bennett (instructor), relayed by ChatGPT",
+    "date": "2026-12-16"
+   },
    "cards": {
     "c05": {
      "kind": "mc",
@@ -743,6 +755,78 @@
       "Online, Eye contact shifts to the camera. Strong delivery adapts to the situation.",
       "En línea, el contacto visual pasa a la cámara. Una buena presentación se adapta a la situación."
      ]
+    }
+   },
+   "staged": {
+    "scoring": "replace",
+    "$comment": "Dec 16 (Steven Bennett): 1.8 PVLEGS V6 has two first-try checks, Voice and Gestures. M1L08 already scores c01 and c02 (walkthrough choices) and c03 (check k1), plus c05 on the college path, so adding or swapping checks changes the code of any student who has answered them. Until Mr. Bennett chooses, scoring stays \"pending\": the two checks show as practice in the Learning Studio and M1L08 is unchanged. \"add\": c04 (Voice) and c06 (Gestures) join the scored set. \"replace\": only c04 and c06 (plus the cards in keep) are scored, as in the V6 design. Earlier first tries are never deleted.",
+    "keep": [
+     "c05"
+    ],
+    "checks": {
+     "c04": {
+      "kind": "mc",
+      "prompt": [
+       "Maya’s sentence: “On Monday, the bench outside our library was empty.” The back row hears “bench” clearly, but Maya’s voice fades on “empty.” What should she try first?",
+       "La oración de Maya: «El lunes, la banca frente a la biblioteca estaba vacía». La última fila oye «banca» con claridad, pero la voz de Maya se apaga al decir «vacía». ¿Qué debería probar primero?"
+      ],
+      "options": [
+       [
+        "a",
+        "Pause longer before starting the sentence.",
+        "Hacer una pausa más larga antes de empezar."
+       ],
+       [
+        "b",
+        "Keep her volume steady through the last word.",
+        "Mantener el volumen hasta la última palabra."
+       ],
+       [
+        "c",
+        "Point toward the bench as she speaks.",
+        "Señalar la banca mientras habla."
+       ]
+      ],
+      "best": "b",
+      "feedback": [
+       "This is Voice. The last word carries the point, so the back row needs to hear it too.",
+       "Es la voz. La última palabra comunica la idea central y también debe oírse al fondo."
+      ]
+     },
+     "c06": {
+      "kind": "mc",
+      "prompt": [
+       "Jordan says, “After the storm, the narrow creek got wider.” Which movement would help the audience picture the change?",
+       "Jordan dice: «Después de la tormenta, el arroyo se hizo más ancho». ¿Qué movimiento ayudaría al público a imaginar el cambio?"
+      ],
+      "options": [
+       [
+        "a",
+        "Point to the floor each time he says “creek.”",
+        "Señalar el suelo cada vez que dice «arroyo»."
+       ],
+       [
+        "b",
+        "Keep both hands far apart throughout the story.",
+        "Mantener las manos muy separadas durante todo el relato."
+       ],
+       [
+        "c",
+        "Start with his hands close together and spread them as he says “wider.”",
+        "Empezar con las manos juntas y separarlas al decir «más ancho»."
+       ]
+      ],
+      "best": "c",
+      "feedback": [
+       "Moving from narrow to wide lets the audience see the change as Jordan describes it. That’s Gestures.",
+       "Al separar las manos, Jordan muestra el cambio mientras lo describe. Así se usan los gestos."
+      ]
+     }
+    },
+    "approved": {
+     "by": "Steven Bennett (instructor), relayed by Scout",
+     "date": "2026-12-16",
+     "policy": "data/grading.json: replace outdated checks with the approved redesigned checks; college checks retained (keep); historical answers, completion, codes and badges preserved"
     }
    }
   },
@@ -819,6 +903,78 @@
       "Una declaración de uso explica cómo se usó una herramienta; una cita identifica una fuente. Ninguna de las dos hace aceptable un trabajo no autorizado."
      ]
     }
+   },
+   "staged": {
+    "scoring": "replace",
+    "$comment": "Dec 16 (Steven Bennett approved 1.9 Ethics Studio V3): the design adds two first-try Quick Check questions (credit, AI). M1L09 already scores c01–c07 (walkthrough choices, card checks and check k1), plus c09 on the college path, so adding or swapping questions changes the code of any student who has answered them. Until Mr. Bennett decides, scoring stays \"pending\": the two questions show as practice in the Learning Studio and M1L09 is unchanged. \"add\": they join the scored set on c08 (credit) and c10 (AI). \"replace\": only they (plus keep) are scored, as in the design. Earlier first tries are never deleted.",
+    "keep": [
+     "c09"
+    ],
+    "checks": {
+     "c08": {
+      "kind": "mc",
+      "prompt": [
+       "You paraphrase a library survey about reading. What should listeners hear?",
+       "Parafraseas una encuesta de la biblioteca sobre la lectura. ¿Qué debe oír el público?"
+      ],
+      "options": [
+       [
+        "a",
+        "The result alone, since you used your own words.",
+        "Solo el resultado, porque usaste tus propias palabras."
+       ],
+       [
+        "b",
+        "The result first and the source only if someone asks.",
+        "El resultado y la fuente solo si alguien pregunta."
+       ],
+       [
+        "c",
+        "The name of the library’s survey and its result.",
+        "El nombre de la encuesta de la biblioteca y su resultado."
+       ]
+      ],
+      "best": "c",
+      "feedback": [
+       "A borrowed idea needs spoken credit even in your own words.",
+       "Una idea ajena requiere atribución oral aunque uses tus palabras."
+      ]
+     },
+     "c10": {
+      "kind": "mc",
+      "prompt": [
+       "AI may only flag spelling and grammar errors. Which choice follows this rule?",
+       "La IA solo puede señalar errores de ortografía y gramática. ¿Qué opción cumple esta regla?"
+      ],
+      "options": [
+       [
+        "a",
+        "Write the conclusion yourself, ask AI to flag typos and disclose its help.",
+        "Escribe tú la conclusión, pide a la IA que señale errores ortográficos y declara su ayuda."
+       ],
+       [
+        "b",
+        "Ask AI to write the conclusion, then name the tool at the end of your speech.",
+        "Pide a la IA que escriba la conclusión y menciona la herramienta al final del discurso."
+       ],
+       [
+        "c",
+        "Ask AI for the main arguments, then rewrite each one in your own words.",
+        "Pide a la IA los argumentos principales y luego expresa cada uno con tus propias palabras."
+       ]
+      ],
+      "best": "a",
+      "feedback": [
+       "You own the reasoning and wording. Disclosure does not expand the permission.",
+       "El razonamiento y la redacción son tuyos. Declarar el uso no amplía el permiso."
+      ]
+     }
+    },
+    "approved": {
+     "by": "Steven Bennett (instructor), relayed by Scout",
+     "date": "2026-12-16",
+     "policy": "data/grading.json: replace outdated checks with the approved redesigned checks; college checks retained (keep); historical answers, completion, codes and badges preserved"
+    }
    }
   },
   "u1-keyword-rehearsal": {
@@ -876,6 +1032,78 @@
       "True. Keep the thesis, main-point order, transitions and any needed citation details visible.",
       "Verdadero. Mantén a la vista la tesis, el orden de las ideas principales, las transiciones y los datos de citas necesarios."
      ]
+    }
+   },
+   "staged": {
+    "scoring": "replace",
+    "$comment": "Dec 16 (Steven Bennett approved 1.10 School Improvement Pitch V8): the design adds two first-try Quick Check questions (pattern, revision). M1L10 already scores c01, c02, c09, c10, c11, c12, c03, c04 and c05 (walkthrough choices, card checks and check k1), plus c07 on the college path, so adding or swapping questions changes the code of any student who has answered them. Until Mr. Bennett decides, scoring stays \"pending\": the two questions show as practice in the Learning Studio and M1L10 is unchanged. \"add\": they join the scored set on c06 (pattern) and c08 (revision). \"replace\": only they (plus keep) are scored, as in the design. Earlier first tries are never deleted.",
+    "keep": [
+     "c07"
+    ],
+    "checks": {
+     "c06": {
+      "kind": "mc",
+      "prompt": [
+       "You describe a mural from the left edge to the center and then to the right. Which pattern fits?",
+       "Describes un mural de izquierda a centro y luego a derecha. ¿Qué orden usas?"
+      ],
+      "options": [
+       [
+        "a",
+        "Time order",
+        "Cronológico"
+       ],
+       [
+        "b",
+        "Spatial",
+        "Espacial"
+       ],
+       [
+        "c",
+        "Problem and solution",
+        "Problema y solución"
+       ]
+      ],
+      "best": "b",
+      "feedback": [
+       "Each transition follows a location on the wall.",
+       "Cada transición sigue una ubicación en la pared."
+      ]
+     },
+     "c08": {
+      "kind": "mc",
+      "prompt": [
+       "In round 1, you jump from the problem to the repair table. Listeners miss how the two connect. What should you try in round 2?",
+       "En la primera ronda, pasas del problema a la mesa de reparación. El público no entiende la relación. ¿Qué puedes probar en la segunda ronda?"
+      ],
+      "options": [
+       [
+        "a",
+        "Repeat the problem before describing the table.",
+        "Repetir el problema antes de describir la mesa."
+       ],
+       [
+        "b",
+        "Pause longer before describing the repair table.",
+        "Hacer una pausa más larga antes de describir la mesa."
+       ],
+       [
+        "c",
+        "Add “One solution is…” before the table.",
+        "Añadir «Una solución es…» antes de hablar de la mesa."
+       ]
+      ],
+      "best": "c",
+      "feedback": [
+       "“One solution is…” tells listeners how the table could solve the problem.",
+       "«Una solución es…» indica cómo la mesa podría resolver el problema."
+      ]
+     }
+    },
+    "approved": {
+     "by": "Steven Bennett (instructor), relayed by Scout",
+     "date": "2026-12-16",
+     "policy": "data/grading.json: replace outdated checks with the approved redesigned checks; college checks retained (keep); historical answers, completion, codes and badges preserved"
     }
    }
   }

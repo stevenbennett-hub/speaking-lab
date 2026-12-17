@@ -53,7 +53,12 @@
   // but is no longer part of the lesson's sequence (orientation c17 moved to the interview lesson).
   function cardsFor(lesson, path) {
     var cs = (lesson.cards || []).filter(function (c) { var p = c.path || "all"; return c.sequence !== false && (p === "all" || p === path); });
-    return lesson.id === DAY1.lesson ? day1Order(lesson, cs) : cs;
+    cs = lesson.id === DAY1.lesson ? day1Order(lesson, cs) : cs;
+    /* Learning Studio PRIVATE pilot (Dec 15, 2026; Mr. Bennett, 08:32 CT): a studio lesson may show its cards in a proposed order
+       (js/studio.js, data/studio.json). Presentation only, like day1Order: card ids, records, recordings and checks are
+       unchanged, the place is saved by card id, and Classic view keeps the file's order. Lesson pages only. */
+    var S = typeof window !== "undefined" && window.SLStudio;
+    return S && S.order ? S.order(lesson, cs) : cs;
   }
   /* Dec 12, 2026 (Mr. Bennett, after reviewing live Beta.7): Day 1 gets students talking in the first two minutes. The lesson
      file is unchanged (its cleared text, card ids, saved records and recordings stay valid). Only the order the cards are
@@ -425,13 +430,18 @@
   Object.keys(LW.lessons).forEach(function (k) { var C = LW.lessons[k].cards; Object.keys(C).forEach(function (id) { C[id].lw = true; }); });
   function lwOn(L) { return !!(L && LW.lessons[L.id]); }
   function lwOf(L, c) { return lwOn(L) && c ? LW.lessons[L.id].cards[c.id] || null : null; }
+  /** PRIVATE pilot (Dec 15): is a Practice Studio placed on this card (js/practice-studio.js)? */
+  function studioOn(L, c) { return !!(L && c && root.SLPracticeStudio && root.SLPracticeStudio.covers(L.id, c.id)); }
   function lws(k, o) { return LW.s[k][o.lang === "es" ? 1 : 0]; }
   /** The cards a new completion must try once (Lessons 2–10 overlay): cards with a quick activity, checks, scenario
       questions and practice. Pure; tested. */
   function lwGated(L, cards, scen) {
     if (!lwOn(L)) return [];
+    var HON = null, C9 = root.SLCardChecks;
+    function hon() { if (HON === null) HON = !!(C9 && C9.honored && C9.scoredOnly(L.id) && C9.honored(L.id, cards.filter(function (c) { var w = lwOf(L, c); return C9.original(L.id, c.id) || (w && w.act === "choice" && w.best) || (c.type === "check" && c.check); }).map(function (c) { return c.id; }))); return HON; }
     return cards.filter(function (c) { var w = lwOf(L, c), s = scen && scen[L.id + ":" + c.id];
-      return (w && w.act) || c.type === "check" || c.type === "practice" || (s && (s.hook || c.type === "example")); }).map(function (c) { return c.id; });
+      if (((w && w.act === "choice" && w.best) || (c.type === "check" && c.check)) && root.SLCardChecks && root.SLCardChecks.superseded && (root.SLCardChecks.superseded(L.id, c.id, true) || hon())) return false;   // Dec 17: superseded, or optional for an honored earlier completion   // Dec 17: superseded scored question = optional practice, never gates
+      return (w && w.act) || c.type === "check" || (c.type === "practice" && !studioOn(L, c)) || (s && (s.hook || c.type === "example")); }).map(function (c) { return c.id; });   // pilot: a Practice Studio never gates Continue
   }
 
   /* ---------- validation ---------- */
@@ -1523,11 +1533,21 @@
     // C12 Phase D: Growing Independence (growing) and Independent Application (independent) start the language-help panel folded; it always opens.
     return o.support === "independent" || o.support === "growing" ? '<details class="lr-mll"><summary>' + ui("help", o) + "</summary>" + parts.join("") + "</details>" : '<aside class="lr-mll" aria-label="' + ui("help", o) + '">' + parts.join("") + "</aside>";
   }
+  /* Jan 6 readiness (Dec 15, 2026): a lesson link to a site route showed the route itself as its name ("#/research/sources").
+     Research & Academic Integrity Studio routes now read by the names that studio uses (js/research.js); any other route
+     keeps the old fallback. Where a preview holds the studio, the name shows as plain text (js/beta.js, fixHeld). */
+  var RS_PARTS = { sources: ["Source Detective", "Detective de fuentes"], evidence: ["Evidence Explorer", "Explorador de evidencia"], integrity: ["Plagiarism Investigator", "Investigador de plagio"],
+    paraphrase: ["Paraphrasing Workshop", "Taller de paráfrasis"], cite: ["Citation Builder", "Constructor de citas"], portfolio: ["Speech Research Portfolio", "Portafolio de investigación"], apa: ["APA Academy (college)", "Academia APA (universidad)"] };
+  function routeName(r, o) {
+    var m = /^#\/research(?:\/([a-z]+))?\/?$/.exec(r || ""), e = o && o.lang === "es" ? 1 : 0; if (!m) return r;
+    var studio = ["Research & Academic Integrity Studio", "Estudio de investigación e integridad académica"][e];
+    return m[1] && RS_PARTS[m[1]] ? RS_PARTS[m[1]][e] + " · " + studio : studio;
+  }
   function linkHtml(l, o) {
     var why = l.why ? T("span", l.why, o, "lr-why", true) : "", name, href, ext = false;
     if (l.lab) { var n = o.labs && o.labs[l.lab]; name = n ? n[o.lang === "es" ? 1 : 0] : l.lab; href = "#/labs/" + l.lab; }
     else if (l.studio) { var s = o.studios && o.studios[l.studio]; if (!s) return ""; name = plain(s.title, o); href = s.route || s.href || ""; ext = /^https:/.test(href); if (o.adHref) href = o.adHref(href); if (s.status !== "available") href = ""; }
-    else { name = l.route; href = l.route; }
+    else { name = routeName(l.route, o); href = l.route; }
     var a = href ? '<a class="btn lr-linkbtn" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + esc(name) + (ext ? ' <span class="sr">' + ui("opensNew", o) + "</span> ↗" : "") + "</a>" : '<span class="btn lr-linkbtn is-off" aria-disabled="true">' + esc(name) + "</span>";
     return "<li>" + a + why + "</li>";
   }
@@ -1805,6 +1825,8 @@
     if (w.setup) pre.push('<p class="d1-setup">' + esc(w.setup[es ? 1 : 0]) + "</p>");
     if (w.question) pre.push('<p class="d1-q"><b>' + esc(w.question[es ? 1 : 0]) + "</b></p>");
     if (w.act === "respond") pre.push(forPrint ? "" : d1Taps(c.id, o, ["tapPartner", "tapNotebook", "tapSolo"], ui("pilotTry", o)));
+    if (w.act === "choice" && w.best && !forPrint && L && root.SLCardChecks && root.SLCardChecks.superseded && root.SLCardChecks.superseded(L.id, c.id, true))   // Dec 17 (approval 2): optional practice
+      pre.push('<p class="lr-small d1-optional" data-cc-mode="superseded"><b>' + esc(es ? "Práctica opcional." : "Optional practice.") + "</b> " + esc(es ? "Esta pregunta es de la versión anterior de la lección. No se califica y puedes omitirla." : "This question is from the earlier version of the lesson. It is not scored and you can skip it.") + "</p>");
     if (w.act === "choice") pre.push(d1Choice(c.id, w, o, forPrint));
     var after = [];
     if (forPrint && w.feedback) after.push('<p class="lr-small"><b>' + esc(lws("why", o)) + ":</b> " + esc(w.feedback[es ? 1 : 0]) + "</p>");
@@ -1814,7 +1836,7 @@
     var c2 = Object.assign({}, c, { image: w.img && !(c.image && c.image.layout === "hero") ? null : c.image, body: w.fold ? null : c.body, speakingWay: w.graphicFirst ? false : c.speakingWay });
     var rest = cardBody(L, c2, Object.assign({}, o, { lwInner: true }), forPrint);
     if (w.hideRest && !forPrint) { after.push(rest); rest = ""; }   // the card's own examples would give the answer away: they follow the attempt
-    if (w.practice && !forPrint) rest = rest.replace(/<p class="lr-small">[^<]*<\/p><p><button type="button" class="btn lr-skip"[\s\S]*?<\/button><\/p>/, "") +
+    if (w.practice && !forPrint && !studioOn(L, c)) rest = rest.replace(/<p class="lr-small">[^<]*<\/p><p><button type="button" class="btn lr-skip"[\s\S]*?<\/button><\/p>/, "") +
       '<p class="lr-small lw-solo">' + esc(w.solo ? w.solo[es ? 1 : 0] : lws("pracSolo", o)) + "</p>" + d1Taps(c.id, o, ["tapPracPartner", "tapPracSolo"], "");
     var afterHtml = after.length ? '<div class="d1-after" data-d1-after="' + c.id + '"' + (pend ? " hidden" : "") + ">" + after.join("") + "</div>" : "";
     // A hook or scenario question already on the card comes first; the card's own text follows it (as before).
@@ -1929,6 +1951,7 @@
       var d = day1Of(L, c); if (d && d.explain) return "";   // the recording opens with the card's own text, in the explanation
     }
     var w = lwOf(L, c); if (w && w.fold && c.body) return "";   // Lessons 2–10: the recording sits with the card's own text
+    if (studioOn(L, c)) return "";   // PRIVATE pilot (Dec 15): the card's recording reads the prompt the Practice Studio replaces on screen
     return pilotArtOf(L, c, o, false) && c.body ? "" : narr(o, "concept:" + L.id + ":" + c.id, "card");
   }
   function d1Wrap(L, o, forPrint) {
@@ -1997,11 +2020,14 @@
       var label = e.label && plain(e.label, o) ? esc(plain(e.label, o)) : ui(yes ? "example" : "nonExample", o);
       return '<li class="lr-exitem ' + (yes ? "is-yes" : "is-no") + '"><p class="lr-exlabel"><span aria-hidden="true">' + (yes ? ICONS.yes : ICONS.no) + "</span> " + label + "</p>" + T("p", e.text, o, "lr-extext") + why + "</li>"; }).join("") + "</ul>" + (scen ? "</details>" : ""));
     if (c.type === "practice" && c.symbolLab) out.push(symbolLabHtml(c.symbolLab, o, forPrint));
-    if (c.type === "practice") out.push(practiceBody(c, o, forPrint, o.nextIndex));
+    // PRIVATE pilot (Dec 15): a Practice Studio placed on this card (js/practice-studio.js) replaces the card's prompt on screen;
+    // print keeps the card's own text. The card's Continue rule is unchanged.
+    if (c.type === "practice") out.push(!forPrint && L && L.id && root.SLPracticeStudio && root.SLPracticeStudio.covers(L.id, c.id) ? root.SLPracticeStudio.html(L.id, c, o) : practiceBody(c, o, forPrint, o.nextIndex));
     // TA1-14 (Nov 30, prototype): an optional Speaking Practice Reflection after the practice (js/practice.js); never required.
     if (c.type === "practice" && !forPrint && root.SLPractice && L && L.id) out.push(root.SLPractice.slotHtml(L.id, c.id, o));
     // TA1-17 (Nov 30, prototype): a brief reminder linking to the optional Speech Anxiety Toolkit on chosen cards.
     if (!forPrint && root.SLToolkit && L && L.id) out.push(root.SLToolkit.reminderHtml(L.id, c.id, o));
+    if (c.type === "check" && c.check && !forPrint && L && L.id && root.SLCardChecks && root.SLCardChecks.superseded && root.SLCardChecks.superseded(L.id, c.id, true)) { var es = o.lang === "es"; out.push('<p class="lr-small d1-optional" data-cc-mode="superseded"><b>' + esc(es ? "Práctica opcional." : "Optional practice.") + "</b> " + esc(es ? "Esta pregunta es de la versión anterior de la lección. No se califica y puedes omitirla." : "This question is from the earlier version of the lesson. It is not scored and you can skip it.") + "</p>"); }   // Dec 17 (approval 2)
     if (c.type === "check") out.push(forPrint || o.interactive === false ? checkPreview(c.check, o, forPrint) : checkInteractive(c.check, o));
     // TA1-15 (Nov 30, prototype): Remember & Explore flip cards (js/explore.js) replace the list on screen when they exist;
     // print and lessons without cards keep the original takeaways list.
@@ -2128,7 +2154,7 @@
       T("h1", L.title, o, "sl2-h1 lr-title", true) + T("p", L.summary, o, "lr-summary", true) + chips(L, o, P) + assignedBlock(o.assigned, o, false) + guideLinkHtml(L, o) + "</div>" +
       // C12 Phase E: the optional Speaking Lab Conversation (js/conversations.js fills the slot), first card of a first-time
       // placement only: never on review placements, later cards or the end panel, never a step and never required.
-      (i === 0 && o.convo && P.kind !== "review" ? o.convo : "") +
+      (i === (o.convoAt || 0) && o.convo && P.kind !== "review" ? o.convo : "") +   // PRIVATE pilot (Dec 15): o.convoAt = the pilot's card (c03); 0 otherwise
       steps + resume +
       // Finding 010: revisiting a card after the challenge started: one way back, and the score is never touched.
       (!end && o.backToChallenge ? '<p class="lr-return sl2-noprint"><button type="button" class="linkbtn" data-lr-go="' + n + '">↩ ' + ui("backSk", o) + '</button> <span class="sl2-small">' + ui("backSkNote", o) + "</span></p>" : "") +
@@ -2416,6 +2442,7 @@
     // already done, so a returning student is never sent back). D1M: which quick activities were tried, never what was chosen
     // beyond redrawing the same screen; nothing here is stored, sent or scored.
     var PASS = {}, D1M = {};
+    var AT_CARD = null;   // Learning Studio pilot: reopen at this card id on the next draw (api.redrawAt)
     function d1mem(key) { return D1M[key] || (D1M[key] = { act: {}, sel: {}, flip: {}, cc: {}, ccSel: {} }); }
     /** The first Day 1 teaching card, from the saved place on, whose quick activity has not been tried (null: none). */
     function d1front(cards, key) {
@@ -2426,13 +2453,38 @@
     /* Dec 13 (card checks, js/cardchecks.js; Module 1 pilot): a teaching card's quick check. Its first try is kept (right or
        not, very fast or not; never the choice). A new completion answers it once before Continue; any answer opens it. */
     var CC = function () { return root.SLCardChecks || null; };
-    function ccPend(cid, key) { var C = CC(), L = CUR && CUR.L; return !!(C && L && CUR.src === "site" && C.of(L.id, cid) && !d1mem(key).cc[cid] && !C.rec(L.id, cid)); }
+    function ccPend(cid, key) { var C = CC(), L = CUR && CUR.L; return !!(C && L && CUR.src === "site" && C.of(L.id, cid) && !d1mem(key).cc[cid] && !C.rec(L.id, cid) && !ccMode(L, cid)); }   // Dec 17: optional checks never hold Continue
+    /** Dec 17 (Steven Bennett, approvals 1 and 2): "superseded" = a question from before a "replace" redesign (optional
+        practice, never required or recorded); "honored" = a current question for a student whose earlier completion of
+        the lesson is honored (optional for them). Records and codes are never changed. */
+    function ccMode(L, cid) { var C = CC(); if (!C || !C.superseded || !L) return ""; var w = L.id === DAY1.lesson ? DAY1W.cards[cid] : lwOf(L, { id: cid }), own = (L.cards || []).some(function (c) { return c.id === cid && c.type === "check" && c.check; });
+      if (C.superseded(L.id, cid, !!((w && w.act === "choice" && w.best) || own))) return "superseded";
+      var only = C.scoredOnly(L.id); if (only && only.indexOf(cid) >= 0 && C.honored(L.id, ccLegacy(L))) return "honored"; return ""; }
+    function ccLegacy(L) { if (CCLEG[L.id]) return CCLEG[L.id]; var C = CC(), cards = null; cards = (L.cards || []); return cards.filter(function (c) { var w = L.id === DAY1.lesson ? DAY1W.cards[c.id] : lwOf(L, c); return C.original(L.id, c.id) || (w && w.act === "choice" && w.best) || (c.type === "check" && c.check); }).map(function (c) { return c.id; }); }
     /** The card's own walkthrough activity is still to do (the check stays hidden until it is done). */
     function ccHeld(L, cards, c, key) { var g = L.id === DAY1.lesson ? DAY1W.gated : lwGated(L, cards, api.scenarios || {}); return g.indexOf(c.id) >= 0 && !d1mem(key).act[c.id] && !d1tried(c, key); }
     /** The scored check ids on this path: authored checks, and walkthrough choices that have one right answer. */
-    function ccIds(L, cards) { var C = CC(); if (!C) return []; return cards.filter(function (c) { var w = L.id === DAY1.lesson ? DAY1W.cards[c.id] : lwOf(L, c); return C.of(L.id, c.id) || (w && w.act === "choice" && w.best) || (c.type === "check" && c.check); }).map(function (c) { return c.id; }); }
+    function ccIds(L, cards) { var C = CC(); if (!C) return []; var only = C.scoredOnly ? C.scoredOnly(L.id) : null; return cards.filter(function (c) { var w = L.id === DAY1.lesson ? DAY1W.cards[c.id] : lwOf(L, c); return (!only || only.indexOf(c.id) >= 0) && (C.of(L.id, c.id) || (w && w.act === "choice" && w.best) || (c.type === "check" && c.check)); }).map(function (c) { return c.id; }); }   // Dec 16: scoredOnly = 1.8 V6 "replace" (Mr. Bennett's choice; off by default)
+    /* Dec 16 grading policy: the end screen names the cards whose question is still unanswered, and, where a redesign
+       replaced the scored set (card-check data staged.scoring "replace"), the earlier set so a finished earlier code is kept. */
+    function ccOpt(L, cards, lang) {
+      var C = CC(), ids = ccIds(L, cards), st = {}; try { st = (JSON.parse(root.localStorage.getItem(C.KEY) || "null") || {}).l || {}; } catch (e) {}
+      var mine = st[L.id] || {}, legacy = null;
+      if (C.scoredOnly && C.scoredOnly(L.id)) legacy = cards.filter(function (c) { var w = L.id === DAY1.lesson ? DAY1W.cards[c.id] : lwOf(L, c); return C.original(L.id, c.id) || (w && w.act === "choice" && w.best) || (c.type === "check" && c.check); }).map(function (c) { return c.id; });
+      return { legacy: legacy, missing: cards.filter(function (c) { return ids.indexOf(c.id) >= 0 && !mine[c.id]; }).map(function (c) { var h = c.heading || c.title; return h ? (lang === "es" ? (h.es || h.en) : h.en) : c.id; }) };
+    }
+    var CCLEG = {};  // Dec 17: each lesson's earlier scored set on this path ("replace" redesigns only)
     var CCIDS = {};  // page memory: each lesson's scored check ids on this student's path (set when the lesson draws)
-    api.ccWrap = function (items, lang) { var C = CC(); if (!C || !C.wrapHtml) return ""; return C.wrapHtml(items.map(function (it) { var ids = CCIDS[it.lid]; if (!ids) { try { var st = JSON.parse(root.localStorage.getItem(C.KEY) || "null"); ids = st && st.l && st.l[it.lid] ? Object.keys(st.l[it.lid]) : []; } catch (e) { ids = []; } } return { lid: it.lid, ids: ids, title: it.title }; }), lang); };
+    /** Dec 17: a lesson's scored ids and earlier set without drawing it (the lesson must be loaded: LCACHE). */
+    function ccSets(lid) { var L = LCACHE[lid]; if (!L || !CC()) return null; var cards = placementCards(L, { kind: "initial" }, opts().path); return { ids: ccIds(L, cards), legacy: ccOpt(L, cards, lng()).legacy }; }
+    /** Dec 17 (Scout's release checks): a lesson's Quick Check status for My Progress and the checklist, from the same
+        records as the lesson's end screen. state: "none" (no checks), "todo", "partial", "complete", "honored". */
+    api.ccStatus = function (lid) { var C = CC(), S0 = ccSets(lid); if (!C || !S0 || !S0.ids.length) return { state: "none" };
+      var S = C.summary(lid, S0.ids), hon = S.answered < S.n && C.honored(lid, S0.legacy);
+      return { state: hon ? "honored" : S.answered >= S.n ? "complete" : S.answered ? "partial" : "todo", n: S.n, answered: S.answered, right: S.right, where: C.assignment(lid, lng()) }; };
+    api.ccReady = function (lid) { var C = CC(); return Promise.all([api.lesson(lid), C && C.ready ? C.ready(lid) : null]); };
+    api.ccWrap = function (items, lang) { var C = CC(); if (!C || !C.wrapHtml) return ""; return C.wrapHtml(items.map(function (it) { var S0 = !CCIDS[it.lid] ? ccSets(it.lid) : null; if (S0) { CCIDS[it.lid] = S0.ids; if (S0.legacy) CCLEG[it.lid] = S0.legacy; }   // Dec 17: from the lesson data, not the stored answers
+      var ids = CCIDS[it.lid]; if (!ids) { try { var st = JSON.parse(root.localStorage.getItem(C.KEY) || "null"); ids = st && st.l && st.l[it.lid] ? Object.keys(st.l[it.lid]) : []; } catch (e) { ids = []; } } return { lid: it.lid, ids: ids, title: it.title, legacy: CCLEG[it.lid] || null }; }), lang); };
     var CCAT = {};   // page memory: when each card was shown (for the "very fast" flag; never stored)
     function ccFast(cid) { var C = CC(), st = root.document.querySelector('[data-lr-card="' + cid + '"]'); return !!(C && CCAT[cid] && Date.now() - CCAT[cid] < C.fastLimit(CUR.L.id, C.wordsIn(st))); }
     /** A check or scenario question already tried (this page, or a check attempt in the saved record) counts as tried. */
@@ -2505,6 +2557,7 @@
         skills: (function () { var m = {}, B = root.SLSkill && root.SLSkill.bankNow ? root.SLSkill.bankNow(L.id) : null; if (B) m[L.id] = B; return m; })() };
       var st = audioState(id, lang, data, { local: isLocal(), preview: isPreviewBuild() });
       var card = null, m = id.match(/^concept:[^:]+:(c\d+)$/); if (m) (L.cards || []).forEach(function (x) { if (x.id === m[1]) card = x; });
+      if (m && root.SLStudio && root.SLStudio.audioHeld && root.SLStudio.audioHeld(L.id, m[1])) return allowed() && c.teacher ? '<p class="nr nr-note" data-nr-state="held"><span aria-hidden="true">🔈</span> ' + esc(lang === "es" ? "Grabación retenida: no coincide con el resumen escrito aprobado." : "Recording withheld: it doesn't match the approved written recap.") + "</p>" : "";   // Dec 17: approval 4
       // A transcript is offered when the recording's script differs from the text on the card (an override).
       var transcript = !!(card && st.script && norm(st.script) !== norm(cardScript(L, card, lang)));
       // Classroom policy: "Use earbuds with teacher permission." once per lesson, beside the first playable card control.
@@ -2607,6 +2660,8 @@
       if (gg) { el.innerHTML = toolbar(r, o) + routeGoalHtml(CUR.L, gg, o); return; }
       if (r.page === "print") { el.innerHTML = toolbar(r, o) + problems(CUR.v) + view.printable(CUR.L, o); return; }
       var L = CUR.L, pid = placementOf(L, r), cards = placementCards(L, o.placement, o.path), key = posKey(), P = loadP();
+      // Learning Studio pilot: switching views (or the studio's order arriving) reopens the same card by id, not by position.
+      if (AT_CARD) { var at2 = AT_CARD === "__end" ? cards.length : -1; cards.forEach(function (c, j) { if (c.id === AT_CARD) at2 = j; }); if (at2 >= 0) POS[key] = at2; PASS[key] = null; AT_CARD = null; }
       if (r.card) { var want = r.card === "__end" ? cards.length : -1; cards.forEach(function (c, j) { if (c.id === r.card) want = j; }); if (want >= 0) { POS[key] = want; RESUMED[key] = false; } r.card = null; }
       if (POS[key] == null) {
         // Resume at the saved card when it still exists (a MAJOR revision resets it: core.summary/entry).
@@ -2647,18 +2702,19 @@
       // C12 Phase E: a slot for the lesson's optional Speaking Lab Conversation (site lessons only; js/conversations.js).
       var CV = root.SLConv && root.SLConv.slot && CUR.src === "site" ? root.SLConv : null;
       o.convo = CV ? CV.slot(L.id) : "";
+      o.convoAt = CV && CV.at ? Math.max(0, cards.map(function (c) { return c.id; }).indexOf(CV.at(L.id))) : 0;
       o.recap = CV && CV.recapSlot ? CV.recapSlot(L.id) : "";
       // Finding 019: Learning Support Manager scaffolds (site lessons; nothing when no supports are active).
       var LS = root.SLSupports && CUR.src === "site" ? root.SLSupports : null;
       o.lsBox = LS && i < cards.length ? LS.cardHtml(L.id, cards[i].id) : ""; o.lsEnd = LS && i >= cards.length ? LS.endHtml(L.id) : "";
       var CCx = CC() && CUR.src === "site" ? CC() : null, ccM = d1mem(key);
-      o.ccBox = CCx && i < cards.length ? CCx.html(L.id, cards[i].id, o.lang, d1on && ccHeld(L, cards, cards[i], key), ccM.ccSel[cards[i].id]) : "";
-      if (CCx) CCIDS[L.id] = ccIds(L, cards);   // Dec 14: remembered so the class wrap-up can list this lesson's code
-      o.ccEnd = CCx && i >= cards.length && !o.teacher ? CCx.endHtml(L.id, ccIds(L, cards), o.lang) : "";
+      o.ccBox = CCx && i < cards.length ? CCx.html(L.id, cards[i].id, o.lang, d1on && ccHeld(L, cards, cards[i], key), ccM.ccSel[cards[i].id], ccMode(L, cards[i].id)) : "";
+      if (CCx) { CCIDS[L.id] = ccIds(L, cards); var lg0 = ccOpt(L, cards, o.lang).legacy; if (lg0) CCLEG[L.id] = lg0; }   // Dec 14: remembered so the class wrap-up can list this lesson's code
+      o.ccEnd = CCx && i >= cards.length && !o.teacher ? CCx.endHtml(L.id, ccIds(L, cards), o.lang, ccOpt(L, cards, o.lang)) : "";
       if (i < cards.length && CUR.ccShown !== key + ":" + cards[i].id) { CUR.ccShown = key + ":" + cards[i].id; CCAT[cards[i].id] = Date.now(); }
       el.innerHTML = toolbar(r, o) + problems(CUR.v) + view.guided(L, o, i);
       if (LS && i < cards.length) LS.chunk(el);
-      if (CV && (i === 0 || i >= cards.length)) CV.fill(el, { lang: o.lang, teacher: o.teacher, instructor: !!ctx().teacher, support: o.support, local: isLocal(), cards: L.cards.map(function (c) { return { id: c.id, heading: c.heading }; }) });
+      if (CV && (i === (o.convoAt || 0) || i >= cards.length)) CV.fill(el, { lang: o.lang, teacher: o.teacher, instructor: !!ctx().teacher, support: o.support, local: isLocal(), cards: L.cards.map(function (c) { return { id: c.id, heading: c.heading }; }) });
       if (SK) SK.after();
       if (root.SLNarration && root.SLNarration.sync) root.SLNarration.sync(); // keeps playing only if the same item is still shown
       if (CUR.embedded && api.cmGateSync) root.setTimeout(api.cmGateSync, 0);
@@ -2862,7 +2918,7 @@
       } else {
         cid = t.getAttribute("data-d1-check"); var fs = t.closest("fieldset"), s1 = fs && fs.querySelector("input:checked"), fb = $("d1-fb-" + cid);
         if (!s1) { if (fb) fb.textContent = d1s("chooseFirst", o1); return; }
-        if (cfg(cid).best && CC() && !ctx().teacher && CUR.src === "site") CC().record(CUR.L.id, cid, s1.value === cfg(cid).best, ccFast(cid));   // Dec 13: the first try is scored
+        if (cfg(cid).best && CC() && !ctx().teacher && CUR.src === "site" && ccMode(CUR.L, cid) !== "superseded") CC().record(CUR.L.id, cid, s1.value === cfg(cid).best, ccFast(cid));   // Dec 13: the first try is scored
         M.sel[cid] = s1.value; Array.prototype.forEach.call(root.document.querySelectorAll('[data-d1-tap="' + cid + '"]'), function (b) { b.setAttribute("aria-pressed", "false"); });
         if (fb) fb.innerHTML = d1Feedback(cid, cfg(cid), s1.value, o1);
       }
@@ -2875,12 +2931,20 @@
       var cid = t.getAttribute("data-cc-check"), k = CC().of(CUR.L.id, cid), fs = t.closest("fieldset"), s1 = fs && fs.querySelector("input:checked"), fb = $("cc-fb-" + cid), lang = lng();
       if (!k) return;
       if (!s1) { if (fb) fb.textContent = lang === "es" ? "Elige una respuesta primero." : "Choose an answer first."; return; }
-      if (!ctx().teacher && CUR.src === "site") CC().record(CUR.L.id, cid, s1.value === k.best, ccFast(cid));
+      if (!ctx().teacher && CUR.src === "site" && ccMode(CUR.L, cid) !== "superseded") CC().record(CUR.L.id, cid, s1.value === k.best, ccFast(cid));
       var key = posKey(), M = d1mem(key); M.ccSel[cid] = s1.value; M.cc[cid] = true;
       if (fb) fb.innerHTML = CC().verdict(k, s1.value, lang);
       if (CUR.L.id === DAY1.lesson || lwOn(CUR.L)) d1unlock(cid, key);
     });
     api.redraw = function () { if (CUR && CUR.L && root.document.querySelector("[data-lr-lesson]")) draw(); };
+    /** Redraw at a card id (Learning Studio pilot: its card order differs from Classic view). */
+    /** Sprint (Dec 15): a Learning Studio component that stands in for a card's unscored quick activity (studio.json
+        "replaces": true) counts as that activity's one try: it opens the card's quick check and Continue exactly as the
+        activity would (page memory only, as before). Scored activities are never replaced (js/studio-kit.js checks). */
+    api.activityDone = function (cid) { if (CUR && CUR.L && cid && (CUR.L.id === DAY1.lesson || lwOn(CUR.L))) d1unlock(cid, posKey()); };
+    /** The card's walkthrough activity (null: none): lets the kit refuse to replace a scored one. */
+    api.activityOf = function (lessonId, cid) { var L = CUR && CUR.L && CUR.L.id === lessonId ? CUR.L : null; var w = L ? lwOf(L, { id: cid }) : null; return w ? { act: w.act || null, practice: !!w.practice, scored: !!(w.act === "choice" && w.best) } : null; };
+    api.redrawAt = function (cid) { if (CUR && CUR.L && root.document.querySelector("[data-lr-lesson]")) { AT_CARD = cid || null; draw(); } };
     /** Opens Continue after a card's quick activity, without a redraw (focus stays where the student is). */
     function d1unlock(cid, key) {
       var M = d1mem(key), o1 = { lang: lng() };
@@ -2911,7 +2975,7 @@
         store[kid] = { sel: res.selected, result: res };
         // Dec 13: one attempt (right or not) opens Continue on a walkthrough lesson's check or scenario question.
         var ccard = t.closest("[data-lr-card]");
-        if (ccard && !res.empty && !scn) { if (CC() && !ctx().teacher && CUR.src === "site" && (CUR.L.id === DAY1.lesson || lwOn(CUR.L))) CC().record(CUR.L.id, ccard.getAttribute("data-lr-card"), res.right, ccFast(ccard.getAttribute("data-lr-card"))); }   // Dec 13: the lesson's own check counts in the quick-check score (first try)
+        if (ccard && !res.empty && !scn) { if (CC() && !ctx().teacher && CUR.src === "site" && (CUR.L.id === DAY1.lesson || lwOn(CUR.L)) && ccMode(CUR.L, ccard.getAttribute("data-lr-card")) !== "superseded") CC().record(CUR.L.id, ccard.getAttribute("data-lr-card"), res.right, ccFast(ccard.getAttribute("data-lr-card"))); }   // Dec 13: the lesson's own check counts in the quick-check score (first try)
         if (ccard && !res.empty && (CUR.L.id === DAY1.lesson || lwOn(CUR.L))) d1unlock(ccard.getAttribute("data-lr-card"), posKey());
         if (!res.empty && !scn) saveP(onAnswer(loadP(), placementOf(CUR.L, CUR.r), CUR.L, kid, res.right)); // a scenario is never recorded
         var fb = $("lr-fb-" + kid); if (fb) { fb.innerHTML = view.feedbackHtml(k, opts({ kind: CUR.r.kind }), res); if (root.SLNarration && root.SLNarration.sync) root.SLNarration.sync(); }
@@ -3429,8 +3493,13 @@
          recording (day:<key>:learn, the same words; audioState plays it only when it matches). Two or more: one Listen that
          plays them in order (js/narration.js), each one's own control folded into it. */
       var mini = nids.map(function (id) { return narrDay(id, "mini", { subject: Lx("today's goal", "la meta de hoy") }); }), have = mini.filter(Boolean).length;
-      var ctl = have === 1 ? mini.filter(Boolean)[0] : have > 1 && root.SLNarration && root.SLNarration.seqHtml ? root.SLNarration.seqHtml(lng(), { primary: true, subject: Lx("today's goals, in order", "las metas de hoy, en orden") }) + '<span data-nr-seqonly hidden>' + mini.join(" ") + "</span>" : "";
-      return out.length ? '<div class="cm-goal" data-cm-goal' + (have > 1 ? ' data-nr-seq-scope="goal-' + view.esc(GL.F.keys.join("-")) + '"' : "") + '><p class="cm-kick">' + view.esc(cmx("goalH")) + (ctl && have === 1 ? " " + ctl : "") + "</p>" + (ctl && have > 1 ? ctl : "") + out.map(function (t) { return '<p class="cm-goal-t">' + view.esc(t) + "</p>"; }).join("") + "</div>" : "";
+      /* Jan 6 readiness (Dec 15, 2026; Mr. Bennett, 07:12 CT): Day 1 showed two Listen players side by side, the step's Listen
+         ("this step: directions, then the reading") and a second one for the goals. The step's Listen already plays the goal
+         recordings in page order, so the goals' own controls are folded into it, as in the wrap-up (wrapAud): narration.js
+         hides [data-nr-seqonly] while the step's Listen is shown and still plays them in the sequence; with fewer than two
+         recordings on the screen they show on their own. No recording is dropped or changed. */
+      var ctl = have ? '<span data-nr-seqonly>' + mini.filter(Boolean).join(" ") + "</span>" : "";
+      return out.length ? '<div class="cm-goal" data-cm-goal><p class="cm-kick">' + view.esc(cmx("goalH")) + (ctl ? " " + ctl : "") + "</p>" + out.map(function (t) { return '<p class="cm-goal-t">' + view.esc(t) + "</p>"; }).join("") + "</div>" : "";
     }
     function cmAgenda() {
       var rows = [], P = GL.pieces;

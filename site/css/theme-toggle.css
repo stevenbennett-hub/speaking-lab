@@ -1,0 +1,7 @@
+/* Header quick Light/Dark toggle (Dec 14). Reuses the header pill style (.themesw); icon-only, 44px target. Load last. */
+header .themequick { margin-left: 0; padding: 0; width: 44px; height: 44px; min-width: 44px; justify-content: center; border-radius: 999px; flex: 0 0 auto; }
+header .themequick svg { display: block; width: 20px; height: 20px; }
+header .themequick .tq-sun { display: none; }
+:root[data-theme="dark"] header .themequick .tq-sun { display: block; }
+:root[data-theme="dark"] header .themequick .tq-moon { display: none; }
+@media (forced-colors: active) { header .themequick { border: 1px solid ButtonText; } }

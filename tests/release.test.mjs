@@ -49,6 +49,17 @@ const portraitOk = p => {
   return !!(c && c.status && /^approved 2026-12-12/.test(c.status.likeness || ""));
 };
 
+
+// Dec 16, 2026 (Steven Bennett, relayed by ChatGPT): listening approval of three exact English conversation recordings, for
+// the development preview only (site/data/conversation-audio.json). Any other file under media/narration/conversation/ still
+// fails; an approved file must match its recorded SHA-256 and is removed before the production check.
+const CONVA = (() => { const f = join(ROOT, "site/data/conversation-audio.json"); if (!existsSync(f)) return new Map(); const m = new Map();
+  for (const r of JSON.parse(readFileSync(f, "utf8")).recordings || []) {
+    const a = r && r.approval;
+    if (a && a.status === "listening-approved" && a.scope === "public-development-preview" && a.by && /^\d{4}-\d{2}-\d{2}$/.test(a.date || "") && a.statement && /^media\/narration\/conversation\/[a-z0-9-]+\.(en|es)\.mp3$/.test(r.src || "")) m.set("site/" + r.src, r.sha256);
+  } return m; })();
+const convOk = p => A.target === "preview" && CONVA.has(p) && existsSync(join(ROOT, p)) && createHash("sha256").update(readFileSync(join(ROOT, p))).digest("hex") === CONVA.get(p);
+
 test("the tree holds only allowlisted paths", () => {
   const extra = files.filter(p => !allowed(p));
   assert.deepEqual(extra, [], "not on the allowlist: " + extra.slice(0, 20).join(", "));
@@ -101,7 +112,7 @@ test("narration: only reviewed recordings or, on the development preview, record
     } else assert.equal(it.reviewed, true, id + " " + lg + ": not reviewed and not publicly cleared");
   }
   if (P) { assert.equal(list.length, P.count); assert.equal(createHash("sha256").update(list.sort().join("\n") + "\n").digest("hex"), P.listSha256, "the entries are exactly the cleared list"); }
-  assert.deepEqual(files.filter(p => p.startsWith("site/media/narration/") && !listed.has(p)), [], "every recording is listed");
+  assert.deepEqual(files.filter(p => p.startsWith("site/media/narration/") && !listed.has(p) && !convOk(p)), [], "every recording is listed (conversation recordings: only listening-approved exact files, preview only)");
   assert.deepEqual(files.filter(p => p.startsWith("site/media/conversations/portraits/") && !portraitOk(p)), [], "only the four cleared portraits (Dec 12)");
   const RF = join(ROOT, "site/data/learn/conversations/registry.json");
   if (existsSync(RF)) for (const c of JSON.parse(readFileSync(RF, "utf8")).characters || []) if (c.portrait) assert.ok(portraitOk("site/" + c.portrait), c.id + ": a portrait that is not one of the four cleared files");
@@ -133,7 +144,7 @@ function stripReviewDrafts(tmp) {
 test("Module 1 beta, approved-only (Dec 9, 2026): the site is a verified production artifact (beta.4: apart from publicly cleared prototype narration)", async () => {
   const { verifyArtifact } = await import("./tools/learn-prod-filter.mjs");
   const NF = join(ROOT, "site/data/narration.json"), N = JSON.parse(readFileSync(NF, "utf8"));
-  if (!N.publicPrototype && !DRAFTMODS.length) { assert.deepEqual(verifyArtifact(join(ROOT, "site")), []); return; }
+  if (!N.publicPrototype && !DRAFTMODS.length && !CONVA.size) { assert.deepEqual(verifyArtifact(join(ROOT, "site")), []); return; }
   // The publicly cleared prototype recordings are preview-only by design: verify the site WITHOUT them (a scratch copy).
   const tmp = mkdtempSync(join(tmpdir(), "b4-verify-")); try {
     cpSync(join(ROOT, "site"), join(tmp, "site"), { recursive: true });
@@ -141,6 +152,7 @@ test("Module 1 beta, approved-only (Dec 9, 2026): the site is a verified product
     const M = JSON.parse(readFileSync(join(tmp, "site/data/narration.json"), "utf8")); delete M.publicPrototype;
     for (const [id, l] of Object.entries(M.items)) { for (const lg of Object.keys(l)) if (l[lg].prototype !== undefined) { rmSync(join(tmp, "site/media/narration/" + id.split(":").join("/") + "." + lg + ".mp3")); delete l[lg]; } if (!Object.keys(l).length) delete M.items[id]; }
     writeFileSync(join(tmp, "site/data/narration.json"), JSON.stringify(M));
+    for (const p of CONVA.keys()) if (existsSync(join(tmp, p))) rmSync(join(tmp, p));   // preview-only conversation recordings
     const prune = d => { for (const e of readdirSync(d, { withFileTypes: true })) if (e.isDirectory()) { prune(join(d, e.name)); if (!readdirSync(join(d, e.name)).length) rmSync(join(d, e.name), { recursive: true }); } };
     if (existsSync(join(tmp, "site/media/narration"))) { prune(join(tmp, "site/media/narration")); if (!readdirSync(join(tmp, "site/media/narration")).length) rmSync(join(tmp, "site/media/narration"), { recursive: true }); }
     assert.deepEqual(verifyArtifact(join(tmp, "site")), []);
@@ -372,4 +384,18 @@ test("interface wording: registered design-system strings match the code and car
     if (!fluent && !((s.release || {}).es === "public-preview")) bad.push(s.id + ": Spanish not cleared for release (approved scope: " + ((((s.approval || {}).es || {}).scope) || "none") + ")");
   }
   assert.deepEqual(bad, [], "interface wording awaiting approval or clearance");
+});
+
+// Dec 16, 2026 (Steven Bennett, standing rule, relayed by ChatGPT): every required submission goes straight into Canvas →
+// Modules → Speaking Lab → the matching numbered assignment. No intermediate Google assignment and no grouped checkpoint
+// turn-in may come back in any student-facing text (code or data, English or Spanish).
+test("Canvas submission: no Google-assignment or grouped checkpoint turn-in directions", () => {
+  const BAD = [/paste (it|this code|your code|each code)[^."]{0,40}Google/i, /Google assignment your teacher/i, /tarea de Google/i, /(copy|copia) of a Google assignment/i,
+    /codes together into/i, /pega juntos/i, /checkpoint's codes/i];
+  const hits = [];
+  for (const p of files.filter(f => /^site\/(js\/[^/]+\.js|data\/.+\.json|index\.html)$/.test(f))) {
+    const t = readFileSync(join(ROOT, p), "utf8");
+    for (const re of BAD) { const m = re.exec(t); if (m) hits.push(p + ": " + m[0]); }
+  }
+  assert.deepEqual(hits, []);
 });

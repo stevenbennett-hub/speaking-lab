@@ -1,0 +1,12 @@
+{
+  "$comment": "Listening approvals for English conversation recordings, by exact file (SHA-256). Approval here is for the public development preview only; it is not official-site approval and it does not cover narration. Any recording under media/narration/conversation/ that is not listed here as approved with a matching hash is refused by the release checks. Held (Dec 16): u1-conversation-05 (Take B) is not on the site; u1-conversation-01 has no listening approval.",
+  "schema": 1,
+  "recordings": [
+    { "id": "u1-conversation-04", "lang": "en", "title": "Why Am I So Nervous?", "src": "media/narration/conversation/u1-conversation-04.en.mp3", "sha256": "628e45a723cbb4c23bcf36567016feb43b19c2ba40f756b27b8d947ae3a69bd2",
+      "approval": { "status": "listening-approved", "scope": "public-development-preview", "by": "Steven Bennett (instructor), relayed by ChatGPT", "date": "2026-12-16", "statement": "Listening approval of this exact English version for the development preview only." } },
+    { "id": "u1-recap-04", "lang": "en", "title": "Still Nervous, Still Trying", "src": "media/narration/conversation/u1-recap-04.en.mp3", "sha256": "79003d3eeae68c272c4d7f8a0a28e1c8ada9a0367b824529db7337390746087e",
+      "approval": { "status": "listening-approved", "scope": "public-development-preview", "by": "Steven Bennett (instructor), relayed by ChatGPT", "date": "2026-12-16", "statement": "Listening approval of this exact English version for the development preview only." } },
+    { "id": "u1-recap-05", "lang": "en", "title": "The Message Came Through", "src": "media/narration/conversation/u1-recap-05.en.mp3", "sha256": "7600034f108c81dd84cbe1d7d8b964e032d6710fa99ce586b131dc61fec15096",
+      "approval": { "status": "listening-approved", "scope": "public-development-preview", "by": "Steven Bennett (instructor), relayed by ChatGPT", "date": "2026-12-16", "statement": "Listening approval of this exact English version for the development preview only." } }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "$comment": "PRIVATE pilots (Dec 15, 2026; Mr. Bennett's directive relayed 17:17 CT): Practice Studio, the Readiness Lab in two groups of four, and the Speaking Lab Conversations one-episode player. This file is the private switch: without it, every page behaves exactly as before. Never publish or deploy; never push the conversation recording to a public repository. All new wording is DRAFT (English for review; Spanish awaiting fluent review). Nothing here records audio, grades, stores answers or locks progress.",
+  "schema": 1,
+  "status": "private-pilot",
+  "practiceStudio": {
+    "on": false,
+    "studios": {
+      "short-opening": {
+        "placements": [],
+        "intro": {
+          "en": "Choose a familiar object. Tell us what it represents and why. Start wherever you feel comfortable.",
+          "es": "Elige un objeto conocido. Explica qué representa y por qué. Empieza donde te sientas a gusto."
+        },
+        "levels": [
+          {
+            "id": "voice",
+            "name": {
+              "en": "Find Your Voice",
+              "es": "Encuentra tu voz"
+            },
+            "audience": {
+              "en": "Private practice",
+              "es": "A solas"
+            },
+            "prompt": {
+              "en": "Speak quietly to yourself. One sentence is enough.",
+              "es": "Practica en voz baja. Basta una oración."
+            }
+          },
+          {
+            "id": "confidence",
+            "name": {
+              "en": "Build Your Confidence",
+              "es": "Gana confianza"
+            },
+            "audience": {
+              "en": "Partner practice",
+              "es": "En pareja"
+            },
+            "prompt": {
+              "en": "Tell a partner why the object matters. Your partner shares one detail they remember. Switch roles.",
+              "es": "Explica por qué importa el objeto. Tu pareja comparte un detalle que recuerda. Cambien de papel."
+            }
+          },
+          {
+            "id": "floor",
+            "name": {
+              "en": "Take the Floor",
+              "es": "Toma la palabra"
+            },
+            "audience": {
+              "en": "Small group",
+              "es": "En grupo pequeño"
+            },
+            "prompt": {
+              "en": "Show the object or describe it. Share a brief memory and explain what it taught you. Invite one question.",
+              "es": "Muestra o describe el objeto. Cuenta un recuerdo y explica qué aprendiste. Invita a alguien a hacer una pregunta."
+            }
+          }
+        ],
+        "starters": {
+          "en": [
+            "This object represents ___ because ___."
+          ],
+          "es": [
+            "Este objeto representa ___ porque ___."
+          ]
+        },
+        "useCardFrames": true,
+        "example": {
+          "en": "“My drumsticks represent patience. I played the same four beats every afternoon until I could keep time with the band.”",
+          "es": "«Mis baquetas representan la paciencia. Practiqué los mismos cuatro tiempos cada tarde hasta poder seguir el ritmo de la banda»."
+        },
+        "timer": {
+          "seconds": 30
+        },
+        "timerNote": {
+          "en": "The timer is optional. Keep speaking if you need more time, pause it, or ignore it.",
+          "es": "El temporizador es opcional. Sigue hablando si necesitas más tiempo, ponlo en pausa o no lo uses."
+        },
+        "alternative": {
+          "en": "You may practice privately or use an approved alternative.",
+          "es": "Puedes practicar en privado o usar una alternativa autorizada."
+        },
+        "coach": {
+          "en": "Try the opening again. What felt easier the second time?",
+          "es": "Intenta el inicio otra vez. ¿Qué te resultó más fácil la segunda vez?"
+        },
+        "reflect": {
+          "en": "Reflect: think about it, or jot one sentence in your notebook. Nothing here is saved or graded.",
+          "es": "Reflexiona: piénsalo o escribe una oración en tu cuaderno. Aquí no se guarda ni se califica nada."
+        },
+        "placementsNote": "Sprint (Dec 15): Speech Anxiety c07 now uses the Learning Studio Confidence Ladder (data/studio.json, Mr. Bennett's Speech Anxiety v2 design); this three-level studio stays available as a component for other practice cards."
+      }
+    }
+  },
+  "readinessGroups": {
+    "on": false,
+    "groups": [
+      {
+        "id": "day1",
+        "ids": [
+          "r01",
+          "r03",
+          "r05",
+          "r06"
+        ],
+        "name": {
+          "en": "Group 1 · First four",
+          "es": "Grupo 1 · Primeras cuatro"
+        }
+      },
+      {
+        "id": "next",
+        "ids": [
+          "r15",
+          "r17",
+          "r18",
+          "r20"
+        ],
+        "name": {
+          "en": "Group 2 · Next four",
+          "es": "Grupo 2 · Siguientes cuatro"
+        }
+      }
+    ],
+    "optionalFirst": [
+      "r04",
+      "r09",
+      "r11",
+      "r19"
+    ],
+    "optionalName": {
+      "en": "Optional · More practice",
+      "es": "Opcional · Más práctica"
+    },
+    "immediate": [
+      "r06",
+      "r15",
+      "r18"
+    ],
+    "pictures": {
+      "r17": "support",
+      "r19": "support",
+      "r09": "anxiety"
+    },
+    "picturesNote": "The c07 audience picture (whispering vs attentive) was left out: it would show the answer to r03, r20 and r04 before the student chooses.",
+    "frames": {
+      "r01": {
+        "en": "Tell a new classmate what to open and what to start.",
+        "es": "Explica a alguien nuevo qué abrir y cómo empezar."
+      },
+      "r03": {
+        "en": "Imagine the speech has ended. Ask your question now.",
+        "es": "Imagina que terminó el discurso. Haz tu pregunta ahora."
+      },
+      "r05": {
+        "en": "Explain when you can ask for a routine pass.",
+        "es": "Explica cuándo puedes pedir un pase de rutina."
+      },
+      "r06": {
+        "en": "Practice quietly asking for immediate help.",
+        "es": "Practica cómo pedir ayuda inmediata en voz baja."
+      },
+      "r15": {
+        "en": "Explain whose instructions you would follow.",
+        "es": "Explica qué instrucciones seguirías."
+      },
+      "r17": {
+        "en": "Ask for help with one specific step.",
+        "es": "Pide ayuda con un paso en particular."
+      },
+      "r18": {
+        "en": "Explain the issue without ever repeating the slur.",
+        "es": "Explica el problema sin repetir el insulto."
+      },
+      "r20": {
+        "en": "After the speech, try “I see it differently because…”",
+        "es": "Después del discurso, prueba «Lo veo de otra manera porque…»."
+      },
+      "r04": {
+        "en": "Give the speaker a quiet pause. Afterward, name one idea you remember.",
+        "es": "Espera en silencio. Después, menciona una idea que recuerdes."
+      },
+      "r09": {
+        "en": "Ask your teacher for a practice option you could try.",
+        "es": "Pide a tu docente una opción para practicar."
+      },
+      "r11": {
+        "en": "Ask about a useful activity for the time you have left.",
+        "es": "Pregunta qué actividad útil puedes hacer en el tiempo que queda."
+      },
+      "r19": {
+        "en": "Try “I’m sorry. Let me say that again.”",
+        "es": "Prueba «Lo siento. Déjame decirlo de otra manera»."
+      }
+    },
+    "journal": {
+      "en": [
+        "What does the Golden Principle mean to you?",
+        "Which habit will help you most?",
+        "How can you protect another student’s right to learn?"
+      ],
+      "es": [
+        "¿Qué significa para ti el principio de oro?",
+        "¿Qué hábito te ayudará más?",
+        "¿Cómo puedes proteger el derecho de otra persona a aprender?"
+      ]
+    }
+  },
+  "conversation": {
+    "on": false,
+    "held": "Preview candidate Dec 17: u1-conversation-01 has no listening approval; its recording is left out of this candidate and the one-episode player is off. The private branch keeps both.",
+    "episode": "u1-conversation-01",
+    "lesson": "u1-respectful-audience",
+    "card": "c03",
+    "lang": "en",
+    "src": "media/narration/conversation/u1-conversation-01.en.mp3",
+    "sha256": "6c45d31137879c7ebf20d34333ccf0d8bdedd8268ba385e9778f26a001cdd031",
+    "duration": 39.9685,
+    "starts": [
+      0,
+      5.493,
+      10.148,
+      15.649,
+      24.365,
+      31.692,
+      36.32
+    ],
+    "speeds": [
+      0.75,
+      1,
+      1.25,
+      1.5
+    ],
+    "timingSource": "Speaking-Lab-Private-Pilots-v2.zip u1-conversation-01.en.json (seven cue starts); audio verified by SHA-256"
+  },
+  "conversations": {
+    "on": false,
+    "note": "Sprint (Dec 15): more episodes for the one-episode player (same rules); recap: true = a closing conversation shown on the lesson's end panel.",
+    "list": [
+      {
+        "episode": "u1-conversation-04",
+        "lesson": "u1-speech-anxiety",
+        "card": "c03",
+        "lang": "en",
+        "src": "media/narration/conversation/u1-conversation-04.en.mp3",
+        "sha256": "628e45a723cbb4c23bcf36567016feb43b19c2ba40f756b27b8d947ae3a69bd2",
+        "duration": 41.9265,
+        "starts": [
+          0,
+          9.493,
+          14.17,
+          19.431,
+          28.269,
+          33.708,
+          38.682
+        ],
+        "speeds": [
+          0.75,
+          1,
+          1.25,
+          1.5
+        ],
+        "timingSource": "m1en/pkg (PRIVATE listening-review package, Dec 15; awaiting Mr. Bennett's listening review); starts computed from the trimmed line files and the assembly gaps (0.40 s speaker change, 0.55 s same speaker); the computed end equals the assembled WAV exactly (41.889 s / 29.695 s)"
+      },
+      {
+        "episode": "u1-recap-04",
+        "lesson": "u1-speech-anxiety",
+        "recap": true,
+        "lang": "en",
+        "src": "media/narration/conversation/u1-recap-04.en.mp3",
+        "sha256": "79003d3eeae68c272c4d7f8a0a28e1c8ada9a0367b824529db7337390746087e",
+        "duration": 29.7273,
+        "starts": [
+          0,
+          6.286,
+          8.672,
+          17.796,
+          24.872
+        ],
+        "speeds": [
+          0.75,
+          1,
+          1.25,
+          1.5
+        ],
+        "timingSource": "m1en/pkg (PRIVATE listening-review package, Dec 15; awaiting Mr. Bennett's listening review); starts computed from the trimmed line files and the assembly gaps (0.40 s speaker change, 0.55 s same speaker); the computed end equals the assembled WAV exactly (41.889 s / 29.695 s)"
+      },
+      {
+        "episode": "u1-recap-05",
+        "lesson": "u1-delivery-fundamentals",
+        "recap": true,
+        "lang": "en",
+        "src": "media/narration/conversation/u1-recap-05.en.mp3",
+        "sha256": "7600034f108c81dd84cbe1d7d8b964e032d6710fa99ce586b131dc61fec15096",
+        "duration": 28.9698,
+        "starts": [
+          0,
+          5.301,
+          10.763,
+          17.186,
+          24.896
+        ],
+        "speeds": [
+          0.75,
+          1,
+          1.25,
+          1.5
+        ],
+        "timingSource": "m1en/pkg (PRIVATE listening-review package); starts from the trimmed line files and the assembly gaps; end equals the assembled WAV (28.932 s). The OPENING conversation (u1-conversation-05) is NOT listed: its turn 3 is the rejected Take B, so it stays transcript only."
+      }
+    ]
+  },
+  "resourcesV2": {
+    "on": false,
+    "note": "Dec 16 overnight sprint: Resources V2 (js/resources-v2.js) for the preview review and the full site; off = the current Resources pages."
+  },
+  "$rc": "Lesson-inclusive preview RC (Dec 17): every pilot in this file is off. They are unrelated to the redesigned lessons and not cleared for publication; the private build keeps them on."
+}

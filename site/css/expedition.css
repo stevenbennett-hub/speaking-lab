@@ -18,7 +18,17 @@
 #xpd-exp .xpd-stats strong { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
 #xpd-exp .xpd-scene { width: 100%; aspect-ratio: 1672 / 941; border-radius: var(--ds-radius-card, 16px); background: #9bb6f3 url("../media/expedition/expedition-sunrise.webp") center / cover no-repeat; }
 :root[data-theme="dark"] #xpd-exp .xpd-scene { background-color: #0d1020; background-image: url("../media/expedition/expedition-moonlit.webp"); }
-#xpd-exp .xpd-route svg { display: none; }
+#xpd-exp .xpd-scene { position: relative; }
+#xpd-exp .xpd-map, #xpd-exp .xpd-map svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+#xpd-exp .xpd-map { z-index:1; }
+#xpd-exp .xpd-map svg { display:block; }
+#xpd-exp .xpd-trail-under { stroke:white; stroke-width:5; }
+#xpd-exp .xpd-trail { stroke:#c92f24; stroke-width:3; stroke-dasharray:5 4; stroke-linecap:round; }
+#xpd-exp .xpd-pin { position:absolute; display:grid; place-items:center; transform:translate(-50%,-50%); box-sizing:border-box; width:clamp(17px,5vw,26px); aspect-ratio:1; font:bold clamp(11px,3vw,14px)/1 system-ui; color:white; background:#bd291f; border:2px solid white; border-radius:50%; box-shadow:0 1px 5px #12092399; }
+:root[data-theme="dark"] #xpd-exp .xpd-trail { stroke:#be7bff; }
+:root[data-theme="dark"] #xpd-exp .xpd-pin { background:#6432a9; }
+#xpd-exp .xpd-map .is-current { background:#5735c2; box-shadow:0 0 0 3px #b89bff,0 2px 7px #17102488; }
+#xpd-exp .xpd-map .is-reached { background:#11664b; }
 #xpd-exp .xpd-camps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 #xpd-exp .xpd-camp { display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--ds-target-min, 44px); padding: 10px 12px; text-align: left; font: inherit; color: var(--ds-ink); background: var(--ds-surface); border: 1px solid var(--ds-line); border-radius: 14px; cursor: pointer; }
 #xpd-exp .xpd-camp small { margin-top: 2px; font-size: 12px; font-weight: var(--ds-fw-semibold, 600); }
@@ -60,10 +70,10 @@
   #xpd-exp .xpd-stats strong { font-size: 22px; }
   #xpd-exp .xpd-ut { display: none; }
   #xpd-exp .xpd-next { position: absolute; top: 4%; right: 2.5%; width: 25%; }
-  #xpd-exp .xpd-duke { position: absolute; bottom: 4%; left: 18%; width: 21%; max-height: 60%; overflow: auto; font-size: 14px; }   /* the whole prompt, never cut off */
+  #xpd-exp .xpd-duke { position: absolute; bottom: 4%; left: 15%; width: 19%; max-height: 60%; overflow: auto; font-size: 14px; }   /* the whole prompt, never cut off */
   #xpd-exp .xpd-card { background: color-mix(in srgb, var(--ds-surface) 94%, transparent); backdrop-filter: blur(10px); }
-  #xpd-exp .xpd-route, #xpd-exp .xpd-route svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  #xpd-exp .xpd-route svg { display: block; overflow: visible; }
+  #xpd-exp .xpd-route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #xpd-exp .xpd-pin { width: 19px; border-width:3px; font-size:0; }
   #xpd-exp .xpd-trail-under { stroke: #fff; stroke-width: 8; }
   #xpd-exp .xpd-trail { stroke: #d83228; stroke-width: 5; stroke-dasharray: 9 6; stroke-linecap: round; }
   :root[data-theme="dark"] #xpd-exp .xpd-trail { stroke: #be7bff; }
@@ -76,4 +86,14 @@
   #xpd-exp .xpd-badges { flex: 4; margin: 0; grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { #xpd-exp * { scroll-behavior: auto !important; } }
-@media print { #xpd-exp .xpd-scene, #xpd-exp .xpd-route svg { display: none; } }
+@media print { #xpd-exp .xpd-scene, #xpd-exp .xpd-scene { position: relative; }
+#xpd-exp .xpd-map, #xpd-exp .xpd-map svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+#xpd-exp .xpd-map { z-index:1; }
+#xpd-exp .xpd-map svg { display:block; }
+#xpd-exp .xpd-trail-under { stroke:white; stroke-width:5; }
+#xpd-exp .xpd-trail { stroke:#c92f24; stroke-width:3; stroke-dasharray:5 4; stroke-linecap:round; }
+#xpd-exp .xpd-pin { position:absolute; display:grid; place-items:center; transform:translate(-50%,-50%); box-sizing:border-box; width:clamp(17px,5vw,26px); aspect-ratio:1; font:bold clamp(11px,3vw,14px)/1 system-ui; color:white; background:#bd291f; border:2px solid white; border-radius:50%; box-shadow:0 1px 5px #12092399; }
+:root[data-theme="dark"] #xpd-exp .xpd-trail { stroke:#be7bff; }
+:root[data-theme="dark"] #xpd-exp .xpd-pin { background:#6432a9; }
+#xpd-exp .xpd-map .is-current { background:#5735c2; box-shadow:0 0 0 3px #b89bff,0 2px 7px #17102488; }
+#xpd-exp .xpd-map .is-reached { background:#11664b; } }

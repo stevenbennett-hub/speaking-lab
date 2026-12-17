@@ -5,7 +5,9 @@
     "media/phase1/",
     "media/home-polish/",
     "media/module-art/",
-    "media/expedition/"
+    "media/expedition/",
+    "media/learn-studio/",
+    "media/instructor/"
   ],
   "placements": [
     {
@@ -724,6 +726,162 @@
         "date": "2026-12-15",
         "scope": "The next live public development preview build (speaking-lab-preview) only, after the outstanding fixes and checks. Not the official student site; deployment is coordinated with Scout.",
         "statement": "Steven Bennett has approved The Speaking Expedition V2 for release in the NEXT LIVE PUBLIC PREVIEW BUILD (speaking-lab-preview). … Use V2 as the design baseline. Preserve the compressed sunrise and moonlit artwork, Duke’s headlamp, Light/Dark controls and bilingual layout."
+      }
+    },
+    {
+      "file": "media/learn-studio/u1-delivery-v2-connect-gaze.webp",
+      "use": "Delivery Fundamentals Learning Studio, card c04 'Four ways to connect' (gaze); described by its own alt text in data/studio.json",
+      "sourceOriginal": {
+        "name": "Speaking-Lab-Delivery-Fundamentals-1.7-v2.html (embedded WebP sprite, 2x2)",
+        "sha256": "12fb57e2ec5b542467eb3ed7f619b99eb9e95c97fbe5a280925883bcc88c549f",
+        "provenance": "ChatGPT Delivery Fundamentals 1.7 Version 2 design (overnight package, Dec 15)"
+      },
+      "derivation": "The top-left quarter of the design's embedded 1536x1024 sprite, cropped to 768x512 and re-encoded as WebP (quality 82)",
+      "sha256": "620136c002fd54b14a09167a6664738c8dbafdd932779ffc003c03080e1495ee",
+      "content": "Maya looks up from her note card toward a classmate and gestures with her open hand.",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), in this chat",
+        "date": "2026-12-16",
+        "scope": "Delivery Fundamentals (Lesson 1.7) Learning Studio, card c04 'Four ways to connect': the four connection photos",
+        "statement": "“yes, I can approve the photos” (Dec 16, 07:13 CT), after reviewing the four photos with their captions; earlier (07:09 CT): “I'm ok with the delivery volume photo a hand by the mouth, it is symbolic so thats fine with me.”"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), in this chat",
+        "date": "2026-12-16",
+        "scope": "The next live public development preview build only, with the Delivery Fundamentals Learning Studio pilot; not the official student site. Deployment is coordinated with Scout.",
+        "statement": "“yes, I can approve the photos” (Dec 16, 07:13 CT), after reviewing the four photos with their captions; earlier (07:09 CT): “I'm ok with the delivery volume photo a hand by the mouth, it is symbolic so thats fine with me.”"
+      }
+    },
+    {
+      "file": "media/learn-studio/u1-delivery-v2-connect-posture.webp",
+      "use": "Delivery Fundamentals Learning Studio, card c04 'Four ways to connect' (posture); described by its own alt text in data/studio.json",
+      "sourceOriginal": {
+        "name": "Speaking-Lab-Delivery-Fundamentals-1.7-v2.html (embedded WebP sprite, 2x2)",
+        "sha256": "12fb57e2ec5b542467eb3ed7f619b99eb9e95c97fbe5a280925883bcc88c549f",
+        "provenance": "ChatGPT Delivery Fundamentals 1.7 Version 2 design (overnight package, Dec 15)"
+      },
+      "derivation": "The top-right quarter of the design's embedded 1536x1024 sprite, cropped to 768x512 and re-encoded as WebP (quality 82)",
+      "sha256": "5fdbd1ba91308422f0edaffe15107279b270dec4a1371091fe735c3c12f0dfd2",
+      "content": "Maya stands with her feet apart and her shoulders relaxed, holding a note card.",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), in this chat",
+        "date": "2026-12-16",
+        "scope": "Delivery Fundamentals (Lesson 1.7) Learning Studio, card c04 'Four ways to connect': the four connection photos",
+        "statement": "“yes, I can approve the photos” (Dec 16, 07:13 CT), after reviewing the four photos with their captions; earlier (07:09 CT): “I'm ok with the delivery volume photo a hand by the mouth, it is symbolic so thats fine with me.”"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), in this chat",
+        "date": "2026-12-16",
+        "scope": "The next live public development preview build only, with the Delivery Fundamentals Learning Studio pilot; not the official student site. Deployment is coordinated with Scout.",
+        "statement": "“yes, I can approve the photos” (Dec 16, 07:13 CT), after reviewing the four photos with their captions; earlier (07:09 CT): “I'm ok with the delivery volume photo a hand by the mouth, it is symbolic so thats fine with me.”"
+      }
+    },
+    {
+      "file": "media/learn-studio/u1-delivery-v2-connect-gesture.webp",
+      "use": "Delivery Fundamentals Learning Studio, card c04 'Four ways to connect' (gesture); described by its own alt text in data/studio.json",
+      "sourceOriginal": {
+        "name": "Speaking-Lab-Delivery-Fundamentals-1.7-v2.html (embedded WebP sprite, 2x2)",
+        "sha256": "12fb57e2ec5b542467eb3ed7f619b99eb9e95c97fbe5a280925883bcc88c549f",
+        "provenance": "ChatGPT Delivery Fundamentals 1.7 Version 2 design (overnight package, Dec 15)"
+      },
+      "derivation": "The bottom-left quarter of the design's embedded 1536x1024 sprite, cropped to 768x512 and re-encoded as WebP (quality 82)",
+      "sha256": "5513ed349da2856c3633ce9ed45e142498caca14590ef90f6d81752ed592d439",
+      "content": "Maya holds up a blue notebook and points to it.",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), in this chat",
+        "date": "2026-12-16",
+        "scope": "Delivery Fundamentals (Lesson 1.7) Learning Studio, card c04 'Four ways to connect': the four connection photos",
+        "statement": "“yes, I can approve the photos” (Dec 16, 07:13 CT), after reviewing the four photos with their captions; earlier (07:09 CT): “I'm ok with the delivery volume photo a hand by the mouth, it is symbolic so thats fine with me.”"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), in this chat",
+        "date": "2026-12-16",
+        "scope": "The next live public development preview build only, with the Delivery Fundamentals Learning Studio pilot; not the official student site. Deployment is coordinated with Scout.",
+        "statement": "“yes, I can approve the photos” (Dec 16, 07:13 CT), after reviewing the four photos with their captions; earlier (07:09 CT): “I'm ok with the delivery volume photo a hand by the mouth, it is symbolic so thats fine with me.”"
+      }
+    },
+    {
+      "file": "media/learn-studio/u1-delivery-v2-connect-volume.webp",
+      "use": "Delivery Fundamentals Learning Studio, card c04 'Four ways to connect' (volume); described by its own alt text in data/studio.json",
+      "sourceOriginal": {
+        "name": "Speaking-Lab-Delivery-Fundamentals-1.7-v2.html (embedded WebP sprite, 2x2)",
+        "sha256": "12fb57e2ec5b542467eb3ed7f619b99eb9e95c97fbe5a280925883bcc88c549f",
+        "provenance": "ChatGPT Delivery Fundamentals 1.7 Version 2 design (overnight package, Dec 15)"
+      },
+      "derivation": "The bottom-right quarter of the design's embedded 1536x1024 sprite, cropped to 768x512 and re-encoded as WebP (quality 82)",
+      "sha256": "1cc71a6c3f0692e885b2ecae9fc039721ea8c79a30ed445fde990cd8d23dcbec",
+      "content": "Maya speaks toward classmates at the back of the room, one hand raised beside her mouth (symbolic; accepted by the instructor).",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), in this chat",
+        "date": "2026-12-16",
+        "scope": "Delivery Fundamentals (Lesson 1.7) Learning Studio, card c04 'Four ways to connect': the four connection photos",
+        "statement": "“yes, I can approve the photos” (Dec 16, 07:13 CT), after reviewing the four photos with their captions; earlier (07:09 CT): “I'm ok with the delivery volume photo a hand by the mouth, it is symbolic so thats fine with me.”"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), in this chat",
+        "date": "2026-12-16",
+        "scope": "The next live public development preview build only, with the Delivery Fundamentals Learning Studio pilot; not the official student site. Deployment is coordinated with Scout.",
+        "statement": "“yes, I can approve the photos” (Dec 16, 07:13 CT), after reviewing the four photos with their captions; earlier (07:09 CT): “I'm ok with the delivery volume photo a hand by the mouth, it is symbolic so thats fine with me.”"
+      }
+    },
+    {
+      "file": "media/instructor/bennett-candid-768.webp",
+      "use": "Meet Mr. Bennett (#about), secondary candid photo below the biography; alt text in English and Spanish (index.html)",
+      "sourceOriginal": {
+        "name": "Mr-Bennett-Candid-Instructor.png (edited by the sender: ice machine, towel, cord and red cup removed)",
+        "sha256": "4643f95008f7eb7684ff5f345c46cf4543a301e2617c5a94095728566eaf09a3",
+        "provenance": "Supplied by Scout for Steven Bennett, Dec 16, 22:22 CT"
+      },
+      "derivation": "The whole 1536x1024 photograph resized to 768px wide (Lanczos) and saved as WebP quality 80; no crop, retouching or other change",
+      "sha256": "35a3ec7f41f17b6237e692af295b3ce7252649c5707379ecfee652973bd4e38e",
+      "content": "Mr. Bennett, smiling and relaxed on a couch during a conversation; a second person is in the blurred foreground at the left edge.",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-16",
+        "scope": "Private Meet Your Instructor / course page: a secondary, approachable candid photo; the professional headshot stays the primary portrait",
+        "statement": "Steven approved adding the attached edited candid instructor photograph (ice machine, towel, cord and red cup removed). Keep the photograph itself unchanged: no retouching, face or body changes, or AI regeneration."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-17",
+        "scope": "Publication of this existing candid photo in its reviewed Meet Your Instructor placement below the headshot, with its English and Spanish alt text, in the next preview candidate. Development preview only; not the official student site.",
+        "statement": "Steven explicitly approves publication of the existing candid instructor photo in its reviewed Meet Your Instructor placement below the headshot. No invented welcome quote, no other image and no student testimonial clearance."
+      }
+    },
+    {
+      "file": "media/instructor/bennett-candid-1280.webp",
+      "use": "Meet Mr. Bennett (#about), secondary candid photo below the biography; alt text in English and Spanish (index.html)",
+      "sourceOriginal": {
+        "name": "Mr-Bennett-Candid-Instructor.png (edited by the sender: ice machine, towel, cord and red cup removed)",
+        "sha256": "4643f95008f7eb7684ff5f345c46cf4543a301e2617c5a94095728566eaf09a3",
+        "provenance": "Supplied by Scout for Steven Bennett, Dec 16, 22:22 CT"
+      },
+      "derivation": "The whole 1536x1024 photograph resized to 1280px wide (Lanczos) and saved as WebP quality 80; no crop, retouching or other change",
+      "sha256": "e758de27be8a89b73019d77bcfd7fc1980feca353356550d742e8580696d1608",
+      "content": "Mr. Bennett, smiling and relaxed on a couch during a conversation; a second person is in the blurred foreground at the left edge.",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-16",
+        "scope": "Private Meet Your Instructor / course page: a secondary, approachable candid photo; the professional headshot stays the primary portrait",
+        "statement": "Steven approved adding the attached edited candid instructor photograph (ice machine, towel, cord and red cup removed). Keep the photograph itself unchanged: no retouching, face or body changes, or AI regeneration."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-17",
+        "scope": "Publication of this existing candid photo in its reviewed Meet Your Instructor placement below the headshot, with its English and Spanish alt text, in the next preview candidate. Development preview only; not the official student site.",
+        "statement": "Steven explicitly approves publication of the existing candid instructor photo in its reviewed Meet Your Instructor placement below the headshot. No invented welcome quote, no other image and no student testimonial clearance."
       }
     }
   ]
