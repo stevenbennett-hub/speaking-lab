@@ -190,9 +190,14 @@
   /** RC7: normal Module 1 completion = every lesson complete (SkillScore 80 or a teacher's authorization) and the After the
       Podium reflection (or a teacher-recorded alternative format or exception). Separate from the conceptual badge above;
       the reflection never adds SkillScore, proficiency or mastery. */
-  function completionHtml() {
+  /* Dec 18 integration (Practice rule, Scout's handoff): "Lessons complete" uses the same count as My Modules, My Progress and
+     the lesson sidebar (SLLearn.moduleProgress: Practice participation in Module 1, never a SkillScore 80 gate), with the
+     module's full lesson total. Before, this box counted SkillScore 80 over the review's 8 lessons and could contradict them. */
+  function completionHtml(mp) {
     var RF = root.SLReflect, m = RF && RF.moduleStatus ? RF.moduleStatus(ST.unit) : null; if (!m || !m.required) return "";
-    var S = root.SLSkill, done = arr(R.lessons).filter(function (l) { try { var g = S && S.gate ? S.gate(l, path()) : null; return g && g.met; } catch (e) { return false; } }).length, all = arr(R.lessons).length;
+    var S = root.SLSkill, done, all;
+    if (mp && typeof mp.done === "number" && typeof mp.total === "number") { done = mp.done; all = mp.total; }
+    else { done = arr(R.lessons).filter(function (l) { try { var g = S && S.gate ? S.gate(l, path()) : null; return g && g.met; } catch (e) { return false; } }).length; all = arr(R.lessons).length; }
     var by = m.by === "alternative" ? L2("alternative format recorded by your teacher", "formato alternativo registrado por tu profesor") : m.by === "exception" ? L2("exception recorded by your teacher", "excepción registrada por tu profesor") : L2("finished", "terminada");
     var ok = done === all && m.met;
     return '<section class="sl2-card ur-complete" aria-labelledby="ur-complete-h"><h3 id="ur-complete-h">' + L2("Module " + ST.unit + " completion", "Completar el Módulo " + ST.unit) + (ok ? ' <span class="lr-chip is-ok">' + L2("Complete", "Completo") + "</span>" : "") + "</h3><ul>" +
@@ -305,7 +310,7 @@
 
   /* 5. Your Personalized Study Plan: the Keep Building Your Skills design (TA1-23). Demonstrated = SkillScore badge on this
      pathway (never flashcard ratings or scenario answers). */
-  function viewPlan(info) {
+  function viewPlan(info, mp) {
     var u = unitRec(), a = achievement(R, info, u), plan = studyPlan(R, info, u), G = ST.badges, UA = G && arr(G.unitAchievements).filter(function (x) { return x.unit === ST.unit; })[0];
     var shown = arr(R.lessons).filter(function (l) { return info[l] && info[l].badge; }), total = arr(R.lessons).length;
     var lvl = function (l) { var t = info[l] || {}; return t.badge ? (t.score >= 100 ? "mastery" : t.score >= 90 ? "advanced" : "proficient") : "growing"; };
@@ -328,7 +333,7 @@
       (root.SLTiwy && root.SLTiwy.collectionHtml ? root.SLTiwy.collectionHtml(es() ? "es" : "en") : "") : "";
     var next = plan.length ? plan[0] : null;
     var nx = '<h3 class="ur-ph">' + L2("Your next step", "Tu siguiente paso") + "</h3><p>" + (next ? (next.cards.length ? L2("Start with ", "Empieza con ") + cardLink(next.lesson, next.cards[0]) + "." : '<a href="#/concept/' + esc(next.lesson) + '">' + esc(lessonTitle(next.lesson)) + "</a>") : L2("Prepare for your assessment: open the checklist in the last step.", "Prepárate para tu evaluación: abre la lista del último paso.")) + "</p>";
-    return head + demo + rows + acts + ach + completionHtml() + nx + '<p class="sl2-small">' + L2("Based on your SkillScore and your last practice set. Flashcard ratings and scenario answers are for practice and never count as demonstrated understanding.", "Según tu SkillScore y tu último grupo de práctica. Las valoraciones de las tarjetas y las respuestas de las situaciones son práctica y nunca cuentan como comprensión demostrada.") + "</p>";
+    return head + demo + rows + acts + ach + completionHtml(mp) + nx + '<p class="sl2-small">' + L2("Based on your SkillScore and your last practice set. Flashcard ratings and scenario answers are for practice and never count as demonstrated understanding.", "Según tu SkillScore y tu último grupo de práctica. Las valoraciones de las tarjetas y las respuestas de las situaciones son práctica y nunca cuentan como comprensión demostrada.") + "</p>";
   }
 
   /* 6. Prepare for Your Assessment: the approved points, plus an interactive checklist with direct links (page memory only). */
@@ -359,7 +364,8 @@
   function draw(focusId) {
     var el = document.getElementById("ur-root"); if (!el || !R) return Promise.resolve();
     var i = ST.step; ST.seen = ST.seen || {}; ST.seen[i] = true;
-    var body = (i === 0 || i === 4 ? lessonInfo() : Promise.resolve(null)).then(function (info) { return i === 0 ? viewJourney(info) : i === 1 ? viewBigIdeas() : i === 2 ? viewConnection() : i === 3 ? viewQuiz() : i === 4 ? viewPlan(info) : viewAssessment(); });
+    var MP = i === 4 && root.SLLearn && root.SLLearn.moduleProgress ? root.SLLearn.moduleProgress(ST.unit, path()).then(null, function () { return null; }) : Promise.resolve(null);
+    var body = Promise.all([i === 0 || i === 4 ? lessonInfo() : Promise.resolve(null), MP]).then(function (v) { var info = v[0]; return i === 0 ? viewJourney(info) : i === 1 ? viewBigIdeas() : i === 2 ? viewConnection() : i === 3 ? viewQuiz() : i === 4 ? viewPlan(info, v[1]) : viewAssessment(); });
     return body.then(function (html) {
       var k = sub(i), n = screens(i), pct = Math.round(100 * (i + (n > 1 ? (k + 1) / n : 1)) / STEPS.length);
       el.innerHTML = '<div class="cm-shell ur-shell" data-ur-step-now="' + i + '">' + sidebar() + '<div class="cm-main"><button type="button" class="btn cm-maptoggle sl2-noprint" data-ur-map="open" aria-controls="ur-map" aria-expanded="false">☰ ' + L2("Review steps", "Pasos del repaso") + "</button>" +

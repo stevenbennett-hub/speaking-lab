@@ -37,6 +37,9 @@
   function narrow() { try { return root.matchMedia("(max-width: 760px)").matches; } catch (e) { return false; } }
   /* The proposed card order of a studio lesson (data/studio.json lessons[id].order.cards), on lesson pages only and never in
      Classic view. Called by js/learn.js cardsFor; cards the order doesn't name keep their place at the end. */
+  /* Dec 18 integration: lessons whose classic view would bring back superseded questions offer no Classic view switch.
+     RC2 keyed this on rcArtHeld; that flag is gone now that Maya's picture is approved, so the rule has its own name (old key still honored). */
+  function noClassic(id) { var L = CFG && CFG.lessons && CFG.lessons[id]; return !!(L && (L.noClassic || L.rcArtHeld)); }
   function order(lesson, cs) {
     var id = lesson && lesson.id, o = enabled(id) && CFG.lessons[id].order;
     if (!o || !o.cards || classic() || !/^#\/concept\//.test(root.location.hash || "")) return cs;
@@ -136,7 +139,7 @@
     var id = les.getAttribute("data-lr-lesson");
     var head = les.querySelector(".lr-head");
     if (!enabled(id)) return;
-    if (classic() && !CFG.lessons[id].rcArtHeld && id!=="u1-speaking-way") {
+    if (classic() && !noClassic(id) && id!=="u1-speaking-way") {
       if (head && !head.querySelector("[data-stu-switch]")) head.insertAdjacentHTML("beforeend", '<p class="stu-switch"><button type="button" class="linkbtn" data-stu-switch="studio">' + esc(Lx("Use the Learning Studio view", "Usar la vista de Estudio de aprendizaje")) + "</button></p>");
       return;
     }
@@ -165,7 +168,7 @@
         b.innerHTML = '<span class="stu-num" aria-hidden="true">' + (j + 1) + '</span><span class="stu-step-label" aria-hidden="true">' + esc(lab) + "</span>";
       });
     }
-    if (!CFG.lessons[id].rcArtHeld && id!=="u1-speaking-way" && head && !head.querySelector("[data-stu-switch]")) head.insertAdjacentHTML("beforeend", '<p class="stu-switch"><button type="button" class="linkbtn" data-stu-switch="classic">' + esc(Lx("Classic view", "Vista clásica")) + "</button></p>");
+    if (!noClassic(id) && id!=="u1-speaking-way" && head && !head.querySelector("[data-stu-switch]")) head.insertAdjacentHTML("beforeend", '<p class="stu-switch"><button type="button" class="linkbtn" data-stu-switch="classic">' + esc(Lx("Classic view", "Vista clásica")) + "</button></p>");
     // Dec 16 (Steven Bennett): a studio lesson may show its course number and a subtitle (1.8 PVLEGS · The Bulldog Speaking Way);
     // the lesson file's title is unchanged (Classic view, lists and records keep it).
     var HD = CFG.lessons[id].heading, h1 = head && head.querySelector(".lr-title");

@@ -976,5 +976,90 @@
   "date": "2026-12-09",
   "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
   "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
- }
+ },
+ "readings": [
+  {
+   "id": "r1",
+   "edition": "libretexts-4e",
+   "path": "hs",
+   "role": "explore",
+   "chapter": 1,
+   "section": "1.5",
+   "title": {
+    "en": "Getting Started in Public Speaking",
+    "es": "Getting Started in Public Speaking (en inglés)"
+   },
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/01%3A_The_Basics_of_Public_Speaking/1.05%3A_Getting_Started_in_Public_Speaking",
+   "why": {
+    "en": "How speakers get started, and why practice in a supportive class helps.",
+    "es": "Cómo empiezan los oradores y por qué ayuda practicar en una clase que apoya."
+   }
+  },
+  {
+   "id": "r2",
+   "edition": "manifold-4.2",
+   "path": "col",
+   "role": "explore",
+   "chapter": 1,
+   "section": "1.5",
+   "title": {
+    "en": "Getting Started in Public Speaking",
+    "es": "Getting Started in Public Speaking (en inglés)"
+   },
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0a39e997-ce2c-4bb5-8e56-701ef46714aa#getting-started-in-public-speaking",
+   "why": {
+    "en": "How speakers get started, and why practice in a supportive class helps.",
+    "es": "Cómo empiezan los oradores y por qué ayuda practicar en una clase que apoya."
+   }
+  },
+  {
+   "id": "r3",
+   "edition": "libretexts-4e",
+   "path": "hs",
+   "role": "explore",
+   "chapter": 10,
+   "section": "10.2",
+   "title": {
+    "en": "Standards for Language in Public Speaking",
+    "es": "Standards for Language in Public Speaking (en inglés)"
+   },
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/10%3A_Language/10.02%3A_Standards_for_Language_in_Public_Speaking",
+   "why": {
+    "en": "Why words fit the audience and setting: the idea behind Words Matter.",
+    "es": "Por qué las palabras se ajustan al público y a la situación: la idea de «Las palabras importan»."
+   }
+  },
+  {
+   "id": "r4",
+   "edition": "manifold-4.2",
+   "path": "col",
+   "role": "explore",
+   "chapter": 10,
+   "section": "10.2",
+   "title": {
+    "en": "Standards for Language in Public Speaking",
+    "es": "Standards for Language in Public Speaking (en inglés)"
+   },
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/98284140-b1b7-4a0d-abd3-f1270ab2a2a5#standards-for-language-in-public-speaking",
+   "why": {
+    "en": "Why words fit the audience and setting: the idea behind Words Matter.",
+    "es": "Por qué las palabras se ajustan al público y a la situación: la idea de «Las palabras importan»."
+   }
+  },
+  {
+   "id": "r5",
+   "edition": "lumen",
+   "path": "hs",
+   "role": "explore",
+   "title": {
+    "en": "Benefits of Public Speaking",
+    "es": "Benefits of Public Speaking (en inglés)"
+   },
+   "url": "https://courses.lumenlearning.com/publicspeakingprinciples/chapter/benefits-of-public-speaking/",
+   "why": {
+    "en": "Another look at why speaking skills matter in school, work and life.",
+    "es": "Otra mirada a por qué hablar en público importa en la escuela, el trabajo y la vida."
+   }
+  }
+ ]
 }

@@ -31,6 +31,20 @@
       "attribution": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
       "license": "CC BY-NC-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    {
+      "id": "lumen",
+      "pathways": [
+        "hs"
+      ],
+      "supplemental": true,
+      "title": {
+        "en": "Principles of Public Speaking (Lumen Learning)",
+        "es": "Principles of Public Speaking (Lumen Learning)"
+      },
+      "url": "https://courses.lumenlearning.com/publicspeakingprinciples/",
+      "host": "courses.lumenlearning.com",
+      "note": "Dec 17 (Steven Bennett): optional supplemental reading only, in English; never assigned. Pages are linked individually; each page lists its own licenses and attributions."
     }
   ],
   "chapters": {

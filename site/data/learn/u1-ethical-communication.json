@@ -111,14 +111,15 @@
    "path": "hs",
    "role": "explore",
    "chapter": 3,
+   "section": "3.3",
    "title": {
-    "en": "Ethics in Public Speaking",
-    "es": "Ethics in Public Speaking (en inglés)"
+    "en": "Plagiarism",
+    "es": "Plagiarism (en inglés)"
    },
-   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/03:_Ethics_in_Public_Speaking",
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/03%3A_Ethics_in_Public_Speaking/3.03%3A_Plagiarism",
    "why": {
-    "en": "Explore the related chapter for more background.",
-    "es": "Consulta el capítulo relacionado para ampliar el tema."
+    "en": "What plagiarism is and how to give credit when you use someone else's words or ideas.",
+    "es": "Qué es el plagio y cómo dar crédito cuando usas las palabras o las ideas de otra persona."
    }
   },
   {
@@ -127,14 +128,64 @@
    "path": "col",
    "role": "explore",
    "chapter": 3,
+   "section": "3.3",
    "title": {
-    "en": "Ethics in Public Speaking",
-    "es": "Ethics in Public Speaking (en inglés)"
+    "en": "Plagiarism",
+    "es": "Plagiarism (en inglés)"
    },
-   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/1cfb2bec-33d3-4d42-938d-68464225f7e3",
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/cafc9ffe-baab-4cfe-b8d3-9d6025439bbb#plagiarism",
    "why": {
-    "en": "Explore the related chapter for more background.",
-    "es": "Consulta el capítulo relacionado para ampliar el tema."
+    "en": "What plagiarism is and how to give credit when you use someone else's words or ideas.",
+    "es": "Qué es el plagio y cómo dar crédito cuando usas las palabras o las ideas de otra persona."
+   }
+  },
+  {
+   "id": "r3",
+   "edition": "libretexts-4e",
+   "path": "hs",
+   "role": "explore",
+   "chapter": 3,
+   "section": "3.2",
+   "title": {
+    "en": "Credibility and Ethics",
+    "es": "Credibility and Ethics (en inglés)"
+   },
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/03%3A_Ethics_in_Public_Speaking/3.02%3A_Credibility_and_Ethics",
+   "why": {
+    "en": "Why honesty builds a speaker's credibility.",
+    "es": "Por qué la honestidad le da credibilidad a quien habla."
+   }
+  },
+  {
+   "id": "r4",
+   "edition": "manifold-4.2",
+   "path": "col",
+   "role": "explore",
+   "chapter": 3,
+   "section": "3.2",
+   "title": {
+    "en": "Credibility and Ethics",
+    "es": "Credibility and Ethics (en inglés)"
+   },
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/cafc9ffe-baab-4cfe-b8d3-9d6025439bbb#credibility-and-ethics",
+   "why": {
+    "en": "Why honesty builds a speaker's credibility.",
+    "es": "Por qué la honestidad le da credibilidad a quien habla."
+   }
+  },
+  {
+   "id": "r5",
+   "edition": "lumen",
+   "path": "hs",
+   "role": "explore",
+   "title": {
+    "en": "Citing Sources and Avoiding Plagiarism",
+    "es": "Citing Sources and Avoiding Plagiarism (en inglés)"
+   },
+   "url": "https://courses.lumenlearning.com/publicspeakingprinciples/chapter/chapter-7-citing-sources-and-avoiding-plagiarism/",
+   "why": {
+    "en": "Another explanation of citing sources, including out loud.",
+    "es": "Otra explicación de cómo citar fuentes, también en voz alta."
    }
   }
  ],

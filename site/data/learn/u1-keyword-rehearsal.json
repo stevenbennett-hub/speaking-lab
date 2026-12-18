@@ -153,15 +153,16 @@
    "edition": "libretexts-4e",
    "path": "hs",
    "role": "explore",
-   "chapter": 11,
+   "chapter": 6,
+   "section": "6.4",
    "title": {
-    "en": "Delivery",
-    "es": "Delivery (en inglés)"
+    "en": "Outlining",
+    "es": "Outlining (en inglés)"
    },
-   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/06%3A_Organizing_and_Outlining_Your_Speech/6.04%3A_Outlining",
    "why": {
-    "en": "Explore the related chapter for more background.",
-    "es": "Consulta el capítulo relacionado para ampliar el tema."
+    "en": "How an outline turns into short speaking notes, like your keyword card.",
+    "es": "Cómo un esquema se convierte en notas breves para hablar, como tu tarjeta de palabras clave."
    }
   },
   {
@@ -169,15 +170,65 @@
    "edition": "manifold-4.2",
    "path": "col",
    "role": "explore",
-   "chapter": 11,
+   "chapter": 6,
+   "section": "6.4",
    "title": {
-    "en": "Delivery",
-    "es": "Delivery (en inglés)"
+    "en": "Outlining",
+    "es": "Outlining (en inglés)"
    },
-   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/ab34dd5a-a8ab-4288-8bd1-3e18aee09183#outlining",
    "why": {
-    "en": "Explore the related chapter for more background.",
-    "es": "Consulta el capítulo relacionado para ampliar el tema."
+    "en": "How an outline turns into short speaking notes, like your keyword card.",
+    "es": "Cómo un esquema se convierte en notas breves para hablar, como tu tarjeta de palabras clave."
+   }
+  },
+  {
+   "id": "r3",
+   "edition": "libretexts-4e",
+   "path": "hs",
+   "role": "explore",
+   "chapter": 11,
+   "section": "11.4",
+   "title": {
+    "en": "Practicing Your Delivery",
+    "es": "Practicing Your Delivery (en inglés)"
+   },
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11%3A_Delivery/11.04%3A_Practicing_Your_Delivery",
+   "why": {
+    "en": "How to rehearse out loud and use feedback before you speak.",
+    "es": "Cómo ensayar en voz alta y usar los comentarios antes de hablar."
+   }
+  },
+  {
+   "id": "r4",
+   "edition": "manifold-4.2",
+   "path": "col",
+   "role": "explore",
+   "chapter": 11,
+   "section": "11.4",
+   "title": {
+    "en": "Practicing Your Delivery",
+    "es": "Practicing Your Delivery (en inglés)"
+   },
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/aec186cc-bfbf-46d6-9fa9-94e72afa12c0#practicing-your-delivery",
+   "why": {
+    "en": "How to rehearse out loud and use feedback before you speak.",
+    "es": "Cómo ensayar en voz alta y usar los comentarios antes de hablar."
+   }
+  },
+  {
+   "id": "r5",
+   "edition": "lumen",
+   "path": "hs",
+   "role": "explore",
+   "title": {
+    "en": "Appendix B: Speaking Outline",
+    "es": "Appendix B: Speaking Outline (en inglés)"
+   },
+   "url": "https://courses.lumenlearning.com/publicspeakingprinciples/chapter/chapter-8-appendix-b/",
+   "why": {
+    "en": "A sample speaking outline to compare with your notes.",
+    "es": "Un ejemplo de esquema para hablar para comparar con tus notas."
    }
   }
  ],

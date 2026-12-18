@@ -501,5 +501,56 @@
   "date": "2026-12-09",
   "pin": "2fccffd712b655d2c988eaf7ec8b85dcac6d2d166aa9eb3f1f3a17ee84aef4a1",
   "scope": "exact Module 1 EN/ES text pinned at 08a05c0 (33 entries)"
- }
+ },
+ "readings": [
+  {
+   "id": "r1",
+   "edition": "libretexts-4e",
+   "path": "hs",
+   "role": "explore",
+   "chapter": 2,
+   "section": "2.5",
+   "title": {
+    "en": "Listening in Public Speaking Settings",
+    "es": "Listening in Public Speaking Settings (en inglés)"
+   },
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/02%3A_Audience_Analysis_and_Listening/2.05%3A_Listening_in_Public_Speaking_Settings",
+   "why": {
+    "en": "How good listeners help the speaker, the heart of being a respectful audience.",
+    "es": "Cómo los buenos oyentes ayudan al orador: la base de ser un público respetuoso."
+   }
+  },
+  {
+   "id": "r2",
+   "edition": "manifold-4.2",
+   "path": "col",
+   "role": "explore",
+   "chapter": 2,
+   "section": "2.5",
+   "title": {
+    "en": "Listening in Public Speaking Settings",
+    "es": "Listening in Public Speaking Settings (en inglés)"
+   },
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/a850f9a2-b5f9-4763-a193-0495defdd322#listening-in-public-speaking-settings",
+   "why": {
+    "en": "How good listeners help the speaker, the heart of being a respectful audience.",
+    "es": "Cómo los buenos oyentes ayudan al orador: la base de ser un público respetuoso."
+   }
+  },
+  {
+   "id": "r3",
+   "edition": "lumen",
+   "path": "hs",
+   "role": "explore",
+   "title": {
+    "en": "Three A's of Active Listening",
+    "es": "Three A's of Active Listening (en inglés)"
+   },
+   "url": "https://courses.lumenlearning.com/publicspeakingprinciples/chapter/chapter-4-three-as-of-active-listening/",
+   "why": {
+    "en": "A second explanation of active listening, with examples.",
+    "es": "Otra explicación de la escucha activa, con ejemplos."
+   }
+  }
+ ]
 }

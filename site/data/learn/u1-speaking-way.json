@@ -93,7 +93,57 @@
    "notes": "Aligned with the six-part PVLEGS framework from Palmer, E. (2011). Well spoken: Teaching speaking to all students. Stenhouse Publishers. The framework is credited; no text or image is reproduced."
   }
  ],
- "readings": [],
+ "readings": [
+  {
+   "id": "r1",
+   "edition": "libretexts-4e",
+   "path": "hs",
+   "role": "explore",
+   "chapter": 11,
+   "section": "11.5",
+   "title": {
+    "en": "What to Do When Delivering Your Speech",
+    "es": "What to Do When Delivering Your Speech (en inglés)"
+   },
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11%3A_Delivery/11.05%3A_What_to_do_When_Delivering_Your_Speech",
+   "why": {
+    "en": "The delivery skills behind PVLEGS: poise, voice, life, eye contact, gestures and speed.",
+    "es": "Las destrezas de expresión detrás de PVLEGS: Poise, Voice, Life, Eye contact, Gestures y Speed."
+   }
+  },
+  {
+   "id": "r2",
+   "edition": "manifold-4.2",
+   "path": "col",
+   "role": "explore",
+   "chapter": 11,
+   "section": "11.5",
+   "title": {
+    "en": "What to Do When Delivering Your Speech",
+    "es": "What to Do When Delivering Your Speech (en inglés)"
+   },
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/aec186cc-bfbf-46d6-9fa9-94e72afa12c0#what-to-do-when-delivering-your-speech",
+   "why": {
+    "en": "The delivery skills behind PVLEGS: poise, voice, life, eye contact, gestures and speed.",
+    "es": "Las destrezas de expresión detrás de PVLEGS: Poise, Voice, Life, Eye contact, Gestures y Speed."
+   }
+  },
+  {
+   "id": "r3",
+   "edition": "lumen",
+   "path": "hs",
+   "role": "explore",
+   "title": {
+    "en": "Vocal Aspects of Delivery",
+    "es": "Vocal Aspects of Delivery (en inglés)"
+   },
+   "url": "https://courses.lumenlearning.com/publicspeakingprinciples/chapter/chapter-12-vocal-aspects-of-delivery/",
+   "why": {
+    "en": "More on volume, rate, pitch and pauses.",
+    "es": "Más sobre el volumen, la velocidad, el tono y las pausas."
+   }
+  }
+ ],
  "cards": [
   {
    "id": "c01",

@@ -16,7 +16,7 @@
   var STATUSES = ["placeholder", "draft", "approved"];
   var REVIEWS = ["draft", "approved"];
   var CARD_TYPES = ["intro", "concept", "vocabulary", "example", "check", "takeaways", "lab", "practice"];
-  var EDITIONS = ["libretexts-4e", "manifold-4.2"]; // the default registry ids (site/data/textbooks.json)
+  var EDITIONS = ["libretexts-4e", "manifold-4.2", "lumen"]; // the default registry ids (site/data/textbooks.json); Dec 17: lumen = optional supplemental pages
   var SOURCE_TYPES = ["original", "textbook", "oer", "licensed", "legacy-adapted"];
   var SOURCE_USES = ["written", "aligned", "adapted", "quoted"];
   // Split so this file itself never contains the marker (the production check scans site/ for it).
@@ -144,9 +144,9 @@
           c: ["That fills the silence for him.", "Eso llena el silencio por él.", "A question interrupts and changes the topic. Save questions for when he's finished.", "Una pregunta interrumpe y cambia el tema. Guarda las preguntas para cuando termine."] } },
       c18: { act: "flip" },
       // Dec 14 (next preview): the frustrated reaction first, a rewrite in the notebook, then the model request (after the
-      // attempt). The four-part reference diagram stays in the Classroom Guide (the full card). Art: placeholder until the
-      // supplied "From frustration to respectful requests" image arrives (see the art manifest).
-      c16: { scene: "placeholder", placeholder: ["Picture coming: a frustrated student stuck on an assignment (supplied art, not yet received).", "Imagen prevista: un estudiante frustrado con una tarea (ilustración enviada, aún no recibida)."],
+      // attempt). The four-part reference diagram stays in the Classroom Guide (the full card). Art (Dec 17, approved for the
+      // preview in chat): Jordan stuck on the assignment (data/learn/art scenes "c16-frustrated"); the reveal art comes later.
+      c16: { scene: "c16-frustrated", placeholder: ["Picture coming: a frustrated student stuck on an assignment (supplied art, not yet received).", "Imagen prevista: un estudiante frustrado con una tarea (ilustración enviada, aún no recibida)."],
         setup: ["A student is stuck on an assignment. Frustrated, they say out loud: “This assignment is stupid.”", "Un estudiante está atascado en una tarea. Frustrado, dice en voz alta: «Esta tarea es una tontería»."],
         question: ["How could they ask for what they need instead?", "¿Cómo podría pedir lo que necesita?"],
         act: "respond", notebook: true, graphic: "wordsAfter", reminders: true },
@@ -628,7 +628,7 @@
     // Refinement A: textbook readings. Lessons add optional "explore" section links; an "assigned" entry may only refer to a
     // chapter the pacing already assigns on one of this lesson's placement days (assignments come from pacing, never from here).
     var reads = {}, eds = {};
-    ((ctx.textbooks && ctx.textbooks.editions) || EDITIONS.map(function (id) { return { id: id, pathways: id === "manifold-4.2" ? ["col"] : ["hs"] }; })).forEach(function (e) { eds[e.id] = e; });
+    ((ctx.textbooks && ctx.textbooks.editions) || EDITIONS.map(function (id) { return id === "lumen" ? { id: id, pathways: ["hs"], supplemental: true, host: "courses.lumenlearning.com" } : { id: id, pathways: id === "manifold-4.2" ? ["col"] : ["hs"] }; })).forEach(function (e) { eds[e.id] = e; });
     if (L.readings != null) (Array.isArray(L.readings) ? L.readings : (r.err("readings", "must be a list"), [])).forEach(function (x, i) {
       var w = "readings[" + i + "]";
       if (!isObj(x) || !str(x.id) || !SHORT_ID.test(x.id)) { r.err(w + ".id", "a short id such as r1"); return; }
@@ -638,7 +638,8 @@
       if (["hs", "col"].indexOf(x.path) < 0) r.err(w + ".path", "hs or col (each edition serves one pathway)");
       else if (ed && ed.pathways.indexOf(x.path) < 0) r.err(w + ".path", x.edition + " is the " + ed.pathways.join("/") + " edition, not " + x.path);
       if (["explore", "assigned"].indexOf(x.role) < 0) r.err(w + ".role", "explore (optional) or assigned");
-      if (!(x.chapter >= 1 && x.chapter <= 15 && Math.floor(x.chapter) === x.chapter)) r.err(w + ".chapter", "1–15");
+      if (ed && ed.supplemental) { if (x.role !== "explore") r.err(w + ".role", x.edition + " is optional supplemental reading: explore only, never assigned"); if (x.chapter != null || x.section != null) r.err(w + ".chapter", x.edition + " has no textbook chapters; link the page"); }   // Dec 17: Lumen pages
+      else if (!(x.chapter >= 1 && x.chapter <= 15 && Math.floor(x.chapter) === x.chapter)) r.err(w + ".chapter", "1–15");
       if (x.section != null && !(str(x.section) && /^\d{1,2}\.\d{1,2}$/.test(x.section))) r.err(w + ".section", "like \"13.2\"");
       if (x.section != null && x.chapter && String(x.section).split(".")[0] !== String(x.chapter)) r.err(w + ".section", "section " + x.section + " is not in chapter " + x.chapter);
       pair(r, w + ".title", x.title, o);
@@ -1430,8 +1431,8 @@
     recordEarlier: ["You finished the first lesson on {d}. This review keeps its own record.", "Terminaste la primera lección el {d}. Este repaso tiene su propio registro."],
     resumed: ["Welcome back: you're on card {n}, where you left off.", "Bienvenido de nuevo: estás en la tarjeta {n}, donde te quedaste."], fromStart: ["Start from the first card", "Empezar desde la primera tarjeta"],
     assignedTitle: ["Assigned reading for this class", "Lectura asignada para esta clase"], assignedNote: ["From the course pacing. This lesson doesn't add readings.", "Del plan del curso. Esta lección no agrega lecturas."],
-    chapter: ["Chapter", "Capítulo"], section: ["Section", "Sección"], exploreHs: ["Explore the Textbook", "Explora el libro de texto"], exploreCol: ["Go deeper", "Profundiza"],
-    optionalReading: ["Optional reading.", "Lectura opcional."],
+    chapter: ["Chapter", "Capítulo"], section: ["Section", "Sección"], exploreHs: ["Want to Learn More?", "¿Quieres aprender más?"], exploreCol: ["Go deeper", "Profundiza"],
+    optionalReading: ["Optional reading.", "Lectura opcional."], readingNote: ["In English. Not an assignment: your Speaking Lab lesson is the main instruction.", "En inglés. No es una tarea: tu lección de Speaking Lab es la instrucción principal."],
     say: ["Say it:", "Pronúncialo:"], cognate: ["Cognate", "Cognado"],
     nrSay: ["Hear how to say", "Escuchar cómo se dice"], nrDef: ["Listen to the definition of", "Escuchar la definición de"],
     nrQuestion: ["Listen to the question", "Escuchar la pregunta"], nrExpl: ["Listen to the explanation", "Escuchar la explicación"],
@@ -1682,15 +1683,15 @@
   function readingItem(x, o, forPrint) {
     // A title that already names its chapter or section ("Chapter 13: …", "13.2 …") isn't prefixed again.
     var title = plain(x.title, o), named = /^(chapter|cap[ií]tulo|section|secci[oó]n)\s+\d|^\d+\.\d+\b/i.test(title);
-    var label = named ? title : (x.section ? ui("section", o) + " " + x.section + ": " : ui("chapter", o) + " " + x.chapter + ": ") + title;
+    var label = named ? title : x.edition === "lumen" ? title + " · Lumen Learning" : (x.section ? ui("section", o) + " " + x.section + ": " : ui("chapter", o) + " " + x.chapter + ": ") + title;   // Dec 17: Lumen supplemental pages
     var link = forPrint ? "<b>" + esc(label) + "</b>" : '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(label) + ' <span class="sr">' + ui("opensNew", o) + "</span> ↗</a>";
     return "<li>" + link + (x.why ? " " + T("span", x.why, o, "lr-why", true) : "") + "</li>";
   }
   function exploreBlock(list, o, open, forPrint) {
     if (!list || !list.length) return "";
     var head = ui(o.path === "col" ? "exploreCol" : "exploreHs", o), items = '<ul class="lr-readlist">' + list.map(function (x) { return readingItem(x, o, forPrint); }).join("") + "</ul>";
-    return open ? '<section class="lr-read"><h2 class="lr-h3">' + head + '</h2><p class="lr-small">' + ui("optionalReading", o) + "</p>" + items + "</section>"
-      : '<details class="lr-read"><summary>' + head + ' <span class="lr-small">(' + ui("optionalReading", o).replace(/\.$/, "") + ")</span></summary>" + items + "</details>";
+    return open ? '<section class="lr-read"><h2 class="lr-h3">' + head + '</h2><p class="lr-small">' + ui("readingNote", o) + "</p>" + items + "</section>"
+      : '<details class="lr-read"><summary>' + head + ' <span class="lr-small">(' + ui("optionalReading", o).replace(/\.$/, "") + ")</span></summary>" + '<p class="lr-small">' + ui("readingNote", o) + "</p>" + items + "</details>";
   }
   /** Assigned reading for this class: from pacing (o.assigned), shown near the start, never authored by the lesson. */
   function assignedBlock(list, o, forPrint) {
@@ -2143,7 +2144,7 @@
     var recap = end && o.recap && P.kind !== "review" && P.kind !== "extended" ? o.recap : "";
     var body = end && o.endExtra
       ? '<article class="lr-card lr-end lr-complete" aria-labelledby="lr-h"><h2 class="lr-h2" id="lr-h" tabindex="-1">' + ui("wrapTitle", o) + "</h2>" + recap + (o.ccEnd || "") + (o.lsEnd || "") + o.endExtra +
-        '<details class="lr-endmore"><summary>' + ui("record", o) + " · " + ui("sources", o) + "</summary>" + recordHtml(o.record, o) + exploreBlock(exploreReadings(L, o.path), o, false, false) + sourcesBlock(L, o, false) + "</details></article>"
+        '<details class="lr-endmore"><summary>' + ui("record", o) + " · " + ui("sources", o) + "</summary>" + recordHtml(o.record, o) + sourcesBlock(L, o, false) + "</details>" + exploreBlock(exploreReadings(L, o.path), o, false, false) + "</article>"
       : end
       ? '<article class="lr-card lr-end" aria-labelledby="lr-h"><h2 class="lr-h2" id="lr-h" tabindex="-1">' + ui("endTitle", o) + '</h2><p class="lr-text">' + ui("endBody", o) + "</p>" + recap + (o.ccEnd || "") +
         '<p class="sl2-btns"><button type="button" class="btn" data-lr-go="0">' + ui("start", o) + '</button> <a class="btn" href="#/concept/' + esc(L.id) + (P.kind === "review" ? "/review" : "") + '/print">' + ui("print", o) + "</a></p>" + recordHtml(o.record, o) + exploreBlock(exploreReadings(L, o.path), o, true, false) + sourcesBlock(L, o, true) + "</article>"
@@ -2796,7 +2797,7 @@
       // SLSkill.ready loads every listed Challenge first, so "has a challenge" is known, never guessed.
       var SR = root.SLSkill && root.SLSkill.ready ? root.SLSkill.ready.then(null, function () {}) : Promise.resolve();
       var OL = root.SLOrient && root.SLOrient.loaded ? root.SLOrient.loaded().then(null, function () {}) : Promise.resolve();
-      return Promise.all([moduleEntry(n), SR, OL, CC() && CC().ready("u"+n+"-")]).then(function (v) {
+      return Promise.all([moduleEntry(n), SR, OL, CC() && n == 1 && CC().ready("u1-")]).then(function (v) {   // Dec 18: only Module 1 has Quick Check data (card-checks/u1.json); other modules made a 404 request
         var E = v[0], P = loadP(), pth = path === "col" ? "col" : "hs";
         var lessons = (E.visible || []).map(function (x) {
           var g = null; try { g = root.SLSkill && root.SLSkill.gate ? root.SLSkill.gate(x.lesson, pth) : null; } catch (e) { g = null; }

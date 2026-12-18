@@ -123,14 +123,15 @@
    "path": "hs",
    "role": "explore",
    "chapter": 11,
+   "section": "11.5",
    "title": {
-    "en": "Delivery",
-    "es": "Delivery (en inglés)"
+    "en": "What to Do When Delivering Your Speech",
+    "es": "What to Do When Delivering Your Speech (en inglés)"
    },
-   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11:_Delivery",
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11%3A_Delivery/11.05%3A_What_to_do_When_Delivering_Your_Speech",
    "why": {
-    "en": "Explore the related chapter for more background.",
-    "es": "Consulta el capítulo relacionado para ampliar el tema."
+    "en": "Voice, eye contact, gestures and movement while you speak.",
+    "es": "La voz, el contacto visual, los gestos y el movimiento mientras hablas."
    }
   },
   {
@@ -139,14 +140,64 @@
    "path": "col",
    "role": "explore",
    "chapter": 11,
+   "section": "11.5",
    "title": {
-    "en": "Delivery",
-    "es": "Delivery (en inglés)"
+    "en": "What to Do When Delivering Your Speech",
+    "es": "What to Do When Delivering Your Speech (en inglés)"
    },
-   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0359c961-3c5e-4d6a-b7ee-362839520bab",
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/aec186cc-bfbf-46d6-9fa9-94e72afa12c0#what-to-do-when-delivering-your-speech",
    "why": {
-    "en": "Explore the related chapter for more background.",
-    "es": "Consulta el capítulo relacionado para ampliar el tema."
+    "en": "Voice, eye contact, gestures and movement while you speak.",
+    "es": "La voz, el contacto visual, los gestos y el movimiento mientras hablas."
+   }
+  },
+  {
+   "id": "r3",
+   "edition": "libretexts-4e",
+   "path": "hs",
+   "role": "explore",
+   "chapter": 11,
+   "section": "11.6",
+   "title": {
+    "en": "Expert Advice on the Voice from an Acting Instructor",
+    "es": "Expert Advice on the Voice from an Acting Instructor (en inglés)"
+   },
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/11%3A_Delivery/11.06%3A_Expert_Advice_on_the_Voice_from_an_Acting_Instructor",
+   "why": {
+    "en": "Advice on using your voice from an acting instructor.",
+    "es": "Consejos de un profesor de actuación sobre cómo usar la voz."
+   }
+  },
+  {
+   "id": "r4",
+   "edition": "manifold-4.2",
+   "path": "col",
+   "role": "explore",
+   "chapter": 11,
+   "section": "11.6",
+   "title": {
+    "en": "Expert Advice on the Voice from an Acting Instructor",
+    "es": "Expert Advice on the Voice from an Acting Instructor (en inglés)"
+   },
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/aec186cc-bfbf-46d6-9fa9-94e72afa12c0#expert-advice-on-the-voice-from-an-acting-instructor",
+   "why": {
+    "en": "Advice on using your voice from an acting instructor.",
+    "es": "Consejos de un profesor de actuación sobre cómo usar la voz."
+   }
+  },
+  {
+   "id": "r5",
+   "edition": "lumen",
+   "path": "hs",
+   "role": "explore",
+   "title": {
+    "en": "Nonverbal Aspects of Delivery",
+    "es": "Nonverbal Aspects of Delivery (en inglés)"
+   },
+   "url": "https://courses.lumenlearning.com/publicspeakingprinciples/chapter/chapter-12-nonverbal-aspects-of-delivery/",
+   "why": {
+    "en": "A second explanation of posture, gestures and eye contact.",
+    "es": "Otra explicación de la postura, los gestos y el contacto visual."
    }
   }
  ],

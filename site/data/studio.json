@@ -135,7 +135,7 @@
       }
     },
     "u1-transactional-communication": {
-      "on": false,
+      "on": true,
       "status": "second PRIVATE pilot (Mr. Bennett, Dec 15, 08:32 CT): the proposed instructional sequence, vocabulary in context, earlier Quick Checks, interactive models and the Communication Model Lab return. Card ids, recorded scripts, academic content, scoring and saved progress unchanged.",
       "order": {
         "status": "proposed sequence (Phase 2 plan, Dec 14) with no rewording: 'Which model fits?' (c15) right after the linear model and its words; 'Identify the feedback' (c06) right after the transactional model and its words; the encoding/decoding/worldview words (c16) after 'Experience shapes interpretation' (c13). Classic view keeps the file's order.",
@@ -290,10 +290,14 @@
           }
         }
       },
-      "rcHeld": "Lesson-inclusive preview RC (Dec 17): Learning Studio view off. Its new English wording has no recorded Instructor Approval (Dec 16 review = recommendations). The approved lesson itself is unchanged and fully available. Smallest fix: Steven approves the Studio wording, then set on: true."
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-17",
+        "scope": "Studio wording approved for the preview in chat, Dec 17, 2026, 19:25 CT (recorded as Steven Bennett's approval). Spanish fluent review pending. Preview integration only."
+      }
     },
     "u1-communication-barriers": {
-      "on": false,
+      "on": true,
       "status": "third PRIVATE pilot (Mr. Bennett, Dec 15, 17:53 CT): Communication Barriers and Feedback as an integrated Learning Studio, from the design study and CLAUDE-HANDOFF brief. Card ids, approved lesson text (except the textbook sentences now in the optional Dig Deeper note), Quick Checks, scoring and saved progress unchanged. All new wording is Claude's draft for review; Spanish awaits fluent review.",
       "order": {
         "status": "proposed: the college-only check card (c07) moves ahead of the partner practice so the lesson ends with Try It Aloud and the takeaways. High school path unchanged except for that move (it has no c07). Classic view keeps the file's order.",
@@ -910,10 +914,14 @@
           }
         }
       },
-      "rcHeld": "Lesson-inclusive preview RC (Dec 17): Learning Studio view off. Its new English wording has no recorded Instructor Approval (Dec 16 review = recommendations). The approved lesson itself is unchanged and fully available. Smallest fix: Steven approves the Studio wording, then set on: true."
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-17",
+        "scope": "Studio wording approved for the preview in chat, Dec 17, 2026, 19:25 CT (recorded as Steven Bennett's approval). Spanish fluent review pending. Preview integration only."
+      }
     },
     "u1-speech-anxiety": {
-      "on": false,
+      "on": true,
       "status": "fourth PRIVATE pilot (sprint, Dec 15, 21:11 CT): Speech Anxiety and Confidence as an integrated Learning Studio, from ChatGPT's Version 2 prototype (Scout and Duet feedback). Card ids, approved lesson text, card checks, scoring and saved progress unchanged. Component wording is the prototype's (EN/ES as supplied); Spanish awaits fluent review.",
       "stages": [
         {
@@ -1437,10 +1445,14 @@
           }
         }
       },
-      "rcHeld": "Lesson-inclusive preview RC (Dec 17): Learning Studio view off. Its new English wording has no recorded Instructor Approval (Dec 16 review = recommendations). The approved lesson itself is unchanged and fully available. Smallest fix: Steven approves the Studio wording, then set on: true."
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-17",
+        "scope": "Studio wording approved for the preview in chat, Dec 17, 2026, 19:25 CT (recorded as Steven Bennett's approval). Spanish fluent review pending. Preview integration only."
+      }
     },
     "u1-delivery-fundamentals": {
-      "on": false,
+      "on": true,
       "status": "fifth PRIVATE pilot (overnight sprint, Dec 16): Delivery Fundamentals (Lesson 1.7) as an integrated Learning Studio from ChatGPT's Version 2 design and Mr. Bennett's START-HERE brief: See it. Hear it. Try it. Reflect on it. Card ids, approved lesson text, scored checks, scoring and saved progress unchanged. Take B (the old recording) is rejected and never used; the three dedicated Maya examples are text alternatives until cleared recordings exist. Wording is the design's (EN/ES) except where marked; Spanish awaits fluent review.",
       "stages": [
         {
@@ -2159,7 +2171,11 @@
           }
         }
       },
-      "rcHeld": "Lesson-inclusive preview RC (Dec 17): Learning Studio view off. Its new English wording has no recorded Instructor Approval (Dec 16 review = recommendations). The approved lesson itself is unchanged and fully available. Smallest fix: Steven approves the Studio wording, then set on: true."
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-17",
+        "scope": "Studio wording approved for the preview in chat, Dec 17, 2026, 19:25 CT (recorded as Steven Bennett's approval). Spanish fluent review pending. Preview integration only."
+      }
     },
     "u1-speaking-way": {
       "on": true,
@@ -3091,6 +3107,14 @@
                       }
                     }
                   ]
+                },
+                {
+                  "t": "img",
+                  "src": "maya",
+                  "alt": {
+                    "en": "Maya",
+                    "es": "Maya"
+                  }
                 }
               ]
             },
@@ -3717,7 +3741,6 @@
           ]
         }
       },
-      "rcArtHeld": "Lesson-inclusive preview RC (Dec 17): Maya's picture (media/art/m1/maya-presents-960.webp, draft Module 1 slot art) is left out of this lesson: a new placement needs its own approval (art-placements rule, Dec 14). Smallest fix: Steven approves the placement; the private build keeps it.",
       "criteria": {
         "items": [
           {
@@ -3729,7 +3752,8 @@
             "es": "Puedo explicar qué partes debo escribir por mi cuenta."
           }
         ]
-      }
+      },
+      "noClassic": true
     },
     "u1-keyword-rehearsal": {
       "on": true,
@@ -3824,6 +3848,14 @@
                 {
                   "t": "stack",
                   "items": [
+                    {
+                      "t": "img",
+                      "src": "maya",
+                      "alt": {
+                        "en": "Maya",
+                        "es": "Maya"
+                      }
+                    },
                     {
                       "t": "p",
                       "text": {
@@ -4693,7 +4725,6 @@
           ]
         }
       },
-      "rcArtHeld": "Lesson-inclusive preview RC (Dec 17): Maya's picture (media/art/m1/maya-presents-960.webp, draft Module 1 slot art) is left out of this lesson: a new placement needs its own approval (art-placements rule, Dec 14). Smallest fix: Steven approves the placement; the private build keeps it.",
       "criteria": {
         "items": [
           {
@@ -4717,7 +4748,8 @@
           "c06",
           "c08"
         ]
-      }
+      },
+      "noClassic": true
     }
   }
 }

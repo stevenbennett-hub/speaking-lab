@@ -130,14 +130,15 @@
    "path": "hs",
    "role": "explore",
    "chapter": 1,
+   "section": "1.2",
    "title": {
-    "en": "The Basics of Public Speaking",
-    "es": "The Basics of Public Speaking (en inglés)"
+    "en": "Anxiety and Public Speaking",
+    "es": "Anxiety and Public Speaking (en inglés)"
    },
-   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/01:_The_Basics_of_Public_Speaking",
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/01%3A_The_Basics_of_Public_Speaking/1.02%3A_Anxiety_and_Public_Speaking",
    "why": {
-    "en": "Explore the related chapter for more background.",
-    "es": "Consulta el capítulo relacionado para ampliar el tema."
+    "en": "Why nerves happen and what helps, from the textbook's chapter on anxiety.",
+    "es": "Por qué aparecen los nervios y qué ayuda, del capítulo del libro sobre la ansiedad."
    }
   },
   {
@@ -146,14 +147,30 @@
    "path": "col",
    "role": "explore",
    "chapter": 1,
+   "section": "1.2",
    "title": {
-    "en": "The Basics of Public Speaking",
-    "es": "The Basics of Public Speaking (en inglés)"
+    "en": "Anxiety and Public Speaking",
+    "es": "Anxiety and Public Speaking (en inglés)"
    },
-   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/68cc432b-1be1-4172-8dd0-0e1c8a03acb8",
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0a39e997-ce2c-4bb5-8e56-701ef46714aa#anxiety-and-public-speaking",
    "why": {
-    "en": "Explore the related chapter for more background.",
-    "es": "Consulta el capítulo relacionado para ampliar el tema."
+    "en": "Why nerves happen and what helps, from the textbook's chapter on anxiety.",
+    "es": "Por qué aparecen los nervios y qué ayuda, del capítulo del libro sobre la ansiedad."
+   }
+  },
+  {
+   "id": "r3",
+   "edition": "lumen",
+   "path": "hs",
+   "role": "explore",
+   "title": {
+    "en": "Techniques for Building Confidence",
+    "es": "Techniques for Building Confidence (en inglés)"
+   },
+   "url": "https://courses.lumenlearning.com/publicspeakingprinciples/chapter/techniques-for-building-confidence/",
+   "why": {
+    "en": "More ways to build confidence before and during a speech.",
+    "es": "Más formas de ganar confianza antes y durante un discurso."
    }
   }
  ],

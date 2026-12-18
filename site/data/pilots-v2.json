@@ -236,7 +236,7 @@
     "timingSource": "Speaking-Lab-Private-Pilots-v2.zip u1-conversation-01.en.json (seven cue starts); audio verified by SHA-256"
   },
   "conversations": {
-    "on": false,
+    "on": true,
     "note": "Sprint (Dec 15): more episodes for the one-episode player (same rules); recap: true = a closing conversation shown on the lesson's end panel.",
     "list": [
       {
@@ -310,11 +310,12 @@
         ],
         "timingSource": "m1en/pkg (PRIVATE listening-review package); starts from the trimmed line files and the assembly gaps; end equals the assembled WAV (28.932 s). The OPENING conversation (u1-conversation-05) is NOT listed: its turn 3 is the rejected Take B, so it stays transcript only."
       }
-    ]
+    ],
+    "rc": "RC1.1 (Dec 17): on. It holds only the three recordings Steven listening-approved for the preview on Dec 16 (by SHA-256), placed in 1.6 and 1.7, whose Studio wording he approved Dec 17. The one-episode u1-conversation-01 player stays off and its recording is not in this build."
   },
   "resourcesV2": {
-    "on": false,
+    "on": true,
     "note": "Dec 16 overnight sprint: Resources V2 (js/resources-v2.js) for the preview review and the full site; off = the current Resources pages."
   },
-  "$rc": "Lesson-inclusive preview RC (Dec 17): every pilot in this file is off. They are unrelated to the redesigned lessons and not cleared for publication; the private build keeps them on."
+  "$rc": "Lesson-inclusive preview RC 1.1 (Dec 17): Resources V2 and the conversations list (the three listening-approved recordings for 1.6/1.7) are on. Practice Studio, Readiness groups and the u1-conversation-01 player stay off; the private build keeps them on."
 }

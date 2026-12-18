@@ -126,15 +126,16 @@
    "edition": "libretexts-4e",
    "path": "hs",
    "role": "explore",
-   "chapter": 1,
+   "chapter": 10,
+   "section": "10.1",
    "title": {
-    "en": "The Basics of Public Speaking",
-    "es": "The Basics of Public Speaking (en inglés)"
+    "en": "What Language Is and Does",
+    "es": "What Language Is and Does (en inglés)"
    },
-   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/01:_The_Basics_of_Public_Speaking",
+   "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/10%3A_Language/10.01%3A_What_Language_Is_and_Does",
    "why": {
-    "en": "Review how meaning is created in Chapter 1.",
-    "es": "Repasa cómo se crea el significado en el capítulo 1."
+    "en": "How words work as symbols and why the same word can mean different things to different people.",
+    "es": "Cómo las palabras funcionan como símbolos y por qué una misma palabra puede significar cosas distintas para distintas personas."
    }
   },
   {
@@ -142,15 +143,31 @@
    "edition": "manifold-4.2",
    "path": "col",
    "role": "explore",
-   "chapter": 1,
+   "chapter": 10,
+   "section": "10.1",
    "title": {
-    "en": "The Basics of Public Speaking",
-    "es": "The Basics of Public Speaking (en inglés)"
+    "en": "What Language Is and Does",
+    "es": "What Language Is and Does (en inglés)"
    },
-   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/68cc432b-1be1-4172-8dd0-0e1c8a03acb8",
+   "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/98284140-b1b7-4a0d-abd3-f1270ab2a2a5#what-language-is-and-does",
    "why": {
-    "en": "Review how meaning is created in Chapter 1.",
-    "es": "Repasa cómo se crea el significado en el capítulo 1."
+    "en": "How words work as symbols and why the same word can mean different things to different people.",
+    "es": "Cómo las palabras funcionan como símbolos y por qué una misma palabra puede significar cosas distintas para distintas personas."
+   }
+  },
+  {
+   "id": "r3",
+   "edition": "lumen",
+   "path": "hs",
+   "role": "explore",
+   "title": {
+    "en": "Constructing Clear and Vivid Messages",
+    "es": "Constructing Clear and Vivid Messages (en inglés)"
+   },
+   "url": "https://courses.lumenlearning.com/publicspeakingprinciples/chapter/chapter-10-constructing-clear-and-vivid-messages/",
+   "why": {
+    "en": "Choosing words your listeners will understand.",
+    "es": "Cómo elegir palabras que tus oyentes entiendan."
    }
   }
  ],
