@@ -833,6 +833,32 @@
       }
     },
     {
+      "file": "media/instructor/bennett-portrait-dec17.webp",
+      "use": "Instructor portrait and full photo on Meet Your Instructor",
+      "sourceOriginal": {
+        "name": "Seated man by beige wall, gray sofa.png",
+        "sha256": "8e6fceb99e9a7a55a383022c7cd432af06554b2d113599cf8afa5dcabba3e050",
+        "provenance": "Instructor-selected updated photo, Dec 17"
+      },
+      "derivation": "Full image encoded as WebP quality 90, metadata removed",
+      "sha256": "87b7db2b4cf47235aec97cb4dc83a92da7ec8230d6c6496cb79868d70e376b29",
+      "content": "Mr. Bennett smiling on a gray sofa.",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-17",
+        "scope": "Speaking Lab preview, instructor portrait and existing instructor photo placement",
+        "statement": "Steven selected the newly edited photo as his updated Speaking Lab portrait for the next build and approved publication of the instructor photo."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-17",
+        "scope": "Speaking Lab preview, instructor portrait and existing instructor photo placement",
+        "statement": "Steven selected the newly edited photo as his updated Speaking Lab portrait for the next build and approved publication of the instructor photo."
+      }
+    },
+    {
       "file": "media/instructor/bennett-candid-768.webp",
       "use": "Meet Mr. Bennett (#about), secondary candid photo below the biography; alt text in English and Spanish (index.html)",
       "sourceOriginal": {
