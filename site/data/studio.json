@@ -4,9 +4,9 @@
   "status": "private-pilot",
   "lessons": {
     "u1-respectful-audience": {
-      "on": false,
+      "on": true,
       "criteria": {
-        "status": "proposed by Mr. Bennett (Dec 14, 23:34 CT); English his wording; Spanish drafted by Claude, awaiting review",
+        "status": "English approved Dec 18. Spanish fluent review pending.",
         "items": [
           {
             "en": "I can recognize respectful and distracting audience behaviors.",
@@ -25,7 +25,7 @@
       "supports": {
         "c07": {
           "status": {
-            "model": "draft (English example; Spanish meaning)",
+            "model": "English approved. Spanish draft.",
             "frame": "lesson (the card's own frames; English shown for practice, Spanish meaning beside it in the Spanish interface)",
             "bank": "draft",
             "hint": "draft",
@@ -33,12 +33,12 @@
           },
           "model": {
             "en": [
-              "I am Maya, and I play the drums.",
-              "I heard you say drawing helps you relax."
+              "Jordan: I’m Jordan. I like drawing because it helps me relax.",
+              "Maya: I heard you say drawing helps you relax. What do you like to draw?"
             ],
             "es": [
-              "Soy Maya y toco la batería.",
-              "Te escuché decir que dibujar te ayuda a relajarte."
+              "Jordan: Soy Jordan. Me gusta dibujar porque me ayuda a relajarme.",
+              "Maya: Te escuché decir que dibujar te ayuda a relajarte. ¿Qué te gusta dibujar?"
             ]
           },
           "bank": {
@@ -59,7 +59,7 @@
       },
       "practice": {
         "c07": {
-          "status": "Study 04 independent practice (ChatGPT draft), adapted: 'Read or listen' became 'Read' (no recording of Jordan's line exists); Spanish interface keeps Jordan's line in English, marked lang=en, with its meaning (Dec 15 refinement); awaiting review",
+          "status": "English approved Dec 18. Spanish draft. Jordan’s introduction is text only.",
           "steps": [
             {
               "en": "Read this fictional introduction: “I am Jordan. I like drawing because it helps me relax.”",
@@ -73,10 +73,66 @@
               "en": "Practice your own one-sentence introduction, aloud or in writing.",
               "es": "Practica en inglés tu propia presentación de una oración, en voz alta o por escrito."
             }
-          ]
+          ],
+          "partner": {
+            "en": "Partner A introduces themselves and shares one interest. Partner B listens without interrupting and repeats one detail they heard. Then switch roles.",
+            "es": "La persona A se presenta y comparte algo que le interesa. La persona B escucha sin interrumpir y repite un detalle que escuchó. Después intercambien los papeles."
+          }
         }
       },
-      "rcHeld": "Lesson-inclusive preview RC (Dec 17): Learning Studio view off. Its new English wording has no recorded Instructor Approval (Dec 16 review = recommendations). The approved lesson itself is unchanged and fully available. Smallest fix: Steven approves the Studio wording, then set on: true."
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-18",
+        "scope": "Lesson 1.2 English Studio wording including the three refinements. Spanish draft awaits fluent review. Preview integration only."
+      },
+      "interact": {
+        "c07": {
+          "kind": "blocks",
+          "place": "bottom",
+          "label": {
+            "en": "Listening practice",
+            "es": "Práctica de escucha"
+          },
+          "blocks": [
+            {
+              "t": "ask",
+              "lead": {
+                "en": "Jordan says, “I like drawing because it helps me relax.”",
+                "es": "Jordan dice: «Me gusta dibujar porque me ayuda a relajarme»."
+              },
+              "h": {
+                "en": "Which response shows Jordan that you were listening?",
+                "es": "¿Qué respuesta le demuestra a Jordan que estabas escuchando?"
+              },
+              "options": {
+                "en": [
+                  "I like playing video games after school.",
+                  "What kinds of things do you enjoy drawing?",
+                  "You should try playing a sport instead."
+                ],
+                "es": [
+                  "Me gusta jugar videojuegos después de clase.",
+                  "¿Qué tipo de cosas te gusta dibujar?",
+                  "Deberías probar un deporte en vez de dibujar."
+                ]
+              },
+              "best": 1,
+              "feedback": {
+                "en": [
+                  "That shifts the focus to you. Ask about Jordan’s interest.",
+                  "Yes. You picked up on drawing and invited Jordan to say more.",
+                  "Jordan didn’t ask for advice. Ask about drawing instead."
+                ],
+                "es": [
+                  "Eso cambia el tema hacia ti. Pregunta por lo que le interesa a Jordan.",
+                  "Sí. Retomaste el tema del dibujo e invitaste a Jordan a contar más.",
+                  "Jordan no pidió consejos. Pregunta por el dibujo."
+                ]
+              }
+            }
+          ]
+        }
+      }
     },
     "u1-transactional-communication": {
       "on": false,

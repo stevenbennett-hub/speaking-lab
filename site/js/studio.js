@@ -209,6 +209,8 @@
         if (content && P && !art.querySelector(".stu-modes")) {
           // the mode choice replaces the card's own kicker ("Speaking practice · With a partner · about 2 minutes")
           [].forEach.call(content.querySelectorAll(".lr-practicekick"), function (x) { x.hidden = true; x.setAttribute("data-stu-hid", ""); });
+          var partnerPrompt = content.querySelector(".lr-practice-prompt");
+          if (partnerPrompt && P.partner) partnerPrompt.textContent = pick(P.partner);
           content.insertAdjacentHTML("afterbegin", modeChooser(key, P, c && c.minutes, c)); syncMode(art, key);
         }
         if (content && S && !art.querySelector("[data-stu-support]")) {
