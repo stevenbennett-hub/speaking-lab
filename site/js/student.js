@@ -410,6 +410,7 @@
       const c2 = $id("dash-count"); if (c2) c2.innerHTML = L(`<b>${R.done}</b> of ${R.total} lessons complete`, `<b>${R.done}</b> de ${R.total} lecciones completas`);
       // G-2 (Dec 7, 2026): the orientation's requirement is the Readiness Lab's eight core situations. Spanish: machine draft.
       const need = r => r.requirement === "readiness" ? L("finish the eight core Readiness situations", "termina las ocho situaciones básicas de preparación")
+        : r.requirement === "practice" ? L("answer every Quick Check question", "responde todas las preguntas de la verificación rápida")
         : r.requirement === "cards" ? L("finish the cards", "termina las tarjetas")
         : r.gate && r.gate.best ? L(`reach SkillScore 80 (best ${r.gate.best})`, `llega a SkillScore 80 (mejor: ${r.gate.best})`) : L("reach SkillScore 80", "llega a SkillScore 80");
       ul2.innerHTML = !seen.length ? `<li>${L("Lessons appear here when your module opens.", "Las lecciones aparecen aquí cuando se abre tu módulo.")}</li>`

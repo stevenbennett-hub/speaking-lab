@@ -3583,9 +3583,97 @@
               "es": "Práctica por ahora: esta pregunta todavía no forma parte de tu código."
             }
           }
-        ]
+        ],
+        "c06": {
+          "kind": "blocks",
+          "place": "top",
+          "label": {
+            "en": "Maya needs a conclusion. What can she ask AI to do?",
+            "es": "Maya necesita una conclusión. ¿Qué puede pedirle a la IA?"
+          },
+          "blocks": [
+            {
+              "t": "ask",
+              "h": {
+                "en": "Maya needs a conclusion. What can she ask AI to do?",
+                "es": "Maya necesita una conclusión. ¿Qué puede pedirle a la IA?"
+              },
+              "options": {
+                "en": [
+                  "Write the last two sentences for her.",
+                  "Check spelling in the ending she wrote."
+                ],
+                "es": [
+                  "Escribir las últimas dos frases por ella.",
+                  "Revisar la ortografía del final que escribió."
+                ]
+              },
+              "feedback": {
+                "en": [
+                  "Maya needs to choose her own final words.",
+                  "Yes. She wrote the message herself."
+                ],
+                "es": [
+                  "Maya debe elegir sus propias palabras finales.",
+                  "Sí. Ella escribió el mensaje."
+                ]
+              },
+              "best": 1
+            }
+          ]
+        },
+        "c07": {
+          "kind": "blocks",
+          "place": "top",
+          "label": {
+            "en": "Which line gives credit when Maya paraphrases?",
+            "es": "¿Qué frase reconoce la fuente cuando Maya parafrasea?"
+          },
+          "blocks": [
+            {
+              "t": "ask",
+              "h": {
+                "en": "Which line gives credit when Maya paraphrases?",
+                "es": "¿Qué frase reconoce la fuente cuando Maya parafrasea?"
+              },
+              "options": {
+                "en": [
+                  "The Bike Club’s April report says members repaired a dozen bikes.",
+                  "Last April, club members managed to repair a dozen bikes at school."
+                ],
+                "es": [
+                  "Según el informe de abril del Club de Ciclismo, repararon una docena de bicicletas.",
+                  "El pasado abril, los miembros del club repararon una docena de bicicletas en la escuela."
+                ]
+              },
+              "feedback": {
+                "en": [
+                  "Yes. She named the report and used her own words.",
+                  "Where did the number come from? Name the report."
+                ],
+                "es": [
+                  "Sí. Mencionó el informe y usó sus propias palabras.",
+                  "¿De dónde salió la cifra? Menciona el informe."
+                ]
+              },
+              "best": 0
+            }
+          ]
+        }
       },
-      "rcArtHeld": "Lesson-inclusive preview RC (Dec 17): Maya's picture (media/art/m1/maya-presents-960.webp, draft Module 1 slot art) is left out of this lesson: a new placement needs its own approval (art-placements rule, Dec 14). Smallest fix: Steven approves the placement; the private build keeps it."
+      "rcArtHeld": "Lesson-inclusive preview RC (Dec 17): Maya's picture (media/art/m1/maya-presents-960.webp, draft Module 1 slot art) is left out of this lesson: a new placement needs its own approval (art-placements rule, Dec 14). Smallest fix: Steven approves the placement; the private build keeps it.",
+      "criteria": {
+        "items": [
+          {
+            "en": "I can name a source aloud when I quote or paraphrase it.",
+            "es": "Puedo nombrar la fuente en voz alta cuando cito o parafraseo."
+          },
+          {
+            "en": "I can explain which words I need to write myself.",
+            "es": "Puedo explicar qué partes debo escribir por mi cuenta."
+          }
+        ]
+      }
     },
     "u1-keyword-rehearsal": {
       "on": true,
@@ -3608,14 +3696,10 @@
           },
           "cards": [
             "c01",
-            "c02",
-            "c09",
-            "c10",
             "c11",
             "c12",
-            "c03",
             "c04",
-            "c05"
+            "c03"
           ]
         },
         {
@@ -3624,16 +3708,16 @@
             "es": "Taller de práctica"
           },
           "cards": [
+            "c05",
             "c06"
           ]
         },
         {
           "name": {
-            "en": "Apply",
-            "es": "Aplica"
+            "en": "Reflect",
+            "es": "Reflexiona"
           },
           "cards": [
-            "c07",
             "c08"
           ]
         }
@@ -4078,130 +4162,6 @@
         },
         "c06": [
           {
-            "kind": "notes",
-            "place": "top",
-            "counts": true,
-            "label": {
-              "en": "Build your pitch card",
-              "es": "Prepara tu tarjeta"
-            },
-            "status": "from 1.10 School Improvement Pitch V8 (approved Dec 16, Steven Bennett); Spanish draft, fluent review pending",
-            "ideas": {
-              "en": [
-                "Choose an idea…",
-                "Friday bike repair table",
-                "Outdoor lunch seating",
-                "Student clothing closet",
-                "Quiet study space",
-                "More after-school activities",
-                "My own idea"
-              ],
-              "es": [
-                "Elige una idea…",
-                "Mesa de reparación de bicicletas los viernes",
-                "Mesas al aire libre para el almuerzo",
-                "Ropero escolar",
-                "Espacio tranquilo para estudiar",
-                "Más actividades después de clases",
-                "Mi propia idea"
-              ]
-            },
-            "pickH": {
-              "en": "My school improvement",
-              "es": "Mi propuesta para la escuela"
-            },
-            "ownH": {
-              "en": "Name your idea",
-              "es": "Escribe tu idea"
-            },
-            "blocks": [
-              {
-                "t": "p",
-                "text": {
-                  "en": "Use Maya’s idea or choose your own. Write a few keywords per line here or on paper. Include a transition like “One solution…” and end with a request.",
-                  "es": "Usa la idea de Maya o elige la tuya. Escribe unas palabras clave por línea aquí o en papel. Incluye una transición como «Una solución…» y termina con una petición."
-                }
-              },
-              {
-                "t": "box",
-                "h": {
-                  "en": "Maya’s example",
-                  "es": "Ejemplo de Maya"
-                },
-                "items": [
-                  {
-                    "en": "**Hook** · flat tire? ",
-                    "es": "**Gancho** · ¿llanta pinchada?"
-                  },
-                  {
-                    "en": "**Problem** · walk home",
-                    "es": "**Problema** · caminar a casa"
-                  },
-                  {
-                    "en": "**Solution** · One solution… · repair table · Bike Club April report · 12 bikes",
-                    "es": "**Solución** · Una solución… · mesa de reparación · informe de abril del Club de Ciclismo · 12 bicicletas"
-                  },
-                  {
-                    "en": "**Call to action** · approve Friday trial",
-                    "es": "**Llamado a la acción** · autorizar prueba el viernes"
-                  }
-                ]
-              },
-              {
-                "t": "small",
-                "text": {
-                  "en": "Maya uses the fictional report from Step 4. You can leave out the number and report.",
-                  "es": "Maya usa el informe ficticio del paso 4. Puedes omitir la cifra y el informe."
-                }
-              },
-              {
-                "t": "details",
-                "summary": {
-                  "en": "Read Maya’s full pitch",
-                  "es": "Lee la propuesta completa de Maya"
-                },
-                "text": {
-                  "en": "“What if a student’s bike had a flat tire after school? That student might have to walk all the way home. One solution is a Friday repair table. According to the Bike Club’s April report, members fixed 12 bikes that month. Will you let us try the repair table this Friday?”",
-                  "es": "«¿Y si a un estudiante se le pinchara una llanta al salir de clase? Ese estudiante tal vez tendría que volver a casa a pie. Una solución es una mesa de reparación los viernes. Según el informe de abril del Club de Ciclismo, sus integrantes repararon 12 bicicletas ese mes. ¿Nos permite probar la mesa este viernes?»"
-                }
-              }
-            ],
-            "fieldsH": {
-              "en": "Your keywords",
-              "es": "Tus palabras clave"
-            },
-            "fields": [
-              {
-                "en": "Hook · Get attention",
-                "es": "Gancho · Capta la atención"
-              },
-              {
-                "en": "Problem · What gets in the way?",
-                "es": "Problema · ¿Qué dificultad hay?"
-              },
-              {
-                "en": "Solution · What would help?",
-                "es": "Solución · ¿Qué ayudaría?"
-              },
-              {
-                "en": "Call to action · Ask the principal",
-                "es": "Llamado a la acción · Haz una petición a la dirección"
-              }
-            ],
-            "saved": {
-              "en": "Practice on this device only. Paper works too.",
-              "es": "Práctica solo en este dispositivo. También puedes usar papel."
-            },
-            "paper": {
-              "en": "Copy to paper before leaving.",
-              "es": "Copia en papel antes de salir."
-            },
-            "qa": {
-              "en": "“Step 4” in the note refers to the design’s step numbering (the keyword step is this lesson’s card “From sentence to cue”).",
-              "es": "Ver nota en inglés."
-            }
-          },
-          {
             "kind": "pitch",
             "label": {
               "en": "Pitch twice. Change one keyword.",
@@ -4513,9 +4473,195 @@
               "es": "Práctica por ahora: esta pregunta todavía no forma parte de tu código."
             }
           }
+        ],
+        "c05": {
+          "kind": "notes",
+          "place": "top",
+          "counts": true,
+          "label": {
+            "en": "Build your pitch card",
+            "es": "Prepara tu tarjeta"
+          },
+          "status": "from 1.10 School Improvement Pitch V8 (approved Dec 16, Steven Bennett); Spanish draft, fluent review pending",
+          "ideas": {
+            "en": [
+              "Choose an idea…",
+              "Friday bike repair table",
+              "Outdoor lunch seating",
+              "Student clothing closet",
+              "Quiet study space",
+              "More after-school activities",
+              "My own idea"
+            ],
+            "es": [
+              "Elige una idea…",
+              "Mesa de reparación de bicicletas los viernes",
+              "Mesas al aire libre para el almuerzo",
+              "Ropero escolar",
+              "Espacio tranquilo para estudiar",
+              "Más actividades después de clases",
+              "Mi propia idea"
+            ]
+          },
+          "pickH": {
+            "en": "My school improvement",
+            "es": "Mi propuesta para la escuela"
+          },
+          "ownH": {
+            "en": "Name your idea",
+            "es": "Escribe tu idea"
+          },
+          "blocks": [
+            {
+              "t": "p",
+              "text": {
+                "en": "Use Maya’s idea or choose your own. Write a few keywords per line here or on paper. Include a transition like “One solution…” and end with a request.",
+                "es": "Usa la idea de Maya o elige la tuya. Escribe unas palabras clave por línea aquí o en papel. Incluye una transición como «Una solución…» y termina con una petición."
+              }
+            },
+            {
+              "t": "box",
+              "h": {
+                "en": "Maya’s example",
+                "es": "Ejemplo de Maya"
+              },
+              "items": [
+                {
+                  "en": "**Hook** · flat tire? ",
+                  "es": "**Gancho** · ¿llanta pinchada?"
+                },
+                {
+                  "en": "**Problem** · walk home",
+                  "es": "**Problema** · caminar a casa"
+                },
+                {
+                  "en": "**Solution** · One solution… · repair table · Bike Club April report · 12 bikes",
+                  "es": "**Solución** · Una solución… · mesa de reparación · informe de abril del Club de Ciclismo · 12 bicicletas"
+                },
+                {
+                  "en": "**Call to action** · approve Friday trial",
+                  "es": "**Llamado a la acción** · autorizar prueba el viernes"
+                }
+              ]
+            },
+            {
+              "t": "small",
+              "text": {
+                "en": "Maya uses the fictional report from Step 4. You can leave out the number and report.",
+                "es": "Maya usa el informe ficticio del paso 4. Puedes omitir la cifra y el informe."
+              }
+            },
+            {
+              "t": "details",
+              "summary": {
+                "en": "Read Maya’s full pitch",
+                "es": "Lee la propuesta completa de Maya"
+              },
+              "text": {
+                "en": "“What if a student’s bike had a flat tire after school? That student might have to walk all the way home. One solution is a Friday repair table. According to the Bike Club’s April report, members fixed 12 bikes that month. Will you let us try the repair table this Friday?”",
+                "es": "«¿Y si a un estudiante se le pinchara una llanta al salir de clase? Ese estudiante tal vez tendría que volver a casa a pie. Una solución es una mesa de reparación los viernes. Según el informe de abril del Club de Ciclismo, sus integrantes repararon 12 bicicletas ese mes. ¿Nos permite probar la mesa este viernes?»"
+              }
+            }
+          ],
+          "fieldsH": {
+            "en": "Your keywords",
+            "es": "Tus palabras clave"
+          },
+          "fields": [
+            {
+              "en": "Hook · Get attention",
+              "es": "Gancho · Capta la atención"
+            },
+            {
+              "en": "Problem · What gets in the way?",
+              "es": "Problema · ¿Qué dificultad hay?"
+            },
+            {
+              "en": "Solution · What would help?",
+              "es": "Solución · ¿Qué ayudaría?"
+            },
+            {
+              "en": "Call to action · Ask the principal",
+              "es": "Llamado a la acción · Haz una petición a la dirección"
+            }
+          ],
+          "saved": {
+            "en": "Practice on this device only. Paper works too.",
+            "es": "Práctica solo en este dispositivo. También puedes usar papel."
+          },
+          "paper": {
+            "en": "Copy to paper before leaving.",
+            "es": "Copia en papel antes de salir."
+          },
+          "qa": {
+            "en": "“Step 4” in the note refers to the design’s step numbering (the keyword step is this lesson’s card “From sentence to cue”).",
+            "es": "Ver nota en inglés."
+          }
+        },
+        "c03": {
+          "kind": "blocks",
+          "place": "bottom",
+          "label": {
+            "en": "Try two keywords",
+            "es": "Prueba dos palabras clave"
+          },
+          "blocks": [
+            {
+              "t": "ask",
+              "h": {
+                "en": "Your keywords are “flat tire” and “walk home.” What should you do?",
+                "es": "Tus palabras clave son «llanta pinchada» y «caminar a casa». ¿Qué haces?"
+              },
+              "options": {
+                "en": [
+                  "Explain how a flat tire could make someone walk home.",
+                  "Read both keywords and move straight to the solution."
+                ],
+                "es": [
+                  "Explico por qué alguien tendría que caminar a casa.",
+                  "Leo las dos palabras clave y paso a la solución."
+                ]
+              },
+              "feedback": {
+                "en": [
+                  "Yes. You turned the keywords into a problem your audience can picture.",
+                  "Try connecting the two ideas. What happens to the rider?"
+                ],
+                "es": [
+                  "Sí. Explicaste un problema que el público puede imaginar.",
+                  "Conecta las ideas. ¿Qué le pasa al ciclista?"
+                ]
+              },
+              "best": 0
+            }
+          ]
+        }
+      },
+      "rcArtHeld": "Lesson-inclusive preview RC (Dec 17): Maya's picture (media/art/m1/maya-presents-960.webp, draft Module 1 slot art) is left out of this lesson: a new placement needs its own approval (art-placements rule, Dec 14). Smallest fix: Steven approves the placement; the private build keeps it.",
+      "criteria": {
+        "items": [
+          {
+            "en": "I can pitch a school improvement in 30 seconds using keywords.",
+            "es": "Puedo proponer una mejora escolar en 30 segundos con palabras clave."
+          },
+          {
+            "en": "I can revise one keyword and explain how it helped.",
+            "es": "Puedo cambiar una palabra clave y explicar cómo me ayudó."
+          }
         ]
       },
-      "rcArtHeld": "Lesson-inclusive preview RC (Dec 17): Maya's picture (media/art/m1/maya-presents-960.webp, draft Module 1 slot art) is left out of this lesson: a new placement needs its own approval (art-placements rule, Dec 14). Smallest fix: Steven approves the placement; the private build keeps it."
+      "order": {
+        "cards": [
+          "c01",
+          "c11",
+          "c12",
+          "c04",
+          "c03",
+          "c05",
+          "c06",
+          "c08"
+        ]
+      }
     }
   }
 }

@@ -23,7 +23,7 @@
     // Dec 16 grading policy (Steven Bennett): required Quick Checks are Practice, full credit for answering every question,
     // whatever the accuracy. First-try accuracy and fast answers are review cues for Mr. Bennett, never grade penalties.
     firstTry: ["Answer every question. Your first answer is kept for review.", "Responde todas las preguntas. Tu primera respuesta se guarda para revisión."],
-    endH: ["Your quick-check score", "Tu resultado de comprobación rápida"],
+    endH: ["First try · feedback only", "Primer intento · solo comentarios"],
     endScore: ["{r} of {n} right on the first try", "{r} de {n} correctas al primer intento"],
     endFast: ["{f} answered very quickly", "{f} respondidas muy rápido"],
     endPart: ["{a} of {n} checks answered", "{a} de {n} comprobaciones respondidas"],
@@ -104,6 +104,7 @@
     var S = read(); S.l[lid] = S.l[lid] || {}; if (S.l[lid][cid]) return false;
     S.l[lid][cid] = [right ? 1 : 0, fast ? 1 : 0];
     try { root.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (root.CustomEvent && root.document) root.document.dispatchEvent(new root.CustomEvent("sl-check-recorded", { detail: lid }));
     return true;
   }
   /** "Very fast": answered sooner than the visible card text could be read (words ÷ words-per-second, clamped). */
@@ -121,6 +122,7 @@
       "honored" = a current question for a student who completed the earlier version (optional for them). */
   function html(lid, cid, lang, hidden, sel, mode) {
     var k = of(lid, cid); if (!k) return "";
+    if (mode === "superseded") return "";
     var es = lang === "es", q = k.prompt[es ? 1 : 0], opt = mode === "superseded" || mode === "honored";
     return '<section class="cc-box' + (opt ? " cc-optional" : "") + '" data-cc-wrap="' + esc(cid) + '"' + (opt ? ' data-cc-mode="' + esc(mode) + '"' : "") + (hidden ? " hidden" : "") + ' aria-labelledby="cc-h-' + esc(cid) + '"><p class="cc-eyebrow" id="cc-h-' + esc(cid) + '">' + esc(s(mode === "superseded" ? "optEyebrow" : mode === "honored" ? "honEyebrow" : "eyebrow", lang)) + "</p>" +
       '<fieldset class="lr-check cc-check" data-cc="' + esc(cid) + '"><legend class="cc-q">' + esc(q) + '</legend><ul class="lr-choices' + (k.kind === "tf" ? " cc-tf" : "") + '">' + opts(k).map(function (x, i) {

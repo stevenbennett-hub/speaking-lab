@@ -124,28 +124,19 @@
         '<button type="button" data-stu-rate="' + i + ':yes" aria-pressed="' + (r[i] === "yes") + '">' + esc(Lx("I can do this", "Puedo hacerlo")) + "</button>" +
         '<button type="button" data-stu-rate="' + i + ':more" aria-pressed="' + (r[i] === "more") + '">' + esc(Lx("Need more practice", "Necesito más práctica")) + "</button></div></div>"; }).join("") + "</section>";
   }
-  /* Completion vs proficiency (Dec 15): finishing the cards is completion; SkillScore 80 (or a teacher's authorization) is
-     what completes the lesson. Read-only: SLSkill.gate is the same record the SkillScore section and My Progress use. */
   function statusHtml(id) {
-    var K = root.SLSkill, g = K && K.gate ? K.gate(id, typeof level !== "undefined" && level === "col" ? "col" : "hs") : null;
-    var row = function (ok, h, p) { return '<li class="' + (ok ? "is-met" : "is-open") + '"><span class="stu-st-ic" aria-hidden="true">' + (ok ? "✓" : "○") + "</span><span><b>" + esc(h) + "</b> " + esc(p) + "</span></li>"; };
-    var prof;
-    if (!g || g.unknown || g.required === null) prof = row(false, Lx("Proficiency:", "Dominio:"), Lx("SkillScore is loading.", "SkillScore se está cargando."));
-    else if (g.required === false) prof = "";
-    else if (g.proficient) prof = row(true, Lx("Proficiency shown:", "Dominio demostrado:"), Lx("SkillScore " + g.best + ". This lesson is complete.", "SkillScore " + g.best + ". Esta lección está completa."));
-    else if (g.met) prof = row(true, Lx("Allowed to continue:", "Puedes continuar:"), Lx("your teacher opened the next step. Proficiency is not shown yet (highest SkillScore " + g.best + ").", "tu docente abrió el siguiente paso. El dominio aún no se ha demostrado (SkillScore más alto: " + g.best + ")."));
-    else prof = row(false, Lx("Proficiency not shown yet:", "Dominio aún no demostrado:"), Lx("your highest SkillScore is " + g.best + ". Reach " + g.need + " (Proficient) to complete this lesson.", "tu SkillScore más alto es " + g.best + ". Llega a " + g.need + " (Nivel competente) para completar esta lección."));
-    return '<section class="stu-status" data-stu-status aria-labelledby="stu-st-h"><h3 class="stu-h3" id="stu-st-h">' + esc(Lx("Where you are", "Dónde estás")) + '</h3><ul class="stu-st">' +
-      row(true, Lx("Learning cards finished.", "Tarjetas de aprendizaje terminadas."), Lx("That is completion, not a score.", "Eso es haber terminado, no un puntaje.")) + prof + "</ul></section>";
+    var state = root.SLLearn.ccStatus(id).state;
+    var done = state === "complete" || state === "honored";
+    return '<section class="stu-status" data-stu-status><h3 class="stu-h3">'+esc(done ? Lx("Quick Check complete","Verificación rápida completada") : Lx("Finish the Quick Check","Termina la verificación rápida"))+'</h3><p>'+esc(done ?
+      Lx("Submit your code in Canvas for full Practice credit. Missed questions do not lower your grade.", "Entrega tu código en Canvas para recibir todo el crédito de práctica. Los errores no bajan tu calificación.") :
+      Lx("Answer every Quick Check question to get your Canvas code. Any answer counts.", "Responde todas las preguntas de la verificación rápida para obtener tu código de Canvas. Cualquier respuesta cuenta."))+'</p><p>'+esc(Lx("SkillScore 80 is a separate mastery goal.", "SkillScore 80 es una meta de dominio independiente."))+'</p></section>';
   }
-
-  /* ---- arranging the reader's output ---- */
   function decorate() {
     var el = doc.getElementById("lr-root"), les = el && el.querySelector(".lr-lesson[data-lr-lesson]"); if (!les) return;
     var id = les.getAttribute("data-lr-lesson");
     var head = les.querySelector(".lr-head");
     if (!enabled(id)) return;
-    if (classic()) {
+    if (classic() && !CFG.lessons[id].rcArtHeld && id!=="u1-speaking-way") {
       if (head && !head.querySelector("[data-stu-switch]")) head.insertAdjacentHTML("beforeend", '<p class="stu-switch"><button type="button" class="linkbtn" data-stu-switch="studio">' + esc(Lx("Use the Learning Studio view", "Usar la vista de Estudio de aprendizaje")) + "</button></p>");
       return;
     }
@@ -166,11 +157,15 @@
       box.addEventListener("toggle", function () { mem.mapOpen = box.open; });
       prog.classList.add("stu-map");
       [].forEach.call(prog.querySelectorAll(".lr-dot"), function (b, j) {
+        if (id === "u1-keyword-rehearsal" && prog.querySelectorAll(".lr-dot").length === 8) {
+          var cfg = CFG.lessons[id], step = cfg.order.cards[j], spec = cfg.interact[step];
+          if (spec) b.setAttribute("aria-label", Lx("Step ", "Paso ") + (j+1) + ": " + pick([].concat(spec)[0].label));
+        }
         var lab = (b.getAttribute("aria-label") || "").replace(/^[^:]*:\s*/, "");
         b.innerHTML = '<span class="stu-num" aria-hidden="true">' + (j + 1) + '</span><span class="stu-step-label" aria-hidden="true">' + esc(lab) + "</span>";
       });
     }
-    if (head && !head.querySelector("[data-stu-switch]")) head.insertAdjacentHTML("beforeend", '<p class="stu-switch"><button type="button" class="linkbtn" data-stu-switch="classic">' + esc(Lx("Classic view", "Vista clásica")) + "</button></p>");
+    if (!CFG.lessons[id].rcArtHeld && id!=="u1-speaking-way" && head && !head.querySelector("[data-stu-switch]")) head.insertAdjacentHTML("beforeend", '<p class="stu-switch"><button type="button" class="linkbtn" data-stu-switch="classic">' + esc(Lx("Classic view", "Vista clásica")) + "</button></p>");
     // Dec 16 (Steven Bennett): a studio lesson may show its course number and a subtitle (1.8 PVLEGS · The Bulldog Speaking Way);
     // the lesson file's title is unchanged (Classic view, lists and records keep it).
     var HD = CFG.lessons[id].heading, h1 = head && head.querySelector(".lr-title");
@@ -189,6 +184,21 @@
       }
       // Dec 15 (Communication Barriers pilot): stage labels and the lesson's interactive components (js/studio-kit.js)
       var K = root.SLStudioKit, kcid = type === "practice" ? practiceId(L, art) : cidx;
+      if (id === "u1-keyword-rehearsal" && X.interact[kcid] && les.querySelectorAll(".lr-dot").length === 8) {
+        var box = art.querySelector(".lr-content"), diagram = art.querySelector("figure.lr-figure");
+        if (box && !box.querySelector(".stk")) {
+          box.textContent = "";
+          if (diagram && kcid === "c03") box.appendChild(diagram);
+          else if (diagram) diagram.remove();
+        }
+        if (h) {
+          var label = pick([].concat(X.interact[kcid])[0].label);
+          h.textContent = label;
+          var duplicate = box && box.querySelector(".stk-h");
+          if (duplicate && duplicate.textContent.trim() === label) duplicate.hidden = true;
+          if (kcid === "c05" && art.querySelector(".stu-cardtag")) art.querySelector(".stu-cardtag").textContent = Lx("Practice","Práctica");
+        }
+      }
       if (K && X.stages && kcid) K.stage(art, X.stages, kcid);
       if (K && X.interact && kcid && X.interact[kcid]) K.mount(art, L, id, kcid, X.interact[kcid]);
       if (type === "practice") {

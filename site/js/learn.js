@@ -51,6 +51,9 @@
   function textsOf(v) { return Array.isArray(v) ? v.map(String) : str(v) ? [v] : []; }
   // TA6.2 (Mr. Bennett, Dec 2, 15:29): a card with sequence: false stays in the file (its id, records and links stay valid)
   // but is no longer part of the lesson's sequence (orientation c17 moved to the interview lesson).
+  function pitchPath(L) {
+    return L && L.id === "u1-keyword-rehearsal" && typeof window !== "undefined" && window.SLBuild && window.SLBuild.preview;
+  }
   function cardsFor(lesson, path) {
     var cs = (lesson.cards || []).filter(function (c) { var p = c.path || "all"; return c.sequence !== false && (p === "all" || p === path); });
     cs = lesson.id === DAY1.lesson ? day1Order(lesson, cs) : cs;
@@ -58,6 +61,10 @@
        (js/studio.js, data/studio.json). Presentation only, like day1Order: card ids, records, recordings and checks are
        unchanged, the place is saved by card id, and Classic view keeps the file's order. Lesson pages only. */
     var S = typeof window !== "undefined" && window.SLStudio;
+    if (pitchPath(lesson) && path !== "col") {
+      var steps = ["c01","c11","c12","c04","c03","c05","c06","c08"];
+      return steps.map(function(id){return cs.find(function(c){return c.id===id;});}).filter(Boolean);
+    }
     return S && S.order ? S.order(lesson, cs) : cs;
   }
   /* Dec 12, 2026 (Mr. Bennett, after reviewing live Beta.7): Day 1 gets students talking in the first two minutes. The lesson
@@ -92,6 +99,7 @@
   /** A saved place on a card that left Day 1 resumes where its content went: c19 → c16, c13 → c22, c14 → c23; a card in the
       Classroom Guide resumes at the next Day 1 card after it (original order, moved cards translated). Pure; tested. */
   function resumeCard(L, saved, cards) {
+    if (pitchPath(L) && ["c02","c09","c10"].indexOf(saved)>=0 && cards.length===8) return saved==="c10"?"c12":"c01";
     if (!L || L.id !== DAY1.lesson || !saved) return saved;
     var ids = cards.map(function (c) { return c.id; });
     if (ids.indexOf(saved) >= 0) return saved;
@@ -437,9 +445,12 @@
       questions and practice. Pure; tested. */
   function lwGated(L, cards, scen) {
     if (!lwOn(L)) return [];
+    if (pitchPath(L) && cards.length===8) return [];
     var HON = null, C9 = root.SLCardChecks;
     function hon() { if (HON === null) HON = !!(C9 && C9.honored && C9.scoredOnly(L.id) && C9.honored(L.id, cards.filter(function (c) { var w = lwOf(L, c); return C9.original(L.id, c.id) || (w && w.act === "choice" && w.best) || (c.type === "check" && c.check); }).map(function (c) { return c.id; }))); return HON; }
-    return cards.filter(function (c) { var w = lwOf(L, c), s = scen && scen[L.id + ":" + c.id];
+    return cards.filter(function (c) {
+      if (L.id==="u1-ethical-communication" && c.id==="c04") return false;
+      var w = lwOf(L, c), s = scen && scen[L.id + ":" + c.id];
       if (((w && w.act === "choice" && w.best) || (c.type === "check" && c.check)) && root.SLCardChecks && root.SLCardChecks.superseded && (root.SLCardChecks.superseded(L.id, c.id, true) || hon())) return false;   // Dec 17: superseded, or optional for an honored earlier completion   // Dec 17: superseded scored question = optional practice, never gates
       return (w && w.act) || c.type === "check" || (c.type === "practice" && !studioOn(L, c)) || (s && (s.hook || c.type === "example")); }).map(function (c) { return c.id; });   // pilot: a Practice Studio never gates Continue
   }
@@ -1815,6 +1826,8 @@
       return fl + (root.SLTermHelp ? root.SLTermHelp.fold((c.terms || []).map(function (id) { return vocab[id] && vocab[id].term; }).filter(Boolean), es ? "es" : "en", o.support) : "") +
         (cognateHtml(L, (c.terms || []).map(function (id) { return vocab[id]; }).filter(Boolean), o) || "");
     }
+    var retired = !forPrint && L && root.SLCardChecks && root.SLCardChecks.superseded(L.id,c.id,true);
+    if (retired && (w.act==="choice" || (w.act==="respond" && (pitchPath(L) || L.id==="u1-ethical-communication")))) w=Object.assign({},w,{setup:null,question:null,after:[],img:null,hideRest:false,act:null});
     if (w.img === "card" && c.image && c.image.layout !== "hero") pre.push(figure(c.image, o, forPrint));
     else if (w.img && w.img.key) {
       var src = { en: "media/learn/" + L.id + "/vr-" + w.img.key + ".en.svg", es: "media/learn/" + L.id + "/vr-" + w.img.key + ".es.svg" };
@@ -1825,9 +1838,7 @@
     if (w.setup) pre.push('<p class="d1-setup">' + esc(w.setup[es ? 1 : 0]) + "</p>");
     if (w.question) pre.push('<p class="d1-q"><b>' + esc(w.question[es ? 1 : 0]) + "</b></p>");
     if (w.act === "respond") pre.push(forPrint ? "" : d1Taps(c.id, o, ["tapPartner", "tapNotebook", "tapSolo"], ui("pilotTry", o)));
-    if (w.act === "choice" && w.best && !forPrint && L && root.SLCardChecks && root.SLCardChecks.superseded && root.SLCardChecks.superseded(L.id, c.id, true))   // Dec 17 (approval 2): optional practice
-      pre.push('<p class="lr-small d1-optional" data-cc-mode="superseded"><b>' + esc(es ? "Práctica opcional." : "Optional practice.") + "</b> " + esc(es ? "Esta pregunta es de la versión anterior de la lección. No se califica y puedes omitirla." : "This question is from the earlier version of the lesson. It is not scored and you can skip it.") + "</p>");
-    if (w.act === "choice") pre.push(d1Choice(c.id, w, o, forPrint));
+    if (!retired && w.act === "choice") pre.push(d1Choice(c.id, w, o, forPrint));
     var after = [];
     if (forPrint && w.feedback) after.push('<p class="lr-small"><b>' + esc(lws("why", o)) + ":</b> " + esc(w.feedback[es ? 1 : 0]) + "</p>");
     if (w.fold && c.body) after.push('<div class="d1-explain"><h3 class="lr-h4">' + esc(lws(w.fold, o)) + "</h3>" + (forPrint ? "" : narr(o, "concept:" + L.id + ":" + c.id, "card")) + T("p", chunkBody(c.body), o) + "</div>");
@@ -2027,7 +2038,7 @@
     if (c.type === "practice" && !forPrint && root.SLPractice && L && L.id) out.push(root.SLPractice.slotHtml(L.id, c.id, o));
     // TA1-17 (Nov 30, prototype): a brief reminder linking to the optional Speech Anxiety Toolkit on chosen cards.
     if (!forPrint && root.SLToolkit && L && L.id) out.push(root.SLToolkit.reminderHtml(L.id, c.id, o));
-    if (c.type === "check" && c.check && !forPrint && L && L.id && root.SLCardChecks && root.SLCardChecks.superseded && root.SLCardChecks.superseded(L.id, c.id, true)) { var es = o.lang === "es"; out.push('<p class="lr-small d1-optional" data-cc-mode="superseded"><b>' + esc(es ? "Práctica opcional." : "Optional practice.") + "</b> " + esc(es ? "Esta pregunta es de la versión anterior de la lección. No se califica y puedes omitirla." : "This question is from the earlier version of the lesson. It is not scored and you can skip it.") + "</p>"); }   // Dec 17 (approval 2)
+    if (c.type === "check" && !forPrint && L && root.SLCardChecks && root.SLCardChecks.superseded(L.id,c.id,true)) return out.join("");
     if (c.type === "check") out.push(forPrint || o.interactive === false ? checkPreview(c.check, o, forPrint) : checkInteractive(c.check, o));
     // TA1-15 (Nov 30, prototype): Remember & Explore flip cards (js/explore.js) replace the list on screen when they exist;
     // print and lessons without cards keep the original takeaways list.
@@ -2470,7 +2481,7 @@
     function ccOpt(L, cards, lang) {
       var C = CC(), ids = ccIds(L, cards), st = {}; try { st = (JSON.parse(root.localStorage.getItem(C.KEY) || "null") || {}).l || {}; } catch (e) {}
       var mine = st[L.id] || {}, legacy = null;
-      if (C.scoredOnly && C.scoredOnly(L.id)) legacy = cards.filter(function (c) { var w = L.id === DAY1.lesson ? DAY1W.cards[c.id] : lwOf(L, c); return C.original(L.id, c.id) || (w && w.act === "choice" && w.best) || (c.type === "check" && c.check); }).map(function (c) { return c.id; });
+      if (C.scoredOnly && C.scoredOnly(L.id)) legacy = (pitchPath(L) && cards.length===8 ? L.cards.filter(function(c){return c.path!=="col";}) : cards).filter(function (c) { var w = L.id === DAY1.lesson ? DAY1W.cards[c.id] : lwOf(L, c); return C.original(L.id, c.id) || (w && w.act === "choice" && w.best) || (c.type === "check" && c.check); }).map(function (c) { return c.id; });
       return { legacy: legacy, missing: cards.filter(function (c) { return ids.indexOf(c.id) >= 0 && !mine[c.id]; }).map(function (c) { var h = c.heading || c.title; return h ? (lang === "es" ? (h.es || h.en) : h.en) : c.id; }) };
     }
     var CCLEG = {};  // Dec 17: each lesson's earlier scored set on this path ("replace" redesigns only)
@@ -2683,6 +2694,9 @@
       if (i < cards.length) {
         var wasDone = !!(P.placements[pid] && P.placements[pid].finished);
         P = onCard(P, pid, L, cards[i].id, cards, todayIso()); saveP(P);
+        if (!o.teacher && CUR.src==="site" && o.placement.kind!=="review") {
+          try { root.localStorage.setItem("speakup-resume-preview", L.id); } catch(ignore) {}
+        }
         // Phase 1 (Dec 10, 2026, approved 22:34): the moment the lesson's cards are first finished, in page memory only, so
         // the wrap-up can say "Lesson complete. Nice work!" once (js/skillscore.js). A refresh, a later visit or a review
         // finds "finished" already saved and never sees it again. Nothing new is stored.
@@ -2698,7 +2712,7 @@
       var SK = root.SLSkill && root.SLSkill.ui && CUR.src === "site" && i >= cards.length ? root.SLSkill.ui : null;
       o.endExtra = SK ? SK.end(L, { lang: o.lang, path: o.path, teacher: o.teacher, kind: r.kind, cards: cards.map(function (c) { return c.id; }), headings: cards.map(function (c) { return plain(c.heading, o); }) }) : "";
       // Finding 010: after the challenge has started, every card offers the way back to it (the record is untouched).
-      o.backToChallenge = CUR.src === "site" && i < cards.length && !!(root.SLSkill && root.SLSkill.bankNow && root.SLSkill.bankNow(L.id)) && !!(e && e.finished);
+      o.backToChallenge = !(CC() && CC().scoredOnly(L.id)) && CUR.src === "site" && i < cards.length && !!(root.SLSkill && root.SLSkill.bankNow && root.SLSkill.bankNow(L.id)) && !!(e && e.finished);
       // C12 Phase E: a slot for the lesson's optional Speaking Lab Conversation (site lessons only; js/conversations.js).
       var CV = root.SLConv && root.SLConv.slot && CUR.src === "site" ? root.SLConv : null;
       o.convo = CV ? CV.slot(L.id) : "";
@@ -2708,7 +2722,7 @@
       var LS = root.SLSupports && CUR.src === "site" ? root.SLSupports : null;
       o.lsBox = LS && i < cards.length ? LS.cardHtml(L.id, cards[i].id) : ""; o.lsEnd = LS && i >= cards.length ? LS.endHtml(L.id) : "";
       var CCx = CC() && CUR.src === "site" ? CC() : null, ccM = d1mem(key);
-      o.ccBox = CCx && i < cards.length ? CCx.html(L.id, cards[i].id, o.lang, d1on && ccHeld(L, cards, cards[i], key), ccM.ccSel[cards[i].id], ccMode(L, cards[i].id)) : "";
+      o.ccBox = CCx && i < cards.length && ccMode(L,cards[i].id)!=="superseded" ? CCx.html(L.id, cards[i].id, o.lang, d1on && ccHeld(L, cards, cards[i], key), ccM.ccSel[cards[i].id], ccMode(L, cards[i].id)) : "";
       if (CCx) { CCIDS[L.id] = ccIds(L, cards); var lg0 = ccOpt(L, cards, o.lang).legacy; if (lg0) CCLEG[L.id] = lg0; }   // Dec 14: remembered so the class wrap-up can list this lesson's code
       o.ccEnd = CCx && i >= cards.length && !o.teacher ? CCx.endHtml(L.id, ccIds(L, cards), o.lang, ccOpt(L, cards, o.lang)) : "";
       if (i < cards.length && CUR.ccShown !== key + ":" + cards[i].id) { CUR.ccShown = key + ":" + cards[i].id; CCAT[cards[i].id] = Date.now(); }
@@ -2782,7 +2796,7 @@
       // SLSkill.ready loads every listed Challenge first, so "has a challenge" is known, never guessed.
       var SR = root.SLSkill && root.SLSkill.ready ? root.SLSkill.ready.then(null, function () {}) : Promise.resolve();
       var OL = root.SLOrient && root.SLOrient.loaded ? root.SLOrient.loaded().then(null, function () {}) : Promise.resolve();
-      return Promise.all([moduleEntry(n), SR, OL]).then(function (v) {
+      return Promise.all([moduleEntry(n), SR, OL, CC() && CC().ready("u"+n+"-")]).then(function (v) {
         var E = v[0], P = loadP(), pth = path === "col" ? "col" : "hs";
         var lessons = (E.visible || []).map(function (x) {
           var g = null; try { g = root.SLSkill && root.SLSkill.gate ? root.SLSkill.gate(x.lesson, pth) : null; } catch (e) { g = null; }
@@ -2794,6 +2808,11 @@
           // requirement isn't shown (SLOrient.required() false), the card rule below still applies.
           var OR = root.SLOrient, orient = !skill && OR && x.lesson === OR.LESSON && OR.required && OR.required();
           if (orient) { var oc = !!OR.complete(); return { lesson: x.lesson, L: x.L, pid: x.pid, requirement: "readiness", complete: oc, by: oc ? "readiness" : null, gate: g, rec: rec }; }
+          var practice = api.ccStatus(x.lesson).state;
+          if (practice !== "none" && n == 1) {
+            var earned = practice === "complete" || practice === "honored";
+            return {lesson:x.lesson,L:x.L,pid:x.pid,requirement:"practice",complete:earned,by:earned?"practice":null,gate:g,rec:rec};
+          }
           var complete = skill ? !!(g.met && g.by) : !!rec.finished;
           return { lesson: x.lesson, L: x.L, pid: x.pid, requirement: skill ? "skill" : "cards", complete: complete, by: skill ? (complete ? g.by : null) : (complete ? "cards" : null), gate: g, rec: rec };
         });
@@ -2802,6 +2821,9 @@
     }
     api.moduleLessons = moduleLessons; api.moduleEntry = moduleEntry; api.moduleProgress = moduleProgress;
     var BADGESP = null;
+    root.document.addEventListener("sl-check-recorded", function (evt) {
+      if (CUR && CUR.L && CUR.L.id === evt.detail && /^u1-/.test(evt.detail) && $("mw-side")) moduleSide(1, evt.detail);
+    });
     function moduleSide(n, curId) {
       var side = $("mw-side"); if (!side) return;
       var es = lng() === "es", Xu = X && X.unitById ? X.unitById(n) : null, title = Xu ? (es && Xu.titleEs ? Xu.titleEs : (X.trText ? X.trText(Xu.title) : Xu.title)) : "";
@@ -3332,6 +3354,8 @@
           var SG = root.SLSkill, gg = null; try { gg = SG && SG.gate ? SG.gate(p.lesson, GL.F.path) : null; } catch (eg) { gg = null; }
           // TA6.2f §2: "Completed" follows moduleProgress (SkillScore lessons: the gate; lessons without a challenge: every card finished).
           var recP = (loadP().placements || {})[pid] || {}, doneP = gg && gg.required !== false ? !!(gg && gg.required && gg.met && gg.by) : !!recP.finished;
+          var qc = api.ccStatus(p.lesson).state;
+          if (/^u1-/.test(p.lesson) && qc !== "none" && p.lesson!==DAY1.lesson) doneP = qc==="complete" || qc==="honored";
           return '<li><a class="cm-maplink" href="#/concept/' + view.esc(p.lesson) + '">' + view.esc(name) + (doneP ? ' <span class="cm-tag">' + cmx("completed") + "</span>" : "") + "</a></li>";
         }).join("") + "</ul>";
         // TA6.1 labels (D8, Spanish for fluent review): Current Module / Open for Learning and Review / Opens [date].

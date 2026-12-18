@@ -436,7 +436,7 @@
   }
   /** The proficiency ladder (stated before the first question and kept in view): 80 required, 90 and 100 optional. */
   function ladderHtml(s, started) {
-    var rows = [[CONFIG.proficient, L2("Proficient", "Nivel competente"), L2("required to complete this lesson", "necesario para completar esta lección"), s.badge || s.hsKept],
+    var rows = [[CONFIG.proficient, L2("Proficient", "Nivel competente"), L2("optional mastery goal", "meta opcional de dominio"), s.badge || s.hsKept],
       [CONFIG.advanced, L2("Advanced", "Nivel avanzado"), L2("optional", "opcional"), s.advanced], [CONFIG.mastery, L2("Conceptual Mastery", "Dominio conceptual"), L2("optional", "opcional"), s.mastery]];
     return '<ol class="sk-ladder" aria-label="' + L2("SkillScore goals", "Metas de SkillScore") + '">' + rows.map(function (x, k) {
       return '<li class="' + (k === 0 ? "is-req" : "is-opt") + (x[3] ? " is-done" : "") + '"><span class="sk-lnum">' + x[0] + '</span> <span><b>' + x[1] + "</b> · " + x[2] +
@@ -592,7 +592,7 @@
     var title = top === "mastery" ? L2("Conceptual Mastery", "Dominio conceptual") : top === "advanced" ? L2("Advanced: SkillScore 90", "Nivel avanzado: SkillScore 90") : L2("Lesson badge earned", "Insignia de la lección obtenida");
     var line = top === "mastery" ? L2("You reached 100 and showed every idea in this lesson, including applying it. Well done.", "Llegaste a 100 y demostraste cada idea de esta lección, incluso al aplicarla. ¡Bien hecho!")
       : top === "advanced" ? L2("You reached 90 by applying every objective of this lesson.", "Llegaste a 90 al aplicar cada objetivo de esta lección.")
-      : L2("You reached SkillScore 80 (Proficient) and earned this lesson's badge. Lesson complete. Going on to 90 or 100 is optional.", "Llegaste a SkillScore 80 (nivel competente) y obtuviste la insignia de esta lección. Lección completa. Seguir hacia 90 o 100 es opcional.");
+      : L2("You reached SkillScore 80 (Proficient) and earned this lesson's badge. Mastery demonstrated. Going on to 90 or 100 is optional.", "Llegaste a SkillScore 80 (nivel competente) y obtuviste la insignia de esta lección. Lección completa. Seguir hacia 90 o 100 es opcional.");
     var also = earned.filter(function (k) { return k !== top; }).map(function (k) { return k === "badge" ? L2("Lesson badge earned", "Insignia obtenida") : L2("Advanced (90)", "Nivel avanzado (90)"); });
     // Duke design handoff (Nov 29): Duke "off" means no Duke artwork or companion effects; the award, its words and actions stay.
     var dukeOff = !!(root.SLDuke && root.SLDuke.visibility && root.SLDuke.visibility() === "off");
@@ -727,15 +727,15 @@
     // Summary: before the first question, between runs, and after proficiency. Finding 010: the requirement is stated before
     // the first question; the completion message appears only here, after the challenge, once the lesson is complete.
     var g = gate(B, r, ENV.path), intro;
-    if (!r.seen.length && !g.met) intro = "<p>" + L2("Answer a few questions, about 5 to start. Reach a SkillScore of 80 (Proficient) to complete this lesson. 90 (Advanced) and 100 (Conceptual Mastery) are optional goals. SkillScore measures how well you understand this lesson's ideas; it is not a percentage or a Canvas grade. Nothing is timed, missed answers never count against you, and you can practice as often as you like.",
-          "Responde algunas preguntas, unas 5 para empezar. Llega a SkillScore 80 (nivel competente) para completar esta lección. 90 (nivel avanzado) y 100 (Dominio conceptual) son metas opcionales. SkillScore mide qué tan bien comprendes las ideas de esta lección; no es un porcentaje ni una calificación de Canvas. No hay tiempo límite, las respuestas incorrectas nunca cuentan en tu contra y puedes practicar cuantas veces quieras.") + "</p>";
+    if (!r.seen.length && !g.met) intro = "<p>" + L2("Answer a few questions, about 5 to start. Reach a SkillScore of 80 (Proficient) to demonstrate mastery. 90 (Advanced) and 100 (Conceptual Mastery) are optional goals. SkillScore measures how well you understand this lesson's ideas; it is not a percentage or a Canvas grade. Nothing is timed, missed answers never count against you, and you can practice as often as you like.",
+          "Responde algunas preguntas, unas 5 para empezar. Llega a SkillScore 80 (nivel competente) para demostrar dominio. 90 (nivel avanzado) y 100 (Dominio conceptual) son metas opcionales. SkillScore mide qué tan bien comprendes las ideas de esta lección; no es un porcentaje ni una calificación de Canvas. No hay tiempo límite, las respuestas incorrectas nunca cuentan en tu contra y puedes practicar cuantas veces quieras.") + "</p>";
     else if (g.met && g.proficient) {
       // Finding 014: "Lesson complete" means proficiency shown on this pathway. A teacher's earlier authorization stays
       // in the record as history and is mentioned, but never as the reason.
       var how = L2("You showed proficiency in this lesson's concepts.", "Demostraste competencia en los conceptos de esta lección.") +
         (g.authorized ? " " + L2("(Your teacher had allowed you to continue on " + esc(fmtDate(g.authorized)) + "; your own SkillScore now shows proficiency.)", "(Tu profesor te había permitido continuar el " + esc(fmtDate(g.authorized)) + "; ahora tu propio SkillScore demuestra la competencia.)") : "");
       var more = s.mastery ? "" : '<p class="sl2-small">' + L2("Want to go further? Keep practicing toward " + (s.advanced ? "100 (Conceptual Mastery)" : "90 (Advanced) and 100 (Conceptual Mastery)") + ". This is optional.", "¿Quieres ir más lejos? Sigue practicando hacia " + (s.advanced ? "100 (Dominio conceptual)" : "90 (nivel avanzado) y 100 (Dominio conceptual)") + ". Es opcional.") + "</p>";
-      intro = '<div class="sk-done" role="status"><p class="sk-earned"><span aria-hidden="true">✓ </span>' + L2("Lesson complete.", "Lección completa.") + " " + how + "</p>" +
+      intro = '<div class="sk-done" role="status"><p class="sk-earned"><span aria-hidden="true">✓ </span>' + L2("Mastery demonstrated.", "Lección completa.") + " " + how + "</p>" +
         more + "</div>";   // TA6.1 (D1): no "next lesson is unlocked" message: lessons in an open module are always open
     } else if (g.met) {
       // Finding 014: advancement without proficiency on this pathway (a teacher's authorization, or the college pathway
@@ -754,8 +754,8 @@
         L2("Your SkillScore (" + s.score + ", highest " + s.best + ") and your practice are kept. Reaching 80 here still shows proficiency and earns the badge whenever you're ready.",
           "Tu SkillScore (" + s.score + ", el más alto " + s.best + ") y tu práctica se conservan. Llegar a 80 aquí todavía demuestra competencia y otorga la insignia cuando estés listo.") + "</p>" +
         "</div>";   // TA6.1 (D1): no "next lesson is unlocked" message
-    } else intro = '<p class="sk-encourage">' + L2("You're building understanding, and your progress is saved. Reach 80 to complete this lesson: review the ideas below, then practice again. Every round gives you new chances to show what you know.",
-          "Estás construyendo tu comprensión y tu progreso se guarda. Llega a 80 para completar esta lección: repasa las ideas de abajo y vuelve a practicar. Cada ronda te da nuevas oportunidades de demostrar lo que sabes.") + "</p>";
+    } else intro = '<p class="sk-encourage">' + L2("You're building understanding, and your progress is saved. Reach 80 to demonstrate mastery: review the ideas below, then practice again. Every round gives you new chances to show what you know.",
+          "Estás construyendo tu comprensión y tu progreso se guarda. Llega a 80 para demostrar dominio: repasa las ideas de abajo y vuelve a practicar. Cada ronda te da nuevas oportunidades de demostrar lo que sabes.") + "</p>";
     // Finding 014: targeted review stays until proficiency is shown on this pathway (advancement alone does not remove it).
     var rev = r.seen.length && !g.proficient ? reviewHtml(B, r, s) : "";
     var rec2 = !rev && s.recommend.length && r.seen.length && !g.proficient ? '<p class="sl2-small">' + L2("Suggested review: ", "Repaso sugerido: ") + s.recommend.map(function (x) { return reviewLink(x.card); }).filter(Boolean).join(" · ") + "</p>" : "";
@@ -800,8 +800,8 @@
         (nextL ? '<p class="sk-nextt">' + esc(tx(nextL.title)) + "</p><p>" + esc(tx(nextL.summary)) + "</p>" + (mins ? '<p class="sl2-small">' + L2("About " + mins + " minutes (estimate from the lesson plan).", "Unos " + mins + " minutos (estimación del plan de la lección).") + "</p>" : "") : "") +
         // Finding 010: the next lesson unlocks at SkillScore 80 on this pathway (or with a teacher's authorization). The
         // release date still applies first: proficiency never opens a lesson before its class meeting.
-        (nextL && !opens && locked ? '<p class="sk-lockmsg sk-recommend">' + L2("Recommended next step: reach SkillScore 80 here to complete this lesson. Your highest so far: " + gt.best + ". The next lesson is open either way, and everything you've done is saved.",
-            "Siguiente paso recomendado: llega a SkillScore 80 aquí para completar esta lección. Tu puntaje más alto hasta ahora: " + gt.best + ". La siguiente lección está abierta de todas formas, y todo lo que has hecho se guarda.") + '</p><p><a class="btn" href="#/concept/' + esc(nav.next.lesson) + '" data-sk-continue>' + L2("Continue to Next Lesson", "Continuar con la siguiente lección") + " →</a></p>" + overrideHtml(L.id, ENV.path, ENV.lang)
+        (nextL && !opens && locked ? '<p class="sk-lockmsg sk-recommend">' + L2("Recommended next step: reach SkillScore 80 here to demonstrate mastery. Your highest so far: " + gt.best + ". The next lesson is open either way, and everything you've done is saved.",
+            "Siguiente paso recomendado: llega a SkillScore 80 aquí para demostrar dominio. Tu puntaje más alto hasta ahora: " + gt.best + ". La siguiente lección está abierta de todas formas, y todo lo que has hecho se guarda.") + '</p><p><a class="btn" href="#/concept/' + esc(nav.next.lesson) + '" data-sk-continue>' + L2("Continue to Next Lesson", "Continuar con la siguiente lección") + " →</a></p>" + overrideHtml(L.id, ENV.path, ENV.lang)
           : nextL && !opens ? '<p><a class="btn primary" href="#/concept/' + esc(nav.next.lesson) + '" data-sk-continue>' + L2("Continue to Next Lesson", "Continuar con la siguiente lección") + " →</a>" +
           (gt.required && instructor && !gt.met ? ' <span class="sl2-small">' + L2("Teacher view: the lesson is complete at SkillScore 80 or with your authorization; a lower score never blocks the next lesson (since Dec 2).", "Vista del profesor: la lección se completa con SkillScore 80 o con tu autorización; una puntuación menor nunca bloquea la siguiente lección (desde el 2 de diciembre).") + "</span>" : "") + "</p>"
           : '<p class="sk-wait">' + (opens && opens !== "closed" ? (function (d) { return L2("The next lesson's module opens " + d + ".", "El módulo de la siguiente lección se abre el " + d + "."); })(root.SL2 && root.SL2.fmtAt ? root.SL2.fmtAt(opens) : fmtDate(String(opens).slice(0, 10))) : L2("The next lesson isn't open yet. Your teacher will open it.", "La siguiente lección todavía no está abierta. Tu profesor la abrirá.")) +
@@ -818,18 +818,20 @@
     return doneHtml(L) + prog + main + more;
   }
   /* Phase 1 (Dec 10, 2026; Mr. Bennett's walkthrough, approved 22:34): on the wrap-up of a lesson whose cards were just
-     finished for the first time (root.SLJustFinished, page memory, set by js/learn.js), "Lesson complete. Nice work!" sits
+     finished for the first time (root.SLJustFinished, page memory, set by js/learn.js), "Mastery demonstrated. Nice work!" sits
      above Up next. One brief, silent confetti burst the first time it is drawn (CSS only, about 1.2 s, never a sound);
      with reduced motion or achievement animations off, a static checkmark and the same words. Never on refresh, a later
      visit or a review (the lesson is already finished then). Nothing is stored. */
   var CONFETTI_DONE = {};
   function doneHtml(L) {
     if (!L || root.SLJustFinished !== L.id) return "";
+    var q = root.SLLearn && root.SLLearn.ccStatus && root.SLLearn.ccStatus(L.id);
+    if (q && (q.state === "todo" || q.state === "partial")) return "";
     var S = root.SLSound, still = !S || !S.animations || !S.animations();
     var burst = !still && !CONFETTI_DONE[L.id]; CONFETTI_DONE[L.id] = true;
     var bits = ""; if (burst) for (var k = 0; k < 18; k++) bits += '<i style="--x:' + ((k * 37) % 100) + "%;--d:" + ((k % 6) * 60) + "ms;--h:" + ((k * 47) % 360) + 'deg"></i>';
     return '<div class="sk-done' + (burst ? " is-burst" : "") + '" data-sk-done><p role="status"><span class="sk-done-ic" aria-hidden="true">✓</span> ' +
-      L2("Lesson complete. Nice work!", "Lección completada. ¡Buen trabajo!") + "</p>" + (burst ? '<span class="sk-confetti" aria-hidden="true">' + bits + "</span>" : "") + "</div>";
+      L2("Learning cards finished. Nice work!", "Tarjetas terminadas. ¡Buen trabajo!") + "</p>" + (burst ? '<span class="sk-confetti" aria-hidden="true">' + bits + "</span>" : "") + "</div>";
   }
 
   function BANKS_NOW(id) { return NOW[id] || null; }
@@ -1072,8 +1074,8 @@
         }
         el.innerHTML = '<h2 class="sl2-h2" id="sk-journey-h">' + L2("My Learning Journey", "Mi recorrido de aprendizaje") + "</h2>" +
           '<p class="sl2-small">' + L2("Quick Checks are Practice: answer every question and submit the full code in Canvas for full Practice credit, whatever your score.", "Las comprobaciones rápidas son Práctica: responde todas las preguntas y entrega el código completo en Canvas para obtener el crédito completo de Práctica, sin importar tu resultado.") + "</p>" +
-          '<p class="sl2-small">' + L2("Different things, kept apart: finishing a lesson's cards, completing the lesson (SkillScore 80, or your teacher's authorization; a lower score never stops you from going on to the next lesson), proficiency (SkillScore 80 on your pathway), badges for understanding its concepts, and speaking performances, which your teacher assesses in class and in Canvas, not here.",
-            "Cosas distintas, por separado: terminar las tarjetas de una lección, completar la lección (SkillScore 80 o la autorización de tu profesor; una puntuación menor nunca te impide pasar a la siguiente lección), la competencia (SkillScore 80 en tu ruta), las insignias por comprender sus conceptos y las presentaciones orales, que tu profesor evalúa en clase y en Canvas, no aquí.") + "</p>" +
+          '<p class="sl2-small">' + L2("Different things, kept apart: finishing a lesson's cards, demonstrating mastery (SkillScore 80, or your teacher's authorization; a lower score never stops you from going on to the next lesson), proficiency (SkillScore 80 on your pathway), badges for understanding its concepts, and speaking performances, which your teacher assesses in class and in Canvas, not here.",
+            "Cosas distintas, por separado: terminar las tarjetas de una lección, demostrar dominio (SkillScore 80 o la autorización de tu profesor; una puntuación menor nunca te impide pasar a la siguiente lección), la competencia (SkillScore 80 en tu ruta), las insignias por comprender sus conceptos y las presentaciones orales, que tu profesor evalúa en clase y en Canvas, no aquí.") + "</p>" +
           '<p><b>' + L2("Module 1 lesson badges: " + earned + " of " + nBadge, "Insignias de lección del módulo 1: " + earned + " de " + nBadge) + "</b> " +
           unitLine(earned, nBadge) + "</p>" +
           '<div class="sl2-tablewrap"><table class="sl2-table"><caption class="sr">' + L2("Module 1 concept lessons", "Lecciones de concepto del módulo 1") + '</caption><thead><tr><th scope="col">' + L2("Lesson", "Lección") + '</th><th scope="col">' + L2("Where I am", "Dónde estoy") +
