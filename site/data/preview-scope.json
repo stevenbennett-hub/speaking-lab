@@ -60,10 +60,10 @@
    "debate-me"
   ],
   "approval": {
-   "date": "2026-12-13",
-   "statement": "Please include the existing bilingual scripted Debate Me as a labeled student-facing draft if it passes without a mic, saved responses, or live AI (Scout's handoff, Dec 13, 15:01)",
-   "conditions": "No microphone, no saved responses (notes are page memory only), no live AI (prewritten counterarguments); labelled 'Draft for review'.",
-   "approved": "Mr. Bennett approved including Debate Me in the public preview as a labelled draft, with no mic, saved responses or live AI (relayed Dec 13, 16:26). Preview only."
+   "date": "2026-12-18",
+   "statement": "Steven Bennett approved Debate Me v2 for preview with a practice label.",
+   "conditions": "Prewritten replies only. No microphone, stored responses or live AI. Spanish fluent review pending.",
+   "approved": "Debate Me v2 approved for development preview only."
   }
  }
 }

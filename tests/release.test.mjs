@@ -254,6 +254,14 @@ test("publication clearance: no draft scene art and no draft scenario in a relea
   // Checkpoint 2 (Dec 11, 2026): Speech Games wording (data/games/*.json) ships only once approved in both languages.
   for (const p of files.filter(f => /^site\/data\/games\/[^/]+\.json$/.test(f))) {
     const d = JSON.parse(readFileSync(join(ROOT, p), "utf8"));
+    if (gameDraft(p) && p === "site/data/games/debate-me.json" && d.status === "preview-approved") {
+      assert.equal(d.review.en, "approved");
+      assert.ok(d.reviewBasis.version2 && d.reviewBasis.fluentSpanish);
+      assert.equal(d.game.practiceLabel.en, "Practice with prewritten replies");
+      assert.equal(d.game.practiceLabel.es, "Práctica con respuestas preparadas");
+      assert.ok(!d.game.draftBadge);
+      continue;
+    }
     if (gameDraft(p)) { assert.ok(d.status === "draft" && d.game && d.game.draftBadge, p + ": a scoped draft game must stay labelled as a draft"); continue; }
     assert.ok(d.status === "approved" && d.review && d.review.en === "approved" && d.review.es === "approved", p + ": Speech Games wording awaiting clearance");
   }

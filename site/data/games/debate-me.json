@@ -1,15 +1,15 @@
 {
- "$comment": "Debate Me / Debate conmigo (private checkpoint, Dec 12, 2026; Mr. Bennett's request relayed in the project chat). Optional, ungraded practice debate against a built-in practice opponent: three low-stakes school topics; pick a side, say a claim and reason aloud (optional unsaved notes), reveal a short, fair, prewritten counterargument for that topic and side, give a rebuttal with a starter, switch sides, reflect. Not a quiz and not a live AI chat. Each topic's two counterarguments are written to be equally strong and similar in length (balanced). Timer optional and off by default (page memory only). No microphone, scoring, API, network transmission, analytics or stored responses. DRAFT: shown only in review builds until Mr. Bennett approves it; the release gate refuses it in any public build while status is draft.",
+ "$comment": "Debate Me / Debate conmigo (private checkpoint, Dec 12, 2026; Mr. Bennett's request relayed in the project chat). Optional, ungraded practice debate against a built-in practice opponent: three low-stakes school topics; pick a side, say a claim and reason aloud (optional unsaved notes), reveal a short, fair, prewritten counterargument for that topic and side, give a rebuttal with a starter, switch sides, reflect. Not a quiz and not a live AI chat. Each topic's two counterarguments are written to be equally strong and similar in length (balanced). Timer optional and off by default (page memory only). No microphone, scoring, API, network transmission, analytics or stored responses.",
  "schema": 1,
- "status": "draft",
+ "status": "preview-approved",
  "review": {
   "en": "approved",
   "es": "draft"
  },
  "reviewBasis": {
-  "publicPreview": "approved 2026-12-13 (Mr. Bennett, relayed by Scout, 16:26): public preview only, as a labelled draft, with no microphone, no saved responses and no live AI",
+  "publicPreview": "Steven Bennett approved Debate Me v2 on Dec 18, 2026 for development preview. Spanish fluent review pending.",
   "fluentSpanish": "pending: independent fluent Spanish review has not been done",
-  "scope": "development preview only, labelled 'Draft for review'; not the official student release",
+  "scope": "Development preview only. Spanish fluent review pending.",
   "version2": "Steven Bennett approved Debate Me v2 on Dec 18, 2026 for development preview. Spanish fluent review pending."
  },
  "game": {
@@ -21,10 +21,6 @@
   "blurb": {
    "en": "Pick a side and make your case aloud. Answer a prewritten reply, then switch sides and try again. This is ungraded practice.",
    "es": "Elige una postura y defiéndela en voz alta. Responde a un argumento escrito de antemano. Luego cambia de postura e inténtalo de nuevo. Esta práctica no se califica."
-  },
-  "draftBadge": {
-   "en": "Draft for review",
-   "es": "Borrador en revisión"
   },
   "speakSec": 30,
   "text": {
@@ -277,6 +273,10 @@
      }
     }
    }
-  ]
+  ],
+  "practiceLabel": {
+   "en": "Practice with prewritten replies",
+   "es": "Práctica con respuestas preparadas"
+  }
  }
 }

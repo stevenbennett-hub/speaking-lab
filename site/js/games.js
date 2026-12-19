@@ -18,14 +18,14 @@
   var reviewOk = function () { return doc.documentElement.getAttribute("data-sl-review") === "1" || /^(localhost|127\.0\.0\.1)$/.test(root.location.hostname); };
   var getJson = function (u) { return root.fetch(u, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
   /* Dec 13 (all-six review candidate; Scout's handoff): a draft extra listed in data/preview-scope.json (draftGames, with its
-     recorded approval) shows on the preview, labelled as a draft. Without that record nothing changes. */
+     recorded approval) shows on the preview, with its preview label. Without that record nothing changes. */
   var scoped = [];
   var ready = getJson("data/preview-scope.json").then(function (s) { scoped = s && s.schema === 1 && s.draftGames && s.draftGames.approval && s.draftGames.approval.statement && Array.isArray(s.draftGames.games) ? s.draftGames.games : []; })
     .then(function () { return getJson("data/games/speech-games.json"); })
     .then(function (d) {
       D = d && d.schema === 1 && Array.isArray(d.games) ? d : null; if (!D) return null;
       return Promise.all(EXTRA.map(function (id) { return getJson("data/games/" + id + ".json"); })).then(function (xs) {
-        xs.forEach(function (x) { if (x && x.schema === 1 && x.game && x.game.id && (x.status === "approved" || reviewOk() || scoped.indexOf(x.game.id) >= 0)) D.games.push(Object.assign({ draft: x.status !== "approved" }, x.game)); });
+        xs.forEach(function (x) { if (x && x.schema === 1 && x.game && x.game.id && (x.status === "approved" || reviewOk() || scoped.indexOf(x.game.id) >= 0)) D.games.push(Object.assign({ draft: x.status !== "approved" && x.status !== "preview-approved" }, x.game)); });
       });
     })
     .then(function () { var r = X.route && X.route(); if (r && r.name === "games") X.refresh(); return !!D; });
@@ -103,9 +103,13 @@
   }
 
   /* ---------- hub ---------- */
+  function gameLabel(g) {
+    var label = g.draft ? g.draftBadge : g.practiceLabel;
+    return label ? '<p class="gm-badge">' + esc(tx(label)) + "</p>" : "";
+  }
   function hub() {
     return frame(es() ? "Arcade de oratoria" : "Speaking Arcade", '<p class="sl2-lead">' + esc(U("lead")) + "</p>" + timerToggle() + '<ul class="gm-cards">' +
-      D.games.map(function (g) { return '<li class="app-card gm-card">' + gameMark(g.id) + '<h2 class="sl2-h2">' + esc(tx(g.title)) + "</h2>" + (g.draft ? '<p class="gm-badge">' + esc(tx(g.draftBadge)) + "</p>" : "") + "<p>" + esc(tx(g.blurb)) + '</p><p><a class="btn primary" href="#/games/' + g.id + '" data-gm-play="' + g.id + '">' + esc(U("play")) + '<span class="sr">: ' + esc(tx(g.title)) + "</span> →</a></p></li>"; }).join("") + "</ul>");
+      D.games.map(function (g) { return '<li class="app-card gm-card">' + gameMark(g.id) + '<h2 class="sl2-h2">' + esc(tx(g.title)) + "</h2>" + gameLabel(g) + "<p>" + esc(tx(g.blurb)) + '</p><p><a class="btn primary" href="#/games/' + g.id + '" data-gm-play="' + g.id + '">' + esc(U("play")) + '<span class="sr">: ' + esc(tx(g.title)) + "</span> →</a></p></li>"; }).join("") + "</ul>");
   }
 
   /* ---------- 1. Impromptu Lab ---------- */
@@ -246,7 +250,7 @@
   function tongueTwisters() {
     var g = game("tongue-twisters"), s = S.tt, L = es() ? "es" : "en", b = "";
     if (s.lang !== L) { s.lang = L; s.idx = { easy: 0, challenge: 0 }; s.step = "see"; s.chunk = 0; s.wrapped = false; }   // each language has its own phrases
-    b += (g.draft ? '<p class="gm-badge">' + esc(tx(g.draftBadge)) + "</p>" : "") + '<p class="sl2-lead">' + esc(tx(g.blurb)) + "</p>";
+    b += gameLabel(g) + '<p class="sl2-lead">' + esc(tx(g.blurb)) + "</p>";
     b += '<fieldset class="app-fs gm-fs"><legend>' + esc(G(g, "chooseLevel")) + "</legend>" +
       [["easy", "easy"], ["challenge", "challenge"]].map(function (v) { return '<label class="app-radio"><input type="radio" name="gm-lvl" value="' + v[0] + '" data-gm-lvl' + (s.level === v[0] ? " checked" : "") + "> " + esc(G(g, v[1])) + "</label>"; }).join("") + "</fieldset>";
     if (s.level) {
@@ -287,7 +291,7 @@
     }
     b += '<ol class="dm-path">' + labels.map(function(label,j){return '<li' + (i===j?' aria-current="step"':'') + '>' + (j<i?'✓ ': (j+1)+' ') + label + '</li>';}).join("") + '</ol>';
     if (!i) {
-    b += (g.draft ? '<p class="gm-badge">' + esc(tx(g.draftBadge)) + "</p>" : "") + '<p class="sl2-lead">' + esc(tx(g.blurb)) + "</p>";
+    b += gameLabel(g) + '<p class="sl2-lead">' + esc(tx(g.blurb)) + "</p>";
     b += '<fieldset class="app-fs gm-fs"><legend>' + esc(G(g, "chooseTopic")) + "</legend>" + g.topics.map(function (x) { return '<label class="app-radio"><input type="radio" name="gm-dm-topic" value="' + x.id + '" data-gm-dm-topic' + (s.topic === x.id ? " checked" : "") + "> " + esc(tx(x.question)) + "</label>"; }).join("") + "</fieldset>";
     if (tp) b += '<fieldset class="app-fs gm-fs"><legend>' + esc(G(g, "chooseSide")) + "</legend>" + ["for", "against"].map(function (k) { return '<label class="app-radio"><input type="radio" name="gm-dm-side" value="' + k + '" data-gm-dm-side' + (s.side === k ? " checked" : "") + "> " + esc(G(g, k)) + "</label>"; }).join("") + "</fieldset>";
     b += '<div class="gm-opts"><label class="app-check gm-switch"><input type="checkbox" data-gm-dm-timer' + (s.timer ? " checked" : "") + "> " + esc(G(g, "timerOn")) + '</label><p class="sl2-small">' + esc(G(g, "timerNote")) + "</p></div>";
