@@ -3330,6 +3330,11 @@
     }
     /** The course map: all six units; the current one expanded with its lessons (released by date for this class group,
         approved for this viewer), later ones collapsed and visibly locked. Text, not color alone, says what is locked. */
+    function firstMeeting() {
+      return GL.F.path !== "col" && GL.screens.some(function (s) {
+        return s.screen === "concept" && s.placement && s.placement.split("@")[0] === DAY1.lesson;
+      });
+    }
     function cmMap() {
       var D = root.SL_DATA || {}, units = (D.units && D.units.units) || [], cur = GL.pieces.unit || 1, t = X && X.today ? X.today() : "";
       var first = api.firstMeetings ? api.firstMeetings(GL.group) : {}, here = {}; GL.F.placements.forEach(function (p) { here[p.id] = 1; });
@@ -3345,10 +3350,10 @@
         var seen = {}; pls = pls.filter(function (p) { if (seen[p.lesson]) return false; seen[p.lesson] = 1; return true; });
         if (isCur) list = '<ul class="cm-maplist">' + pls.map(function (p) {
           var pid = p.lesson + "@" + p.key, L = LCACHE_PUBLIC(p.lesson), name = L ? tl(L.title) : null, d = first[pid];
-          if (here[pid]) { var j = -1; GL.screens.forEach(function (s, n) { if (j < 0 && (s.key === p.key && s.screen === "goals" || s.placement === pid)) j = n; });
-            var on = GL.screens[GL.i] && (GL.screens[GL.i].key === p.key || GL.screens[GL.i].placement === pid);
+          if (here[pid]) { var later = firstMeeting() && p.lesson !== DAY1.lesson, j = -1; GL.screens.forEach(function (s, n) { if (j < 0 && (!later && s.key === p.key && s.screen === "goals" || s.placement === pid)) j = n; });
+            var on = GL.screens[GL.i] && (GL.screens[GL.i].placement ? GL.screens[GL.i].placement === pid : !later && GL.screens[GL.i].key === p.key);
             if (j >= 0 && cmLock(GL.screens[j])) return '<li><span class="cm-maplink is-locked" data-cm-locked="' + view.esc(p.lesson) + '"><span aria-hidden="true">🔒</span> ' + view.esc(name || p.lesson) + ' <span class="cm-tag">' + cmx("unlock80") + "</span></span></li>";
-            return '<li><button type="button" class="cm-maplink is-today' + (on ? " is-current" : "") + '" data-cm-go="' + j + '"' + (on ? ' aria-current="step"' : "") + ">" + view.esc(name || p.lesson) + ' <span class="cm-tag">' + cmx("today") + "</span>" + (function () { try { var g0 = root.SLSkill && root.SLSkill.gate ? root.SLSkill.gate(p.lesson, GL.F.path) : null; return g0 && g0.required && g0.met ? ' <span class="cm-tag">' + cmx("completed") + "</span>" : ""; } catch (e0) { return ""; } })() + "</button></li>"; }   // TA6.1: today's lesson also shows Completed
+            return '<li><button type="button" class="cm-maplink' + (later ? "" : " is-today") + (on ? " is-current" : "") + '" data-cm-go="' + j + '"' + (on ? ' aria-current="step"' : "") + ">" + view.esc(name || p.lesson) + ' <span class="cm-tag">' + (later ? Lx("Up next", "Después") : cmx("today")) + "</span>" + (function () { try { var g0 = root.SLSkill && root.SLSkill.gate ? root.SLSkill.gate(p.lesson, GL.F.path) : null; return g0 && g0.required && g0.met ? ' <span class="cm-tag">' + cmx("completed") + "</span>" : ""; } catch (e0) { return ""; } })() + "</button></li>"; }   // TA6.1: today's lesson also shows Completed
           if (!name) return '<li><span class="cm-maplink is-locked">' + cmx("soon") + "</span></li>";
           // TA6.1 (D3): every approved lesson of an open module is open for learning and review (no per-lesson date lock;
           // dated class pages keep their schedule). "Completed" = SkillScore 80 or a teacher's authorization (the gate).
@@ -3360,7 +3365,7 @@
           return '<li><a class="cm-maplink" href="#/concept/' + view.esc(p.lesson) + '">' + view.esc(name) + (doneP ? ' <span class="cm-tag">' + cmx("completed") + "</span>" : "") + "</a></li>";
         }).join("") + "</ul>";
         // TA6.1 labels (D8, Spanish for fluent review): Current Module / Open for Learning and Review / Opens [date].
-        var state = isCur ? cmx("current") : info.open ? cmx("openLearn") : (info.at ? cmx("opens", { d: X.fmtAt ? X.fmtAt(info.at) : fmt(String(info.at).slice(0, 10)) }) : cmx("locked"));   // TA6.1 acceptance: one complete date format everywhere (weekday, date, release time)
+        var state = root.SLBeta && info.open && u.id > 1 ? Lx("Review draft", "Borrador para revisión") : isCur ? cmx("current") : info.open ? cmx("openLearn") : (info.at ? cmx("opens", { d: X.fmtAt ? X.fmtAt(info.at) : fmt(String(info.at).slice(0, 10)) }) : cmx("locked"));   // TA6.1 acceptance: one complete date format everywhere (weekday, date, release time)
         var body = isCur ? list : info.open ? '<p class="cm-mapnote"><a href="#/unit/' + u.id + '">' + cmx("openUnit") + "</a></p>" : "";
         return '<li class="cm-unit' + (isCur ? " is-current" : "") + (info.open ? "" : " is-locked") + '" data-module="' + u.id + '"><details' + (isCur ? " open" : "") + "><summary>" + (info.open ? "" : '<span aria-hidden="true">🔒 </span>') +
           view.esc(Lx("Module ", "Módulo ") + u.id + " · " + title) + (state ? '<span class="cm-mapstate">' + view.esc(state) + "</span>" : "") + "</summary>" + body + "</details></li>";
@@ -3524,12 +3529,12 @@
          hides [data-nr-seqonly] while the step's Listen is shown and still plays them in the sequence; with fewer than two
          recordings on the screen they show on their own. No recording is dropped or changed. */
       var ctl = have ? '<span data-nr-seqonly>' + mini.filter(Boolean).join(" ") + "</span>" : "";
-      return out.length ? '<div class="cm-goal" data-cm-goal><p class="cm-kick">' + view.esc(cmx("goalH")) + (ctl ? " " + ctl : "") + "</p>" + out.map(function (t) { return '<p class="cm-goal-t">' + view.esc(t) + "</p>"; }).join("") + "</div>" : "";
+      return out.length ? '<div class="cm-goal" data-cm-goal><p class="cm-kick">' + view.esc(cmx("goalH")) + (ctl ? " " + ctl : "") + "</p>" + out.map(function (t, i) { return (i === 1 && firstMeeting() ? '<details class="cm-fold"><summary>' + Lx("Upcoming goals", "Próximas metas") + "</summary>" : "") + '<p class="cm-goal-t">' + view.esc(t) + "</p>"; }).join("") + (firstMeeting() && out.length > 1 ? "</details>" : "") + "</div>" : "";
     }
     function cmAgenda() {
       var rows = [], P = GL.pieces;
       if (GL.screens.some(function (s) { return s.screen === "journal"; })) rows.push([cmx("journalShare"), cmx("journalShareT")]);
-      GL.screens.filter(function (s) { return s.screen === "concept"; }).forEach(function (s) { rows.push([tl(s.title), s.lessonData ? tl(s.lessonData.summary) : ""]); });
+      GL.screens.filter(function (s) { return s.screen === "concept"; }).forEach(function (s) { rows.push([(firstMeeting() && (s.placement || "").split("@")[0] !== DAY1.lesson ? Lx("Up next · ", "Después · ") : "") + tl(s.title), s.lessonData ? tl(s.lessonData.summary) : ""]); });
       // C8: recovered essential work from a short week stays visible in the overview, not only in the folded agenda.
       (P.agendaItems || []).filter(function (x) { return x.recover; }).forEach(function (x) { rows.push([x.t, ""]); });
       if (GL.screens.some(function (s) { return s.screen === "apply"; })) rows.push([tl(TITLES.apply), cmx("applyT")]);
@@ -3547,7 +3552,7 @@
       var art = unit && MODART[unit.id];
       var artImg = art ? '<img class="ds-project-art' + (art[2] ? ' is-tall' : '') + '" src="media/module-art/' + art[0] + '"' + (art[1] ? ' srcset="media/module-art/' + art[0] + ' 960w, media/module-art/' + art[1] + ' 1600w" sizes="(max-width: 620px) 100vw, 240px"' : '') + ' alt="" decoding="async">' : '';
       var project = asg && asg.name ? '<aside class="ds-project' + (art ? ' ds-has-art' : '') + '" aria-label="' + view.esc(Lx("Current module project", "Proyecto del módulo actual")) + '"><p class="ds-project-k">' + view.esc(Lx("Current module project", "Proyecto del módulo actual")) + '</p><h3>' + view.esc(tlx(asg.name)) + '</h3>' + (Array.isArray(asg.meta) ? '<p>' + asg.meta.map(function (x) { return view.esc(tlx(x)); }).join(" · ") + '</p>' : '') + '<a class="btn" href="#/unit/' + unit.id + '/guide">' + view.esc(Lx("Requirements and rubric", "Requisitos y rúbrica")) + ' →</a>' + artImg + '</aside>' : '';
-      return '<div class="ds-agenda-hero"><div><p class="cm-kick">' + view.esc(cmx("yourMeeting")) + '</p><h2 class="cm-ch">' + view.esc(cmx("planH")) + '</h2></div><img src="media/phase1/today-plan-960.webp" srcset="media/phase1/today-plan-960.webp 960w, media/phase1/today-plan-1600.webp 1600w" sizes="(max-width: 620px) 100vw, 560px" alt="" decoding="async"></div>' + cmGoal() + "<p>" + view.esc(n === 1 ? cmx("planLead1") : cmx("planLead", { n: n })) + "</p>" + (blk ? '<p class="lr-small cm-meetlen">' + view.esc(cmx("meetingLen", { m: blk })) + "</p>" : "") +
+      return '<div class="ds-agenda-hero"><div><p class="cm-kick">' + view.esc(cmx("yourMeeting")) + '</p><h2 class="cm-ch">' + view.esc(cmx("planH")) + '</h2></div><img src="media/phase1/today-plan-960.webp" srcset="media/phase1/today-plan-960.webp 960w, media/phase1/today-plan-1600.webp 1600w" sizes="(max-width: 620px) 100vw, 560px" alt="" decoding="async"></div>' + cmGoal() + "<p>" + view.esc(firstMeeting() ? Lx("Start with Journal #1 and lesson 1.1. Your teacher will tell you how far to go today.", "Empieza con el diario n.º 1 y la lección 1.1. Tu profesor te dirá hasta dónde avanzar hoy.") : n === 1 ? cmx("planLead1") : cmx("planLead", { n: n })) + "</p>" + (blk ? '<p class="lr-small cm-meetlen">' + view.esc(cmx("meetingLen", { m: blk })) + "</p>" : "") +
         '<ol class="cm-agenda">' + rows.map(function (r, j) { return '<li><span class="cm-num" aria-hidden="true">' + (j + 1) + '</span><div><p class="cm-at">' + view.esc(r[0]) + "</p>" + (r[1] ? '<p class="cm-ad">' + view.esc(r[1]) + "</p>" : "") + "</div></li>"; }).join("") + "</ol>" + project +
         // 001: the teacher's own agenda keeps its recorded narration (day:<key>:agenda), exactly the words it reads.
         (function () { var au = cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":agenda", Lx("the agenda", "la agenda")]; }));
@@ -3610,14 +3615,14 @@
         (P.journalId ? cmAudio([["journal:" + P.journalId + ":share", Lx("the Stand & Share instructions", "las instrucciones de Levántate y comparte")]]) : "");
     }
     function cmWrap() {
-      var P = GL.pieces;
+      var P = GL.pieces, codes = wrapCodes(), fold = firstMeeting() && GL.F.keys.length > 1;
       return '<p class="cm-kick">' + view.esc(cmx("wrapKick")) + '</p><h2 class="cm-ch">' + view.esc(cmx("wrapH")) + "</h2>" +
         (P.exit ? '<p><b>' + gx("exitRefl") + ":</b> " + view.esc(P.exit) + "</p>" + wrapAud(cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":exit", gx("exitRefl")]; }))) : "<p>" + gx("exitCheck") + "</p>") +
-        (P.success ? '<h3 class="sl2-h3">' + gx("success") + "</h3>" + P.success + wrapAud(cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":success", gx("success")]; }))) : "") +
+        (P.success ? '<h3 class="sl2-h3">' + gx("success") + "</h3>" + (fold ? '<details class="cm-fold"><summary>' + Lx("Check only the goals you practiced today", "Revisa solo las metas que practicaste hoy") + "</summary>" : "") + P.success + wrapAud(cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":success", gx("success")]; }))) + (fold ? "</details>" : "") : "") +
         // 006/007 and finding 12: Canvas is named only when this meeting has assigned work; never a pretend submission.
-        (P.canvas ? '<div class="cm-assigned"><p class="cm-kick">' + cmx("assigned") + "</p>" + P.canvas + "</div>" : '<p class="cm-note">' + cmx("noAssigned") + "</p>") +
+        (P.canvas ? '<div class="cm-assigned"><p class="cm-kick">' + cmx("assigned") + "</p>" + P.canvas + "</div>" : '<p class="cm-note">' + (codes ? Lx("Submit each code in the matching Canvas assignment. Check Canvas for due dates.", "Entrega cada código en la tarea correspondiente de Canvas. Consulta las fechas de entrega en Canvas.") : cmx("noAssigned")) + "</p>") +
         (GL.pieces.tasks ? '<div class="cm-tasks">' + GL.pieces.tasks(GL.day, !!GL.tasksOpen) + "</div>" : "") +
-        '<p class="cm-note">' + gx("noGrade") + "</p>" + wrapCodes() + finishedEarly();
+        '<p class="cm-note">' + gx("noGrade") + "</p>" + codes + finishedEarly();
     }
     /** Dec 14 (next preview): the wrap-up showed a second Listen (the success criteria) beside the step's Listen, which already
         plays the directions and then the success criteria. The section's own control is folded into the step's Listen whenever

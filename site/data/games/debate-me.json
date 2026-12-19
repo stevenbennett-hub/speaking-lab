@@ -3,13 +3,14 @@
  "schema": 1,
  "status": "draft",
  "review": {
-  "en": "draft",
+  "en": "approved",
   "es": "draft"
  },
  "reviewBasis": {
   "publicPreview": "approved 2026-12-13 (Mr. Bennett, relayed by Scout, 16:26): public preview only, as a labelled draft, with no microphone, no saved responses and no live AI",
   "fluentSpanish": "pending: independent fluent Spanish review has not been done",
-  "scope": "development preview only, labelled 'Draft for review'; not the official student release"
+  "scope": "development preview only, labelled 'Draft for review'; not the official student release",
+  "version2": "Steven Bennett approved Debate Me v2 on Dec 18, 2026 for development preview. Spanish fluent review pending."
  },
  "game": {
   "id": "debate-me",
@@ -18,8 +19,8 @@
    "es": "Debate conmigo"
   },
   "blurb": {
-   "en": "A practice debate with a built-in practice opponent. Pick a side, make your case out loud, hear a fair counterargument, answer it, then switch sides. Nothing is graded.",
-   "es": "Un debate de práctica con un oponente de práctica integrado. Elige un lado, defiende tu postura en voz alta, escucha un contraargumento justo, respóndelo y luego cambia de lado. Nada se califica."
+   "en": "Pick a side and make your case aloud. Answer a prewritten reply, then switch sides and try again. This is ungraded practice.",
+   "es": "Elige una postura y defiéndela en voz alta. Responde a un argumento escrito de antemano. Luego cambia de postura e inténtalo de nuevo. Esta práctica no se califica."
   },
   "draftBadge": {
    "en": "Draft for review",
@@ -60,8 +61,8 @@
     "es": "Se acabó el tiempo. Termina tu oración."
    },
    "step1": {
-    "en": "1. Your claim and reason",
-    "es": "1. Tu afirmación y tu razón"
+    "en": "Make your case",
+    "es": "Defiende tu postura"
    },
    "step1Lead": {
     "en": "Say your claim and one reason out loud.",
@@ -84,24 +85,24 @@
     "es": "Lo que escribas no se guarda ni se envía. Se borra cuando sales o empiezas de nuevo."
    },
    "reveal": {
-    "en": "Hear the other side",
-    "es": "Escuchar al otro lado"
+    "en": "Read the other side →",
+    "es": "Lee la otra postura →"
    },
    "step2": {
-    "en": "2. Your practice opponent says",
-    "es": "2. Tu oponente de práctica dice"
+    "en": "The other side",
+    "es": "La otra postura"
    },
    "opponent": {
     "en": "Practice opponent · prewritten, not a live chat",
     "es": "Oponente de práctica · texto preescrito, no es un chat en vivo"
    },
    "step3": {
-    "en": "3. Your rebuttal",
-    "es": "3. Tu refutación"
+    "en": "Your rebuttal",
+    "es": "Tu refutación"
    },
    "step3Lead": {
-    "en": "Answer the strongest part of their point. Out loud, start with one of these:",
-    "es": "Responde a la parte más fuerte de su argumento. En voz alta, empieza con una de estas frases:"
+    "en": "A rebuttal answers the other side’s reason. Pick a starter and respond aloud.",
+    "es": "Una refutación responde a la razón de la otra parte. Elige una frase y responde en voz alta."
    },
    "starters": [
     {
@@ -134,8 +135,8 @@
     "es": "Reflexionar"
    },
    "step4": {
-    "en": "4. Reflect",
-    "es": "4. Reflexiona"
+    "en": "Reflect",
+    "es": "Reflexiona"
    },
    "reflectQ": {
     "en": "Which reason was strongest?",
@@ -162,8 +163,36 @@
     "es": "Elegir otro tema"
    },
    "fair": {
-    "en": "Both sides of every topic get an equally strong counterargument.",
-    "es": "Los dos lados de cada tema reciben un contraargumento igual de fuerte."
+    "en": "Both sides get a prewritten reply that makes a fair case for the opposite view. The reply depends on your topic and side, not on your words.",
+    "es": "Cada postura recibe una respuesta preparada que presenta la postura contraria de forma justa. La respuesta depende del tema y de la postura que elijas, no de tus palabras."
+   },
+   "choose": {
+    "en": "Choose",
+    "es": "Elige"
+   },
+   "respond": {
+    "en": "Respond",
+    "es": "Responde"
+   },
+   "startRound": {
+    "en": "Start round",
+    "es": "Empezar la ronda"
+   },
+   "back": {
+    "en": "Back",
+    "es": "Atrás"
+   },
+   "claimRecap": {
+    "en": "Your opening reason",
+    "es": "Tu razón inicial"
+   },
+   "recallClaim": {
+    "en": "Repeat the reason you gave for your side.",
+    "es": "Repite la razón que diste para defender tu postura."
+   },
+   "recallRebut": {
+    "en": "Repeat how you answered the other side.",
+    "es": "Repite cómo respondiste a la otra postura."
    }
   },
   "topics": [
@@ -182,6 +211,16 @@
       "en": "Focus often drops in the afternoon. A short, planned break lets students stretch, drink water and reset, so the last classes might get more attention, not less.",
       "es": "La concentración suele bajar por la tarde. Un descanso corto y planeado permite estirarse, tomar agua y reiniciar, así que las últimas clases podrían recibir más atención, no menos."
      }
+    },
+    "position": {
+     "for": {
+      "en": "Our school should have a ten-minute afternoon break.",
+      "es": "Nuestra escuela debería tener un descanso de diez minutos por la tarde."
+     },
+     "against": {
+      "en": "Our school should skip the ten-minute afternoon break.",
+      "es": "Nuestra escuela no debería tener un descanso de diez minutos por la tarde."
+     }
     }
    },
    {
@@ -199,6 +238,16 @@
       "en": "Choosing a seat can help students feel comfortable and responsible for their own learning. The teacher can still move someone when a seat isn't working.",
       "es": "Elegir el asiento puede ayudar a que los estudiantes se sientan cómodos y responsables de su aprendizaje. El profesor puede cambiar a alguien de lugar si un asiento no funciona."
      }
+    },
+    "position": {
+     "for": {
+      "en": "Students should choose their seats in every class.",
+      "es": "El alumnado debería elegir su asiento en todas las clases."
+     },
+     "against": {
+      "en": "Students should not choose their seats in every class.",
+      "es": "No siempre debería ser el alumnado quien elija su asiento."
+     }
     }
    },
    {
@@ -215,6 +264,16 @@
      "against": {
       "en": "Trying one activity helps students meet people and discover interests they didn't know they had. Schools could offer options during the school day so everyone can take part.",
       "es": "Probar una actividad ayuda a conocer gente y a descubrir intereses que no sabías que tenías. Las escuelas podrían ofrecer opciones durante el día escolar para que todos puedan participar."
+     }
+    },
+    "position": {
+     "for": {
+      "en": "Every student should try a club or activity each year.",
+      "es": "Cada estudiante debería probar un club o una actividad cada año."
+     },
+     "against": {
+      "en": "Trying a club or activity should be optional.",
+      "es": "Probar un club o una actividad debería ser opcional."
      }
     }
    }

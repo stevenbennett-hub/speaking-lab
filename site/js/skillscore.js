@@ -783,13 +783,9 @@
     if (nav.unitEnd) {
       main = '<h2 class="lr-h3">' + L2("You finished the last lesson of this module", "Terminaste la última lección de este módulo") + "</h2>" +
         (root.SLDuke ? root.SLDuke.html("moduleComplete", { lang: ENV.lang, context: "u" + unitN }) : "") +
-        // Dec 11, 2026 (approved 05:34): the Module 1 beta (js/beta.js, <html data-m1beta="on">) omits Module Review, so its
-        // last lesson ends honestly instead of offering a button the beta can't open. The student site is unchanged.
-        (root.document && root.document.documentElement.getAttribute("data-m1beta") === "on"
-          ? '<p><a class="btn primary" href="#/progress/lesson/' + esc(L.id) + '" data-sk-beta-end>' + L2("See my progress", "Ver mi progreso") + ' →</a></p><p class="sl2-small">' +
-            L2("Module Review isn't part of Module 1 beta yet. ", "El repaso del módulo todavía no forma parte del Módulo 1 · versión beta. ") + '<a href="#/m1beta">' + L2("Back to Module 1 beta", "Volver al Módulo 1 · versión beta") + "</a></p>"
-          : '<p><a class="btn primary" href="#/review/u' + unitN + '">' + L2("Begin Module Review", "Empezar el repaso del módulo") + ' →</a></p><p class="sl2-small">' +
-        L2("Reconnect the module's " + nav.total + " lessons, practice with a quiz and get your personal study plan.", "Vuelve a conectar las " + nav.total + " lecciones del módulo, practica con una prueba y recibe tu plan de estudio personal.") + "</p>") +
+        (root.SLBeta && !root.SLBeta.allowed("#/review/u" + unitN)
+          ? '<p><a class="btn primary" href="#/m1beta">' + L2("My Modules", "Mis módulos") + "</a></p>"
+          : '<p><a class="btn primary" href="#/review/u' + unitN + '">' + L2("Begin Module Review", "Empezar el repaso del módulo") + ' →</a></p>' + (root.SLBeta ? '' : '<p class="sl2-small">' + L2("Reconnect the module's " + nav.total + " lessons, practice with a quiz and get your personal study plan.", "Vuelve a conectar las " + nav.total + " lecciones del módulo, practica con una prueba y recibe tu plan de estudio personal.") + "</p>")) +
         // RC7: After the Podium is part of normal Module 1 completion (never SkillScore, proficiency or mastery).
         (unitN === 1 && root.SLReflect ? '<p class="sl2-small">' + L2("To complete Module 1, also finish ", "Para completar el Módulo 1, también termina ") + '<a href="#/reflect/u1">After the Podium</a>' + L2(" after your Self-Introduction Speech.", " después de tu discurso de presentación.") + "</p>" : "");
     } else if (nav.next) {

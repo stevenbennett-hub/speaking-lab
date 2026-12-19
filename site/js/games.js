@@ -45,7 +45,7 @@
   function resetWs() { S.ws = { pair: null, seen: [], choice: null, step: "draw", alone: false }; }
   function resetB2b() { S.b2b = { version: null, role: null, round: 1, show: false, cmp: false, grid: {}, pic: 0 }; }
   function resetTt() { S.tt = { lang: null, level: null, idx: { easy: 0, challenge: 0 }, step: "see", chunk: 0, wrapped: false }; }
-  function resetDm(keepTimer) { var tm = S.dm && keepTimer ? S.dm.timer : false; S.dm = { topic: null, side: null, step: "claim", timer: tm, refl: null, switched: false, notes: { claim: "", rebut: "" } }; }
+  function resetDm(keepTimer) { var tm = S.dm && keepTimer ? S.dm.timer : false; S.dm = { topic: null, side: null, step: "setup", timer: tm, refl: null, switched: false, notes: { claim: "", rebut: "" } }; }
   resetImp(); resetWs(); resetB2b(); resetTt(); resetDm();
   function draw(list, seen) { var n = list.length, pool = []; for (var i = 0; i < n; i++) if (seen.indexOf(i) < 0) pool.push(i); if (!pool.length) { seen.length = 0; for (i = 0; i < n; i++) pool.push(i); } var k = pool[Math.floor(Math.random() * pool.length)]; seen.push(k); return k; }
   function topics() { var g = game("impromptu"), all = root.IMP_TOPICS || []; return all.filter(function (t) { return g && g.categories.indexOf(t.c) >= 0; }); }
@@ -76,10 +76,20 @@
   }
 
   /* ---------- shared page frame ---------- */
+  function gameMark(id) {
+    var m = {
+      "impromptu":["914800","ffedc1","ffca56","482e14","M16 12a6 6 0 0 1 12 0v10a6 6 0 0 1-12 0zM10 22a12 12 0 0 0 24 0M22 34v7m-6 0h12M40 4l-6 9h8l-6 8"],
+      "switch-sides":["00665f","cef8ef","67ead4","113e3c","M6 21v-2a6 6 0 0 1 6-6h28m-8-8 8 8-8 8M42 27v2a6 6 0 0 1-6 6H8m8-8-8 8 8 8"],
+      "back-to-back":["164fa3","deedff","93caff","172f52","M5 15a9 9 0 1 1 18 0 9 9 0 1 1-18 0M9 23v14h4M23 15h5M18 32 36 14l6 6-18 18-9 3zM32 18l6 6"],
+      "tongue-twisters":["ac352a","ffe5dd","ffab9c","50252a","M4 24q10-15 15-9 5-6 14 9-14 23-29 0zM5 24q13-3 27 0M37 18q5 6 0 12M41 12q9 12 0 24"],
+      "debate-me":["5930b4","ece4ff","c9adff","382559","M29 20V11q0-4-4-4H9q-4 0-4 4v11q0 4 4 4h1v7l8-7M13 15h8M20 25q0-4 4-4h15q4 0 4 4v9q0 4-4 4h-2v6l-8-6h-5q-4 0-4-4zM28 29h7"]
+    }[id];
+    return !m ? "" : '<span aria-hidden="true" class="gm-mark" style="--ink:#'+m[0]+';--wash:#'+m[1]+';--night:#'+m[2]+';--deep:#'+m[3]+'"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="'+m[4]+'"/></svg></span>';
+  }
   function frame(title, body, gid) {
     return '<div class="wrap sl2 app-view gm-view" id="sl2-main" data-notr' + (gid ? ' data-gm-game="' + gid + '"' : "") + '>' +
       '<p class="sl2-back sl2-noprint">' + (gid ? '<a href="#/games">← ' + esc(U("allGames")) + "</a>" : "") + "</p>" +
-      '<p class="app-eyebrow">' + esc(U("tab")) + '</p><h1 class="sl2-h1" id="gm-h" tabindex="-1">' + esc(title) + "</h1>" + body +
+      '<p class="app-eyebrow">' + esc(U("tab")) + '</p><h1 class="sl2-h1" id="gm-h" tabindex="-1">' + gameMark(gid) + esc(title) + "</h1>" + body +
       '<p class="sl2-small gm-privacy">' + esc(U("privacy")) + '</p><p role="status" aria-live="polite" class="sr" id="gm-status"></p></div>';
   }
   function timerToggle() {
@@ -94,8 +104,8 @@
 
   /* ---------- hub ---------- */
   function hub() {
-    return frame(U("tab"), '<p class="sl2-lead">' + esc(U("lead")) + "</p>" + timerToggle() + '<ul class="gm-cards">' +
-      D.games.map(function (g) { return '<li class="app-card gm-card"><h2 class="sl2-h2">' + esc(tx(g.title)) + "</h2>" + (g.draft ? '<p class="gm-badge">' + esc(tx(g.draftBadge)) + "</p>" : "") + "<p>" + esc(tx(g.blurb)) + '</p><p><a class="btn primary" href="#/games/' + g.id + '" data-gm-play="' + g.id + '">' + esc(U("play")) + '<span class="sr">: ' + esc(tx(g.title)) + "</span> →</a></p></li>"; }).join("") + "</ul>");
+    return frame(es() ? "Arcade de oratoria" : "Speaking Arcade", '<p class="sl2-lead">' + esc(U("lead")) + "</p>" + timerToggle() + '<ul class="gm-cards">' +
+      D.games.map(function (g) { return '<li class="app-card gm-card">' + gameMark(g.id) + '<h2 class="sl2-h2">' + esc(tx(g.title)) + "</h2>" + (g.draft ? '<p class="gm-badge">' + esc(tx(g.draftBadge)) + "</p>" : "") + "<p>" + esc(tx(g.blurb)) + '</p><p><a class="btn primary" href="#/games/' + g.id + '" data-gm-play="' + g.id + '">' + esc(U("play")) + '<span class="sr">: ' + esc(tx(g.title)) + "</span> →</a></p></li>"; }).join("") + "</ul>");
   }
 
   /* ---------- 1. Impromptu Lab ---------- */
@@ -270,30 +280,46 @@
   }
   function debateMe() {
     var g = game("debate-me"), s = S.dm, b = "", tp = s.topic ? g.topics.filter(function (x) { return x.id === s.topic; })[0] : null;
+    var stages = ["setup","claim","counter","reflect"], i = stages.indexOf(s.step);
+    var labels = ["choose","step1","respond","step4"].map(function(k){ return esc(G(g,k)); });
+    function recap(label, note, fallback) {
+      return '<div class="dm-recap"><b>' + esc(G(g,label)) + '</b><p>' + esc(note.trim() || G(g,fallback)) + '</p></div>';
+    }
+    b += '<ol class="dm-path">' + labels.map(function(label,j){return '<li' + (i===j?' aria-current="step"':'') + '>' + (j<i?'✓ ': (j+1)+' ') + label + '</li>';}).join("") + '</ol>';
+    if (!i) {
     b += (g.draft ? '<p class="gm-badge">' + esc(tx(g.draftBadge)) + "</p>" : "") + '<p class="sl2-lead">' + esc(tx(g.blurb)) + "</p>";
-    b += '<div class="gm-opts"><label class="app-check gm-switch"><input type="checkbox" data-gm-dm-timer' + (s.timer ? " checked" : "") + "> " + esc(G(g, "timerOn")) + '</label><p class="sl2-small">' + esc(G(g, "timerNote")) + "</p></div>";
     b += '<fieldset class="app-fs gm-fs"><legend>' + esc(G(g, "chooseTopic")) + "</legend>" + g.topics.map(function (x) { return '<label class="app-radio"><input type="radio" name="gm-dm-topic" value="' + x.id + '" data-gm-dm-topic' + (s.topic === x.id ? " checked" : "") + "> " + esc(tx(x.question)) + "</label>"; }).join("") + "</fieldset>";
     if (tp) b += '<fieldset class="app-fs gm-fs"><legend>' + esc(G(g, "chooseSide")) + "</legend>" + ["for", "against"].map(function (k) { return '<label class="app-radio"><input type="radio" name="gm-dm-side" value="' + k + '" data-gm-dm-side' + (s.side === k ? " checked" : "") + "> " + esc(G(g, k)) + "</label>"; }).join("") + "</fieldset>";
+    b += '<div class="gm-opts"><label class="app-check gm-switch"><input type="checkbox" data-gm-dm-timer' + (s.timer ? " checked" : "") + "> " + esc(G(g, "timerOn")) + '</label><p class="sl2-small">' + esc(G(g, "timerNote")) + "</p></div>";
+      b += '<button type="button" class="btn primary" data-gm="dm-start"' + (tp && s.side ? "" : " disabled") + '>' + esc(G(g,"startRound")) + ' →</button>';
+      return frame(tx(g.title), b, "debate-me");
+    }
     if (tp && s.side) {
       var tmr = function (k) { return s.timer ? (T && T.kind === k ? timerBox(k, G(g, k === "dm1" ? "step1" : "step3")) : '<p class="sl2-btns"><button type="button" class="btn" data-gm="dm-timer" data-k="' + k + '">' + esc(G(g, "startTimer")) + "</button></p>") + (s.timeUp === k ? '<p class="gm-note">' + esc(G(g, "timeUp")) + "</p>" : "") : ""; };
-      b += '<section class="gm-prompt" aria-labelledby="gm-dmq"><p class="gm-big" id="gm-dmq" tabindex="-1">' + esc(tx(tp.question)) + '</p><p><b>' + esc(G(g, "yourSide")) + "</b> " + esc(G(g, s.side)) + "</p>" + (s.switched ? '<p class="gm-note">' + esc(G(g, "switched")) + "</p>" : "") + "</section>";
+      b += '<section class="gm-prompt" aria-labelledby="gm-dmq"><p class="gm-big" id="gm-dmq" tabindex="-1">' + esc(tx(tp.question)) + '</p><p><b>' + esc(G(g, "yourSide")) + "</b> " + esc(tx(tp.position[s.side])) + "</p>" + (s.switched ? '<p class="gm-note">' + esc(G(g, "switched")) + "</p>" : "") + "</section>";
+      if (i >= 2) b += recap("claimRecap", s.notes.claim, "recallClaim");
+      if (s.step === "claim") {
       b += '<section class="gm-step" aria-labelledby="gm-dm1"><h2 class="sl2-h2" id="gm-dm1" tabindex="-1">' + esc(G(g, "step1")) + "</h2><p>" + esc(G(g, "step1Lead")) + '</p><div class="gm-frame"><p>' + esc(G(g, "frame1")) + "</p></div>" + tmr("dm1") + dmNotes("claim", G(g, "notes")) +
         '<p class="sl2-small" id="gm-dm-nh">' + esc(G(g, "notesHint")) + "</p>";
-      if (s.step === "claim") b += '<p class="sl2-btns"><button type="button" class="btn primary" data-gm="dm-counter" aria-controls="gm-dm2">' + esc(G(g, "reveal")) + "</button></p>";
+      b += '<p class="sl2-btns"><button type="button" class="btn primary" data-gm="dm-counter">' + esc(G(g, "reveal")) + "</button></p>";
       b += "</section>";
-      if (s.step !== "claim") {
-        b += '<section class="gm-step" aria-labelledby="gm-dm2" id="gm-dm2"><h2 class="sl2-h2" id="gm-dm2h" tabindex="-1">' + esc(G(g, "step2")) + '</h2><div class="gm-opponent"><p class="app-eyebrow">' + esc(G(g, "opponent")) + '</p><p class="gm-opp-t">' + esc(tx(tp.counter[s.side])) + "</p></div></section>";
+      } else if (s.step === "counter") {
+        b += '<div class="dm-pair">';
+        b += '<section class="gm-step" aria-labelledby="gm-dm2h" id="gm-dm2"><h2 class="sl2-h2" id="gm-dm2h" tabindex="-1">' + esc(G(g, "step2")) + '</h2><div class="gm-opponent"><p class="app-eyebrow">' + esc(G(g, "opponent")) + '</p><p class="gm-opp-t">' + esc(tx(tp.counter[s.side])) + '</p><p class="sl2-small">' + esc(G(g,"fair")) + "</p></div></section>";
         b += '<section class="gm-step" aria-labelledby="gm-dm3"><h2 class="sl2-h2" id="gm-dm3">' + esc(G(g, "step3")) + "</h2><p>" + esc(G(g, "step3Lead")) + '</p><ul class="gm-frame gm-starters">' + g.text.starters.map(function (x) { return "<li>" + esc(tx(x)) + "</li>"; }).join("") + "</ul>" + tmr("dm3") + dmNotes("rebut", G(g, "rebutNotes")) +
-          '<p class="sl2-btns"><button type="button" class="btn" data-gm="dm-switch">' + esc(G(g, "switch")) + '</button> <button type="button" class="btn primary" data-gm="dm-reflect">' + esc(G(g, "reflect")) + "</button></p></section>";
+          '<p class="sl2-small" id="gm-dm-nh">' + esc(G(g, "notesHint")) + '</p></section></div>' +
+          '<p class="sl2-btns"><button type="button" class="btn" data-gm="dm-switch">' + esc(G(g, "switch")) + '</button> <button type="button" class="btn primary" data-gm="dm-reflect">' + esc(G(g, "reflect")) + "</button></p>";
       }
       if (s.step === "reflect") {
-        b += '<section class="gm-step" aria-labelledby="gm-dm4"><h2 class="sl2-h2" id="gm-dm4" tabindex="-1">' + esc(G(g, "step4")) + '</h2><fieldset class="app-fs gm-fs"><legend>' + esc(G(g, "reflectQ")) + "</legend>" +
+        b += '<section class="gm-step" aria-labelledby="gm-dm4"><h2 class="sl2-h2" id="gm-dm4" tabindex="-1">' + esc(G(g, "step4")) + '</h2>' +
+          recap("step2", tx(tp.counter[s.side]), "step2") + recap("step3", s.notes.rebut, "recallRebut") +
+          '<fieldset class="app-fs gm-fs"><legend>' + esc(G(g, "reflectQ")) + "</legend>" +
           [["mine", "rMine"], ["theirs", "rTheirs"], ["rebut", "rRebut"]].map(function (v) { return '<label class="app-radio"><input type="radio" name="gm-dm-refl" value="' + v[0] + '" data-gm-dm-refl' + (s.refl === v[0] ? " checked" : "") + "> " + esc(G(g, v[1])) + "</label>"; }).join("") + "</fieldset>" +
           (s.refl ? '<p class="gm-note" id="gm-dm-rf" tabindex="-1">' + esc(G(g, "reflectFollow")) + "</p>" : "") +
           '<p class="sl2-btns"><button type="button" class="btn" data-gm="dm-switch">' + esc(G(g, "switch")) + '</button> <button type="button" class="btn primary" data-gm="dm-new">' + esc(G(g, "newTopic")) + "</button></p></section>";
       }
     }
-    b += '<p class="sl2-small">' + esc(G(g, "fair")) + '</p><p class="sl2-btns gm-restart"><button type="button" class="btn" data-gm="restart">' + esc(U("startOver")) + "</button></p>";
+    b += '<p class="sl2-btns gm-restart"><button type="button" class="btn" data-gm="dm-back">← ' + esc(G(g,"back")) + '</button> <button type="button" class="btn" data-gm="restart">' + esc(U("startOver")) + "</button></p>";
     return frame(tx(g.title), b, "debate-me");
   }
 
@@ -304,12 +330,12 @@
     view: function (r) {
       if (!D) return '<div class="wrap sl2 app-view" id="sl2-main"><p class="sl2-small" role="status">…</p></div>';
       var id = r.args && r.args[0];
-      if (id !== lastGame) { if (T) stopTimer(); if (lastGame === "debate-me") { S.dm.notes = { claim: "", rebut: "" }; } lastGame = id; }   // leaving a game stops its timer; Debate Me notes clear
+      if (id !== lastGame) { if (T) stopTimer(); if (lastGame === "debate-me") { resetDm(); } lastGame = id; }   // leaving a game stops its timer; Debate Me notes clear
       return id && VIEWS[id] && game(id) && !r.args[1] ? VIEWS[id]() : hub();
     },
     after: function () { var f = doc.querySelector("[data-gm-focus]"); if (f) f.removeAttribute("data-gm-focus"); }
   });
-  root.addEventListener("hashchange", function () { if (!/^#\/games\//.test(location.hash) && T) stopTimer(); });
+  root.addEventListener("hashchange", function () { if (!/^#\/games\//.test(location.hash) && T) stopTimer(); if (lastGame === "debate-me" && location.hash !== "#/games/debate-me") resetDm(); });
 
   function rerender(sel) { X.refresh(); if (sel) focusSel(sel); }
   doc.addEventListener("click", function (e) {
@@ -343,6 +369,8 @@
     if (a === "tt-level") { st.level = null; st.step = "see"; st.chunk = 0; st.wrapped = false; rerender("[data-gm-lvl]"); return; }
     // Debate Me
     var sd = S.dm, gd = game("debate-me");
+    if (a === "dm-start") { if (sd.topic && sd.side) { sd.step = "claim"; rerender("#gm-dmq"); } return; }
+    if (a === "dm-back") { stopTimer(); sd.timeUp = null; sd.step = {claim:"setup",counter:"claim",reflect:"counter"}[sd.step]; rerender("#gm-h"); return; }
     if (a === "dm-counter") { stopTimer(); sd.step = "counter"; rerender("#gm-dm2h"); return; }
     if (a === "dm-timer") { var dk = t.getAttribute("data-k"); sd.timeUp = null; startTimer(dk, gd.speakSec, function (skipped) { if (!skipped) { sd.timeUp = dk; say(G(gd, "timeUp")); } }); return; }
     if (a === "dm-switch") { stopTimer(); sd.side = sd.side === "for" ? "against" : "for"; sd.step = "claim"; sd.refl = null; sd.switched = true; sd.timeUp = null; sd.notes = { claim: "", rebut: "" }; rerender("#gm-dmq"); say(G(gd, "switched")); return; }
@@ -363,7 +391,7 @@
     if (t.matches("[data-gm-role]")) { var v = S.b2b.version; resetB2b(); S.b2b.version = v; S.b2b.role = t.value; rerender("[data-gm-role][value='" + t.value + "']"); return; }
     if (t.matches("[data-gm-dm-timer]")) { S.dm.timer = t.checked; if (!t.checked) stopTimer(); rerender("[data-gm-dm-timer]"); return; }   // page memory only, never stored
     if (t.matches("[data-gm-dm-topic]")) { stopTimer(); var tm0 = S.dm.timer; resetDm(); S.dm.timer = tm0; S.dm.topic = t.value; rerender("[data-gm-dm-topic][value='" + t.value + "']"); return; }
-    if (t.matches("[data-gm-dm-side]")) { stopTimer(); S.dm.side = t.value; S.dm.step = "claim"; S.dm.refl = null; S.dm.switched = false; S.dm.timeUp = null; rerender("[data-gm-dm-side][value='" + t.value + "']"); return; }
+    if (t.matches("[data-gm-dm-side]")) { stopTimer(); S.dm.side = t.value; S.dm.notes = {claim:"",rebut:""}; S.dm.step = "setup"; S.dm.refl = null; S.dm.switched = false; S.dm.timeUp = null; rerender("[data-gm-dm-side][value='" + t.value + "']"); return; }
     if (t.matches("[data-gm-dm-refl]")) { S.dm.refl = t.value; rerender("[data-gm-dm-refl][value='" + t.value + "']"); return; }
     if (t.matches("[data-gm-lvl]")) { S.tt.level = t.value; S.tt.step = "see"; S.tt.chunk = 0; S.tt.wrapped = false; rerender("[data-gm-lvl][value='" + t.value + "']"); say(G(game("tongue-twisters"), "updated")); return; }
     if (t.matches("[data-gm-cell]")) { S.b2b.grid[t.getAttribute("data-gm-cell")] = t.value; var td = t.closest("td"), svg = td && td.querySelector("svg"); if (td) { if (svg) svg.remove(); td.insertAdjacentHTML("afterbegin", shapeSvg(t.value)); } return; }   // no re-render: focus stays put
@@ -381,7 +409,8 @@
   }
   if (!doc.documentElement.getAttribute("data-m1beta")) { navLink(); root.addEventListener("hashchange", navLink); new MutationObserver(navLink).observe(doc.documentElement, { attributes: true, attributeFilter: ["lang"] }); }
   var css = doc.createElement("style");
-  css.textContent = ".gm-view .gm-cards{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}" +
+  css.textContent = ".gm-view .gm-mark{display:inline-grid;place-items:center;width:74px;height:74px;border-radius:22px;color:var(--ink);background:var(--wash);margin-bottom:16px;flex:none}.gm-mark svg{width:70%;height:70%}.gm-view h1 .gm-mark{width:1.28em;height:1.28em;margin:0 .32em 0 0;vertical-align:middle;border-radius:30%}[data-theme=dark] .gm-view .gm-mark{color:var(--night);background:var(--deep)}@media(prefers-reduced-motion:no-preference){.gm-mark{transition:transform .2s ease}.gm-card:hover .gm-mark,.gm-card:focus-within .gm-mark{transform:translateY(-3px) rotate(-4deg)}}" +
+    ".gm-view .gm-cards{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}" +
     ".gm-view .gm-card{margin:0;display:flex;flex-direction:column}.gm-view .gm-card h2{margin-top:0}.gm-view .gm-card p:last-child{margin-top:auto}" +
     ".gm-view .gm-opts{margin:8px 0 14px}.gm-view .gm-opts .sl2-small{margin:2px 0 0}" +
     ".gm-view .gm-prompt{border:2px solid var(--m1,#14666C);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--m1-tint,#E7F2F2)}" +
@@ -399,6 +428,8 @@
     ".gm-view .gm-tt-phrase{font-size:1.6rem}.gm-view .gm-chunks{margin:4px 0 8px;padding-left:1.6em}.gm-view .gm-chunks li{font-size:1.25rem;font-weight:600;line-height:1.5;margin:4px 0;padding:2px 8px;border-radius:8px}" +
     ".gm-view .gm-chunks li.is-now{outline:3px solid var(--m1,#14666C);outline-offset:1px}.gm-view .gm-chunk-now{font-size:2rem;line-height:1.3;overflow-wrap:anywhere}" +
     "@media (max-width:480px){.gm-view .gm-tt-phrase{font-size:1.35rem}.gm-view .gm-chunk-now{font-size:1.6rem}}" +
+    ".dm-recap{padding:12px 16px;margin:12px 0;border-inline-start:4px solid var(--m1,#6241cb);overflow-wrap:anywhere}.dm-recap p{margin:4px 0;white-space:pre-wrap}" +
+    ".dm-path,.dm-pair{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.gm-view .dm-path{padding:0;list-style:none;grid-template-columns:repeat(4,minmax(0,1fr));font-size:.9rem;font-weight:650}.dm-path li{border-top:5px solid var(--app-line,#dad6ed);padding:8px 0}.dm-path [aria-current]{border-color:var(--m1,#6241cb);font-weight:850}.gm-view[data-gm-game=debate-me] .app-radio{display:flex;align-items:center;gap:12px;border:1px solid var(--app-line,#dad6ed);border-radius:14px;padding:14px;margin:7px 0;cursor:pointer}.gm-view[data-gm-game=debate-me] .app-radio:has(:checked){outline:2px solid var(--m1,#6241cb)}.dm-pair>*{min-width:0}@media(max-width:740px){.dm-pair{grid-template-columns:1fr}.gm-view .dm-path{font-size:.77rem;gap:5px;overflow-wrap:anywhere}}" +
     // Debate Me: the practice opponent's card, rebuttal starters, optional notes
     ".gm-view .gm-opponent{border:2px dashed var(--app-line,#999);border-radius:14px;padding:12px 16px;margin:8px 0;background:var(--app-surface,transparent)}.gm-view .gm-opp-t{font-size:1.15rem;line-height:1.5;margin:4px 0}" +
     ".gm-view .gm-starters{list-style:none;padding:6px 12px}.gm-view .gm-starters li{margin:4px 0;font-weight:600}" +

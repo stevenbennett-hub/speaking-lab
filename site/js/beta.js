@@ -365,7 +365,7 @@
           if (!L.length) return '<li class="m1b-mod is-off" data-m1b-mod="' + n + '"><p class="m1b-modh"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span></p><p class="m1b-not">' + esc(NOTIN[e]) + "</p></li>";
           return '<li class="m1b-mod is-open' + (n === featured ? " ds-featured" : "") + '" data-m1b-mod="' + n + '"><h2 class="m1b-modh" id="m1b-m' + n + '-h"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span> <span class="m1b-tag' + (dr ? " m1b-drafttag" : "") + '">' + esc(dr ? DRAFT[e] : OPEN1[e]) + '</span></h2><details class="ds-module-lessons"' + (n === featured ? ' open' : '') + '><summary>' + esc(e ? "Lecciones del módulo" : "Module lessons") + '</summary><ul class="m1b-list" aria-labelledby="m1b-m' + n + '-h">' +
             L.map(function (l, j) { return (n === featured && j === 3 ? '<li class="ds-more"><details><summary title="' + esc(e ? "Más lecciones" : "More lessons") + '">' + esc(e ? "Mostrar "+(L.length-3)+" lecciones más" : "Show "+(L.length-3)+" more lessons") + '</summary><ul class="m1b-list">' : "") + '<li><a href="#/concept/' + encodeURIComponent(l.id) + '" lang="' + (e ? "es" : "en") + '">' + esc(n+"."+(j+1)+" · ")+esc((l.title && (e ? l.title.es : l.title.en)) || l.id) + "</a></li>"; }).join("") + (n === featured && L.length > 3 ? "</ul></details></li>" : "") +
-            (SCOPE && SCOPE.scoreTools && SCOPE.scoreTools.reviews.indexOf(n) >= 0 ? '<li class="m1b-revlink"><a href="#/review/u' + n + '" data-m1b-review="' + n + '">' + esc((n === 1 ? REV1 : REVN)[e]) + " →</a> <span class=\"m1b-tag m1b-drafttag\">" + esc(DRAFT[e]) + "</span></li>" : "") + "</ul></details></li>";
+            (SCOPE && SCOPE.scoreTools && SCOPE.scoreTools.reviews.indexOf(n) >= 0 ? '<li class="m1b-revlink"><a href="#/review/u' + n + '" data-m1b-review="' + n + '">' + esc((n === 1 ? REV1 : REVN)[e]) + " →</a>" + (n === 1 ? "" : " <span class=\"m1b-tag m1b-drafttag\">" + esc(DRAFT[e]) + "</span>") + "</li>" : "") + "</ul></details></li>";
         }).join("") +
         "</ol></section>";
     },
@@ -561,7 +561,7 @@
   /** Dec 13: a review-draft lesson says so under its title (Modules 2–6 on this preview only). */
   function markDraft() {
     var ur = doc.getElementById("ur-root");
-    if (ur && SCOPE && SCOPE.scoreTools && !ur.querySelector("[data-m1b-draft]") && ur.querySelector("h1, h2")) {
+    if (ur && !/^#\/review\/u1(?:$|[/?])/.test(root.location.hash) && SCOPE && SCOPE.scoreTools && !ur.querySelector("[data-m1b-draft]") && ur.querySelector("h1, h2")) {
       var q = doc.createElement("p"); q.className = "m1b-draftnote"; q.setAttribute("role", "note"); q.setAttribute("data-m1b-draft", ""); q.textContent = DNOTE2[es() ? 1 : 0];
       var hh = ur.querySelector("h1, h2"); hh.parentNode.insertBefore(q, hh.nextSibling);
     }
