@@ -1,0 +1,11 @@
+Certificate fonts (js/finish.js)
+
+cert-serif-700.woff, cert-serif-italic-400.woff: a subset of Playfair Display (Bold instance and Italic instance),
+renamed "Speak Up Cert Serif". Copyright 2017 The Playfair Display Project Authors.
+cert-sans-400.woff, cert-sans-700.woff: a subset of Lato (Regular and Bold), renamed "Speak Up Cert Sans".
+Copyright (c) 2010-2014 by tyPoland Lukasz Dziedzic.
+
+These are Modified Versions under the SIL Open Font License, Version 1.1 (https://openfontlicense.org). They were
+subset to Latin and Latin Extended and renamed, so they do not use the Reserved Font Names. Each file carries the
+full original copyright notice and the license in its own metadata (name table entries 0, 13 and 14), as the license
+allows. The full license texts are kept with the project's private review package.

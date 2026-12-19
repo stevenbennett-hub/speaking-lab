@@ -246,6 +246,7 @@
     if (p[0] === "m1beta" || p[0] === "start" || p[0] === "today") return true;
     if (p[0] === "learning" && root.SLSelfPace && (!p[1] || (p[1] === "sample" && p[2] && !p[4]))) return true;   // Dec 15 PRIVATE prototype: Today's Learning (js/selfpace.js sends students to #/today when its switch is off)
     if (p[0] === "progress") return true;                                         // Phase 1: My Progress
+    if (p[0] === "finish" && root.SLFinish && root.SLFinish.allowed(p)) return true;  // Dec 18 PRIVATE pilot: module finish line and certificates (js/finish.js)
     if (p[0] === "preferences" && !p[1]) return true;
     if (p[0] === "games" && (!p[1] || /^(impromptu|switch-sides|back-to-back|tongue-twisters)$/.test(p[1]) || (p[1] === "debate-me" && SCOPE && SCOPE.draftGames && SCOPE.draftGames.games.indexOf("debate-me") >= 0)) && !p[2]) return true;   // checkpoint 2: Speech Games (js/games.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
     if (p[0] === "about" && !p[1] && root.SLAbout) return true;                   // checkpoint 3: About Speaking Lab (js/about.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)

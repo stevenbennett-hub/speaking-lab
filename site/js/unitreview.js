@@ -18,7 +18,9 @@
   function pickQuiz(R, path, attempt) {
     var Z = R.quiz || {}, pool = arr(Z.pool).filter(function (q) { return onPath(q, path); }), seed = "u" + R.unit + "#" + path + "#" + attempt, out = [];
     // College pathway (Phase C review): each lesson's college-objective item is always included, then the rest of its share.
-    arr(R.lessons).forEach(function (l) {
+    /* Dec 18 (Steven, private draft): quizLessons are practice-only lessons (1.1, 1.8). Their questions join every set, but they
+       stay out of R.lessons, which also drives the Communication Essentials badge rule and the study plan's proficiency rows. */
+    arr(R.lessons).concat(arr(R.quizLessons)).forEach(function (l) {
       var mine = order(pool.filter(function (q) { return q.lesson === l; }), seed + l), col = mine.filter(function (q) { return q.path === "col"; });
       col.concat(mine.filter(function (q) { return col.indexOf(q) < 0; })).slice(0, Z.perLesson || 3).forEach(function (q) { out.push(q); });
     });
@@ -86,7 +88,7 @@
     var ids = {};
     arr(R.quiz && R.quiz.pool).forEach(function (q) {
       var w = "quiz " + q.id; if (ids[q.id]) e.push(w + " repeated"); ids[q.id] = 1;
-      if (arr(R.lessons).indexOf(q.lesson) < 0) e.push(w + ": lesson not in this module");
+      if (arr(R.lessons).indexOf(q.lesson) < 0 && arr(R.quizLessons).indexOf(q.lesson) < 0) e.push(w + ": lesson not in this module");
       two(q.prompt, w); two(q.explain, w);
       if (arr(q.options).filter(function (o) { return o.correct === true; }).length !== 1) e.push(w + ": exactly one correct option");
       arr(q.options).forEach(function (o) { two(o.text, w + " option " + o.id); });
@@ -96,7 +98,8 @@
       if (arr(st.options).filter(function (o) { return o.correct; }).length !== 1) e.push(s.id + " step " + (i + 1) + ": exactly one correct option");
       if (arr(st.skills).length < 1) e.push(s.id + " step " + (i + 1) + ": skills"); }); });
     ["hs", "col"].forEach(function (p) { var n = arr(R.quiz && R.quiz.pool).filter(function (q) { return onPath(q, p); }).length; if (n < (R.quiz && R.quiz.size || 25)) e.push(p + ": pool smaller than the quiz"); });
-    if (lessonIds) arr(R.lessons).forEach(function (l) { if (lessonIds.indexOf(l) < 0) e.push("lesson " + l + " missing"); });
+    if (lessonIds) arr(R.lessons).concat(arr(R.quizLessons)).forEach(function (l) { if (lessonIds.indexOf(l) < 0) e.push("lesson " + l + " missing"); });
+    arr(R.quizLessons).forEach(function (l) { if (arr(R.lessons).indexOf(l) >= 0) e.push("quiz lesson " + l + " is also a review lesson"); });
     return e;
   }
   var core = { readUnits: readUnits, pickQuiz: pickQuiz, optionOrder: optionOrder, choiceOrder: choiceOrder, grade: grade, emptyUnit: emptyUnit, readUnit: readUnit, recordAttempt: recordAttempt, achievement: achievement, studyPlan: studyPlan, validate: validate };

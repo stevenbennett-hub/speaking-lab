@@ -29,6 +29,7 @@
   "site",
   "tests/release.test.mjs",
   "tests/release-allowlist.json",
+  "tests/finish.test.mjs",
   "tests/media-baseline.json",
   ".github/workflows/deploy.yml",
   "RELEASE_NOTES.md"

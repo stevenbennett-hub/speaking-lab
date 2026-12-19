@@ -1,0 +1,51 @@
+{
+  "$comment": "Module finish screen, My Completion Certificate, My Learning Report and My Module Reflection (js/finish.js). Dec 18, 2026: Steven Bennett approved the Module 1 certificate design (16:20 CT) and, at 18:14 CT (relayed by Scout), Module 1 with the new English student wording for the next public development preview. 'status' stays 'pilot', so js/finish.js shows it on development preview builds only, never on the production student site, until Steven approves that separately. Only Module 1 is enabled; Modules 2-6 are configured off and need their own requirement lists, skills line and approval. New Spanish is a draft pending fluent review.",
+  "schema": 1,
+  "status": "pilot",
+  "wordingStatus": "English student wording (certificate skills line, finish line, report, reflection, worked example) approved by Steven Bennett, Dec 18, 2026, 18:14 CT (relayed by Scout), for the development preview. All new Spanish pending fluent review.",
+  "brand": { "en": "SPEAK UP STUDIO", "es": "SPEAK UP STUDIO", "$note": "Steven Bennett, Dec 18, 2026, 16:20 CT (relayed by Scout): keep SPEAK UP STUDIO on the certificate." },
+  "title": { "en": "Certificate of Completion", "es": "Certificado de finalización" },
+  "recognizes": { "en": "This certificate recognizes", "es": "Este certificado reconoce a" },
+  "instructor": { "name": "Steven Bennett", "role": { "en": "Speech & Debate Instructor", "es": "Instructor de Oratoria y Debate" }, "school": "Wyandotte High School" },
+  "dateLabel": { "en": "Completion date", "es": "Fecha de finalización" },
+  "refLabel": { "en": "Reference ID", "es": "ID de referencia" },
+  "refPrefix": "SUS",
+  "modules": {
+    "1": {
+      "on": true,
+      "file": "SpeakUpStudio-Module-01-Certificate.pdf",
+      "camp": 0,
+      "review": true,
+      "for": { "en": "for completing all {n} lessons, required practice activities, and the review for", "es": "por completar las {n} lecciones, las actividades de práctica requeridas y el repaso del" },
+      "titleSource": "data/units.json units[0].title, the official title (Steven, Dec 18, 16:20 CT: Talk to Me: The Communication Process)",
+      "requirementsApproved": "Steven, Dec 18, 16:20 CT: all 10 lessons (Practice participation) + one full Module Review practice set submitted at any score; After the Podium stays separate (not required).",
+      "skills": {
+        "en": "Practiced managing nerves, using vocal variety, crediting sources, and delivering a school improvement pitch from keywords.",
+        "es": "Practicó cómo manejar los nervios, usar la variedad vocal, dar crédito a las fuentes y presentar una propuesta de mejora escolar a partir de palabras clave."
+      },
+      "lessonSkills": {
+        "u1-classroom-orientation": { "en": "classroom routines and expectations", "es": "rutinas y expectativas de la clase" },
+        "u1-respectful-audience": { "en": "listening respectfully as an audience member", "es": "escuchar con respeto como parte del público" },
+        "u1-symbols-and-meaning": { "en": "how words and symbols carry meaning", "es": "cómo las palabras y los símbolos transmiten significado" },
+        "u1-transactional-communication": { "en": "the communication process", "es": "el proceso de comunicación" },
+        "u1-communication-barriers": { "en": "noticing barriers and using feedback", "es": "notar barreras y usar la retroalimentación" },
+        "u1-speech-anxiety": { "en": "managing nerves", "es": "manejar los nervios" },
+        "u1-delivery-fundamentals": { "en": "volume, pace, pauses and emphasis, with body language", "es": "volumen, ritmo, pausas y énfasis, con lenguaje corporal" },
+        "u1-speaking-way": { "en": "the six PVLEGS skills", "es": "las seis habilidades PVLEGS" },
+        "u1-ethical-communication": { "en": "crediting sources and responsible AI use", "es": "dar crédito a las fuentes y usar la IA con responsabilidad" },
+        "u1-keyword-rehearsal": { "en": "delivering a school improvement pitch from keywords", "es": "presentar una propuesta de mejora escolar a partir de palabras clave" }
+      }
+    },
+    "2": { "on": false }, "3": { "on": false }, "4": { "on": false }, "5": { "on": false }, "6": { "on": false }
+  },
+  "reflection": {
+    "prompt": { "en": "Which speaking skill improved most? Describe one activity that helped and how you’ll use that skill in your next speech.", "es": "¿Qué habilidad para hablar mejoró más? Describe una actividad que te ayudó y cómo usarás esa habilidad en tu próximo discurso." },
+    "example": { "en": "Managing my nerves improved most. In Speech Anxiety and Confidence, I practiced preparing a short opening and rehearsing it aloud, and pausing to breathe comfortably before I begin. In my next speech, I’ll rehearse my opening aloud the night before and take a comfortable breath before my first sentence.", "es": "Manejar mis nervios fue lo que más mejoró. En Ansiedad al hablar y confianza, practiqué preparar un inicio breve y ensayarlo en voz alta, y hacer una pausa para respirar con comodidad antes de comenzar. En mi próximo discurso, ensayaré mi inicio en voz alta la noche anterior y respiraré con comodidad antes de mi primera oración." },
+    "exampleSource": "u1-speech-anxiety: 'Prepare a short opening, rehearse aloud, or pause and breathe comfortably before you begin' (the lesson's own strategies; a fictional student's answer, not a real one)",
+    "starters": [
+      { "en": "The skill that improved most is…", "es": "La habilidad que más mejoró es…" },
+      { "en": "One activity that helped was… because…", "es": "Una actividad que me ayudó fue… porque…" },
+      { "en": "In my next speech, I will…", "es": "En mi próximo discurso, voy a…" }
+    ]
+  }
+}

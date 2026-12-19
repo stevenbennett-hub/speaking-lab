@@ -2,12 +2,19 @@
  "schema": 1,
  "unit": 1,
  "version": "0.3.0",
- "status": "draft",
+ "status": "approved",
  "review": {
-  "en": "draft",
+  "en": "approved",
   "es": "draft"
  },
- "updated": "2026-11-27",
+ "approval": {
+  "by": "Steven Bennett",
+  "date": "2026-12-18",
+  "time": "18:14 CT",
+  "relayedBy": "Scout",
+  "scope": "Module 1 approved, including the complete revised Module Review 0.3.0 (26-question practice sets from a pool of 50; p49 for 1.1 and p50 for 1.8 practice-only) and the new English student wording, for the next public development preview. Spanish stays a draft for the later fluent review, so the production filter (which needs both languages approved) still leaves this file out of the student site."
+ },
+ "updated": "2026-12-18",
  "authors": [
   "Claude (C12 Phase C draft for Mr. Bennett's review)"
  ],
@@ -853,7 +860,7 @@
   }
  ],
  "quiz": {
-  "size": 25,
+  "size": 26,
   "perLesson": 3,
   "pass": 80,
   "pool": [
@@ -3407,6 +3414,104 @@
      "lesson": "u1-symbols-and-meaning",
      "card": "c16"
     }
+   },
+   {
+    "id": "p49",
+    "lesson": "u1-classroom-orientation",
+    "objective": "learn",
+    "tier": 2,
+    "kind": "single",
+    "prompt": {
+     "en": "Help without taking over: Mateo loses his place during a partner rehearsal. He looks down at his notes and hasn’t asked for help. What should his partner do first?",
+     "es": "Ayudar sin tomar el control: Mateo pierde el hilo durante un ensayo en pareja. Mira sus notas y no ha pedido ayuda. ¿Qué debe hacer primero su compañero?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Whisper the next line so Mateo can keep going.",
+       "es": "Susurrarle la siguiente línea para que Mateo pueda seguir."
+      },
+      "correct": false
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Give Mateo a moment to find his place.",
+       "es": "Darle a Mateo un momento para encontrar dónde iba."
+      },
+      "correct": true
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Ask Mateo a new question to fill the silence.",
+       "es": "Hacerle a Mateo una pregunta nueva para llenar el silencio."
+      },
+      "correct": false
+     }
+    ],
+    "explain": {
+     "en": "A pause doesn’t mean Mateo is finished or needs someone to jump in. Give him a chance to pick up where he left off.",
+     "es": "Una pausa no significa que Mateo haya terminado ni que alguien deba intervenir. Dale la oportunidad de retomar donde se quedó."
+    },
+    "review": {
+     "lesson": "u1-classroom-orientation",
+     "card": "c02"
+    },
+    "status": {
+     "en": "approved by Steven Bennett, Dec 18, 2026, 18:14 CT (relayed by Scout), with the complete Module Review 0.3.0",
+     "es": "draft for fluent review"
+    }
+   },
+   {
+    "id": "p50",
+    "lesson": "u1-speaking-way",
+    "objective": "learn",
+    "tier": 2,
+    "kind": "single",
+    "prompt": {
+     "en": "PVLEGS: Use a pause to make a point. Maya says, “We asked for one volunteer. Twelve students showed up.” She wants the audience to notice the contrast. Where should she pause?",
+     "es": "PVLEGS: Usa una pausa para destacar una idea. Maya dice: «Pedimos un voluntario. Llegaron doce estudiantes». Quiere que el público note el contraste. ¿Dónde debe hacer la pausa?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "After “We asked.”",
+       "es": "Después de «Pedimos»."
+      },
+      "correct": false
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "After “Twelve students.”",
+       "es": "Después de «Llegaron doce estudiantes»."
+      },
+      "correct": false
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "After “one volunteer,” before the second sentence.",
+       "es": "Después de «un voluntario», antes de la segunda oración."
+      },
+      "correct": true
+     }
+    ],
+    "explain": {
+     "en": "The pause lets the first number sink in before the audience hears the surprise.",
+     "es": "La pausa deja que el público asimile el primer número antes de escuchar la sorpresa."
+    },
+    "review": {
+     "lesson": "u1-speaking-way",
+     "card": "c02"
+    },
+    "status": {
+     "en": "approved by Steven Bennett, Dec 18, 2026, 18:14 CT (relayed by Scout), with the complete Module Review 0.3.0",
+     "es": "draft for fluent review"
+    }
    }
   ]
  },
@@ -3450,5 +3555,21 @@
    "version": "0.1.0"
   },
   "date": "2026-11-30"
- }
+ },
+ "quizLessons": [
+  "u1-classroom-orientation",
+  "u1-speaking-way"
+ ],
+ "draftWork": [
+  {
+   "date": "2026-12-18",
+   "by": "Claude, at Steven Bennett's direction (17:57 CT, relayed by Scout)",
+   "note": "Private 0.3.0 review work: two practice-only questions added (p49 for 1.1, p50 for 1.8) through quizLessons; every set now holds 26 questions (3 for each of the 8 review lessons + these 2). Feedback appears only after the set is submitted, for missed questions. Practice only, never a grade. Version stays 0.3.0, status draft: the full review is not approved and nothing is published. Spanish is a draft for the fluent review."
+  },
+  {
+   "date": "2026-12-18",
+   "by": "Steven Bennett (18:14 CT, relayed by Scout)",
+   "note": "Module Review 0.3.0 approved in English for the development preview, including p49 and p50. Spanish remains a draft for the fluent review."
+  }
+ ]
 }
