@@ -664,7 +664,7 @@
     });
   }
   var host = doc.getElementById("sl2");
-  if (host) new MutationObserver(function () { if (ready) { fixProgress(); fixToday(); fixPrefs(); fixTheory(); markGames(); markAbout(); markDraft(); fixRestored(); fixArt(); markObj(); markClosedLabs(); } }).observe(host, { childList: true, subtree: true });
+  if (host) new MutationObserver(function () { if (ready) { fixGames(); fixProgress(); fixToday(); fixPrefs(); fixTheory(); markGames(); markAbout(); markDraft(); fixRestored(); fixArt(); markObj(); markClosedLabs(); } }).observe(host, { childList: true, subtree: true });
 
   /* ---------- Dec 14 (next preview): restored module pages ----------
      - The Heritage Month Research Hub (Module 3) as its own page, #/research-hub[/black|/hisp], drawn by the site's own hub
@@ -746,7 +746,7 @@
       .then(function (Ls) { LESSONS = Ls.filter(function (L) { if (!L) return false; var n = modOf(L.id); return L.status === "approved" || (n > 1 && SCOPE && SCOPE.draftModules.indexOf(n) >= 0 && L.status === "draft"); })
         .map(function (L) { return { id: L.id, title: L.title, mod: modOf(L.id), draft: L.status !== "approved" }; }); });
   }).catch(function () { LESSONS = []; }).then(function () {
-    ready = true; homeLink(); if(root.SLExpedition && root.SLExpedition.place) root.SLExpedition.place();
+    ready = true; homeLink(); fixGames(); if(root.SLExpedition && root.SLExpedition.place) root.SLExpedition.place();
     root.addEventListener("hashchange", guard); if(studio43()) return;
     // Choosing High school or College on the entrance re-draws without a hash change: check the address again afterwards.
     doc.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-sl2-path]")) setTimeout(guard, 0); });
