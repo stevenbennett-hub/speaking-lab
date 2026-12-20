@@ -357,10 +357,58 @@
       if (ab) { var last = gm || rs || pr || td; if (last.nextSibling !== ab) nav.insertBefore(ab, last.nextSibling); ab.textContent = es() ? "Acerca de Speaking Lab" : "About Speaking Lab"; markAbout(); }
     }
   }
+function open56(){
+ var host=doc.getElementById("open56");if(!host)return;
+ var t=function(a,b){return es()?b:a},names=t(["Warm-Up Round","Public Speaking Basics","Confidence Builder"],["Calentamiento","Hablar en público","Gana confianza"]),desc=t(["Answer five quick questions about speaking and listening.","Try three everyday situations and get feedback.","Try three short speaking exercises on your own."],["Responde cinco preguntas sobre cómo hablar y escuchar.","Practica con tres situaciones cotidianas y recibe comentarios.","Practica a solas con tres ejercicios orales breves."]);
+ var sets=[
+ t([
+ ["How can you help the back row hear you?","Speak a little louder.","Say the words faster.",0,"A stronger voice helps your words reach the back row."],
+ ["Where could you pause?","In the middle of a name.","After an important idea.",1,"A pause gives listeners time to think."],
+ ["You lose your place. What could you do?","Start the entire talk over.","Glance at your next keyword.",1,"One word can remind you of the next idea."],
+ ["How can you show that you’re listening?","Ask about a detail you heard.","Plan your own story as they talk.",0,"A question about a detail shows you followed the speaker."],
+ ["What helps you check how a speech sounds?","Read it silently twice.","Practice it out loud.",1,"Speaking aloud helps you notice where you stumble."]],
+ [["¿Cómo ayudas a quienes están al fondo a oírte?","Hablar un poco más fuerte.","Decir las palabras más rápido.",0,"Con más volumen, tu voz llega hasta el fondo."],
+ ["¿Cuándo conviene hacer una pausa?","En medio de un nombre.","Después de una idea importante.",1,"Una pausa da tiempo para pensar."],
+ ["Pierdes el hilo. ¿Qué puedes hacer?","Empezar todo desde el principio.","Mirar la siguiente palabra clave.",1,"Una palabra puede recordarte la siguiente idea."],
+ ["¿Cómo demuestras que escuchas?","Preguntar sobre un detalle que oíste.","Pensar en tu historia mientras hablan.",0,"Preguntar por un detalle demuestra que prestaste atención."],
+ ["¿Cómo compruebas cómo suena tu discurso?","Leerlo en silencio dos veces.","Ensayarlo en voz alta.",1,"Al hablar en voz alta descubres qué partes te cuestan."]]),
+ t([
+ ["Your club changed its meeting place. Which announcement is clearer?","Meet in the other room after school.","Meet in Room 12 at 3:15 today.",1,"A time and room number tell people exactly where to go and when."],
+ ["A partner says your slideshow is busy. What could you ask?","Which part was hard to follow?","Why don’t you like my work?",0,"Ask for a specific example before you decide what they meant."],
+ ["You’re introducing a hobby to beginners. What should come first?","Explain it with a familiar example.","List all the advanced techniques.",0,"Start with something your listeners already understand."]],
+ [["Tu club cambió de salón. ¿Qué anuncio es más claro?","Nos vemos en el otro salón después de clase.","Nos vemos hoy en el salón 12 a las 3:15.",1,"La hora y el número del salón indican cuándo y adónde ir."],
+ ["Alguien dice que tus diapositivas están recargadas. ¿Qué puedes preguntar?","¿Qué parte fue difícil de seguir?","¿Por qué no te gusta mi trabajo?",0,"Pide un ejemplo antes de suponer qué quiso decir."],
+ ["Explicas un pasatiempo a principiantes. ¿Cómo empiezas?","Con un ejemplo que ya conocen.","Con una lista de técnicas avanzadas.",0,"Empieza con algo que tu público ya entienda."]]),
+ t([["Start small","Choose something you can see. Say its name and describe one detail."],["Add a reason","Say what you use it for. Try “This helps me ___ because ___.”"],["Put it together","Say both ideas again. Pause between them. Which part felt easier the second time?"]],
+ [["Empieza con algo sencillo","Elige un objeto que veas. Di su nombre y describe un detalle."],["Añade una razón","Explica para qué lo usas. Prueba con «Esto me ayuda a ___ porque ___»."],["Une las ideas","Repite ambas ideas con una pausa entre ellas. ¿Qué te resultó más fácil la segunda vez?"]])];
+ var m=-1,i=0,chosen=-1,right=0;
+ function btn(action,label,primary){return '<button type="button" class="btn'+(primary?' primary':'')+'" style="margin:5px 5px 5px 0;white-space:normal;max-width:100%" data-open56="'+action+'">'+esc(label)+'</button>'}
+ function paint(focus){
+ var h='<h2 tabindex="-1">'+(m<0?t("Always Open","Siempre disponible"):names[m])+'</h2>';
+ if(m<0)h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:14px">'+names.map(function(name,j){return '<div class="sl2-card" style="padding:18px;display:flex;flex-direction:column;border-top:4px solid '+['#8667ed','#19978d','#e29733'][j]+'"><h3 style="margin:0">'+name+'</h3><p style="flex:1">'+desc[j]+'</p>'+btn(j,t("Start","Empezar")+" →",true).replace('data-open56','aria-label="'+t("Start ","Empezar ")+name+'" data-open56')+'</div>'}).join('')+'</div>';
+ else{
+ var a=sets[m],q=a[i];h+='<div class="sl2-card" style="padding:18px">';
+ if(!q)h+='<h3>'+t("Practice complete!","¡Práctica terminada!")+'</h3><p>'+(m===2?t("You practiced describing, explaining and pausing.","Practicaste cómo describir, explicar y hacer pausas."):right+' / '+a.length+t(" correct · Practice only"," correctas · Solo práctica"))+'</p>'+btn(m,t("Try again","Repetir"),true);
+ else{
+ h+='<b>'+t("Step ","Paso ")+(i+1)+' / '+a.length+'</b><h3>'+esc(q[0])+'</h3>';
+ if(m===2)h+='<p>'+esc(q[1])+'</p><p>'+t("Speak privately. Nothing is recorded.","Practica en privado. No se graba nada.")+'</p>';
+ else if(chosen<0)h+=btn("a",q[1])+btn("b",q[2]);
+ else h+='<p>'+t("You chose “","Elegiste «")+esc(q[chosen+1])+t("”","»")+'</p><p role="status" tabindex="-1"><b>'+(chosen===q[3]?t("Right. ","Correcto. "):t("Not quite. ","No exactamente. "))+ '</b>'+esc(q[4])+'</p>';
+ if(m===2||chosen>=0)h+=btn("next",i===a.length-1?t("Finish","Terminar"):t("Next →","Siguiente →"),true)
+ }
+ h+=btn("back",t("All activities","Todas las actividades"))+'</div>'
+ }
+ host.innerHTML=h;if(focus)(host.querySelector('[role=status]')||host.querySelector('h2')).focus()
+ }
+ host.onclick=function(e){var b=e.target.closest('[data-open56]');if(!b)return;var k=b.getAttribute('data-open56');
+ if(k==="a"||k==="b"){if(chosen>=0)return;chosen=k==="a"?0:1;if(chosen===sets[m][i][3])right++}
+ else{chosen=-1;if(k==="next")i++;else{m=k==="back"?-1:Number(k);i=right=0}}paint(true)};
+ paint(false)
+}
   root.SL2.addRoute("arena",{
-    view:function(){return '<div class="wrap sl2 app-view" id="sl2-main"><h1>'+ (es()?"Arena SkillScore":"SkillScore Arena")+'</h1><p>'+(es()?"Practica las lecciones que ya terminaste. Es opcional y no afecta tu nota ni tu certificado.":"Practice lessons you’ve finished. This is optional and won’t affect your grade or certificate.")+'</p><div id="arena55" aria-live="polite">…</div></div>'},
+    view:function(){return '<div class="wrap sl2 app-view" id="sl2-main"><h1>'+ (es()?"Arena SkillScore":"SkillScore Arena")+'</h1><p>'+(es()?"Elige una actividad para empezar. Es opcional y no afecta tu nota ni tu certificado.":"Start any activity below. Practice is optional and won’t affect your grade or certificate.")+'</p><div id="open56" data-notr></div><div id="arena55" aria-live="polite">…</div></div>'},
     after:function(){
-      var box=doc.getElementById("arena55"),api=root.SLLearn,sk=root.SLSkill,lg=es()?"es":"en",t55=function(a,b){return lg==="es"?b:a};
+      open56();var box=doc.getElementById("arena55"),api=root.SLLearn,sk=root.SLSkill,lg=es()?"es":"en",t55=function(a,b){return lg==="es"?b:a};
       if(!box)return;
       if(!api||!sk){box.textContent=t55("Reload to open practice.","Vuelve a cargar la página para practicar.");return}
       Promise.resolve(api.ready).then(function(){return api.moduleProgress(1,"hs")}).then(function(m){
@@ -376,7 +424,7 @@
           if(bank)h+='<button type="button" class="btn" data-a55="'+esc(x.lesson)+'">'+t55("SkillScore challenge","Desafío SkillScore")+'</button>';
           h+='</div>'
         });
-        if(!count)h+='<p>'+t55("Finish a lesson with a practice set to unlock it here.","Termina una lección con actividades de práctica para desbloquearla aquí.")+'</p>';
+        if(!count)h+='<p>'+t55("Use the activities above anytime. Lesson challenges appear here as you finish each eligible lesson.","Las actividades de arriba siempre están disponibles. Aquí aparecerán los desafíos de las lecciones que termines.")+'</p>';
         box.innerHTML=h+'<p><a href="#/m1beta">'+t55("My Modules","Mis módulos")+'</a></p>';
         box.onclick=function(e){
           var a=e.target.closest("[data-a55]");if(!a)return;
