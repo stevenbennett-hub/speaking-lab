@@ -717,7 +717,7 @@
     if (!/^#\/games\/?$/.test(location.hash)) return;
     var ul = doc.querySelector("#sl2 .gm-cards"); if (!ul || ul.querySelector("[data-m1b-wheel]")) return;
     var e = es() ? 1 : 0, li = doc.createElement("li"); li.className = "app-card gm-card"; li.setAttribute("data-m1b-wheel", "");
-    li.innerHTML = '<h2 class="sl2-h2">' + esc(GTX.wheelH[e]) + "</h2><p>" + esc(GTX.wheelD[e]) + '</p><p><a class="btn primary" href="#/labs/implab">' + esc(GTX.wheelGo[e]) + "</a></p>";
+    li.innerHTML = '<span class="gm-mark" aria-hidden="true" style="background:#eee9ff;overflow:hidden"><img src="media/arcade/topic-wheel.webp" width="74" height="74" style="display:block;width:100%;height:100%" alt=""></span><h2 class="sl2-h2">' + esc(GTX.wheelH[e]) + "</h2><p>" + esc(GTX.wheelD[e]) + '</p><p><a class="btn primary" href="#/labs/implab">' + esc(GTX.wheelGo[e]) + "</a></p>";
     ul.appendChild(li);
   }
   var GTX = { wheelH: ["Impromptu Speaking Challenge: the wheel", "Reto de discurso improvisado: la ruleta"], wheelD: ["The original wheel: spin for a topic, plan with the timer, speak, then reflect.", "La ruleta original: gira para obtener un tema, planea con el temporizador, habla y luego reflexiona."], wheelGo: ["Spin the wheel", "Girar la ruleta"] };   // draft wording
