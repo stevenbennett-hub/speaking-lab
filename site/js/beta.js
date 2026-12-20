@@ -215,7 +215,7 @@
     // completed, the introduction, Back up my progress and My Learning Journey (Module 1's 10 lessons and 3 lesson badges)
     // stay; the course-wide counters, the six-module table, the 14 course badges and the certificate, portfolio, print and
     // growth panels are hidden on this build. Nothing is computed, stored or scored differently.
-    "html.sl-m1beta #sl2 .app-ach>:not(.app-eyebrow):not(h1):not(.sl2-meta):not(#m1b-recent):not(#xpd-exp):not(.sl2-lead):not(.sl2-btns):not(#sk-journey){display:none!important}" +
+    "html.sl-m1beta #sl2 .app-ach>:not(.app-eyebrow):not(h1):not(.sl2-meta):not(#badges44):not(#m1b-recent):not(#xpd-exp):not(.sl2-lead):not(.sl2-btns):not(#sk-journey){display:none!important}" +
     "html.sl-m1beta #sl2 .app-ach>.sl2-btns>:not([data-mywork]){display:none!important}" +
     // Dec 10 (22:34): the unit line ("Communication Essentials … Module 1 Review") needs Module Review, which this beta omits.
     "html.sl-m1beta .sk-unitline{display:none!important}" +
@@ -374,7 +374,7 @@
           var L = LESSONS.filter(function (l) { return l.mod === n; }), dr = L.some(function (l) { return l.draft; });
           if (!L.length) return '<li class="m1b-mod is-off" data-m1b-mod="' + n + '"><p class="m1b-modh"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span></p><p class="m1b-not">' + esc(NOTIN[e]) + "</p></li>";
           return '<li class="m1b-mod is-open' + (n === featured ? " ds-featured" : "") + '" data-m1b-mod="' + n + '"><h2 class="m1b-modh" id="m1b-m' + n + '-h"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span> <span class="m1b-tag' + (dr ? " m1b-drafttag" : "") + '">' + esc(dr ? DRAFT[e] : OPEN1[e]) + '</span></h2><details class="ds-module-lessons"' + (n === featured ? ' open' : '') + '><summary>' + esc(e ? "Lecciones del módulo" : "Module lessons") + '</summary><ul class="m1b-list" aria-labelledby="m1b-m' + n + '-h">' +
-            L.map(function (l, j) { if(n===2 && (l.id==="u2-topic-and-purpose" || l.id==="u2-credible-sources")) l=Object.assign({},l,{title:l.id==="u2-topic-and-purpose"?{en:"Black History Month Topic Gallery",es:"Galería de temas del Mes de la Historia Negra"}:{en:"Build Your Speech Plan",es:"Planifica tu discurso"}}); return (n === featured && j === 3 ? '<li class="ds-more"><details><summary title="' + esc(e ? "Más lecciones" : "More lessons") + '">' + esc(e ? "Mostrar "+(L.length-3)+" lecciones más" : "Show "+(L.length-3)+" more lessons") + '</summary><ul class="m1b-list">' : "") + '<li><a href="#/concept/' + encodeURIComponent(l.id) + '" lang="' + (e ? "es" : "en") + '">' + esc(n+"."+(j+1)+" · ")+esc((l.title && (e ? l.title.es : l.title.en)) || l.id) + "</a></li>"; }).join("") + (n === featured && L.length > 3 ? "</ul></details></li>" : "") +
+            L.map(function (l, j) { if(n===2 && (l.id==="u2-topic-and-purpose" || l.id==="u2-credible-sources")) l=Object.assign({},l,{title:l.id==="u2-topic-and-purpose"?{en:"Black History Month Topic Gallery",es:"Galería de temas del Mes de la Historia Negra"}:{en:"Build Your Speech Plan",es:"Planifica tu discurso"}}); return (n === featured && j === 3 ? '<li class="ds-more"><details><summary title="' + esc(e ? "Más lecciones" : "More lessons") + '">' + esc(e ? "Mostrar "+(L.length-3)+" lecciones más" : "Show "+(L.length-3)+" more lessons") + '</summary><ul class="m1b-list">' : "") + '<li><a href="#/concept/' + encodeURIComponent(l.id) + '" lang="' + (e ? "es" : "en") + '">' + (earned44(l.id)?"🏅 ":"")+esc(n+"."+(j+1)+" · ")+esc((l.title && (e ? l.title.es : l.title.en)) || l.id) + "</a></li>"; }).join("") + (n === featured && L.length > 3 ? "</ul></details></li>" : "") +
             (SCOPE && SCOPE.scoreTools && SCOPE.scoreTools.reviews.indexOf(n) >= 0 ? '<li class="m1b-revlink"><a href="#/review/u' + n + '" data-m1b-review="' + n + '">' + esc((n === 1 ? REV1 : REVN)[e]) + " →</a>" + (n === 1 ? "" : " <span class=\"m1b-tag m1b-drafttag\">" + esc(DRAFT[e]) + "</span>") + "</li>" : "") + "</ul></details></li>";
         }).join("") +
         "</ol></section>";
@@ -500,10 +500,10 @@
     var L = finishedList(), X = root.SL2, e = es() ? 1 : 0, j = justId();
     var title = function (id) { var l = LESSONS.filter(function (x) { return x.id === id; })[0]; return (l && l.title && (e ? l.title.es : l.title.en)) || id; };
     var when = function (iso) { try { return X.fmtLong ? X.fmtLong(iso) : iso; } catch (er) { return iso; } };
-    return '<h2 class="sl2-h2" id="m1b-recent-h">' + esc(t("recent")) + "</h2>" + (L === null ? "" : !L.length ? '<p class="sl2-small">' + esc(t("none")) + "</p>" :
+    return '<h2 class="sl2-h2" id="m1b-recent-h">' + esc(t("recent")) + "</h2>" + (L === null ? "" : !L.length ? (earned44("u2-topic-and-purpose")||earned44("u2-credible-sources") ? '<p>'+ (e?"Tus insignias del proyecto están arriba.":"Your speech project badges are shown above.")+'</p>' : '<p class="sl2-small">' + esc(t("none")) + "</p>") :
       '<ul>' + L.map(function (x) {
         return '<li data-m1b-done="' + esc(x.id) + '"><span class="m1b-lt" lang="' + (e ? "es" : "en") + '">' + esc(title(x.id)) + (x.id === j ? ' <span class="m1b-tag">' + esc(t("just")) + "</span>" : "") + "</span>" +
-          '<span class="sl2-small">' + esc(t("finished")) + " · " + esc(when(x.on)) + "</span>" +
+          '<span class="sl2-small">' + (modOf(x.id)>1?(e?"🏅 Insignia obtenida · ":"🏅 Badge earned · "):"")+esc(t("finished")) + " · " + esc(when(x.on)) + "</span>" +
           '<a href="#/concept/' + encodeURIComponent(x.id) + '/challenge">' + esc(t("back")) + '<span class="sr"> ' + esc(title(x.id)) + "</span></a></li>";
       }).join("") + "</ul>");
   }
@@ -534,7 +534,37 @@
   function fixTheory() {
     Array.prototype.forEach.call(doc.querySelectorAll("#sl2 a[href='#/theory']"), function (a) { a.setAttribute("href", "#/resources"); a.setAttribute("data-m1b-lib", ""); });
   }
+  function earned44(id){
+    var number=id==="u2-topic-and-purpose"?"2.3":id==="u2-credible-sources"?"2.4":null;
+    if(!number)return false;
+    for(var i=0;i<2;i++)try{
+      var r=JSON.parse(root[i?"sessionStorage":"localStorage"].getItem("sl30:"+number));
+      if(!r)continue;
+      var q=JSON.parse(r.memory||"{}").l;
+      q=q&&q[number==="2.3"?id:"u2-plan"];
+      return !!(r.num===number && r.complete===true && q && q.qc1 && q.qc2);
+    }catch(ignore){}
+    return false;
+  }
+  function badges44(){
+    var main=doc.querySelector("#sl2 .app-ach");if(!main)return;
+    var en=!es(), ids=["u2-topic-and-purpose","u2-credible-sources"], earned=ids.map(earned44);
+    var key=[en].concat(earned).join("-"), section=main.querySelector("#badges44");
+    if(section && section.dataset.state===key)return;
+    if(!section){
+      section=doc.createElement("section"); section.id="badges44";section.className="m1b-recent";
+      var head=main.querySelector("h1"); if(head)head.after(section);else main.prepend(section);
+    }
+    section.dataset.state=key;
+    section.innerHTML='<h2 class="sl2-h2">'+(en?"Module 2 · Speech project badges":"Módulo 2 · Insignias del proyecto")+'</h2><ul>'+ids.map(function(id,i){
+      var name=i?(en?"Speech Planner":"Planificación del discurso"):(en?"Topic Explorer":"Exploración del tema");
+      return '<li><a href="#/concept/'+id+'"><b>'+(earned[i]?'🏅 ':'')+'2.'+(3+i)+' · '+name+'</b></a><span>'+(earned[i]?(en?"✓ Badge earned":"✓ Insignia obtenida"):(en?"Finish both Quick Check questions to earn this badge.":"Responde las dos preguntas de repaso para ganar esta insignia."))+'</span></li>';
+    }).join("")+'</ul>';
+  }
+  root.addEventListener("pageshow",badges44);
+  root.addEventListener("storage",function(e){if(!e.key||/^sl30:/.test(e.key))badges44();});
   function fixProgress() {
+    badges44();
     var main = doc.querySelector("#sl2 .app-ach"); if (!main) return;
     var box = doc.getElementById("m1b-recent"), lg = es() ? "es" : "en", key = lg + "|" + (location.hash || "");
     if (!box) {
