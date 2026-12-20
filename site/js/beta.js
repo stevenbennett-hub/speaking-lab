@@ -316,7 +316,17 @@
     return home();   // #/modules and everything omitted: the beta home
   }
   root.SLBeta = { allowed: function (h) { return allowed(h); } };   // Dec 16: Resources V2 asks which addresses this review carries
-  function guard() { if (ready && !allowed(location.hash)) location.replace(landing(location.hash)); }
+  function studio43() {
+    var match = /^#\/concept\/u2-(topic-and-purpose|credible-sources)\/?$/.exec(location.hash);
+    if(!match) return false;
+    var target = new URL("speech-v43.html",location.href);
+    target.search = location.search;
+    target.searchParams.set("lang",es()?"es":"en");
+    target.hash = match[1]==="topic-and-purpose"?"2.3":"2.4";
+    location.replace(target.href);
+    return true;
+  }
+  function guard() { if(studio43()) return; if (ready && !allowed(location.hash)) location.replace(landing(location.hash)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function homeLink() {
     var nav = doc.querySelector("header nav.links"), a = nav && nav.querySelector("a[href='#/'], a[href='#/m1beta']");
@@ -364,7 +374,7 @@
           var L = LESSONS.filter(function (l) { return l.mod === n; }), dr = L.some(function (l) { return l.draft; });
           if (!L.length) return '<li class="m1b-mod is-off" data-m1b-mod="' + n + '"><p class="m1b-modh"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span></p><p class="m1b-not">' + esc(NOTIN[e]) + "</p></li>";
           return '<li class="m1b-mod is-open' + (n === featured ? " ds-featured" : "") + '" data-m1b-mod="' + n + '"><h2 class="m1b-modh" id="m1b-m' + n + '-h"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span> <span class="m1b-tag' + (dr ? " m1b-drafttag" : "") + '">' + esc(dr ? DRAFT[e] : OPEN1[e]) + '</span></h2><details class="ds-module-lessons"' + (n === featured ? ' open' : '') + '><summary>' + esc(e ? "Lecciones del módulo" : "Module lessons") + '</summary><ul class="m1b-list" aria-labelledby="m1b-m' + n + '-h">' +
-            L.map(function (l, j) { return (n === featured && j === 3 ? '<li class="ds-more"><details><summary title="' + esc(e ? "Más lecciones" : "More lessons") + '">' + esc(e ? "Mostrar "+(L.length-3)+" lecciones más" : "Show "+(L.length-3)+" more lessons") + '</summary><ul class="m1b-list">' : "") + '<li><a href="#/concept/' + encodeURIComponent(l.id) + '" lang="' + (e ? "es" : "en") + '">' + esc(n+"."+(j+1)+" · ")+esc((l.title && (e ? l.title.es : l.title.en)) || l.id) + "</a></li>"; }).join("") + (n === featured && L.length > 3 ? "</ul></details></li>" : "") +
+            L.map(function (l, j) { if(n===2 && (l.id==="u2-topic-and-purpose" || l.id==="u2-credible-sources")) l=Object.assign({},l,{title:l.id==="u2-topic-and-purpose"?{en:"Black History Month Topic Gallery",es:"Galería de temas del Mes de la Historia Negra"}:{en:"Build Your Speech Plan",es:"Planifica tu discurso"}}); return (n === featured && j === 3 ? '<li class="ds-more"><details><summary title="' + esc(e ? "Más lecciones" : "More lessons") + '">' + esc(e ? "Mostrar "+(L.length-3)+" lecciones más" : "Show "+(L.length-3)+" more lessons") + '</summary><ul class="m1b-list">' : "") + '<li><a href="#/concept/' + encodeURIComponent(l.id) + '" lang="' + (e ? "es" : "en") + '">' + esc(n+"."+(j+1)+" · ")+esc((l.title && (e ? l.title.es : l.title.en)) || l.id) + "</a></li>"; }).join("") + (n === featured && L.length > 3 ? "</ul></details></li>" : "") +
             (SCOPE && SCOPE.scoreTools && SCOPE.scoreTools.reviews.indexOf(n) >= 0 ? '<li class="m1b-revlink"><a href="#/review/u' + n + '" data-m1b-review="' + n + '">' + esc((n === 1 ? REV1 : REVN)[e]) + " →</a>" + (n === 1 ? "" : " <span class=\"m1b-tag m1b-drafttag\">" + esc(DRAFT[e]) + "</span>") + "</li>" : "") + "</ul></details></li>";
         }).join("") +
         "</ol></section>";
@@ -724,7 +734,7 @@
         .map(function (L) { return { id: L.id, title: L.title, mod: modOf(L.id), draft: L.status !== "approved" }; }); });
   }).catch(function () { LESSONS = []; }).then(function () {
     ready = true; homeLink();
-    root.addEventListener("hashchange", guard);
+    root.addEventListener("hashchange", guard); if(studio43()) return;
     // Choosing High school or College on the entrance re-draws without a hash change: check the address again afterwards.
     doc.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-sl2-path]")) setTimeout(guard, 0); });
     if (!allowed(location.hash)) location.replace(landing(location.hash)); else if (/^#\/(m1beta|progress|resources)/.test(location.hash)) root.SL2.refresh && root.SL2.refresh();
