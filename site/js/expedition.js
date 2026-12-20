@@ -73,6 +73,7 @@
   function path() { try { return X().path && X().path() === "col" ? "col" : "hs"; } catch (e) { return "hs"; } }
 
   /* ---------- read the records (nothing is written) ---------- */
+  function lockerEarned49(){try{return root.localStorage.getItem('speakup-locker49')==='earned'}catch(ignore){return false}}
   function projectWins() {
     return ["u2-topic-and-purpose","u2-credible-sources"].map(function(id){return !!(root.SLBeta && root.SLBeta.projectEarned && root.SLBeta.projectEarned(id));});
   }
@@ -102,6 +103,7 @@
           claim:es()?"Completa la lección y responde las dos preguntas de repaso.":"Finish the lesson and answer both Quick Check questions.",
           icon:i?"M7 4H25V28H7Z M11 10H21 M11 16H21 M11 22H18":"M23 13a10 10 0 1 1-20 0 10 10 0 1 1 20 0M20 20L29 29"});
       });
+      if(root.SLBeta && root.SLBeta.catalog47)badges.push({id:"locker49",lesson:"u1-symbols-and-meaning",name:tx47("Identity Unlocked","Identidad desbloqueada"),claim:tx47("In 1.3, open an item in Maya’s locker and answer the basketball question. This badge is for practice only.","En 1.3, abre un objeto del casillero de Maya y responde la pregunta sobre el balón. Esta insignia es solo de práctica."),icon:"M7 4H25V28H7Z M11 9H21 M11 13H21 M11 20V23",earned:lockerEarned49(),L:byId["u1-symbols-and-meaning"]||null});
       var nextL = E.lesson ? byId[E.lesson] : null;
       if (!nextL) nextL = lessons.filter(function (l) { return !l.complete; })[0] || null;
       var done = lessons.filter(function (l) { return l.complete; }).length;
@@ -180,8 +182,8 @@
         if(started)latestProject=x.id
         name=j?tx47("Build Your Speech Plan","Planifica tu discurso"):tx47("Discover Your Person","Descubre a tu protagonista")
       }
-      var badge=M.badges.find(function(b){return b.lesson===x.id&&b.earned})
-      a.push({id:x.id,title:name,number:x.mod+"."+(a.length+1),done:!!done,started:started||!!(orig&&orig.viewed),badge:badge&&badge.name})
+      var badge=M.badges.filter(function(b){return b.lesson===x.id&&b.earned}).map(function(b){return b.name}).join(" · ")
+      a.push({id:x.id,title:name,number:x.mod+"."+(a.length+1),done:!!done,started:started||!!(orig&&orig.viewed),badge:badge})
     })
     var all=[].concat.apply([],groups)
     if(latestProject && !latest.startsWith("u2-") && !(records[latest]||{}).viewed && !(native[latest]||{}).viewed)latest=latestProject
@@ -284,7 +286,7 @@
     if (!/^#\/progress(\/|$)/.test(location.hash || "")) return;
     var main = doc.querySelector("#sl2 .app-ach"); if (!main || BUSY) return;
     var box = doc.getElementById("xpd-exp"), k = (es() ? "es" : "en") + "|" + (dark() ? "d" : "l") + "|" + (location.hash || "");
-    k += "|" + list47().length + "|" + projectWins().join("-");
+    k += "|" + list47().length + "|" + projectWins().join("-")+"|"+lockerEarned49();
     var rc = doc.getElementById("m1b-recent");   // the Expedition leads the page: before "Recently completed" (js/beta.js)
     if (box && rc && rc.parentNode === main && (box.compareDocumentPosition(rc) & 2)) main.insertBefore(box, rc);
     if (box && box.getAttribute("data-k") === k) return;

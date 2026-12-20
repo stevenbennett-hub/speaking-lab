@@ -1718,6 +1718,50 @@
   /* Symbols and Meaning candidate (Nov 29): the Symbol Lab. Four words, each with its shared definition and possible
      associations to explore (including "no particular feeling" and "prefer not to answer"). Choices are toggles on the
      screen only: nothing is stored, sent, scored or required, and no one is asked to explain a personal experience. */
+  function locker49(spanish,print) {
+    var t=function(en,es){return spanish?es:en};
+    var url='https://docs.google.com/presentation/d/'+t('1XqkGCrVo6dEy7mQGwZ_tqkz6cHkUo05INguN2wuPj6M','1ZWBgWO699pKUlL4UU31tRVqwsCmQOa1l7I_sXwRFaow')+'/copy';
+    var objects=[
+      ['🎸','Guitar','Guitarra','My grandpa taught me my first song.','Mi abuelo me enseñó mi primera canción.'],
+      ['🏀','Basketball','Balón','I met my best friend playing basketball.','Conocí a mi mejor amiga jugando al baloncesto.'],
+      ['📚','Books','Libros','Mysteries make me feel like a detective.','Las novelas de misterio me hacen sentir detective.'],
+      ['🎓','Cap','Birrete','I want to be the first in my family to go to college.','Quiero ser la primera de mi familia en ir a la universidad.'],
+      ['🐶','Dog','Perro','Caring for my rescue dog taught me patience.','Cuidar a mi perro adoptado me enseñó a tener paciencia.'],
+      ['🚲','Bike','Bicicleta','I learned to fix a flat so I could ride to school.','Aprendí a reparar una llanta para ir a la escuela en bici.'],
+      ['🌱','Plant','Planta','My first tomato grew in a cup by the window.','Mi primer tomate creció en un vaso junto a la ventana.'],
+      ['🎧','Music','Música','Music calms me down before I speak.','La música me calma antes de hablar.'],
+      ['📷','Camera','Cámara','I love finding new angles in my neighborhood.','Me encanta fotografiar mi barrio desde distintos ángulos.'],
+      ['🌎','Globe','Globo','I dream of seeing the northern lights.','Sueño con ver la aurora boreal.']
+    ];
+    var task=t('Make one slide with at least 10 items that represent you. Choose only things you feel comfortable sharing. Drawings and icons are welcome. Personal photos are optional.','Crea una diapositiva con al menos 10 objetos que te representen. Comparte solo lo que te resulte cómodo. Puedes usar dibujos e íconos. Las fotos personales son opcionales.');
+    var present=t('Introduce yourself to the class and explain your items. You must present to earn the speech points.','Preséntate ante la clase y explica tus objetos. Debes exponer para recibir los puntos de la presentación.');
+    var head=t('My virtual locker','Mi casillero virtual');
+    if(print)return '<h3>'+head+'</h3><p>'+task+' '+present+'</p><p>'+url+'</p>';
+    var won=false;try{won=root.localStorage.getItem('speakup-locker49')==='earned'}catch(ignore){}
+    return '<section class="vl49" data-notr lang="'+t('en','es')+'"><style>'+
+    '.vl49{margin:20px 0;padding:clamp(12px,2vw,24px);border:1px solid #9185d3;border-radius:20px;line-height:1.45}.vl49 *{box-sizing:border-box}.vl49 h3,.vl49 h4{margin:8px 0;font-weight:800}.vl49 h3{font-size:1.55em}.vl49 p{margin:8px 0 14px}.vl49 .rack{padding:12px;background:linear-gradient(130deg,#403383,#201941);border:4px solid #8976e2;border-radius:12px;box-shadow:inset 0 4px 9px #13073980}.vl49 .vent{width:64px;height:13px;border-block:3px solid #181031;background:linear-gradient(#0000 30%,#181031 30% 70%,#0000 70%);margin:0 auto 10px}.vl49 .slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.vl49 button{cursor:pointer;font:inherit;font-weight:650;min-height:44px;white-space:normal;overflow-wrap:anywhere;background:#faf9ff;color:#241b50;border:1px solid #bfb5e3;border-radius:11px;padding:9px}.vl49 .slots button{font-size:14px;padding:7px 2px;border-bottom:4px solid #b9b0e3}.vl49 button[aria-pressed=true]{background:#ffe49b;color:#332154;border-color:#db9410}.vl49 button:focus-visible,.vl49 a:focus-visible{outline:3px solid #f19721;outline-offset:2px}.vl49 .slots span{display:block;font-size:32px}.vl49 .maya{color:#fff;padding:12px 4px 1px;min-height:54px}.vl49 details{border-top:1px solid #978bc888;padding:13px 0}.vl49 summary{font-weight:750;cursor:pointer}.vl49 .answers{display:grid;gap:7px}.vl49 .answers button{text-align:left}.vl49 .go49{display:inline-block;color:white;background:#5032b4;border-radius:12px;padding:12px 16px;font-weight:700;margin-bottom:10px}.vl49 .award49:not([hidden]){display:flex;align-items:center;gap:14px;background:#322275;color:white;border-radius:13px;padding:12px;margin-top:12px}.vl49 .portrait49{position:relative;overflow:hidden;border-radius:10px;flex:none;width:68px;height:68px;background:white}.vl49 .portrait49:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#6e51cc 0 9px,#4b31a5 9px 12px);transform-origin:left;transform:scaleX(0)}@media(prefers-reduced-motion:no-preference){.vl49 .new49 .portrait49:after{animation:unlock49 1s ease-out}@keyframes unlock49{from{transform:scaleX(1)}to{transform:scaleX(0)}}}@media(max-width:650px){.vl49 .slots{grid-template-columns:repeat(2,minmax(0,1fr))}.vl49 .slots span{display:inline;font-size:20px;margin-right:4px}}'+
+    '</style><b>'+t('INTRODUCTION SPEECH','DISCURSO DE PRESENTACIÓN')+'</b><h3>'+head+'</h3><p>'+t('Maya chose ten symbols for her locker. Pick an object. What would you guess about Maya? Now read her story.','Maya eligió diez símbolos para su casillero. Elige un objeto. ¿Qué te imaginas sobre Maya? Ahora lee su historia.')+'</p>'+
+    '<div class="rack"><div class="vent"></div><div class="slots">'+objects.map(function(o){return '<button type="button" data-story="'+esc(t(o[3],o[4]))+'" aria-pressed="false"><span aria-hidden="true">'+o[0]+'</span>'+t(o[1],o[2])+'</button>'}).join('')+'</div><div class="maya" role="status">'+t('Choose an item to read Maya’s story.','Elige un objeto para leer la historia de Maya.')+'</div></div>'+
+    '<h4>'+t('One ball, two stories','Un balón, dos historias')+'</h4><p>'+t('For Maya, basketball means friendship. Jordan dreams of playing professionally. How can the same ball mean different things?','Para Maya, el baloncesto representa la amistad. Jordan sueña con jugar profesionalmente. ¿Cómo puede un mismo balón tener dos significados?')+'</p>'+
+    '<div class="answers">'+[
+    [t('Each person needs a different definition of basketball.','Cada persona necesita una definición distinta del baloncesto.'),t('Both know what a basketball is. What does each person connect it with?','Ambos saben qué es un balón. ¿Con qué lo relaciona cada uno?')],
+    [t('Their experiences shape what the ball represents to them.','Sus experiencias influyen en lo que el balón representa para cada persona.'),t('Exactly. The object is the same. Its personal meaning changes. Ask “What does it mean to you?”','Exacto. El objeto es el mismo. El significado personal cambia. Pregunta «¿Qué significa para ti?»')],
+    [t('The ball tells us both want the same career.','El balón indica que ambos quieren la misma profesión.'),t('Maya mentioned a friend. What did Jordan mention?','Maya habló de una amiga. ¿Qué mencionó Jordan?')]].map(function(o){return '<button type="button" data-answer49="'+esc(o[1])+'" aria-pressed="false">'+o[0]+'</button>'}).join('')+'</div><p role="status" class="reply49"></p>'+
+    '<details open><summary>'+t('Your turn · Make your locker','Tu turno · Crea tu casillero')+'</summary><p>'+t('In your journal, sketch three items and write what each means to you. Then open your copy in Google Slides.','Dibuja tres objetos en tu diario y escribe qué significa cada uno para ti. Luego abre tu copia en Presentaciones de Google.')+'</p><p>'+task+'</p><a class="go49" target="_blank" rel="noopener noreferrer" href="'+url+'">'+t('Make my locker ↗','Crear mi casillero ↗')+'</a><p>'+t('Already made a copy? Open it in Drive. Return to this tab to practice.','¿Ya hiciste una copia? Ábrela en Drive. Vuelve a esta pestaña para practicar.')+'</p></details>'+
+    '<details><summary>'+t('Practice with a partner or on your own','Practica en pareja o por tu cuenta')+'</summary><p>'+t('Point to one item. Explain why it belongs in your locker. Ask your partner what they learned about you.','Señala un objeto y explica por qué está en tu casillero. Pregunta a tu compañero qué aprendió de ti.')+'</p><ul>'+[t('Hi, I’m ___. My locker shows ___.','Hola, me llamo ___. Mi casillero muestra ___.'),t('I included ___ because ___.','Incluí ___ porque ___.'),t('Another thing I care about is ___.','Otra cosa que me importa es ___.'),t('I hope you remember ___ about me.','Espero que recuerden que ___.')].map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul></details><p><b>'+present+'</b></p><p>'+t('The Quick Check and journal are practice. The speech is a separate performance grade.','El repaso y el diario son de práctica. El discurso se califica aparte como presentación oral.')+'</p>'+
+    '<div class="award49" '+(won?'':'hidden')+'><span class="portrait49"><img alt="" width="68" height="68" src="media/companion/duke-portrait-256.webp"></span><div><b>'+t('Identity Unlocked','Identidad desbloqueada')+'</b><br>'+t('Locker practice badge · 1.3','Insignia de práctica · 1.3')+'</div></div></section>';
+  }
+  function lockerClick49(e){
+    var b=e.target.closest&&e.target.closest('.vl49 button');if(!b)return;
+    var host=b.closest('.vl49'),story=b.hasAttribute('data-story');
+    b.parentElement.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+    host.querySelector(story?'.maya':'.reply49').textContent=(story?'Maya · ':'')+b.getAttribute(story?'data-story':'data-answer49');
+    var award=host.querySelector('.award49');
+    if(award.hidden&&host.querySelector('[data-story][aria-pressed=true]')&&host.querySelector('[data-answer49][aria-pressed=true]')){
+      award.hidden=false;award.classList.add('new49');award.setAttribute('role','status');
+      try{root.localStorage.setItem('speakup-locker49','earned')}catch(ignore){}
+    }
+  }
   function symbolLabHtml(lab, o, forPrint) {
     var words = lab.words || [];
     if (forPrint) return '<ul class="lr-list">' + words.map(function (w) { return "<li><b>" + esc(plain(w.word, o)) + ":</b> " + esc(plain(w.denotation, o)) + "</li>"; }).join("") + "</ul>";
@@ -2031,6 +2075,7 @@
       var yes = e.kind !== "nonExample", why = forPrint ? '<p class="lr-whytext"><b>' + ui("why", o) + "</b> " + esc(plain(e.why, o)) + "</p>" : '<details class="lr-whybox"><summary>' + ui("why", o) + "</summary>" + T("p", e.why, o) + "</details>";
       var label = e.label && plain(e.label, o) ? esc(plain(e.label, o)) : ui(yes ? "example" : "nonExample", o);
       return '<li class="lr-exitem ' + (yes ? "is-yes" : "is-no") + '"><p class="lr-exlabel"><span aria-hidden="true">' + (yes ? ICONS.yes : ICONS.no) + "</span> " + label + "</p>" + T("p", e.text, o, "lr-extext") + why + "</li>"; }).join("") + "</ul>" + (scen ? "</details>" : ""));
+    if (L && L.id === "u1-symbols-and-meaning" && c.id === "c07") out.push(locker49(o.lang === "es",forPrint));
     if (c.type === "practice" && c.symbolLab) out.push(symbolLabHtml(c.symbolLab, o, forPrint));
     // PRIVATE pilot (Dec 15): a Practice Studio placed on this card (js/practice-studio.js) replaces the card's prompt on screen;
     // print keeps the card's own text. The card's Continue rule is unchanged.
@@ -2922,6 +2967,7 @@
         draw();
       });
     }
+    root.document.addEventListener("click",lockerClick49);
     // Symbol Lab chips: a pressed state on the screen only (never stored).
     root.document.addEventListener("click", function (e) { var t = e.target && e.target.closest ? e.target.closest("[data-lr-sym]") : null; if (t) t.setAttribute("aria-pressed", String(t.getAttribute("aria-pressed") !== "true")); });
     /* Dec 13 (Day 1 walkthrough): the quick activities. A tap, one checked answer (right or not) or one flipped card opens
