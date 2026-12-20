@@ -7,7 +7,8 @@
     "media/module-art/",
     "media/expedition/",
     "media/learn-studio/",
-    "media/instructor/"
+    "media/instructor/",
+    "media/arcade/"
   ],
   "placements": [
     {
@@ -908,6 +909,27 @@
         "date": "2026-12-17",
         "scope": "Publication of this existing candid photo in its reviewed Meet Your Instructor placement below the headshot, with its English and Spanish alt text, in the next preview candidate. Development preview only; not the official student site.",
         "statement": "Steven explicitly approves publication of the existing candid instructor photo in its reviewed Meet Your Instructor placement below the headshot. No invented welcome quote, no other image and no student testimonial clearance."
+      }
+    },
+    {
+      "file": "media/arcade/topic-wheel.webp",
+      "use": "Decorative icon above the impromptu wheel title",
+      "source": "Original generated wheel illustration, resized to 222 px",
+      "sourceStatus": "instructor-approved",
+      "sha256": "33b0e0934d62f2f924dbe649964a7f05e678c4caece81ae1ec95c6688065b4e8",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-19",
+        "scope": "Speaking Arcade impromptu wheel tile in the development preview, English and Spanish.",
+        "statement": "that will work"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-19",
+        "scope": "Speaking Arcade impromptu wheel tile in the development preview, English and Spanish.",
+        "statement": "that will work"
       }
     }
   ]
