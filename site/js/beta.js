@@ -315,7 +315,7 @@
     if (p[0] === "reflect" && /^u[2-6]$/.test(p[1] || "")) return "#/review/" + p[1];    // only Module 1 has an After the Podium reflection
     return home();   // #/modules and everything omitted: the beta home
   }
-  root.SLBeta = { allowed: function (h) { return allowed(h); } };   // Dec 16: Resources V2 asks which addresses this review carries
+  root.SLBeta = { projectEarned: earned44, allowed: function (h) { return allowed(h); } };   // Dec 16: Resources V2 asks which addresses this review carries
   function studio43() {
     var match = /^#\/concept\/u2-(topic-and-purpose|credible-sources)\/?$/.exec(location.hash);
     if(!match) return false;

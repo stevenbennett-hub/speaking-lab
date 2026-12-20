@@ -38,7 +38,7 @@
     allDoneNote: ["Every Module 1 lesson is complete. Your teacher will guide the move to Module 2.", "Todas las lecciones del Módulo 1 están completas. Tu docente guiará el paso al Módulo 2."],
     review: ["Review Module 1", "Repasar el Módulo 1"],
     details: ["View lesson details", "Ver lecciones"],
-    lessons: ["Lessons complete", "Lecciones completas"],
+    lessons: ["Module 1 lessons complete", "Lecciones completas del módulo 1"],
     badges: ["Badges earned", "Insignias obtenidas"],
     route: ["Expedition route", "Ruta de la expedición"],
     module: ["Module", "Módulo"],
@@ -51,7 +51,7 @@
     journalWrite: ["Write it by hand in your journal notebook.", "Escríbelo a mano en tu cuaderno de diario."],
     journalNone: ["Choose your class periods on Today's Learning to see your journal prompt.", "Elige tus periodos de clase en El aprendizaje de hoy para ver el tema de tu diario."],
     shelf: ["My badges", "Mis insignias"],
-    shelfLead: ["Module 1 · Select a badge for details.", "Módulo 1 · Selecciona una insignia."],
+    shelfLead: ["Modules 1–2 · Select a badge for details.", "Módulos 1–2 · Selecciona una insignia."],
     earned: ["Earned", "Obtenida"], notYet: ["Not yet earned", "Aún no obtenida"],
     badgeEarned: ["Badge earned", "Insignia obtenida"], badgeNot: ["Badge not yet earned", "Insignia aún no obtenida"],
     lessonDone: ["Lesson complete", "Lección completada"], lessonGoing: ["In progress", "En curso"], lessonNew: ["Not started", "Sin empezar"],
@@ -73,6 +73,9 @@
   function path() { try { return X().path && X().path() === "col" ? "col" : "hs"; } catch (e) { return "hs"; } }
 
   /* ---------- read the records (nothing is written) ---------- */
+  function projectWins() {
+    return ["u2-topic-and-purpose","u2-credible-sources"].map(function(id){return !!(root.SLBeta && root.SLBeta.projectEarned && root.SLBeta.projectEarned(id));});
+  }
   function model() {
     var API = root.SLLearn; if (!API || !API.ready) return Promise.resolve(null);
     var pth = path();
@@ -91,6 +94,13 @@
       var byId = {}; lessons.forEach(function (l) { byId[l.id] = l; });
       var badges = (G.badges || []).filter(function (b) { return b.unit === 1; }).map(function (b, i) {
         var l = byId[b.lesson] || null; return { id: b.id, lesson: b.lesson, name: pick(b.name), claim: pick(b.claim), icon: ICONS[i % ICONS.length], earned: !!(l && l.badgeOn), on: l && l.badgeOn, L: l };
+      });
+      if(root.SLBeta && root.SLBeta.projectEarned) projectWins().forEach(function(won,i){
+        var id=i?"u2-credible-sources":"u2-topic-and-purpose", name=i?(es()?"Planificación del discurso":"Speech Planner"):(es()?"Exploración del tema":"Topic Explorer");
+        badges.push({id:"speech-project-"+i,lesson:id,name:name,earned:won,on:null,
+          L:{id:id,title:(i?"2.4 · ":"2.3 · ")+name,complete:won,finished:won},
+          claim:es()?"Completa la lección y responde las dos preguntas de repaso.":"Finish the lesson and answer both Quick Check questions.",
+          icon:i?"M7 4H25V28H7Z M11 10H21 M11 16H21 M11 22H18":"M23 13a10 10 0 1 1-20 0 10 10 0 1 1 20 0M20 20L29 29"});
       });
       var nextL = E.lesson ? byId[E.lesson] : null;
       if (!nextL) nextL = lessons.filter(function (l) { return !l.complete; })[0] || null;
@@ -209,6 +219,7 @@
     if (!/^#\/progress(\/|$)/.test(location.hash || "")) return;
     var main = doc.querySelector("#sl2 .app-ach"); if (!main || BUSY) return;
     var box = doc.getElementById("xpd-exp"), k = (es() ? "es" : "en") + "|" + (dark() ? "d" : "l") + "|" + (location.hash || "");
+    k += "|" + projectWins().join("-");
     var rc = doc.getElementById("m1b-recent");   // the Expedition leads the page: before "Recently completed" (js/beta.js)
     if (box && rc && rc.parentNode === main && (box.compareDocumentPosition(rc) & 2)) main.insertBefore(box, rc);
     if (box && box.getAttribute("data-k") === k) return;
@@ -234,5 +245,6 @@
   }
   root.addEventListener("hashchange", function () { setTimeout(place, 0); });
   setTimeout(place, 0);
+  root.addEventListener("pageshow",place); root.addEventListener("storage",function(e){if(!e.key||e.key.indexOf("sl30:")===0)place();});
   root.SLExpedition = { model: model, place: place };
 })(typeof window !== "undefined" ? window : globalThis);
