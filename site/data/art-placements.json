@@ -932,6 +932,25 @@
         "statement": "that will work"
       },
       "provenance": "Original generated wheel illustration, resized to 222 px"
+    },
+    {
+      "file": "media/instructor/bennett-school-v57.webp",
+      "use": "Meet Mr. Bennett oval portrait on preview",
+      "sourceOriginal": {
+        "name": "34E501D0-DD9B-4784-9331-A503CFCB9906.webp",
+        "sha256": "c6143fc78f5d9ec202346793702a5d0c1ca15aca72a2702a6dc87f7b004d8dd3",
+        "provenance": "Instructor supplied"
+      },
+      "derivation": "Original WebP unchanged",
+      "sha256": "c6143fc78f5d9ec202346793702a5d0c1ca15aca72a2702a6dc87f7b004d8dd3",
+      "content": "School portrait of Steven Bennett",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-19",
+        "scope": "Meet Mr. Bennett oval portrait on development preview",
+        "statement": "Let’s add this photo to show under meet Mr.Bennett (the oval spot holder)"
+      }
     }
   ]
 }
