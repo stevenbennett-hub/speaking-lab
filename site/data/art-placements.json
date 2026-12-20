@@ -914,8 +914,8 @@
     {
       "file": "media/arcade/topic-wheel.webp",
       "use": "Decorative icon above the impromptu wheel title",
-      "source": "Original generated wheel illustration, resized to 222 px",
-      "sourceStatus": "instructor-approved",
+      "source": null,
+      "sourceStatus": null,
       "sha256": "33b0e0934d62f2f924dbe649964a7f05e678c4caece81ae1ec95c6688065b4e8",
       "status": "instructor-approved",
       "approval": {
@@ -930,7 +930,8 @@
         "date": "2026-12-19",
         "scope": "Speaking Arcade impromptu wheel tile in the development preview, English and Spanish.",
         "statement": "that will work"
-      }
+      },
+      "provenance": "Original generated wheel illustration, resized to 222 px"
     }
   ]
 }
