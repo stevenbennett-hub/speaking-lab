@@ -51,7 +51,7 @@
     journalWrite: ["Write it by hand in your journal notebook.", "Escríbelo a mano en tu cuaderno de diario."],
     journalNone: ["Choose your class periods on Today's Learning to see your journal prompt.", "Elige tus periodos de clase en El aprendizaje de hoy para ver el tema de tu diario."],
     shelf: ["My badges", "Mis insignias"],
-    shelfLead: ["Modules 1–2 · Select a badge for details.", "Módulos 1–2 · Selecciona una insignia."],
+    shelfLead: ["Select a badge for details.", "Selecciona una insignia."],
     earned: ["Earned", "Obtenida"], notYet: ["Not yet earned", "Aún no obtenida"],
     badgeEarned: ["Badge earned", "Insignia obtenida"], badgeNot: ["Badge not yet earned", "Insignia aún no obtenida"],
     lessonDone: ["Lesson complete", "Lección completada"], lessonGoing: ["In progress", "En curso"], lessonNew: ["Not started", "Sin empezar"],
@@ -134,16 +134,16 @@
   }
   function mapHtml(M) {
     return '<div class="xpd-map" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="' + PATH + '" class="xpd-trail-under" vector-effect="non-scaling-stroke" fill="none"/><path d="' + PATH + '" class="xpd-trail" vector-effect="non-scaling-stroke" fill="none"/></svg>' + POINTS.map(function (p, i) {
-      var state = i ? 'preview' : (M.allDone ? 'reached' : 'current');
-      return '<span class="xpd-pin is-' + state + '" style="left:' + p[0] + '%;top:' + p[1] + '%">' + (i+1) + '</span>';
+      var state = M.g47?(M.i47===i?'current':M.count47[i]?'reached':'preview'):i ? 'preview' : (M.allDone ? 'reached' : 'current');
+      return '<button type="button" tabindex="-1" data-xpd-camp="'+(i+1)+'" class="xpd-pin is-' + state + '" style="left:' + p[0] + '%;top:' + p[1] + '%">' + (i+1) + (M.g47&&M.count47[i]?'<i class="flag47 '+(M.count47[i]===M.g47[i].length?'full47':'')+'"></i>':'')+'</button>';
     }).join('') + '</div>';
   }
   function campsHtml(M) {
     var U = units(), names = T.camps[es() ? 1 : 0];
     return '<ol class="xpd-camps" aria-label="' + esc(t("route")) + '">' + POINTS.map(function (p, i) {
-      var u = U[i] || { id: i + 1, title: "" }, st = i === 0 ? (M.allDone ? "reached" : "current") : "preview";
-      return '<li style="--x:' + (p[0] + 2) + "%;--y:" + p[1] + '%"><button type="button" class="xpd-camp is-' + st + '" data-xpd-camp="' + (i + 1) + '"' + (i === 0 && !M.allDone ? ' aria-current="step"' : "") + '>' +
-        '<span class="xpd-num" aria-hidden="true">' + (st === "reached" ? "✓" : i + 1) + '</span><span class="xpd-cl"><span class="xpd-cn">' + esc(names[i]) + "</span><small>" + esc(t("module")) + " " + u.id + '<span class="xpd-ut"> · ' + esc(tr(u.title)) + "</span> · " + esc(t(st)) + "</small></span></button></li>";
+      var u = U[i] || { id: i + 1, title: "" }, st = M.g47?(i===M.i47?'current':M.count47[i]?'reached':'preview'):i === 0 ? (M.allDone ? "reached" : "current") : "preview";
+      return '<li style="--x:' + (p[0] + 2) + "%;--y:" + p[1] + '%"><button type="button" class="xpd-camp is-' + st + '" data-xpd-camp="' + (i + 1) + '"' + ((M.g47 ? M.i47===i : i === 0 && !M.allDone) ? ' aria-current="step"' : "") + '>' +
+        '<span class="xpd-num" aria-hidden="true">' + (st === "reached" ? "✓" : i + 1) + '</span><span class="xpd-cl"><span class="xpd-cn">' + esc(names[i]) + "</span><small>" + esc(t("module")) + " " + u.id + '<span class="xpd-ut"> · ' + esc(tr(u.title)) + "</span> · " + (M.g47?(M.count47[i]?'⚑ ':'')+M.count47[i]+' / '+M.g47[i].length:esc(t(st))) + "</small></span></button></li>";
     }).join("") + "</ol>";
   }
   function journalHtml() {
@@ -157,14 +157,77 @@
         '<span class="xpd-bn">' + (b.earned ? '<span aria-hidden="true">✓ </span>' : "") + esc(b.name) + '</span><span class="sr"> · ' + esc(b.earned ? t("earned") : t("notYet")) + "</span></button></li>";
     }).join("") + "</ul></div>";
   }
+  function tx47(en,sp){return es()?sp:en}
+  function list47(){return root.SLBeta && root.SLBeta.catalog47 ? root.SLBeta.catalog47():[]}
+  function snapshot47(M){
+    var C=list47(), api=root.SLLearn, latest="", records={}, native={}, latestProject="",wins=projectWins()
+    if(!C.length)return
+    try{latest=root.localStorage.getItem("speakup-resume-preview")||""}catch(ignore){}
+    M.lessons.forEach(function(l){native[l.id]=l})
+    ;((api.manifest||{}).placements||[]).forEach(function(p){
+      if(p.kind==="review")return
+      var r=api.placementRecord && api.placementRecord(p.lesson+"@"+p.key)
+      if(r && (r.finished||r.viewed) && !(records[p.lesson]||{}).finished) records[p.lesson]=r
+    })
+    var groups=POINTS.map(function(){return []})
+    C.forEach(function(x){
+      var i=x.mod-1, a=groups[i], rec=records[x.id]||{}, orig=native[x.id], started=!!rec.viewed, done=orig?orig.complete:!!rec.finished
+      var j=["u2-topic-and-purpose","u2-credible-sources"].indexOf(x.id), name=pick(x.title)
+      if(j>=0){
+        var number=j?"2.4":"2.3", save=null
+        for(var k=0;k<2&&!save;k++)try{save=JSON.parse(root[k?"sessionStorage":"localStorage"].getItem("sl30:"+number))}catch(ignore){}
+        done=wins[j];started=!!(save&&(save.n||save.resume29||save.complete||Object.keys(save.answers||{}).length))
+        if(started)latestProject=x.id
+        name=j?tx47("Build Your Speech Plan","Planifica tu discurso"):tx47("Discover Your Person","Descubre a tu protagonista")
+      }
+      var badge=M.badges.find(function(b){return b.lesson===x.id&&b.earned})
+      a.push({id:x.id,title:name,number:x.mod+"."+(a.length+1),done:!!done,started:started||!!(orig&&orig.viewed),badge:badge&&badge.name})
+    })
+    var all=[].concat.apply([],groups)
+    if(latestProject && !latest.startsWith("u2-") && !(records[latest]||{}).viewed && !(native[latest]||{}).viewed)latest=latestProject
+    if(!latest || !C.some(function(l){return l.id===latest}))latest=latestProject
+    var last=all.find(function(l){return l.id===latest})||all.slice().reverse().find(function(l){return l.started||l.done})
+    M.g47=groups;M.last47=last&&last.id;M.i47=last?Number(last.number[0])-1:0
+    M.count47=groups.map(function(a){return a.filter(function(l){return l.done}).length})
+    M.course47=all.filter(function(l){return l.done}).length+" / "+all.length
+  }
+  function progress47(M){
+    var i=M.i47,a=M.g47[i],d=M.count47[i],last=a.find(function(l){return l.id===M.last47})
+    var next=last||a.find(function(l){return l.started&&!l.done})||a.find(function(l){return !l.done})||a[0]
+    var title=esc(T.camps[es()?1:0][i]),name=esc(t("module"))+" "+(i+1)
+    var count=d+" / "+a.length
+    function link(l){return "#/concept/"+encodeURIComponent(l.id)}
+    var summary='<div class="xpd-card xpd-next" data-xpd-next><span class="xpd-micro">'+name+' · '+title+'</span><h3 class="xpd-nh">'+(next?next.number+" · "+esc(next.title):tx47("No lessons yet","Aún no hay lecciones"))+'</h3>'+
+      (next?'<a class="btn primary xpd-primary" data-xpd-primary href="'+link(next)+'">'+(next.done?tx47("Review lesson","Repasar lección"):next.started?tx47("Continue learning","Continuar"):tx47("Start lesson","Empezar"))+' →</a>':'')+
+      '<button class="xpd-quiet" type="button" data-xpd-details>'+tx47("See lessons","Ver lecciones")+' ↓</button></div>'
+    var stats='<div class="xpd-card xpd-stats"><div><strong>'+count+'</strong><small>'+name+'</small></div><div><strong>'+M.earned+' / '+M.badges.length+'</strong><small>'+esc(t("badges"))+'</small></div></div>'
+    var panel='<section class="xpd-card track47" aria-labelledby="heading47"><div class="bar47"><button type="button" data-move="-1" aria-label="'+tx47("Previous module","Módulo anterior")+'">←</button><div aria-live="polite"><h3 tabindex="-1" id="heading47">'+name+' · '+title+'</h3>'+count+' '+tx47("lessons complete","lecciones completadas")+'</div><button type="button" data-move="1" aria-label="'+tx47("Next module","Módulo siguiente")+'">→</button></div>'+
+      '<progress value="'+d+'" max="'+(a.length||1)+'" aria-label="'+name+'"></progress><div class="list47" tabindex="0" role="region" aria-labelledby="heading47">'+a.map(function(l){
+        return '<a '+(l===next?'data-focus47 ':'')+'href="'+link(l)+'"><span>'+l.number+' · '+esc(l.title)+'</span><small class="'+(l.done?'done47':'')+'">'+(l.badge?'🏅 '+esc(l.badge)+' · ':'')+(l.done?tx47("✓ Completed","✓ Completada"):l.started?tx47("Continue →","Continuar →"):tx47("Not started","Sin empezar"))+'</small></a>'
+      }).join("")+'</div><div class="bottom47"><b>'+tx47("Course lessons completed","Lecciones completadas del curso")+' · '+M.course47+'</b><span>'+tx47("Badges earned","Insignias obtenidas")+' · '+M.earned+' / '+M.badges.length+'</span></div></section>'
+    return {summary:summary+stats,panel:panel}
+  }
+  function align47(){
+    var item=doc.querySelector("#xpd-exp [data-focus47]")
+    if(item){var list=item.parentNode;list.scrollTop+=item.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight/3}
+  }
+  function select47(index,move){
+    LAST.i47=(index+6)%6
+    var b=doc.getElementById("xpd-exp")
+    b.innerHTML=html(LAST);align47()
+    var h=move?b.querySelector('[data-move="'+move+'"]'):doc.getElementById("heading47")
+    h.focus({preventScroll:true})
+    if(!move)doc.querySelector(".track47").scrollIntoView({block:"start"})
+  }
   function html(M) {
+    var panel=M.g47?progress47(M):null;
     var label = t("scene") + (dark() ? t("sceneDark") : "");
     return '<div class="xpd-hero">' +
       '<div class="xpd-intro"><span class="xpd-micro">' + esc(t("kick")) + '</span><h2 class="xpd-h" id="xpd-h">' + esc(t("h")) + '</h2><p class="xpd-lead">' + esc(t("lead")) + "</p></div>" +
-      primaryHtml(M) + statsHtml(M) +
+      (panel?panel.summary:primaryHtml(M) + statsHtml(M)) +
       '<div class="xpd-scene" role="img" aria-label="' + esc(label) + '">' + mapHtml(M) + '</div>' +
       '<div class="xpd-route">' + campsHtml(M) + "</div>" +
-      journalHtml() + "</div>" + shelfHtml(M) +
+      journalHtml() + "</div>" + (panel?panel.panel:"") + shelfHtml(M) +
       '<dialog class="xpd-dlg" id="xpd-dlg" aria-labelledby="xpd-dlg-h"><div class="xpd-dlgrow"><h3 id="xpd-dlg-h"></h3><button type="button" class="btn xpd-close" data-xpd-close></button></div><div id="xpd-dlg-b"></div></dialog>';
   }
 
@@ -204,10 +267,12 @@
     if (h) { if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1"); h.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true }); }
   }
   doc.addEventListener("click", function (e) {
+    var move=e.target.closest&&e.target.closest("#xpd-exp [data-move]");
+    if(move&&LAST&&LAST.g47){var inc=Number(move.getAttribute("data-move"));select47(LAST.i47+inc,inc);return}
     var el = e.target.closest ? e.target.closest("[data-xpd-camp],[data-xpd-badge],[data-xpd-close],[data-xpd-details]") : null; if (!el || !LAST) return;
-    if (el.hasAttribute("data-xpd-details")) { e.preventDefault(); toDetails(); return; }
+    if (el.hasAttribute("data-xpd-details")) { e.preventDefault(); if(LAST.g47){select47(LAST.i47);return} toDetails(); return; }
     if (el.hasAttribute("data-xpd-close")) { var d = doc.getElementById("xpd-dlg"); if (d) d.close(); return; }
-    if (el.hasAttribute("data-xpd-camp")) { var i = Number(el.getAttribute("data-xpd-camp")); show(T.camps[es() ? 1 : 0][i - 1], campBody(i, LAST), el); return; }
+    if (el.hasAttribute("data-xpd-camp")) { var i = Number(el.getAttribute("data-xpd-camp")); if(LAST.g47){select47(i-1);return} show(T.camps[es() ? 1 : 0][i - 1], campBody(i, LAST), el); return; }
     var b = LAST.badges.filter(function (x) { return x.id === el.getAttribute("data-xpd-badge"); })[0]; if (b) show(b.name, badgeBody(b), el);
   });
   doc.addEventListener("close", function (e) { if (e.target && e.target.id === "xpd-dlg" && OPENER && OPENER.focus && doc.contains(OPENER)) OPENER.focus(); }, true);
@@ -219,7 +284,7 @@
     if (!/^#\/progress(\/|$)/.test(location.hash || "")) return;
     var main = doc.querySelector("#sl2 .app-ach"); if (!main || BUSY) return;
     var box = doc.getElementById("xpd-exp"), k = (es() ? "es" : "en") + "|" + (dark() ? "d" : "l") + "|" + (location.hash || "");
-    k += "|" + projectWins().join("-");
+    k += "|" + list47().length + "|" + projectWins().join("-");
     var rc = doc.getElementById("m1b-recent");   // the Expedition leads the page: before "Recently completed" (js/beta.js)
     if (box && rc && rc.parentNode === main && (box.compareDocumentPosition(rc) & 2)) main.insertBefore(box, rc);
     if (box && box.getAttribute("data-k") === k) return;
@@ -232,7 +297,7 @@
     model().then(function (M) {
       BUSY = false; if (!M) return;
       var b = doc.getElementById("xpd-exp"); if (!b) return;
-      LAST = M; b.innerHTML = html(M); b.setAttribute("data-xpd-ready", "1");
+      snapshot47(M);LAST = M; b.innerHTML = html(M);align47(); b.setAttribute("data-xpd-ready", "1");
     }, function (er) { BUSY = false; try { console.warn("expedition", er); } catch (x) {} });
   }
   if (root.MutationObserver) {

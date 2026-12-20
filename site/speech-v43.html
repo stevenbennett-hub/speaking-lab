@@ -303,7 +303,7 @@ function save(){
  try{history.replaceState({...history.state,sl23:snapshot},'')}catch{}
 
  let saved=true
- try{localStorage.setItem(key,data)}catch(e){saved=false}
+ try{localStorage.setItem(key,data);localStorage.setItem('speakup-resume-preview',lid==='u2-plan'?'u2-credible-sources':lid)}catch(e){saved=false}
  const note=document.getElementById('saved')
  if(note)note.textContent=saved?T('Progress saved. Come back to this page in the same browser on this device to resume.','Progreso guardado. Para continuar, vuelve a esta página en el mismo navegador y dispositivo.'):T('This browser cannot save progress. Copy your code before leaving.','Este navegador no puede guardar tu progreso. Copia el código antes de salir.')
 }

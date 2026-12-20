@@ -97,3 +97,22 @@
 :root[data-theme="dark"] #xpd-exp .xpd-pin { background:#6432a9; }
 #xpd-exp .xpd-map .is-current { background:#5735c2; box-shadow:0 0 0 3px #b89bff,0 2px 7px #17102488; }
 #xpd-exp .xpd-map .is-reached { background:#11664b; } }
+
+#xpd-exp .track47{margin:16px 0;display:block;scroll-margin-top:95px}
+#xpd-exp .bar47,#xpd-exp .bottom47,#xpd-exp .list47 a{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#xpd-exp .bar47{text-align:center;font-size:14px}
+#xpd-exp .bar47 h3{margin:0 0 3px;font-size:20px}
+#xpd-exp .bar47 button{border:1px solid var(--ds-line);background:var(--ds-surface);color:inherit;cursor:pointer;font-size:22px;min-width:44px;height:44px;border-radius:14px}
+#xpd-exp .track47 progress{width:100%;height:13px;accent-color:#7151de;margin:12px 0}
+#xpd-exp .list47{max-height:292px;overflow-y:auto;scrollbar-gutter:stable;border-block:1px solid var(--ds-line)}
+#xpd-exp .list47 a{color:inherit;text-decoration:none;padding:13px 10px;min-height:52px;font-weight:650;border-bottom:1px solid var(--ds-line);outline-offset:-3px}
+#xpd-exp .list47 a:hover,#xpd-exp .bar47 button:hover{background:var(--ds-brand-tint)}
+#xpd-exp .list47 small{text-align:right;font-weight:600}
+#xpd-exp .done47{color:#146647;background:#d9f7e9;padding:5px 9px;border-radius:10px}
+#xpd-exp .bottom47{padding-top:14px;font-size:14px;flex-wrap:wrap}
+#xpd-exp .flag47{position:absolute;bottom:80%;right:47%;width:23px;height:30px;border-right:3px solid white;filter:drop-shadow(0 1px 2px #211633)}
+#xpd-exp .flag47:before{content:"";display:block;width:100%;height:17px;background:#ffc337;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,26% 50%)}
+#xpd-exp .flag47.full47:before{background:#4af3ad}
+#xpd-exp .xpd-pin{pointer-events:auto;cursor:pointer;padding:0}
+#xpd-exp .xpd-stats strong{font-size:clamp(16px,1.45vw,22px)}
+@media(max-width:620px){#xpd-exp .list47 a{align-items:start;flex-direction:column;gap:5px}#xpd-exp .list47 small{text-align:left}#xpd-exp .flag47{height:19px;width:15px}#xpd-exp .flag47:before{height:11px}}

@@ -49,12 +49,12 @@
   function modOf(id) { var m = /^u([1-6])-/.exec(id || ""); return m ? Number(m[1]) : 0; }
   var PTX = {   // Dec 14 (next preview): DRAFT wording, not yet approved; fluent Spanish review pending
     lead: ["See which Module 1 lessons you have finished. A Quick Check records your first answer; answering again is practice and never changes it. Canvas remains the official gradebook.", "Mira qué lecciones del Módulo 1 has terminado. Una comprobación rápida registra tu primera respuesta; volver a responder es práctica y nunca la cambia. Canvas sigue siendo el registro oficial de calificaciones."],
-    scope: ["This page tracks Module 1 only. Modules 2–6 are review drafts in this preview and are not tracked here.", "Esta página solo registra el Módulo 1. Los Módulos 2 a 6 son borradores de revisión en esta versión preliminar y no se registran aquí."],
+    scope: ["Select a camp to see its lessons. A flag marks each camp where you’ve completed a lesson.","Selecciona un campamento para ver sus lecciones. Una bandera indica que completaste una lección allí."],
     kept: ["What each column means", "Qué significa cada columna"]
   };
   var TX = {   // Phase 1 checkpoint strings (approved by Mr. Bennett Dec 10, 22:15; Spanish fluent review signed off, relayed)
     progress: ["My Progress", "Mi progreso"], resources: ["Resources", "Recursos"],
-    recent: ["Recently completed", "Completado recientemente"], none: ["No Module 1 lesson finished yet.", "Todavía no has terminado ninguna lección del Módulo 1."],
+    recent: ["Recently completed", "Completado recientemente"], none: ["No other lessons completed yet.", "Todavía no has completado otras lecciones."],
     finished: ["All cards finished", "Todas las tarjetas terminadas"], just: ["Just finished", "Recién terminada"],
     back: ["Return to this lesson", "Volver a esta lección"],
     resLead: ["Module 1 resources, reference reading and public tools.", "Recursos del Módulo 1, lecturas de referencia y herramientas públicas."], theory: ["Communication Theory Library", "Biblioteca de teorías de la comunicación"],
@@ -315,7 +315,7 @@
     if (p[0] === "reflect" && /^u[2-6]$/.test(p[1] || "")) return "#/review/" + p[1];    // only Module 1 has an After the Podium reflection
     return home();   // #/modules and everything omitted: the beta home
   }
-  root.SLBeta = { projectEarned: earned44, allowed: function (h) { return allowed(h); } };   // Dec 16: Resources V2 asks which addresses this review carries
+  root.SLBeta = { catalog47:function(){return LESSONS.slice()}, projectEarned: earned44, allowed: function (h) { return allowed(h); } };   // Dec 16: Resources V2 asks which addresses this review carries
   function studio43() {
     var match = /^#\/concept\/u2-(topic-and-purpose|credible-sources)\/?$/.exec(location.hash);
     if(!match) return false;
@@ -491,6 +491,7 @@
       if (!out[p.lesson] || r.finished > out[p.lesson]) out[p.lesson] = r.finished;
     });
     var j = justId();
+    delete out["u2-topic-and-purpose"];delete out["u2-credible-sources"];
     return Object.keys(out).map(function (id) { return { id: id, on: out[id], k: order.indexOf(id) }; }).sort(function (a, b) {
       if (a.id === j) return -1; if (b.id === j) return 1;
       return a.on < b.on ? 1 : a.on > b.on ? -1 : b.k - a.k;   // newest first; the same day: later in class order first
@@ -500,7 +501,7 @@
     var L = finishedList(), X = root.SL2, e = es() ? 1 : 0, j = justId();
     var title = function (id) { var l = LESSONS.filter(function (x) { return x.id === id; })[0]; return (l && l.title && (e ? l.title.es : l.title.en)) || id; };
     var when = function (iso) { try { return X.fmtLong ? X.fmtLong(iso) : iso; } catch (er) { return iso; } };
-    return '<h2 class="sl2-h2" id="m1b-recent-h">' + esc(t("recent")) + "</h2>" + (L === null ? "" : !L.length ? (earned44("u2-topic-and-purpose")||earned44("u2-credible-sources") ? '<p>'+ (e?"Tus insignias del proyecto están arriba.":"Your speech project badges are shown above.")+'</p>' : '<p class="sl2-small">' + esc(t("none")) + "</p>") :
+    return '<h2 class="sl2-h2" id="m1b-recent-h">' + esc(t("recent")) + "</h2>" + (L === null ? "" : !L.length ? (earned44("u2-topic-and-purpose")||earned44("u2-credible-sources") ? '<p>'+ (e?"Tus insignias del proyecto están arriba.":"Find your project badges above.")+'</p>' : '<p class="sl2-small">' + esc(t("none")) + "</p>") :
       '<ul>' + L.map(function (x) {
         return '<li data-m1b-done="' + esc(x.id) + '"><span class="m1b-lt" lang="' + (e ? "es" : "en") + '">' + esc(title(x.id)) + (x.id === j ? ' <span class="m1b-tag">' + esc(t("just")) + "</span>" : "") + "</span>" +
           '<span class="sl2-small">' + (modOf(x.id)>1?(e?"🏅 Insignia obtenida · ":"🏅 Badge earned · "):"")+esc(t("finished")) + " · " + esc(when(x.on)) + "</span>" +
@@ -546,25 +547,7 @@
     }catch(ignore){}
     return false;
   }
-  function badges44(){
-    var main=doc.querySelector("#sl2 .app-ach");if(!main)return;
-    var en=!es(), ids=["u2-topic-and-purpose","u2-credible-sources"], earned=ids.map(earned44);
-    var key=[en].concat(earned).join("-"), section=main.querySelector("#badges44");
-    if(section && section.dataset.state===key)return;
-    if(!section){
-      section=doc.createElement("section"); section.id="badges44";section.className="m1b-recent";
-      var head=main.querySelector("h1"); if(head)head.after(section);else main.prepend(section);
-    }
-    section.dataset.state=key;
-    section.innerHTML='<h2 class="sl2-h2">'+(en?"Module 2 · Speech project badges":"Módulo 2 · Insignias del proyecto")+'</h2><ul>'+ids.map(function(id,i){
-      var name=i?(en?"Speech Planner":"Planificación del discurso"):(en?"Topic Explorer":"Exploración del tema");
-      return '<li><a href="#/concept/'+id+'"><b>'+(earned[i]?'🏅 ':'')+'2.'+(3+i)+' · '+name+'</b></a><span>'+(earned[i]?(en?"✓ Badge earned":"✓ Insignia obtenida"):(en?"Finish both Quick Check questions to earn this badge.":"Responde las dos preguntas de repaso para ganar esta insignia."))+'</span></li>';
-    }).join("")+'</ul>';
-  }
-  root.addEventListener("pageshow",badges44);
-  root.addEventListener("storage",function(e){if(!e.key||/^sl30:/.test(e.key))badges44();});
   function fixProgress() {
-    badges44();
     var main = doc.querySelector("#sl2 .app-ach"); if (!main) return;
     var box = doc.getElementById("m1b-recent"), lg = es() ? "es" : "en", key = lg + "|" + (location.hash || "");
     if (!box) {
@@ -763,7 +746,7 @@
       .then(function (Ls) { LESSONS = Ls.filter(function (L) { if (!L) return false; var n = modOf(L.id); return L.status === "approved" || (n > 1 && SCOPE && SCOPE.draftModules.indexOf(n) >= 0 && L.status === "draft"); })
         .map(function (L) { return { id: L.id, title: L.title, mod: modOf(L.id), draft: L.status !== "approved" }; }); });
   }).catch(function () { LESSONS = []; }).then(function () {
-    ready = true; homeLink();
+    ready = true; homeLink(); if(root.SLExpedition && root.SLExpedition.place) root.SLExpedition.place();
     root.addEventListener("hashchange", guard); if(studio43()) return;
     // Choosing High school or College on the entrance re-draws without a hash change: check the address again afterwards.
     doc.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-sl2-path]")) setTimeout(guard, 0); });
