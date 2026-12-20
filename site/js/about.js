@@ -20,9 +20,9 @@
         D.intro.map(function (p) { return '<p class="sl2-lead">' + esc(tx(p)) + "</p>"; }).join("") +
         '<p class="ab-motto">' + D.motto.map(function (m) { return "<span>" + esc(tx(m)) + "</span>"; }).join(" ") + "</p></section>" +
       '<div class="ab-grid"><div class="ab-video" id="ab-slot-video"></div>' +
-        '<section class="ab-meet" aria-labelledby="ab-m"><h2 class="sl2-h2" id="ab-m">' + esc(tx(D.meetTitle)) + '</h2><div class="ab-who"><div id="ab-slot-photo"></div><div>' +
+        '<section class="ab-meet" aria-labelledby="ab-m"><h2 class="sl2-h2" id="ab-m">' + esc(tx(D.meetTitle)) + '</h2><div class="ab-who"><div id="ab-slot-photo"><img class="aphoto" style="border-radius:50%;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 35%" width="1177" height="1536" src="media/instructor/bennett-school-v57.webp" alt="'+(es()?'Sr. Bennett':'Mr. Bennett')+'"></div><div>' +
           D.meet.map(function (p) { return "<p>" + esc(tx(p)) + "</p>"; }).join("") + '<div id="ab-slot-role"></div></div></div><div id="ab-slot-candid"></div>' +
-          '<details class="ab-more"><summary>' + esc(tx(D.more)) + '</summary><div id="ab-slot-bio"></div><div id="ab-slot-philo"></div></details>' +
+          '<details class="ab-more"><summary>' + esc(tx(D.more)) + '</summary><div id="ab-slot-bio"></div><section data-notr lang="'+(es()?'es':'en')+'">'+(es()?'<h3>Formación académica</h3><ul><li>Licenciatura en Educación (B.S.E.) en Comunicación Oral y Teatro, University of Central Missouri</li><li>Maestría (M.A.) en Estudios de Comunicación, Arkansas State University</li><li>Especialización en Educación (Ed.S.) en Tecnología Educativa, University of Central Missouri <strong>(en curso)</strong></li></ul>':'<h3>Education</h3><ul><li>B.S.E. in Speech Communication and Theatre Education, University of Central Missouri</li><li>M.A. in Communication Studies, Arkansas State University</li><li>Ed.S. in Educational Technology, University of Central Missouri <strong>(in progress)</strong></li></ul>')+'</section><div id="ab-slot-philo"></div></details>' +
         '<p class="sl2-btns"><a class="btn primary" href="#/today">' + esc(tx(D.start)) + " →</a></p></section></div></div>";
   }
   function captions() {   // the welcome video's captions follow the site language
@@ -32,7 +32,7 @@
   }
   function after() {
     X.host("welcomeFig", doc.getElementById("ab-slot-video"));
-    X.host("aboutPhoto", doc.getElementById("ab-slot-photo")); X.host("aboutRole", doc.getElementById("ab-slot-role"));
+    X.host("aboutRole", doc.getElementById("ab-slot-role"));
     X.host("aboutCandid", doc.getElementById("ab-slot-candid"));   // Dec 16 (Mr. Bennett, relayed by Scout): secondary candid photo, the headshot stays primary
     X.host("aboutBio", doc.getElementById("ab-slot-bio")); X.host("aboutPhilo", doc.getElementById("ab-slot-philo"));
     var v = doc.getElementById("welcomeVid"); if (v) { v.removeAttribute("autoplay"); v.autoplay = false; v.preload = "none"; }
