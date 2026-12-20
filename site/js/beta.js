@@ -317,7 +317,14 @@
     return home();   // #/modules and everything omitted: the beta home
   }
   root.SLBeta = { catalog47:function(){return LESSONS.slice()}, projectEarned: earned44, allowed: function (h) { return allowed(h); } };   // Dec 16: Resources V2 asks which addresses this review carries
+  var research60={"u2-gale-search-strategies":{num:"2.5",en:"Can I Trust This Source?",es:"¿Puedo confiar en esta fuente?"},"u2-reading-research-notes":{num:"2.6",en:"Find It, Cite It, Say It",es:"Busca, cita y comparte"}};
   function studio43() {
+    var next=research60[location.hash.replace(/^#\/concept\//,"").replace(/\/$/,"")];
+    if(next && next.num){
+      var u=new URL("lesson"+next.num.replace(".","")+".html",location.href);
+      u.search=location.search;u.searchParams.set("lang",es()?"es":"en");
+      location.replace(u.href);return true;
+    }
     var match = /^#\/concept\/u2-(topic-and-purpose|credible-sources)\/?$/.exec(location.hash);
     if(!match) return false;
     var target = new URL("speech-v43.html",location.href);
@@ -579,7 +586,7 @@ function open56(){
       if (!out[p.lesson] || r.finished > out[p.lesson]) out[p.lesson] = r.finished;
     });
     var j = justId();
-    delete out["u2-topic-and-purpose"];delete out["u2-credible-sources"];
+    Object.keys(research60).forEach(function(id){delete out[id]});delete out["u2-topic-and-purpose"];delete out["u2-credible-sources"];
     return Object.keys(out).map(function (id) { return { id: id, on: out[id], k: order.indexOf(id) }; }).sort(function (a, b) {
       if (a.id === j) return -1; if (b.id === j) return 1;
       return a.on < b.on ? 1 : a.on > b.on ? -1 : b.k - a.k;   // newest first; the same day: later in class order first
@@ -624,6 +631,11 @@ function open56(){
     Array.prototype.forEach.call(doc.querySelectorAll("#sl2 a[href='#/theory']"), function (a) { a.setAttribute("href", "#/resources"); a.setAttribute("data-m1b-lib", ""); });
   }
   function earned44(id){
+    if(research60[id]){
+      try{var r60=JSON.parse(localStorage.getItem("sl:"+research60[id].num+":split:v1")||sessionStorage.getItem("slpreview:sl:"+research60[id].num+":split:v1")||"null");
+        return !!(r60 && r60.finished && r60.answers && r60.answers[3]!=null && r60.answers[4]!=null && r60.notes && String(r60.notes.reflection||"").trim());
+      }catch(e){return false;}
+    }
     var number=id==="u2-topic-and-purpose"?"2.3":id==="u2-credible-sources"?"2.4":null;
     if(!number)return false;
     for(var i=0;i<2;i++)try{
@@ -832,7 +844,7 @@ function open56(){
       .map(function (p) { return p.lesson; }).filter(function (id) { return seen[id] ? false : (seen[id] = true); });
     return Promise.all(ids.map(function (id) { return fetch("data/learn/" + id + ".json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }))
       .then(function (Ls) { LESSONS = Ls.filter(function (L) { if (!L) return false; var n = modOf(L.id); return L.status === "approved" || (n > 1 && SCOPE && SCOPE.draftModules.indexOf(n) >= 0 && L.status === "draft"); })
-        .map(function (L) { return { id: L.id, title: L.id==="u1-symbols-and-meaning"?{en:"My virtual locker",es:"Mi casillero virtual"}:L.title, mod: modOf(L.id), draft: L.status !== "approved" }; }); });
+        .map(function (L) { return { id: L.id, title: research60[L.id] || (L.id==="u1-symbols-and-meaning"?{en:"My virtual locker",es:"Mi casillero virtual"}:L.title), mod: modOf(L.id), draft: !research60[L.id] && L.status !== "approved" }; }); });
   }).catch(function () { LESSONS = []; }).then(function () {
     ready = true; homeLink(); fixGames(); if(root.SLExpedition && root.SLExpedition.place) root.SLExpedition.place();
     root.addEventListener("hashchange", guard); if(studio43()) return;

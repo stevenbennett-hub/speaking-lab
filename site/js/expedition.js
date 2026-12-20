@@ -75,7 +75,7 @@
   /* ---------- read the records (nothing is written) ---------- */
   function lockerEarned49(){try{return root.localStorage.getItem('speakup-locker49')==='earned'}catch(ignore){return false}}
   function projectWins() {
-    return ["u2-topic-and-purpose","u2-credible-sources"].map(function(id){return !!(root.SLBeta && root.SLBeta.projectEarned && root.SLBeta.projectEarned(id));});
+    return ["u2-topic-and-purpose","u2-credible-sources","u2-gale-search-strategies","u2-reading-research-notes"].map(function(id){return !!(root.SLBeta && root.SLBeta.projectEarned && root.SLBeta.projectEarned(id));});
   }
   function model() {
     var API = root.SLLearn; if (!API || !API.ready) return Promise.resolve(null);
@@ -97,10 +97,10 @@
         var l = byId[b.lesson] || null; return { id: b.id, lesson: b.lesson, name: pick(b.name), claim: pick(b.claim), icon: ICONS[i % ICONS.length], earned: !!(l && l.badgeOn), on: l && l.badgeOn, L: l };
       });
       if(root.SLBeta && root.SLBeta.projectEarned) projectWins().forEach(function(won,i){
-        var id=i?"u2-credible-sources":"u2-topic-and-purpose", name=i?(es()?"Planificación del discurso":"Speech Planner"):(es()?"Exploración del tema":"Topic Explorer");
+        var id=["u2-topic-and-purpose","u2-credible-sources","u2-gale-search-strategies","u2-reading-research-notes"][i], name=i===2?tx47("Source Checker","Verificación de fuentes"):i===3?tx47("Source Speaker","Cita oral"):i?(es()?"Planificación del discurso":"Speech Planner"):(es()?"Exploración del tema":"Topic Explorer");
         badges.push({id:"speech-project-"+i,lesson:id,name:name,earned:won,on:null,
-          L:{id:id,title:(i?"2.4 · ":"2.3 · ")+name,complete:won,finished:won},
-          claim:es()?"Completa la lección y responde las dos preguntas de repaso.":"Finish the lesson and answer both Quick Check questions.",
+          L:{id:id,title:("2."+(3+i)+" · ")+name,complete:won,finished:won},
+          claim:i>=2?tx47("Answer both questions, reflect and get your Canvas code.","Responde ambas preguntas, reflexiona y obtén tu código de Canvas."):es()?"Completa la lección y responde las dos preguntas de repaso.":"Finish the lesson and answer both Quick Check questions.",
           icon:i?"M7 4H25V28H7Z M11 10H21 M11 16H21 M11 22H18":"M23 13a10 10 0 1 1-20 0 10 10 0 1 1 20 0M20 20L29 29"});
       });
       if(root.SLBeta && root.SLBeta.catalog47)badges.push({id:"locker49",lesson:"u1-symbols-and-meaning",name:tx47("Identity Unlocked","Identidad desbloqueada"),claim:tx47("In 1.3, open an item in Maya’s locker and answer the basketball question. This badge is for practice only.","En 1.3, abre un objeto del casillero de Maya y responde la pregunta sobre el balón. Esta insignia es solo de práctica."),icon:"M7 4H25V28H7Z M11 9H21 M11 13H21 M11 20V23",earned:lockerEarned49(),L:byId["u1-symbols-and-meaning"]||null});
@@ -174,13 +174,13 @@
     var groups=POINTS.map(function(){return []})
     C.forEach(function(x){
       var i=x.mod-1, a=groups[i], rec=records[x.id]||{}, orig=native[x.id], started=!!rec.viewed, done=orig?orig.complete:!!rec.finished
-      var j=["u2-topic-and-purpose","u2-credible-sources"].indexOf(x.id), name=pick(x.title)
+      var j=["u2-topic-and-purpose","u2-credible-sources","u2-gale-search-strategies","u2-reading-research-notes"].indexOf(x.id), name=pick(x.title)
       if(j>=0){
-        var number=j?"2.4":"2.3", save=null
-        for(var k=0;k<2&&!save;k++)try{save=JSON.parse(root[k?"sessionStorage":"localStorage"].getItem("sl30:"+number))}catch(ignore){}
-        done=wins[j];started=!!(save&&(save.n||save.resume29||save.complete||Object.keys(save.answers||{}).length))
+        var number="2."+(3+j), save=null
+        for(var k=0;k<2&&!save;k++)try{save=JSON.parse(root[k?"sessionStorage":"localStorage"].getItem(j>=2?((k?"slpreview:":"")+"sl:"+number+":split:v1"):"sl30:"+number))}catch(ignore){}
+        done=wins[j];started=!!(save&&(save.k||save.n||save.resume29||save.complete||Object.keys(save.answers||{}).length))
         if(started)latestProject=x.id
-        name=j?tx47("Build Your Speech Plan","Planifica tu discurso"):tx47("Discover Your Person","Descubre a tu protagonista")
+        name=j>=2?name:j?tx47("Build Your Speech Plan","Planifica tu discurso"):tx47("Discover Your Person","Descubre a tu protagonista")
       }
       var badge=M.badges.filter(function(b){return b.lesson===x.id&&b.earned}).map(function(b){return b.name}).join(" · ")
       a.push({id:x.id,title:name,number:x.mod+"."+(a.length+1),done:!!done,started:started||!!(orig&&orig.viewed),badge:badge})
