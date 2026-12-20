@@ -2521,7 +2521,8 @@
     /** The card's own walkthrough activity is still to do (the check stays hidden until it is done). */
     function ccHeld(L, cards, c, key) { var g = L.id === DAY1.lesson ? DAY1W.gated : lwGated(L, cards, api.scenarios || {}); return g.indexOf(c.id) >= 0 && !d1mem(key).act[c.id] && !d1tried(c, key); }
     /** The scored check ids on this path: authored checks, and walkthrough choices that have one right answer. */
-    function ccIds(L, cards) { var C = CC(); if (!C) return []; var only = C.scoredOnly ? C.scoredOnly(L.id) : null; return cards.filter(function (c) { var w = L.id === DAY1.lesson ? DAY1W.cards[c.id] : lwOf(L, c); return (!only || only.indexOf(c.id) >= 0) && (C.of(L.id, c.id) || (w && w.act === "choice" && w.best) || (c.type === "check" && c.check)); }).map(function (c) { return c.id; }); }   // Dec 16: scoredOnly = 1.8 V6 "replace" (Mr. Bennett's choice; off by default)
+    function ccIds(L, cards) {
+      if(L.id==="u1-symbols-and-meaning" && root.SLBuild && root.SLBuild.preview && CC() && CC().rec(L.id,"locker55a") && CC().rec(L.id,"locker55b")) return ["locker55a","locker55b"]; var C = CC(); if (!C) return []; var only = C.scoredOnly ? C.scoredOnly(L.id) : null; return cards.filter(function (c) { var w = L.id === DAY1.lesson ? DAY1W.cards[c.id] : lwOf(L, c); return (!only || only.indexOf(c.id) >= 0) && (C.of(L.id, c.id) || (w && w.act === "choice" && w.best) || (c.type === "check" && c.check)); }).map(function (c) { return c.id; }); }   // Dec 16: scoredOnly = 1.8 V6 "replace" (Mr. Bennett's choice; off by default)
     /* Dec 16 grading policy: the end screen names the cards whose question is still unanswered, and, where a redesign
        replaced the scored set (card-check data staged.scoring "replace"), the earlier set so a finished earlier code is kept. */
     function ccOpt(L, cards, lang) {
@@ -2552,6 +2553,14 @@
       if (c.check && CUR && CUR.d1att && CUR.d1att.indexOf(c.check.id) >= 0) return true;
       return false;
     }
+    root.addEventListener("message",function(e){
+      var frame=root.document.getElementById("locker55");
+      if(!frame||e.origin!==root.location.origin||e.source!==frame.contentWindow||!e.data)return;
+      if(e.data.lockerTop){frame.scrollIntoView({block:"start"});return}
+      if(!e.data.locker55)return;
+      frame.style.height=Math.min(6000,Math.max(270,Number(e.data.height)))+"px";
+      if(frame.syncLocker)frame.syncLocker(e.data)
+    });
     var PKEY = "speakup-learn-v1";
     var X = root.SL2;
     // The page keeps lang and level as top-level script variables (not window properties).
@@ -2712,6 +2721,24 @@
       if (ok0) { el.innerHTML = toolbar(r, o) + orientHtml(CUR.L); var hh = el.querySelector("#lr-lock-h"); if (hh) hh.focus(); return; }
       var lk = CUR.src === "site" && r.kind === "initial" ? lockOf(CUR.L.id, o.path) : null;
       if (lk) { if (!LCACHE[lk.prev]) api.lesson(lk.prev).then(function () { if (CUR && CUR.L && CUR.L.id === r.id) draw(); }); el.innerHTML = toolbar(r, o) + lockHtml(CUR.L, lk, o.path, -1); return; }
+      if(CUR.src==="site" && CUR.L.id==="u1-symbols-and-meaning" && r.kind==="initial" && r.page!=="print" && o.path!=="col" && root.SLBuild && root.SLBuild.preview){
+        var lesson55=CUR.L, pid55=placementOf(lesson55,r), frame55=el.querySelector("#locker55");
+        if(frame55 && frame55.lang===o.lang)return;
+        var query55=new URLSearchParams(location.search); query55.set("lang",o.lang);query55.delete("practice");
+        el.innerHTML='<iframe id="locker55" title="'+Lx("1.3 My virtual locker","1.3 Mi casillero virtual")+'" lang="'+o.lang+'" style="display:block;width:100%;height:800px;border:none" src="locker55.html?'+view.esc(query55.toString())+'"></iframe>';
+        frame55=el.querySelector("#locker55");
+        frame55.syncLocker=function(d){
+          var checker=CC(), answers=d.attempts;
+          if(!checker || !Array.isArray(answers))return;
+          var ids=["locker55a","locker55b"],finished=!!(answers[0]&&answers[1]);
+          answers.forEach(function(a,j){if(a&&ids[j]&&!checker.rec(lesson55.id,ids[j]))checker.record(lesson55.id,ids[j],a[0],a[1])});
+          if(finished)CCIDS[lesson55.id]=ids;
+          if(d.badge)try{root.localStorage.setItem("speakup-locker49","earned")}catch(ignore){}
+          var cards55=placementCards(lesson55,o.placement,o.path),c=cards55[finished?cards55.length-1:Math.min(d.step,cards55.length-2)];
+          if(c)saveP(onCard(loadP(),pid55,lesson55,c.id,cards55,todayIso()));
+        };
+        return;
+      }
       // Finding 011: opened on its own (a link, a bookmark, Continue to Next Lesson), a lesson first asks its Check the Goal.
       var gg = (!CUR.embedded || CUR.standalone) && CUR.src === "site" && r.kind === "initial" ? goalGateOf(CUR.L, r, o) : null;
       if (gg) { el.innerHTML = toolbar(r, o) + routeGoalHtml(CUR.L, gg, o); return; }
@@ -2758,7 +2785,7 @@
       var SK = root.SLSkill && root.SLSkill.ui && CUR.src === "site" && i >= cards.length ? root.SLSkill.ui : null;
       o.endExtra = SK ? SK.end(L, { lang: o.lang, path: o.path, teacher: o.teacher, kind: r.kind, cards: cards.map(function (c) { return c.id; }), headings: cards.map(function (c) { return plain(c.heading, o); }) }) : "";
       // Finding 010: after the challenge has started, every card offers the way back to it (the record is untouched).
-      o.backToChallenge = !(CC() && CC().scoredOnly(L.id)) && CUR.src === "site" && i < cards.length && !!(root.SLSkill && root.SLSkill.bankNow && root.SLSkill.bankNow(L.id)) && !!(e && e.finished);
+      o.backToChallenge = !(root.SLBuild && root.SLBuild.preview) && !(CC() && CC().scoredOnly(L.id)) && CUR.src === "site" && i < cards.length && !!(root.SLSkill && root.SLSkill.bankNow && root.SLSkill.bankNow(L.id)) && !!(e && e.finished);
       // C12 Phase E: a slot for the lesson's optional Speaking Lab Conversation (site lessons only; js/conversations.js).
       var CV = root.SLConv && root.SLConv.slot && CUR.src === "site" ? root.SLConv : null;
       o.convo = CV ? CV.slot(L.id) : "";

@@ -772,7 +772,7 @@
   function nextHtml(L, G, nav, nextL, opens) {
     // TA6.1 (D1): SkillScore 80 no longer locks the next lesson. "locked" now only means "not complete yet", shown as a
     // recommendation beside an always-available Continue.
-    var gt = gate(BANKS_NOW(L.id), rec(L.id), ENV.path), instructor = isInstructor(), locked = gt.required && !gt.met && !instructor;
+    var gt = gate(BANKS_NOW(L.id), rec(L.id), ENV.path), instructor = isInstructor(), locked = !(root.SLBuild && root.SLBuild.preview) && gt.required && !gt.met && !instructor;
     // Combined RC8 (Nov 29): a lesson without a badge (the bankless Speaking Way overview) counts as a lesson but not as a
     // badge to earn, so "N of M lesson badges" stays reachable.
     var withBadge = nav.lessons.filter(function (id) { return badgeOf(id, G); }), nb = withBadge.length;
@@ -811,7 +811,7 @@
       '<li><a href="#/progress/lesson/' + esc(L.id) + '" data-sk-progress>' + L2("View my achievements", "Ver mis logros") + "</a></li>" +
       '<li><a href="#/concept/' + esc(L.id) + (ENV.kind === "review" ? "/review" : "") + '/print">' + L2("Printable lesson", "Lección para imprimir") + "</a></li>" +
       "</ul></details>";
-    return doneHtml(L) + prog + main + more;
+    return root.SLBuild && root.SLBuild.preview ? main + more : doneHtml(L) + prog + main + more;
   }
   /* Phase 1 (Dec 10, 2026; Mr. Bennett's walkthrough, approved 22:34): on the wrap-up of a lesson whose cards were just
      finished for the first time (root.SLJustFinished, page memory, set by js/learn.js), "Mastery demonstrated. Nice work!" sits
@@ -888,10 +888,11 @@
         if (!el || el.getAttribute("data-sk-lesson") !== L.id) return;
         ENV.nextOpen = !!(NL && !opens); ENV.nextHref = nav.next ? "#/concept/" + nav.next.lesson : null;
         // A lesson without a SkillScore bank: finishing its cards completes it (no challenge to show).
-        if (B) el.innerHTML = challengeHtml(L, B, G);
+        if (root.SLBuild && root.SLBuild.preview && !ENV.arena55) { el.hidden=true;el.innerHTML=""; }
+        else if (B) el.innerHTML = challengeHtml(L, B, G);
         else if (ERR[L.id] || BADGES_ERR) el.innerHTML = loadErrorHtml(L.id);   // recoverable, never a silent pass
         else el.outerHTML = '<p class="sk-earned sk-cardsdone">' + L2("You reached the end of this lesson.", "Llegaste al final de esta lección.") + "</p>";
-        if (nx) nx.innerHTML = nextHtml(L, G, nav, NL, opens);
+        if (nx && !ENV.arena55) nx.innerHTML = nextHtml(L, G, nav, NL, opens);
         if (focus) { var f = root.document.getElementById(focus); if (f) f.focus(); }
       });
     });

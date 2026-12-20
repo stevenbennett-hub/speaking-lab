@@ -194,7 +194,7 @@
   doc.documentElement.classList.add("sl-m1beta");
   doc.documentElement.setAttribute("data-m1beta", "on");
   var css = doc.createElement("style");
-  css.textContent = "html.sl-m1beta header nav.links > a:not([href='#/m1beta']):not([data-m1b-today]):not([href='#/progress']):not([href='#/resources']):not([data-m1b-games]):not([data-m1b-about]),html.sl-m1beta .app-today .sl2-meta,html.sl-m1beta header nav.links .navmore,html.sl-m1beta header .navmore{display:none!important}" +
+  css.textContent = "html.sl-m1beta header nav.links > a:not([href='#/m1beta']):not([data-m1b-today]):not([href='#/progress']):not([href='#/resources']):not([data-arena55]):not([data-m1b-games]):not([data-m1b-about]),html.sl-m1beta .app-today .sl2-meta,html.sl-m1beta header nav.links .navmore,html.sl-m1beta header .navmore{display:none!important}" +
     "html.sl-m1beta .mw-more-h,html.sl-m1beta .mw-more{display:none!important}" +
     // Dec 14 (next preview): restored module pages keep teacher-only parts and the held AI Coaching Studio out
     "html.sl-m1beta #audience-refresher,html.sl-m1beta #listening-refresher,html.sl-m1beta a[href='#audience-refresher'],html.sl-m1beta a[href='#listening-refresher'],html.sl-m1beta .rf-teacher,html.sl-m1beta #sl2 a[href='#/ai'],html.sl-m1beta #sl2 li:has(> a[href='#/ai']){display:none!important}" +   // the module sidebar's links to omitted surfaces
@@ -245,6 +245,7 @@
     if (!/^#\//.test(h || "")) return false;
     if (p[0] === "m1beta" || p[0] === "start" || p[0] === "today") return true;
     if (p[0] === "learning" && root.SLSelfPace && (!p[1] || (p[1] === "sample" && p[2] && !p[4]))) return true;   // Dec 15 PRIVATE prototype: Today's Learning (js/selfpace.js sends students to #/today when its switch is off)
+    if(p[0]==="arena")return true;
     if (p[0] === "progress") return true;                                         // Phase 1: My Progress
     if (p[0] === "finish" && root.SLFinish && root.SLFinish.allowed(p)) return true;  // Dec 18 PRIVATE pilot: module finish line and certificates (js/finish.js)
     if (p[0] === "preferences" && !p[1]) return true;
@@ -339,7 +340,12 @@
       // Phase 1: My Progress and Resources follow Today's Learning, in that order (the site's own links and labels).
       var pr = nav.querySelector(":scope > a[href='#/progress']"), rs = nav.querySelector(":scope > a[href='#/resources']");
       if (pr && td.nextSibling !== pr) nav.insertBefore(pr, td.nextSibling);
-      if (pr && rs && pr.nextSibling !== rs) nav.insertBefore(rs, pr.nextSibling);
+      var ar=nav.querySelector("[data-arena55]");
+      if(!ar){ar=doc.createElement("a");ar.href="#/arena";ar.setAttribute("data-arena55","");ar.setAttribute("data-notr","");nav.appendChild(ar)}
+      ar.textContent=es()?"Arena SkillScore":"SkillScore Arena";
+      if(location.hash.indexOf("#/arena")===0)ar.setAttribute("aria-current","page");else ar.removeAttribute("aria-current");
+      if(pr&&pr.nextSibling!==ar)nav.insertBefore(ar,pr.nextSibling);
+      if(rs&&ar.nextSibling!==rs)nav.insertBefore(rs,ar.nextSibling);
       if (pr) pr.textContent = t("progress"); if (rs) rs.textContent = t("resources");
       // Checkpoint 2 (Dec 11): Speech Games, last in the header (full width on a phone). Only when js/games.js is present.
       var gm = nav.querySelector("a[data-m1b-games]");
@@ -351,6 +357,39 @@
       if (ab) { var last = gm || rs || pr || td; if (last.nextSibling !== ab) nav.insertBefore(ab, last.nextSibling); ab.textContent = es() ? "Acerca de Speaking Lab" : "About Speaking Lab"; markAbout(); }
     }
   }
+  root.SL2.addRoute("arena",{
+    view:function(){return '<div class="wrap sl2 app-view" id="sl2-main"><h1>'+ (es()?"Arena SkillScore":"SkillScore Arena")+'</h1><p>'+(es()?"Practica las lecciones que ya terminaste. Es opcional y no afecta tu nota ni tu certificado.":"Practice lessons you’ve finished. This is optional and won’t affect your grade or certificate.")+'</p><div id="arena55" aria-live="polite">…</div></div>'},
+    after:function(){
+      var box=doc.getElementById("arena55"),api=root.SLLearn,sk=root.SLSkill,lg=es()?"es":"en",t55=function(a,b){return lg==="es"?b:a};
+      if(!box)return;
+      if(!api||!sk){box.textContent=t55("Reload to open practice.","Vuelve a cargar la página para practicar.");return}
+      Promise.resolve(api.ready).then(function(){return api.moduleProgress(1,"hs")}).then(function(m){
+        if(!box.isConnected)return;
+        var h='<h2>'+t55("Module 1","Módulo 1")+'</h2>',count=0,choices={};
+        m.lessons.forEach(function(x,i){
+          if(!x.complete)return;
+          var locker=x.lesson==="u1-symbols-and-meaning",bank=sk.bankNow(x.lesson);
+          if(!locker&&!bank)return;
+          count++;choices[x.lesson]=x.L;
+          h+='<div class="sl2-card" style="padding:18px;margin-bottom:12px"><h3>1.'+(i+1)+' · '+esc(locker?t55("My virtual locker","Mi casillero virtual"):x.L.title[lg])+'</h3>';
+          if(locker)h+='<button type="button" class="btn primary" data-a55="quick">'+t55("Five-question practice","Práctica de cinco preguntas")+'</button> ';
+          if(bank)h+='<button type="button" class="btn" data-a55="'+esc(x.lesson)+'">'+t55("SkillScore challenge","Desafío SkillScore")+'</button>';
+          h+='</div>'
+        });
+        if(!count)h+='<p>'+t55("Finish a lesson with a practice set to unlock it here.","Termina una lección con actividades de práctica para desbloquearla aquí.")+'</p>';
+        box.innerHTML=h+'<p><a href="#/m1beta">'+t55("My Modules","Mis módulos")+'</a></p>';
+        box.onclick=function(e){
+          var a=e.target.closest("[data-a55]");if(!a)return;
+          var id=a.getAttribute("data-a55"),L=choices[id],quick=id==="quick";
+          if(!quick&&!L)return;
+          box.innerHTML='<p><button class="btn" id="return55">← '+t55("All challenges","Todos los desafíos")+'</button></p>'+(quick?'<iframe title="1.3" id="locker55" style="border:0;width:100%;height:780px" src="locker55.html?practice=1&amp;lang='+lg+'"></iframe>':sk.ui.end(L,{arena55:true,lang:lg,path:"hs",teacher:false,kind:"initial",cards:L.cards.map(function(c){return c.id}),headings:L.cards.map(function(c){return (c.heading||{})[lg]||c.id})}));
+          doc.getElementById("return55").onclick=function(){root.SL2.refresh()};
+          if(!quick)sk.ui.after();
+          doc.getElementById("return55").focus()
+        }
+      }).catch(function(){box.textContent=t55("Practice could not load. Reload to try again.","No se pudo cargar la práctica. Vuelve a cargar la página.")})
+    }
+  });
   root.SL2.addRoute("m1beta", {
     view: function () {
       var e = es() ? 1 : 0;
@@ -744,7 +783,7 @@
       .map(function (p) { return p.lesson; }).filter(function (id) { return seen[id] ? false : (seen[id] = true); });
     return Promise.all(ids.map(function (id) { return fetch("data/learn/" + id + ".json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }))
       .then(function (Ls) { LESSONS = Ls.filter(function (L) { if (!L) return false; var n = modOf(L.id); return L.status === "approved" || (n > 1 && SCOPE && SCOPE.draftModules.indexOf(n) >= 0 && L.status === "draft"); })
-        .map(function (L) { return { id: L.id, title: L.title, mod: modOf(L.id), draft: L.status !== "approved" }; }); });
+        .map(function (L) { return { id: L.id, title: L.id==="u1-symbols-and-meaning"?{en:"My virtual locker",es:"Mi casillero virtual"}:L.title, mod: modOf(L.id), draft: L.status !== "approved" }; }); });
   }).catch(function () { LESSONS = []; }).then(function () {
     ready = true; homeLink(); fixGames(); if(root.SLExpedition && root.SLExpedition.place) root.SLExpedition.place();
     root.addEventListener("hashchange", guard); if(studio43()) return;
