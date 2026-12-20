@@ -357,6 +357,7 @@
       if (ab) { var last = gm || rs || pr || td; if (last.nextSibling !== ab) nav.insertBefore(ab, last.nextSibling); ab.textContent = es() ? "Acerca de Speaking Lab" : "About Speaking Lab"; markAbout(); }
     }
   }
+var style59=doc.createElement("style");style59.textContent="#open56 .choices59{display:grid;gap:12px;max-width:740px;margin:18px 0}#open56 .choices59 button.btn{display:flex!important;align-items:center;justify-content:flex-start;gap:14px;width:100%;min-height:58px;margin:0!important;background:#5033b4!important;color:#fff!important;border:2px solid #40228e!important;border-radius:14px;padding:12px 16px;text-align:left;font-size:1.05rem;font-weight:700;line-height:1.4;box-shadow:0 3px 0 #311971}#open56 .choices59 button:before{content:attr(data-open56);text-transform:uppercase;display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:white;color:#382183;font-weight:800}#open56 .choices59 button.btn:hover{background:#341b85!important}#open56 .choices59 button.btn:active{transform:translateY(2px)}#open56 .exit59{border-top:1px solid #89849f;margin-top:22px;padding-top:10px}#open56 .exit59 button.btn{border:2px solid #6145ad!important;color:#40258d!important;background:#f5f2ff!important;min-height:44px}#open56 .exit59 button.btn:hover{background:#e5ddff!important}#open56 .prompt59{font-size:clamp(1.2rem,2.5vw,1.5rem)!important;text-transform:none!important;letter-spacing:normal;line-height:1.32;color:inherit!important;margin:12px 0}#open56 button.btn:focus-visible{outline:3px solid #241455!important;outline-offset:5px!important}[data-theme=dark] #open56 .choices59 button.btn{background:#c6b8ff!important;color:#1a103e!important;border-color:#ded6ff!important}[data-theme=dark] #open56 .choices59 button.btn:hover{background:#e9e3ff!important}[data-theme=dark] #open56 .choices59 button:before{background:#32216d;color:#fff}[data-theme=dark] #open56 .exit59 button.btn{background:#241e39!important;color:#f6f4ff!important;border-color:#baacff!important}[data-theme=dark] #open56 button.btn:focus-visible{outline-color:#ffda69!important}";doc.head.appendChild(style59);
 function open56(){
  var host=doc.getElementById("open56");if(!host)return;
  var t=function(a,b){return es()?b:a},names=t(["Warm-Up Round","Public Speaking Basics","Confidence Builder"],["Calentamiento","Hablar en público","Gana confianza"]),desc=t(["Answer five quick questions about speaking and listening.","Try three everyday situations and get feedback.","Try three short speaking exercises on your own."],["Responde cinco preguntas sobre cómo hablar y escuchar.","Practica con tres situaciones cotidianas y recibe comentarios.","Practica a solas con tres ejercicios orales breves."]);
@@ -390,13 +391,13 @@ function open56(){
  var a=sets[m],q=a[i];h+='<div class="sl2-card" style="padding:18px">';
  if(!q)h+='<h3>'+t("Practice complete!","¡Práctica terminada!")+'</h3><p>'+(m===2?t("You practiced describing, explaining and pausing.","Practicaste cómo describir, explicar y hacer pausas."):right+' / '+a.length+t(" correct · Practice only"," correctas · Solo práctica"))+'</p>'+btn(m,t("Try again","Repetir"),true);
  else{
- h+='<b>'+t("Step ","Paso ")+(i+1)+' / '+a.length+'</b><h3>'+esc(q[0])+'</h3>';
+ h+='<b>'+t("Step ","Paso ")+(i+1)+' / '+a.length+'</b><h3 class="prompt59">'+esc(q[0])+'</h3>';
  if(m===2)h+='<p>'+esc(q[1])+'</p><p>'+t("Speak privately. Nothing is recorded.","Practica en privado. No se graba nada.")+'</p>';
- else if(chosen<0)h+=btn("a",q[1])+btn("b",q[2]);
+ else if(chosen<0)h+='<div class="choices59">'+btn("a",q[1])+btn("b",q[2])+'</div>';
  else h+='<p>'+t("You chose “","Elegiste «")+esc(q[chosen+1])+t("”","»")+'</p><p role="status" tabindex="-1"><b>'+(chosen===q[3]?t("Right. ","Correcto. "):t("Not quite. ","No exactamente. "))+ '</b>'+esc(q[4])+'</p>';
  if(m===2||chosen>=0)h+=btn("next",i===a.length-1?t("Finish","Terminar"):t("Next →","Siguiente →"),true)
  }
- h+=btn("back",t("All activities","Todas las actividades"))+'</div>'
+ h+='<div class="exit59">'+btn("back",t("← All activities","← Todas las actividades"))+'</div></div>'
  }
  host.innerHTML=h;if(focus)(host.querySelector('[role=status]')||host.querySelector('h2')).focus()
  }
