@@ -317,6 +317,7 @@
     return home();   // #/modules and everything omitted: the beta home
   }
   root.SLBeta = { catalog47:function(){return LESSONS.slice()}, projectEarned: earned44, allowed: function (h) { return allowed(h); } };   // Dec 16: Resources V2 asks which addresses this review carries
+  var voiceTitles={"u1-classroom-orientation": {"en": "Finding Your Voice", "es": "Encuentra tu voz"}, "u1-respectful-audience": {"en": "Same Words, Different Meanings", "es": "Mismas palabras, distintos significados"}};
   var research60={"u2-gale-search-strategies":{num:"2.5",en:"Can I Trust This Source?",es:"¿Puedo confiar en esta fuente?"},"u2-reading-research-notes":{num:"2.6",en:"Find It, Cite It, Say It",es:"Busca, cita y comparte"}};
   function studio43() {
     var next=research60[location.hash.replace(/^#\/concept\//,"").replace(/\/$/,"")];
@@ -513,7 +514,7 @@ function open56(){
     var colOn = (function () { try { return typeof level !== "undefined" && level === "col" && typeof colUnlocked === "function" && colUnlocked(); } catch (er) { return false; } })();   // college text only on an unlocked college pathway (the preview keeps college closed)
     return sec("tb", RTX.textbook[e], '<p class="m1b-rd m1b-primary">' + esc(e ? "Speaking Lab es tu instrucción principal. Estos libros son lecturas de referencia; ninguno es una tarea nueva." : "Speaking Lab is your main instruction. These books are reference reading; none of them is a new assignment.") + '</p><ul class="m1b-rl">' + RX.textbook.filter(function (x) { return !x.col || colOn; }).map(function (x) { return card(ext(x.href, x.t[e], e, x.en) + (x.tag ? ' <span class="m1b-supp">' + esc(x.tag[e]) + "</span>" : ""), x.d[e], x.supp ? ' data-m1b-res="supplemental"' : x.col ? ' data-m1b-res="college"' : ' data-m1b-res="textbook"'); }).join("") + "</ul>" +
       '<p class="m1b-rd m1b-attr" data-m1b-attr>' + esc(e ? "Atribución: Exploring Public Speaking, de Kris Barton y Barbara G. Tucker (4.ª ed.; edición 4.2 de Barbara Tucker y colegas, Dalton State College), Sistema Universitario de Georgia, GALILEO Open Learning Materials, licencia CC BY-NC-SA 4.0. Principles of Public Speaking, Lumen Learning: cada página indica sus propias licencias y atribuciones." : "Attribution: Exploring Public Speaking by Kris Barton and Barbara G. Tucker (4th ed.; Edition 4.2 by Barbara Tucker and colleagues, Dalton State College), University System of Georgia, GALILEO Open Learning Materials, licensed CC BY-NC-SA 4.0. Principles of Public Speaking, Lumen Learning: each page lists its own licenses and attributions.") + "</p>") +
-      sec("cg", RTX.guide[e], '<ul class="m1b-rl"><li><a href="#/concept/u1-classroom-orientation/guide" data-m1b-guide>' + esc(RTX.guide[e]) + ' →</a><span class="m1b-rd">' + esc(RTX.guideD[e]) + "</span></li></ul>");
+      sec("cg", RTX.guide[e], '<ul class="m1b-rl"><li><a href="?essentials=1#/concept/u1-classroom-orientation">' + (e?'Preparación para la clase':'Classroom readiness') + '</a></li><li><a href="#/concept/u1-classroom-orientation/guide" data-m1b-guide>' + esc(RTX.guide[e]) + ' →</a><span class="m1b-rd">' + esc(RTX.guideD[e]) + "</span></li></ul>");
   }
   function resRest(e) {
     var X = root.SL2, title = function (n) { var u = X && X.unitById ? X.unitById(n) : null; return u ? (e && u.titleEs ? u.titleEs : (X.trText ? X.trText(u.title) : u.title)) : ""; };
@@ -631,6 +632,7 @@ function open56(){
     Array.prototype.forEach.call(doc.querySelectorAll("#sl2 a[href='#/theory']"), function (a) { a.setAttribute("href", "#/resources"); a.setAttribute("data-m1b-lib", ""); });
   }
   function earned44(id){
+    if(voiceTitles[id])try{return JSON.parse(root.localStorage.getItem('voice-v2:'+id)||'{}').done===true}catch(e){return false}
     if(research60[id]){
       try{var r60=JSON.parse(localStorage.getItem("sl:"+research60[id].num+":split:v1")||sessionStorage.getItem("slpreview:sl:"+research60[id].num+":split:v1")||"null");
         return !!(r60 && r60.finished && r60.answers && r60.answers[3]!=null && r60.answers[4]!=null && r60.notes && String(r60.notes.reflection||"").trim());
@@ -844,7 +846,7 @@ function open56(){
       .map(function (p) { return p.lesson; }).filter(function (id) { return seen[id] ? false : (seen[id] = true); });
     return Promise.all(ids.map(function (id) { return fetch("data/learn/" + id + ".json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }))
       .then(function (Ls) { LESSONS = Ls.filter(function (L) { if (!L) return false; var n = modOf(L.id); return L.status === "approved" || (n > 1 && SCOPE && SCOPE.draftModules.indexOf(n) >= 0 && L.status === "draft"); })
-        .map(function (L) { return { id: L.id, title: research60[L.id] || (L.id==="u1-symbols-and-meaning"?{en:"My virtual locker",es:"Mi casillero virtual"}:L.title), mod: modOf(L.id), draft: !research60[L.id] && L.status !== "approved" }; }); });
+        .map(function (L) { return { id: L.id, title: voiceTitles[L.id] || research60[L.id] || (L.id==="u1-symbols-and-meaning"?{en:"My virtual locker",es:"Mi casillero virtual"}:L.title), mod: modOf(L.id), draft: !research60[L.id] && L.status !== "approved" }; }); });
   }).catch(function () { LESSONS = []; }).then(function () {
     ready = true; homeLink(); fixGames(); if(root.SLExpedition && root.SLExpedition.place) root.SLExpedition.place();
     root.addEventListener("hashchange", guard); if(studio43()) return;

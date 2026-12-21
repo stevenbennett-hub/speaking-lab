@@ -200,7 +200,7 @@
       fullWords: ["All of our language expectations, in the Classroom Guide", "Todas nuestras expectativas sobre el lenguaje, en la Guía de la clase"],
       aiLink: ["Our AI expectations, in the Classroom Guide", "Nuestras expectativas sobre la IA, en la Guía de la clase"],
       safetyLink: ["The full safety card, in the Classroom Guide", "La tarjeta completa de seguridad, en la Guía de la clase"],
-      flipH: ["Tap a card to see its meaning. Try at least one.", "Toca una tarjeta para ver su significado. Prueba al menos una."],
+      flipH: ["Say what each word means. Then tap its card to check. Try at least one.", "Di qué significa cada palabra. Luego toca su tarjeta para comprobar. Prueba al menos una."],
       flipShow: ["Show the meaning", "Ver el significado"], flipBack: ["Show the word", "Ver la palabra"],
       hearWord: ["Hear the word", "Escuchar la palabra"], hearDef: ["Hear the definition", "Escuchar la definición"],
       heldAudio: ["Listen isn't available for this shortened card yet. The full card, with audio, is in the Classroom Guide.", "Escuchar aún no está disponible para esta tarjeta abreviada. La tarjeta completa, con audio, está en la Guía de la clase."],
@@ -238,7 +238,7 @@
       tapPracPartner: ["We practiced with a partner", "Practicamos en pareja"], tapPracSolo: ["I practiced on my own", "Practiqué por mi cuenta"],
       pracSolo: ["Solo option: say it quietly to yourself or write it in your notebook. No recording, nothing saved.", "Opción individual: dilo en voz baja o escríbelo en tu cuaderno. Sin grabación; no se guarda nada."],
       rightV: ["That's right.", "Así es."], notQuite: ["Not quite. Here's why:", "No exactamente. Te explicamos por qué:"],
-      exitH: ["Before you go", "Antes de irte"], flipH: ["Tap a card to see its meaning.", "Toca una tarjeta para ver su significado."], why: ["Why it matters", "Por qué importa"], more: ["More about this", "Más sobre esto"]
+      exitH: ["Before you go", "Antes de irte"], flipH: ["Say what each word means. Then tap its card to check.", "Di qué significa cada palabra. Luego toca su tarjeta para comprobar."], why: ["Why it matters", "Por qué importa"], more: ["More about this", "Más sobre esto"]
     },
     lessons: {
       "u1-respectful-audience": { batch: 1, exit: ["Name one thing you did to help your partner finish their introduction.", "Menciona algo que hiciste para ayudar a tu compañero a terminar su presentación."], exitOn: "c09",
@@ -1949,6 +1949,7 @@
       return '<li class="d1-fc' + (up ? " is-back" : "") + '" data-d1-fc="' + esc(id) + '"><div class="d1-fc-face d1-fc-front"' + (up ? " hidden" : "") + '><p class="d1-fc-term" lang="' + d1lang(o) + '">' + esc(term) + "</p>" +
         narr(o, "pron:" + L.id + ":" + v.id, "mini", { verb: "say", subject: term, label: d1s("hearWord", o) + " · " + term, idle: d1s("hearWord", o) }) + "</div>" +
         '<div class="d1-fc-face d1-fc-back"' + (up ? "" : " hidden") + '><p class="d1-fc-term-s" aria-hidden="true">' + esc(term) + '</p><p class="d1-fc-def" lang="' + d1lang(o) + '">' + esc(plain(v.def, o)) + "</p>" +
+        (v.example ? '<p class="d1-fc-ex" lang="' + d1lang(o) + '"><b>' + esc(ui("exampleOf", o)) + "</b> " + esc(plain(v.example, o)) + "</p>" : "") +   // Dec 21 standards (private): the lesson's own example
         narr(o, "vocab:" + L.id + ":" + v.id, "mini", { subject: ui("nrDefOf", o) + " " + term, label: d1s("hearDef", o) + " · " + term, idle: d1s("hearDef", o) }) + "</div>" +
         '<button type="button" class="btn d1-fc-btn" data-d1-flip="' + c.id + ":" + esc(id) + '" aria-pressed="' + !!up + '">' + esc(d1s(up ? "flipBack" : "flipShow", o)) + '<span class="sr"> · ' + esc(term) + "</span></button></li>"; }).join("") + "</ul>";
   }
@@ -2030,8 +2031,13 @@
     if (c.type === "intro") {
       out.push('<div class="lr-eq"><p class="lr-kicker"><span aria-hidden="true">' + ICONS.eq + "</span> " + ui("eq", o) + "</p>" + T("p", L.essentialQuestion, o, "lr-eqtext") + "</div>");
       var ob = L.objectives || {};
-      out.push('<ul class="lr-goals">' + (o.path === "col" && ob.college ? '<li><b>' + ui("colobj", o) + ":</b> " + T("span", ob.college, o, "", true) + "</li>" : "") +
+      if (forPrint) out.push('<ul class="lr-goals">' + (o.path === "col" && ob.college ? '<li><b>' + ui("colobj", o) + ":</b> " + T("span", ob.college, o, "", true) + "</li>" : "") +
         "<li><b>" + ui("lobj", o) + ":</b> " + T("span", ob.learn, o, "", true) + "</li><li><b>" + ui("langobj", o) + ":</b> " + T("span", ob.lang, o, "", true) + "</li></ul>");
+      // Dec 21 standards (private): on screen the opening shows the two-card objective pair. The labels stay the approved,
+      // narrated ones ("Today's goal" / "Language goal", C10.4), so the card's recording still matches what it shows.
+      else out.push('<div class="lr-goals lr-goalpair goalpair">' + '<section class="goalpair-learn"><h3>' + ui("lobj", o) + "</h3><p>" + T("span", ob.learn, o, "", true) + "</p>" +
+        (o.path === "col" && ob.college ? '<p class="goalpair-col"><b>' + ui("colobj", o) + ":</b> " + T("span", ob.college, o, "", true) + "</p>" : "") +
+        '</section><section class="goalpair-speak"><h3>' + ui("langobj", o) + "</h3><p>" + T("span", ob.lang, o, "", true) + "</p></section></div>");
     }
     // Dec 11 pilot (picture-led Day 1): on Day 1's opening activity (u1-classroom-orientation c02, "Be Kind. Be
     // Respectful.") the approved Mateo scene comes first, then the question and invitation, then the card's own text. Only
@@ -2048,16 +2054,22 @@
     if (c.list) { var li = pickT(c.list, o); out.push('<ul class="lr-list"' + langAttr(li, o) + ">" + li.t.map(function (s) { return "<li>" + fmt(s) + "</li>"; }).join("") + "</ul>"); }
     if (c.type === "vocabulary") {
       var anyCognate = false;
-      out.push('<dl class="lr-vocab">' + (c.terms || []).map(function (id) { var v = vocab[id]; if (!v) return "";
+      var flash = !forPrint;   // Dec 21 standards (private): each term is a flashcard: recall first, then open to check
+      if (flash) out.push('<p class="lr-flashcue">' + (o.lang === "es" ? "Di qué significa cada palabra. Luego ábrela para comprobar." : "Say what each word means. Then open it to check.") + "</p>");
+      out.push((flash ? '<div class="lr-vocab lr-flashes">' : '<dl class="lr-vocab">') + (c.terms || []).map(function (id) { var v = vocab[id]; if (!v) return "";
         var say = v.pronounce && (v.pronounce[o.lang === "es" ? "es" : "en"] || ""), cog = v.cognate === true; anyCognate = anyCognate || cog;
         var term = plain(v.term, o), nm = forPrint ? "" : narr(o, "pron:" + L.id + ":" + v.id, "mini", { verb: "say", subject: term, label: ui("nrSay", o) + " " + term }) +
           narr(o, "vocab:" + L.id + ":" + v.id, "mini", { subject: ui("nrDefOf", o) + " " + term, label: ui("nrDef", o) + " " + term });
         var extra = (say ? '<span class="lr-say"><span class="lr-small">' + ui("say", o) + "</span> " + esc(say) + "</span>" : "") + (cog ? cogTag(L, v, o) : "") + nm;
         // TA1-28: Level 2 shows the other language's term beside the term (Level 1 already shows it underneath, via T).
         var gl2 = !forPrint && o.support === "supported" && root.SLTermHelp ? root.SLTermHelp.gloss(v.term, o.lang === "es" ? "es" : "en", o.support) : "";
-        return '<div class="lr-term">' + (gl2 ? T("dt", v.term, o).replace(/<\/dt>$/, gl2 + "</dt>") : T("dt", v.term, o)) + (extra ? '<dd class="lr-termmeta">' + extra + "</dd>" : "") + "<dd>" + T("p", v.def, o, "lr-def") + (v.example ? '<p class="lr-ex"><b>' + ui("exampleOf", o) + "</b> " + esc(plain(v.example, o)) + "</p>" : "") +
+        var back = T("p", v.def, o, "lr-def") + (v.example ? '<p class="lr-ex"><b>' + ui("exampleOf", o) + "</b> " + esc(plain(v.example, o)) + "</p>" : "") +
           // TA1-16 (prototype): Word Coach folded under the term (js/wordcoach.js), using this card's narration hook.
-          (!forPrint && root.SLWordCoach ? root.SLWordCoach.forTerm(L.id, v.id, o, function (nid, kind, extra) { return narr(o, nid, kind, extra); }) : "") + "</dd></div>"; }).join("") + "</dl>");
+          (!forPrint && root.SLWordCoach ? root.SLWordCoach.forTerm(L.id, v.id, o, function (nid, kind, extra) { return narr(o, nid, kind, extra); }) : "");
+        if (flash) return '<details class="lr-term lr-flash" data-lr-flash="' + esc(v.id) + '"><summary class="lr-flashfront">' + T("span", v.term, o, "lr-flashterm") + (gl2 || "") +
+          '<span class="lr-flashhint" aria-hidden="true">' + (o.lang === "es" ? "Toca para ver" : "Tap to check") + "</span></summary>" +
+          '<div class="lr-flashback">' + (extra ? '<div class="lr-termmeta">' + extra + "</div>" : "") + back + "</div></details>";
+        return '<div class="lr-term">' + (gl2 ? T("dt", v.term, o).replace(/<\/dt>$/, gl2 + "</dt>") : T("dt", v.term, o)) + (extra ? '<dd class="lr-termmeta">' + extra + "</dd>" : "") + "<dd>" + back + "</dd></div>"; }).join("") + (flash ? "</div>" : "</dl>"));
       // TA1-28: Levels 3–4: the translations stay one tap away (folded), never shown automatically.
       if (!forPrint && root.SLTermHelp) out.push(root.SLTermHelp.fold((c.terms || []).map(function (id) { return vocab[id] && vocab[id].term; }).filter(Boolean), o.lang === "es" ? "es" : "en", o.support));
       var cg = cognateHtml(L, (c.terms || []).map(function (id) { return vocab[id]; }).filter(Boolean), o);
@@ -2310,7 +2322,49 @@
        that links to the orientation. Never the orientation itself, Extended Learning, Resources or the teacher view; in the
        development preview only with Master Tester "Normal student restrictions". */
     function studentRules() { var c = ctx(); if (c.teacher) return false; if (!c.preview) return true; try { return !!(root.SLTester && root.SLTester.restricted && root.SLTester.restricted()); } catch (e) { return false; } }
+
+    function enrichOpening(L){
+      if(!L||!/^u1-/.test(L.id)||!root.SLBuild||!root.SLBuild.preview)return;
+      var examples={"initiative": {"en": "I asked to rehearse before anyone assigned partners.", "es": "Pedí ensayar antes de que formaran parejas."}, "responsibility": {"en": "I brought the notes I promised.", "es": "Traje los apuntes que prometí."}, "respect": {"en": "I waited for Maya to finish her thought.", "es": "Esperé a que Maya terminara su idea."}, "accommodation": {"en": "A speaker uses a seated microphone.", "es": "Una persona usa un micrófono mientras está sentada."}, "academic-integrity": {"en": "I named the author of the idea I used.", "es": "Mencioné al autor de la idea que usé."}, "paraphrase": {"en": "The report says 12 bikes. I say the club fixed a dozen and credit the report.", "es": "El informe dice 12 bicicletas. Digo que el club reparó una docena y cito el informe."}, "oral-citation": {"en": "According to the Bike Club’s April report…", "es": "Según el informe de abril del Club de Ciclismo…"}, "deadline": {"en": "Submit the outline by Friday at noon.", "es": "Entrega el esquema antes del mediodía del viernes."}, "audience": {"en": "The students voting on the new lunch plan.", "es": "Los estudiantes que votan sobre el plan del almuerzo."}, "distraction": {"en": "A side conversation draws attention away from Jordan.", "es": "Una conversación aparte desvía la atención de Jordan."}, "symbol": {"en": "A ticket can stand for a first concert.", "es": "Una entrada puede representar tu primer concierto."}, "thought-reference": {"en": "When I hear “home,” I picture our kitchen.", "es": "Cuando oigo «hogar», imagino nuestra cocina."}, "referent": {"en": "The actual kitchen I mean when I say “our kitchen.”", "es": "La cocina real a la que me refiero cuando digo «nuestra cocina»."}, "convention": {"en": "Our team agreed that a raised hand means stop.", "es": "El equipo acordó que levantar la mano significa parar."}, "denotation": {"en": "A bulldog is a breed of dog.", "es": "El bulldog es una raza de perro."}, "connotation": {"en": "At Wyandotte, a bulldog can suggest school pride.", "es": "En Wyandotte, un bulldog puede evocar orgullo escolar."}, "context": {"en": "A whistle means something different at practice and at a concert.", "es": "Un silbato significa algo distinto en un entrenamiento y en un concierto."}, "signifier": {"en": "The letters D-O-G on a page.", "es": "Las letras P-E-R-R-O en una página."}, "signified": {"en": "The idea of a dog those letters bring to mind.", "es": "La idea de un perro que evocan esas letras."}, "symbolic-interactionism": {"en": "Through years of cheering together, the team makes a gesture mean unity.", "es": "Tras años de animar juntos, el equipo da a un gesto el sentido de unión."}, "sender": {"en": "Imani explains the plan.", "es": "Imani explica el plan."}, "receiver": {"en": "Jordan listens to the plan.", "es": "Jordan escucha el plan."}, "message": {"en": "“Let’s try a second lunch line.”", "es": "«Probemos una segunda fila para el almuerzo»."}, "channel": {"en": "Maya delivers her invitation in a voice message.", "es": "Maya envía su invitación por mensaje de voz."}, "encoding": {"en": "Mateo turns his idea into a sketch.", "es": "Mateo convierte su idea en un dibujo."}, "decoding": {"en": "Jordan reads the arrow as “turn left.”", "es": "Jordan interpreta la flecha como «gira a la izquierda»."}, "noise": {"en": "The bell covers the last word.", "es": "El timbre tapa la última palabra."}, "feedback": {"en": "A puzzled look makes Imani rephrase her point.", "es": "Una mirada de confusión hace que Imani reformule su idea."}, "worldview": {"en": "A student who bikes to school sees safe routes as a priority.", "es": "Para quien va en bici a la escuela, las rutas seguras son una prioridad."}, "clarification": {"en": "“By the door on our left or yours?”", "es": "«¿Junto a la puerta a nuestra izquierda o a la tuya?»"}, "semantic-noise": {"en": "“Pitch” makes me think of baseball during a lesson about voice.", "es": "En una clase sobre la voz, «tono» me hace pensar en colores."}, "physical-noise": {"en": "A fan drowns out the directions.", "es": "Un ventilador impide oír las instrucciones."}, "physiological-noise": {"en": "A headache makes it hard to focus.", "es": "Un dolor de cabeza dificulta la concentración."}, "psychological-noise": {"en": "I keep worrying about a test while my partner speaks.", "es": "Sigo pensando en el examen mientras habla mi compañero."}, "speech-anxiety": {"en": "My hands shake before I start.", "es": "Me tiemblan las manos antes de empezar."}, "rehearsal": {"en": "I say my opening twice to a friend.", "es": "Practico el inicio dos veces con una amiga."}, "strategy": {"en": "I take a slow breath before my first line.", "es": "Respiro despacio antes de mi primera frase."}, "vocal-delivery": {"en": "I stress “four” so the new meeting time is clear.", "es": "Destaco «cuatro» para aclarar la nueva hora de la reunión."}, "posture": {"en": "I sit upright with relaxed shoulders.", "es": "Me siento con la espalda recta y los hombros relajados."}, "eye-contact": {"en": "I look up from my notes to connect with listeners.", "es": "Levanto la mirada de mis notas para conectar con el público."}, "pace": {"en": "I slow down when I give the address.", "es": "Hablo más despacio al dar la dirección."}, "plagiarism": {"en": "I present someone else’s paragraph as my own.", "es": "Presento el párrafo de otra persona como si fuera mío."}, "attribution": {"en": "“The Bike Club reported that number in April.”", "es": "«El Club de Ciclismo publicó esa cifra en abril»."}, "disclosure": {"en": "“I used a spelling tool to check my outline.”", "es": "«Usé un corrector ortográfico para revisar mi esquema»."}, "keyword": {"en": "“Lunch” reminds me to tell the cafeteria story.", "es": "«Almuerzo» me recuerda que debo contar la historia de la cafetería."}, "speaking-outline": {"en": "My card says “wait → two lines → one week.”", "es": "Mi tarjeta dice «espera → dos filas → una semana»."}, "extemporaneous": {"en": "I rehearse the plan and explain it from brief notes.", "es": "Ensayo el plan y lo explico con notas breves."}, "topic": {"en": "Lunch lines at our school.", "es": "Las filas del almuerzo en nuestra escuela."}, "general-purpose": {"en": "I want to persuade.", "es": "Quiero persuadir."}, "specific-purpose": {"en": "I want the principal to try two lines for a week.", "es": "Quiero que la dirección pruebe dos filas durante una semana."}, "central-idea": {"en": "Two lunch lines could shorten the wait.", "es": "Dos filas podrían reducir la espera."}, "preview": {"en": "“First the wait, then our plan, then how we’ll test it.”", "es": "«Primero la espera, luego el plan y después cómo lo probaremos»."}, "main-point": {"en": "Students lose time to eat while they wait.", "es": "Al esperar, los estudiantes pierden tiempo para comer."}, "transition": {"en": "“Now that we know the problem, let’s look at a solution.”", "es": "«Ahora que conocemos el problema, veamos una solución»."}, "signpost": {"en": "“My second reason is…”", "es": "«Mi segunda razón es…»"}, "preparation-outline": {"en": "My planning document includes full claims, evidence and sources.", "es": "Mi esquema de preparación incluye argumentos completos, pruebas y fuentes."}};
+      (L.vocabulary||[]).forEach(function(v){if(!v.example&&examples[v.id])v.example=examples[v.id]});
+      var speech={"u1-delivery-fundamentals": ["I can say the same reminder two ways and ask a partner which version made the time clearer.", "Puedo decir el mismo recordatorio de dos maneras y preguntar a mi compañero en cuál se entendió mejor la hora."], "u1-ethical-communication": ["I can name my source out loud and explain to a partner which ideas are mine.", "Puedo citar mi fuente en voz alta y explicar a un compañero qué ideas son mías."], "u1-keyword-rehearsal": ["I can give a short pitch from keywords and ask a listener to repeat my main idea.", "Puedo presentar una propuesta con palabras clave y pedir a quien me escucha que repita mi idea principal."]};
+      if(speech[L.id])L.objectives.lang={en:speech[L.id][0],es:speech[L.id][1]};
+      if(voiceNumber(L.id))L.title=voiceTitles[L.id];
+    }
+    var voiceTitles={"u1-classroom-orientation": {"en": "Finding Your Voice", "es": "Encuentra tu voz"}, "u1-respectful-audience": {"en": "Same Words, Different Meanings", "es": "Mismas palabras, distintos significados"}};
+    function voiceNumber(id) {
+      if(!root.SLBuild||!root.SLBuild.preview||!voiceTitles[id])return 0;
+      if(id==='u1-classroom-orientation'&&new URLSearchParams(root.location.search).get('essentials')==='1')return 0;
+      return id==='u1-classroom-orientation'?1:2
+    }
+    function voiceStatus(id){try{return JSON.parse(root.localStorage.getItem('voice-v2:'+id)||'{}')||{}}catch(e){return {}}}
+    function voiceScreen(s){return s&&s.screen==='concept'&&s.place&&s.place.kind==='initial'&&GL.F.path!=='col'&&voiceNumber(s.place.lesson)}
+    function voiceFrame(el,L,o,num){
+      var existing=el.querySelector('#voiceLesson');
+      if(existing&&existing.lang===o.lang&&existing.dataset.lid===L.id)return;
+      var f=root.document.createElement('iframe'),q=new URLSearchParams(root.location.search);
+      q.delete('essentials');q.set('lang',o.lang);q.set('dark',root.localStorage.getItem('speakup-theme')==='dark'?'1':'0');
+      f.id='voiceLesson';f.lang=o.lang;f.dataset.lid=L.id;f.title=voiceTitles[L.id][o.lang]||voiceTitles[L.id].en;
+      f.style.cssText='width:100%;border:0;display:block;height:760px';
+      f.src=(num===1?'finding-your-voice.html':'lesson12.html')+'?'+q.toString();
+      var links=root.document.createElement('div');links.style.padding='8px 0';
+      var guide=root.document.createElement('a');guide.href='#/concept/u1-classroom-orientation/guide';guide.textContent=Lx('Course Essentials · Classroom guide','Información del curso · Guía de clase');links.appendChild(guide);
+      var readiness=root.document.createElement('a');var q2=new URLSearchParams(location.search);q2.set('essentials','1');readiness.href='?'+q2.toString()+'#/concept/u1-classroom-orientation';readiness.textContent=Lx('Classroom readiness','Preparación para la clase');links.appendChild(root.document.createTextNode(' · '));links.appendChild(readiness);
+      el.replaceChildren(links,f)
+    }
+    root.addEventListener('message',function(e){
+      var f=root.document.getElementById('voiceLesson'),d=e.data;
+      if(!f||e.origin!==root.location.origin||e.source!==f.contentWindow||!d||d.wyVoice!==voiceNumber(f.dataset.lid)||!Number.isFinite(d.height))return;
+      f.style.height=Math.max(360,Math.min(10000,d.height))+'px';
+      if(d.top&&f.getBoundingClientRect().top<0)f.scrollIntoView({block:'start'});
+      var id=f.dataset.lid,done=d.done===true&&Array.isArray(d.score)&&d.score.length===2&&d.score.every(function(a){return Array.isArray(a)&&typeof a[0]==='boolean'&&typeof a[1]==='boolean'});
+      var record={done:done,step:d.step,viewed:true,finished:done,score:done?d.score:null};
+      try{root.localStorage.setItem('voice-v2:'+id,JSON.stringify(record))}catch(ignore){}
+      var next=root.document.querySelector('.cm-nav .cm-next'),hint=root.document.getElementById('cm-hint');
+      if(next&&f.closest('.cm-main')){next.disabled=!done;if(hint)hint.textContent=done?'':Lx('Finish the lesson above to continue.','Termina la lección de arriba para continuar.')}
+    });
     function orientOf(id) {
+      if(root.SLBuild&&root.SLBuild.preview&&/^u1-/.test(id))return null;
       var O = root.SLOrient; if (!O || !O.required || !O.required() || !studentRules() || !/^u\d-/.test(id || "") || id === O.LESSON) return null;
       return O.complete() ? null : { orient: true, prev: O.LESSON };
     }
@@ -2321,7 +2375,7 @@
         '<h2 class="lr-h2" id="lr-lock-h" tabindex="-1">' + (es ? "Primero, la Orientación de la clase" : "Classroom Orientation comes first") + "</h2>" +
         "<p>" + (es ? "Antes de las lecciones, completa la Orientación de la clase: cómo funciona nuestra clase y las ocho situaciones principales de Preparación para la clase. No es una calificación; puedes intentarlo cuantas veces quieras."
           : "Before the lessons, complete the Classroom Orientation: how our class works and the eight core Classroom Readiness situations. It is not a grade, and you can try as often as you like.") + "</p>" +
-        '<p><a class="btn primary" href="#/concept/' + view.esc(O ? O.LESSON : "u1-classroom-orientation") + '">' + (es ? "Ir a la Orientación de la clase" : "Go to the Classroom Orientation") + " →</a></p>" +
+        '<p><a class="btn primary" href="?essentials=1#/concept/' + view.esc(O ? O.LESSON : "u1-classroom-orientation") + '">' + (es ? "Ir a la Orientación de la clase" : "Go to the Classroom Orientation") + " →</a></p>" +
         (O && O.excuseHtml ? O.excuseHtml(es) : "") + "</section>";
     }
     api.orientOf = orientOf; api.orientHtml = orientHtml; api.orientLoaded = orientLoaded;
@@ -2432,6 +2486,7 @@
     api.lesson = function (id) {
       if (!ID_RE.test(id || "")) return Promise.resolve(null);
       if (!cache[id]) cache[id] = get("data/learn/" + id + ".json", null).then(function (L) {
+        enrichOpening(L);
         if (!L) return null;
         var v = validateLesson(L, { file: id });
         if (v.errors.length) { if (ctx().teacher || ctx().preview) console.warn("Concept lesson " + id + " has errors:", v.errors); return null; }
@@ -2522,9 +2577,18 @@
     function ccHeld(L, cards, c, key) { var g = L.id === DAY1.lesson ? DAY1W.gated : lwGated(L, cards, api.scenarios || {}); return g.indexOf(c.id) >= 0 && !d1mem(key).act[c.id] && !d1tried(c, key); }
     /** The scored check ids on this path: authored checks, and walkthrough choices that have one right answer. */
     function ccIds(L, cards) {
+      if(voiceNumber(L.id))return [];
       if(L.id==="u1-symbols-and-meaning" && root.SLBuild && root.SLBuild.preview && CC() && CC().rec(L.id,"locker55a") && CC().rec(L.id,"locker55b")) return ["locker55a","locker55b"]; var C = CC(); if (!C) return []; var only = C.scoredOnly ? C.scoredOnly(L.id) : null; return cards.filter(function (c) { var w = L.id === DAY1.lesson ? DAY1W.cards[c.id] : lwOf(L, c); return (!only || only.indexOf(c.id) >= 0) && (C.of(L.id, c.id) || (w && w.act === "choice" && w.best) || (c.type === "check" && c.check)); }).map(function (c) { return c.id; }); }   // Dec 16: scoredOnly = 1.8 V6 "replace" (Mr. Bennett's choice; off by default)
     /* Dec 16 grading policy: the end screen names the cards whose question is still unanswered, and, where a redesign
        replaced the scored set (card-check data staged.scoring "replace"), the earlier set so a finished earlier code is kept. */
+    /** Dec 21 standards (private): a brief completion celebration at any score. It reads the lesson's existing completion
+        state only (nothing stored); the confetti runs once per page visit and never under reduced motion (CSS). */
+    var WON = {};
+    function winHtml(L, o) { var es = o.lang === "es", first = !WON[L.id]; WON[L.id] = 1;
+      var bits = ""; for (var k = 0; k < 18; k++) bits += '<i aria-hidden="true" style="left:' + (k % 2 ? 80 + (k % 9) * 2 : 3 + (k % 9) * 2) + "%;--d:" + (k * 137 % 600) + "ms;background:" + ["#ffda65", "#61efcd", "#e4cbff", "#ff918c", "#fff"][k % 5] + '"></i>';
+      return '<div class="lr-win' + (first ? " once" : "") + '" role="group" aria-label="' + (es ? "Lección completa" : "Lesson complete") + '">' + bits +
+        '<svg aria-hidden="true" width="48" height="48" viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#ffda65"/><circle cx="28" cy="28" r="22" fill="none" stroke="#c47c15" stroke-width="1.5"/><path d="M15 28l9 9 17-19" fill="none" stroke="#36236b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        "<h3>" + (es ? "¡Lección completa!" : "Lesson complete!") + "</h3><p>" + (es ? "Cuenta tu participación, sin importar el puntaje. Tu código de Canvas está abajo." : "Your participation counts at any score. Your Canvas code is below.") + "</p></div>"; }
     function ccOpt(L, cards, lang) {
       var C = CC(), ids = ccIds(L, cards), st = {}; try { st = (JSON.parse(root.localStorage.getItem(C.KEY) || "null") || {}).l || {}; } catch (e) {}
       var mine = st[L.id] || {}, legacy = null;
@@ -2541,7 +2605,7 @@
       var S = C.summary(lid, S0.ids), hon = S.answered < S.n && C.honored(lid, S0.legacy);
       return { state: hon ? "honored" : S.answered >= S.n ? "complete" : S.answered ? "partial" : "todo", n: S.n, answered: S.answered, right: S.right, where: C.assignment(lid, lng()) }; };
     api.ccReady = function (lid) { var C = CC(); return Promise.all([api.lesson(lid), C && C.ready ? C.ready(lid) : null]); };
-    api.ccWrap = function (items, lang) { var C = CC(); if (!C || !C.wrapHtml) return ""; return C.wrapHtml(items.map(function (it) { var S0 = !CCIDS[it.lid] ? ccSets(it.lid) : null; if (S0) { CCIDS[it.lid] = S0.ids; if (S0.legacy) CCLEG[it.lid] = S0.legacy; }   // Dec 17: from the lesson data, not the stored answers
+    api.ccWrap = function (items, lang) { var C = CC(); if (!C || !C.wrapHtml) return ""; return C.wrapHtml(items.map(function (it) { if(voiceNumber(it.lid))return {lid:it.lid,title:voiceTitles[it.lid][lang]||it.title,ids:[],voice:voiceStatus(it.lid),num:voiceNumber(it.lid)}; var S0 = !CCIDS[it.lid] ? ccSets(it.lid) : null; if (S0) { CCIDS[it.lid] = S0.ids; if (S0.legacy) CCLEG[it.lid] = S0.legacy; }   // Dec 17: from the lesson data, not the stored answers
       var ids = CCIDS[it.lid]; if (!ids) { try { var st = JSON.parse(root.localStorage.getItem(C.KEY) || "null"); ids = st && st.l && st.l[it.lid] ? Object.keys(st.l[it.lid]) : []; } catch (e) { ids = []; } } return { lid: it.lid, ids: ids, title: it.title, legacy: CCLEG[it.lid] || null }; }), lang); };
     var CCAT = {};   // page memory: when each card was shown (for the "very fast" flag; never stored)
     function ccFast(cid) { var C = CC(), st = root.document.querySelector('[data-lr-card="' + cid + '"]'); return !!(C && CCAT[cid] && Date.now() - CCAT[cid] < C.fastLimit(CUR.L.id, C.wordsIn(st))); }
@@ -2681,6 +2745,7 @@
       if (!ID_RE.test(id || "")) return Promise.resolve(null);
       // Finding 027: the concept route also waits for The Bulldog Speaking Way's words when the lesson shows them.
       return get("data/learn/" + id + ".json", null).then(function (L) {
+        enrichOpening(L);
         if (!L) return null;
         var sw = true; /* RC9: any lesson may carry a Speaking Way aside (poster link or PVLEGS reference), so wait for its words */
         return sw && root.SLSpeakingWay && root.SLSpeakingWay.ready ? root.SLSpeakingWay.ready.then(function () { return { L: L, src: "site" }; }, function () { return { L: L, src: "site" }; }) : { L: L, src: "site" };
@@ -2716,6 +2781,9 @@
         if (!SKWAIT) { SKWAIT = true; var done = function () { if (SKREADY) return; SKREADY = true; if (CUR) draw(); };
           var tryReady = function () { if (root.SLSkill && root.SLSkill.ready) root.SLSkill.ready.then(done); else root.setTimeout(tryReady, 100); }; tryReady(); root.setTimeout(done, 8000); }
         return;
+      }
+      if(CUR.src==='site'&&r.kind==='initial'&&r.page!=='print'&&o.path!=='col'&&voiceNumber(CUR.L.id)){
+        voiceFrame(el,CUR.L,o,voiceNumber(CUR.L.id));return;
       }
       var ok0 = CUR.src === "site" && r.kind === "initial" ? orientOf(CUR.L.id) : null;   // TA6.2 (D4)
       if (ok0) { el.innerHTML = toolbar(r, o) + orientHtml(CUR.L); var hh = el.querySelector("#lr-lock-h"); if (hh) hh.focus(); return; }
@@ -2798,6 +2866,7 @@
       o.ccBox = CCx && i < cards.length && ccMode(L,cards[i].id)!=="superseded" ? CCx.html(L.id, cards[i].id, o.lang, d1on && ccHeld(L, cards, cards[i], key), ccM.ccSel[cards[i].id], ccMode(L, cards[i].id)) : "";
       if (CCx) { CCIDS[L.id] = ccIds(L, cards); var lg0 = ccOpt(L, cards, o.lang).legacy; if (lg0) CCLEG[L.id] = lg0; }   // Dec 14: remembered so the class wrap-up can list this lesson's code
       o.ccEnd = CCx && i >= cards.length && !o.teacher ? CCx.endHtml(L.id, ccIds(L, cards), o.lang, ccOpt(L, cards, o.lang)) : "";
+      if (o.ccEnd && /^u1-/.test(L.id)) { var stC = api.ccStatus(L.id).state; if (stC === "complete" || stC === "honored") o.ccEnd = winHtml(L, o) + o.ccEnd; }
       if (i < cards.length && CUR.ccShown !== key + ":" + cards[i].id) { CUR.ccShown = key + ":" + cards[i].id; CCAT[cards[i].id] = Date.now(); }
       el.innerHTML = toolbar(r, o) + problems(CUR.v) + view.guided(L, o, i);
       if (LS && i < cards.length) LS.chunk(el);
@@ -2873,6 +2942,10 @@
         var E = v[0], P = loadP(), pth = path === "col" ? "col" : "hs";
         var lessons = (E.visible || []).map(function (x) {
           var g = null; try { g = root.SLSkill && root.SLSkill.gate ? root.SLSkill.gate(x.lesson, pth) : null; } catch (e) { g = null; }
+          if(pth==='hs'&&voiceNumber(x.lesson)){
+            var vs=voiceStatus(x.lesson);
+            return {lesson:x.lesson,L:Object.assign({},x.L,{title:voiceTitles[x.lesson]}),pid:x.pid,requirement:'cards',complete:!!vs.done,by:vs.done?'cards':null,gate:null,rec:vs}
+          }
           var rec = (P.placements || {})[x.pid] || {};
           var skill = !!(g && g.required !== false); // required null = not known: never counted complete by cards
           // G-2 (Mr. Bennett, Dec 7, 2026, 16:47, approved): the Classroom Orientation is complete exactly when its prerequisite
@@ -3369,7 +3442,7 @@
       F.keys.filter(function (k) { return !concepts.some(function (c) { return c.placement.split("@")[1] === k; }); }).forEach(function (k) { goalsFor(k, 0, null); });
       concepts.forEach(function (c, n) {
         var p = F.placements.filter(function (x) { return x.id === c.placement; })[0], key = c.placement.split("@")[1];
-        if (!c.optional && !c.fallbackOf) goalsFor(key, n + 1, p ? p.lessonData : null);
+        if (!(p&&F.path!=="col"&&voiceNumber(p.lesson))&&!c.optional && !c.fallbackOf) goalsFor(key, n + 1, p ? p.lessonData : null);
         out.push(Object.assign({ screen: "concept", lessonNo: n + 1, lessonData: p ? p.lessonData : null, place: p }, c));
       });
       out.forEach(function (s) { s.lessonCount = lessonCount; });
@@ -3816,7 +3889,7 @@
       var SC = GL.screens, s = SC[i], last = i === SC.length - 1, onEnd = false;
       if (s.screen === "concept") { var pk = posKeyFor(s.placement); onEnd = POS[pk] != null && POS[pk] >= cmCards(s).length; }
       var nxt = SC[i + 1], nextLabel = s.screen === "concept" && onEnd && nxt && nxt.screen === "goals" && !cmLock(nxt) ? Lx("Continue to the next lesson", "Continuar con la siguiente lección") : cmx("cont");
-      var gate = s.screen === "check" && goalNeeded(gkey(s));
+      var gate = voiceScreen(s)?!voiceStatus(s.place.lesson).done:s.screen === "check" && goalNeeded(gkey(s));
       if (cmLock(s)) { var t = cmTarget(i + 1, 1); last = cmLock(SC[t]) && t === SC.length - 1; nextLabel = SC[t] && SC[t].screen === "wrap" ? Lx("Continue to the class wrap-up", "Continuar al cierre de la clase") : cmx("cont"); }
       return '<div class="cm-nav sl2-noprint"><button type="button" class="btn cm-prev" data-cm-step="-1"' + (i === 0 && !(s.screen === "concept" && POS[posKeyFor(s.placement)] > 0) ? " disabled" : "") + ">← " + cmx("prev") + "</button>" +
         '<span class="cm-hint" id="cm-hint">' + (gate ? view.esc(cmx("goalNeed")) : cmx("hint")) + "</span>" +
@@ -3903,6 +3976,7 @@
     function cmStep(d) {
       if (!GL || !GL.screens) return;
       var s = GL.screens[GL.i];
+      if(voiceScreen(s)){if(d<0||voiceStatus(s.place.lesson).done)glGo(GL.i+d,d);return}
       if (s.screen === "concept") {
         var pk = posKeyFor(s.placement), n = cmCards(s).length, ci = POS[pk] == null ? 0 : POS[pk];
         if (d > 0 && ci < n && root.document.querySelector(".cm-main .lr-next.is-locked")) {   // Dec 13: one attempt first

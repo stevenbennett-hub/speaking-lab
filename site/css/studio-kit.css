@@ -170,3 +170,66 @@
 /* Dec 17: clear notes on shared computers */
 .stk-clearrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .stk-clear { min-height: var(--ds-target-min, 44px); }
+
+/* ===== Dec 21 lesson design standards (PRIVATE review build) ===== */
+/* Shared objective pair: learning (lavender, left) and speaking (mint, right); stacks at 680px; never truncates. */
+.goalpair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 18px 0 14px; align-items: stretch; list-style: none; padding: 0; }
+.goalpair > section { margin: 0; padding: 18px 19px; border-radius: 16px; font: 400 1rem/1.55 system-ui, sans-serif; overflow-wrap: anywhere; }
+.goalpair > section.goalpair-learn { background: #f0eefc; color: #1c1937; }
+.goalpair > section.goalpair-speak { background: #e1f3ee; color: #1b4642; }
+.goalpair h3 { font: 750 1.375rem/1.22 system-ui, sans-serif; letter-spacing: -.025em; margin: 0 0 10px; color: inherit; text-transform: none; }
+.goalpair p { margin: 0; }
+.goalpair .goalpair-col, .goalpair .stu-colobj { margin-top: 8px; font-size: .95em; }
+:root[data-theme="dark"] .goalpair > section.goalpair-learn { background: #322c50; color: #f3efff; }
+:root[data-theme="dark"] .goalpair > section.goalpair-speak { background: #183f3d; color: #e2faf4; }
+@media (max-width: 680px) { .goalpair { grid-template-columns: 1fr; gap: 12px; } }
+.stu-successfold { margin: 4px 0 8px; }
+.stu-successfold summary { cursor: pointer; font-weight: 700; color: var(--app-accent, #5130ae); }
+.stu-successfold ul { margin: 8px 0 0; padding-left: 1.2em; }
+
+/* Flashcards: term first; recall, then open (tap, Enter or Space) to check. Each card opens and closes on its own. */
+.lr-flashcue { margin: 0 0 10px; font-weight: 650; }
+.lr-flashes { display: grid; gap: 10px; margin: 0; }
+.lr-flash { border: 1px solid #8879d5; border-radius: 16px; padding: 0; background: var(--app-surface, #fff); }
+.lr-flash > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; padding: 14px 16px; border-radius: 16px; }
+.lr-flash > summary::-webkit-details-marker { display: none; }
+.lr-flash > summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.lr-flashterm { font-family: var(--display, system-ui); font-size: 1.3rem; font-weight: 750; color: var(--app-ink, #201b42); }
+.lr-flashhint { font-size: .9rem; font-weight: 650; color: #5130ae; }
+.lr-flash[open] { background: #8673ff15; }
+.lr-flash[open] .lr-flashhint::before { content: "✓ "; }
+.lr-flashback { padding: 0 16px 14px; }
+:root[data-theme="dark"] .lr-flash { border-color: #958bbd; }
+:root[data-theme="dark"] .lr-flash[open] { background: #393357; border-color: #b9a5ff; }
+:root[data-theme="dark"] .lr-flashhint { color: #d5c6ff; }
+
+/* Locked Continue: the reason is always visible next to the button. */
+.lr-next.is-locked { opacity: .72; }
+.d1-gatehint { font-weight: 650; color: var(--app-ink, #201b42); }
+.d1-gatehint::before { content: "🔒 "; }
+
+/* Compact audio: Listen stays one tap; speed, replay and the earbud note sit in one tidy row. */
+.nr-card { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 6px 8px; border-radius: 14px; }
+.nr-card .btn { min-height: 40px; padding: 6px 14px; }
+.nr-card .nr-hint { flex-basis: 100%; margin: 0; font-size: .85rem; }
+.nr-card .nr-transcript { flex-basis: 100%; margin: 0; }
+.nr-card .nr-speed { font-size: .9rem; }
+
+/* Completion celebration at any score; motion only when the student allows it. */
+.lr-win { position: relative; overflow: hidden; text-align: center; border-radius: 18px; padding: 18px 12px; margin: 0 0 16px; background: linear-gradient(115deg, #201944, #502d9c); color: #fff; }
+.lr-win h3 { color: #fff; margin: 6px 0 4px; font-size: 1.4rem; }
+.lr-win p { margin: 0; color: #fff; }
+.lr-win svg { display: block; margin: auto; }
+.lr-win i { position: absolute; top: -14px; width: 7px; height: 12px; border-radius: 2px; pointer-events: none; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .lr-win.once i { animation: lrfall 1.25s ease-in var(--d) both; }
+  .lr-win.once svg { animation: lrpop .55s ease-out; }
+}
+@keyframes lrpop { 0% { transform: scale(.5) rotate(-12deg); } 65% { transform: scale(1.13) rotate(4deg); } }
+@keyframes lrfall { 0% { opacity: 1; } to { transform: translateY(220px) rotate(460deg); opacity: 0; } }
+.d1-fc-ex { margin: 6px 0 0; font-size: .95em; }
+
+.voice-scene{display:flex;gap:1rem;align-items:center;margin-block:1rem;padding:1rem;border-radius:16px;background:rgba(143,124,233,.12)}
+.voice-scene img{width:clamp(74px,18vw,124px);aspect-ratio:1;object-fit:cover;border-radius:18px;flex:none}
+.voice-scene p{margin:.2rem 0 0;line-height:1.5}
+@media(max-width:400px){.voice-scene{padding:.7rem;gap:.7rem;align-items:flex-start}}

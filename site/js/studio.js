@@ -73,15 +73,27 @@
     var col = !!(L.objectives && L.objectives.college) && typeof level !== "undefined" && level === "col" && root.SL2 && root.SL2.colUnlocked && root.SL2.colUnlocked();
     var cards = [
       ["learn", Lx("Learning objective", "Objetivo de aprendizaje"), "<p>" + esc(pick(L.objectives && L.objectives.learn)) + "</p>" + (col ? '<p class="stu-colobj">' + esc(pick(L.objectives.college)) + "</p>" : "")],
-      ["lang", Lx("Language objective", "Objetivo de lenguaje"), "<p>" + esc(pick(L.objectives && L.objectives.lang)) + "</p>"],
+      ["lang", Lx("Speaking objective", "Objetivo de expresión oral"), "<p>" + esc(pick(L.objectives && L.objectives.lang)) + "</p>"],
       ["success", Lx("Success criteria", "Criterios de éxito"), "<ul>" + criteria(id).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>"]
     ];
     return '<div class="stu-goalgrid">' + cards.map(function (g) { return '<div class="stu-goal stu-goal--' + g[0] + '">' + ICON[g[0]] + "<div><strong>" + esc(g[1]) + "</strong>" + g[2] + "</div></div>"; }).join("") + "</div>";
   }
+  /* Dec 21 standards (private): the opening shows the shared objective pair (learning left, speaking right; stacked on
+     phones), with the lesson's own success criteria one tap below. The objective text is the lesson's own, unchanged. */
+  function pairHtml(L, id) {
+    var col = !!(L.objectives && L.objectives.college) && typeof level !== "undefined" && level === "col" && root.SL2 && root.SL2.colUnlocked && root.SL2.colUnlocked();
+    var hooks={"transactional-communication": [1, "Mateo raises an eyebrow while I explain the plan. Which of us is sending a message?", "Mateo levanta una ceja mientras explico el plan. ¿Quién está enviando un mensaje?"], "communication-barriers": [2, "I said “above the line.” My partner drew the circle on it. What should I ask?", "Dije «por encima de la línea». Mi compañero dibujó el círculo sobre ella. ¿Qué le pregunto?"], "speech-anxiety": [3, "I know my opening. Why are my hands still shaking?", "Me sé el inicio. ¿Por qué todavía me tiemblan las manos?"], "delivery-fundamentals": [0, "“Meet at four, not five.” Which word would you emphasize?", "«Nos vemos a las cuatro, no a las cinco». ¿Qué palabra destacarías?"], "speaking-way": [1, "After my pitch, what could you tell me that would help more than “good job”?", "Después de mi propuesta, ¿qué me ayudaría más que decir «buen trabajo»?"], "ethical-communication": [2, "I found the number in the Bike Club report. How should I say where it came from?", "Encontré la cifra en el informe del Club de Ciclismo. ¿Cómo menciono la fuente?"], "keyword-rehearsal": [3, "I have one small card and a whole speech. Which words should I keep?", "Tengo una tarjeta pequeña y todo un discurso. ¿Qué palabras debo conservar?"]}, prompt=hooks[L.id.replace(/^u1-/,'')], person=prompt&&['Jordan','Maya','Imani','Mateo'][prompt[0]];
+    var intro=prompt?'<div class="voice-scene"><img src="media/conversations/portraits/'+person.toLowerCase()+'.webp" alt=""><div><strong>'+person+'</strong><p>'+esc(Lx(prompt[1],prompt[2]))+'</p></div></div>':'';
+    var sc = criteria(id);
+    return intro+'<div class="goalpair stu-goalpair"><section class="goalpair-learn"><h3>' + esc(Lx("Learning objective", "Objetivo de aprendizaje")) + "</h3><p>" + esc(pick(L.objectives && L.objectives.learn)) + "</p>" +
+      (col ? '<p class="stu-colobj">' + esc(pick(L.objectives.college)) + "</p>" : "") + '</section><section class="goalpair-speak"><h3>' + esc(Lx("Speaking objective", "Objetivo de expresión oral")) + "</h3><p>" +
+      esc(pick(L.objectives && L.objectives.lang)) + "</p></section></div>" +
+      (sc.length ? '<details class="stu-successfold"><summary>' + esc(Lx("Success criteria", "Criterios de éxito")) + "</summary><ul>" + sc.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></details>" : "");
+  }
   function goalsPanel(L, id, first) {
     var eq = pick(L.essentialQuestion);
     if (first) return '<section class="stu-objectives" data-stu-goals aria-labelledby="stu-goals-h"><p class="stu-tag">' + esc(Lx("Start here", "Empieza aquí")) + '</p><h2 class="stu-h" id="stu-goals-h">' + esc(Lx("What will I learn?", "¿Qué voy a aprender?")) + "</h2>" +
-      (eq ? '<div class="stu-essential"><span class="stu-eyebrow">' + esc(Lx("Think about this", "Piensa en esto")) + '</span><p class="stu-question">' + esc(eq) + "</p></div>" : "") + goalsHtml(L, id) + "</section>";
+      (eq ? '<div class="stu-essential"><span class="stu-eyebrow">' + esc(Lx("Think about this", "Piensa en esto")) + '</span><p class="stu-question">' + esc(eq) + "</p></div>" : "") + pairHtml(L, id) + "</section>";
     return '<details class="stu-compact" data-stu-goals><summary>' + esc(Lx("View learning goals", "Ver metas de aprendizaje")) + "</summary>" + goalsHtml(L, id) + "</details>";
   }
   var OPTS = [["guided", function () { return Lx("Show me an example", "Muéstrame un ejemplo"); }], ["supported", function () { return Lx("Give me sentence starters", "Dame frases para empezar"); }],
