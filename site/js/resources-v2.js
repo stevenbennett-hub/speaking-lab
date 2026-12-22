@@ -69,7 +69,7 @@
       { id: "ad-detective", g: 2, ic: "play", only: function () { return B; },
         t: ["Ad Detective: The Art of Persuasion", "Ad Detective: El arte de la persuasión"],
         d: ["Watch six ads, tag evidence and decide whether each claim is fair.", "Mira seis anuncios, marca las pruebas y decide si cada afirmación es justa."],
-        k: "advertising ads commercials persuasion analysis publicidad anuncios comerciales análisis ethos logos pathos fallacies falacias", go: "ad-detective.html?lang=" + (es() ? "es" : "en") },
+        k: "advertising ads commercials persuasion analysis publicidad anuncios comerciales análisis ethos logos pathos fallacies falacias", go: "ad-detective.html?from=resources&lang=" + (es() ? "es" : "en") },
       { id: "videos", g: 2, ic: "play", t: ["Model speeches and videos", "Discursos modelo y videos"], d: ["Watch student examples and lessons for each module.", "Mira ejemplos de estudiantes y lecciones de cada módulo."],
         k: "model delivery examples ejemplos youtube videos watch ver", go: B ? lib("vid") : "#/resources/videos" },
       { id: "voices", g: 2, ic: "quote", t: ["Voices of Change", "Voces del cambio"], d: ["Explore historic speeches with questions to guide your listening.", "Explora discursos históricos con preguntas para guiar tu escucha."],
