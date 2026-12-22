@@ -65,6 +65,11 @@
       var steps = ["c01","c11","c12","c04","c03","c05","c06","c08"];
       return steps.map(function(id){return cs.find(function(c){return c.id===id;});}).filter(Boolean);
     }
+    if(typeof window!=="undefined" && window.SL79?.catalog[lesson.id] && path!=="col"){
+      const flow=window.SL79.catalog[lesson.id];
+      if(!["1.8","1.9","1.10"].includes(flow.num))cs=cs.filter(c=>c.type!=="check");
+      if(!flow.studio)cs=cs.filter(c=>c.type!=="takeaways").concat(cs.filter(c=>c.type==="takeaways"));
+    }
     return S && S.order ? S.order(lesson, cs) : cs;
   }
   /* Dec 12, 2026 (Mr. Bennett, after reviewing live Beta.7): Day 1 gets students talking in the first two minutes. The lesson
@@ -1323,7 +1328,7 @@
   /** Reaching a card. Reaching the last card of the placement's cards marks it finished (the first time only). */
   function onCard(P, pid, L, cardId, cards, today) {
     var e = Object.assign({}, entry(P, pid, L)); e.version = L.version; e.card = cardId; e.viewed = e.viewed || today;
-    if (cards.length && cards[cards.length - 1].id === cardId) e.finished = e.finished || today;
+    if (cards.length && cards[cards.length - 1].id === cardId && !(typeof window!=="undefined"&&window.SL79?.catalog[L.id]&&!window.SL79.read(L.id).code)) e.finished = e.finished || today;
     return withEntry(P, pid, e);
   }
   /** Answering a check: record that it was attempted, and whether it was ever answered correctly. Never the choice itself. */
@@ -3476,6 +3481,7 @@
       return '<div class="cc-draftend" data-cc-archive><p><strong>'+(es?"Archivo · práctica sin calificación":"Archive · ungraded practice")+"</strong></p><p>"+(es?"Esta es la versión anterior de la lección 1.2. No da un código de Canvas. Para la tarea 1.2 de Canvas, usa la lección de siete pasos.":"This is the earlier version of Lesson 1.2. It gives no Canvas code. For Canvas Assignment 1.2, use the seven-step lesson.")+'</p><p><a class="btn primary" href="lesson12.html?'+q.toString()+'">'+(es?"Abrir la lección 1.2 de siete pasos":"Open the seven-step Lesson 1.2")+" →</a></p></div>"}
     function legacyDone(L,pth){try{var C=CC();if(!C||!L)return false;var ids=ccIdsLegacy(L,cardsFor(L,pth));if(!ids.length)return false;var S=C.summary(L.id,ids);return S.answered>=S.n||!!(C.honored&&C.scoredOnly&&C.scoredOnly(L.id)&&C.honored(L.id,ids))}catch(e){return false}}
     function voiceStatus(id){try{return JSON.parse(root.localStorage.getItem('voice-v2:'+id)||'{}')||{}}catch(e){return {}}}
+    function lockerScreen79(s){return root.SL79&&s?.screen==='concept'&&s.place?.kind==='initial'&&GL.F.path!=='col'&&s.place.lesson==='u1-symbols-and-meaning'}
     function voiceScreen(s){return s&&s.screen==='concept'&&s.place&&s.place.kind==='initial'&&GL.F.path!=='col'&&voiceNumber(s.place.lesson)}
     function voiceFrame(el,L,o,num){
       var existing=el.querySelector('#voiceLesson');
@@ -3713,7 +3719,7 @@
     /* Dec 13 (card checks, js/cardchecks.js; Module 1 pilot): a teaching card's quick check. Its first try is kept (right or
        not, very fast or not; never the choice). A new completion answers it once before Continue; any answer opens it. */
     var CC = function () { return root.SLCardChecks || null; };
-    function ccPend(cid, key) { var C = CC(), L = CUR && CUR.L; return !!(C && L && CUR.src === "site" && C.of(L.id, cid) && !d1mem(key).cc[cid] && !C.rec(L.id, cid) && !ccMode(L, cid)); }   // Dec 17: optional checks never hold Continue
+    function ccPend(cid, key) { if(root.SL79?.catalog[CUR?.L?.id] && opts().path!=="col")return false; var C = CC(), L = CUR && CUR.L; return !!(C && L && CUR.src === "site" && C.of(L.id, cid) && !d1mem(key).cc[cid] && !C.rec(L.id, cid) && !ccMode(L, cid)); }   // Dec 17: optional checks never hold Continue
     /** Dec 17 (Steven Bennett, approvals 1 and 2): "superseded" = a question from before a "replace" redesign (optional
         practice, never required or recorded); "honored" = a current question for a student whose earlier completion of
         the lesson is honored (optional for them). Records and codes are never changed. */
@@ -3753,7 +3759,9 @@
     function ccSets(lid) { var L = LCACHE[lid]; if (!L || !CC()) return null; var cards = placementCards(L, { kind: "initial" }, opts().path); return { ids: ccIds(L, cards), legacy: ccOpt(L, cards, lng()).legacy }; }
     /** Dec 17 (Scout's release checks): a lesson's Quick Check status for My Progress and the checklist, from the same
         records as the lesson's end screen. state: "none" (no checks), "todo", "partial", "complete", "honored". */
-    api.ccStatus = function (lid) { var C = CC(), S0 = ccSets(lid); if (!C || !S0 || !S0.ids.length) return { state: "none" };
+    api.ccStatus = function (lid) {
+      if(root.SL79?.catalog[lid] && opts().path!=="col")return root.SL79.status(lid);
+      var C = CC(), S0 = ccSets(lid); if (!C || !S0 || !S0.ids.length) return { state: "none" };
       var S = C.summary(lid, S0.ids), hon = S.answered < S.n && C.honored(lid, S0.legacy);
       return { state: hon ? "honored" : S.answered >= S.n ? "complete" : S.answered ? "partial" : "todo", n: S.n, answered: S.answered, right: S.right, where: C.assignment(lid, lng()) }; };
     api.ccReady = function (lid) { var C = CC(); return Promise.all([api.lesson(lid), C && C.ready ? C.ready(lid) : null]); };
@@ -3950,17 +3958,18 @@
         frame55.syncLocker=function(d){
           var checker=CC(), answers=d.attempts;
           if(!checker || !Array.isArray(answers))return;
-          var ids=["locker55a","locker55b"],finished=!!(answers[0]&&answers[1]);
+          var ids=["locker55a","locker55b"],finished=!!(d.earned79&&answers[0]&&answers[1]);if(!finished)answers=[];
           answers.forEach(function(a,j){if(a&&ids[j]&&!checker.rec(lesson55.id,ids[j]))checker.record(lesson55.id,ids[j],a[0],a[1])});
-          if(finished)CCIDS[lesson55.id]=ids;
-          if(d.badge)try{root.localStorage.setItem("speakup-locker49","earned")}catch(ignore){}
+          if(finished){CCIDS[lesson55.id]=ids;frame55.earned79=true;let b=root.document.querySelector('.cm-main .cm-next');if(b){b.disabled=false;b.removeAttribute('aria-disabled');b.classList.remove('is-locked')}}
+          if(finished)try{root.localStorage.setItem("speakup-locker49","earned")}catch(ignore){}
           var cards55=placementCards(lesson55,o.placement,o.path),c=cards55[finished?cards55.length-1:Math.min(d.step,cards55.length-2)];
           if(c)saveP(onCard(loadP(),pid55,lesson55,c.id,cards55,todayIso()));
         };
         return;
       }
       // Finding 011: opened on its own (a link, a bookmark, Continue to Next Lesson), a lesson first asks its Check the Goal.
-      var gg = (!CUR.embedded || CUR.standalone) && CUR.src === "site" && r.kind === "initial" ? goalGateOf(CUR.L, r, o) : null;
+      var flow79=root.SL79?.catalog[CUR.L.id] && CUR.src==="site" && r.kind==="initial" && o.path!=="col" && !o.teacher;
+      var gg = !flow79 && (!CUR.embedded || CUR.standalone) && CUR.src === "site" && r.kind === "initial" ? goalGateOf(CUR.L, r, o) : null;
       if (gg) { el.innerHTML = toolbar(r, o) + routeGoalHtml(CUR.L, gg, o); return; }
       if (r.page === "print") { el.innerHTML = toolbar(r, o) + problems(CUR.v) + view.printable(CUR.L, o); return; }
       var L = CUR.L, pid = placementOf(L, r), cards = placementCards(L, o.placement, o.path), key = posKey(), P = loadP();
@@ -3971,13 +3980,13 @@
         // Resume at the saved card when it still exists (a MAJOR revision resets it: core.summary/entry).
         var saved = resumeCard(L, summary(P, pid, L, []).card, cards), at = -1;   // Dec 12: a card moved to the Classroom Guide resumes at the next Day 1 card
         cards.forEach(function (c, j) { if (c.id === saved) at = j; });
-        POS[key] = at > 0 ? at : 0; RESUMED[key] = at > 0;
+        POS[key] = flow79 && root.SL79.read(L.id).atEnd ? cards.length : at > 0 ? at : 0; RESUMED[key] = at > 0;
       }
       var i = Math.min(POS[key], cards.length);
       // Dec 13 (Day 1): a new completion cannot skip a teaching card's quick activity (Continue, the card dots, a link or a
       // bookmark all stop at it). Not for a lesson already finished, a review, or teacher view; Back and revisits stay open.
       CUR.pid = pid; CUR.d1att = ((P.placements[pid] || {}).attempted || []).slice();
-      var d1on = (L.id === DAY1.lesson || lwOn(L)) && !o.teacher && o.placement.kind !== "review" && !(P.placements[pid] && P.placements[pid].finished), d1f = null;
+      var d1on = !flow79 && (L.id === DAY1.lesson || lwOn(L)) && !o.teacher && o.placement.kind !== "review" && !(P.placements[pid] && P.placements[pid].finished), d1f = null;
       if (d1on) {
         if (PASS[key] == null) { var sv = resumeCard(L, summary(P, pid, L, []).card, cards), sa = 0; cards.forEach(function (c, j) { if (c.id === sv) sa = j; }); PASS[key] = sa; }
         d1f = d1front(cards, key);
@@ -4015,14 +4024,20 @@
       var LS = root.SLSupports && CUR.src === "site" ? root.SLSupports : null;
       o.lsBox = LS && i < cards.length ? LS.cardHtml(L.id, cards[i].id) : ""; o.lsEnd = LS && i >= cards.length ? LS.endHtml(L.id) : "";
       var CCx = CC() && CUR.src === "site" ? CC() : null, ccM = d1mem(key);
-      o.ccBox = CCx && i < cards.length && ccMode(L,cards[i].id)!=="superseded" ? CCx.html(L.id, cards[i].id, o.lang, d1on && ccHeld(L, cards, cards[i], key), ccM.ccSel[cards[i].id], ccMode(L, cards[i].id)) : "";
+      o.ccBox = !flow79 && CCx && i < cards.length && ccMode(L,cards[i].id)!=="superseded" ? CCx.html(L.id, cards[i].id, o.lang, d1on && ccHeld(L, cards, cards[i], key), ccM.ccSel[cards[i].id], ccMode(L, cards[i].id)) : "";
       if (CCx) { CCIDS[L.id] = ccIds(L, cards); var lg0 = ccOpt(L, cards, o.lang).legacy; if (lg0) CCLEG[L.id] = lg0; }   // Dec 14: remembered so the class wrap-up can list this lesson's code
-      o.ccEnd = CCx && i >= cards.length && !o.teacher ? (voiceNumber(L.id) === 2 ? archive12(o.lang) : CCx.endHtml(L.id, ccIds(L, cards), o.lang, ccOpt(L, cards, o.lang))) : "";
+      o.ccEnd = !flow79 && CCx && i >= cards.length && !o.teacher ? (voiceNumber(L.id) === 2 ? archive12(o.lang) : CCx.endHtml(L.id, ccIds(L, cards), o.lang, ccOpt(L, cards, o.lang))) : "";
       if (o.ccEnd && /^u1-/.test(L.id)) { var stC = api.ccStatus(L.id).state; if (stC === "complete" || stC === "honored") o.ccEnd = winHtml(L, o) + o.ccEnd; }
       if (i < cards.length && CUR.ccShown !== key + ":" + cards[i].id) { CUR.ccShown = key + ":" + cards[i].id; CCAT[cards[i].id] = Date.now(); }
       el.innerHTML = toolbar(r, o) + problems(CUR.v) + view.guided(L, o, i);
       if (LS && i < cards.length) LS.chunk(el);
       if (CV && (i === (o.convoAt || 0) || i >= cards.length)) CV.fill(el, { lang: o.lang, teacher: o.teacher, instructor: !!ctx().teacher, support: o.support, local: isLocal(), cards: L.cards.map(function (c) { return { id: c.id, heading: c.heading }; }) });
+      if (flow79) {
+        root.SL79.render(el,L,o,i,cards,function(){
+          saveP(onCard(loadP(),pid,L,cards[cards.length-1].id,cards,todayIso()));
+          root.SLJustFinished=L.id;
+        });
+      }
       if (SK) SK.after();
       if (root.SLNarration && root.SLNarration.sync) root.SLNarration.sync(); // keeps playing only if the same item is still shown
       if (CUR.embedded && api.cmGateSync) root.setTimeout(api.cmGateSync, 0);
@@ -4106,6 +4121,13 @@
           // requirement isn't shown (SLOrient.required() false), the card rule below still applies.
           var OR = root.SLOrient, orient = !skill && OR && x.lesson === OR.LESSON && OR.required && OR.required();
           if (orient) { var oc = !!OR.complete(); return { lesson: x.lesson, L: x.L, pid: x.pid, requirement: "readiness", complete: oc, by: oc ? "readiness" : null, gate: g, rec: rec }; }
+          if(pth==="hs" && root.SL79){
+            var custom79=["u2-topic-and-purpose","u2-credible-sources","u2-gale-search-strategies","u2-reading-research-notes"].includes(x.lesson);
+            if(custom79||root.SL79.catalog[x.lesson]){
+              var finished79=custom79?!!root.SLBeta?.projectEarned(x.lesson):!!root.SL79.read(x.lesson).code;
+              return {lesson:x.lesson,L:x.L,pid:x.pid,requirement:"practice",complete:finished79,by:finished79?"practice":null,gate:null,rec:rec};
+            }
+          }
           var practice = api.ccStatus(x.lesson).state;
           if (practice !== "none" && n == 1) {
             var earned = practice === "complete" || practice === "honored";
@@ -5042,7 +5064,7 @@
       var SC = GL.screens, s = SC[i], last = i === SC.length - 1, onEnd = false;
       if (s.screen === "concept") { var pk = posKeyFor(s.placement); onEnd = POS[pk] != null && POS[pk] >= cmCards(s).length; }
       var nxt = SC[i + 1], nextLabel = s.screen === "concept" && onEnd && nxt && nxt.screen === "goals" && !cmLock(nxt) ? Lx("Continue to the next lesson", "Continuar con la siguiente lección") : cmx("cont");
-      var gate = voiceScreen(s)?!voiceStatus(s.place.lesson).done:s.screen === "check" && goalNeeded(gkey(s));
+      var gate = lockerScreen79(s)?!$("locker55")?.earned79:voiceScreen(s)?!voiceStatus(s.place.lesson).done:s.screen === "check" && goalNeeded(gkey(s));
       if (cmLock(s)) { var t = cmTarget(i + 1, 1); last = cmLock(SC[t]) && t === SC.length - 1; nextLabel = SC[t] && SC[t].screen === "wrap" ? Lx("Continue to the class wrap-up", "Continuar al cierre de la clase") : cmx("cont"); }
       return '<div class="cm-nav sl2-noprint"><button type="button" class="btn cm-prev" data-cm-step="-1"' + (i === 0 && !(s.screen === "concept" && POS[posKeyFor(s.placement)] > 0) ? " disabled" : "") + ">← " + cmx("prev") + "</button>" +
         '<span class="cm-hint" id="cm-hint">' + (gate ? view.esc(cmx("goalNeed")) : cmx("hint")) + "</span>" +
@@ -5129,6 +5151,8 @@
     function cmStep(d) {
       if (!GL || !GL.screens) return;
       var s = GL.screens[GL.i];
+      if(lockerScreen79(s)){if(d<0||$("locker55")?.earned79)glGo(GL.i+d,d);return}
+      if(s.screen==="concept"&&d>0&&root.document.querySelector(".cm-main .final79")&&!root.SL79.read(s.place.lesson).code)return;
       if(voiceScreen(s)){if(d<0||voiceStatus(s.place.lesson).done)glGo(GL.i+d,d);return}
       if (s.screen === "concept") {
         var pk = posKeyFor(s.placement), n = cmCards(s).length, ci = POS[pk] == null ? 0 : POS[pk];
@@ -5416,7 +5440,7 @@ function mount(ex){
  if(!pair||!pair.matches('.goals,.goalpair,.m1-gatepair,.pair,.goals23')||!ks||!ks.matches('details[data-ks65],details.ksConnect'))return;
  const es=/^es/i.test(d.documentElement.lang)||/Objetivo de aprendizaje/.test(pair.textContent),lang=es?1:0;
  const tx=(a,b)=>es?b:a, custom=!lr&&!gate, research=n==='2.5'||n==='2.6', locker=n==='1.3', direct=research||locker||lr&&!stu;
- const original=host.querySelector('h1'),name=data.t[lang], total=lr&&lr.querySelectorAll('.lr-progress .lr-dot').length||data.size;
+ const original=host.querySelector('h1'),name=data.t[lang], count79=lr&&lr.querySelectorAll('.lr-progress .lr-dot').length,total=count79?count79+(window.SL79&&lr.classList.contains('lesson79')?1+Number(!!stu):0):data.size;
  const cover=make('div','cover78'), sheet=make('div','sheet78'),title=make('h1','title78',name),foot=make('div','foot78'),go=make('button','start78',tx('Let’s get started →','Empecemos →'));
  cover.dataset.notr='';cover.dataset.lesson=n;title.tabIndex=-1;go.type='button';
  const bar=make('div','meter78'),fill=make('span','');fill.style.width=(100/total)+'%';bar.append(fill);bar.setAttribute('aria-hidden','true');

@@ -1,0 +1,2835 @@
+// Preview lesson flow. Store only on this browser, inside the preview namespace.
+(function(w){
+"use strict";
+if(!w.SLBuild?.preview)return;
+const catalog={
+ "u1-transactional-communication": {
+  "num": "1.4",
+  "qs": [
+   [
+    [
+     "A listener asks for clarification while a partner explains an assignment. In the transactional model, what is the listener’s clarifying question?",
+     "Una persona pide una aclaración mientras su compañero explica una tarea. En el modelo transaccional, ¿qué es la pregunta aclaratoria de quien escucha?"
+    ],
+    [
+     [
+      "Part of the channel for the message",
+      "Feedback that also sends a new message",
+      "Noise that gets in the way of the message"
+     ],
+     [
+      "Parte del canal que lleva el mensaje",
+      "Retroalimentación que envía un mensaje nuevo",
+      "Ruido que se interpone en el camino del mensaje"
+     ]
+    ],
+    1,
+    [
+     "Yes. The question helps the partner adjust the explanation.",
+     "Sí. La pregunta ayuda al compañero a ajustar la explicación."
+    ]
+   ],
+   [
+    [
+     "A prerecorded announcement plays in every classroom. Which model describes it best?",
+     "Un anuncio pregrabado se escucha en todos los salones. ¿Qué modelo lo describe mejor?"
+    ],
+    [
+     [
+      "Linear: the message travels one way, and no feedback reaches the announcer.",
+      "Transactional: the announcer and the students send and receive at the same time.",
+      "Neither: a recording isn't really communication."
+     ],
+     [
+      "Lineal: el mensaje viaja en una dirección y ninguna retroalimentación llega a quien lo grabó.",
+      "Transaccional: quien anuncia y los estudiantes envían y reciben al mismo tiempo.",
+      "Ninguno: una grabación no es realmente comunicación."
+     ]
+    ],
+    0,
+    [
+     "Yes. The recording can't see or hear its listeners while it plays.",
+     "Sí. La grabación no puede ver ni oír a quienes la escuchan mientras suena."
+    ]
+   ]
+  ],
+  "prompt": [
+   "How did feedback change your next message?",
+   "¿Cómo cambió tu siguiente mensaje al recibir una respuesta?"
+  ],
+  "studio": true,
+  "speak": [
+   "I can define sender, receiver, message, channel, noise, feedback and context in my own words.",
+   "Puedo definir emisor, receptor, mensaje, canal, ruido, retroalimentación y contexto con mis propias palabras."
+  ],
+  "practice": [
+   "Use the word feedback to explain how a raised eyebrow changed what the speaker said next.",
+   "Usa la palabra retroalimentación para explicar cómo una ceja levantada cambió lo que dijo el hablante."
+  ],
+  "next": "u1-communication-barriers"
+ },
+ "u1-communication-barriers": {
+  "num": "1.5",
+  "qs": [
+   [
+    [
+     "Your partner says, “Draw a line next to it.” What would best clarify the direction?",
+     "Tu compañero dice: «Dibuja una línea al lado». ¿Qué aclararía mejor la instrucción?"
+    ],
+    [
+     [
+      "Draw it first, then check if it looks right.",
+      "Nod, then draw it wherever it seems best.",
+      "“Next to which shape, and on which side?”"
+     ],
+     [
+      "Dibujarla y luego preguntar si está bien.",
+      "Asentir y dibujarla donde te parezca.",
+      "«¿Al lado de qué figura y de qué lado?»"
+     ]
+    ],
+    2,
+    [
+     "Yes. This identifies the missing reference and position.",
+     "Sí. Esto identifica la referencia y la posición que faltan."
+    ]
+   ],
+   [
+    [
+     "A noisy fan can interrupt a message even when both people understand every word they hear.",
+     "Un ventilador ruidoso puede interrumpir un mensaje aunque ambos entiendan cada palabra que oyen."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "Physical noise can cover parts of a message.",
+     "El ruido físico puede tapar partes del mensaje."
+    ]
+   ]
+  ],
+  "prompt": [
+   "Which direction did you make clearer, and how?",
+   "¿Qué instrucción aclaraste y cómo?"
+  ],
+  "studio": true,
+  "speak": [
+   "I can give clear spoken directions using position words such as above, below, left of and next to.",
+   "Puedo dar instrucciones orales claras usando palabras de posición como arriba, abajo, a la izquierda de y al lado de."
+  ],
+  "practice": [
+   "Give a drawing direction, ask what your partner heard and clarify one detail.",
+   "Da una indicación para dibujar, pregunta qué entendió tu compañero y aclara un detalle."
+  ],
+  "next": "u1-speech-anxiety"
+ },
+ "u1-speech-anxiety": {
+  "num": "1.6",
+  "qs": [
+   [
+    [
+     "A speaker feels nervous before presenting. Which plan is most useful?",
+     "Una persona siente nervios antes de presentar. ¿Qué plan es más útil?"
+    ],
+    [
+     [
+      "Rehearse a short opening and pause before speaking.",
+      "Memorize every gesture and avoid any pause.",
+      "Only practice silently by reading the slides."
+     ],
+     [
+      "Ensayar un inicio breve y hacer una pausa antes de hablar.",
+      "Memorizar cada gesto y evitar cualquier pausa.",
+      "Practicar solo en silencio leyendo las diapositivas."
+     ]
+    ],
+    0,
+    [
+     "These are manageable actions.",
+     "Son acciones manejables."
+    ]
+   ],
+   [
+    [
+     "Feeling nervous during practice means you should start over every time you hesitate.",
+     "Sentir nervios al practicar significa que debes volver a empezar cada vez que dudes."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "Pause, breathe and continue from your next idea.",
+     "Haz una pausa, respira y sigue con tu próxima idea."
+    ]
+   ]
+  ],
+  "prompt": [
+   "What helped you begin even with nerves?",
+   "¿Qué te ayudó a empezar a pesar de los nervios?"
+  ],
+  "studio": true,
+  "speak": [
+   "I can describe feelings and strategies with sentences like \"When I feel ___, I can ___.\"",
+   "Puedo describir sentimientos y estrategias con oraciones como \"Cuando me siento ___, puedo ___\"."
+  ],
+  "practice": [
+   "Try a calming technique, then say your opening sentence to one person.",
+   "Prueba una técnica para calmarte y dile tu primera frase a una persona."
+  ],
+  "next": "u1-delivery-fundamentals"
+ },
+ "u1-delivery-fundamentals": {
+  "num": "1.7",
+  "qs": [
+   [
+    [
+     "Your partner says your main idea was difficult to follow. What could you try?",
+     "Tu compañero dice que fue difícil seguir tu idea principal. ¿Qué podrías intentar?"
+    ],
+    [
+     [
+      "Add a pause and emphasize the main idea.",
+      "Speak faster to fit more information.",
+      "Keep every sentence at the same emphasis."
+     ],
+     [
+      "Añadir una pausa y enfatizar la idea principal.",
+      "Hablar más rápido para incluir más información.",
+      "Mantener el mismo énfasis en todas las oraciones."
+     ]
+    ],
+    0,
+    [
+     "This gives the listener a clear signal.",
+     "Esto ofrece una señal clara."
+    ]
+   ],
+   [
+    [
+     "A pause just before a key word can help a listener notice it.",
+     "Una pausa justo antes de una palabra clave puede ayudar a que el público la note."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "A short silence can direct attention to what follows.",
+     "Un silencio breve puede destacar lo que sigue."
+    ]
+   ]
+  ],
+  "prompt": [
+   "Which delivery choice helped your main point stand out?",
+   "¿Qué hiciste al hablar para destacar tu idea principal?"
+  ],
+  "studio": true,
+  "speak": [
+   "I can use the communication-process vocabulary correctly in writing and in conversation.",
+   "Puedo usar correctamente el vocabulario del proceso de comunicación al escribir y al conversar."
+  ],
+  "practice": [
+   "Say the reminder twice. Ask which version made the meeting time clearer.",
+   "Di el recordatorio dos veces. Pregunta en qué versión quedó más clara la hora de la reunión."
+  ],
+  "next": "u1-speaking-way"
+ },
+ "u1-speaking-way": {
+  "num": "1.8",
+  "qs": [
+   [
+    [
+     "Maya’s sentence: “On Monday, the bench outside our library was empty.” The back row hears “bench” clearly, but Maya’s voice fades on “empty.” What should she try first?",
+     "La oración de Maya: «El lunes, la banca frente a la biblioteca estaba vacía». La última fila oye «banca» con claridad, pero la voz de Maya se apaga al decir «vacía». ¿Qué debería probar primero?"
+    ],
+    [
+     [
+      "Pause longer before starting the sentence.",
+      "Keep her volume steady through the last word.",
+      "Point toward the bench as she speaks."
+     ],
+     [
+      "Hacer una pausa más larga antes de empezar.",
+      "Mantener el volumen hasta la última palabra.",
+      "Señalar la banca mientras habla."
+     ]
+    ],
+    1,
+    [
+     "This is Voice. The last word carries the point, so the back row needs to hear it too.",
+     "Es la voz. La última palabra comunica la idea central y también debe oírse al fondo."
+    ]
+   ],
+   [
+    [
+     "Jordan says, “After the storm, the narrow creek got wider.” Which movement would help the audience picture the change?",
+     "Jordan dice: «Después de la tormenta, el arroyo se hizo más ancho». ¿Qué movimiento ayudaría al público a imaginar el cambio?"
+    ],
+    [
+     [
+      "Point to the floor each time he says “creek.”",
+      "Keep both hands far apart throughout the story.",
+      "Start with his hands close together and spread them as he says “wider.”"
+     ],
+     [
+      "Señalar el suelo cada vez que dice «arroyo».",
+      "Mantener las manos muy separadas durante todo el relato.",
+      "Empezar con las manos juntas y separarlas al decir «más ancho»."
+     ]
+    ],
+    2,
+    [
+     "Moving from narrow to wide lets the audience see the change as Jordan describes it. That’s Gestures.",
+     "Al separar las manos, Jordan muestra el cambio mientras lo describe. Así se usan los gestos."
+    ]
+   ]
+  ],
+  "prompt": [
+   "Which PVLEGS skill helped your partner follow your explanation?",
+   "¿Qué habilidad de PVLEGS ayudó a tu compañero a seguir tu explicación?"
+  ],
+  "studio": true,
+  "speak": [
+   "I can give a classmate feedback using PVLEGS words: one strength and one letter to try.",
+   "Puedo dar retroalimentación a un compañero con las palabras de PVLEGS: una fortaleza y una letra para intentar."
+  ],
+  "practice": [
+   "Use a PVLEGS term to name one strength and suggest one change.",
+   "Usa un término de PVLEGS para señalar un acierto y proponer una mejora."
+  ],
+  "next": "u1-ethical-communication"
+ },
+ "u1-ethical-communication": {
+  "num": "1.9",
+  "qs": [
+   [
+    [
+     "You paraphrase a library survey about reading. What should listeners hear?",
+     "Parafraseas una encuesta de la biblioteca sobre la lectura. ¿Qué debe oír el público?"
+    ],
+    [
+     [
+      "The result alone, since you used your own words.",
+      "The result first and the source only if someone asks.",
+      "The name of the library’s survey and its result."
+     ],
+     [
+      "Solo el resultado, porque usaste tus propias palabras.",
+      "El resultado y la fuente solo si alguien pregunta.",
+      "El nombre de la encuesta de la biblioteca y su resultado."
+     ]
+    ],
+    2,
+    [
+     "A borrowed idea needs spoken credit even in your own words.",
+     "Una idea ajena requiere atribución oral aunque uses tus palabras."
+    ]
+   ],
+   [
+    [
+     "AI may only flag spelling and grammar errors. Which choice follows this rule?",
+     "La IA solo puede señalar errores de ortografía y gramática. ¿Qué opción cumple esta regla?"
+    ],
+    [
+     [
+      "Write the conclusion yourself, ask AI to flag typos and disclose its help.",
+      "Ask AI to write the conclusion, then name the tool at the end of your speech.",
+      "Ask AI for the main arguments, then rewrite each one in your own words."
+     ],
+     [
+      "Escribe tú la conclusión, pide a la IA que señale errores ortográficos y declara su ayuda.",
+      "Pide a la IA que escriba la conclusión y menciona la herramienta al final del discurso.",
+      "Pide a la IA los argumentos principales y luego expresa cada uno con tus propias palabras."
+     ]
+    ],
+    0,
+    [
+     "You own the reasoning and wording. Disclosure does not expand the permission.",
+     "El razonamiento y la redacción son tuyos. Declarar el uso no amplía el permiso."
+    ]
+   ]
+  ],
+  "prompt": [
+   "How did you make it clear which idea came from your source?",
+   "¿Cómo aclaraste qué idea provenía de tu fuente?"
+  ],
+  "studio": true,
+  "speak": [
+   "I can paraphrase a rule and support it with an example.",
+   "Puedo parafrasear una regla y apoyarla con un ejemplo."
+  ],
+  "practice": [
+   "Name the Bike Club report as you share its finding about the repairs.",
+   "Menciona el informe del club de bicicletas al explicar el resultado de las reparaciones."
+  ],
+  "next": "u1-keyword-rehearsal"
+ },
+ "u1-keyword-rehearsal": {
+  "num": "1.10",
+  "qs": [
+   [
+    [
+     "You describe a mural from the left edge to the center and then to the right. Which pattern fits?",
+     "Describes un mural de izquierda a centro y luego a derecha. ¿Qué orden usas?"
+    ],
+    [
+     [
+      "Time order",
+      "Spatial",
+      "Problem and solution"
+     ],
+     [
+      "Cronológico",
+      "Espacial",
+      "Problema y solución"
+     ]
+    ],
+    1,
+    [
+     "Each transition follows a location on the wall.",
+     "Cada transición sigue una ubicación en la pared."
+    ]
+   ],
+   [
+    [
+     "In round 1, you jump from the problem to the repair table. Listeners miss how the two connect. What should you try in round 2?",
+     "En la primera ronda, pasas del problema a la mesa de reparación. El público no entiende la relación. ¿Qué puedes probar en la segunda ronda?"
+    ],
+    [
+     [
+      "Repeat the problem before describing the table.",
+      "Pause longer before describing the repair table.",
+      "Add “One solution is…” before the table."
+     ],
+     [
+      "Repetir el problema antes de describir la mesa.",
+      "Hacer una pausa más larga antes de describir la mesa.",
+      "Añadir «Una solución es…» antes de hablar de la mesa."
+     ]
+    ],
+    2,
+    [
+     "“One solution is…” tells listeners how the table could solve the problem.",
+     "«Una solución es…» indica cómo la mesa podría resolver el problema."
+    ]
+   ]
+  ],
+  "prompt": [
+   "Which keyword did you revise after rehearsal, and why?",
+   "¿Qué palabra clave cambiaste después de ensayar y por qué?"
+  ],
+  "studio": true,
+  "speak": [
+   "I can write key words and short phrases, not full sentences, to guide my speaking.",
+   "Puedo escribir palabras clave y frases cortas, no oraciones completas, para guiar lo que digo."
+  ],
+  "practice": [
+   "Use one keyword to explain a point without reading a full sentence.",
+   "Usa una palabra clave para explicar una idea sin leer una oración completa."
+  ],
+  "next": "u2-audience-analysis"
+ },
+ "u2-audience-analysis": {
+  "num": "2.1",
+  "qs": [
+   [
+    [
+     "Your audience knows little about your topic. What should you do first?",
+     "Tu público sabe poco de tu tema. ¿Qué conviene hacer primero?"
+    ],
+    [
+     [
+      "Use technical terms to demonstrate expertise.",
+      "Define essential terms and choose a familiar example.",
+      "Change your evidence to fit what listeners prefer."
+     ],
+     [
+      "Usar términos técnicos para demostrar experiencia.",
+      "Definir términos esenciales y elegir un ejemplo conocido.",
+      "Cambiar la evidencia según las preferencias del público."
+     ]
+    ],
+    1,
+    [
+     "Correct: adaptation makes accurate information accessible.",
+     "Correcto: la adaptación facilita el acceso a información precisa."
+    ]
+   ],
+   [
+    [
+     "Knowing a listener’s age tells you what they believe about your topic.",
+     "Saber la edad de una persona te dice qué piensa de tu tema."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "Ask about interests and experience instead of guessing.",
+     "Pregunta por sus intereses y experiencias en vez de adivinar."
+    ]
+   ]
+  ],
+  "prompt": [
+   "Which example did you adapt for your listeners, and why?",
+   "¿Qué ejemplo adaptaste para tu público y por qué?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can explain the same idea to two audiences using different examples.",
+   "Puedo explicar una misma idea a dos públicos con ejemplos distintos."
+  ],
+  "practice": [
+   "Explain the garden project to a beginner, then to an experienced gardener. Say what you changed.",
+   "Explica el proyecto del huerto a un principiante y luego a alguien con experiencia. Di qué cambiaste."
+  ],
+  "next": "u2-listening-peer-feedback"
+ },
+ "u2-listening-peer-feedback": {
+  "num": "2.2",
+  "qs": [
+   [
+    [
+     "Which comment is most useful after a practice speech?",
+     "¿Qué comentario es más útil después de practicar un discurso?"
+    ],
+    [
+     [
+      "Your example helped me understand. Slow down slightly during the explanation.",
+      "Your speech was fine.",
+      "You should copy my entire delivery style."
+     ],
+     [
+      "Tu ejemplo me ayudó a entender. Habla un poco más despacio durante la explicación.",
+      "Tu discurso estuvo bien.",
+      "Deberías copiar todo mi estilo de expresión."
+     ]
+    ],
+    0,
+    [
+     "Correct: specific evidence and a manageable next step.",
+     "Correcto: evidencia específica y un paso alcanzable."
+    ]
+   ],
+   [
+    [
+     "Repeating the speaker’s main idea in your own words can help you check what you heard.",
+     "Repetir la idea principal con tus propias palabras puede ayudarte a comprobar lo que entendiste."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "A paraphrase gives the speaker a chance to clarify.",
+     "Una paráfrasis permite que quien habla aclare su idea."
+    ]
+   ]
+  ],
+  "prompt": [
+   "What strength did you notice, and what next step did you suggest?",
+   "¿Qué fortaleza notaste y qué paso sugeriste?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can tell a speaker what worked and suggest one specific change.",
+   "Puedo decirle a quien habló qué funcionó y sugerirle un cambio concreto."
+  ],
+  "practice": [
+   "Tell a speaker one detail that worked and suggest a specific next step.",
+   "Dile al orador qué detalle funcionó y sugiere un paso concreto para mejorar."
+  ],
+  "next": "u2-topic-and-purpose"
+ },
+ "u2-apa-references": {
+  "num": "2.7",
+  "qs": [
+   [
+    [
+     "A generated reference gives the wrong author. What should you do?",
+     "Una referencia generada tiene el autor incorrecto. ¿Qué debes hacer?"
+    ],
+    [
+     [
+      "Correct it using the source record and APA model.",
+      "Keep it because Gale generated it.",
+      "Remove the reference even though you use the source."
+     ],
+     [
+      "Corrígela con el registro de la fuente y el modelo APA.",
+      "Consérvala porque Gale la generó.",
+      "Elimina la referencia aunque uses la fuente."
+     ]
+    ],
+    0,
+    [
+     "Correct: you are responsible for checking generated references.",
+     "Correcto: eres responsable de revisar las referencias generadas."
+    ]
+   ],
+   [
+    [
+     "A web address alone gives readers a complete APA reference.",
+     "Una dirección web por sí sola constituye una referencia completa en APA."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "Identify the author, date, title and source as available.",
+     "Identifica autor, fecha, título y fuente según los datos disponibles."
+    ]
+   ]
+  ],
+  "prompt": [
+   "Which part of your reference did you verify and how?",
+   "¿Qué parte de tu referencia verificaste y cómo?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can explain how I checked the author, date and title in a reference.",
+   "Puedo explicar cómo verifiqué la autoría, la fecha y el título de una referencia."
+  ],
+  "practice": [
+   "Walk a partner through an APA reference and point out one detail you checked against the source.",
+   "Explica una referencia APA a un compañero y señala un detalle que verificaste en la fuente."
+  ],
+  "next": "u2-oral-citations"
+ },
+ "u2-oral-citations": {
+  "num": "2.8",
+  "qs": [
+   [
+    [
+     "Which oral citation best lets listeners evaluate evidence?",
+     "¿Qué cita oral permite evaluar mejor la evidencia?"
+    ],
+    [
+     [
+      "My research proves it.",
+      "According to an article somewhere on the internet…",
+      "According to the named author, whose relevant role I explain, in the named publication and year…"
+     ],
+     [
+      "Mi investigación lo demuestra.",
+      "Según un artículo en alguna parte de internet…",
+      "Según el autor identificado, cuyo cargo pertinente explico, en la publicación y el año indicados…"
+     ]
+    ],
+    2,
+    [
+     "Correct: this provides the four class cues.",
+     "Correcto: ofrece las cuatro pistas de la clase."
+    ]
+   ],
+   [
+    [
+     "Reading a long URL aloud is usually the clearest way to identify a source.",
+     "Leer en voz alta una dirección web larga suele ser la forma más clara de identificar una fuente."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "Name the author or organization and give useful context.",
+     "Nombra al autor o la organización y da contexto útil."
+    ]
+   ]
+  ],
+  "prompt": [
+   "How did you help listeners judge your source?",
+   "¿Cómo ayudaste a tu público a evaluar la fuente?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can introduce a source aloud so listeners know who said it, where and when.",
+   "Puedo presentar una fuente en voz alta para que se sepa quién lo dijo, dónde y cuándo."
+  ],
+  "practice": [
+   "Introduce a fact aloud with the author, expertise, publication and date.",
+   "Presenta un dato en voz alta e indica el autor, su experiencia, la publicación y la fecha."
+  ],
+  "next": "u2-thesis-organization"
+ },
+ "u2-thesis-organization": {
+  "num": "2.9",
+  "qs": [
+   [
+    [
+     "Your research explains how a project began, developed and changed over time. Which pattern fits best?",
+     "Tu investigación explica cómo un proyecto comenzó, se desarrolló y cambió con el tiempo. ¿Qué patrón encaja mejor?"
+    ],
+    [
+     [
+      "Topical, because every speech must use categories.",
+      "Chronological, because the sequence is meaningful.",
+      "Spatial, because every event happened somewhere."
+     ],
+     [
+      "Temático, porque todo discurso debe usar categorías.",
+      "Cronológico, porque la secuencia tiene sentido.",
+      "Espacial, porque todo acontecimiento ocurrió en algún lugar."
+     ]
+    ],
+    1,
+    [
+     "Correct: the audience follows the development in time.",
+     "Correcto: el público sigue el desarrollo en el tiempo."
+    ]
+   ],
+   [
+    [
+     "A thesis can preview how the main points fit together.",
+     "Una tesis puede anticipar cómo se relacionan los puntos principales."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "A clear thesis gives the points a common focus.",
+     "Una tesis clara da un enfoque común a los puntos."
+    ]
+   ]
+  ],
+  "prompt": [
+   "Why did you choose this order for your ideas?",
+   "¿Por qué elegiste este orden para tus ideas?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can say my thesis and preview three points in order.",
+   "Puedo decir mi tesis y anticipar tres puntos en orden."
+  ],
+  "practice": [
+   "Say your thesis and explain why you ordered your three points that way.",
+   "Di tu tesis y explica por qué organizaste tus tres puntos en ese orden."
+  ],
+  "next": "u2-speech-outlines"
+ },
+ "u2-speech-outlines": {
+  "num": "2.10",
+  "qs": [
+   [
+    [
+     "Which detail should remain in a speaking outline?",
+     "¿Qué detalle debe permanecer en un esquema de exposición?"
+    ],
+    [
+     [
+      "Source cues needed to cite evidence accurately.",
+      "Every sentence of the preparation outline.",
+      "Only the title of the speech."
+     ],
+     [
+      "Pistas de la fuente necesarias para citar con precisión.",
+      "Cada oración del esquema de preparación.",
+      "Solo el título del discurso."
+     ]
+    ],
+    0,
+    [
+     "Correct: brief does not mean losing attribution.",
+     "Correcto: la brevedad no significa perder la atribución."
+    ]
+   ],
+   [
+    [
+     "A preparation outline can contain fuller explanations than the notes you use to speak.",
+     "Un esquema de preparación puede tener explicaciones más completas que tus notas para hablar."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "Brief speaking cues help you look up and explain.",
+     "Las pistas breves te ayudan a mirar al público y explicar."
+    ]
+   ]
+  ],
+  "prompt": [
+   "Which cue helped you speak in your own words?",
+   "¿Qué pista te ayudó a hablar con tus propias palabras?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can explain one idea aloud from a few words on my speaking outline.",
+   "Puedo explicar una idea en voz alta con unas palabras de mi esquema."
+  ],
+  "practice": [
+   "Use a short cue from your speaking outline to explain one idea without reading the full outline.",
+   "Usa una pista breve de tu esquema para explicar una idea sin leer todo el esquema."
+  ],
+  "next": "u2-supporting-evidence"
+ },
+ "u2-supporting-evidence": {
+  "num": "2.11",
+  "qs": [
+   [
+    [
+     "Your source describes one person’s experience. Which use is most defensible?",
+     "Tu fuente describe la experiencia de una persona. ¿Qué uso es más defendible?"
+    ],
+    [
+     [
+      "Prove that all people had the same experience.",
+      "Present it as an attributed example and explain its limits.",
+      "Report it as a statistic for the whole population."
+     ],
+     [
+      "Demostrar que todas las personas tuvieron la misma experiencia.",
+      "Presentarla como ejemplo atribuido y explicar sus límites.",
+      "Presentarla como estadística de toda la población."
+     ]
+    ],
+    1,
+    [
+     "Correct: it can illustrate without overgeneralizing.",
+     "Correcto: puede ilustrar sin generalizar en exceso."
+    ]
+   ],
+   [
+    [
+     "After giving a statistic, you can assume everyone knows how it supports your point.",
+     "Después de dar una estadística, puedes suponer que todos saben cómo respalda tu idea."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "Explain the link between the number and the point.",
+     "Explica el vínculo entre la cifra y tu idea."
+    ]
+   ]
+  ],
+  "prompt": [
+   "How did your evidence support one main point?",
+   "¿Cómo respaldó tu evidencia un punto principal?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can give evidence and tell listeners how it supports my point.",
+   "Puedo presentar pruebas y explicar cómo respaldan mi idea."
+  ],
+  "practice": [
+   "State a point, give one example and explain how it supports the point.",
+   "Presenta una idea, da un ejemplo y explica cómo la respalda."
+  ],
+  "next": "u3-informative-foundations"
+ },
+ "u3-informative-foundations": {
+  "num": "3.1",
+  "qs": [
+   [
+    [
+     "Which purpose fits this Heritage Month speech?",
+     "¿Qué propósito corresponde a este discurso del Mes de la Herencia?"
+    ],
+    [
+     [
+      "Convince the audience to agree with every decision the person made.",
+      "Explain the person’s contributions with credible evidence.",
+      "List dates without explaining their significance."
+     ],
+     [
+      "Convencer al público de que apruebe cada decisión de la persona.",
+      "Explicar las contribuciones de la persona con evidencia confiable.",
+      "Enumerar fechas sin explicar su importancia."
+     ]
+    ],
+    1,
+    [
+     "Yes. The goal is informed understanding.",
+     "Sí. El objetivo es comprender con información."
+    ]
+   ],
+   [
+    [
+     "Explaining how a tradition developed can be an informative purpose.",
+     "Explicar cómo surgió una tradición puede ser un propósito informativo."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "The goal is to help listeners understand a subject.",
+     "La meta es ayudar al público a entender un tema."
+    ]
+   ]
+  ],
+  "prompt": [
+   "What can listeners now explain because of your talk?",
+   "¿Qué puede explicar ahora el público gracias a tu presentación?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can explain to a partner how my opening informs or persuades.",
+   "Puedo explicarle a un compañero cómo mi introducción informa o persuade."
+  ],
+  "practice": [
+   "Say one sentence to inform, then change it to persuade. Explain how your purpose changed.",
+   "Di una oración para informar y luego cámbiala para persuadir. Explica cómo cambió tu propósito."
+  ],
+  "next": "u3-speech-openings-closings"
+ },
+ "u3-speech-openings-closings": {
+  "num": "3.2",
+  "qs": [
+   [
+    [
+     "Which closing choice helps listeners remember the message?",
+     "¿Qué cierre ayuda al público a recordar el mensaje?"
+    ],
+    [
+     [
+      "Introduce a new major achievement without evidence.",
+      "Repeat every sentence of the introduction.",
+      "Reinforce the thesis and return to the opening image."
+     ],
+     [
+      "Introducir otro logro importante sin evidencia.",
+      "Repetir cada oración de la introducción.",
+      "Reforzar la tesis y volver a la imagen inicial."
+     ]
+    ],
+    2,
+    [
+     "Yes. This gives the speech a sense of completion.",
+     "Sí. Esto da sentido de cierre al discurso."
+    ]
+   ],
+   [
+    [
+     "An introduction should leave the audience guessing about the topic until the conclusion.",
+     "La introducción debe dejar al público adivinando el tema hasta la conclusión."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "An opening can spark curiosity and still identify the topic.",
+     "Puedes despertar curiosidad y presentar el tema a la vez."
+    ]
+   ]
+  ],
+  "prompt": [
+   "How did you connect your opening to your closing?",
+   "¿Cómo conectaste el inicio con el cierre?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can deliver my opening and guide listeners into my first point.",
+   "Puedo presentar mi introducción y guiar al público hacia mi primer punto."
+  ],
+  "practice": [
+   "Deliver your opening and use a transition to lead into your first point.",
+   "Presenta tu introducción y usa una transición para pasar al primer punto."
+  ],
+  "next": "u3-roots-achievements"
+ },
+ "u3-roots-achievements": {
+  "num": "3.3",
+  "qs": [
+   [
+    [
+     "What belongs on an effective achievements slide?",
+     "¿Qué corresponde a una diapositiva eficaz de logros?"
+    ],
+    [
+     [
+      "A short phrase naming a verified achievement and an appropriate visual.",
+      "The entire biography copied into one paragraph.",
+      "An impressive date you have not verified."
+     ],
+     [
+      "Una frase breve que nombra un logro verificado y una imagen apropiada.",
+      "Toda la biografía copiada en un párrafo.",
+      "Una fecha impresionante que no has verificado."
+     ]
+    ],
+    0,
+    [
+     "Yes. Explain details and sources aloud.",
+     "Sí. Explica los detalles y las fuentes en voz alta."
+    ]
+   ],
+   [
+    [
+     "A list of dates by itself explains how someone’s early life shaped a later achievement.",
+     "Una lista de fechas por sí sola explica cómo la infancia influyó en un logro posterior."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "Use evidence to connect a specific experience with an achievement.",
+     "Usa evidencia para conectar una experiencia concreta con un logro."
+    ]
+   ]
+  ],
+  "prompt": [
+   "Which early experience helped explain a later achievement?",
+   "¿Qué experiencia temprana ayudó a explicar un logro posterior?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can use a short slide phrase to explain an achievement in my own words.",
+   "Puedo usar una frase de la diapositiva para explicar un logro con mis propias palabras."
+  ],
+  "practice": [
+   "Point to a short slide phrase and explain how an early experience shaped an achievement.",
+   "Señala una frase de la diapositiva y explica cómo una experiencia temprana influyó en un logro."
+  ],
+  "next": "u3-challenges-legacy"
+ },
+ "u3-challenges-legacy": {
+  "num": "3.4",
+  "qs": [
+   [
+    [
+     "Which statement is the strongest legacy explanation?",
+     "¿Cuál es la explicación de legado más sólida?"
+    ],
+    [
+     [
+      "They were amazing, so everything changed.",
+      "A source connects their work to a later change, and I explain the link.",
+      "A later event happened, so their work must have caused it."
+     ],
+     [
+      "Fue una persona increíble, así que todo cambió.",
+      "Una fuente conecta su obra con un cambio posterior y explico el vínculo.",
+      "Ocurrió un hecho posterior, así que su obra debió causarlo."
+     ]
+    ],
+    1,
+    [
+     "Yes. Evidence supports the connection.",
+     "Sí. La evidencia respalda la conexión."
+    ]
+   ],
+   [
+    [
+     "An example of a change that continues today can help explain a person’s legacy.",
+     "Un cambio que continúa hoy puede ayudar a explicar el legado de una persona."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "Show who still benefits or what still happens.",
+     "Muestra quién se sigue beneficiando o qué sigue ocurriendo."
+    ]
+   ]
+  ],
+  "prompt": [
+   "What example made the person’s impact clear?",
+   "¿Qué ejemplo aclaró el impacto de esa persona?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can explain how a person’s response to a challenge still matters today.",
+   "Puedo explicar por qué la forma en que una persona superó un reto sigue siendo importante hoy."
+  ],
+  "practice": [
+   "Explain one obstacle and connect the response to a lasting impact.",
+   "Explica un obstáculo y relaciona la respuesta con un efecto duradero."
+  ],
+  "next": "u3-true-stories"
+ },
+ "u3-true-stories": {
+  "num": "3.5",
+  "qs": [
+   [
+    [
+     "A source describes an event but gives no dialogue. What should you do?",
+     "Una fuente describe un hecho sin diálogo. ¿Qué debes hacer?"
+    ],
+    [
+     [
+      "Invent dialogue to make the audience interested.",
+      "Drop the source and tell any story you remember.",
+      "Retell the verified event and explain its significance."
+     ],
+     [
+      "Inventar diálogo para interesar al público.",
+      "Omitir la fuente y contar cualquier historia que recuerdes.",
+      "Relatar el hecho verificado y explicar su importancia."
+     ]
+    ],
+    2,
+    [
+     "Yes. Use what the evidence supports.",
+     "Sí. Usa lo que respalda la evidencia."
+    ]
+   ],
+   [
+    [
+     "You can make a true story vivid using a detail documented in a source.",
+     "Puedes dar vida a una historia real con un detalle documentado en una fuente."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "A verified detail adds interest without inventing facts.",
+     "Un detalle verificado despierta interés sin inventar hechos."
+    ]
+   ]
+  ],
+  "prompt": [
+   "Which verified detail helped your listeners picture the story?",
+   "¿Qué detalle verificado ayudó al público a imaginar la historia?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can tell a brief true story and explain how it supports my point.",
+   "Puedo contar una historia real breve y explicar cómo respalda mi idea."
+  ],
+  "practice": [
+   "Tell a brief true story in order and connect it to a main point.",
+   "Cuenta una historia real breve en orden y relaciónala con un punto principal."
+  ],
+  "next": "u3-presentation-aids"
+ },
+ "u3-presentation-aids": {
+  "num": "3.6",
+  "qs": [
+   [
+    [
+     "What should you do before using a historical photo?",
+     "¿Qué debes hacer antes de usar una foto histórica?"
+    ],
+    [
+     [
+      "Verify its source and context, check reuse rights, credit and explain it.",
+      "Assume the first image in a search is accurate.",
+      "Use the image without discussing what it shows."
+     ],
+     [
+      "Verificar fuente y contexto, revisar derechos de uso, acreditarla y explicarla.",
+      "Suponer que la primera imagen del buscador es precisa.",
+      "Usar la imagen sin explicar qué muestra."
+     ]
+    ],
+    0,
+    [
+     "Yes. Accuracy, permission and explanation all matter.",
+     "Sí. Importan precisión, permiso y explicación."
+    ]
+   ],
+   [
+    [
+     "If a graph is on the screen, listeners can always tell which pattern matters.",
+     "Si hay una gráfica en pantalla, el público siempre sabe qué patrón importa."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "Point out the pattern and explain its meaning aloud.",
+     "Señala el patrón y explica su significado en voz alta."
+    ]
+   ]
+  ],
+  "prompt": [
+   "How did your visual help explain one idea?",
+   "¿Cómo ayudó tu apoyo visual a explicar una idea?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can credit an image aloud and explain what it shows.",
+   "Puedo mencionar la fuente de una imagen en voz alta y explicar qué muestra."
+  ],
+  "practice": [
+   "Show a visual, credit its source and explain what it helps listeners understand.",
+   "Muestra una imagen, menciona la fuente y explica qué ayuda a comprender."
+  ],
+  "next": "u3-rehearse-revise"
+ },
+ "u3-rehearse-revise": {
+  "num": "3.7",
+  "qs": [
+   [
+    [
+     "Your timed rehearsal runs long. Which change is best first?",
+     "Tu ensayo cronometrado dura demasiado. ¿Qué cambio conviene primero?"
+    ],
+    [
+     [
+      "Remove all source citations.",
+      "Trim less relevant detail and rehearse again.",
+      "Read the entire script at maximum speed."
+     ],
+     [
+      "Eliminar todas las citas de fuentes.",
+      "Reducir detalles menos pertinentes y volver a ensayar.",
+      "Leer el guion completo a máxima velocidad."
+     ]
+    ],
+    1,
+    [
+     "Yes. Protect meaning and evidence.",
+     "Sí. Protege significado y evidencia."
+    ]
+   ],
+   [
+    [
+     "Repeating a short section after feedback can show whether the revision worked.",
+     "Repetir una sección breve después de recibir comentarios puede mostrar si el cambio funcionó."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "Compare the two attempts against one goal.",
+     "Compara los dos intentos según una meta."
+    ]
+   ]
+  ],
+  "prompt": [
+   "What did you change on the second try, and why?",
+   "¿Qué cambiaste en el segundo intento y por qué?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can ask for specific feedback and deliver a revised section.",
+   "Puedo pedir comentarios concretos y presentar una parte mejorada."
+  ],
+  "practice": [
+   "Ask a partner which part was unclear, then rehearse that part again.",
+   "Pregunta a un compañero qué parte le resultó confusa y vuelve a ensayarla."
+  ],
+  "next": "u4-delivery-methods"
+ },
+ "u4-delivery-methods": {
+  "num": "4.1",
+  "qs": [
+   [
+    [
+     "Which method best fits a prepared live how-to speech?",
+     "¿Qué método se adapta mejor a un discurso práctico preparado en vivo?"
+    ],
+    [
+     [
+      "Read a long script while handling the props.",
+      "Arrive without rehearsing the process.",
+      "Rehearse the steps and speak from short cue notes."
+     ],
+     [
+      "Leer un guion largo mientras manejas los objetos.",
+      "Llegar sin ensayar el proceso.",
+      "Ensayar los pasos y hablar con notas breves."
+     ]
+    ],
+    2,
+    [
+     "Yes. This is extemporaneous delivery.",
+     "Sí. Esta es una exposición extemporánea."
+    ]
+   ],
+   [
+    [
+     "A speaker who prepares an outline and speaks from keywords is reading a manuscript.",
+     "Quien prepara un esquema y habla con palabras clave está leyendo un manuscrito."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "A manuscript is read word for word.",
+     "Un manuscrito se lee palabra por palabra."
+    ]
+   ]
+  ],
+  "prompt": [
+   "How did your delivery method help the audience follow along?",
+   "¿Cómo ayudó tu forma de hablar al público a seguir la demostración?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can demonstrate two delivery methods and explain which fits my audience.",
+   "Puedo demostrar dos formas de presentar y explicar cuál se adapta a mi público."
+  ],
+  "practice": [
+   "Demonstrate two ways to deliver a line and explain which suits your audience.",
+   "Demuestra dos formas de decir una frase y explica cuál se adapta mejor a tu público."
+  ],
+  "next": "u4-concrete-directions"
+ },
+ "u4-concrete-directions": {
+  "num": "4.2",
+  "qs": [
+   [
+    [
+     "Which direction is easiest for a beginner to follow?",
+     "¿Qué instrucción es más fácil de seguir para principiantes?"
+    ],
+    [
+     [
+      "Place the paper flat with the short edge facing you.",
+      "Set it up the normal way.",
+      "Make it look good."
+     ],
+     [
+      "Coloca el papel plano con el borde corto hacia ti.",
+      "Prepáralo de la manera normal.",
+      "Haz que quede bien."
+     ]
+    ],
+    0,
+    [
+     "Yes. The object and position are clear.",
+     "Sí. El objeto y la posición son claros."
+    ]
+   ],
+   [
+    [
+     "“Once the paper is folded” signals when to start the next action.",
+     "«Una vez doblado el papel» indica cuándo empezar la siguiente acción."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "A transition can include a visible checkpoint.",
+     "Una transición puede incluir una señal visible."
+    ]
+   ]
+  ],
+  "prompt": [
+   "Which instruction did you make more precise?",
+   "¿Qué instrucción hiciste más precisa?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can give precise directions and signal what comes next.",
+   "Puedo dar instrucciones precisas e indicar qué sigue."
+  ],
+  "practice": [
+   "Replace a vague instruction with an exact action and amount. Say what comes next.",
+   "Cambia una indicación vaga por una acción y una cantidad precisas. Di qué sigue."
+  ],
+  "next": "u4-plan-process"
+ },
+ "u4-plan-process": {
+  "num": "4.3",
+  "qs": [
+   [
+    [
+     "Which plan best meets the demonstration assignment?",
+     "¿Qué plan cumple mejor la tarea de demostración?"
+    ],
+    [
+     [
+      "Choose a dangerous process because it looks dramatic.",
+      "Choose a safe, approved process and rehearse its visible steps.",
+      "Use a slideshow only and assume props are optional."
+     ],
+     [
+      "Elegir un proceso peligroso porque parece dramático.",
+      "Elegir un proceso seguro y autorizado y ensayar sus pasos visibles.",
+      "Usar solo diapositivas y suponer que los objetos son opcionales."
+     ]
+    ],
+    1,
+    [
+     "Yes. It supports a teachable live demonstration.",
+     "Sí. Apoya una demostración en vivo que se puede enseñar."
+    ]
+   ],
+   [
+    [
+     "A demonstration should wait until the last step to name the materials beginners need.",
+     "Una demostración debe esperar hasta el último paso para nombrar los materiales necesarios."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "List materials early so listeners can prepare.",
+     "Nombra los materiales al inicio para que el público se prepare."
+    ]
+   ]
+  ],
+  "prompt": [
+   "Which step would a beginner need you to slow down for?",
+   "¿En qué paso tendrías que ir más despacio para un principiante?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can guide a partner through a safe process with clear spoken directions.",
+   "Puedo guiar a un compañero con instrucciones orales claras y seguras."
+  ],
+  "practice": [
+   "Talk a partner through the steps using clear commands and a safety reminder.",
+   "Guía a un compañero con instrucciones claras y un recordatorio de seguridad."
+  ],
+  "next": "u4-step-visuals"
+ },
+ "u4-step-visuals": {
+  "num": "4.4",
+  "qs": [
+   [
+    [
+     "What makes a photo of a demonstration step useful?",
+     "¿Qué hace útil una foto de un paso?"
+    ],
+    [
+     [
+      "The background is visually busy.",
+      "It shows a different action from the live demo.",
+      "The action and its result are visible, with a clear label."
+     ],
+     [
+      "El fondo está recargado.",
+      "Muestra una acción distinta a la demostración en vivo.",
+      "La acción y su resultado son visibles, con una etiqueta clara."
+     ]
+    ],
+    2,
+    [
+     "Yes. It supports repeatable directions.",
+     "Sí. Apoya instrucciones que se pueden repetir."
+    ]
+   ],
+   [
+    [
+     "Showing a close-up at the moment you explain a small movement can help beginners.",
+     "Mostrar un primer plano justo al explicar un movimiento pequeño puede ayudar a principiantes."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "Match the image to the current action.",
+     "Haz que la imagen coincida con la acción actual."
+    ]
+   ]
+  ],
+  "prompt": [
+   "What detail did your visual make easier to see?",
+   "¿Qué detalle se vio mejor con tu apoyo visual?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can point to a photo and explain what changes at that step.",
+   "Puedo señalar una foto y explicar qué cambia en ese paso."
+  ],
+  "practice": [
+   "Point to each step photo and tell listeners what change to look for.",
+   "Señala cada foto y explica qué cambio debe observar el público."
+  ],
+  "next": "u4-props-and-speaking"
+ },
+ "u4-props-and-speaking": {
+  "num": "4.5",
+  "qs": [
+   [
+    [
+     "What should you do after showing a key step?",
+     "¿Qué debes hacer después de mostrar un paso clave?"
+    ],
+    [
+     [
+      "Pause, show the result and explain what it means.",
+      "Hide the object immediately and read the next paragraph.",
+      "Keep moving without naming the next action."
+     ],
+     [
+      "Haz una pausa, muestra el resultado y explica qué significa.",
+      "Oculta el objeto de inmediato y lee el siguiente párrafo.",
+      "Sigue moviéndote sin nombrar la acción siguiente."
+     ]
+    ],
+    0,
+    [
+     "Yes. The audience sees how the step worked.",
+     "Sí. El público ve cómo funcionó el paso."
+    ]
+   ],
+   [
+    [
+     "Putting a prop down between steps can bring attention back to the speaker.",
+     "Dejar un objeto a un lado entre pasos puede devolver la atención a quien habla."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "Show each object when it supports the explanation.",
+     "Muestra cada objeto cuando ayude a explicar."
+    ]
+   ]
+  ],
+  "prompt": [
+   "How did you balance showing the prop and speaking to listeners?",
+   "¿Cómo combinaste mostrar el objeto y hablar al público?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can explain a step while showing it to my audience.",
+   "Puedo explicar un paso mientras se lo muestro al público."
+  ],
+  "practice": [
+   "Explain a step while using a prop, then check whether the audience can follow.",
+   "Explica un paso mientras usas un objeto y comprueba si el público puede seguirte."
+  ],
+  "next": "u4-demo-rehearsal"
+ },
+ "u4-demo-rehearsal": {
+  "num": "4.6",
+  "qs": [
+   [
+    [
+     "What should you do if a prop becomes unsafe?",
+     "¿Qué debes hacer si un objeto se vuelve inseguro?"
+    ],
+    [
+     [
+      "Continue quickly so you stay within the time limit.",
+      "Stop the demonstration and notify the teacher.",
+      "Ask another student to take over immediately."
+     ],
+     [
+      "Continuar rápido para respetar el límite de tiempo.",
+      "Detener la demostración y avisar al profesor.",
+      "Pedir a otro estudiante que continúe de inmediato."
+     ]
+    ],
+    1,
+    [
+     "Yes. Do not continue an unsafe task.",
+     "Sí. No continúes una tarea insegura."
+    ]
+   ],
+   [
+    [
+     "Timing only the explanation gives the full length of a demonstration with setup and cleanup.",
+     "Medir solo la explicación da la duración total de una demostración que incluye preparación y limpieza."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "Time every action in the run-through.",
+     "Mide cada acción durante el ensayo."
+    ]
+   ]
+  ],
+  "prompt": [
+   "What will you do if your demonstration runs long?",
+   "¿Qué harás si tu demostración dura demasiado?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can rehearse a difficult step aloud and explain my backup plan.",
+   "Puedo ensayar en voz alta un paso difícil y explicar mi plan alternativo."
+  ],
+  "practice": [
+   "Rehearse the slowest step aloud and explain what you will do if a prop fails.",
+   "Ensaya en voz alta el paso más lento y explica qué harás si falla un objeto."
+  ],
+  "next": "u5-stories-attention"
+ },
+ "u5-stories-attention": {
+  "num": "5.1",
+  "qs": [
+   [
+    [
+     "Which feature gives a narrative meaning?",
+     "¿Qué da significado a una narración?"
+    ],
+    [
+     [
+      "A list of every event.",
+      "A change and its significance.",
+      "A story with no connection to the point."
+     ],
+     [
+      "Una lista de cada suceso.",
+      "Un cambio y su significado.",
+      "Una historia sin conexión con la idea."
+     ]
+    ],
+    1,
+    [
+     "A change helps listeners understand why the event matters.",
+     "Un cambio ayuda al público a comprender por qué importa el suceso."
+    ]
+   ],
+   [
+    [
+     "An unusual event automatically tells listeners why the story matters to you.",
+     "Un suceso poco común explica automáticamente por qué te importa la historia."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "Show what changed for you.",
+     "Explica qué cambió para ti."
+    ]
+   ]
+  ],
+  "prompt": [
+   "What do you want listeners to understand about this moment?",
+   "¿Qué quieres que el público entienda de este momento?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can tell an anecdote and explain how it draws listeners into a story.",
+   "Puedo contar una anécdota y explicar cómo capta la atención del público."
+  ],
+  "practice": [
+   "Retell an anecdote and explain how it draws listeners into a longer narrative.",
+   "Cuenta una anécdota y explica cómo despierta el interés por una narración más larga."
+  ],
+  "next": "u5-choose-story"
+ },
+ "u5-choose-story": {
+  "num": "5.2",
+  "qs": [
+   [
+    [
+     "Which topic is suitable for this assignment?",
+     "¿Qué tema es adecuado para esta tarea?"
+    ],
+    [
+     [
+      "A true, focused event you feel comfortable sharing.",
+      "A dramatic event invented for a stronger ending.",
+      "A private experience you feel pressured to reveal."
+     ],
+     [
+      "Un suceso verdadero y concreto que te sientas cómodo compartiendo.",
+      "Un suceso dramático inventado para mejorar el final.",
+      "Una experiencia privada que sientes presión por revelar."
+     ]
+    ],
+    0,
+    [
+     "Authenticity and choice are central.",
+     "La autenticidad y la elección son fundamentales."
+    ]
+   ],
+   [
+    [
+     "One small moment can support a full story if something important changes.",
+     "Un momento breve puede sostener una historia completa si algo importante cambia."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "A focused scene leaves room for meaningful detail.",
+     "Una escena concreta deja espacio para detalles importantes."
+    ]
+   ]
+  ],
+  "prompt": [
+   "Why did you select this particular moment?",
+   "¿Por qué elegiste este momento en particular?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can tell a partner the lesson of a story I am comfortable sharing.",
+   "Puedo contar a un compañero la enseñanza de una historia que quiero compartir."
+  ],
+  "practice": [
+   "Summarize a story you feel comfortable sharing and tell a partner its lesson.",
+   "Resume una historia que quieras compartir y explica a un compañero qué aprendiste."
+  ],
+  "next": "u5-narrative-arc"
+ },
+ "u5-narrative-arc": {
+  "num": "5.3",
+  "qs": [
+   [
+    [
+     "Which moment is the turning point in the piano example?",
+     "¿Cuál es el punto de giro en el ejemplo del piano?"
+    ],
+    [
+     [
+      "The speaker arrives at school.",
+      "The speaker summarizes the lesson at the end.",
+      "The friend counts in and the speaker starts again."
+     ],
+     [
+      "El orador llega a la escuela.",
+      "El orador resume la enseñanza al final.",
+      "El amigo marca el ritmo y el orador vuelve a empezar."
+     ]
+    ],
+    2,
+    [
+     "That moment changes the direction of the action.",
+     "Ese momento cambia el rumbo de la acción."
+    ]
+   ],
+   [
+    [
+     "A turning point must be the final sentence of a story.",
+     "El momento decisivo debe ser la última oración de una historia."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "Listeners often need to hear what happened after the change.",
+     "A menudo el público necesita saber qué pasó después del cambio."
+    ]
+   ]
+  ],
+  "prompt": [
+   "How did the turning point change what happened next?",
+   "¿Cómo cambió el momento decisivo lo que pasó después?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can use time words to guide a listener through a turning point.",
+   "Puedo usar expresiones de tiempo para guiar al público por un momento decisivo."
+  ],
+  "practice": [
+   "Tell what happened before, during and after the turning point.",
+   "Cuenta qué pasó antes, durante y después del momento decisivo."
+  ],
+  "next": "u5-vivid-details"
+ },
+ "u5-vivid-details": {
+  "num": "5.4",
+  "qs": [
+   [
+    [
+     "Which revision helps the audience picture a moment?",
+     "¿Qué revisión ayuda al público a imaginar un momento?"
+    ],
+    [
+     [
+      "It was an amazing and unforgettable day.",
+      "I will add a conversation that never happened.",
+      "My shoes squeaked on the silent gym floor."
+     ],
+     [
+      "Fue un día increíble e inolvidable.",
+      "Añadiré una conversación que nunca ocurrió.",
+      "Mis zapatos chirriaron sobre el piso del gimnasio silencioso."
+     ]
+    ],
+    2,
+    [
+     "Sound and setting create a specific image.",
+     "El sonido y el lugar crean una imagen concreta."
+    ]
+   ],
+   [
+    [
+     "The sound of a chair scraping can help listeners imagine a classroom scene.",
+     "El sonido de una silla que se arrastra puede ayudar al público a imaginar un aula."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "Sensory detail gives a listener something specific to imagine.",
+     "Un detalle sensorial da al público algo concreto que imaginar."
+    ]
+   ]
+  ],
+  "prompt": [
+   "Which detail brought your scene to life?",
+   "¿Qué detalle dio vida a tu escena?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can describe a moment so a listener can picture it.",
+   "Puedo describir un momento para que quien me escucha pueda imaginarlo."
+  ],
+  "practice": [
+   "Describe a moment with two sensory details. Ask what your listener pictured.",
+   "Describe un momento con dos detalles sensoriales. Pregunta qué imaginó quien te escuchaba."
+  ],
+  "next": "u5-narrative-rehearsal"
+ },
+ "u5-narrative-rehearsal": {
+  "num": "5.5",
+  "qs": [
+   [
+    [
+     "What is the best way to revise after a rushed rehearsal?",
+     "¿Cuál es la mejor revisión después de un ensayo apresurado?"
+    ],
+    [
+     [
+      "Speak faster throughout the story.",
+      "Remove less important details and practice the key moments again.",
+      "Read a complete script to avoid pausing."
+     ],
+     [
+      "Hablar más rápido durante toda la historia.",
+      "Eliminar detalles menos importantes y volver a practicar los momentos clave.",
+      "Leer un guion completo para evitar pausas."
+     ]
+    ],
+    1,
+    [
+     "Keep the meaning while improving pace.",
+     "Conserva el significado y mejora el ritmo."
+    ]
+   ],
+   [
+    [
+     "The only way to improve narrative timing is to speak faster throughout.",
+     "La única forma de mejorar el tiempo de una narración es hablar más rápido todo el tiempo."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "Trim distractions and pause at key moments.",
+     "Quita detalles que distraen y haz pausas en momentos clave."
+    ]
+   ]
+  ],
+  "prompt": [
+   "How did your pacing change the way the story sounded?",
+   "¿Cómo cambió el ritmo la forma en que sonó la historia?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can tell my story aloud from keywords without reading a script.",
+   "Puedo contar mi historia en voz alta con palabras clave sin leer un guion."
+  ],
+  "practice": [
+   "Tell your story in three to five minutes using only keywords for reminders.",
+   "Cuenta tu historia en tres a cinco minutos usando solo palabras clave como apoyo."
+  ],
+  "next": "u6-understanding-persuasion"
+ },
+ "u6-understanding-persuasion": {
+  "num": "6.1",
+  "qs": [
+   [
+    [
+     "A speaker explains a bus schedule and asks listeners to support a later bus. What makes the message persuasive?",
+     "Un orador explica el horario del autobús y pide apoyo para un servicio más tarde. ¿Qué hace persuasivo el mensaje?"
+    ],
+    [
+     [
+      "It mentions transportation.",
+      "It asks listeners to support a change.",
+      "It includes information."
+     ],
+     [
+      "Menciona el transporte.",
+      "Pide al público que apoye un cambio.",
+      "Incluye información."
+     ]
+    ],
+    1,
+    [
+     "The speaker seeks a decision or action.",
+     "El orador busca una decisión o acción."
+    ]
+   ],
+   [
+    [
+     "Asking classmates to change a school policy is a persuasive purpose.",
+     "Pedir a tus compañeros que cambien una norma escolar tiene un propósito persuasivo."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "The speaker is asking listeners to act.",
+     "Quien habla pide que el público actúe."
+    ]
+   ]
+  ],
+  "prompt": [
+   "What action or belief did you ask listeners to consider?",
+   "¿Qué acción o idea pediste al público que considerara?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can explain what a speaker wants the audience to do and cite a clue.",
+   "Puedo explicar qué quiere el orador que haga el público y mencionar una pista."
+  ],
+  "practice": [
+   "Identify the response the speaker wants and quote a phrase that led you to that conclusion.",
+   "Identifica la reacción que busca el orador y cita una frase que te llevó a esa conclusión."
+  ],
+  "next": "u6-ethos-pathos-logos"
+ },
+ "u6-ethos-pathos-logos": {
+  "num": "6.2",
+  "qs": [
+   [
+    [
+     "A fictional ad shows a sad student unable to join a club because of transportation. Which appeal is most prominent?",
+     "Un anuncio ficticio muestra a un estudiante triste que no puede participar en un club por falta de transporte. ¿Qué recurso predomina?"
+    ],
+    [
+     [
+      "Ethos",
+      "Pathos",
+      "Logos"
+     ],
+     [
+      "Ethos",
+      "Pathos",
+      "Logos"
+     ]
+    ],
+    1,
+    [
+     "The image invites empathy.",
+     "La imagen invita a sentir empatía."
+    ]
+   ],
+   [
+    [
+     "An emotional story proves a numerical claim by itself.",
+     "Una historia emotiva demuestra por sí sola una afirmación numérica."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "Emotion can build concern. A numerical claim needs evidence.",
+     "La emoción puede generar interés. Una afirmación numérica necesita evidencia."
+    ]
+   ]
+  ],
+  "prompt": [
+   "Which appeal did you use and how did it help?",
+   "¿Qué recurso persuasivo usaste y cómo te ayudó?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can explain to a partner how an ad tries to persuade us.",
+   "Puedo explicarle a un compañero cómo intenta persuadirnos un anuncio."
+  ],
+  "practice": [
+   "Explain how an ad uses one appeal and judge whether it supports the claim.",
+   "Explica cómo usa un anuncio un recurso persuasivo y evalúa si respalda la afirmación."
+  ],
+  "next": "u6-debatable-question"
+ },
+ "u6-debatable-question": {
+  "num": "6.3",
+  "qs": [
+   [
+    [
+     "Which question best supports an evidence-based position?",
+     "¿Qué pregunta permite mejor una postura basada en evidencia?"
+    ],
+    [
+     [
+      "Should the library extend its evening hours?",
+      "How many libraries are in the city?",
+      "Why do only careless people oppose longer hours?"
+     ],
+     [
+      "¿Debería la biblioteca ampliar su horario nocturno?",
+      "¿Cuántas bibliotecas hay en la ciudad?",
+      "¿Por qué solo las personas irresponsables se oponen a ampliar el horario?"
+     ]
+    ],
+    0,
+    [
+     "Benefits and costs can be investigated and debated.",
+     "Se pueden investigar y debatir beneficios y costos."
+    ]
+   ],
+   [
+    [
+     "A debatable question can have more than one defensible answer.",
+     "Una pregunta debatible puede tener más de una respuesta defendible."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "Reasonable disagreement gives you positions to evaluate.",
+     "Un desacuerdo razonable permite evaluar distintas posturas."
+    ]
+   ]
+  ],
+  "prompt": [
+   "Why might someone reasonably disagree with your position?",
+   "¿Por qué podría alguien discrepar razonablemente de tu postura?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can ask a debatable question and describe both positions aloud.",
+   "Puedo plantear una pregunta debatible y explicar las dos posturas en voz alta."
+  ],
+  "practice": [
+   "Ask a debatable question aloud and explain what evidence each side would need.",
+   "Plantea en voz alta una pregunta debatible y explica qué pruebas necesitaría cada parte."
+  ],
+  "next": "u6-claim-arguments"
+ },
+ "u6-claim-arguments": {
+  "num": "6.4",
+  "qs": [
+   [
+    [
+     "Which addition turns a claim and statistic into a stronger argument?",
+     "¿Qué añadido convierte una afirmación y una estadística en un argumento más sólido?"
+    ],
+    [
+     [
+      "Repeat the statistic in a louder voice.",
+      "Add an unrelated number from a credible source.",
+      "Explain why the statistic supports the specific claim and why it matters."
+     ],
+     [
+      "Repetir la estadística en voz más alta.",
+      "Añadir un número sin relación de una fuente creíble.",
+      "Explicar por qué la estadística apoya la afirmación concreta y por qué importa."
+     ]
+    ],
+    2,
+    [
+     "Reasoning makes the connection visible.",
+     "El razonamiento hace visible la conexión."
+    ]
+   ],
+   [
+    [
+     "A reason explains why a listener should accept your claim.",
+     "Una razón explica por qué el público debería aceptar tu afirmación."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "Connect the reason to specific evidence.",
+     "Relaciona la razón con evidencia concreta."
+    ]
+   ]
+  ],
+  "prompt": [
+   "How did your reason connect the evidence to your claim?",
+   "¿Cómo conectó tu razón la evidencia con tu afirmación?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can state my claim and preview three reasons that support it.",
+   "Puedo expresar mi postura y anticipar tres razones que la respaldan."
+  ],
+  "practice": [
+   "State your claim and preview three different reasons that support it.",
+   "Expón tu postura y anticipa tres razones distintas que la respalden."
+  ],
+  "next": "u6-evidence-map"
+ },
+ "u6-evidence-map": {
+  "num": "6.5",
+  "qs": [
+   [
+    [
+     "What should you do if your evidence map has an empty row?",
+     "¿Qué debes hacer si tu mapa de evidencia tiene una fila vacía?"
+    ],
+    [
+     [
+      "Copy evidence from an unrelated argument.",
+      "Mark the gap and research a source relevant to that claim.",
+      "Invent a plausible statistic until you find one."
+     ],
+     [
+      "Copia evidencia de otro argumento sin relación.",
+      "Marca la carencia e investiga una fuente pertinente para esa afirmación.",
+      "Inventa una estadística plausible hasta encontrar una."
+     ]
+    ],
+    1,
+    [
+     "A missing source is a research task, not a reason to fabricate.",
+     "Una fuente que falta es una tarea de investigación, no una razón para inventar."
+    ]
+   ],
+   [
+    [
+     "A source belongs in every row of an evidence map just because it mentions the topic.",
+     "Una fuente corresponde a todas las filas de un mapa de evidencia solo porque menciona el tema."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "Match each piece of evidence to the specific reason it supports.",
+     "Relaciona cada evidencia con la razón concreta que respalda."
+    ]
+   ]
+  ],
+  "prompt": [
+   "Which reason needs stronger support, and why?",
+   "¿Qué razón necesita más respaldo y por qué?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can name a source and explain how it supports one argument.",
+   "Puedo nombrar una fuente y explicar cómo respalda un argumento."
+  ],
+  "practice": [
+   "Name one source and explain why its evidence fits a particular argument.",
+   "Nombra una fuente y explica por qué sus pruebas respaldan un argumento específico."
+  ],
+  "next": "u6-sound-reasoning"
+ },
+ "u6-sound-reasoning": {
+  "num": "6.6",
+  "qs": [
+   [
+    [
+     "What is wrong with “Attendance rose after a new poster appeared, so the poster caused the rise”?",
+     "¿Qué falla en «La asistencia aumentó después de un cartel nuevo, así que el cartel causó el aumento»?"
+    ],
+    [
+     [
+      "Attendance can never be measured.",
+      "The sequence alone does not rule out other causes.",
+      "The poster is necessarily irrelevant."
+     ],
+     [
+      "La asistencia nunca se puede medir.",
+      "La secuencia por sí sola no descarta otras causas.",
+      "El cartel es necesariamente irrelevante."
+     ]
+    ],
+    1,
+    [
+     "Causation requires more support than a sequence in time.",
+     "La causalidad exige más apoyo que una secuencia temporal."
+    ]
+   ],
+   [
+    [
+     "Considering other explanations can strengthen a claim about cause and effect.",
+     "Considerar otras explicaciones puede fortalecer una afirmación sobre causa y efecto."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "Test competing explanations before naming a cause.",
+     "Examina otras explicaciones antes de señalar una causa."
+    ]
+   ]
+  ],
+  "prompt": [
+   "What assumption did you examine in your reasoning?",
+   "¿Qué suposición examinaste en tu razonamiento?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can explain to a partner where an argument breaks down.",
+   "Puedo explicarle a un compañero dónde falla un argumento."
+  ],
+  "practice": [
+   "Name the flaw in a spoken argument and explain which link is missing.",
+   "Señala la falla de un argumento oral y explica qué conexión falta."
+  ],
+  "next": "u6-fallacies-ads"
+ },
+ "u6-fallacies-ads": {
+  "num": "6.7",
+  "qs": [
+   [
+    [
+     "Which revision fixes the bandwagon reasoning?",
+     "¿Qué revisión corrige la apelación a la mayoría?"
+    ],
+    [
+     [
+      "Compare the planner’s features, cost and relevant evidence of usefulness.",
+      "Say even more people use it.",
+      "Claim that popular products are always poor."
+     ],
+     [
+      "Compara funciones, costo y evidencia pertinente de utilidad de la agenda.",
+      "Di que aún más personas la usan.",
+      "Afirma que los productos populares siempre son malos."
+     ]
+    ],
+    0,
+    [
+     "Relevant evidence can support a qualified comparison.",
+     "La evidencia pertinente puede apoyar una comparación matizada."
+    ]
+   ],
+   [
+    [
+     "Attacking a speaker’s appearance avoids answering their argument.",
+     "Atacar la apariencia de quien habla evita responder a su argumento."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "Evaluate the claim and its evidence directly.",
+     "Evalúa directamente la afirmación y su evidencia."
+    ]
+   ]
+  ],
+  "prompt": [
+   "How did you repair a weak argument?",
+   "¿Cómo corregiste un argumento débil?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can point out a flaw in an ad and say a fairer version aloud.",
+   "Puedo señalar una falla en un anuncio y expresar una versión más justa."
+  ],
+  "practice": [
+   "Explain the weak reasoning in an ad and deliver a fairer version of its claim.",
+   "Explica la falla del razonamiento en un anuncio y presenta una afirmación más justa."
+  ],
+  "next": "u6-persuasive-slides"
+ },
+ "u6-persuasive-slides": {
+  "num": "6.8",
+  "qs": [
+   [
+    [
+     "Which slide revision best supports a persuasive argument?",
+     "¿Qué revisión de diapositiva apoya mejor un argumento persuasivo?"
+    ],
+    [
+     [
+      "Add a decorative picture and shrink the evidence.",
+      "Remove the source credit to make more room.",
+      "Keep a focused claim, readable relevant evidence and an accurate source credit."
+     ],
+     [
+      "Añade una imagen decorativa y reduce el tamaño de la evidencia.",
+      "Elimina el crédito de la fuente para tener más espacio.",
+      "Conserva una afirmación concreta, evidencia legible y pertinente y un crédito preciso."
+     ]
+    ],
+    2,
+    [
+     "The audience can follow and evaluate the evidence.",
+     "El público puede seguir y evaluar la evidencia."
+    ]
+   ],
+   [
+    [
+     "A full paragraph on every slide always makes the main claim easier to remember.",
+     "Un párrafo completo en cada diapositiva siempre facilita recordar la idea principal."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "Use one clear idea and explain it aloud.",
+     "Usa una idea clara y explícala en voz alta."
+    ]
+   ]
+  ],
+  "prompt": [
+   "What did you remove or emphasize on your slide, and why?",
+   "¿Qué quitaste o destacaste en tu diapositiva y por qué?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can present my claim and evidence without reading the slide.",
+   "Puedo presentar mi postura y mis pruebas sin leer la diapositiva."
+  ],
+  "practice": [
+   "Use one slide to explain a claim and its evidence without reading the slide.",
+   "Usa una diapositiva para explicar una afirmación y sus pruebas sin leerla."
+  ],
+  "next": "u6-counterargument"
+ },
+ "u6-counterargument": {
+  "num": "6.9",
+  "qs": [
+   [
+    [
+     "Which response best addresses the objection that a proposal costs too much?",
+     "¿Qué respuesta aborda mejor la objeción de que una propuesta cuesta demasiado?"
+    ],
+    [
+     [
+      "Acknowledge the cost, examine reliable cost estimates and discuss a feasible alternative.",
+      "Say opponents do not care about the problem.",
+      "Repeat the benefits without addressing cost."
+     ],
+     [
+      "Reconoce el costo, examina estimaciones confiables y comenta una alternativa viable.",
+      "Di que quienes se oponen no se preocupan por el problema.",
+      "Repite los beneficios sin abordar el costo."
+     ]
+    ],
+    0,
+    [
+     "The response engages with the actual concern.",
+     "La respuesta aborda la preocupación real."
+    ]
+   ],
+   [
+    [
+     "Representing the opposing view as unfairly as possible builds credibility.",
+     "Presentar la postura contraria de la forma más injusta posible da credibilidad."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "State the objection fairly before answering it.",
+     "Expón la objeción de manera justa antes de responder."
+    ]
+   ]
+  ],
+  "prompt": [
+   "What objection did you address and how?",
+   "¿Qué objeción abordaste y cómo?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can state an opposing view fairly and respond with evidence.",
+   "Puedo presentar con respeto una postura contraria y responder con pruebas."
+  ],
+  "practice": [
+   "State the strongest opposing view fairly and respond with evidence.",
+   "Expón con imparcialidad la postura contraria más sólida y responde con pruebas."
+  ],
+  "next": "u6-persuasive-closing"
+ },
+ "u6-persuasive-closing": {
+  "num": "6.10",
+  "qs": [
+   [
+    [
+     "Which ending makes an action request most usable?",
+     "¿Qué final hace más útil una petición de acción?"
+    ],
+    [
+     [
+      "Promise that the proposal will solve every problem.",
+      "Ask the authorized committee to consider a defined proposal at a specified meeting.",
+      "Ask everyone to care more without naming a step."
+     ],
+     [
+      "Promete que la propuesta resolverá todos los problemas.",
+      "Pide al comité autorizado considerar una propuesta definida en una reunión específica.",
+      "Pide a todos preocuparse más sin nombrar un paso."
+     ]
+    ],
+    1,
+    [
+     "A concrete request can be evaluated and acted on.",
+     "Una petición concreta se puede evaluar y atender."
+    ]
+   ],
+   [
+    [
+     "A deadline can make a call to action easier to follow.",
+     "Una fecha límite puede facilitar seguir un llamado a la acción."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    0,
+    [
+     "Tell listeners what to do and when.",
+     "Indica al público qué hacer y cuándo."
+    ]
+   ]
+  ],
+  "prompt": [
+   "What can your listeners do after your speech?",
+   "¿Qué puede hacer el público después de tu discurso?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can deliver a closing that asks listeners to take a specific action.",
+   "Puedo presentar un cierre que invite al público a realizar una acción concreta."
+  ],
+  "practice": [
+   "Deliver a closing that tells listeners one specific action they can take.",
+   "Presenta un cierre que indique al público una acción concreta que puede realizar."
+  ],
+  "next": "u6-persuasive-rehearsal"
+ },
+ "u6-persuasive-rehearsal": {
+  "num": "6.11",
+  "qs": [
+   [
+    [
+     "What is the best response to a partner who cannot identify the source of your statistic?",
+     "¿Cuál es la mejor respuesta a un compañero que no identifica la fuente de tu estadística?"
+    ],
+    [
+     [
+      "Remove the citation and say the number more confidently.",
+      "Add unrelated information to make the speech longer.",
+      "Check the source and practice a clear oral citation with the statistic."
+     ],
+     [
+      "Elimina la cita y di la cifra con más confianza.",
+      "Añade información sin relación para alargar el discurso.",
+      "Comprueba la fuente y practica una cita oral clara junto con la estadística."
+     ]
+    ],
+    2,
+    [
+     "The revision addresses the precise comprehension problem.",
+     "La revisión aborda el problema concreto de comprensión."
+    ]
+   ],
+   [
+    [
+     "After a rehearsal, changing every part at once is the clearest way to test one suggestion.",
+     "Después de ensayar, cambiar todo a la vez es la forma más clara de comprobar una sugerencia."
+    ],
+    [
+     [
+      "True",
+      "False"
+     ],
+     [
+      "Verdadero",
+      "Falso"
+     ]
+    ],
+    1,
+    [
+     "Try one change and compare the next attempt.",
+     "Prueba un cambio y compara el siguiente intento."
+    ]
+   ]
+  ],
+  "prompt": [
+   "What did you revise after feedback and what changed for listeners?",
+   "¿Qué revisaste después de recibir comentarios y qué cambió para el público?"
+  ],
+  "studio": false,
+  "speak": [
+   "I can ask which argument needs work and rehearse it again.",
+   "Puedo preguntar qué argumento debo mejorar y volver a ensayarlo."
+  ],
+  "practice": [
+   "Ask which argument was least convincing, listen and rehearse a stronger version.",
+   "Pregunta qué argumento convenció menos, escucha y ensaya una versión más sólida."
+  ],
+  "next": ""
+ }
+};
+const memory={}, key=id=>'lesson79:'+id;
+function read(id){
+ try{return JSON.parse(localStorage.getItem(key(id))||'null')||memory[id]||{a:[],text:''}}catch{return memory[id]||{a:[],text:''}}
+}
+function save(id,s){
+ memory[id]=s;
+ try{localStorage.setItem(key(id),JSON.stringify(s));return true}catch{return false}
+}
+function valid(s){return /\p{L}/u.test(s)&&!s.includes('___')}
+function total(s){return [0,1].filter(i=>Number.isInteger(s.a[i])).length}
+function status(id){
+ const s=read(id),c=catalog[id],num=c?.num||'1.3';
+ return {state:s.code?'complete':total(s)?'partial':'todo',answered:total(s),n:2,right:s.right||0,where:num};
+}
+function generate(c,s){
+ if(total(s)!==2||!valid(s.text))return false;
+ const [m,n]=c.num.split('.');
+ s.right=c.qs.filter((q,i)=>q[2]===s.a[i]).length;
+ const fast=(s.fast||[]).filter(Boolean).length;
+ s.code=w.SLCardChecks.code('M'+m+'L'+n.padStart(2,'0'),{n:2,answered:2,right:s.right,fast,flag:fast===2});
+ return true;
+}
+function render(root,L,o,i,cards,finish){
+ const id=L.id,c=catalog[id],s=read(id),es=+(o.lang==='es'),t=(a,b)=>es?b:a;
+ const box=root.querySelector('.lr-lesson');if(!box)return;
+ const end=i===cards.length,n=cards.length+1+(+c.studio),step=i+1+(+c.studio);
+ box.classList.add('lesson79');
+ const el=(tag,txt,cls)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt)x.textContent=txt;return x};
+ const add=(p,tag,text,cls)=>p.appendChild(el(tag,text,cls));
+ function button(p,text,action,primary=false){
+  const b=add(p,'button',text,'btn'+(primary?' primary':''));b.type='button';b.onclick=action;return b;
+ }
+ const nav=box.querySelector('.lr-nav'),stage=box.querySelector('.lr-stage'),card=stage.querySelector('article');
+ const top=el('div','','top79'),meter=add(top,'progress');meter.max=n;meter.value=step;meter.setAttribute('aria-label',t('Lesson progress','Progreso'));
+ add(top,'p',c.num+' · '+t('Step ','Paso ')+step+' / '+n,'step79');
+ const objectives=add(top,'details');add(objectives,'summary',t('View objectives','Ver objetivos'));
+ add(objectives,'p',L.objectives.learn[o.lang]);add(objectives,'p',c.speak[es]);
+ const assigned=box.querySelector('.lr-assigned');
+ if(assigned){let d=add(top,'details');add(d,'summary',t('Assigned reading','Lectura asignada'));d.append(assigned.cloneNode(true))}
+ stage.before(top);
+ if(!end){
+  delete s.atEnd;save(id,s);
+  const next=nav.querySelector('.lr-next');
+  if(next)next.textContent=t('Continue →','Continuar →');
+  if(cards[i].type==='practice'){
+   const prompt=add(card,'section','','practice79');
+   add(prompt,'strong',t('Try it aloud','Pruébalo en voz alta'));add(prompt,'p',c.practice[es]);
+   const b=button(prompt,t('I practiced or used my alternative','Practiqué o usé mi alternativa'),()=>{
+    s.tried=true;save(id,s);b.setAttribute('aria-pressed','true');b.textContent=t('✓ Practice complete','✓ Práctica completa');if(next){next.disabled=false;next.classList.remove("is-locked");w.SLLearn.cmGateSync?.()};
+   });
+   if(s.tried||s.code){b.setAttribute('aria-pressed','true');b.textContent=t('✓ Practice complete','✓ Práctica completa')}
+   else if(next){next.disabled=true;next.classList.add("is-locked")}
+  }
+  return;
+ }
+ s.atEnd=true;save(id,s);
+ card.className='lr-card final79';card.replaceChildren();
+ const title=add(card,'h2',t('Quick Check and reflection','Comprobación y reflexión'),'lr-h2');title.id='lr-h';title.tabIndex=-1;
+ add(card,'p',t('Answer both questions and write a short reflection. Submit your code and reflection in Canvas for full practice credit, even if you miss both questions.','Responde las dos preguntas y escribe una reflexión breve. Entrega el código y la reflexión en Canvas para recibir todo el crédito de práctica aunque falles ambas preguntas.'));
+ const area=add(card,'div');
+ function paint(focus){
+  area.replaceChildren();
+  for(const [idx,[prompt,opts,best,why]] of c.qs.entries()){
+   if(idx>total(s))break;
+   const group=add(area,'fieldset'),label=add(group,'legend',(idx+1)+'. '+prompt[es]),chosen=s.a[idx],start=Date.now();
+   opts[es].forEach((str,j)=>{
+    let b=button(group,str,()=>{
+     if(s.a[idx]!=null)return;
+     s.a[idx]=j;s.fast=s.fast||[];s.fast[idx]=Date.now()-start<Math.max(4000,Math.min(20000,(prompt[es]+' '+opts[es].join(' ')).split(/\s+/).length*1000/6));
+     save(id,s);paint(idx);
+    });
+    b.disabled=chosen!=null;
+    if(chosen===j)b.classList.add('chosen79');
+   });
+   if(chosen!=null){
+    let f=add(group,'p',(best===chosen?t('Correct. ','Correcto. '):t('Review this idea. ','Repasa esta idea. '))+why[es],'why79');f.tabIndex=-1;
+    if(focus===idx)f.focus()
+   }
+  }
+  if(total(s)!==2)return;
+  const label=add(area,'label',c.prompt[es]);label.htmlFor='journal79';
+  add(area,'p',t('Write one or two sentences in your own words.','Escribe una o dos oraciones con tus propias palabras.'));
+  const field=add(area,'textarea');field.id='journal79';field.value=s.text;field.rows=4;field.maxLength=2000;
+  const notice=add(area,'small');notice.role='status';
+  const note=()=>{notice.textContent=save(id,s)?t('Saved on this device. Clear your writing after submitting on a shared computer.','Se guardó en este dispositivo. Borra tu texto después de entregarlo si compartes el equipo.'):t('Saving unavailable. Copy your work before leaving.','No se pudo guardar. Copia tu trabajo antes de salir.')};note();
+  const show=button(area,t('Get my Canvas code','Obtener mi código de Canvas'),()=>{
+    if(!generate(c,s))return;save(id,s);finish();paint('done');
+  },true);
+  show.disabled=!valid(s.text);show.hidden=!!s.code;
+  const result=add(area,'section','','result79');result.tabIndex=-1;
+  field.oninput=()=>{s.text=field.value;note();show.disabled=!valid(s.text);for(const b of result.querySelectorAll('[data-text]'))b.disabled=show.disabled};
+  if(!s.code)return;
+  add(result,'h3',t('✓ Lesson complete','✓ Lección completada'));
+  add(result,'p',t('Both answers count. Paste your code and reflection in Canvas → Modules → Speaking Lab → assignment ','Ambas respuestas cuentan. Pega el código y la reflexión en Canvas → Módulos → Speaking Lab → tarea ')+c.num+'.');
+  add(result,'code',s.code);
+  const copy=async value=>{try{await navigator.clipboard.writeText(value);notice.textContent=t('Copied.','Se copió.')}catch{const f=add(result,'textarea');f.readOnly=true;f.value=value;f.setAttribute('aria-label',t('Copy this text','Copia este texto'));f.select()}};
+  button(result,t('Copy code and reflection','Copiar código y reflexión'),()=>copy(s.code+'\n\n'+s.text.trim()),true).dataset.text='';
+  button(result,t('Copy code','Copiar código'),()=>copy(s.code));
+  button(result,t('Copy reflection','Copiar reflexión'),()=>copy(s.text.trim())).dataset.text='';
+  button(result,t('Clear my reflection','Borrar mi reflexión'),()=>{if(confirm(t('Erase this draft on this device? Your code stays saved.','¿Borrar este texto en este dispositivo? Conservarás el código.'))){field.value='';field.oninput()}});
+  field.oninput();
+  const link=add(result,'a',c.next?t('Continue to next lesson →','Continuar a la siguiente lección →'):t('My Modules →','Mis módulos →'),'btn primary');
+  link.href=c.next?'#/concept/'+c.next:'#/m1beta';
+  if(focus==='done')result.focus();
+ }
+ paint();
+ if(o.endExtra||o.recap||o.lsEnd){const extra=add(card,"details");add(extra,"summary",t("Optional review and SkillScore","Repaso opcional y SkillScore"));extra.insertAdjacentHTML("beforeend",(o.recap||"")+(o.lsEnd||"")+(o.endExtra||""))}
+}
+w.SL79={catalog,read,save,valid,generate,render,status};
+})(window);
+
+if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#sl2 .lesson79{display:flex!important;flex-direction:column;max-width:902px!important;width:100%;min-width:0;margin:12px auto 32px;color:var(--app-text);font-size:17px;line-height:1.55;overflow-wrap:anywhere}\n#sl2 .lesson79>:is(.lr-progress,.lr-head,.stu-mapbox,.stu-objectives,.lr-resume,.lr-return,.d1-gatehint),#sl2 .lesson79 .stu-cardtag,#sl2 .lesson79 .stu-tag,#sl2 .lesson79 [hidden]{display:none!important}\n#sl2 .lesson79:has(>.cover78:not([hidden]))>:not(.cover78){display:none!important}\n#sl2 .lesson79>.cover78{order:-10}\n#sl2 .lesson79>.return78{align-self:flex-start;order:-5}\n#sl2 .lesson79>.top79{order:-4;padding:0 8px 14px}\n#sl2 .lesson79>.lr-stage{order:-3;min-width:0;width:100%}\n#sl2 .lesson79>.lr-nav{order:-2;display:flex;justify-content:space-between;gap:12px}\n#sl2 .lesson79 .lr-card{padding:clamp(16px,4vw,40px);border:1px solid var(--app-border,#a09ab84d);border-radius:24px;min-height:0;margin:0;box-shadow:0 6px 24px #27155109}\n#sl2 .lesson79 .lr-card #lr-h{font-size:clamp(24px,3.2vw,36px);letter-spacing:-.025em;line-height:1.15;margin:0 0 18px}\n#sl2 .lesson79 .top79 progress{display:block;width:100%;height:9px;accent-color:#7451dc}\n#sl2 .lesson79 .step79{font-weight:750;font-size:15px;margin:10px 0 5px}\n#sl2 .lesson79 .top79 details{margin:4px 0;padding:2px 0}\n#sl2 .lesson79 .top79 summary{cursor:pointer;font-weight:650;font-size:15px}\n#sl2 .lesson79 .final79 :is(fieldset,.result79),#sl2 .lesson79 .practice79{padding:18px;margin:22px 0 12px;border:1px solid #897abb88;border-radius:16px;min-width:0;background:#8872cf0d}\n#sl2 .lesson79 .final79 :is(label,legend){font-size:19px;font-weight:700;display:block;max-width:100%;padding:0}\n#sl2 .lesson79 .final79 textarea{padding:14px;color:inherit;background:transparent;border-radius:12px;border:1px solid #9387b7;width:100%;box-sizing:border-box;font:inherit}\n#sl2 .lesson79 .final79 :is(small,code){display:block;margin:8px 0 16px;color:inherit;white-space:normal}\n#sl2 .lesson79 .final79 code{font-weight:bold;font-size:17px}\n#sl2 .lesson79 .btn{min-height:44px;white-space:normal;overflow-wrap:anywhere;height:auto;border-radius:12px;padding:10px 16px}\n#sl2 .lesson79 .final79 .btn{margin:5px 6px 5px 0}\n#sl2 .lesson79 .final79 fieldset .btn{display:block;width:100%;text-align:left;opacity:1;justify-content:flex-start}\n#sl2 .lesson79 .final79 fieldset .chosen79,#sl2 .practice79 button[aria-pressed=true]{outline:2px solid #9172f5;background:#8567dd22;color:inherit}\n#sl2 .lesson79 .final79 .why79{border-inline-start:4px solid #9172f5;padding:8px 14px}\n#sl2 .lesson79 .btn:disabled{cursor:default}\n@media(max-width:560px){#sl2 .lesson79 .final79 fieldset{padding:10px}#sl2 .lesson79 .lr-nav .btn{padding:9px 6px;min-width:0}#sl2 .lesson79 .result79 .btn{width:100%}}\n";document.head.append(sheet)}

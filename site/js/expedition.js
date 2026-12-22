@@ -173,11 +173,11 @@
     })
     var groups=POINTS.map(function(){return []})
     C.forEach(function(x){
-      var i=x.mod-1, a=groups[i], rec=records[x.id]||{}, orig=native[x.id], started=!!rec.viewed, done=orig?orig.complete:!!rec.finished
+      var i=x.mod-1, a=groups[i], rec=records[x.id]||{}, orig=native[x.id], started=!!rec.viewed, done=root.SL79?.catalog[x.id]?!!root.SL79.read(x.id).code:orig?orig.complete:!!rec.finished
       var j=["u2-topic-and-purpose","u2-credible-sources","u2-gale-search-strategies","u2-reading-research-notes"].indexOf(x.id), name=pick(x.title)
       if(j>=0){
         var number="2."+(3+j), save=null
-        for(var k=0;k<2&&!save;k++)try{save=JSON.parse(root[k?"sessionStorage":"localStorage"].getItem(j>=2?((k?"slpreview:":"")+"sl:"+number+":split:v1"):"sl30:"+number))}catch(ignore){}
+        for(var k=0;k<2&&!save;k++)try{save=JSON.parse(root[k?"sessionStorage":"localStorage"].getItem(j>=2?((k?"slpreview:":"")+"sl:"+number+":split:v1"):(k?"slpreview:":"")+"sl30:"+number))}catch(ignore){}
         done=wins[j];started=!!(save&&(save.k||save.n||save.resume29||save.complete||Object.keys(save.answers||{}).length))
         if(started)latestProject=x.id
         name=j>=2?name:j?tx47("Build Your Speech Plan","Planifica tu discurso"):tx47("Discover Your Person","Descubre a tu protagonista")
@@ -312,6 +312,6 @@
   }
   root.addEventListener("hashchange", function () { setTimeout(place, 0); });
   setTimeout(place, 0);
-  root.addEventListener("pageshow",place); root.addEventListener("storage",function(e){if(!e.key||e.key.indexOf("sl30:")===0)place();});
+  root.addEventListener("pageshow",place); root.addEventListener("storage",function(e){if(!e.key||e.key.indexOf("slpreview:sl30:")===0)place();});
   root.SLExpedition = { model: model, place: place };
 })(typeof window !== "undefined" ? window : globalThis);

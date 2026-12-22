@@ -162,7 +162,7 @@
     var el = doc.getElementById("lr-root"), les = el && el.querySelector(".lr-lesson[data-lr-lesson]"); if (!les) return;
     var id = les.getAttribute("data-lr-lesson");
     var head = les.querySelector(".lr-head");
-    if (!enabled(id)) return;
+    if (!enabled(id) || les.querySelector(".final79")) return;
     if (classic() && !noClassic(id) && id!=="u1-speaking-way") {
       if (head && !head.querySelector("[data-stu-switch]")) head.insertAdjacentHTML("beforeend", '<p class="stu-switch"><button type="button" class="linkbtn" data-stu-switch="studio">' + esc(Lx("Use the Learning Studio view", "Usar la vista de Estudio de aprendizaje")) + "</button></p>");
       return;
@@ -198,7 +198,7 @@
     var HD = CFG.lessons[id].heading, h1 = head && head.querySelector(".lr-title");
     if (HD && h1 && !h1.hasAttribute("data-stu-hd")) { h1.setAttribute("data-stu-hd", ""); h1.textContent = (HD.number ? HD.number + " " : "") + pick(HD.title); if (HD.subtitle) h1.insertAdjacentHTML("afterend", '<p class="stu-subtitle">' + esc(pick(HD.subtitle)) + "</p>"); }
     var stage = les.querySelector(".lr-stage"), art = stage && stage.querySelector("article.lr-card"), end = art && art.classList.contains("lr-end");
-    if (stage && !les.querySelector("[data-stu-goals]")) stage.insertAdjacentHTML("beforebegin", goalsPanel(L, id, idx === "0"));
+    if (stage && (!les.classList.contains("lesson79")||idx==="0") && !les.querySelector("[data-stu-goals]")) stage.insertAdjacentHTML("beforebegin", goalsPanel(L, id, idx === "0"));
     // Dec 21 PRIVATE visual candidate: with a lead picture, the optional conversation moves below the first card (same element, so it still fills and plays).
     var LD = CFG.lessons[id] && CFG.lessons[id].lead, cvs = ((LD && LD.convoBelow) || (root.SLBuild && root.SLBuild.preview && /^u1-/.test(id))) && idx === "0" ? les.querySelector("[data-cv-slot]") : null;
     if (cvs && stage && !cvs.hasAttribute("data-stu-below")) { cvs.setAttribute("data-stu-below", ""); stage.parentNode.insertBefore(cvs, stage.nextSibling); }

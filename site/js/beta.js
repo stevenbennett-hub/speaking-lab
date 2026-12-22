@@ -719,7 +719,7 @@ function open56(){
     var number=id==="u2-topic-and-purpose"?"2.3":id==="u2-credible-sources"?"2.4":null;
     if(!number)return false;
     for(var i=0;i<2;i++)try{
-      var r=JSON.parse(root[i?"sessionStorage":"localStorage"].getItem("sl30:"+number));
+      var r=JSON.parse(root[i?"sessionStorage":"localStorage"].getItem((i?"slpreview:":"")+"sl30:"+number));
       if(!r)continue;
       var q=JSON.parse(r.memory||"{}").l;
       q=q&&q[number==="2.3"?id:"u2-plan"];

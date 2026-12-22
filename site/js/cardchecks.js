@@ -175,7 +175,12 @@
   function howHtml(lang) { return '<details class="cc-how"><summary>' + esc(s("howH", lang)) + "</summary><ul><li>" + esc(s("how1", lang)) + "</li><li>" + esc(s("how2", lang)) + "</li><li>" + esc(s("how3", lang)) + "</li></ul></details>"; }
   /** Dec 14: the class wrap-up lists today's lessons with their codes (items: [{ lid, ids, title }]). */
   function wrapHtml(items, lang) {
-    var rows = items.map(function (it) { var S = summary(it.lid, it.ids);
+    var rows = items.map(function (it) {
+      if(root.SL79?.catalog[it.lid]){
+        var receipt=root.SL79.read(it.lid).code;
+        return receipt?'<li class="cc-wraprow">'+esc(it.title)+' <code>'+esc(receipt)+'</code></li>':'';
+      }
+      var S = summary(it.lid, it.ids);
       if(it.num===1||it.num===2){
         var a=it.voice&&it.voice.score;
         if(!it.voice||!it.voice.done||!Array.isArray(a)||a.length!==2)return '';
