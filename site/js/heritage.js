@@ -1,4 +1,5 @@
-/* Heritage Speeches (heritage.html): year-round, optional, ungraded practice. No Canvas code, no submission, no network calls.
+/* Heritage Speeches (heritage.html): year-round, optional, ungraded practice. No Canvas code, no submission. No network calls until a
+   student presses Play on a card with a video (js/heritage-videos.js), which opens YouTube's privacy-enhanced player.
    Views by address: #  landing · #hispanic / #black  people · #hispanic/1/3  Part 1 (Topic) or 2 (Plan), step 1–8.
    Each collection keeps its own work in this browser: slpreview:heritage:<collection>:1. Lessons 2.3 and 2.4 are separate
    (speech-v43.html); nothing here reads or writes their saved work. New Spanish is awaiting fluent review. */
@@ -138,8 +139,30 @@ function home(){
  ${fold(t("Is this graded?","¿Se califica?"),p(t("No. This is extra practice, and there is nothing to submit. For an assigned lesson, go to My Modules.","No. Es práctica adicional y no hay nada que entregar. Para una lección asignada, ve a Mis módulos.")))}`;
 }
 
+/* ---- the small TV on a card: a still set until Play; one plays at a time; closing the card stops it ---- */
+const clip=x=>HERITAGE_VIDEOS[C.k][x.n],TV="https://www.youtube-nocookie.com/embed/";
+const clipTitle=(x,v)=>v.t?`<span lang="${v.es?"es":"en"}">${esc(v.t)}</span>`:esc(x.n);
+const playLabel=x=>esc(t("Play the video about ","Reproducir el video sobre ")+x.n);
+const still=x=>btn('<span aria-hidden="true">▶</span>',"play","",`data-id="${x.id}" aria-label="${playLabel(x)}"`);
+function tv(x){
+ const v=clip(x);if(!v)return "";
+ return `<div class="tv" role="group" aria-labelledby="tv-${x.id}"><p class="tvh"><b>SpeechTube</b> <span id="tv-${x.id}">${clipTitle(x,v)}</span></p>
+ ${v.linkOnly?p(t("This one plays only on YouTube.","Este video solo se ve en YouTube.")):`<div class="glass" data-tv="${x.id}">${still(x)}</div>`}
+ <p class="tvl">${v.ch?esc(v.ch)+" · ":""}${link("https://www.youtube.com/watch?v="+v.id+(v.start?"&t="+v.start+"s":""),t("Watch on YouTube","Ver en YouTube"))}</p>${v.note?p(two(v.note)):""}
+ ${p(`<b>${t("While you watch","Mientras miras")}</b> `+esc(t(`Find one moment that would help classmates understand this person. Could you build a speech around it?`,`Busca un momento que ayude a la clase a entender a esta persona. ¿Podrías basar un discurso en él?`)))}
+ ${v.tape?`<p class="tvl"><a href="${esc(centerLink("speechtube.html",v.tape))}">${t("Take notes in SpeechTube","Tomar notas en SpeechTube")}</a></p>`:""}
+ ${v.linkOnly?"":`<p class="soft" data-help hidden>${t("Not playing? Open it on YouTube or use the reading below.","¿No se reproduce? Ábrelo en YouTube o usa la lectura de abajo.")}</p>`}</div>`;
+}
+function stopTv(id){document.querySelectorAll("[data-tv]").forEach(g=>{if((!id||g.dataset.tv===id)&&g.querySelector("iframe")){g.innerHTML=still(C.by[g.dataset.tv]);g.closest(".tv").querySelector("[data-help]").hidden=true}})}
+function playTv(b){
+ const x=C.by[b.dataset.id],v=clip(x),g=b.closest("[data-tv]"),f=document.createElement("iframe"),lg=es?"es":"en";stopTv();
+ const a={autoplay:1,rel:0,playsinline:1,cc_load_policy:1,cc_lang_pref:lg,hl:lg};if(v.start)a.start=v.start;if(v.end)a.end=v.end;
+ f.title=x.n+": "+(v.t||"")+" (YouTube)";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";
+ f.src=TV+v.id+"?"+new URLSearchParams(a);g.replaceChildren(f);g.closest(".tv").querySelector("[data-help]").hidden=false;f.focus();
+}
+
 /* ---- people ---- */
-const chips=()=>[["star",["Featured 12","12 destacados"]],["all",[`All ${C.people.length}`,`Todas (${C.people.length})`]],...(C.people.some(x=>x.ks)?[["ks",["Kansas City & Kansas","Kansas City y Kansas"]]]:[]),...C.cats.map((c,i)=>[String(i),c]).filter(([i])=>C.people.filter(x=>x.c===+i).length>1)];
+const chips=()=>[["star",["Featured 12","12 destacados"]],["all",[`All ${C.people.length}`,`Todas (${C.people.length})`]],["tv",["▶ SpeechTube","▶ SpeechTube"]],...(C.people.some(x=>x.ks)?[["ks",["Kansas City & Kansas","Kansas City y Kansas"]]]:[]),...C.cats.map((c,i)=>[String(i),c]).filter(([i])=>C.people.filter(x=>x.c===+i).length>1)];
 // Gallery ordering only. Keep the original roster and saved IDs stable.
 const familyKeys={
  "Helen Rodríguez Trías":"Rodríguez Trías","Santiago Ramón y Cajal":"Ramón y Cajal",
@@ -152,13 +175,13 @@ const familyKeys={
 const familyKey=n=>familyKeys[n]||n.replace(/,? Jr\.?$/,"").split(" ").pop();
 const surnameOrder=new Intl.Collator("en",{sensitivity:"base",ignorePunctuation:true});
 const byName=(a,b)=>surnameOrder.compare(familyKey(a.n),familyKey(b.n))||surnameOrder.compare(a.n,b.n);
-const hits=()=>{const w=norm(search).split(" ").filter(Boolean);const matches=C.people.filter(x=>(cat==="all"||(cat==="star"?w.length||C.starred.has(x.id):cat==="ks"?x.ks:x.c===+cat))&&w.every(k=>x.words.some(y=>y.startsWith(k))));return cat==="star"&&!w.length?matches:matches.sort(byName)};
+const hits=()=>{const w=norm(search).split(" ").filter(Boolean);const matches=C.people.filter(x=>(cat==="all"||(cat==="star"?w.length||C.starred.has(x.id):cat==="ks"?x.ks:cat==="tv"?clip(x):x.c===+cat))&&w.every(k=>x.words.some(y=>y.startsWith(k))));return cat==="star"&&!w.length?matches:matches.sort(byName)};
 function gallery(){
  return `<label for="find">${t(`Search all ${C.people.length} by name, interest or place`,`Busca entre ${C.people.length} personas por nombre, interés o lugar`)}</label><input id="find" type="search" autocomplete="off" value="${esc(search)}" placeholder="${esc(two(C.tryIt))}"><div class="chips" id="chips" role="group" aria-label="${t("Filter by interest","Filtrar por interés")}"></div><div id="tray"></div><p id="count" role="status" class="soft"></p><ul class="people" id="people"></ul><div id="more"></div>`;
 }
 function person(x){
  const j=s.ids.indexOf(x.id),full=j<0&&s.ids.length>1;
- return `<li class="${j>=0?"on":""}"><details data-id="${x.id}" ${open.has(x.id)?"open":""}><summary id="s-${x.id}">${face(x)}<span><b>${esc(x.n)}</b>${artLabel(x)?'<small class="kind">'+artLabel(x)+'</small>':''}<small>${j>=0?`✓ ${j?t("Backup","Alternativa"):t("First choice","Primera opción")}`:two(C.cats[x.c])}</small></span></summary>${caution(x)}${p(two(x.d))}${read(x)}${full?p(t("You have two people. Remove one to choose someone else.","Ya tienes dos personas. Quita una para elegir a otra."),"soft"):btn(j>=0?t("Remove","Quitar"):s.ids.length?t("Choose as backup","Elegir como alternativa"):t("Choose first","Elegir primero"),"pick",j<0?"main":"",`data-id="${x.id}"`)}${credit(x)}</details></li>`;
+ return `<li class="${j>=0?"on":""}"><details data-id="${x.id}" ${open.has(x.id)?"open":""}><summary id="s-${x.id}">${face(x)}<span><b>${esc(x.n)}</b>${artLabel(x)?'<small class="kind">'+artLabel(x)+'</small>':''}<small>${j>=0?`✓ ${j?t("Backup","Alternativa"):t("First choice","Primera opción")}`:two(C.cats[x.c])}</small>${clip(x)?`<small class="tvb"><span aria-hidden="true">▶</span> SpeechTube</small>`:""}</span></summary>${caution(x)}${p(two(x.d))}${tv(x)}${read(x)}${full?p(t("You have two people. Remove one to choose someone else.","Ya tienes dos personas. Quita una para elegir a otra."),"soft"):btn(j>=0?t("Remove","Quitar"):s.ids.length?t("Choose as backup","Elegir como alternativa"):t("Choose first","Elegir primero"),"pick",j<0?"main":"",`data-id="${x.id}"`)}${credit(x)}</details></li>`;
 }
 function people(){
  const all=hits(),list=all.slice(0,limit);
@@ -257,6 +280,7 @@ const focusOn=id=>{const e=document.getElementById(id);if(e)e.focus({preventScro
 function writeNote(el){s.notes[el.dataset.note]=el.value;if(!el.value)delete s.notes[el.dataset.note];save();foot()}
 const ACT={
  next:b=>{location.hash=b.dataset.to},
+ play:playTv,
  more:()=>{const n=limit;limit+=24;people();$("#people").children[n]?.querySelector("summary").focus()},
  cat:b=>{cat=b.dataset.c;search="";$("#find").value="";limit=24;people();$(`[data-c="${cat}"]`).focus({preventScroll:true})},
  pick:b=>{const i=b.dataset.id,inTray=!!b.closest("#tray");s.ids=s.ids.includes(i)?s.ids.filter(x=>x!==i):[...s.ids,i].slice(0,2);save();people();if(inTray||!focusOn("s-"+i))$("#find").focus({preventScroll:true});say(s.ids.length+t(" of 2 chosen"," de 2 elegidas"))},
@@ -272,7 +296,7 @@ const ACT={
 };
 document.addEventListener("click",e=>{const b=e.target.closest("#main [data-act]");if(b&&!b.disabled)ACT[b.dataset.act](b)});
 document.addEventListener("input",e=>{if(e.target.id==="find"){search=e.target.value;limit=24;people()}else if(e.target.dataset.note)writeNote(e.target)});
-document.addEventListener("toggle",e=>{const d=e.target;if(d.isConnected&&d.dataset&&d.dataset.id)d.open?open.add(d.dataset.id):open.delete(d.dataset.id)},true);
+document.addEventListener("toggle",e=>{const d=e.target;if(d.isConnected&&d.dataset&&d.dataset.id){if(d.open)open.add(d.dataset.id);else{open.delete(d.dataset.id);if(C)stopTv(d.dataset.id)}}},true);
 /* a cover that cannot load leaves its plain color panel, never a broken picture */
 document.addEventListener("error",e=>{if(e.target.matches&&e.target.matches(".art img"))e.target.remove()},true);
 window.addEventListener("hashchange",()=>{route();draw()});
