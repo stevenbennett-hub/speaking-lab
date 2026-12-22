@@ -3141,9 +3141,45 @@ function render(root,L,o,i,cards,finish){
   if(next)next.textContent=t('Continue →','Continuar →');
   if(c.cases&&cards[i].id==='c02'){
     card.querySelector('#lr-h').textContent=t('Words you’ll use','Palabras que usarás');
-    card.querySelectorAll('.lr-flashback').forEach((body,j)=>{
-      if(!body.querySelector('.lr-ex'))add(body,'p',t('Example · ','Ejemplo · ')+pair.examples[j],'lr-ex');
-    });
+    const cue=card.querySelector('.lr-flashcue'),deck=card.querySelector('.lr-flashes');
+    if(cue)cue.textContent=t('Say what each term means. Flip the card to check, then flip it back to try again.','Di qué significa cada término. Voltea la tarjeta para comprobarlo y vuelve a voltearla para practicar.');
+    if(deck){
+      const terms=cards[i].terms.map(key=>L.vocabulary.find(v=>v.id===key));
+      const extras=[...deck.querySelectorAll('.lr-flashback')].map(body=>
+        [...body.children].filter(child=>!child.matches('.lr-def,.lr-ex')));
+      deck.replaceChildren();deck.className='adDeck';
+      terms.forEach((v,j)=>{
+        const slot=add(deck,'div','','adSlot'),flip=add(slot,'button','','adFlip');
+        flip.type='button';
+        const term=v.term[o.lang],other=es?'en':'es';
+        const front=add(flip,'span','','adFace adFront'),back=add(flip,'span','','adFace adBack');
+        add(front,'span',t('Term ','Término ')+(j+1)+' / '+terms.length,'adTag');
+        const center=add(front,'span','','adCenter');
+        add(center,'span',term,'adTerm');
+        add(center,'span',v.term[other],'adOther').lang=other;
+        add(front,'span',t('↻  Flip card','↻  Voltear tarjeta'),'adTurn');
+        add(back,'span',term,'adTag');
+        add(back,'span',v.def[o.lang],'adMeaning');
+        const example=add(back,'span','','adUsage');
+        add(example,'strong',t('Example','Ejemplo'));
+        add(example,'span',pair.examples[j]);
+        add(back,'span',t('↻  Flip back','↻  Volver al término'),'adTurn');
+        // Keep both faces in the grid for stable height, but expose only one to readers.
+        function show(answer){
+          flip.setAttribute('aria-expanded',String(answer));
+          front.setAttribute('aria-hidden',String(answer));
+          back.setAttribute('aria-hidden',String(!answer));
+        }
+        show(false);
+        flip.onclick=()=>show(flip.getAttribute('aria-expanded')!=='true');
+        // Keep pronunciation and word coaching controls outside the flip button.
+        if(extras[j]?.length){
+          const help=add(slot,'details','','adHelp');
+          add(help,'summary',t('Word help · ','Ayuda · ')+term);
+          help.append(...extras[j]);
+        }
+      });
+    }
   }
   if(c.cases&&cards[i].id==='c03'){
     const h=card.querySelector('#lr-h');
@@ -3330,6 +3366,23 @@ w.SL79={catalog,earned,read,save,valid,generate,render,status};
 })(window);
 
 if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#sl2 .lesson79{display:flex!important;flex-direction:column;max-width:902px!important;width:100%;min-width:0;margin:12px auto 32px;color:var(--app-text);font-size:17px;line-height:1.55;overflow-wrap:anywhere}\n#sl2 .lesson79>:is(.lr-progress,.lr-head,.stu-mapbox,.stu-objectives,.lr-resume,.lr-return,.d1-gatehint),#sl2 .lesson79 .stu-cardtag,#sl2 .lesson79 .stu-tag,#sl2 .lesson79 [hidden]{display:none!important}\n#sl2 .lesson79:has(>.cover78:not([hidden]))>:not(.cover78){display:none!important}\n#sl2 .lesson79>.cover78{order:-10}\n#sl2 .lesson79>.return78{align-self:flex-start;order:-5}\n#sl2 .lesson79>.top79{order:-4;padding:0 8px 14px}\n#sl2 .lesson79>.lr-stage{order:-3;min-width:0;width:100%}\n#sl2 .lesson79>.lr-nav{order:-2;display:flex;justify-content:space-between;gap:12px}\n#sl2 .lesson79 .lr-card{padding:clamp(16px,4vw,40px);border:1px solid var(--app-border,#a09ab84d);border-radius:24px;min-height:0;margin:0;box-shadow:0 6px 24px #27155109}\n#sl2 .lesson79 .lr-card #lr-h{font-size:clamp(24px,3.2vw,36px);letter-spacing:-.025em;line-height:1.15;margin:0 0 18px}\n#sl2 .lesson79 .top79 progress{display:block;width:100%;height:9px;accent-color:#7451dc}\n#sl2 .lesson79 .step79{font-weight:750;font-size:15px;margin:10px 0 5px}\n#sl2 .lesson79 .top79 details{margin:4px 0;padding:2px 0}\n#sl2 .lesson79 .top79 summary{cursor:pointer;font-weight:650;font-size:15px}\n#sl2 .lesson79 .final79 :is(fieldset,.result79),#sl2 .lesson79 .practice79{padding:18px;margin:22px 0 12px;border:1px solid #897abb88;border-radius:16px;min-width:0;background:#8872cf0d}\n#sl2 .lesson79 .final79 :is(label,legend){font-size:19px;font-weight:700;display:block;max-width:100%;padding:0}\n#sl2 .lesson79 .final79 textarea{padding:14px;color:inherit;background:transparent;border-radius:12px;border:1px solid #9387b7;width:100%;box-sizing:border-box;font:inherit}\n#sl2 .lesson79 .final79 :is(small,code){display:block;margin:8px 0 16px;color:inherit;white-space:normal}\n#sl2 .lesson79 .final79 code{font-weight:bold;font-size:17px}\n#sl2 .lesson79 .btn{min-height:44px;white-space:normal;overflow-wrap:anywhere;height:auto;border-radius:12px;padding:10px 16px}\n#sl2 .lesson79 .final79 .btn{margin:5px 6px 5px 0}\n#sl2 .lesson79 .final79 fieldset .btn{display:block;width:100%;text-align:left;opacity:1;justify-content:flex-start}\n#sl2 .lesson79 .final79 fieldset .chosen79,#sl2 .practice79 button[aria-pressed=true]{outline:2px solid #9172f5;background:#8567dd22;color:inherit}\n#sl2 .lesson79 .final79 .why79{border-inline-start:4px solid #9172f5;padding:8px 14px}\n#sl2 .lesson79 .btn:disabled{cursor:default}\n@media(max-width:560px){#sl2 .lesson79 .final79 fieldset{padding:10px}#sl2 .lesson79 .lr-nav .btn{padding:9px 6px;min-width:0}#sl2 .lesson79 .result79 .btn{width:100%}}\n#sl2 .lesson79 .final79 fieldset{border:none;box-shadow:inset 0 0 0 1px #897abb88;min-inline-size:0}\n#sl2 .lesson79 .final79 fieldset legend{float:left;width:100%;box-sizing:border-box;margin-bottom:12px;line-height:1.38;white-space:normal}\n#sl2 .lesson79 .final79 fieldset legend+button{clear:both}\n";sheet.textContent+=`
+#sl2 .lesson79 .adDeck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,282px),1fr));gap:18px;margin:20px 0;--fcInk:#211944;--fcSoft:#594e7b;--fcAccent:#5435b9;--fcPaper:#fff;--fcTint:#f2efff;--fcLine:#d4caf7}
+[data-theme=dark] #sl2 .lesson79 .adDeck{--fcInk:#fcfaff;--fcSoft:#d2cbea;--fcAccent:#c9bcff;--fcPaper:#252238;--fcTint:#312b4b;--fcLine:#665893}
+#sl2 .lesson79 .adSlot{display:grid;grid-template-rows:1fr auto;min-width:0;perspective:1100px}
+#sl2 .lesson79 button.adFlip{font:inherit;letter-spacing:normal;display:grid;grid-template-columns:minmax(0,1fr);border:0;box-shadow:none;background:transparent;padding:0;margin:0;width:100%;height:auto;min-height:240px;white-space:normal;cursor:pointer;transform-style:preserve-3d;transition:transform .38s ease;border-radius:20px;color:var(--fcInk);text-transform:none}
+#sl2 .lesson79 button.adFlip[aria-expanded=true]{transform:rotateY(180deg)}
+#sl2 .lesson79 button.adFlip:focus-visible{outline:3px solid #dd8400;outline-offset:4px}
+#sl2 .lesson79 .adFlip .adFace{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;padding:20px;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;border:1px solid var(--fcLine);background:linear-gradient(150deg,var(--fcTint),var(--fcPaper));box-shadow:0 5px 14px #3525740c;text-align:center;line-height:1.4;overflow-wrap:anywhere}
+#sl2 .lesson79 .adFlip:hover .adFace{border-color:var(--fcAccent)}
+#sl2 .lesson79 .adFlip .adBack{transform:rotateY(180deg);background:var(--fcPaper);text-align:left;align-items:stretch}
+#sl2 .lesson79 .adFlip .adTag{color:var(--fcAccent);font-size:13px;font-weight:750;letter-spacing:.065em;text-transform:uppercase}
+#sl2 .lesson79 .adFlip .adTerm{display:block;font-size:clamp(25px,2.3vw,32px);font-weight:750;letter-spacing:-.035em;line-height:1.15}
+#sl2 .lesson79 .adFlip .adOther{display:block;font-size:17px;margin-top:8px;color:var(--fcSoft)}
+#sl2 .lesson79 .adFlip .adTurn{align-self:center;color:var(--fcAccent);font-size:15px;font-weight:700}
+#sl2 .lesson79 .adFlip .adMeaning{font-size:18px;font-weight:600}
+#sl2 .lesson79 .adFlip .adUsage{border-radius:12px;background:var(--fcTint);padding:12px 14px;font-size:16px;font-weight:400}
+#sl2 .lesson79 .adUsage strong{display:block;margin-bottom:3px;color:var(--fcAccent)}
+@media(prefers-reduced-motion:reduce){#sl2 .lesson79 button.adFlip{transition:none}}
 #sl2 .lesson79 .adLine{display:flex;align-items:flex-start;gap:15px;border-radius:16px;background:#8968db14;padding:16px;margin:16px 0}
 #sl2 .lesson79 .adLine img{width:58px;height:58px;object-fit:cover;border-radius:50%;flex:none}
 #sl2 .lesson79 .adLine p{margin:4px 0 0;font-size:17px;line-height:1.45}
@@ -3343,7 +3396,24 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
 #sl2 .lesson79:has(>.adTools) .lr-card #lr-h:after{display:none}
 #sl2 .lesson79:has(>.adTools) .lr-nav{flex-wrap:wrap}
 #sl2 .lesson79:has(>.adTools) .lr-nav button{white-space:normal;height:auto}
-@media(max-width:550px){#sl2 .lesson79 .adLine{gap:9px;padding:12px}#sl2 .lesson79 .adLine img{width:40px;height:40px}}
+@media(max-width:550px){#sl2 .lesson79 .adDeck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,282px),1fr));gap:18px;margin:20px 0;--fcInk:#211944;--fcSoft:#594e7b;--fcAccent:#5435b9;--fcPaper:#fff;--fcTint:#f2efff;--fcLine:#d4caf7}
+[data-theme=dark] #sl2 .lesson79 .adDeck{--fcInk:#fcfaff;--fcSoft:#d2cbea;--fcAccent:#c9bcff;--fcPaper:#252238;--fcTint:#312b4b;--fcLine:#665893}
+#sl2 .lesson79 .adSlot{display:grid;grid-template-rows:1fr auto;min-width:0;perspective:1100px}
+#sl2 .lesson79 button.adFlip{font:inherit;letter-spacing:normal;display:grid;grid-template-columns:minmax(0,1fr);border:0;box-shadow:none;background:transparent;padding:0;margin:0;width:100%;height:auto;min-height:240px;white-space:normal;cursor:pointer;transform-style:preserve-3d;transition:transform .38s ease;border-radius:20px;color:var(--fcInk);text-transform:none}
+#sl2 .lesson79 button.adFlip[aria-expanded=true]{transform:rotateY(180deg)}
+#sl2 .lesson79 button.adFlip:focus-visible{outline:3px solid #dd8400;outline-offset:4px}
+#sl2 .lesson79 .adFlip .adFace{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;padding:20px;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;border:1px solid var(--fcLine);background:linear-gradient(150deg,var(--fcTint),var(--fcPaper));box-shadow:0 5px 14px #3525740c;text-align:center;line-height:1.4;overflow-wrap:anywhere}
+#sl2 .lesson79 .adFlip:hover .adFace{border-color:var(--fcAccent)}
+#sl2 .lesson79 .adFlip .adBack{transform:rotateY(180deg);background:var(--fcPaper);text-align:left;align-items:stretch}
+#sl2 .lesson79 .adFlip .adTag{color:var(--fcAccent);font-size:13px;font-weight:750;letter-spacing:.065em;text-transform:uppercase}
+#sl2 .lesson79 .adFlip .adTerm{display:block;font-size:clamp(25px,2.3vw,32px);font-weight:750;letter-spacing:-.035em;line-height:1.15}
+#sl2 .lesson79 .adFlip .adOther{display:block;font-size:17px;margin-top:8px;color:var(--fcSoft)}
+#sl2 .lesson79 .adFlip .adTurn{align-self:center;color:var(--fcAccent);font-size:15px;font-weight:700}
+#sl2 .lesson79 .adFlip .adMeaning{font-size:18px;font-weight:600}
+#sl2 .lesson79 .adFlip .adUsage{border-radius:12px;background:var(--fcTint);padding:12px 14px;font-size:16px;font-weight:400}
+#sl2 .lesson79 .adUsage strong{display:block;margin-bottom:3px;color:var(--fcAccent)}
+@media(prefers-reduced-motion:reduce){#sl2 .lesson79 button.adFlip{transition:none}}
+#sl2 .lesson79 .adLine{gap:9px;padding:12px}#sl2 .lesson79 .adLine img{width:40px;height:40px}}
 #sl2 .lesson79>.adTools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 4px 14px}
 #sl2 .adTools progress{flex:1 0 100%;appearance:none;border:none;border-radius:9px;background:#8774c429;overflow:hidden}
 #sl2 .adTools progress::-webkit-progress-bar{background:transparent}
