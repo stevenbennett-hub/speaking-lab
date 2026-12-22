@@ -142,23 +142,24 @@ function home(){
 /* ---- the small TV on a card: a still set until Play; one plays at a time; closing the card stops it ---- */
 const clip=x=>HERITAGE_VIDEOS[C.k][x.n],TV="https://www.youtube-nocookie.com/embed/";
 const clipTitle=(x,v)=>v.t?`<span lang="${v.es?"es":"en"}">${esc(v.t)}</span>`:esc(x.n);
+const clock=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0"),clipSec=v=>v.start||v.end?0:HERITAGE_SECONDS[v.id]||0;
 const playLabel=x=>esc(t("Play the video about ","Reproducir el video sobre ")+x.n);
 const still=x=>btn('<span aria-hidden="true">▶</span>',"play","",`data-id="${x.id}" aria-label="${playLabel(x)}"`);
 function tv(x){
  const v=clip(x);if(!v)return "";
  return `<div class="tv" role="group" aria-labelledby="tv-${x.id}"><p class="tvh"><b>SpeechTube</b> <span id="tv-${x.id}">${clipTitle(x,v)}</span></p>
  ${v.linkOnly?p(t("This one plays only on YouTube.","Este video solo se ve en YouTube.")):`<div class="glass" data-tv="${x.id}">${still(x)}</div>`}
- <p class="tvl">${v.ch?esc(v.ch)+" · ":""}${link("https://www.youtube.com/watch?v="+v.id+(v.start?"&t="+v.start+"s":""),t("Watch on YouTube","Ver en YouTube"))}</p>${v.note?p(two(v.note)):""}
+ ${v.context?`<p class="tvl"><b>${t("Historical context","Contexto histórico")}</b></p>`:""}<p class="tvl">${v.ch?esc(v.ch)+" · ":""}${clipSec(v)?clock(clipSec(v))+" · ":""}${link("https://www.youtube.com/watch?v="+v.id+(v.start?"&t="+v.start+"s":""),t("Watch on YouTube","Ver en YouTube"))}</p>${v.note?p(two(v.note)):""}${v.long||clipSec(v)>=600?p(t("Long video. Pick a short part to study.","Video largo. Elige una parte breve para estudiar.")):""}
  ${p(`<b>${t("While you watch","Mientras miras")}</b> `+esc(t(`Find one moment that would help classmates understand this person. Could you build a speech around it?`,`Busca un momento que ayude a la clase a entender a esta persona. ¿Podrías basar un discurso en él?`)))}
  ${v.tape?`<p class="tvl"><a href="${esc(centerLink("speechtube.html",v.tape))}">${t("Take notes in SpeechTube","Tomar notas en SpeechTube")}</a></p>`:""}
- ${v.linkOnly?"":`<p class="soft" data-help hidden>${t("Not playing? Open it on YouTube or use the reading below.","¿No se reproduce? Ábrelo en YouTube o usa la lectura de abajo.")}</p>`}</div>`;
+ <p class="soft">${t("If the video or its captions don’t work, use the reading below.","Si el video o los subtítulos no funcionan, usa la lectura de abajo.")}</p></div>`;
 }
-function stopTv(id){document.querySelectorAll("[data-tv]").forEach(g=>{if((!id||g.dataset.tv===id)&&g.querySelector("iframe")){g.innerHTML=still(C.by[g.dataset.tv]);g.closest(".tv").querySelector("[data-help]").hidden=true}})}
+function stopTv(id){document.querySelectorAll("[data-tv]").forEach(g=>{if((!id||g.dataset.tv===id)&&g.querySelector("iframe")){g.innerHTML=still(C.by[g.dataset.tv])}})}
 function playTv(b){
  const x=C.by[b.dataset.id],v=clip(x),g=b.closest("[data-tv]"),f=document.createElement("iframe"),lg=es?"es":"en";stopTv();
  const a={autoplay:1,rel:0,playsinline:1,cc_load_policy:1,cc_lang_pref:lg,hl:lg};if(v.start)a.start=v.start;if(v.end)a.end=v.end;
  f.title=x.n+": "+(v.t||"")+" (YouTube)";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";
- f.src=TV+v.id+"?"+new URLSearchParams(a);g.replaceChildren(f);g.closest(".tv").querySelector("[data-help]").hidden=false;f.focus();
+ f.src=TV+v.id+"?"+new URLSearchParams(a);g.replaceChildren(f);f.focus();
 }
 
 /* ---- people ---- */
