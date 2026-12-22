@@ -369,10 +369,6 @@
     var match=/^#\/concept\/(u1-[a-z-]+)/.exec(location.hash);if(!match)return;
     var id=match[1],f=doc.querySelector('#voiceLesson,#locker55');
     if(!f){attachKS(doc,id,es());return}
-    if(f.id==='locker55'&&!doc.getElementById('beforeLocker')){
-      var p=doc.createElement('div');p.id='beforeLocker';p.setAttribute('data-notr','');p.style.cssText='padding:14px;border:1px solid #8d83b8;border-radius:14px;margin-bottom:12px';
-      p.innerHTML='<a href="'+esc(climbHref(true))+'">'+(es()?'Antes de presentar · Practica con Mateo':'Before presenting · Practice with Mateo')+'</a><p>'+(es()?'Puedes usar tu idioma principal, inglés o ambos. Tu elección puede afectar la nota. Revisa la rúbrica con el Sr. Bennett.':'You may use your primary language, English or both. Your choice can affect your score. Check the rubric with Mr. Bennett.')+'</p>';f.before(p)
-    }
     function wire(){
       var d=f.contentDocument;if(!d||!d.body||d.body.hasAttribute('data-wired65'))return;
       d.body.setAttribute('data-wired65','');
