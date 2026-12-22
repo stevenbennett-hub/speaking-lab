@@ -3048,11 +3048,68 @@ function render(root,L,o,i,cards,finish){
  }
  const assigned=box.querySelector('.lr-assigned');
  if(assigned){let d=add(top,'details');add(d,'summary',t('Assigned reading','Lectura asignada'));d.append(assigned.cloneNode(true))}
+ if(c.cases && i>0){
+   top.classList.add('adTools');
+   top.querySelector('.step79').textContent=c.num+' · Ad Detective · '+t('Step ','Paso ')+step+'/'+n;
+   objectives.querySelector('summary').textContent=t('Objectives','Objetivos');
+   objectives.querySelectorAll('p').forEach((p,k)=>{
+     const label=el('strong',k?t('Speaking goal','Meta oral'):t('Learning goal','Meta de aprendizaje'));
+     p.prepend(label);
+   });
+   const nb=top.querySelector('a');
+   nb.setAttribute('aria-label',nb.textContent);
+   nb.textContent=t('My notebook ↗','Mi cuaderno ↗');
+ }
  stage.before(top);
  if(!end){
   delete s.atEnd;save(id,s);
   const next=nav.querySelector('.lr-next');
   if(next)next.textContent=t('Continue →','Continuar →');
+  if(c.cases && cards[i].type==='takeaways'){
+   const review=[
+     ['emotional-hook',t('Emotional appeal','Apelación emocional'),t('Rise Again','Levántate otra vez'),
+      t('The music swells as the runner crosses the finish line. What makes you want to cheer for her?','La música sube cuando la corredora cruza la meta. ¿Qué te hace querer animarla?'),
+      t('The music makes her comeback feel powerful. We still don’t know how she would have run with water instead.','La música hace que su regreso sea emocionante. Aún no sabemos cómo habría corrido si hubiera tomado agua.')],
+     ['expert-endorsement',t('Credibility','Credibilidad'),t('Ask the Expert','Pregúntale al experto'),
+      t('The speaker wears a lab coat. How could you tell if the headphones actually help students focus?','El presentador lleva bata de laboratorio. ¿Cómo comprobarías si los audífonos ayudan a concentrarse?'),
+      t('I’d compare how well students do the same task with and without the headphones under similar conditions.','Compararía el desempeño de los estudiantes en la misma tarea con y sin audífonos en condiciones similares.')],
+     ['bandwagon-sneakers',t('Bandwagon','Presión de grupo'),t('Don’t Get Left Behind','No te quedes atrás'),
+      t('Everyone on the court seems to wear the same sneakers. What does that tell you about the shoes?','Todos en la cancha parecen usar los mismos tenis. ¿Qué te dice eso sobre los tenis?'),
+      t('They look popular. I’d still try them on to see if they fit me.','Parecen populares. Aun así, me los probaría para ver si me quedan bien.')],
+     ['false-choice',t('False dilemma','Falso dilema'),t('Choose Your Future','Elige tu futuro'),
+      t('The ad suggests you need this tablet to succeed. What other study options did it leave out?','El anuncio sugiere que necesitas esta tableta para tener éxito. ¿Qué otras formas de estudiar omitió?'),
+      t('I could organize my notes in a paper notebook or use a school computer.','Podría organizar mis apuntes en un cuaderno o usar una computadora de la escuela.')],
+     ['misleading-statistics',t('Misleading statistics','Estadísticas engañosas'),t('The Numbers Speak','Los números hablan'),
+      t('The app promises “40% higher.” Which numbers would you ask to see?','La aplicación promete “un 40 % más”. ¿Qué cifras pedirías ver?'),
+      t('I’d ask for both groups’ actual scores and how many students were in each group.','Pediría las puntuaciones reales de los dos grupos y el número de estudiantes en cada uno.')],
+     ['ethical-advertising',t('Ethical persuasion','Persuasión ética'),t('The Last Bottle You’ll Ever Need','La última botella que necesitarás'),
+      t('How could you sell this bottle with a promise a buyer can test?','¿Cómo venderías esta botella con una promesa que el comprador pueda comprobar?'),
+      t('“Pack a cold drink before school. This bottle keeps it cold for 12 hours.”','“Lleva una bebida fría a la escuela. Esta botella la mantiene fría durante 12 horas”.')]
+   ];
+   const links=[...card.querySelectorAll('a')],h=card.querySelector('#lr-h');
+   card.replaceChildren(h);
+   card.classList.add('adReview');
+   h.textContent=t('What does each ad prove?','¿Qué demuestra cada anuncio?');
+   const grid=add(card,'div','','adPair');
+   for(const number of c.cases){
+     const [src,skill,name,question,model]=review[number-1];
+     const panel=add(grid,'section'),img=add(panel,'img');
+     img.alt='';img.src='media/ad-detective/'+src+'.webp';
+     add(panel,'small',skill);
+     add(panel,'h3',name);
+     add(panel,'p',question);
+     const example=add(panel,'details');
+     add(example,'summary',t('See a sample answer','Ver un ejemplo de respuesta'));
+     add(example,'p',model);
+   }
+   if(links.length){
+     const more=add(card,'details','','adTheory');
+     add(more,'summary',t('Explore the theory (optional)','Explora la teoría (opcional)'));
+     for(const link of links)add(more,'div').append(link);
+   }
+   if(next)next.textContent=t('Quick Check →','Comprobación →');
+   return;
+  }
   if(c.cases&&['c04','c05'].includes(cards[i].id)){
    mountCase(card,nav,c,id,s,c.cases[Number(cards[i].id==='c05')],es,t);
    return;
@@ -3149,4 +3206,34 @@ function render(root,L,o,i,cards,finish){
 w.SL79={catalog,earned,read,save,valid,generate,render,status};
 })(window);
 
-if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#sl2 .lesson79{display:flex!important;flex-direction:column;max-width:902px!important;width:100%;min-width:0;margin:12px auto 32px;color:var(--app-text);font-size:17px;line-height:1.55;overflow-wrap:anywhere}\n#sl2 .lesson79>:is(.lr-progress,.lr-head,.stu-mapbox,.stu-objectives,.lr-resume,.lr-return,.d1-gatehint),#sl2 .lesson79 .stu-cardtag,#sl2 .lesson79 .stu-tag,#sl2 .lesson79 [hidden]{display:none!important}\n#sl2 .lesson79:has(>.cover78:not([hidden]))>:not(.cover78){display:none!important}\n#sl2 .lesson79>.cover78{order:-10}\n#sl2 .lesson79>.return78{align-self:flex-start;order:-5}\n#sl2 .lesson79>.top79{order:-4;padding:0 8px 14px}\n#sl2 .lesson79>.lr-stage{order:-3;min-width:0;width:100%}\n#sl2 .lesson79>.lr-nav{order:-2;display:flex;justify-content:space-between;gap:12px}\n#sl2 .lesson79 .lr-card{padding:clamp(16px,4vw,40px);border:1px solid var(--app-border,#a09ab84d);border-radius:24px;min-height:0;margin:0;box-shadow:0 6px 24px #27155109}\n#sl2 .lesson79 .lr-card #lr-h{font-size:clamp(24px,3.2vw,36px);letter-spacing:-.025em;line-height:1.15;margin:0 0 18px}\n#sl2 .lesson79 .top79 progress{display:block;width:100%;height:9px;accent-color:#7451dc}\n#sl2 .lesson79 .step79{font-weight:750;font-size:15px;margin:10px 0 5px}\n#sl2 .lesson79 .top79 details{margin:4px 0;padding:2px 0}\n#sl2 .lesson79 .top79 summary{cursor:pointer;font-weight:650;font-size:15px}\n#sl2 .lesson79 .final79 :is(fieldset,.result79),#sl2 .lesson79 .practice79{padding:18px;margin:22px 0 12px;border:1px solid #897abb88;border-radius:16px;min-width:0;background:#8872cf0d}\n#sl2 .lesson79 .final79 :is(label,legend){font-size:19px;font-weight:700;display:block;max-width:100%;padding:0}\n#sl2 .lesson79 .final79 textarea{padding:14px;color:inherit;background:transparent;border-radius:12px;border:1px solid #9387b7;width:100%;box-sizing:border-box;font:inherit}\n#sl2 .lesson79 .final79 :is(small,code){display:block;margin:8px 0 16px;color:inherit;white-space:normal}\n#sl2 .lesson79 .final79 code{font-weight:bold;font-size:17px}\n#sl2 .lesson79 .btn{min-height:44px;white-space:normal;overflow-wrap:anywhere;height:auto;border-radius:12px;padding:10px 16px}\n#sl2 .lesson79 .final79 .btn{margin:5px 6px 5px 0}\n#sl2 .lesson79 .final79 fieldset .btn{display:block;width:100%;text-align:left;opacity:1;justify-content:flex-start}\n#sl2 .lesson79 .final79 fieldset .chosen79,#sl2 .practice79 button[aria-pressed=true]{outline:2px solid #9172f5;background:#8567dd22;color:inherit}\n#sl2 .lesson79 .final79 .why79{border-inline-start:4px solid #9172f5;padding:8px 14px}\n#sl2 .lesson79 .btn:disabled{cursor:default}\n@media(max-width:560px){#sl2 .lesson79 .final79 fieldset{padding:10px}#sl2 .lesson79 .lr-nav .btn{padding:9px 6px;min-width:0}#sl2 .lesson79 .result79 .btn{width:100%}}\n#sl2 .lesson79 .final79 fieldset{border:none;box-shadow:inset 0 0 0 1px #897abb88;min-inline-size:0}\n#sl2 .lesson79 .final79 fieldset legend{float:left;width:100%;box-sizing:border-box;margin-bottom:12px;line-height:1.38;white-space:normal}\n#sl2 .lesson79 .final79 fieldset legend+button{clear:both}\n";document.head.append(sheet)}
+if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#sl2 .lesson79{display:flex!important;flex-direction:column;max-width:902px!important;width:100%;min-width:0;margin:12px auto 32px;color:var(--app-text);font-size:17px;line-height:1.55;overflow-wrap:anywhere}\n#sl2 .lesson79>:is(.lr-progress,.lr-head,.stu-mapbox,.stu-objectives,.lr-resume,.lr-return,.d1-gatehint),#sl2 .lesson79 .stu-cardtag,#sl2 .lesson79 .stu-tag,#sl2 .lesson79 [hidden]{display:none!important}\n#sl2 .lesson79:has(>.cover78:not([hidden]))>:not(.cover78){display:none!important}\n#sl2 .lesson79>.cover78{order:-10}\n#sl2 .lesson79>.return78{align-self:flex-start;order:-5}\n#sl2 .lesson79>.top79{order:-4;padding:0 8px 14px}\n#sl2 .lesson79>.lr-stage{order:-3;min-width:0;width:100%}\n#sl2 .lesson79>.lr-nav{order:-2;display:flex;justify-content:space-between;gap:12px}\n#sl2 .lesson79 .lr-card{padding:clamp(16px,4vw,40px);border:1px solid var(--app-border,#a09ab84d);border-radius:24px;min-height:0;margin:0;box-shadow:0 6px 24px #27155109}\n#sl2 .lesson79 .lr-card #lr-h{font-size:clamp(24px,3.2vw,36px);letter-spacing:-.025em;line-height:1.15;margin:0 0 18px}\n#sl2 .lesson79 .top79 progress{display:block;width:100%;height:9px;accent-color:#7451dc}\n#sl2 .lesson79 .step79{font-weight:750;font-size:15px;margin:10px 0 5px}\n#sl2 .lesson79 .top79 details{margin:4px 0;padding:2px 0}\n#sl2 .lesson79 .top79 summary{cursor:pointer;font-weight:650;font-size:15px}\n#sl2 .lesson79 .final79 :is(fieldset,.result79),#sl2 .lesson79 .practice79{padding:18px;margin:22px 0 12px;border:1px solid #897abb88;border-radius:16px;min-width:0;background:#8872cf0d}\n#sl2 .lesson79 .final79 :is(label,legend){font-size:19px;font-weight:700;display:block;max-width:100%;padding:0}\n#sl2 .lesson79 .final79 textarea{padding:14px;color:inherit;background:transparent;border-radius:12px;border:1px solid #9387b7;width:100%;box-sizing:border-box;font:inherit}\n#sl2 .lesson79 .final79 :is(small,code){display:block;margin:8px 0 16px;color:inherit;white-space:normal}\n#sl2 .lesson79 .final79 code{font-weight:bold;font-size:17px}\n#sl2 .lesson79 .btn{min-height:44px;white-space:normal;overflow-wrap:anywhere;height:auto;border-radius:12px;padding:10px 16px}\n#sl2 .lesson79 .final79 .btn{margin:5px 6px 5px 0}\n#sl2 .lesson79 .final79 fieldset .btn{display:block;width:100%;text-align:left;opacity:1;justify-content:flex-start}\n#sl2 .lesson79 .final79 fieldset .chosen79,#sl2 .practice79 button[aria-pressed=true]{outline:2px solid #9172f5;background:#8567dd22;color:inherit}\n#sl2 .lesson79 .final79 .why79{border-inline-start:4px solid #9172f5;padding:8px 14px}\n#sl2 .lesson79 .btn:disabled{cursor:default}\n@media(max-width:560px){#sl2 .lesson79 .final79 fieldset{padding:10px}#sl2 .lesson79 .lr-nav .btn{padding:9px 6px;min-width:0}#sl2 .lesson79 .result79 .btn{width:100%}}\n#sl2 .lesson79 .final79 fieldset{border:none;box-shadow:inset 0 0 0 1px #897abb88;min-inline-size:0}\n#sl2 .lesson79 .final79 fieldset legend{float:left;width:100%;box-sizing:border-box;margin-bottom:12px;line-height:1.38;white-space:normal}\n#sl2 .lesson79 .final79 fieldset legend+button{clear:both}\n";sheet.textContent+=`
+#sl2 .lesson79>.adTools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 4px 14px}
+#sl2 .adTools progress{flex:1 0 100%;appearance:none;border:none;border-radius:9px;background:#8774c429;overflow:hidden}
+#sl2 .adTools progress::-webkit-progress-bar{background:transparent}
+#sl2 .adTools progress::-webkit-progress-value{background:#694ada;border-radius:9px}
+#sl2 .lesson79 .adTools .step79,#sl2 .adPair small{display:block;color:var(--adAccent,#5235b4);line-height:1.4;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:0 auto 0 0}
+#sl2 .adTools>details>summary,#sl2 .adTools>a{border:1px solid #9487c688;border-radius:12px;padding:7px 13px;font-size:15px;line-height:1.4;font-weight:650;text-decoration:none;color:var(--adAccent,#452c99);background:var(--app-surface,#fff)}
+#sl2 .adTools>details[open]{flex-basis:100%;order:5}
+#sl2 .adTools>details[open] summary{width:fit-content}
+#sl2 .adTools details>p{padding:12px 16px;border-radius:14px;background:#f0eefc;color:#1b1933;margin:8px 0 0}
+#sl2 .adTools details>p+p{background:#e1f3ee;color:#174a43}
+#sl2 .adTools strong{display:block}
+#sl2 .lesson79 .lr-card.adReview{padding:clamp(18px,3vw,32px)}
+#sl2 .lesson79 .lr-card.adReview #lr-h:after{display:none}
+#sl2 .adPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+#sl2 .adPair section{display:flex;flex-direction:column;align-items:stretch;border:1px solid #9186bc52;border-radius:17px;overflow:hidden;padding:0 0 15px}
+#sl2 .adPair img{width:100%;height:auto;aspect-ratio:3;object-fit:cover;margin:0 0 15px}
+#sl2 .adPair section>:not(img){padding:0 17px}
+#sl2 .adPair h3{margin:4px 0 8px;line-height:1.2;font-size:22px;color:inherit;letter-spacing:-.025em}
+#sl2 .adPair p{font-size:17px;line-height:1.45;margin:0 0 14px}
+#sl2 .adPair details{margin-top:auto}
+#sl2 .adReview summary{font-size:15px;font-weight:650;cursor:pointer;color:var(--adAccent,#5034b3)}
+#sl2 .adPair details p{margin:10px 0 0;padding:12px;background:#8973db18;border-radius:10px}
+#sl2 .adReview .adTheory{margin:16px 0 0}
+#sl2 .adTheory summary{color:inherit}
+#sl2 .adTools>a:hover,#sl2 .adTools summary:hover,#sl2 .adReview summary:hover{text-decoration:underline}
+[data-theme=dark] .lesson79{--adAccent:#c6baff}
+[data-theme=dark] #sl2 .adTools details>p{background:#30294f;color:#efeaff}
+[data-theme=dark] #sl2 .adTools details>p+p{background:#163b38;color:#cefff1}
+@media(max-width:650px){#sl2 .adTools .step79{flex-basis:100%}}
+`;document.head.append(sheet)}
