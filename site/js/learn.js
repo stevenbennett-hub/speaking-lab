@@ -3723,7 +3723,7 @@
     /** Dec 17 (Steven Bennett, approvals 1 and 2): "superseded" = a question from before a "replace" redesign (optional
         practice, never required or recorded); "honored" = a current question for a student whose earlier completion of
         the lesson is honored (optional for them). Records and codes are never changed. */
-    function ccMode(L, cid) { var C = CC(); if (!C || !C.superseded || !L) return ""; var w = L.id === DAY1.lesson ? DAY1W.cards[cid] : lwOf(L, { id: cid }), own = (L.cards || []).some(function (c) { return c.id === cid && c.type === "check" && c.check; });
+    function ccMode(L, cid) { if(root.SL79?.catalog[L?.id]&&opts().path!=="col")return "superseded"; var C = CC(); if (!C || !C.superseded || !L) return ""; var w = L.id === DAY1.lesson ? DAY1W.cards[cid] : lwOf(L, { id: cid }), own = (L.cards || []).some(function (c) { return c.id === cid && c.type === "check" && c.check; });
       if (C.superseded(L.id, cid, !!((w && w.act === "choice" && w.best) || own))) return "superseded";
       var only = C.scoredOnly(L.id); if (only && only.indexOf(cid) >= 0 && C.honored(L.id, ccLegacy(L))) return "honored"; return ""; }
     function ccLegacy(L) { if (CCLEG[L.id]) return CCLEG[L.id]; var C = CC(), cards = null; cards = (L.cards || []); return cards.filter(function (c) { var w = L.id === DAY1.lesson ? DAY1W.cards[c.id] : lwOf(L, c); return C.original(L.id, c.id) || (w && w.act === "choice" && w.best) || (c.type === "check" && c.check); }).map(function (c) { return c.id; }); }
@@ -4035,7 +4035,7 @@
       if (flow79) {
         root.SL79.render(el,L,o,i,cards,function(){
           saveP(onCard(loadP(),pid,L,cards[cards.length-1].id,cards,todayIso()));
-          root.SLJustFinished=L.id;
+          root.SLJustFinished=L.id;root.document.dispatchEvent(new root.CustomEvent("sl-check-recorded",{detail:L.id}));
         });
       }
       if (SK) SK.after();
@@ -4124,7 +4124,7 @@
           if(pth==="hs" && root.SL79){
             var custom79=["u2-topic-and-purpose","u2-credible-sources","u2-gale-search-strategies","u2-reading-research-notes"].includes(x.lesson);
             if(custom79||root.SL79.catalog[x.lesson]){
-              var finished79=custom79?!!root.SLBeta?.projectEarned(x.lesson):!!root.SL79.read(x.lesson).code;
+              var finished79=custom79?!!root.SLBeta?.projectEarned(x.lesson):root.SL79.earned(x.lesson);
               return {lesson:x.lesson,L:x.L,pid:x.pid,requirement:"practice",complete:finished79,by:finished79?"practice":null,gate:null,rec:rec};
             }
           }

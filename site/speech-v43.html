@@ -486,8 +486,8 @@ window.addEventListener('hashchange',()=>{
  if(!history.state?.sl23 && /^#2\.[34]$/.test(location.hash) && location.hash.slice(1)!==num) switch30({num:location.hash.slice(1),n:0})
 })
 function nav29(){
- if(n===0)return resume29?'<div class="nav29">'+button(T('Resume Step ','Retomar paso ')+(resume29.step+1),'continue29()')+'</div>':''
- return '<div class="nav29">'+button(T('← Back','← Atrás'),'go('+(n-1)+')')+(n>1?button(T('Go to Step 1','Ir al paso 1'),'go(0)'):'')+'</div>'
+ if(n===0)return resume29?'<div class="nav29">'+button(T('Resume Step ','Retomar paso ')+(resume29.step+2),'continue29()')+'</div>':''
+ return '<div class="nav29">'+button(T('← Back','← Atrás'),'go('+(n-1)+')')+(n>1?button(T('Go to Step 2','Ir al paso 2'),'go(0)'):'')+'</div>'
 }
 function continue29(){
  const saved=resume29
@@ -867,7 +867,7 @@ function guide39(){
  const cards=topics39.map((row,k)=>{
  const j=k+1
  return '<details class="'+(j===4?'last39':'')+'"><summary>'+(j<4?'0'+j+' · ':'')+L(labels[j])+' · '+(j===4?L('Slide 12|Diapositiva 12'):L('Slides |Diapositivas ')+[6,8,10][k]+'–'+[7,9,11][k])+'</summary>'+p('<b>'+L(prompts[j])+'</b>')+row.map((t,r)=>'<button class="chip39" aria-pressed="'+chosen39(j).includes(r)+'" onclick="choose39(this,'+j+','+r+')">'+L(t)+'</button>').join('')+'<div role="status">'+chosen39(j).length+L(' of 2 saved| de 2 guardadas')+'</div>'+p('<b>'+L('Maya’s example · |Ejemplo de Maya · ')+'</b>'+L(maya39[j]))+'</details>'})
- return p(L('Your thesis is the big idea. Three main points help explain it. Each gets a slide and a visual.|Tu tesis es la idea central. Tres puntos principales ayudan a explicarla. Cada uno lleva una diapositiva y una imagen.'))+wrap(p(L('You have 3–5 minutes. Pick up to two ideas per section if helpful. They’ll appear as reminders in Step 6.|Tienes de 3 a 5 minutos. Si quieres, elige hasta dos ideas por sección. Las verás como recordatorios en el paso 6.'))+cards.slice(0,3).join(''))+'<div class="map30 legacy39"><b>'+L('After your three points · Why it matters today|Después de los tres puntos · Por qué importa hoy')+'</b>'+cards[3]+'</div>'
+ return p(L('Your thesis is the big idea. Three main points help explain it. Each gets a slide and a visual.|Tu tesis es la idea central. Tres puntos principales ayudan a explicarla. Cada uno lleva una diapositiva y una imagen.'))+wrap(p(L('You have 3–5 minutes. Pick up to two ideas per section if helpful. They’ll appear as reminders in Step 7.|Tienes de 3 a 5 minutos. Si quieres, elige hasta dos ideas por sección. Las verás como recordatorios en el paso 7.'))+cards.slice(0,3).join(''))+'<div class="map30 legacy39"><b>'+L('After your three points · Why it matters today|Después de los tres puntos · Por qué importa hoy')+'</b>'+cards[3]+'</div>'
 }
 function match39(){
  const facts=['In 1921, Coleman earned an international pilot’s license.|En 1921, Coleman obtuvo una licencia internacional de piloto.','Coleman grew up in Texas in a family with Black and Indigenous roots.|Coleman creció en Texas en una familia de raíces negras e indígenas.','When discrimination kept her out of U.S. flight schools, Coleman went to France to train.|Cuando la discriminación le cerró las puertas de las escuelas de aviación en EE. UU., Coleman se fue a Francia para formarse.','Her story still inspires people who want to become pilots.|Su historia sigue inspirando a quienes quieren ser pilotos.']

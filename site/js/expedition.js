@@ -173,7 +173,7 @@
     })
     var groups=POINTS.map(function(){return []})
     C.forEach(function(x){
-      var i=x.mod-1, a=groups[i], rec=records[x.id]||{}, orig=native[x.id], started=!!rec.viewed, done=root.SL79?.catalog[x.id]?!!root.SL79.read(x.id).code:orig?orig.complete:!!rec.finished
+      var i=x.mod-1, a=groups[i], rec=records[x.id]||{}, orig=native[x.id], started=!!rec.viewed, done=root.SL79?.catalog[x.id]?root.SL79.earned(x.id):orig?orig.complete:!!rec.finished
       var j=["u2-topic-and-purpose","u2-credible-sources","u2-gale-search-strategies","u2-reading-research-notes"].indexOf(x.id), name=pick(x.title)
       if(j>=0){
         var number="2."+(3+j), save=null

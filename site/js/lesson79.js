@@ -57,6 +57,19 @@ const catalog={
    "How did feedback change your next message?",
    "¿Cómo cambió tu siguiente mensaje al recibir una respuesta?"
   ],
+  "prior": [
+   "c11",
+   "c02",
+   "c15",
+   "c12",
+   "c04",
+   "c03",
+   "c06",
+   "c13",
+   "c16",
+   "c05",
+   "c14"
+  ],
   "studio": true,
   "speak": [
    "I can define sender, receiver, message, channel, noise, feedback and context in my own words.",
@@ -119,6 +132,13 @@ const catalog={
   "prompt": [
    "Which direction did you make clearer, and how?",
    "¿Qué instrucción aclaraste y cómo?"
+  ],
+  "prior": [
+   "c02",
+   "c11",
+   "c03",
+   "c04",
+   "c05"
   ],
   "studio": true,
   "speak": [
@@ -183,6 +203,13 @@ const catalog={
    "What helped you begin even with nerves?",
    "¿Qué te ayudó a empezar a pesar de los nervios?"
   ],
+  "prior": [
+   "c02",
+   "c03",
+   "c04",
+   "c05",
+   "c06"
+  ],
   "studio": true,
   "speak": [
    "I can describe feelings and strategies with sentences like \"When I feel ___, I can ___.\"",
@@ -245,6 +272,14 @@ const catalog={
   "prompt": [
    "Which delivery choice helped your main point stand out?",
    "¿Qué hiciste al hablar para destacar tu idea principal?"
+  ],
+  "prior": [
+   "c01",
+   "c02",
+   "c03",
+   "c04",
+   "c05",
+   "c06"
   ],
   "studio": true,
   "speak": [
@@ -311,6 +346,10 @@ const catalog={
    "Which PVLEGS skill helped your partner follow your explanation?",
    "¿Qué habilidad de PVLEGS ayudó a tu compañero a seguir tu explicación?"
   ],
+  "prior": [
+   "c04",
+   "c06"
+  ],
   "studio": true,
   "speak": [
    "I can give a classmate feedback using PVLEGS words: one strength and one letter to try.",
@@ -375,6 +414,10 @@ const catalog={
   "prompt": [
    "How did you make it clear which idea came from your source?",
    "¿Cómo aclaraste qué idea provenía de tu fuente?"
+  ],
+  "prior": [
+   "c08",
+   "c10"
   ],
   "studio": true,
   "speak": [
@@ -441,6 +484,10 @@ const catalog={
    "Which keyword did you revise after rehearsal, and why?",
    "¿Qué palabra clave cambiaste después de ensayar y por qué?"
   ],
+  "prior": [
+   "c06",
+   "c08"
+  ],
   "studio": true,
   "speak": [
    "I can write key words and short phrases, not full sentences, to guide my speaking.",
@@ -504,6 +551,7 @@ const catalog={
    "Which example did you adapt for your listeners, and why?",
    "¿Qué ejemplo adaptaste para tu público y por qué?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can explain the same idea to two audiences using different examples.",
@@ -567,6 +615,7 @@ const catalog={
    "What strength did you notice, and what next step did you suggest?",
    "¿Qué fortaleza notaste y qué paso sugeriste?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can tell a speaker what worked and suggest one specific change.",
@@ -630,6 +679,7 @@ const catalog={
    "Which part of your reference did you verify and how?",
    "¿Qué parte de tu referencia verificaste y cómo?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can explain how I checked the author, date and title in a reference.",
@@ -693,6 +743,7 @@ const catalog={
    "How did you help listeners judge your source?",
    "¿Cómo ayudaste a tu público a evaluar la fuente?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can introduce a source aloud so listeners know who said it, where and when.",
@@ -756,6 +807,7 @@ const catalog={
    "Why did you choose this order for your ideas?",
    "¿Por qué elegiste este orden para tus ideas?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can say my thesis and preview three points in order.",
@@ -819,6 +871,7 @@ const catalog={
    "Which cue helped you speak in your own words?",
    "¿Qué pista te ayudó a hablar con tus propias palabras?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can explain one idea aloud from a few words on my speaking outline.",
@@ -882,6 +935,7 @@ const catalog={
    "How did your evidence support one main point?",
    "¿Cómo respaldó tu evidencia un punto principal?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can give evidence and tell listeners how it supports my point.",
@@ -945,6 +999,7 @@ const catalog={
    "What can listeners now explain because of your talk?",
    "¿Qué puede explicar ahora el público gracias a tu presentación?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can explain to a partner how my opening informs or persuades.",
@@ -1008,6 +1063,7 @@ const catalog={
    "How did you connect your opening to your closing?",
    "¿Cómo conectaste el inicio con el cierre?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can deliver my opening and guide listeners into my first point.",
@@ -1071,6 +1127,7 @@ const catalog={
    "Which early experience helped explain a later achievement?",
    "¿Qué experiencia temprana ayudó a explicar un logro posterior?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can use a short slide phrase to explain an achievement in my own words.",
@@ -1134,6 +1191,7 @@ const catalog={
    "What example made the person’s impact clear?",
    "¿Qué ejemplo aclaró el impacto de esa persona?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can explain how a person’s response to a challenge still matters today.",
@@ -1197,6 +1255,7 @@ const catalog={
    "Which verified detail helped your listeners picture the story?",
    "¿Qué detalle verificado ayudó al público a imaginar la historia?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can tell a brief true story and explain how it supports my point.",
@@ -1260,6 +1319,7 @@ const catalog={
    "How did your visual help explain one idea?",
    "¿Cómo ayudó tu apoyo visual a explicar una idea?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can credit an image aloud and explain what it shows.",
@@ -1323,6 +1383,7 @@ const catalog={
    "What did you change on the second try, and why?",
    "¿Qué cambiaste en el segundo intento y por qué?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can ask for specific feedback and deliver a revised section.",
@@ -1386,6 +1447,7 @@ const catalog={
    "How did your delivery method help the audience follow along?",
    "¿Cómo ayudó tu forma de hablar al público a seguir la demostración?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can demonstrate two delivery methods and explain which fits my audience.",
@@ -1449,6 +1511,7 @@ const catalog={
    "Which instruction did you make more precise?",
    "¿Qué instrucción hiciste más precisa?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can give precise directions and signal what comes next.",
@@ -1512,6 +1575,7 @@ const catalog={
    "Which step would a beginner need you to slow down for?",
    "¿En qué paso tendrías que ir más despacio para un principiante?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can guide a partner through a safe process with clear spoken directions.",
@@ -1575,6 +1639,7 @@ const catalog={
    "What detail did your visual make easier to see?",
    "¿Qué detalle se vio mejor con tu apoyo visual?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can point to a photo and explain what changes at that step.",
@@ -1638,6 +1703,7 @@ const catalog={
    "How did you balance showing the prop and speaking to listeners?",
    "¿Cómo combinaste mostrar el objeto y hablar al público?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can explain a step while showing it to my audience.",
@@ -1701,6 +1767,7 @@ const catalog={
    "What will you do if your demonstration runs long?",
    "¿Qué harás si tu demostración dura demasiado?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can rehearse a difficult step aloud and explain my backup plan.",
@@ -1764,6 +1831,7 @@ const catalog={
    "What do you want listeners to understand about this moment?",
    "¿Qué quieres que el público entienda de este momento?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can tell an anecdote and explain how it draws listeners into a story.",
@@ -1827,6 +1895,7 @@ const catalog={
    "Why did you select this particular moment?",
    "¿Por qué elegiste este momento en particular?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can tell a partner the lesson of a story I am comfortable sharing.",
@@ -1890,6 +1959,7 @@ const catalog={
    "How did the turning point change what happened next?",
    "¿Cómo cambió el momento decisivo lo que pasó después?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can use time words to guide a listener through a turning point.",
@@ -1953,6 +2023,7 @@ const catalog={
    "Which detail brought your scene to life?",
    "¿Qué detalle dio vida a tu escena?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can describe a moment so a listener can picture it.",
@@ -2016,6 +2087,7 @@ const catalog={
    "How did your pacing change the way the story sounded?",
    "¿Cómo cambió el ritmo la forma en que sonó la historia?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can tell my story aloud from keywords without reading a script.",
@@ -2079,6 +2151,7 @@ const catalog={
    "What action or belief did you ask listeners to consider?",
    "¿Qué acción o idea pediste al público que considerara?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can explain what a speaker wants the audience to do and cite a clue.",
@@ -2142,6 +2215,7 @@ const catalog={
    "Which appeal did you use and how did it help?",
    "¿Qué recurso persuasivo usaste y cómo te ayudó?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can explain to a partner how an ad tries to persuade us.",
@@ -2205,6 +2279,7 @@ const catalog={
    "Why might someone reasonably disagree with your position?",
    "¿Por qué podría alguien discrepar razonablemente de tu postura?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can ask a debatable question and describe both positions aloud.",
@@ -2268,6 +2343,7 @@ const catalog={
    "How did your reason connect the evidence to your claim?",
    "¿Cómo conectó tu razón la evidencia con tu afirmación?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can state my claim and preview three reasons that support it.",
@@ -2331,6 +2407,7 @@ const catalog={
    "Which reason needs stronger support, and why?",
    "¿Qué razón necesita más respaldo y por qué?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can name a source and explain how it supports one argument.",
@@ -2394,6 +2471,7 @@ const catalog={
    "What assumption did you examine in your reasoning?",
    "¿Qué suposición examinaste en tu razonamiento?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can explain to a partner where an argument breaks down.",
@@ -2457,6 +2535,7 @@ const catalog={
    "How did you repair a weak argument?",
    "¿Cómo corregiste un argumento débil?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can point out a flaw in an ad and say a fairer version aloud.",
@@ -2520,6 +2599,7 @@ const catalog={
    "What did you remove or emphasize on your slide, and why?",
    "¿Qué quitaste o destacaste en tu diapositiva y por qué?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can present my claim and evidence without reading the slide.",
@@ -2583,6 +2663,7 @@ const catalog={
    "What objection did you address and how?",
    "¿Qué objeción abordaste y cómo?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can state an opposing view fairly and respond with evidence.",
@@ -2646,6 +2727,7 @@ const catalog={
    "What can your listeners do after your speech?",
    "¿Qué puede hacer el público después de tu discurso?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can deliver a closing that asks listeners to take a specific action.",
@@ -2709,6 +2791,7 @@ const catalog={
    "What did you revise after feedback and what changed for listeners?",
    "¿Qué revisaste después de recibir comentarios y qué cambió para el público?"
   ],
+  "prior": [],
   "studio": false,
   "speak": [
    "I can ask which argument needs work and rehearse it again.",
@@ -2731,9 +2814,13 @@ function save(id,s){
 }
 function valid(s){return /\p{L}/u.test(s)&&!s.includes('___')}
 function total(s){return [0,1].filter(i=>Number.isInteger(s.a[i])).length}
+function earned(id){
+ const prior=catalog[id]?.prior;
+ return !!read(id).code||!!(prior?.length&&prior.every(cid=>w.SLCardChecks?.rec(id,cid)));
+}
 function status(id){
  const s=read(id),c=catalog[id],num=c?.num||'1.3';
- return {state:s.code?'complete':total(s)?'partial':'todo',answered:total(s),n:2,right:s.right||0,where:num};
+ return {state:s.code?'complete':earned(id)?'honored':total(s)?'partial':'todo',answered:total(s),n:2,right:s.right||0,where:num};
 }
 function generate(c,s){
  if(total(s)!==2||!valid(s.text))return false;
@@ -2780,6 +2867,7 @@ function render(root,L,o,i,cards,finish){
  card.className='lr-card final79';card.replaceChildren();
  const title=add(card,'h2',t('Quick Check and reflection','Comprobación y reflexión'),'lr-h2');title.id='lr-h';title.tabIndex=-1;
  add(card,'p',t('Answer both questions and write a short reflection. Submit your code and reflection in Canvas for full practice credit, even if you miss both questions.','Responde las dos preguntas y escribe una reflexión breve. Entrega el código y la reflexión en Canvas para recibir todo el crédito de práctica aunque falles ambas preguntas.'));
+ if(!s.code&&earned(id))add(card,'p',t('Your earlier completion still counts. You can use this version for practice.','Tu trabajo anterior sigue contando. Puedes usar esta versión para practicar.'));
  const area=add(card,'div');
  function paint(focus){
   area.replaceChildren();
@@ -2822,6 +2910,7 @@ function render(root,L,o,i,cards,finish){
   button(result,t('Copy reflection','Copiar reflexión'),()=>copy(s.text.trim())).dataset.text='';
   button(result,t('Clear my reflection','Borrar mi reflexión'),()=>{if(confirm(t('Erase this draft on this device? Your code stays saved.','¿Borrar este texto en este dispositivo? Conservarás el código.'))){field.value='';field.oninput()}});
   field.oninput();
+  const review=button(result,t('Review this lesson','Repasar esta lección'),()=>{});review.dataset.lrGo='0';
   const link=add(result,'a',c.next?t('Continue to next lesson →','Continuar a la siguiente lección →'):t('My Modules →','Mis módulos →'),'btn primary');
   link.href=c.next?'#/concept/'+c.next:'#/m1beta';
   if(focus==='done')result.focus();
@@ -2829,7 +2918,7 @@ function render(root,L,o,i,cards,finish){
  paint();
  if(o.endExtra||o.recap||o.lsEnd){const extra=add(card,"details");add(extra,"summary",t("Optional review and SkillScore","Repaso opcional y SkillScore"));extra.insertAdjacentHTML("beforeend",(o.recap||"")+(o.lsEnd||"")+(o.endExtra||""))}
 }
-w.SL79={catalog,read,save,valid,generate,render,status};
+w.SL79={catalog,earned,read,save,valid,generate,render,status};
 })(window);
 
 if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#sl2 .lesson79{display:flex!important;flex-direction:column;max-width:902px!important;width:100%;min-width:0;margin:12px auto 32px;color:var(--app-text);font-size:17px;line-height:1.55;overflow-wrap:anywhere}\n#sl2 .lesson79>:is(.lr-progress,.lr-head,.stu-mapbox,.stu-objectives,.lr-resume,.lr-return,.d1-gatehint),#sl2 .lesson79 .stu-cardtag,#sl2 .lesson79 .stu-tag,#sl2 .lesson79 [hidden]{display:none!important}\n#sl2 .lesson79:has(>.cover78:not([hidden]))>:not(.cover78){display:none!important}\n#sl2 .lesson79>.cover78{order:-10}\n#sl2 .lesson79>.return78{align-self:flex-start;order:-5}\n#sl2 .lesson79>.top79{order:-4;padding:0 8px 14px}\n#sl2 .lesson79>.lr-stage{order:-3;min-width:0;width:100%}\n#sl2 .lesson79>.lr-nav{order:-2;display:flex;justify-content:space-between;gap:12px}\n#sl2 .lesson79 .lr-card{padding:clamp(16px,4vw,40px);border:1px solid var(--app-border,#a09ab84d);border-radius:24px;min-height:0;margin:0;box-shadow:0 6px 24px #27155109}\n#sl2 .lesson79 .lr-card #lr-h{font-size:clamp(24px,3.2vw,36px);letter-spacing:-.025em;line-height:1.15;margin:0 0 18px}\n#sl2 .lesson79 .top79 progress{display:block;width:100%;height:9px;accent-color:#7451dc}\n#sl2 .lesson79 .step79{font-weight:750;font-size:15px;margin:10px 0 5px}\n#sl2 .lesson79 .top79 details{margin:4px 0;padding:2px 0}\n#sl2 .lesson79 .top79 summary{cursor:pointer;font-weight:650;font-size:15px}\n#sl2 .lesson79 .final79 :is(fieldset,.result79),#sl2 .lesson79 .practice79{padding:18px;margin:22px 0 12px;border:1px solid #897abb88;border-radius:16px;min-width:0;background:#8872cf0d}\n#sl2 .lesson79 .final79 :is(label,legend){font-size:19px;font-weight:700;display:block;max-width:100%;padding:0}\n#sl2 .lesson79 .final79 textarea{padding:14px;color:inherit;background:transparent;border-radius:12px;border:1px solid #9387b7;width:100%;box-sizing:border-box;font:inherit}\n#sl2 .lesson79 .final79 :is(small,code){display:block;margin:8px 0 16px;color:inherit;white-space:normal}\n#sl2 .lesson79 .final79 code{font-weight:bold;font-size:17px}\n#sl2 .lesson79 .btn{min-height:44px;white-space:normal;overflow-wrap:anywhere;height:auto;border-radius:12px;padding:10px 16px}\n#sl2 .lesson79 .final79 .btn{margin:5px 6px 5px 0}\n#sl2 .lesson79 .final79 fieldset .btn{display:block;width:100%;text-align:left;opacity:1;justify-content:flex-start}\n#sl2 .lesson79 .final79 fieldset .chosen79,#sl2 .practice79 button[aria-pressed=true]{outline:2px solid #9172f5;background:#8567dd22;color:inherit}\n#sl2 .lesson79 .final79 .why79{border-inline-start:4px solid #9172f5;padding:8px 14px}\n#sl2 .lesson79 .btn:disabled{cursor:default}\n@media(max-width:560px){#sl2 .lesson79 .final79 fieldset{padding:10px}#sl2 .lesson79 .lr-nav .btn{padding:9px 6px;min-width:0}#sl2 .lesson79 .result79 .btn{width:100%}}\n";document.head.append(sheet)}
