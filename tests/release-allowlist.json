@@ -28,6 +28,7 @@
   "tools/preview/prepublish-check.mjs", "tools/preview/stage-prototype-audio.mjs",
   "site",
   "tests/release.test.mjs",
+  "tests/ad-recovery.test.mjs",
   "tests/calendar-markers.test.mjs",
   "tests/release-allowlist.json",
   "tests/finish.test.mjs",
