@@ -343,7 +343,7 @@
     return 'confidence.html?'+q.toString()
   }
   var m1Styles=doc.createElement('link');
-  m1Styles.rel='stylesheet';m1Styles.href='css/module-one.css?v=76';doc.head.appendChild(m1Styles);
+  m1Styles.rel='stylesheet';m1Styles.href='css/module-one.css?v='+encodeURIComponent((B.build&&B.build.commit)||'76.2');doc.head.appendChild(m1Styles);
   var ksMap={
     "u1-classroom-orientation":[4,"Choose a message for a specific audience and purpose.","Elige un mensaje para un público y propósito específicos."],
     "u1-respectful-audience":[1,"Ask a question to check what a partner means.","Haz una pregunta para aclarar lo que quiere decir tu pareja."],
