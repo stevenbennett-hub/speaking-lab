@@ -125,6 +125,16 @@ body>header .center-nav a{min-height:44px;display:flex;align-items:center;justif
 .flying{position:fixed;z-index:20;margin:0;pointer-events:none;transform-origin:0 0;transition:none}.shade{position:absolute;inset:0;background:#000;opacity:0}
 .skip{position:fixed;right:16px;bottom:16px;z-index:30;border:0;background:#fff;color:#111;font-weight:700;min-height:48px;padding:0 20px;border-radius:999px;box-shadow:0 4px 14px #0006;cursor:pointer;display:none}.skip.show{display:block}
 
+/* Speech of the Week */
+.week{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 16px;align-items:start;margin:0 0 16px;padding:14px;border-radius:14px;background:var(--deep)}
+.week .face{grid-row:span 2}.week .face img,.week .face svg{display:block;width:100%;height:auto;border-radius:8px}
+.week h2{margin:0;font:800 1.25rem/1.25 "Inter Tight",Inter,system-ui,sans-serif}.week p{margin:4px 0 0;color:var(--soft);max-width:80ch}
+.week .wk{margin:0 0 2px;color:#ffe08a;font-weight:700;font-size:.94rem}.week .ask{color:#fff;font-weight:650}
+.week .go{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px}.week .go a{display:inline-flex;align-items:center;min-height:44px}
+.week .go button{border:0;border-radius:8px;min-height:44px;padding:0 18px;background:#ffe08a;color:#2a2000;font-weight:700;cursor:pointer}
+.rhback{margin:0 0 10px}.rhback a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+@media(max-width:600px){.week{grid-template-columns:52px minmax(0,1fr);gap:4px 12px}.week .face{grid-row:auto}.week .rest{grid-column:1/-1}}
+
 /* sources */
 .notes{background:var(--deep);padding-block:20px 48px}
 .notes summary{cursor:pointer;font:800 1.3rem/1.2 "Inter Tight",Inter,system-ui,sans-serif;min-height:48px;padding-block:12px}
@@ -141,7 +151,7 @@ body>header .center-nav a{min-height:44px;display:flex;align-items:center;justif
 </style></head>
 <body class="center69"><header></header>
 <main class="room">
- <div class="top"><h1 tabindex="-1">Speech<span>Tube</span></h1><div id="banner"></div></div>
+ <div class="top"><h1 tabindex="-1">Speech<span>Tube</span></h1><div id="banner"></div><p class="rhback" id="rhback" hidden></p><section class="week" id="week" aria-labelledby="weekH"></section></div>
  <div class="floor">
   <section class="set" id="set" data-l="tv">
    <div class="tv"><div class="bezel"><div class="screen" id="screen">
@@ -177,7 +187,7 @@ body>header .center-nav a{min-height:44px;display:flex;align-items:center;justif
  <section class="notes"><div class="in"><details><summary data-t="notesH"></summary><div id="notes"></div></details></div></section>
 </main>
 <button type="button" class="skip" id="skip" data-t="skip"></button><div class="sr" aria-live="polite" id="live"></div>
-<script src="js/page-banner.js?v=1"></script><script>
+<script src="js/page-banner.js?v=1"></script><script src="js/schedule.js?v=99"></script><script src="js/rhetoric.js?v=99"></script><script src="js/speech-week.js?v=99"></script><script>
 /* SpeechTube (preview tab). Pick a tape and it plays on the TV through YouTube's privacy-enhanced player.
    Nothing is requested from YouTube until a student picks a tape. n = caveat, tag = shelf sticker, sec = length in seconds,
    small = the video is on a small channel, read = the text the course already links to. */
@@ -317,6 +327,17 @@ function drawHeader(){
  $(".center-nav").onkeydown=e=>{if(e.key==="Escape"&&tg.getAttribute("aria-expanded")==="true"){tg.setAttribute("aria-expanded","false");tg.focus()}};
  $("#lang").onclick=()=>{es=!es;q.set("lang",es?"es":"en");try{localStorage.setItem("slpreview:speakup-lang",q.get("lang"))}catch{}history.replaceState(null,"","?"+q+location.hash);drawAll();$("#lang").focus()};
  $("#mode").onclick=()=>{const on=document.body.classList.toggle("dark");try{localStorage.setItem("slpreview:speakup-theme",on?"dark":"light")}catch{}};
+}
+
+/* ---- Speech of the Week (js/speech-week.js) and the way back to Rhetoric in Action ---- */
+function drawWeek(){
+ const w=SLSpeechWeek.current(q.get("date")),i=TAPES.findIndex(x=>x.k===w.item.k),x=TAPES[i],box=$("#week");if(!x){box.hidden=true;return}
+ const at=d=>new Date(d+"T12:00:00Z"),span=new Intl.DateTimeFormat(es?"es-US":"en-US",{timeZone:"UTC",month:es?"long":"short",day:"numeric"}).formatRange(at(w.from),at(w.to)),dv=w.item.device&&SLRhetoric.byId(w.item.device),text=x.read||x.background;
+ box.innerHTML=`<div class="face">${face(x)}</div><div><p class="wk">${t("Speech of the Week","Discurso de la semana")} · ${esc(span)}</p><h2 id="weekH">${esc(title(x))}</h2><p>${esc(x.who)} · ${x.y}</p></div>
+ <div class="rest"><p>${esc(two(w.item.about))}</p><p class="ask">${esc(two(w.item.ask))}</p><div class="go"><button type="button" id="weekGo">${t("Open the tape and notebook","Abrir la cinta y el cuaderno")}</button>${text?ext(text,L("read")):""}${dv?`<a href="${esc(centerLink("index.html","/theory/rhetoric-in-action/"+dv.id))}">${esc(two(dv.name))}: ${t("see how it works","mira cómo funciona")}</a>`:""}</div></div>`;
+ $("#weekGo").onclick=async()=>{await load(i);if(cur===i)$("#journal").open=true};
+ const d=SLRhetoric.byId(q.get("device")||""),b=$("#rhback");b.hidden=!d;
+ b.innerHTML=d?`<a href="${esc(centerLink("index.html","/theory/rhetoric-in-action/"+d.id))}">← ${t("Back to Rhetoric in Action","Volver a Retórica en acción")} · ${esc(two(d.name))}</a>`:"";
 }
 
 /* ---- shelves ---- */
@@ -584,7 +605,7 @@ function drawAll(){
  $("#banner").innerHTML=SLBanner.html("speechtube",{es});
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=L(e.dataset.t));document.querySelectorAll("[data-l]").forEach(e=>e.setAttribute("aria-label",L(e.dataset.l)));
  $("#find").placeholder=L("ph");$("#filters").setAttribute("aria-label",L("filter"));
- deck();drawHeader();drawShelf();if(!run){drawNow();if(cur>=0&&!player)show(false)}drawNotes();
+ deck();drawHeader();drawWeek();drawShelf();if(!run){drawNow();if(cur>=0&&!player)show(false)}drawNotes();
 }
 $("#racks").addEventListener("click",e=>{const b=e.target.closest(".tape");if(b)load(+b.dataset.i)});
 $("#racks").addEventListener("keydown",e=>{const b=e.target.closest(".tape");if(!b||(e.key!=="ArrowDown"&&e.key!=="ArrowUp"))return;e.preventDefault();const all=[...document.querySelectorAll(".tape:not(.out)")];all[(all.indexOf(b)+(e.key==="ArrowDown"?1:-1)+all.length)%all.length].focus()});

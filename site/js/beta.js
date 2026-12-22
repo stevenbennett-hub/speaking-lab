@@ -589,7 +589,7 @@ function open56(){
           '<div id="m1b-slot-res" class="app-slot" data-m1b-host="' + (sub === "rubrics" ? "rubrics" : "speeches") + '"></div><p class="sl2-back sl2-noprint" data-notr><a href="#/resources">← ' + esc(t("resources")) + "</a></p></div>";
       return '<div class="wrap sl2 app-view app-res m1b-res" id="sl2-main" data-notr' + (libSec ? ' data-m1b-libsec="' + esc(libSec) + '"' : "") + ">" + (sub === "library" ? '<nav class="sl2-back app-crumbs" data-notr><a href="#/resources">← ' + esc(t("resources")) + "</a></nav>" : "") + '<h1 class="sl2-h1">' + esc(t("resources")) + '</h1><p class="sl2-lead">' + esc(t("resLead")) + "</p>" +
         resTop(e) +
-        '<section aria-labelledby="m1b-th-h"><h2 class="sl2-h2" id="m1b-th-h">' + esc(t("theory")) + "</h2>" +
+        '<section aria-labelledby="m1b-th-h"><h2 class="sl2-h2" id="m1b-th-h">' + esc(t("theory")) + "</h2>" + (root.SLTheory && root.SLTheory.rhetoricDoor ? root.SLTheory.rhetoricDoor() : "") +
         (list ? '<ul class="m1b-list">' + list.map(function (x) { return '<li><a href="#/theory/' + encodeURIComponent(x.id) + '" lang="' + (e ? "es" : "en") + '">' + esc((x.title && (e ? x.title.es : x.title.en)) || x.id) + "</a></li>"; }).join("") + "</ul>"
           : '<p class="sl2-small">' + esc(t("resNone")) + "</p>") + "</section>" + resRest(e) + "</div>";
     },
