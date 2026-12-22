@@ -663,10 +663,22 @@ function open56(){
     } catch (e) { return null; }
   }
   function fixToday() {
-    var r = root.SL2.route && root.SL2.route(); if (!r || r.name !== "today" || inScope()) return;
+    var r = root.SL2.route && root.SL2.route(); if (!r || r.name !== "today") return;
+    // Guided Learning owns its agenda hero. Full Lesson opens above the checklist.
+    if (inScope()) {
+      var title = doc.querySelector("#sl2 .app-today h1");
+      if (!title || title.closest(".cm-shell") || doc.querySelector("#sl2 .cm-shell, #sl2 .ds-agenda-hero")) return;
+      var old = title.parentNode.querySelector(".pb-today");
+      var language = es() ? "es" : "en";
+      if (old && old.lang === language) return;
+      if (old) old.remove();
+      title.insertAdjacentHTML("afterend", root.SLBanner.html("today", { es: es(), support: es() ? "Este es el plan de hoy." : "Here's the plan for today." }));
+      title.nextElementSibling.lang = language;
+      return;
+    }
     var host2 = doc.getElementById("sl2"); if (!host2 || doc.getElementById("m1b-tl")) return;
     var f = firstClass(), when = f && root.SL2.fmtLong ? root.SL2.fmtLong(f) : f;
-    host2.innerHTML = '<section class="m1b-note" id="sl2-main" aria-labelledby="m1b-tl"><h1 id="m1b-tl" tabindex="-1">' + esc(t("tlH")) + "</h1><p>" + esc(t("tlNote")) + "</p>" +
+    host2.innerHTML = '<section class="m1b-note" id="sl2-main" aria-labelledby="m1b-tl"><h1 id="m1b-tl" tabindex="-1">' + esc(t("tlH")) + "</h1>" + root.SLBanner.html("today", { es: es() }) + "<p>" + esc(t("tlNote")) + "</p>" +
       // The preview shows that class day as today (?date=, the preview's own "View date"; the bar says which day it shows).
       (f ? '<p><a class="btn primary" href="' + esc(location.pathname) + "?date=" + f + '#/today" data-m1b-first>' + esc(t("tlFirst")) + " (" + esc(when) + ") →</a></p>" : "") +
       '<p><a href="#/m1beta">' + esc(t("tlOr")) + "</a></p></section>";
