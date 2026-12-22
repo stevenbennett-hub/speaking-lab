@@ -101,3 +101,29 @@ test('Ad Detective keeps the master lesson cover styles in both themes and at th
  assert.ok(css.includes('--learn78:') && css.includes('--speak78:') && css.includes('pair78') && css.includes('data-theme=dark'));
  assert.ok(read('ad-detective.html').includes(css),'Compare the Ad Detective cover against the current lesson template');
 });
+
+test('Three paired investigations keep native navigation, lesson numbers and credit separate',()=>{
+ const context={SLBuild:{preview:true},addEventListener(){},SLCardChecks:{code:(id)=>id},document:{createElement:()=>({}),head:{append(){},appendChild(){}}}};
+ context.window=context;
+ vm.runInNewContext(read('js/lesson79.js'),context);
+ vm.runInNewContext(read('js/learn.js'),{window:context});
+ const core=context.SLLearn.core,flow=context.SL79,manifest=JSON.parse(read('data/learn/index.json'));
+ assert.deepEqual([...core.validateManifest(manifest,{}).errors],[]);
+ const ids=manifest.placements.filter(p=>p.lesson.startsWith('u6-')&&p.kind==='initial').sort((a,b)=>a.key.localeCompare(b.key)||a.order-b.order).map(p=>p.lesson);
+ assert.equal(ids.length,13);
+ for(let i=6;i<13;i++){
+   const id=ids[i],cfg=flow.catalog[id];
+   assert.equal(cfg.num,'6.'+(i+1));
+   if(i<12)assert.equal(cfg.next,ids[i+1]);
+   if(i>8)continue;
+   const L=JSON.parse(read('data/learn/'+id+'.json'));
+   assert.equal(core.validateLesson(L,{file:id}).errors.length,0);
+   const s={a:[0,0],text:'I compared the ads.',tried:true,cases:{}};
+   assert.equal(flow.generate(cfg,s),false);
+   const [a,b]=cfg.cases;
+   assert.equal(a,2*(i-6)+1);assert.equal(b,a+1);
+   s.cases[a]=true;assert.equal(flow.generate(cfg,s),false);
+   s.cases[b]=true;assert.equal(flow.generate(cfg,s),true);
+   assert.equal(s.code,'M6L0'+(i+1));
+ }
+});

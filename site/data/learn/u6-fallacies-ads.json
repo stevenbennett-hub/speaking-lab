@@ -1,31 +1,19 @@
 {
   "schema": 1,
   "id": "u6-fallacies-ads",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "status": "draft",
   "review": {
     "en": "draft",
     "es": "draft"
   },
-  "updated": "2026-11-25",
+  "updated": "2026-12-22",
   "changes": [
     {
-      "version": "0.1.0",
-      "date": "2026-11-25",
-      "by": "ChatGPT",
-      "note": "C7 original bilingual draft; proposed placement w14d2; localized instructional graphics."
-    },
-    {
-      "version": "0.1.1",
-      "date": "2026-11-25",
-      "by": "Claude (directed by Mr. Bennett, Nov 25, 2026)",
-      "note": "C6/C7 review (directed by Mr. Bennett): diagram files carry lang, an SVG title id and a description (the card's alt text); distinct titles replace the repeated \"Compare storytelling choices\" (visible heading, SVG title, alt text); doubled final periods in alt text corrected. No other content change."
-    },
-    {
-      "version": "0.1.2",
-      "date": "2026-11-27",
-      "by": "ChatGPT / Claude integration",
-      "note": "C10.10: added draft persuasive-speaking illustration(s) (c01); no instructional content changed."
+      "version": "0.2.0",
+      "date": "2026-12-22",
+      "by": "Scout",
+      "note": "Paired Ad Detective investigations for the development preview."
     }
   ],
   "authors": [
@@ -39,20 +27,20 @@
     }
   ],
   "title": {
-    "en": "Spot and repair weak arguments",
-    "es": "Detectar y corregir argumentos débiles"
+    "en": "Ad Detective: Emotional Appeals & Credibility",
+    "es": "Ad Detective: Emoción y credibilidad"
   },
   "summary": {
-    "en": "How can we turn a misleading appeal into a fair argument?",
-    "es": "¿Cómo convertimos una apelación engañosa en un argumento justo?"
+    "en": "I can separate how an ad makes me feel from what it proves.",
+    "es": "Puedo distinguir entre lo que me hace sentir un anuncio y lo que demuestra."
   },
   "essentialQuestion": {
-    "en": "How can we turn a misleading appeal into a fair argument?",
-    "es": "¿Cómo convertimos una apelación engañosa en un argumento justo?"
+    "en": "How does an ad earn your trust?",
+    "es": "¿Cómo se gana tu confianza un anuncio?"
   },
   "minutes": {
-    "hs": 8,
-    "col": 10
+    "hs": 35,
+    "col": 40
   },
   "path": "all",
   "alignment": {
@@ -69,35 +57,35 @@
   },
   "objectives": {
     "learn": {
-      "en": "I can find weak reasoning in real ads and posts and rewrite it as a fair argument.",
-      "es": "Puedo encontrar razonamientos débiles en anuncios y publicaciones reales y reescribirlos como argumentos justos."
+      "en": "I can separate how an ad makes me feel from what it proves.",
+      "es": "Puedo distinguir entre lo que me hace sentir un anuncio y lo que demuestra."
     },
     "lang": {
-      "en": "I can explain a flaw with \"This is weak because ___.\"",
-      "es": "Puedo explicar una falla con \"Esto es débil porque ___\"."
+      "en": "I can explain how a sound or a speaker shapes my trust in a claim.",
+      "es": "Puedo explicar cómo un sonido o la persona que habla influye en mi confianza en una afirmación."
     }
   },
   "vocabulary": [
     {
       "id": "term-1",
       "term": {
-        "en": "Bandwagon",
-        "es": "Apelación a la mayoría"
+        "en": "Emotional appeal",
+        "es": "Apelación a las emociones"
       },
       "def": {
-        "en": "Treating popularity as sufficient proof of a claim.",
-        "es": "Tratar la popularidad como prueba suficiente de una afirmación."
+        "en": "A choice that makes us feel something to influence a decision.",
+        "es": "Un recurso que provoca una emoción para influir en una decisión."
       }
     },
     {
       "id": "term-2",
       "term": {
-        "en": "Straw man",
-        "es": "Hombre de paja"
+        "en": "Credibility",
+        "es": "Credibilidad"
       },
       "def": {
-        "en": "Misrepresenting a position to make it easier to attack.",
-        "es": "Deformar una postura para que sea más fácil atacarla."
+        "en": "How much reason we have to trust a source on this particular question.",
+        "es": "Las razones que tenemos para confiar en una fuente sobre este tema específico."
       }
     }
   ],
@@ -175,45 +163,24 @@
       "id": "c01",
       "type": "intro",
       "heading": {
-        "en": "Spot and repair weak arguments",
-        "es": "Detectar y corregir argumentos débiles"
+        "en": "Ad Detective: Emotional Appeals & Credibility",
+        "es": "Ad Detective: Emoción y credibilidad"
       },
       "sourceIds": [
         "s1"
       ],
       "body": {
         "en": [
-          "How can we turn a misleading appeal into a fair argument?",
-          "Ads and posts may use emotional language, repetition, popularity and testimonials."
+          "Investigate two fictional ads. Watch each one, compare three moments, analyze the claim and write an evaluation. Your case notes stay in this browser."
         ],
         "es": [
-          "¿Cómo convertimos una apelación engañosa en un argumento justo?",
-          "Los anuncios y publicaciones pueden usar lenguaje emotivo, repetición, popularidad y testimonios."
+          "Investiga dos anuncios ficticios. Mira cada uno, compara tres momentos, analiza la afirmación y escribe una evaluación. Tus notas se guardan en este navegador."
         ]
       },
       "readingIds": [
         "r1",
         "r2"
-      ],
-      "image": {
-        "src": "media/learn/u6-fallacies-ads/u6-fallacies-ads-c01-c1010.webp",
-        "present": true,
-        "kind": "illustration",
-        "ai": true,
-        "alt": {
-          "en": "A student holding a printed page gestures toward a classmate who listens.",
-          "es": "Una estudiante que sostiene una hoja impresa gesticula ante un compañero que escucha."
-        },
-        "caption": {
-          "en": "Illustration of peer analysis: use an assigned Ad Detective example or teacher-provided advertisement to identify and repair a weak argument. No actual advertisement is depicted.",
-          "es": "Ilustración de análisis entre compañeros: usa un ejemplo asignado de Ad Detective o un anuncio proporcionado por el profesor para detectar y corregir un argumento débil. No se muestra un anuncio real."
-        },
-        "credit": "AI-generated illustration (ChatGPT image generation); fictional people and settings, not Wyandotte students.",
-        "license": "original",
-        "layout": "hero",
-        "width": 1672,
-        "height": 941
-      }
+      ]
     },
     {
       "id": "c02",
@@ -232,10 +199,10 @@
       "mll": {
         "frames": {
           "en": [
-            "The ad claims ___; it would need evidence of ___; a fair version is ___."
+            "The music makes me feel ___, but I still need ___ to believe the claim."
           ],
           "es": [
-            "El anuncio afirma ___; necesitaría evidencia de ___; una versión justa es ___."
+            "La música me hace sentir ___, pero aún necesito ___ para creer la afirmación."
           ]
         }
       }
@@ -244,8 +211,8 @@
       "id": "c03",
       "type": "concept",
       "heading": {
-        "en": "Analyze an appeal fairly",
-        "es": "Analiza una apelación con justicia"
+        "en": "Listen twice",
+        "es": "Escucha dos veces"
       },
       "sourceIds": [
         "s1",
@@ -254,242 +221,51 @@
       ],
       "body": {
         "en": [
-          "Ads and posts may use emotional language, repetition, popularity and testimonials. These techniques are not automatically fallacies. Ask whether the appeal is being used as adequate evidence for a conclusion. A celebrity can describe personal experience but does not automatically have relevant expertise."
+          "Imagine a school fundraiser video. A violin plays as an empty shelf fills with books. The music makes you feel hopeful. Does it tell you how many books your donation buys?",
+          "Now a librarian speaks. She can explain what students borrow. To check the cost per book, ask for a receipt. Match the evidence to the exact promise."
         ],
         "es": [
-          "Los anuncios y publicaciones pueden usar lenguaje emotivo, repetición, popularidad y testimonios. Estas técnicas no son automáticamente falacias. Pregunta si se usa la apelación como evidencia suficiente para una conclusión. Una celebridad puede describir su experiencia personal, pero no posee automáticamente conocimientos pertinentes."
+          "Imagina un video de una colecta escolar. Suena un violín mientras un estante vacío se llena de libros. La música te da esperanza. ¿Te dice cuántos libros compra tu donación?",
+          "Ahora habla una bibliotecaria. Puede explicar qué libros pide el alumnado. Para verificar el costo por libro, pide un recibo. Busca pruebas que correspondan a la promesa exacta."
         ]
-      },
-      "image": {
-        "src": {
-          "en": "media/learn/u6-fallacies-ads/concept-1.en.svg",
-          "es": "media/learn/u6-fallacies-ads/concept-1.es.svg"
-        },
-        "present": true,
-        "kind": "diagram",
-        "alt": {
-          "en": "Analyze an appeal fairly: Popularity claim; Missing evidence; Fair rewrite.",
-          "es": "Analiza una apelación con justicia: Afirmación de popularidad; Evidencia faltante; Reformulación justa."
-        },
-        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
-        "license": "original"
       }
     },
     {
-      "id": "c04",
       "type": "concept",
+      "id": "c04",
       "heading": {
-        "en": "Repair the reasoning",
-        "es": "Corrige el razonamiento"
+        "en": "The Emotional Hook",
+        "es": "El gancho emocional"
       },
-      "sourceIds": [
-        "s1",
-        "s2",
-        "s3"
-      ],
       "body": {
         "en": [
-          "Identify the actual claim, the evidence offered and the missing link. Rewrite the claim so it matches what the evidence can establish. A bandwagon claim needs evidence of quality or effectiveness, not simply popularity. A straw man should be replaced by an accurate account of the opposing position and a response to it."
+          "Watch the ad and use the transcript to identify specific evidence."
         ],
         "es": [
-          "Identifica la afirmación real, la evidencia ofrecida y la conexión que falta. Reescribe la afirmación para que coincida con lo que la evidencia puede establecer. Una apelación a la mayoría necesita evidencia de calidad o eficacia, no solo popularidad. Sustituye un hombre de paja por una descripción fiel de la postura contraria y una respuesta a ella."
+          "Mira el anuncio y usa la transcripción para identificar pruebas concretas."
         ]
-      },
-      "image": {
-        "src": {
-          "en": "media/learn/u6-fallacies-ads/concept-2.en.svg",
-          "es": "media/learn/u6-fallacies-ads/concept-2.es.svg"
-        },
-        "present": true,
-        "kind": "diagram",
-        "alt": {
-          "en": "Repair the reasoning: Weak ad; Evidence-based ad; Everyone uses it. Best choice!; Compare features and costs.",
-          "es": "Corrige el razonamiento: Anuncio débil; Anuncio con evidencia; Todos lo usan. ¡La mejor opción!; Compara funciones y costos."
-        },
-        "credit": "Original vector artwork by ChatGPT for The Speaking Lab",
-        "license": "original"
-      },
-      "pick": {
-        "label": {
-          "en": "Try it · Repair the counterargument",
-          "es": "Inténtalo · Corrige el contraargumento"
-        },
-        "bridge": {
-          "en": "From Building a thesis and arguments: your thesis supports a one-semester pilot of a 5:30 p.m. bus. Every persuasive speech must answer the strongest counterargument, so first state it fairly.",
-          "es": "De «Construir una tesis y argumentos»: tu tesis apoya una prueba piloto de un semestre de un autobús a las 5:30 p. m. Todo discurso persuasivo debe responder al contraargumento más fuerte, así que primero exprésalo con justicia."
-        },
-        "questionLabel": {
-          "en": "Practice question:",
-          "es": "Pregunta de práctica:"
-        },
-        "question": {
-          "en": "Should our school add a 5:30 p.m. activity bus?",
-          "es": "¿Debería nuestra escuela agregar un autobús de actividades a las 5:30 p. m.?"
-        },
-        "note": {
-          "en": "The school, the people and every source and number in this exercise are fictional practice. Your speech answers your ProCon question with sources you verify.",
-          "es": "La escuela, las personas y todas las fuentes y cifras de este ejercicio son práctica ficticia. Tu discurso responde a tu pregunta de ProCon con fuentes que verificas."
-        },
-        "passage": {
-          "label": {
-            "en": "First version of the counterargument (practice)",
-            "es": "Primera versión del contraargumento (práctica)"
-          },
-          "text": {
-            "en": "“Some people say we shouldn't get the bus, but they just don't care about the students who stay late.”",
-            "es": "«Algunas personas dicen que no deberíamos tener el autobús, pero simplemente no les importan los estudiantes que se quedan tarde»."
-          }
-        },
-        "revealLabel": {
-          "en": "See feedback",
-          "es": "Ver retroalimentación"
-        },
-        "feedbackLabel": {
-          "en": "Feedback on your choice",
-          "es": "Retroalimentación sobre tu elección"
-        },
-        "modelLabel": {
-          "en": "Model response",
-          "es": "Respuesta modelo"
-        },
-        "practiceTag": {
-          "en": "Practice example",
-          "es": "Ejemplo de práctica"
-        },
-        "choose": {
-          "en": "Choose the version that a supporter of the other side would recognize.",
-          "es": "Elige la versión que reconocería alguien que apoya la otra postura."
-        },
-        "items": [
-          {
-            "id": "A",
-            "title": {
-              "en": "Some families and board members worry that a new route would use money the district needs for other programs.",
-              "es": "Algunas familias y miembros de la junta temen que una nueva ruta use dinero que el distrito necesita para otros programas."
-            },
-            "feedback": {
-              "en": "You chose A. It names a real concern, cost, the way its supporters would say it. Now you can answer it with evidence.",
-              "es": "Elegiste A. Nombra una preocupación real, el costo, como la diría quien la defiende. Ahora puedes responderla con evidencia."
-            }
-          },
-          {
-            "id": "B",
-            "title": {
-              "en": "Opponents think students should never be allowed to stay after school for any reason at all, not even one time.",
-              "es": "Quienes se oponen piensan que nunca se debería permitir que los estudiantes se queden después de clases por ningún motivo, ni una sola vez."
-            },
-            "feedback": {
-              "en": "You chose B. That's a straw man: an extreme version no real opponent holds, so it's easy to knock down and proves nothing.",
-              "es": "Elegiste B. Es un hombre de paja: una versión extrema que nadie sostiene en realidad; es fácil de derribar y no demuestra nada."
-            }
-          },
-          {
-            "id": "C",
-            "title": {
-              "en": "Opponents just hate change and want everything at our school to stay exactly the way it was.",
-              "es": "Quienes se oponen simplemente odian el cambio y quieren que todo en nuestra escuela siga exactamente igual."
-            },
-            "feedback": {
-              "en": "You chose C. It still attacks motives instead of stating a reason. Listeners who disagree with you would not recognize themselves in it.",
-              "es": "Elegiste C. Sigue atacando motivos en lugar de expresar una razón. El público que no está de acuerdo contigo no se reconocería en ella."
-            }
-          }
-        ],
-        "clues": {
-          "legend": {
-            "en": "What is the problem in the first version?",
-            "es": "¿Cuál es el problema de la primera versión?"
-          },
-          "options": [
-            {
-              "id": "adhominem",
-              "label": {
-                "en": "It attacks people's motives (ad hominem)",
-                "es": "Ataca los motivos de las personas (ad hominem)"
-              },
-              "feedback": {
-                "en": "Yes. “They just don't care” attacks the people instead of answering their reason.",
-                "es": "Sí. «Simplemente no les importa» ataca a las personas en lugar de responder a su razón."
-              }
-            },
-            {
-              "id": "bandwagon",
-              "label": {
-                "en": "It relies on popularity (bandwagon)",
-                "es": "Se apoya en la popularidad (efecto arrastre)"
-              },
-              "feedback": {
-                "en": "Bandwagon says something is right because many people believe it. The first version doesn't do that.",
-                "es": "El efecto arrastre dice que algo es cierto porque mucha gente lo cree. La primera versión no hace eso."
-              }
-            },
-            {
-              "id": "falsecause",
-              "label": {
-                "en": "It assumes one thing caused another (false cause)",
-                "es": "Supone que una cosa causó otra (causa falsa)"
-              },
-              "feedback": {
-                "en": "False cause assumes causation from sequence. The first version makes no cause-and-effect claim.",
-                "es": "La causa falsa supone una causa por el orden de los hechos. La primera versión no afirma ninguna relación de causa y efecto."
-              }
-            }
-          ]
-        },
-        "needChoose": {
-          "en": "Choose a version of the objection first.",
-          "es": "Primero elige una versión de la objeción."
-        },
-        "needClue": {
-          "en": "Now name the problem in the first version.",
-          "es": "Ahora nombra el problema de la primera versión."
-        },
-        "model": {
-          "en": "Use A, then acknowledge it out loud: “That is a real concern.” Stating the objection fairly earns trust, and it gives you something real to answer.",
-          "es": "Usa A y luego reconócela en voz alta: «Es una preocupación real». Expresar la objeción con justicia genera confianza y te da algo real que responder."
-        },
-        "next": {
-          "en": "Later, in Counterarguments and respectful rebuttals: answer this cost objection with reasons and evidence.",
-          "es": "Más adelante, en «Contraargumentos y refutaciones respetuosas»: responde a esta objeción sobre el costo con razones y evidencia."
-        },
-        "status": "draft",
-        "source": "Claude draft (Dec 12, 2026) for the private Module 6 objection-path checkpoint: continues the lessons' own hypothetical later-activity-bus example with fictional practice sources and numbers. Not from Mr. Bennett's package; needs his approval.",
-        "translation": "Claude draft (Dec 12, 2026). Fluent Spanish review pending."
-      }
-    },
-    {
-      "id": "c05",
-      "type": "example",
-      "heading": {
-        "en": "Compare the examples",
-        "es": "Compara los ejemplos"
       },
       "sourceIds": [
         "s1"
-      ],
-      "examples": [
-        {
-          "kind": "example",
-          "text": {
-            "en": "Many students use this planner; compare its features and actual usefulness before deciding.",
-            "es": "Muchos estudiantes usan esta agenda; compara sus funciones y utilidad real antes de decidir."
-          },
-          "why": {
-            "en": "Popularity may be relevant context, but effectiveness requires evidence.",
-            "es": "La popularidad puede ser contexto pertinente, pero la eficacia exige evidencia."
-          }
-        },
-        {
-          "kind": "nonExample",
-          "text": {
-            "en": "Everyone uses this planner, so it must be the best.",
-            "es": "Todos usan esta agenda, así que debe ser la mejor."
-          },
-          "why": {
-            "en": "Popularity alone does not establish quality.",
-            "es": "La popularidad por sí sola no demuestra calidad."
-          }
-        }
+      ]
+    },
+    {
+      "type": "concept",
+      "id": "c05",
+      "heading": {
+        "en": "Trust Me, I'm an Expert",
+        "es": "Confía en mí, soy experto"
+      },
+      "body": {
+        "en": [
+          "Watch the ad and use the transcript to identify specific evidence."
+        ],
+        "es": [
+          "Mira el anuncio y usa la transcripción para identificar pruebas concretas."
+        ]
+      },
+      "sourceIds": [
+        "s1"
       ]
     },
     {
@@ -506,50 +282,50 @@
         "id": "k1",
         "kind": "single",
         "prompt": {
-          "en": "Which revision fixes the bandwagon reasoning?",
-          "es": "¿Qué revisión corrige la apelación a la mayoría?"
+          "en": "What can the rising music establish?",
+          "es": "¿Qué puede comunicar la música que va subiendo de volumen?"
         },
         "options": [
           {
             "id": "a",
             "text": {
-              "en": "Compare the planner’s features, cost and relevant evidence of usefulness.",
-              "es": "Compara funciones, costo y evidencia pertinente de utilidad de la agenda."
+              "en": "The drink caused the win.",
+              "es": "La bebida causó la victoria."
             },
-            "correct": true,
+            "correct": false,
             "feedback": {
-              "en": "Relevant evidence can support a qualified comparison.",
-              "es": "La evidencia pertinente puede apoyar una comparación matizada."
+              "en": "Music creates a mood. It cannot isolate the effect of a drink.",
+              "es": "La música crea un ambiente. No permite aislar el efecto de una bebida."
             }
           },
           {
             "id": "b",
             "text": {
-              "en": "Say even more people use it.",
-              "es": "Di que aún más personas la usan."
+              "en": "The race feels dramatic.",
+              "es": "La carrera se siente emocionante."
             },
-            "correct": false,
+            "correct": true,
             "feedback": {
-              "en": "More popularity is still not proof of quality.",
-              "es": "Más popularidad sigue sin demostrar calidad."
+              "en": "Music creates a mood. It cannot isolate the effect of a drink.",
+              "es": "La música crea un ambiente. No permite aislar el efecto de una bebida."
             }
           },
           {
             "id": "c",
             "text": {
-              "en": "Claim that popular products are always poor.",
-              "es": "Afirma que los productos populares siempre son malos."
+              "en": "The product is safe.",
+              "es": "El producto es seguro."
             },
             "correct": false,
             "feedback": {
-              "en": "Rejecting popularity alone does not prove the opposite.",
-              "es": "Rechazar la popularidad por sí sola no demuestra lo contrario."
+              "en": "Music creates a mood. It cannot isolate the effect of a drink.",
+              "es": "La música crea un ambiente. No permite aislar el efecto de una bebida."
             }
           }
         ],
         "explanation": {
-          "en": "Relevant evidence can support a qualified comparison.",
-          "es": "La evidencia pertinente puede apoyar una comparación matizada."
+          "en": "Music creates a mood. It cannot isolate the effect of a drink.",
+          "es": "La música crea un ambiente. No permite aislar el efecto de una bebida."
         }
       }
     },
@@ -566,59 +342,17 @@
       "mode": "partner",
       "minutes": 2,
       "prompt": {
-        "en": "Use an assigned Ad Detective example or a teacher-provided ad. Identify the claim and the missing evidence, then offer a fair rewrite to a partner.",
-        "es": "Usa un ejemplo asignado de Ad Detective o un anuncio proporcionado por el profesor. Identifica la afirmación y la evidencia faltante; ofrece una reformulación justa a un compañero."
+        "en": "Use a detail from each case to explain your judgment to a partner.",
+        "es": "Usa un detalle de cada caso para explicar tu opinión a un compañero."
       },
       "frames": {
         "en": [
-          "The ad claims ___; it would need evidence of ___; a fair version is ___."
+          "The music makes me feel ___, but I still need ___ to believe the claim."
         ],
         "es": [
-          "El anuncio afirma ___; necesitaría evidencia de ___; una versión justa es ___."
+          "La música me hace sentir ___, pero aún necesito ___ para creer la afirmación."
         ]
       }
-    },
-    {
-      "id": "c08",
-      "type": "concept",
-      "heading": {
-        "en": "College: analyze your choices",
-        "es": "Universidad: analiza tus decisiones"
-      },
-      "sourceIds": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "path": "col",
-      "body": {
-        "en": [
-          "Distinguish an appeal’s rhetorical effectiveness from its evidential adequacy. Evaluate whether a testimonial is representative, independently verifiable and relevant to the precise claim. Rewrite it without overstating what the testimony proves."
-        ],
-        "es": [
-          "Distingue la eficacia retórica de una apelación de la suficiencia de su evidencia. Evalúa si un testimonio es representativo, verificable de manera independiente y pertinente para la afirmación concreta. Reescríbelo sin exagerar lo que demuestra."
-        ]
-      }
-    },
-    {
-      "id": "c10",
-      "type": "lab",
-      "heading": {
-        "en": "Optional lab connection",
-        "es": "Conexión opcional con el laboratorio"
-      },
-      "sourceIds": [
-        "s1"
-      ],
-      "links": [
-        {
-          "lab": "plab",
-          "why": {
-            "en": "Practice analyzing persuasive appeals in the existing lab.",
-            "es": "Practica el análisis de apelaciones persuasivas en el laboratorio existente."
-          }
-        }
-      ]
     },
     {
       "id": "c09",
@@ -632,12 +366,12 @@
       ],
       "points": {
         "en": [
-          "Relevant evidence can support a qualified comparison.",
-          "Diagnose the reasoning and improve the claim."
+          "Music creates a mood. It cannot isolate the effect of a drink.",
+          "Compare performance under similar conditions. Clothing alone tells us little about the test."
         ],
         "es": [
-          "La evidencia pertinente puede apoyar una comparación matizada.",
-          "Diagnostica el razonamiento y mejora la afirmación."
+          "La música crea un ambiente. No permite aislar el efecto de una bebida.",
+          "Compara el desempeño en condiciones similares. La ropa por sí sola dice poco sobre la prueba."
         ]
       }
     }

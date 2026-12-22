@@ -1,0 +1,379 @@
+{
+  "schema": 1,
+  "id": "u6-ad-ethical-persuasion",
+  "version": "0.2.0",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-12-22",
+  "changes": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-22",
+      "by": "Scout",
+      "note": "Paired Ad Detective investigations for the development preview."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Ad Detective: Misleading Evidence & Ethical Persuasion",
+    "es": "Ad Detective: Evidencia engañosa y persuasión ética"
+  },
+  "summary": {
+    "en": "I can explain what a statistic leaves out and limit a claim to the evidence.",
+    "es": "Puedo explicar qué omite una estadística y limitar una afirmación a lo que demuestran las pruebas."
+  },
+  "essentialQuestion": {
+    "en": "How can you persuade without exaggerating?",
+    "es": "¿Cómo puedes persuadir sin exagerar?"
+  },
+  "minutes": {
+    "hs": 35,
+    "col": 40
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 6,
+    "module": "persuasive",
+    "topic": "ad-ethical-persuasion",
+    "textbook": [
+      {
+        "chapter": 14
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can explain what a statistic leaves out and limit a claim to the evidence.",
+      "es": "Puedo explicar qué omite una estadística y limitar una afirmación a lo que demuestran las pruebas."
+    },
+    "lang": {
+      "en": "I can deliver an honest pitch and explain one promise I changed.",
+      "es": "Puedo presentar una propuesta honesta y explicar una promesa que cambié."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "term": {
+        "en": "Sample",
+        "es": "Muestra"
+      },
+      "def": {
+        "en": "The people or items actually studied.",
+        "es": "Las personas o los elementos que se estudiaron."
+      }
+    },
+    {
+      "id": "term-2",
+      "term": {
+        "en": "Qualified claim",
+        "es": "Afirmación matizada"
+      },
+      "def": {
+        "en": "A statement that says when, for whom or under what conditions it holds.",
+        "es": "Una afirmación que indica cuándo, para quién o en qué condiciones se cumple."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts) — Chapter 14: Logical Reasoning",
+      "author": "Kris Barton and Barbara G. Tucker, via GALILEO Open Learning Materials",
+      "publisher": "Open textbook registry",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/14:_Logical_Reasoning",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Edition 4.2 (OpenALG Manifold) — Chapter 14: Logical Reasoning",
+      "author": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
+      "publisher": "Open textbook registry",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/eeac0a9a-bf33-4c56-8da7-6b2230af5c8e",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 14,
+      "title": {
+        "en": "Logical Reasoning",
+        "es": "Logical Reasoning (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/14:_Logical_Reasoning",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 14,
+      "title": {
+        "en": "Logical Reasoning",
+        "es": "Logical Reasoning (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/eeac0a9a-bf33-4c56-8da7-6b2230af5c8e",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Ad Detective: Misleading Evidence & Ethical Persuasion",
+        "es": "Ad Detective: Evidencia engañosa y persuasión ética"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "Investigate two fictional ads. Watch each one, compare three moments, analyze the claim and write an evaluation. Your case notes stay in this browser."
+        ],
+        "es": [
+          "Investiga dos anuncios ficticios. Mira cada uno, compara tres momentos, analiza la afirmación y escribe una evaluación. Tus notas se guardan en este navegador."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ]
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "term-1",
+        "term-2"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "Our evidence shows ___ for ___. It does not tell us ___."
+          ],
+          "es": [
+            "Las pruebas muestran ___ para ___. No nos dicen ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Read beyond the biggest number",
+        "es": "Mira más allá de la cifra más grande"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "In a practice survey, nine of ten volunteers liked a study group. “90% of students learn more” changes two things. Volunteers become all students, and liking something becomes learning more.",
+          "Try this instead. “Nine of the ten volunteers we asked liked the group. Come try one session.” Keep the invitation. Remove the guarantee. When a graph looks dramatic, check where its scale starts."
+        ],
+        "es": [
+          "En una encuesta de práctica, a nueve de diez voluntarios les gustó un grupo de estudio. “El 90 % del alumnado aprende más” cambia dos cosas. Los voluntarios pasan a representar a todos y el gusto se convierte en aprendizaje.",
+          "Prueba con “A nueve de los diez voluntarios que consultamos les gustó el grupo. Ven a probar una sesión”. Conserva la invitación y elimina la garantía. Si una gráfica parece espectacular, revisa dónde empieza la escala."
+        ]
+      }
+    },
+    {
+      "type": "concept",
+      "id": "c04",
+      "heading": {
+        "en": "Numbers Don’t Lie—or Do They?",
+        "es": "Los números no mienten… ¿o sí?"
+      },
+      "body": {
+        "en": [
+          "Watch the ad and use the transcript to identify specific evidence."
+        ],
+        "es": [
+          "Mira el anuncio y usa la transcripción para identificar pruebas concretas."
+        ]
+      },
+      "sourceIds": [
+        "s1"
+      ]
+    },
+    {
+      "type": "concept",
+      "id": "c05",
+      "heading": {
+        "en": "Become the Advertiser",
+        "es": "Conviértete en publicista"
+      },
+      "body": {
+        "en": [
+          "Watch the ad and use the transcript to identify specific evidence."
+        ],
+        "es": [
+          "Mira el anuncio y usa la transcripción para identificar pruebas concretas."
+        ]
+      },
+      "sourceIds": [
+        "s1"
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "What should you ask about “nine out of ten”?",
+          "es": "¿Qué debes preguntar sobre “nueve de cada diez”?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Who designed the logo?",
+              "es": "¿Quién diseñó el logotipo?"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The sample and wording determine what the result can support.",
+              "es": "La muestra y la pregunta determinan qué se puede concluir."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Who was asked and what was the question?",
+              "es": "¿A quiénes se les preguntó y cuál fue la pregunta?"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The sample and wording determine what the result can support.",
+              "es": "La muestra y la pregunta determinan qué se puede concluir."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Which bar is teal?",
+              "es": "¿Qué barra es verde azulada?"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The sample and wording determine what the result can support.",
+              "es": "La muestra y la pregunta determinan qué se puede concluir."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "The sample and wording determine what the result can support.",
+          "es": "La muestra y la pregunta determinan qué se puede concluir."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it with a partner",
+        "es": "Pruébalo con un compañero"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Use a detail from each case to explain your judgment to a partner.",
+        "es": "Usa un detalle de cada caso para explicar tu opinión a un compañero."
+      },
+      "frames": {
+        "en": [
+          "Our evidence shows ___ for ___. It does not tell us ___."
+        ],
+        "es": [
+          "Las pruebas muestran ___ para ___. No nos dicen ___."
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "The sample and wording determine what the result can support.",
+          "A visible reminder supports a feature claim. It cannot prove a lifetime guarantee."
+        ],
+        "es": [
+          "La muestra y la pregunta determinan qué se puede concluir.",
+          "Un recordatorio visible demuestra una función. No prueba que dure toda la vida."
+        ]
+      }
+    }
+  ]
+}

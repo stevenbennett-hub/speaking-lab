@@ -1,0 +1,379 @@
+{
+  "schema": 1,
+  "id": "u6-ad-social-pressure",
+  "version": "0.2.0",
+  "status": "draft",
+  "review": {
+    "en": "draft",
+    "es": "draft"
+  },
+  "updated": "2026-12-22",
+  "changes": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-22",
+      "by": "Scout",
+      "note": "Paired Ad Detective investigations for the development preview."
+    }
+  ],
+  "authors": [
+    {
+      "role": "curriculum",
+      "name": "ChatGPT"
+    },
+    {
+      "role": "translation",
+      "name": "ChatGPT"
+    }
+  ],
+  "title": {
+    "en": "Ad Detective: Social Pressure & Logical Fallacies",
+    "es": "Ad Detective: Presión social y falacias lógicas"
+  },
+  "summary": {
+    "en": "I can spot when an ad uses popularity as proof or hides another option.",
+    "es": "Puedo detectar cuándo un anuncio usa la popularidad como prueba u oculta otra opción."
+  },
+  "essentialQuestion": {
+    "en": "What choice did the ad leave out?",
+    "es": "¿Qué opción omitió el anuncio?"
+  },
+  "minutes": {
+    "hs": 35,
+    "col": 40
+  },
+  "path": "all",
+  "alignment": {
+    "unit": 6,
+    "module": "persuasive",
+    "topic": "ad-social-pressure",
+    "textbook": [
+      {
+        "chapter": 14
+      }
+    ],
+    "related": [],
+    "standards": []
+  },
+  "objectives": {
+    "learn": {
+      "en": "I can spot when an ad uses popularity as proof or hides another option.",
+      "es": "Puedo detectar cuándo un anuncio usa la popularidad como prueba u oculta otra opción."
+    },
+    "lang": {
+      "en": "I can name a missing choice and make a fairer comparison aloud.",
+      "es": "Puedo nombrar una opción omitida y hacer una comparación más justa en voz alta."
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "term-1",
+      "term": {
+        "en": "Bandwagon",
+        "es": "Apelación a la mayoría"
+      },
+      "def": {
+        "en": "Treating popularity as proof that something works.",
+        "es": "Usar la popularidad como prueba de que algo funciona."
+      }
+    },
+    {
+      "id": "term-2",
+      "term": {
+        "en": "False choice",
+        "es": "Falsa elección"
+      },
+      "def": {
+        "en": "Making two options sound like the only possibilities when others exist.",
+        "es": "Presentar dos opciones como las únicas posibles cuando existen otras."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "original",
+      "title": "Original instructional writing and visual design for The Speaking Lab",
+      "author": "ChatGPT",
+      "license": "original",
+      "use": "written",
+      "notes": "Original teaching examples and graphics; aligned with existing pacing. No legacy slides reproduced."
+    },
+    {
+      "id": "s2",
+      "type": "textbook",
+      "title": "Exploring Public Speaking 4e (LibreTexts) — Chapter 14: Logical Reasoning",
+      "author": "Kris Barton and Barbara G. Tucker, via GALILEO Open Learning Materials",
+      "publisher": "Open textbook registry",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/14:_Logical_Reasoning",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    },
+    {
+      "id": "s3",
+      "type": "textbook",
+      "title": "Exploring Public Speaking, Edition 4.2 (OpenALG Manifold) — Chapter 14: Logical Reasoning",
+      "author": "Barbara G. Tucker (primary author and editor) and Matthew LeHew (editor), University System of Georgia, 2023",
+      "publisher": "Open textbook registry",
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/eeac0a9a-bf33-4c56-8da7-6b2230af5c8e",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "use": "aligned",
+      "notes": "Chapter-level alignment from existing registry; original synthesis. No section-level verification claimed."
+    }
+  ],
+  "readings": [
+    {
+      "id": "r1",
+      "edition": "libretexts-4e",
+      "path": "hs",
+      "role": "explore",
+      "chapter": 14,
+      "title": {
+        "en": "Logical Reasoning",
+        "es": "Logical Reasoning (en inglés)"
+      },
+      "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Exploring_Public_Speaking_4e_(Barton_and_Tucker)/14:_Logical_Reasoning",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    },
+    {
+      "id": "r2",
+      "edition": "manifold-4.2",
+      "path": "col",
+      "role": "explore",
+      "chapter": 14,
+      "title": {
+        "en": "Logical Reasoning",
+        "es": "Logical Reasoning (en inglés)"
+      },
+      "url": "https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/eeac0a9a-bf33-4c56-8da7-6b2230af5c8e",
+      "why": {
+        "en": "Explore the related chapter; this does not add an assignment.",
+        "es": "Explora el capítulo relacionado; no añade una tarea."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "c01",
+      "type": "intro",
+      "heading": {
+        "en": "Ad Detective: Social Pressure & Logical Fallacies",
+        "es": "Ad Detective: Presión social y falacias lógicas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "body": {
+        "en": [
+          "Investigate two fictional ads. Watch each one, compare three moments, analyze the claim and write an evaluation. Your case notes stay in this browser."
+        ],
+        "es": [
+          "Investiga dos anuncios ficticios. Mira cada uno, compara tres momentos, analiza la afirmación y escribe una evaluación. Tus notas se guardan en este navegador."
+        ]
+      },
+      "readingIds": [
+        "r1",
+        "r2"
+      ]
+    },
+    {
+      "id": "c02",
+      "type": "vocabulary",
+      "heading": {
+        "en": "Words for today",
+        "es": "Palabras de hoy"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "terms": [
+        "term-1",
+        "term-2"
+      ],
+      "mll": {
+        "frames": {
+          "en": [
+            "The ad assumes ___. Another option would be ___ because ___."
+          ],
+          "es": [
+            "El anuncio da por hecho que ___. Otra opción sería ___ porque ___."
+          ]
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "type": "concept",
+      "heading": {
+        "en": "Look for the missing option",
+        "es": "Busca la opción que falta"
+      },
+      "sourceIds": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "body": {
+        "en": [
+          "“Everyone uses this planner. Buy it or fail.” Pause after the first sentence. Knowing who uses a planner tells you how popular it is. What evidence would show it helps people meet deadlines?",
+          "Try a third option. A free calendar might work too. A fair pitch could say, “If you like writing things down, this planner puts the whole week on one page.”"
+        ],
+        "es": [
+          "“Todos usan esta agenda. Cómprala o reprueba”. Haz una pausa después de la primera oración. Saber quién la usa indica si es popular. ¿Qué probaría que ayuda a entregar el trabajo a tiempo?",
+          "Propón otra opción. Un calendario gratuito también podría servir. Una propuesta justa sería “Si te gusta escribir a mano, esta agenda muestra toda la semana en una página”."
+        ]
+      }
+    },
+    {
+      "type": "concept",
+      "id": "c04",
+      "heading": {
+        "en": "Everybody's Buying It",
+        "es": "Todos lo están comprando"
+      },
+      "body": {
+        "en": [
+          "Watch the ad and use the transcript to identify specific evidence."
+        ],
+        "es": [
+          "Mira el anuncio y usa la transcripción para identificar pruebas concretas."
+        ]
+      },
+      "sourceIds": [
+        "s1"
+      ]
+    },
+    {
+      "type": "concept",
+      "id": "c05",
+      "heading": {
+        "en": "The False Choice",
+        "es": "La falsa elección"
+      },
+      "body": {
+        "en": [
+          "Watch the ad and use the transcript to identify specific evidence."
+        ],
+        "es": [
+          "Mira el anuncio y usa la transcripción para identificar pruebas concretas."
+        ]
+      },
+      "sourceIds": [
+        "s1"
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "check",
+      "heading": {
+        "en": "Check your understanding",
+        "es": "Comprueba tu comprensión"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "check": {
+        "id": "k1",
+        "kind": "single",
+        "prompt": {
+          "en": "Everyone on the court wears the shoes. What does that show?",
+          "es": "Todos en la cancha llevan esos tenis. ¿Qué demuestra eso?"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "The group wears them.",
+              "es": "El grupo los usa."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Seeing a group wear a shoe tells us nothing about injury rates or fit.",
+              "es": "Ver a un grupo usar unos tenis no revela las tasas de lesiones ni cómo le quedan a cada persona."
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "They prevent injuries.",
+              "es": "Evitan lesiones."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Seeing a group wear a shoe tells us nothing about injury rates or fit.",
+              "es": "Ver a un grupo usar unos tenis no revela las tasas de lesiones ni cómo le quedan a cada persona."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "They fit every foot.",
+              "es": "Le quedan bien a todo el mundo."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Seeing a group wear a shoe tells us nothing about injury rates or fit.",
+              "es": "Ver a un grupo usar unos tenis no revela las tasas de lesiones ni cómo le quedan a cada persona."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Seeing a group wear a shoe tells us nothing about injury rates or fit.",
+          "es": "Ver a un grupo usar unos tenis no revela las tasas de lesiones ni cómo le quedan a cada persona."
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "type": "practice",
+      "heading": {
+        "en": "Try it with a partner",
+        "es": "Pruébalo con un compañero"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "mode": "partner",
+      "minutes": 2,
+      "prompt": {
+        "en": "Use a detail from each case to explain your judgment to a partner.",
+        "es": "Usa un detalle de cada caso para explicar tu opinión a un compañero."
+      },
+      "frames": {
+        "en": [
+          "The ad assumes ___. Another option would be ___ because ___."
+        ],
+        "es": [
+          "El anuncio da por hecho que ___. Otra opción sería ___ porque ___."
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "type": "takeaways",
+      "heading": {
+        "en": "Keep these ideas",
+        "es": "Recuerda estas ideas"
+      },
+      "sourceIds": [
+        "s1"
+      ],
+      "points": {
+        "en": [
+          "Seeing a group wear a shoe tells us nothing about injury rates or fit.",
+          "A student can succeed with paper. That possibility breaks the forced choice."
+        ],
+        "es": [
+          "Ver a un grupo usar unos tenis no revela las tasas de lesiones ni cómo le quedan a cada persona.",
+          "Se puede tener éxito con papel. Esa posibilidad rompe la falsa elección."
+        ]
+      }
+    }
+  ]
+}
