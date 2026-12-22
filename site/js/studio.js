@@ -104,7 +104,7 @@
   }
   function goalsPanel(L, id, first) {
     var eq = pick(L.essentialQuestion);
-    if (first) return '<section class="stu-objectives" data-stu-goals aria-labelledby="stu-goals-h"><p class="stu-tag">' + esc(Lx("Start here", "Empieza aquí")) + "</p>" + leadHtml(CFG.lessons[id] && CFG.lessons[id].lead) + '<h2 class="stu-h" id="stu-goals-h">' + esc(Lx("What will I learn?", "¿Qué voy a aprender?")) + "</h2>" +
+    if (first) return '<section class="stu-objectives" data-stu-goals aria-labelledby="stu-goals-h"><p class="stu-tag">' + esc(Lx("Start here", "Empieza aquí")) + "</p>" + (root.SLBuild && root.SLBuild.preview && id==="u1-transactional-communication" ? '<figure class="stu-lead"><img class="stu-leadimg" src="media/art/m1/why-mateo-960.webp" alt="'+esc(Lx("Mateo holds a note card as his classmates listen.","Mateo sostiene una tarjeta frente a sus compañeros."))+'"><figcaption>'+esc(Lx("During rehearsal, Jordan explains the project. Mateo silently points to another page.","Durante el ensayo, Jordan explica el proyecto. Mateo señala otra página sin decir nada."))+'</figcaption></figure>' : leadHtml(CFG.lessons[id] && CFG.lessons[id].lead)) + '<h2 class="stu-h" id="stu-goals-h">' + esc(Lx("What will I learn?", "¿Qué voy a aprender?")) + "</h2>" +
       (eq ? '<div class="stu-essential"><span class="stu-eyebrow">' + esc(Lx("Think about this", "Piensa en esto")) + '</span><p class="stu-question">' + esc(eq) + "</p></div>" : "") + pairHtml(L, id) + "</section>";
     return '<details class="stu-compact" data-stu-goals><summary>' + esc(Lx("View learning goals", "Ver metas de aprendizaje")) + "</summary>" + goalsHtml(L, id) + "</details>";
   }
@@ -200,7 +200,7 @@
     var stage = les.querySelector(".lr-stage"), art = stage && stage.querySelector("article.lr-card"), end = art && art.classList.contains("lr-end");
     if (stage && !les.querySelector("[data-stu-goals]")) stage.insertAdjacentHTML("beforebegin", goalsPanel(L, id, idx === "0"));
     // Dec 21 PRIVATE visual candidate: with a lead picture, the optional conversation moves below the first card (same element, so it still fills and plays).
-    var LD = CFG.lessons[id] && CFG.lessons[id].lead, cvs = LD && LD.convoBelow && idx === "0" ? les.querySelector("[data-cv-slot]") : null;
+    var LD = CFG.lessons[id] && CFG.lessons[id].lead, cvs = ((LD && LD.convoBelow) || (root.SLBuild && root.SLBuild.preview && /^u1-/.test(id))) && idx === "0" ? les.querySelector("[data-cv-slot]") : null;
     if (cvs && stage && !cvs.hasAttribute("data-stu-below")) { cvs.setAttribute("data-stu-below", ""); stage.parentNode.insertBefore(cvs, stage.nextSibling); }
     if (art && !end && idx === "0" && !LD && root.SLBuild && root.SLBuild.preview) {
       var top77=les.querySelector('[data-stu-goals] .stu-tag'), fig77=art.querySelector('figure.lr-figure--hero.lr-figure--scene');
