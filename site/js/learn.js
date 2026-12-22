@@ -3226,6 +3226,12 @@
     if (c.type === "practice" && c.symbolLab) out.push(symbolLabHtml(c.symbolLab, o, forPrint));
     // PRIVATE pilot (Dec 15): a Practice Studio placed on this card (js/practice-studio.js) replaces the card's prompt on screen;
     // print keeps the card's own text. The card's Continue rule is unchanged.
+    if (!forPrint && L && L.id === "u6-fallacies-ads" && c.id === "c07" && root.SLBuild && root.SLBuild.preview) {
+      var adEs = o.lang === "es";
+      out.push('<p><a class="btn" target="_blank" rel="noopener" href="ad-detective.html?lang=' + (adEs ? 'es' : 'en') + '">' +
+        (adEs ? 'Abrir Ad Detective para elegir un anuncio' : 'Open Ad Detective to choose an ad') +
+        ' ↗<span class="sr">' + (adEs ? ' (se abre en otra pestaña)' : ' (opens in a new tab)') + '</span></a></p>');
+    }
     if (c.type === "practice") out.push(!forPrint && L && L.id && root.SLPracticeStudio && root.SLPracticeStudio.covers(L.id, c.id) ? root.SLPracticeStudio.html(L.id, c, o) : practiceBody(c, o, forPrint, o.nextIndex));
     // TA1-14 (Nov 30, prototype): an optional Speaking Practice Reflection after the practice (js/practice.js); never required.
     if (c.type === "practice" && !forPrint && root.SLPractice && L && L.id) out.push(root.SLPractice.slotHtml(L.id, c.id, o));
