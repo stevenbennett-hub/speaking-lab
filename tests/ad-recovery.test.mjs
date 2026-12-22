@@ -127,3 +127,38 @@ test('Three paired investigations keep native navigation, lesson numbers and cre
    assert.equal(s.code,'M6L0'+(i+1));
  }
 });
+
+for(const lang of ['en','es'])test('Embedded case handoff, notebook and revision recovery '+lang,()=>{
+ const saved=new Map();
+ function open(id){
+  const events={},reports=[],app={querySelectorAll(){return []}},ctx={URLSearchParams,location:{origin:'https://school.example',search:'?inline='+id+'&lang='+lang,hash:'#/case/'+id},
+   localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},
+   parent:{postMessage:(m,origin)=>{assert.equal(origin,'https://school.example');reports.push(m)}},
+   document:{body:{classList:{add(){}}},documentElement:{dataset:{}},querySelector:s=>s==='#app'?app:null,addEventListener:(k,f)=>events[k]=f},scrollTo(){},addEventListener:(k,f)=>events[k]=f};
+  ctx.window=ctx;for(const script of scripts)vm.runInNewContext(script,ctx);
+  function send(type,dataset,value){events[type]({target:{dataset,value,closest(){return this}}})}
+  return {app,reports,ctx,click:d=>send('click',d),input:(d,v)=>send('input',d,v),change:(d,v)=>send('change',d,v)};
+ }
+ const sentence='We can make a fairer claim by giving the comparison group and describing exactly what changed in the experiment.';
+ for(let id=1;id<=6;id++){
+   const {ctx,app,reports,click,input,change}=open(id),c=ctx.AD.CASES[id-1];
+   assert.equal(reports.at(-1).missing,0);
+   click({step:'1'});assert.ok(app.innerHTML.includes(c.file+'.mp4'));click({watched:''});click({step:'2'});
+   for(let i=0;i<3;i++){click({tag:c.moments[i].tags[0],m:String(i)});click({cmp:String(i)})}
+   assert.equal(reports.at(-1).missing,3);click({step:'3'});
+   for(const [index,it] of c.analyze.entries()){
+     const i=String(index);
+     if(it.type==='mc')change({mc:i},String(it.o.findIndex(x=>x[2])));
+     if(['sort','judge'].includes(it.type))it.items.forEach((v,j)=>change({grid:i,j:String(j)},v[1]));
+     if(['option','rewrite'].includes(it.type)){input({text:i},'Case '+id+' alternative\nStudy with friends\nUse a paper calendar and review notes');click({rev:i})}
+     if(it.type==='inspect')it.items.forEach((x,j)=>{input({need:i,j:String(j)},'Case '+id+' sample size please');click({insp:i,j:String(j)})});
+   }
+   if(c.workspace){c.moments.forEach((m,j)=>change({ws:String(j)},m.tags[0]));for(const wsw of ['p1','p2','rw','cc'])input({wsw},'Case '+id+' pitch '+sentence)}
+   click({step:'4'});input({w:'eval'},'too short');assert.equal(reports.at(-1).missing,4);
+   input({w:'eval'},'Evaluation '+id+' '+sentence);assert.equal(reports.at(-1).missing,-1);
+   assert.equal(open(id).reports.at(-1).missing,-1);
+ }
+ const nb=boot(lang,saved).go('notebook');
+ for(let i=1;i<=6;i++)assert.ok(nb.includes('Evaluation '+i));
+ for(const str of ['Case 4 alternative','Case 5 sample size','Case 6 pitch'])assert.ok(nb.includes(str));
+});

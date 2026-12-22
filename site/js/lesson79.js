@@ -2976,6 +2976,7 @@ function generate(c,s){
  s.code=w.SLCardChecks.code('M'+m+'L'+n.padStart(2,'0'),{n:2,answered:2,right:s.right,fast,flag:fast===2});
  return true;
 }
+const caseBuild=encodeURIComponent(w.SLBuild.build?.commit||'paired-1');
 const activeFrames=new WeakMap();
 w.addEventListener('message',event=>{
  const m=event.data;
@@ -2988,7 +2989,7 @@ function mountCase(card,nav,lesson,id,s,cid,es,t){
  const title=card.querySelector('h2')?.textContent||t('Investigate','Investiga');
  frame.title=t('Case ','Caso ')+cid+' · '+title;
  frame.style.cssText='display:block;width:100%;border:0;height:640px;border-radius:14px;background:transparent';
- frame.src='ad-detective.html?inline='+cid+'&lang='+(es?'es':'en')+'#/case/'+cid;
+ frame.src='ad-detective.html?v='+caseBuild+'&inline='+cid+'&lang='+(es?'es':'en')+'#/case/'+cid;
  hint.setAttribute('role','status');
  hint.textContent=t('Loading your case…','Cargando tu caso…');
  card.removeAttribute('aria-labelledby');frame.id='lr-h';card.replaceChildren(frame,hint);
@@ -3013,7 +3014,14 @@ function mountCase(card,nav,lesson,id,s,cid,es,t){
  activeFrames.set(frame.contentWindow,update);
  frame.onload=()=>{
    const doc=frame.contentDocument,content=doc?.getElementById('app');
-   if(!content)return;
+   if(!content||!doc.body.classList.contains('inlineAd')){
+     frame.hidden=true;
+     hint.textContent=t('The case did not load. Your saved notes are still here. ','No se cargó el caso. Tus notas siguen guardadas. ');
+     const retry=document.createElement('button');retry.type='button';retry.className='btn';
+     retry.textContent=t('Reload case','Volver a cargar el caso');
+     retry.onclick=()=>{const url=new URL(frame.src);url.searchParams.set('retry',Date.now());hint.textContent=t('Loading…','Cargando…');frame.hidden=false;frame.src=url.href};
+     hint.append(retry);return;
+   }
    const fit=()=>{frame.style.height=Math.ceil(content.getBoundingClientRect().height+16)+'px'};
    fit();new ResizeObserver(fit).observe(content);
  };
@@ -3036,7 +3044,7 @@ function render(root,L,o,i,cards,finish){
  add(objectives,'p',L.objectives.learn[o.lang]);add(objectives,'p',c.speak[es]);
  if(c.cases){
    const nb=add(top,'a',t('My Ad Detective notebook ↗','Mi cuaderno de Ad Detective ↗'));
-   nb.href='ad-detective.html?from=lesson&pair='+c.cases[0]+'&lang='+o.lang+'#/notebook';nb.target='_blank';nb.rel='noopener';
+   nb.href='ad-detective.html?v='+caseBuild+'&from=lesson&pair='+c.cases[0]+'&lang='+o.lang+'#/notebook';nb.target='_blank';nb.rel='noopener';
  }
  const assigned=box.querySelector('.lr-assigned');
  if(assigned){let d=add(top,'details');add(d,'summary',t('Assigned reading','Lectura asignada'));d.append(assigned.cloneNode(true))}
@@ -3050,6 +3058,7 @@ function render(root,L,o,i,cards,finish){
    return;
   }
   if(cards[i].type==='practice'){
+   if(c.cases)card.querySelector('.lr-skip')?.remove();
    const prompt=add(card,'section','','practice79');
    add(prompt,'strong',t('Try it aloud','Pruébalo en voz alta'));add(prompt,'p',c.practice[es]);
    const b=button(prompt,t('I practiced or used my alternative','Practiqué o usé mi alternativa'),()=>{
@@ -3101,6 +3110,7 @@ function render(root,L,o,i,cards,finish){
    }
   }
   if(total(s)!==2)return;
+  if(c.cases)add(area,'h3',t('Quick Check complete!','¡Comprobación completa!'));
   const label=add(area,'label',c.prompt[es]);label.htmlFor='journal79';
   add(area,'p',t('Write one or two sentences in your own words.','Escribe una o dos oraciones con tus propias palabras.'));
   const field=add(area,'textarea');field.id='journal79';field.value=s.text;field.rows=4;field.maxLength=2000;
@@ -3114,7 +3124,8 @@ function render(root,L,o,i,cards,finish){
   field.oninput=()=>{s.text=field.value;note();show.disabled=!valid(s.text);for(const b of result.querySelectorAll('[data-text]'))b.disabled=show.disabled};
   if(!s.code)return;
   add(result,'h3',t('✓ Lesson complete','✓ Lección completada'));
-  add(result,'p',t('Both answers count. Paste your code and reflection in Canvas → Modules → Speaking Lab → assignment ','Ambas respuestas cuentan. Pega el código y la reflexión en Canvas → Módulos → Speaking Lab → tarea ')+c.num+'.');
+  if(c.cases)add(result,'h3','Canvas · '+c.num);
+  add(result,'p',t('Both answers count. Paste your code and reflection in Canvas → Modules → Speaking Lab → assignment ','Ambas respuestas cuentan. Pega el código y la reflexión en Canvas → Módulos → Speaking Lab → tarea ')+c.num+'.'+(c.cases?t(' Then select Submit Assignment.',' Después selecciona Entregar tarea.') :''));
   add(result,'code',s.code);
   const copy=async value=>{try{await navigator.clipboard.writeText(value);notice.textContent=t('Copied.','Se copió.')}catch{const f=add(result,'textarea');f.readOnly=true;f.value=value;f.setAttribute('aria-label',t('Copy this text','Copia este texto'));f.select()}};
   button(result,t('Copy code and reflection','Copiar código y reflexión'),()=>copy(s.code+'\n\n'+s.text.trim()),true).dataset.text='';
