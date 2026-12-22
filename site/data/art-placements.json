@@ -11,7 +11,8 @@
     "media/arcade/",
     "media/speechtube/",
     "media/heritage/",
-    "media/banners/"
+    "media/banners/",
+    "media/ad-detective/"
   ],
   "placements": [
     {
@@ -7440,6 +7441,138 @@
         "date": "2026-12-22",
         "scope": "Page banner, About. Public development preview only, English and Spanish.",
         "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      }
+    },
+    {
+      "file": "media/ad-detective/bandwagon-sneakers.webp",
+      "use": "Ad Detective opening banner for bandwagon-sneakers",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "539037cb2b56955e4f76b19839bd9ebe93184a461203d4d7140fbb095b020d2e",
+      "status": "instructor-approved",
+      "provenance": "Original Ad Detective artwork created with Scout, Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Ad Detective opening banner for bandwagon-sneakers. English and Spanish, public development preview only.",
+        "statement": "After review of all six Ad Detective banners for live preview, Steven replied “Looks good, lets move forward”."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Ad Detective opening banner for bandwagon-sneakers. English and Spanish, public development preview only.",
+        "statement": "After review of all six Ad Detective banners for live preview, Steven replied “Looks good, lets move forward”."
+      }
+    },
+    {
+      "file": "media/ad-detective/emotional-hook.webp",
+      "use": "Ad Detective opening banner for emotional-hook",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "104e742a1861835d327be15e7967c5fa6140bb432d12a8e9fde845d187c417d6",
+      "status": "instructor-approved",
+      "provenance": "Original Ad Detective artwork created with Scout, Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Ad Detective opening banner for emotional-hook. English and Spanish, public development preview only.",
+        "statement": "After review of all six Ad Detective banners for live preview, Steven replied “Looks good, lets move forward”."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Ad Detective opening banner for emotional-hook. English and Spanish, public development preview only.",
+        "statement": "After review of all six Ad Detective banners for live preview, Steven replied “Looks good, lets move forward”."
+      }
+    },
+    {
+      "file": "media/ad-detective/ethical-advertising.webp",
+      "use": "Ad Detective opening banner for ethical-advertising",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "79d5a53343b873563c82432c1a0317008a57159acc15b6ba52d1a758410b133f",
+      "status": "instructor-approved",
+      "provenance": "Original Ad Detective artwork created with Scout, Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Ad Detective opening banner for ethical-advertising. English and Spanish, public development preview only.",
+        "statement": "After review of all six Ad Detective banners for live preview, Steven replied “Looks good, lets move forward”."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Ad Detective opening banner for ethical-advertising. English and Spanish, public development preview only.",
+        "statement": "After review of all six Ad Detective banners for live preview, Steven replied “Looks good, lets move forward”."
+      }
+    },
+    {
+      "file": "media/ad-detective/expert-endorsement.webp",
+      "use": "Ad Detective opening banner for expert-endorsement",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "615552978625f5404bcc6671b9874c7f2467ceb40622b3cc2a2e10ecd0e41c5e",
+      "status": "instructor-approved",
+      "provenance": "Original Ad Detective artwork created with Scout, Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Ad Detective opening banner for expert-endorsement. English and Spanish, public development preview only.",
+        "statement": "After review of all six Ad Detective banners for live preview, Steven replied “Looks good, lets move forward”."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Ad Detective opening banner for expert-endorsement. English and Spanish, public development preview only.",
+        "statement": "After review of all six Ad Detective banners for live preview, Steven replied “Looks good, lets move forward”."
+      }
+    },
+    {
+      "file": "media/ad-detective/false-choice.webp",
+      "use": "Ad Detective opening banner for false-choice",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "38f2e7525262033e26e2d56a38742e54ad6da0776bca6a781ce0bb82b3809336",
+      "status": "instructor-approved",
+      "provenance": "Original Ad Detective artwork created with Scout, Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Ad Detective opening banner for false-choice. English and Spanish, public development preview only.",
+        "statement": "After review of all six Ad Detective banners for live preview, Steven replied “Looks good, lets move forward”."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Ad Detective opening banner for false-choice. English and Spanish, public development preview only.",
+        "statement": "After review of all six Ad Detective banners for live preview, Steven replied “Looks good, lets move forward”."
+      }
+    },
+    {
+      "file": "media/ad-detective/misleading-statistics.webp",
+      "use": "Ad Detective opening banner for misleading-statistics",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "082a333c7d2fab1d71d4fa3084ea9f3434da5659c32381b21878085daff2ea38",
+      "status": "instructor-approved",
+      "provenance": "Original Ad Detective artwork created with Scout, Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Ad Detective opening banner for misleading-statistics. English and Spanish, public development preview only.",
+        "statement": "After review of all six Ad Detective banners for live preview, Steven replied “Looks good, lets move forward”."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Ad Detective opening banner for misleading-statistics. English and Spanish, public development preview only.",
+        "statement": "After review of all six Ad Detective banners for live preview, Steven replied “Looks good, lets move forward”."
       }
     }
   ]
