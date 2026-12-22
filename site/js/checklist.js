@@ -187,7 +187,13 @@
     // L5: concept lessons placed on the meeting's keys that this viewer may see (js/learn.js); none until approved for students.
     concepts: (keys, date) => (window.SLLearn && SLLearn.conceptTasks ? SLLearn.conceptTasks(keys, date) : []) });
   const parts = (date, g) => { const p = X.dayParts ? X.dayParts(null, date, g) : null; return p ? { keys: p.keys, items: p.items.map((x, n) => ({ ...x, key: p.keys[n] })) } : { keys: [], items: [] }; };
-  const partsFor = g => m => parts(m.extendOf || m.date, g);
+  // The odd-period Module 1 speech date is confirmed in Canvas only.
+  // Leave the pacing guide, teacher view and stored checkmarks intact.
+  const partsFor = g => m => {
+    const p = parts(m.extendOf || m.date, g);
+    if (g === "odd" && m.unit === 1 && /^2027-01-/.test(m.date)) p.items = p.items.filter(x => !x.speech);
+    return p;
+  };
   const fmtDay = d => new Date(d + "T12:00:00Z").toLocaleDateString(es() ? "es-US" : "en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
   const fmtTimeOf = at => { const [hh, mm] = at.slice(11).split(":").map(Number); return typeof fmtTime === "function" ? fmtTime(at.slice(11)) : `${((hh + 11) % 12) + 1}:${String(mm).padStart(2, "0")} ${hh < 12 ? "a.m." : "p.m."}`; };
   const mins = n => (n ? L(`About ${n} min`, `Unos ${n} min`) : "");

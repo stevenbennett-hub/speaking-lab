@@ -3742,7 +3742,7 @@
           var first = firstMeetings(group), prog = loadP().placements;
           shown.forEach(function (p) { var f = first[p.id]; if (f && f < day && !M.extendOf) p.repeat = { first: f, finished: !!(prog[p.id] && prog[p.id].finished) }; });
           var st = stages({
-            journal: !!M.journal, share: !!(M.journal && M.journal.share), objchecks: oc, speech: M.agenda.some(function (a) { return a.speech; }),
+            journal: !!M.journal, share: !!(M.journal && M.journal.share), objchecks: oc, speech: !(group === "odd" && M.meeting && M.meeting.unit === 1 && /^2027-01-/.test(day)) && M.agenda.some(function (a) { return a.speech; }),
             concepts: shown.map(function (p) { return { id: p.id, kind: p.kind, title: p.lessonData.title, minutes: placementMinutes(p.lessonData, p, path), repeat: p.repeat || null, fallback: p.fallback || null }; }),
             apply: !!(M.activities.length || shown.some(function (p) { return (p.lessonData.apply || []).length; })), exit: !!M.exit
           });
@@ -4913,7 +4913,7 @@
       // The day's learning objective(s) from lessons.json (authoritative), one per planned day of the meeting.
       var D = root.SL_DATA || {}, days = (D.lessons && D.lessons.days) || {}, seen = {}, out = [];
       var nids = [];
-      GL.F.keys.forEach(function (k) { var col = GL.F.path === "col" && d0(k) && d0(k).col && d0(k).col.learn, d = days[k], o = d && (col ? d.col.learn : d.learn), t = o ? tlx(o) : ""; if (t && !seen[t]) { seen[t] = 1; out.push(t); nids.push("day:" + k + ":" + (col ? "col" : "learn")); } });
+      GL.F.keys.forEach(function (k) { var col = GL.F.path === "col" && d0(k) && d0(k).col && d0(k).col.learn, d = days[k], o = d && (col ? d.col.learn : d.learn), t = o ? tlx(o) : ""; if (t && String(t).trim() && !out.length && !seen[t]) { seen[t] = 1; out.push(t); nids.push("day:" + k + ":" + (col ? "col" : "learn")); } });
       function d0(k) { return days[k]; }
       if (!out.length) {
         var goal = meetingGoal(GL.F, GL.pieces);
@@ -4929,11 +4929,11 @@
          hides [data-nr-seqonly] while the step's Listen is shown and still plays them in the sequence; with fewer than two
          recordings on the screen they show on their own. No recording is dropped or changed. */
       var ctl = have ? '<span data-nr-seqonly>' + mini.filter(Boolean).join(" ") + "</span>" : "";
-      return out.length ? '<div class="cm-goal" data-cm-goal><p class="cm-kick">' + view.esc(cmx("goalH")) + (ctl ? " " + ctl : "") + "</p>" + out.map(function (t, i) { return (i === 1 && firstMeeting() ? '<details class="cm-fold"><summary>' + Lx("Upcoming goals", "Próximas metas") + "</summary>" : "") + '<p class="cm-goal-t">' + view.esc(t) + "</p>"; }).join("") + (firstMeeting() && out.length > 1 ? "</details>" : "") + "</div>" : "";
+      return out.length ? '<div class="cm-goal" data-cm-goal><p class="cm-kick">' + view.esc(cmx("goalH")) + (ctl ? " " + ctl : "") + "</p>" + '<p class="cm-goal-t">' + view.esc(out[0]) + '</p></div>' : "";
     }
     function cmAgenda() {
       var P = GL.pieces, screens = GL.screens;
-      var later = [], now = [], detail = [], seen = {};
+      var now = [], detail = [];
       function fold(label, body) {
         return body ? '<details class="cm-fold ag-fold"><summary>' + view.esc(label) + '</summary>' + body + '</details>' : "";
       }
@@ -4951,48 +4951,31 @@
         } else if (step.screen === "concept") {
           title = tl(step.title); note = step.lessonData ? tl(step.lessonData.summary) : "";
           if (step.optional) title = Lx("Optional · ", "Opcional · ") + title;
+          if (first && step.placement.split('@')[0] === DAY1.lesson) title = Lx('Finding Your Voice','Encuentra tu voz');
           if (step.minutes) time = Lx("About ", "Aprox. ") + step.minutes + " min";
           future = first && step.placement.split("@")[0] !== DAY1.lesson;
-          seen[step.placement.split("@")[0]] = true;
+
         } else if (step.screen === "apply") { title = tl(TITLES.apply); note = cmx("applyT"); }
         else if (step.screen === "wrap") { title = cmx("wrap"); note = cmx("wrapT"); }
         else return;
-        if (future) later.push(item(title, time, note));
-        else { now.push(item(title, time)); detail.push(item(title, time, note)); }
+        if (!future) { now.push(item(title, time)); detail.push(item(title, time, note)); }
       });
-      // Show only later, already available titles from the current module. Never unlock a lesson.
-      var dates = api.firstMeetings ? api.firstMeetings(GL.group) : {};
-      (api.manifest.placements || []).filter(function (p) {
-        return p.kind === "initial" && !p.awaiting && p.lesson.indexOf("u" + P.unit + "-") === 0 &&
-          dates[p.lesson + "@" + p.key] > GL.day;
-      }).sort(function (a,b) { return keyOrder(a.key)-keyOrder(b.key) || (a.order||0)-(b.order||0); }).forEach(function(p) {
-        var lesson = LCACHE_PUBLIC(p.lesson);
-        if (!seen[p.lesson] && lesson) { seen[p.lesson] = true; later.push(item(tl(lesson.title))); }
-      });
+      if (P.speech) {
+        var ix = P.journalId ? 1 : 0;
+        var presentation = item(Lx("Present and listen","Presenta y escucha"));
+        now.splice(ix,0,presentation); detail.splice(ix,0,presentation);
+      }
       var resume = GL.agendaReturn > 0 && screens[GL.agendaReturn] ? GL.agendaReturn : 0;
       var action = '<button class="btn primary ag-action sl2-noprint" type="button" ' +
         (resume ? 'data-ag-resume data-cm-go="' + resume + '"' : 'data-cm-step="1"') + '>' +
         view.esc(resume ? Lx("Continue where you left off", "Continuar donde lo dejaste") :
           Lx("Start today’s learning", "Empezar la lección de hoy")) + ' →</button>';
       var D0 = root.SL_DATA || {}, blk = D0.calendar && D0.calendar.block && D0.calendar.block.minutes;   // Dec 14: the meeting length, from the calendar
-      // Phase 1: presentation-only, one project for this meeting's module and pathway.
-      var unit = ((D0.units && D0.units.units) || []).filter(function (u) { return u.id === GL.pieces.unit; })[0];
-      var asg = unit && unit.assign && unit.assign[GL.F.path === "col" ? "col" : "hs"];
-      // Phase 1.1 (Dec 14, Mr. Bennett): Placement B, a decorative thumbnail of the current module's artwork in this one project panel.
-      // Modules 2-6 (data/art-placements.json; 3, 5, 6 Instructor Approved; refined 2 and 4 for private review). Module 1 shows none.
-      // Each photo keeps its natural aspect ratio (wide 2.33:1 for 3/5/6, about 1.16:1 for the refined 2/4), never stretched or cropped.
-      var MODART = { 2: ["module-02-research-refined.webp", null, "tall"], 3: ["module-03-informative-960.webp", "module-03-informative-1600.webp"],
-        4: ["module-04-demonstration-refined.webp", null, "tall"], 5: ["module-05-narrative-960.webp", "module-05-narrative-1600.webp"], 6: ["module-06-persuasive-960.webp", "module-06-persuasive-1600.webp"] };
-      var art = unit && MODART[unit.id];
-      var artImg = art ? '<img class="ds-project-art' + (art[2] ? ' is-tall' : '') + '" src="media/module-art/' + art[0] + '"' + (art[1] ? ' srcset="media/module-art/' + art[0] + ' 960w, media/module-art/' + art[1] + ' 1600w" sizes="(max-width: 620px) 100vw, 240px"' : '') + ' alt="" decoding="async">' : '';
-      var project = asg && asg.name ? '<aside class="ds-project' + (art ? ' ds-has-art' : '') + '" aria-label="' + view.esc(Lx("Current module project", "Proyecto del módulo actual")) + '"><p class="ds-project-k">' + view.esc(Lx("Current module project", "Proyecto del módulo actual")) + '</p><h3>' + view.esc(tlx(asg.name)) + '</h3>' + (Array.isArray(asg.meta) ? '<p>' + asg.meta.map(function (x) { return view.esc(tlx(x)); }).join(" · ") + '</p>' : '') + '<a class="btn" href="#/unit/' + unit.id + '/guide">' + view.esc(Lx("Requirements and rubric", "Requisitos y rúbrica")) + ' →</a>' + artImg + '</aside>' : '';
-      return '<div class="ds-agenda-hero"><div><p class="cm-kick">' + view.esc(cmx("yourMeeting")) + '</p><h2 class="cm-ch">' + view.esc(root.SLBanner.text("today", "h", Lx(0, 1))) + '</h2><p class="ds-agenda-line">' + view.esc(cmx("planH")) + '</p>' + action + '</div><img src="media/phase1/today-plan-960.webp" srcset="media/phase1/today-plan-960.webp 960w, media/phase1/today-plan-1600.webp 1600w" sizes="(max-width: 620px) 100vw, 560px" alt="" decoding="async"></div>' + cmGoal() +
-        (first ? '<p class="ag-first">' + Lx("Start with Journal #1 and lesson 1.1. Your teacher will tell you how far to go today.", "Empieza con el diario n.º 1 y la lección 1.1. Tu profesor te dirá hasta dónde avanzar hoy.") + '</p>' : '') +
-        (P.important || "") + '<div data-ag-open></div>' + list(now) +
-        fold(Lx("View detailed agenda", "Ver la agenda detallada"), (blk ? '<p>' + view.esc(cmx("meetingLen", {m:blk})) + '</p>' : '') + list(detail)) +
-        fold(Lx("Upcoming lessons", "Próximas lecciones"), list(later)) +
-        fold(Lx("Current module project", "Proyecto del módulo actual"), project) +
-        fold(Lx("Teacher’s notes and directions", "Notas e instrucciones del profesor"), (P.agenda || "") +
+      return '<div class="ds-agenda-hero"><div><p class="cm-kick">' + view.esc(cmx("yourMeeting")) + '</p><h2 class="cm-ch">' + view.esc(Lx("Today’s Agenda","Agenda de hoy")) + '</h2><p class="ds-agenda-line">' + view.esc(first ? Lx("Finding Your Voice", "Encuentra tu voz") : P.title || cmx("planH")) + '</p>' + '</div><img src="media/phase1/today-plan-960.webp" srcset="media/phase1/today-plan-960.webp 960w, media/phase1/today-plan-1600.webp 1600w" sizes="(max-width: 620px) 100vw, 560px" alt="" decoding="async"></div>' + cmGoal() +
+        '<p class="cm-kick ag-label">' + Lx("Today’s activities","Actividades de hoy") + '</p>' + list(now) +
+        (P.important || "") + '<div data-ag-open></div>' + action +
+        fold(Lx("View full agenda", "Ver la agenda completa"),
+          (blk ? '<p>' + view.esc(cmx("meetingLen", {m:blk})) + '</p>' : '') + list(detail) +
           cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":agenda", Lx("the agenda", "la agenda")]; })));
     }
     /* 008: the journal timer. Optional and never advances the class: Start / Pause / Resume / Reset / Hide, the teacher's
@@ -5103,6 +5086,7 @@
         var ps = cmPhases(); left = cmx("meeting"); right = cmx("phaseOf", { n: ps.indexOf(phaseOf(s)) + 1, t: ps.length, p: cmx("ph_" + phaseOf(s)) }); pct = Math.round(100 * (i + 1) / GL.screens.length); if (mi < 0) mi = 0;
       }
       var ex = (s.screen === "concept" && !special) || cmLock(s) ? "" : narrDay("stage:" + expectId(s.screen === "agenda" && GL.pieces.speech ? "speech" : s.screen === "wrap" ? "reflect" : s.expectKey || s.kind || s.screen) + ":expect", "mini", { subject: gx("expect") });
+      if (s.screen === "agenda") return '<h1 class="cm-eyebrow" id="cm-h" tabindex="-1">' + view.esc(eyebrow) + '</h1>' + (ex ? '<span data-nr-seqonly>' + ex + '</span>' : '');
       return '<p class="cm-eyebrow">' + view.esc(eyebrow) + '</p>' + cmPhaseStrip(s) + '<h1 class="cm-title" id="cm-h" tabindex="-1">' + view.esc(title) + "</h1>" +
         (sub ? '<p class="cm-sub">' + view.esc(sub) + (ex ? " " + (s.screen !== "check" && s.screen !== "concept" ? '<span data-nr-seqonly>' + ex + "</span>" : ex) : "") + "</p>" : "") +
         '<div class="cm-meta" id="cm-meta"><span>' + view.esc(left) + '</span><span class="cm-pill">' + view.esc(path) + "</span>" + (s.optional ? '<span class="cm-pill is-opt">' + view.esc(gx("optReview")) + "</span>" : "") + '<span class="cm-right">' + view.esc(right) + "</span></div>" +
@@ -5129,7 +5113,20 @@
       var ids = [], titles = {}; GL.screens.forEach(function (x) { if (x.screen === "concept" && x.lessonData && !x.optional && !x.fallbackOf && ids.indexOf(x.lessonData.id) < 0) { ids.push(x.lessonData.id); titles[x.lessonData.id] = tl(x.lessonData.title); } });
       return root.SLApply && root.SLApply.applicationsHtml ? root.SLApply.applicationsHtml(ids, lng(), titles) : "";
     }
-    function cmBody(s) { var b = cmBody0(s); return b + (b ? cmDuke(s) : ""); }
+    // Place each authored direction with the first activity for its lesson key.
+    function activityDirections(s) {
+      if (s.screen === "agenda") return "";
+      var steps = GL.screens, lines = (GL.pieces.directions || []).filter(function(d) {
+        var target = steps.find(function(x) {
+          return (x.screen === "goals" && x.key === d.key) ||
+            (x.screen === "concept" && x.placement.split("@")[1] === d.key && !x.optional);
+        }) || steps.find(function(x){return x.screen === "apply";}) || steps[steps.length-1];
+        return target === s;
+      });
+      return lines.length ? '<div class="ag-directions"><b>' + Lx("Teacher directions","Instrucciones del profesor") + '</b><ul>' +
+        lines.map(function(d){return "<li>" + view.esc(d.text) + "</li>";}).join("") + "</ul></div>" : "";
+    }
+    function cmBody(s) { var b = cmBody0(s); return activityDirections(s) + b + (b ? cmDuke(s) : ""); }
     function cmBody0(s) {
       switch (s.screen) {
         case "journal": return cmJournal();
@@ -5165,7 +5162,11 @@
         nav + '<p class="sr" role="status" aria-live="polite" id="gl-live"></p></div></div>';
       cmMapCount();
       if (s.screen === "agenda") showOpen(el, GL.pieces.unit, GL.day, GL.group, GL.F.path);
-      if (s.screen === "concept" && !lk) { glConcept(s); cmSyncHead(); }
+      if (s.screen === "concept" && !lk) {
+        glConcept(s); cmSyncHead();
+        var mounted = GL;
+        root.requestAnimationFrame(function(){ if (mounted === GL && GL.i === i) cmSyncHead(); });
+      }
       if (s.screen === "journal") tTick();
       if (root.SLNarration && root.SLNarration.sync) root.SLNarration.sync();
       if (focus) {
@@ -5317,25 +5318,16 @@
         if (!F || !box.isConnected) return;
         showOpen(box, pieces.unit, day, group, F.path);
         var goal = box.querySelector("[data-ag-goal]");
-        if (goal && goal.hasAttribute("data-ag-fallback")) goal.textContent = meetingGoal(F, pieces);
+        if (goal && (goal.hasAttribute("data-ag-fallback") || !goal.textContent.trim())) goal.textContent = meetingGoal(F, pieces);
         var lessons = F.stages.filter(function (s) { return s.kind === "concept" && !s.optional; });
         var first = F.path !== "col" && lessons.some(function(s){return s.placement.split("@")[0] === DAY1.lesson;});
-        var main = box.querySelector("[data-ag-main]"), upcoming = box.querySelector("[data-ag-upcoming]");
-        if (upcoming) {
-          var dates = firstMeetings(group);
-          moduleEntry(pieces.unit).then(function(result) {
-            if (!upcoming.isConnected) return;
-            var later = result.visible.filter(function(x){return dates[x.pid] > day;});
-            upcoming.insertAdjacentHTML("beforeend", later.map(function(x){return '<li><span>' + view.esc(tl(x.L.title)) + '</span></li>';}).join(""));
-          });
-        }
+        var main = box.querySelector("[data-ag-main]");
         if (!main || !lessons.length) return;
         var rows = function (items) {
           return items.map(function(s){ return '<li><span>' + view.esc(tl(s.title)) + '</span>' +
             (s.minutes ? '<small>' + Lx("About ", "Aprox. ") + view.esc(String(s.minutes)) + ' min</small>' : '') + '</li>'; }).join("");
         };
-        var visible = first ? lessons.filter(function(s){return s.placement.split("@")[0] === DAY1.lesson;}) : lessons;
-        if (first && upcoming) upcoming.innerHTML = rows(lessons.filter(function(s){return visible.indexOf(s)<0;}));
+        var visible = first ? lessons.filter(function(s){return s.placement.split("@")[0] === DAY1.lesson;}).map(function(s){return Object.assign({},s,{title:voiceTitles[DAY1.lesson]});}) : lessons;
         main.outerHTML = rows(visible);
         var plan = box.querySelector("[data-ag-plan]");
         if (plan) plan.innerHTML = (pieces.journalId ? "<li>" + view.esc(cmx("journalShareT")) + "</li>" : "") +

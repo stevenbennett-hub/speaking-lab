@@ -56,3 +56,15 @@
 #sl2 .ag-important{border-inline-start:4px solid #9972f7;padding-inline-start:10px;margin:.6rem 0}
 #sl2 .ag-important ul{padding-inline-start:1.2rem;margin:.3rem 0}
 @media(max-width:620px){#sl2 .ag-list>li{grid-template-columns:1.65rem 1fr}#sl2 .ag-list small{grid-column:2}#sl2 .ag-action{width:100%}}
+
+/* The same single disclosure and action order in both lesson views. */
+#sl2 .ag-label{display:block;margin:1rem 0 .25rem;font-size:.9rem;font-weight:700}
+#sl2 .ag-action{display:block;margin:.9rem 0;padding:.8rem 1.25rem}
+#sl2 .ag-important,#sl2 .ag-directions{padding:.8rem 1rem;background:rgba(134,112,235,.09);border-radius:10px;margin:1rem 0}
+#sl2 .ag-directions ul{margin:.3rem 0;padding-inline-start:1.25rem}
+#sl2 .ag-guide{display:inline-block;padding:12px 0;font-weight:650}
+#sl2 .ag-project{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+#sl2 .ag-project img{width:min(100%,260px);height:auto;border-radius:14px}
+#sl2 .ag-fold summary{min-height:44px}
+#sl2 .ds-agenda-hero img{object-position:center top}
+#sl2 .cm-s-agenda .ds-agenda-line{overflow-wrap:anywhere}
