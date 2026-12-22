@@ -147,7 +147,7 @@ for(const lang of ['en','es'])test('Embedded case handoff, notebook and revision
    assert.ok(app.innerHTML.includes(c.file+'.webp'));
    assert.doesNotMatch(app.innerHTML,/class="meter78"|class="ks77"|class="ready78"/);
    click({step:'1'});assert.ok(app.innerHTML.includes(c.file+'.mp4'));click({watched:''});click({step:'2'});
-   for(let i=0;i<3;i++){click({tag:c.moments[i].tags[0],m:String(i)});click({cmp:String(i)})}
+   for(let i=0;i<3;i++){click({tag:c.moments[i].tags[0],m:String(i)});click({cmp:String(i)});assert.ok(!ctx.__AD.state().cases[id].cmp[i]);input({why:String(i)},"My own evidence explains this choice.");click({cmp:String(i)});assert.ok(ctx.__AD.state().cases[id].cmp[i])}
    assert.equal(reports.at(-1).missing,3);click({step:'3'});
    for(const [index,it] of c.analyze.entries()){
      const i=String(index);

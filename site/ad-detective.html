@@ -242,6 +242,8 @@ code { background: var(--panel2); padding: 1px 6px; border-radius: 4px; font-siz
   .note { opacity: 1; transform: none; }
 }
 
+
+.tag-group{margin:.65rem 0}.tag-label{font-weight:650;font-size:.86rem;margin:0 0 .25rem}.tag-group .chips{margin:0}.tag-help,.ad-starter{border:1px solid var(--line,#8886);border-radius:10px;padding:.6rem .8rem;margin:.65rem 0}.tag-help summary,.ad-starter summary{cursor:pointer;font-weight:650}.ad-starter p{margin:.45rem 0 0}.practice-specimen{padding:1.5rem;border:1px solid var(--line,#8886);border-radius:14px}.tag-help .vocab{margin:.4rem 0 1rem}.tag-help h3{margin:1rem 0 .3rem}
 </style>
 <link rel="stylesheet" href="css/theme-prism.css">
 <link rel="stylesheet" href="css/ds-tokens.css">
@@ -400,18 +402,20 @@ window.AD = (function () {
   /* ---------- Vocabulary (plain definition, example, optional academic note) ---------- */
   D.VOCAB = [
     { id: "appeal", t: ["Persuasive appeal", "Apelación persuasiva"], d: ["A strategy used to influence an audience.", "Una estrategia para influir en un público."], ex: ["Showing a comeback story to make you feel inspired.", "Mostrar una historia de superación para que te sientas inspirado."] },
-    { id: "pathos", t: ["Pathos", "Pathos"], d: ["Persuasion through emotion: hope, fear, pride, belonging.", "Persuasión por medio de la emoción: esperanza, miedo, orgullo, pertenencia."], ex: ["Music swells as the runner wins.", "La música crece cuando la corredora gana."] },
-    { id: "ethos", t: ["Ethos", "Ethos"], d: ["Persuasion through the speaker's credibility or character.", "Persuasión por medio de la credibilidad o el carácter del orador."], ex: ["A spokesperson in a lab coat.", "Un vocero con bata de laboratorio."] },
-    { id: "logos", t: ["Logos", "Logos"], d: ["Persuasion through logic, facts, and numbers.", "Persuasión por medio de la lógica, los hechos y los números."], ex: ["\"Nine out of ten students…\"", "\"Nueve de cada diez estudiantes…\""] },
+    { id: "pathos", t: ["Pathos (emotion)", "Pathos (emoción)"], d: ["Persuasion through feelings such as hope, pride, or belonging.", "Persuasión mediante sentimientos como la esperanza, el orgullo o la pertenencia."], ex: ["A violin plays in a library fundraiser video.", "Suena un violín en un video para recaudar fondos para una biblioteca."] },
+    { id: "ethos", t: ["Ethos (credibility)", "Ethos (credibilidad)"], d: ["Persuasion through the trustworthiness or relevant experience of a source.", "Persuasión mediante la confiabilidad o experiencia pertinente de una fuente."], ex: ["A trained mechanic explains how to check a bike.", "Un mecánico capacitado explica cómo revisar una bicicleta."] },
+    { id: "logos", t: ["Logos (logic, numbers)", "Logos (lógica, números)"], d: ["Persuasion through reasoning, facts, or numerical evidence.", "Persuasión mediante razonamientos, hechos o pruebas numéricas."], ex: ["A store compares the cost per page of two notebooks.", "Una tienda compara el costo por página de dos cuadernos."] },
     { id: "fallacy", t: ["Logical fallacy", "Falacia lógica"], d: ["An error in reasoning that makes an argument weaker than it looks.", "Un error de razonamiento que hace un argumento más débil de lo que parece."], ex: ["\"Either you upgrade, or you fall behind.\"", "\"O te actualizas, o te quedas atrás.\""] },
-    { id: "misleading", t: ["Misleading claim", "Afirmación engañosa"], d: ["A statement that may be technically true but leaves a false impression.", "Una afirmación que puede ser técnicamente cierta pero deja una impresión falsa."], ex: ["\"Up to three times faster\" (in one best case).", "\"Hasta tres veces más rápido\" (en un solo caso)."] },
-    { id: "ethical", t: ["Ethical persuasion", "Persuasión ética"], d: ["Persuasion that respects the audience and supports its claims honestly.", "Persuasión que respeta al público y apoya sus afirmaciones con honestidad."], ex: ["Naming a real feature you can check, like how long a bottle keeps drinks cold.", "Mencionar una característica real que se puede comprobar, como cuánto tiempo mantiene fría una bebida."] },
-    { id: "bandwagon", t: ["Bandwagon", "Efecto de arrastre"], d: ["Claiming something is good or right because many people do it.", "Decir que algo es bueno o correcto porque mucha gente lo hace."], ex: ["\"Everybody's switching.\"", "\"Todos se están cambiando.\""] },
-    { id: "dilemma", t: ["False dilemma", "Falso dilema"], d: ["Presenting only two choices when more exist.", "Presentar solo dos opciones cuando existen más."], ex: ["\"Upgrade or fall behind.\"", "\"Actualízate o quédate atrás.\""] },
-    { id: "authority", t: ["Questionable appeal to authority", "Apelación cuestionable a la autoridad"], d: ["Using someone's title or fame in place of evidence, especially when their expertise doesn't match the claim.", "Usar el título o la fama de alguien en lugar de evidencia, sobre todo cuando su experiencia no corresponde a la afirmación."], ex: ["A business PhD endorsing a focus product.", "Un doctorado en negocios que respalda un producto para la concentración."] },
-    { id: "correlation", t: ["Correlation vs. causation", "Correlación vs. causalidad"], d: ["Two things happening together doesn't prove one causes the other.", "Que dos cosas ocurran juntas no prueba que una cause la otra."], ex: ["App users get better grades, but motivated students may choose study apps.", "Quienes usan la app sacan mejores notas, pero los estudiantes motivados quizá eligen apps de estudio."] },
+    { id: "misleading", t: ["Misleading claim or implication", "Afirmación o implicación engañosa"], d: ["Words, images, or omissions that create an inaccurate impression, even if some details are true.", "Palabras, imágenes u omisiones que crean una impresión incorrecta, aunque algunos detalles sean ciertos."], ex: ["A sale sign says “half off” but only one item has that discount.", "Un letrero dice «mitad de precio», pero solo un artículo tiene ese descuento."] },
+    { id: "ethical", t: ["Ethical persuasion", "Persuasión ética"], d: ["Persuasion that respects the audience and supports its claims honestly.", "Persuasión que respeta al público y apoya sus afirmaciones con honestidad."], ex: ["Listing the actual opening hours of a library.", "Indicar el horario real de una biblioteca."] },
+    { id: "bandwagon", t: ["Bandwagon", "Efecto de arrastre (bandwagon)"], d: ["Treating popularity as proof that something is good or true.", "Tratar la popularidad como prueba de que algo es bueno o verdadero."], ex: ["Join the chess club because everyone else is joining.", "Únete al club de ajedrez porque todos los demás se están inscribiendo."] },
+    { id: "dilemma", t: ["False dilemma", "Falso dilema"], d: ["Presenting two choices as the only possibilities when alternatives exist.", "Presentar dos opciones como las únicas posibles cuando hay otras alternativas."], ex: ["Either join the chess club or waste your afternoons.", "O te unes al club de ajedrez o desperdicias las tardes."] },
+    { id: "authority", t: ["Questionable authority", "Autoridad cuestionable"], d: ["Relying on fame or a title instead of evidence or relevant expertise.", "Confiar en la fama o un título en vez de pruebas o conocimientos pertinentes."], ex: ["A famous singer recommends a bicycle lock without testing it.", "Un cantante famoso recomienda un candado para bicicletas sin probarlo."] },
+    { id: "correlation", t: ["Correlation vs. causation", "Correlación vs. causalidad"], d: ["Two things happening together doesn't prove one causes the other.", "Que dos cosas ocurran juntas no prueba que una cause la otra."], ex: ["People who bike to work may be active in other ways.", "Quienes van al trabajo en bicicleta pueden hacer otras actividades físicas."] },
     { id: "credibility", t: ["Credibility", "Credibilidad"], d: ["How much a source deserves to be trusted, based on expertise, independence, and evidence.", "Cuánto merece una fuente que se le crea, según su experiencia, independencia y evidencia."], ex: ["An independent lab test is more credible than a company's own survey.", "Una prueba de un laboratorio independiente es más creíble que la encuesta de la propia empresa."] },
-    { id: "fear", t: ["Fear appeal", "Apelación al miedo"], d: ["Persuasion that works by making the audience worried about a threat.", "Persuasión que funciona haciendo que el público se preocupe por una amenaza."], ex: ["\"Dehydration could be silently ruining your day.\"", "\"La deshidratación podría estar arruinando tu día en silencio.\""] }
+    { id: "fear", t: ["Fear appeal", "Apelación al miedo"], d: ["Persuasion that uses worry about a possible threat; it may be reasonable or exaggerated.", "Persuasión que usa la preocupación por una posible amenaza; puede ser razonable o exagerada."], ex: ["A poster warns that unlocked bikes can be stolen.", "Un cartel advierte que pueden robar bicicletas sin candado."] } ,
+    { id: "stats", t: ["Statistics problem", "Problema estadístico"], d: ["Using numbers in a way that hides context, misrepresents a group, or suggests more than the data establish.", "Usar cifras de una manera que oculta el contexto, representa mal a un grupo o sugiere más de lo que demuestran los datos."], ex: ["A survey of three club members is described as the opinion of the whole school.", "Una encuesta de tres miembros de un club se presenta como la opinión de toda la escuela."] } ,
+    { id: "honest", t: ["Honest, checkable claim", "Afirmación honesta y verificable"], d: ["A specific, accurate statement that the audience can verify without being misled.", "Una afirmación específica y precisa que el público puede comprobar sin ser engañado."], ex: ["The library flyer says it opens at 9 a.m. and lists its hours.", "El folleto de la biblioteca dice que abre a las 9 y muestra su horario."] }
   ];
 
   /* ---------- The four distinctions ---------- */
@@ -427,7 +431,7 @@ window.AD = (function () {
   D.CASES = [
     {
       id: 1, slug: "emotional-hook", file: "emotional-hook", dur: 42,
-      title: L("The Emotional Hook", "El gancho emocional"), ad: L("\u201cRise Again\u201d for Vimbright Rise hydration drink", "\u201cLevántate otra vez\u201d de la bebida hidratante Vimbright Rise"),
+      title: L("The Running Ad", "El anuncio de la corredora"), ad: L("\u201cRise Again\u201d for Vimbright Rise hydration drink", "\u201cLevántate otra vez\u201d de la bebida hidratante Vimbright Rise"),
       focus: L("Pathos and emotional appeals", "Pathos y apelaciones emocionales"),
       target: L("I can explain how music, imagery, and story create an emotional appeal, and judge whether that appeal is supported or fair.", "Puedo explicar cómo la música, las imágenes y la historia crean una apelación emocional, y juzgar si esa apelación está respaldada o es justa."),
       mission: L("A sports drink ad that barely talks about the drink. Find out how it persuades anyway.", "Un anuncio de una bebida deportiva que casi no habla de la bebida. Descubre cómo persuade de todos modos."),
@@ -490,7 +494,7 @@ window.AD = (function () {
     },
     {
       id: 2, slug: "expert-endorsement", file: "expert-endorsement", dur: 36,
-      title: L("Trust Me, I'm an Expert", "Confía en mí, soy experto"), ad: L("\u201cAsk the Expert\u201d for Brainmoor Focus Pro headphones", "\u201cPregúntale al experto\u201d de los audífonos Brainmoor Focus Pro"),
+      title: L("The Headphone Ad", "El anuncio de los audífonos"), ad: L("\u201cAsk the Expert\u201d for Brainmoor Focus Pro headphones", "\u201cPregúntale al experto\u201d de los audífonos Brainmoor Focus Pro"),
       focus: L("Ethos, credibility, and questionable authority", "Ethos, credibilidad y autoridad cuestionable"),
       target: L("I can evaluate whether a spokesperson's expertise is relevant and independent, and explain when an appeal to expertise becomes questionable.", "Puedo evaluar si la experiencia de un vocero es pertinente e independiente, y explicar cuándo una apelación a la experiencia se vuelve cuestionable."),
       mission: L("A doctor in a lab coat recommends headphones. Check his credentials before you trust him.", "Un doctor con bata de laboratorio recomienda unos audífonos. Revisa sus credenciales antes de confiar en él."),
@@ -546,7 +550,7 @@ window.AD = (function () {
     },
     {
       id: 3, slug: "bandwagon-sneakers", file: "bandwagon-sneakers", dur: 42,
-      title: L("Everybody's Buying It", "Todos lo están comprando"), ad: L("\u201cDon't Get Left Behind\u201d for Strideborne Drift sneakers", "\u201cNo te quedes atrás\u201d de los tenis Strideborne Drift"),
+      title: L("The Sneaker Ad", "El anuncio de los tenis"), ad: L("\u201cDon't Get Left Behind\u201d for Strideborne Drift sneakers", "\u201cNo te quedes atrás\u201d de los tenis Strideborne Drift"),
       focus: L("Bandwagon, belonging, and fear of missing out", "Efecto de arrastre, pertenencia y miedo a perderse algo"),
       target: L("I can identify bandwagon pressure, fear of missing out, and identity appeals, and explain when popularity is relevant evidence and when it isn't.", "Puedo identificar la presión de grupo, el miedo a perderse algo y las apelaciones a la identidad, y explicar cuándo la popularidad es evidencia pertinente y cuándo no."),
       mission: L("A sneaker ad that never says the shoes are good. Find out what it's really selling.", "Un anuncio de tenis que nunca dice que sean buenos. Descubre qué vende en realidad."),
@@ -604,7 +608,7 @@ window.AD = (function () {
     },
     {
       id: 4, slug: "false-choice", file: "false-choice", dur: 36,
-      title: L("The False Choice", "La falsa elección"), ad: L("\u201cChoose Your Future\u201d for Quillon Slate tablet", "\u201cElige tu futuro\u201d de la tableta Quillon Slate"),
+      title: L("The Tablet Ad", "El anuncio de la tableta"), ad: L("\u201cChoose Your Future\u201d for Quillon Slate tablet", "\u201cElige tu futuro\u201d de la tableta Quillon Slate"),
       focus: L("False dilemma", "Falso dilema"),
       target: L("I can identify a false dilemma, name the options it hides, rewrite the claim so it's logically defensible, and tell a false dilemma from a genuine two-option situation.", "Puedo identificar un falso dilema, nombrar las opciones que oculta, reescribir la afirmación para que sea lógicamente defendible y distinguir un falso dilema de una situación con dos opciones reales."),
       mission: L("A tablet ad says there are only two kinds of students. Find the options it's hiding.", "Un anuncio de una tableta dice que solo hay dos tipos de estudiantes. Encuentra las opciones que oculta."),
@@ -649,7 +653,7 @@ window.AD = (function () {
     },
     {
       id: 5, slug: "misleading-statistics", file: "misleading-statistics", dur: 48,
-      title: L("Numbers Don't Lie\u2014or Do They?", "Los números no mienten\u2026 ¿o sí?"), ad: L("\u201cThe Numbers Speak\u201d for Cramlytic study app", "\u201cLos números hablan\u201d de la app de estudio Cramlytic"),
+      title: L("The Study App Ad", "El anuncio de la aplicación de estudio"), ad: L("\u201cThe Numbers Speak\u201d for Cramlytic study app", "\u201cLos números hablan\u201d de la app de estudio Cramlytic"),
       focus: L("Logos, statistics, and misleading claims", "Logos, estadísticas y afirmaciones engañosas"),
       target: L("I can identify statistics that lack context, sources, or fair comparisons, explain correlation vs. causation, and name the evidence I'd need to evaluate a numerical claim.", "Puedo identificar estadísticas sin contexto, sin fuentes o sin comparaciones justas, explicar la diferencia entre correlación y causalidad, y nombrar la evidencia que necesitaría para evaluar una afirmación numérica."),
       mission: L("Every number in this ad sounds convincing. Inspect what's behind each one. (All statistics are invented for instruction.)", "Cada número en este anuncio suena convincente. Inspecciona lo que hay detrás de cada uno. (Todas las estadísticas son inventadas para la clase.)"),
@@ -713,7 +717,7 @@ window.AD = (function () {
     },
     {
       id: 6, slug: "ethical-advertising", file: "ethical-advertising", dur: 48,
-      title: L("Become the Advertiser", "Conviértete en publicista"), ad: L("\u201cThe Last Bottle You'll Ever Need\u201d for Sipwarden smart water bottle", "\u201cLa última botella que necesitarás\u201d de la botella inteligente Sipwarden"),
+      title: L("The Bottle Ad", "El anuncio de la botella"), ad: L("\u201cThe Last Bottle You'll Ever Need\u201d for Sipwarden smart water bottle", "\u201cLa última botella que necesitarás\u201d de la botella inteligente Sipwarden"),
       focus: L("Ethical persuasion and synthesis", "Persuasión ética y síntesis"),
       target: L("I can diagnose the strategies and reasoning problems in an ad, then rewrite it so it's both persuasive and responsible.", "Puedo diagnosticar las estrategias y los problemas de razonamiento de un anuncio, y luego reescribirlo para que sea persuasivo y responsable."),
       mission: L("You're the advertising consultant. This ad stacks every trick you've studied. Diagnose it, then fix it.", "Eres el consultor de publicidad. Este anuncio acumula todos los trucos que has estudiado. Diagnostícalo y luego corrígelo."),
@@ -1243,7 +1247,7 @@ window.AD_ES = {
     videoMissing: ["The video for this case hasn't been added yet. Everything you need is in the transcript.", "El video de este caso todavía no se ha añadido. Todo lo que necesitas está en la transcripción."],
     transcript: ["Transcript", "Transcripción"], see: ["See", "Ves"], hear: ["Narrator", "Narrador"], onscreen: ["On screen", "En pantalla"], sound: ["Sound", "Sonido"],
     watched: ["I've watched or read the ad", "Ya vi o leí el anuncio"], watchedDone: ["Watched or read", "Visto o leído"],
-    evidenceP: ["Tag each moment with the techniques you see. A moment can use more than one, and some use none. Then compare with the investigator.", "Etiqueta cada momento con las técnicas que ves. Un momento puede usar más de una, y algunos no usan ninguna. Luego compara con el investigador."],
+    evidenceP: ["Tag each moment with the techniques you see. A moment can use more than one technique. Explain your reasoning, then compare with the investigator.", "Etiqueta cada momento con las técnicas que ves. Un momento puede usar más de una técnica. Explica tu razonamiento y luego compara con el investigador."],
     whyNote: ["Your explanation (evidence card)", "Tu explicación (tarjeta de evidencia)"], compare: ["Compare with the investigator", "Comparar con el investigador"],
     both: ["You both tagged", "Ambos etiquetaron"], missed: ["The investigator also tagged", "El investigador también etiquetó"], extra: ["Only you tagged", "Solo tú etiquetaste"],
     extraNote: ["Not necessarily wrong. If you can defend it with evidence, explain it in your card.", "No necesariamente está mal. Si puedes defenderlo con evidencia, explícalo en tu tarjeta."],
@@ -1381,7 +1385,8 @@ window.AD_ES = {
     return `<a href="./index.html${url}">← ${label}</a>`;
   }
   function opener(c){
-    const [a,b,en1,es1,en2,es2,goal,meta,ready,listo]=openings[c.id-1];
+    const [a,b,,,,,goal,meta,ready,listo]=openings[c.id-1];
+    const en1="Let’s watch closely and collect details.",es1="Miremos con atención y anotemos detalles.",en2="Then we can explain what the ad wants us to believe.",es2="Luego podemos explicar qué quiere que creamos el anuncio.";
     const turn=(name,line)=>`<div><img width="54" height="54" alt="" src="media/conversations/portraits/${name.toLowerCase()}.webp"><p><strong>${name}</strong>${E(line)}</p></div>`;
     const [link,conexion,check,criterio]=[
       ["Explain how the music and the timing of the product shot shape what you believe about the drink.","Explica cómo la música y el momento en que aparece la bebida influyen en lo que crees sobre ella.","I can separate what I felt from what the ad proved.","Distingo lo que sentí de lo que demostró el anuncio."],
@@ -1423,21 +1428,21 @@ window.AD_ES = {
   ]
 ][c.id-1]))}">
       <div class="exchange77">${turn(a,choose(en1,es1))}${turn(b,choose(en2,es2))}</div>
-      ${embedded?`<p>${E(T(c.mission))}</p>`:`<div class="lr-goals lr-goalpair goalpair openingGoals77 pair78">
-        <section class="goalpair-learn"><h3>${choose("Learning objective","Objetivo de aprendizaje")}</h3><p>${E(T(c.target))}</p></section>
-        <section class="goalpair-speak"><h3>${choose("Speaking objective","Objetivo de expresión oral")}</h3><p>${E(choose(goal,meta))}</p></section>
+      ${embedded?`<p>${E(choose("Watch or read the ad. Notice what you see and hear, then decide what the details support.","Mira o lee el anuncio. Fíjate en lo que ves y oyes y luego decide qué respaldan los detalles."))}</p>`:`<div class="lr-goals lr-goalpair goalpair openingGoals77 pair78">
+        <section class="goalpair-learn"><h3>${choose("Learning objective","Objetivo de aprendizaje")}</h3><p>${E(choose("I can identify evidence in an ad and evaluate how well it supports the message.","Puedo identificar pruebas en un anuncio y evaluar si respaldan el mensaje."))}</p></section>
+        <section class="goalpair-speak"><h3>${choose("Speaking objective","Objetivo de expresión oral")}</h3><p>${E(choose("I can explain my analysis using a specific detail.","Puedo explicar mi análisis usando un detalle concreto."))}</p></section>
       </div>
       <details class="ks77" data-ks65><summary>${choose("How this connects to Kansas standards","Conexión con los estándares de Kansas")}</summary>
         <p>${choose("You examine a speaker’s reasoning and explain how well the evidence supports the message.","Analizas el razonamiento de quien habla y explicas cómo las pruebas respaldan su mensaje.")}</p>
-        <p>${E(choose(link,conexion))}</p>
+        <p>${E(choose("Use a detail from this ad to explain your reasoning.","Usa un detalle de este anuncio para explicar tu razonamiento."))}</p>
         <a href="https://www.ksde.gov/docs/default-source/csas/ela-standards-horizontal-document.pdf" target="_blank" rel="noopener">KSDE · SL.9–10.3 / SL.11–12.3 ↗</a>
       </details>
-      <div class="ready78"><h2>${choose("I’m ready when…","Puedo avanzar cuando…")}</h2><ul><li>${E(choose(ready,listo))}</li><li>${E(choose(check,criterio))}</li></ul></div>`}
+      <div class="ready78"><h2>${choose("I’m ready when…","Puedo avanzar cuando…")}</h2><ul><li>${E(choose("I can identify the claim and one moment in the ad.","Puedo identificar la afirmación y un momento del anuncio."))}</li><li>${E(choose("I can explain what the moment supports.","Puedo explicar qué respalda ese momento."))}</li></ul></div>`}
       <div class="foot78"><button type="button" class="start78" data-step="1">${embedded?choose("Watch or read the ad →","Mira o lee el anuncio →"):choose("Let’s get started →","Empecemos →")}</button></div>
       <details class="notes78"><summary>${embedded?choose("Words and example","Palabras y ejemplo"):choose("Lesson notes and practice","Apuntes y práctica de la lección")}</summary>
         <p><strong>${choose("Try it aloud","En voz alta")}</strong> · ${choose("Tell a partner what the ad claims and which detail supports or weakens it.","Dile a un compañero qué afirma el anuncio y qué detalle respalda o debilita esa afirmación.")}</p>
-        <h3>${u("keyWords")}</h3><div class="vocab">${c.vocab.map(v => vocabCard(D.VOCAB.find(x => x.id === v))).join("")}</div>
-        <h3>${u("worked")}</h3><p class="example">${E(X(c.example))}</p>
+        <h3>${u("keyWords")}</h3><div class="vocab">${D.TAGS.map(t => vocabCard(D.VOCAB.find(x => x.id === t.id))).join("")}</div>
+        <h3>${u("worked")}</h3><p class="example">${E(choose("Practice example: A library fundraiser plays a violin while showing donated books. The music may make viewers feel hopeful. The price of a book would need separate evidence.","Ejemplo de práctica: Un video para recaudar fondos para una biblioteca usa música de violín mientras muestra libros donados. La música puede dar esperanza. El precio de un libro necesita pruebas aparte."))}</p>
       </details>
       <details class="lr-sources"><summary>${choose("Sources and credits","Fuentes y créditos")}</summary><p>${E(T(c.ad))} · ${u("fictional")}</p><p>Speak Up · Ad Detective · ${choose("Lesson","Lección")} 6.${7+Math.floor((c.id-1)/2)}</p></details>
       </article></div>`;
@@ -1499,7 +1504,7 @@ window.AD_ES = {
       </div></div></header>
     ${storageOK ? "" : `<p class="warn wrap" role="alert">${u("noStorage")}</p>`}
     <main id="main" tabindex="-1">${main}</main>
-    <footer class="foot"><div class="wrap"><p><a href="#/teacher">${u("teacher")}</a></p><p>${u("fictional")}</p><p>${u("privacy")}</p><p>${es() ? "Compañero de" : "A companion to"} <a href="./index.html#/unit/6/labs">The Speaking Lab</a>.</p></div></footer>`;
+    <footer class="foot"><div class="wrap"><p>${u("fictional")}</p><p>${u("privacy")}</p><p>${es() ? "Compañero de" : "A companion to"} <a href="./index.html#/unit/6/labs">The Speaking Lab</a>.</p></div></footer>`;
   }
 
   /* ---------- home ---------- */
@@ -1507,15 +1512,8 @@ window.AD_ES = {
     return `<section class="hero"><div class="wrap herogrid">
       <div class="herotext"><h1>Ad Detective</h1><p class="sub">${u("tagline")}</p><p class="lede">${u("heroP")}</p>
         <div class="row">${resumeCase()}</div><p class="muted">${choose("For lesson credit, complete the pairs in Module 6. Cases 1–2 go with 6.7, 3–4 with 6.8 and 5–6 with 6.9.","Para recibir crédito, completa los pares en el módulo 6. Los casos 1–2 corresponden a 6.7, 3–4 a 6.8 y 5–6 a 6.9.")}</p></div>
-      <figure class="specimen" aria-labelledby="spec-cap">
-        <div class="frame" aria-hidden="true"><div class="beam"></div><svg class="bottle" viewBox="0 0 60 140"><rect x="22" y="2" width="16" height="16" rx="3"/><path d="M18 22h24l4 14v96a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6V36z"/><rect class="lbl" x="14" y="62" width="32" height="34"/></svg>
-          <p class="slogan">Built for Champions.</p><p class="fine">Hydration drink. Not a substitute for training.</p>
-          <span class="note n1"><i>${es() ? "Evidencia" : "Evidence"}</i>${es() ? "El producto aparece justo en el punto de giro." : "The product appears right at the turning point."}</span>
-          <span class="note n2"><i>${es() ? "Falla" : "Flaw"}</i>${es() ? "Implica que la bebida causó la victoria." : "Implies the drink caused the win."}</span>
-          <span class="note n3"><i>${es() ? "Sólido" : "Sound"}</i>${es() ? "La letra pequeña es honesta." : "The fine print is honest."}</span></div>
-        <figcaption id="spec-cap">${es() ? "Así se ve una investigación: una escena del Caso 1 con tres notas. Evidencia (ámbar): el producto aparece justo en el punto de giro. Falla (coral): implica que la bebida causó la victoria. Sólido (verde azulado): la letra pequeña es honesta." : "What an investigation looks like: a frame from Case 1 with three notes. Evidence (amber): the product appears right at the turning point. Flaw (coral): it implies the drink caused the win. Sound (teal): the fine print is honest."} <button type="button" class="linkbtn" data-replay>${u("replay")}</button></figcaption>
-      </figure></div></section>
-    <section class="wrap block"><h2>${u("cases")}</h2><ol class="caselist">${D.CASES.map(c => `<li><a href="#/case/${c.id}" class="caserow">${ring(c, 56)}<span><span class="cname">${E(T(c.title))}</span><span class="cfocus">${E(T(c.focus))}</span></span></a></li>`).join("")}
+      <figure class="practice-specimen"><h2>${choose("Practice example","Ejemplo de práctica")}</h2><p>${choose("A library flyer says it opens at 9 a.m. and asks neighbors to volunteer.","Un folleto de la biblioteca dice que abre a las 9 y pide voluntarios.")}</p><p>${choose("The posted hours are a claim you can check. The invitation is a call to action.","El horario publicado es una afirmación que puedes comprobar. La invitación es un llamado a la acción.")}</p></figure></div></section>
+    <section class="wrap block"><h2>${u("cases")}</h2><ol class="caselist">${D.CASES.map(c => `<li><a href="#/case/${c.id}" class="caserow">${ring(c, 56)}<span><span class="cname">${E(T(c.title))}</span><span class="cfocus">${E(T(c.ad))}</span></span></a></li>`).join("")}
       <li><a href="#/report" class="caserow final"><span class="ringph" aria-hidden="true">7</span><span><span class="cname">${u("rpTitle")}</span><span class="cfocus">${es() ? "Evaluación final" : "Final assessment"}</span></span></a></li></ol></section>
     <section class="wrap block"><h2>${u("distinct")}</h2><div class="distinct">${D.DISTINCT.map(d => `<div class="dk dk-${d.k}"><h3>${E(T(d.n))}</h3><p>${E(T(d.d))}</p><p class="dq">${E(T(d.q))}</p></div>`).join("")}</div></section>
     <section class="wrap block"><h2>${u("cycle")}</h2><ol class="cycle">${U.steps.map((s, i) => `<li><b>${E(T(s))}</b><span>${E(T(U.stepsHelp[i]))}</span></li>`).join("")}</ol><p class="muted">${u("privacy")}</p></section>`;
@@ -1533,25 +1531,29 @@ window.AD_ES = {
   function transcript(c) {
     return `<div class="transcript"><h3>${u("transcript")} <span class="muted">(${mmss(c.dur)})</span></h3><ol>${c.transcript.map(r => `<li class="tk-${r[1]}"><button type="button" class="ts" data-seek="${r[0]}" aria-label="${u("seek")} ${mmss(r[0])}">${mmss(r[0])}</button><span class="kind">${u(KIND[r[1]])}</span><span class="tx">${E(es() ? r[3] : r[2])}${es() ? `<span class="orig" lang="en">${E(r[2])}</span>` : ""}</span></li>`).join("")}</ol></div>`;
   }
+  const groups = () => [["appeal",choose("Persuasive appeals","Apelaciones persuasivas")],["flaw",choose("Potential reasoning problems","Posibles problemas de razonamiento")],["sound",choose("Responsible persuasion","Persuasión responsable")]];
+  const termHelp = () => `<details class="tag-help"><summary>${choose("Need help with these terms?","¿Necesitas ayuda con estos términos?")}</summary>${groups().map(([tone,label])=>`<h3>${label}</h3><div class="vocab">${D.TAGS.filter(t=>t.tone===tone).map(t=>vocabCard(D.VOCAB.find(v=>v.id===t.id))).join("")}</div>`).join("")}</details>`;
+  const starter = (en,sp) => `<details class="ad-starter"><summary>${choose("Sentence starters (optional)","Inicios de oración (opcional)")}</summary><p>${E(choose(en,sp))}</p></details>`;
+  const attempted = text => (String(text||"").match(/\p{L}+/gu)||[]).length>=3 && !String(text).includes("___");
   function tagChips(c, j, key) {
     const sel = (key ? (A(c.id, "ws").v || {})[j] : null);
-    if (key) return `<label class="sr" for="ws-${j}">${u("choose")}</label><select id="ws-${j}" data-ws="${j}"><option value="">${u("choose")}</option>${D.TAGS.map(t => `<option value="${t.id}"${sel === t.id ? " selected" : ""}>${E(T(t.n))}</option>`).join("")}</select>`;
+    if (key) return `<label class="sr" for="ws-${j}">${u("choose")}</label><select id="ws-${j}" data-ws="${j}"><option value="">${u("choose")}</option>${groups().map(([tone,label])=>`<optgroup label="${E(label)}">${D.TAGS.filter(t=>t.tone===tone).map(t=>`<option value="${t.id}"${sel === t.id ? " selected" : ""}>${E(T(t.n))}</option>`).join("")}</optgroup>`).join("")}</select>`;
     const mine = C(c.id).tags[j] || [];
-    return `<div class="chips" role="group" aria-label="${es() ? "Técnicas" : "Techniques"}">${D.TAGS.map(t => `<button type="button" class="chip t-${t.tone}" data-tag="${t.id}" data-m="${j}" aria-pressed="${mine.includes(t.id)}">${E(T(t.n))}</button>`).join("")}</div>`;
+    return groups().map(([tone,label])=>`<div class="tag-group" role="group" aria-label="${E(label)}"><p class="tag-label">${E(label)}</p><div class="chips">${D.TAGS.filter(t=>t.tone===tone).map(t=>`<button type="button" class="chip t-${t.tone}" data-tag="${t.id}" data-m="${j}" aria-pressed="${mine.includes(t.id)}">${E(T(t.n))}</button>`).join("")}</div></div>`).join("");
   }
   function evidence(c) {
     const st = C(c.id), own = S.custom[c.id] || [];
-    return `<p class="lead">${u("evidenceP")}</p><ol class="cards">${c.moments.map((m, j) => {
+    return `<p class="lead">${u("evidenceP")}</p>${termHelp()}<ol class="cards">${c.moments.map((m, j) => {
       const mine = st.tags[j] || [], cmp = st.cmp[j];
       const both = m.tags.filter(t => mine.includes(t)), missed = m.tags.filter(t => !mine.includes(t)), extra = mine.filter(t => !m.tags.includes(t));
       const nm = id => E(T(D.TAGS.find(t => t.id === id).n));
       return `<li class="card${mine.length ? " tagged" : ""}"><div class="ch"><button type="button" class="ts" data-seek="${m.t}">${mmss(m.t)}</button><span class="mq">${E(X(m.q))}</span></div>${tagChips(c, j)}
-        <label class="lbl" for="why-${c.id}-${j}">${u("whyNote")}</label><textarea id="why-${c.id}-${j}" rows="2" data-why="${j}">${E(st.why[j] || "")}</textarea>
-        <button type="button" class="btn sm" data-cmp="${j}"${mine.length ? "" : " disabled"}>${u("compare")}</button>
+        <label class="lbl" for="why-${c.id}-${j}">${u("whyNote")}</label>${starter("At this moment, I notice ___. I chose this technique because ___.","En este momento, noto ___. Elegí esta técnica porque ___.")}<textarea id="why-${c.id}-${j}" rows="2" data-why="${j}">${E(st.why[j] || "")}</textarea>
+        <button type="button" class="btn sm" data-cmp="${j}"${mine.length && attempted(st.why[j]) ? "" : " disabled"}>${u("compare")}</button>
         <div class="cmp" aria-live="polite">${cmp ? `${both.length ? `<p class="ok"><b>${u("both")}:</b> ${both.map(nm).join(", ")}</p>` : ""}${missed.length ? `<p class="miss"><b>${u("missed")}:</b> ${missed.map(nm).join(", ")}</p>` : ""}${extra.length ? `<p class="extra"><b>${u("extra")}:</b> ${extra.map(nm).join(", ")}. ${u("extraNote")}</p>` : ""}<p class="why">${E(X(m.why))}</p>` : ""}</div></li>`; }).join("")}</ol>
       <details class="own"><summary>${u("addOwn")}</summary><div class="ownform">
         <label class="lbl" for="own-line">${u("ownLine")}</label><select id="own-line">${c.transcript.filter(r => r[1] !== "s").map((r, k) => `<option value="${k}">${mmss(r[0])} ${E((es() ? r[3] : r[2]).slice(0, 70))}${(r[2].length > 70) ? "…" : ""}</option>`).join("")}</select>
-        <label class="lbl" for="own-why">${u("whyNote")}</label><textarea id="own-why" rows="2"></textarea>
+        <label class="lbl" for="own-why">${u("whyNote")}</label>${starter("At this moment, I notice ___. I chose this technique because ___.","En este momento, noto ___. Elegí esta técnica porque ___.")}<textarea id="own-why" rows="2"></textarea>
         <button type="button" class="btn sm" data-addown="${c.id}">${u("addCard")}</button></div>
         ${own.length ? `<ul class="ownlist">${own.map((o, k) => `<li><q>${E(o.q)}</q> <span>${E(o.why)}</span> <button type="button" class="linkbtn" data-delown="${k}">${u("remove")}</button></li>`).join("")}</ul>` : ""}</details>`;
   }
@@ -1574,13 +1576,13 @@ window.AD_ES = {
   }
   function optionView(c, i, it) {
     const a = A(c.id, i), lines = String(a.t || "").split("\n").filter(s => s.trim()).length;
-    return `<fieldset class="q"><legend>${E(X(it.q))}</legend><label class="sr" for="opt-${c.id}-${i}">${E(X(it.q))}</label><textarea id="opt-${c.id}-${i}" rows="4" data-text="${i}" placeholder="${es() ? "Una opción por línea" : "One option per line"}">${E(a.t || "")}</textarea>
+    return `<fieldset class="q"><legend>${E(X(it.q))}</legend><label class="sr" for="opt-${c.id}-${i}">${E(X(it.q))}</label>${starter("Another possibility is ___.","Otra posibilidad es ___.")}<textarea id="opt-${c.id}-${i}" rows="4" data-text="${i}" placeholder="${es() ? "Una opción por línea" : "One option per line"}">${E(a.t || "")}</textarea>
       ${a.rev ? `<div class="reveal"><h4>${es() ? "Lista del investigador" : "Investigator's list"}</h4><ul>${it.reveal.map(r => `<li>${E(X(r))}</li>`).join("")}</ul></div>` : `<button type="button" class="btn sm" data-rev="${i}"${lines >= 3 ? "" : " disabled"}>${u("compareList")}</button>${lines < 3 ? ` <span class="muted">${es() ? "Escribe al menos tres, una por línea." : "Write at least three, one per line."}</span>` : ""}`}</fieldset>`;
   }
   function inspectView(c, i, it) {
     const a = A(c.id, i); a.need = a.need || {}; a.rev = a.rev || {};
     return `<fieldset class="q"><legend>${E(X(it.q))}</legend><ol class="inspect">${it.items.map((x, j) => `<li><p class="claim">${E(X(x[0]))}</p>
-      <label class="lbl" for="need-${c.id}-${j}">${u("needFirst")}</label><textarea id="need-${c.id}-${j}" rows="2" data-need="${i}" data-j="${j}">${E(a.need[j] || "")}</textarea>
+      <label class="lbl" for="need-${c.id}-${j}">${u("needFirst")}</label>${starter("Before I believe this claim, I would need to know ___.","Antes de creer esta afirmación, necesitaría saber ___.")}<textarea id="need-${c.id}-${j}" rows="2" data-need="${i}" data-j="${j}">${E(a.need[j] || "")}</textarea>
       ${a.rev[j] ? `<div class="reveal"><p><b>${u("hidden")}:</b> ${E(X(x[1]))}</p><p><b>${u("accurate")}:</b> ${E(X(x[2]))}</p></div>` : `<button type="button" class="btn sm" data-insp="${i}" data-j="${j}"${words(a.need[j]) >= 3 ? "" : " disabled"}>${u("reveal")}</button>`}</li>`).join("")}</ol></fieldset>`;
   }
   function rewriteView(c, i, it) {
@@ -1592,18 +1594,18 @@ window.AD_ES = {
   function writeBox(c, key, cfg, rows) {
     const a = A(c.id, key); a.chk = a.chk || {};
     return `<div class="write"><label class="lbl" for="w-${c.id}-${key}">${E(X(cfg.q))}</label>${cfg.frame ? `<button type="button" class="linkbtn frame" data-frame="${key}" data-f="${E(X(cfg.frame))}">${u("frame")}: ${E(X(cfg.frame))}</button>` : ""}
-      <textarea id="w-${c.id}-${key}" rows="${rows || 4}" data-w="${key}">${E(a.t || "")}</textarea><p class="count" id="cnt-${c.id}-${key}">${words(a.t)} ${es() ? "palabras" : "words"}</p>
+      ${starter("The ad claims ___. One detail I noticed is ___. I would check ___.","El anuncio afirma ___. Un detalle que noté es ___. Comprobaría ___.")}<textarea id="w-${c.id}-${key}" rows="${rows || 4}" data-w="${key}">${E(a.t || "")}</textarea><p class="count" id="cnt-${c.id}-${key}">${words(a.t)} ${es() ? "palabras" : "words"}</p>
       ${cfg.check ? `<fieldset class="checks"><legend>${u("selfCheck")}</legend>${cfg.check.map((k, j) => `<label><input type="checkbox" data-wchk="${key}" data-j="${j}"${a.chk[j] ? " checked" : ""}> ${E(X(k))}</label>`).join("")}</fieldset>` : ""}</div>`;
   }
   function workspace(c) {
     const w = A(c.id, "ws"); w.v = w.v || {};
     const n = w.n || 0;
-    return `<p class="lead">${es() ? "Eres el consultor. Completa los cinco pasos." : "You're the consultant. Complete all five steps."}</p>
+    return `<p class="lead">${es() ? "Eres el consultor. Completa los cinco pasos." : "You're the consultant. Complete all five steps."}</p>${termHelp()}
       <fieldset class="q"><legend>1. ${es() ? "Identifica la estrategia principal de cada momento" : "Identify the main strategy in each moment"}</legend><ol class="grid">${c.moments.map((m, j) => { const ok = m.tags.includes(w.v[j]);
         return `<li><span class="item"><button type="button" class="ts" data-seek="${m.t}">${mmss(m.t)}</button> ${E(X(m.q))}</span>${tagChips(c, j, true)}${n > 0 && w.v[j] ? `<p class="${ok ? "ok" : "no"}">${ok ? E(X(m.why)) : (es() ? "Todavía no. ¿Qué hace realmente esta línea?" : "Not yet. What is this line really doing?")}</p>` : ""}</li>`; }).join("")}</ol><button type="button" class="btn sm" data-wschk>${u("check")}</button></fieldset>
       ${["p1", "p2"].map((k, x) => `<div class="write"><label class="lbl" for="ws-${k}">${x + 2}. ${es() ? `Explica el problema ${x + 1} y por qué importa` : `Explain problem ${x + 1} and why it matters`}</label><button type="button" class="linkbtn frame" data-wsframe="${k}" data-f="${es() ? "La línea &quot;___&quot; es un problema porque ___." : "The line &quot;___&quot; is a problem because ___."}">${u("frame")}: ${es() ? "La línea \"___\" es un problema porque ___." : "The line \"___\" is a problem because ___."}</button><textarea id="ws-${k}" rows="3" data-wsw="${k}">${E(w[k] || "")}</textarea></div>`).join("")}
-      <div class="write"><label class="lbl" for="ws-rw">4. ${es() ? "Reescribe la narración con persuasión ética" : "Rewrite the narration using ethical persuasion"}</label><textarea id="ws-rw" rows="6" data-wsw="rw">${E(w.rw || "")}</textarea><p class="count" id="cnt-ws-rw">${words(w.rw)} ${es() ? "palabras" : "words"}</p></div>
-      <div class="write"><label class="lbl" for="ws-cc">5. ${es() ? "Una afirmación creíble o evidencia matizada que incluiste" : "One credible claim or qualified evidence you included"}</label><textarea id="ws-cc" rows="2" data-wsw="cc">${E(w.cc || "")}</textarea></div>
+      <div class="write"><label class="lbl" for="ws-rw">4. ${es() ? "Reescribe la narración con persuasión ética" : "Rewrite the narration using ethical persuasion"}</label>${starter("Try ___ if you want ___. You can check ___ by ___.","Prueba ___ si quieres ___. Puedes comprobar ___ mediante ___.")}<textarea id="ws-rw" rows="6" data-wsw="rw">${E(w.rw || "")}</textarea><p class="count" id="cnt-ws-rw">${words(w.rw)} ${es() ? "palabras" : "words"}</p></div>
+      <div class="write"><label class="lbl" for="ws-cc">5. ${es() ? "Una afirmación creíble o evidencia matizada que incluiste" : "One credible claim or qualified evidence you included"}</label>${starter("My claim is ___. It applies when ___.","Mi afirmación es ___. Se cumple cuando ___.")}<textarea id="ws-cc" rows="2" data-wsw="cc">${E(w.cc || "")}</textarea></div>
       ${w.rev ? `<div class="reveal"><h4>${es() ? "Un modelo (hay muchas respuestas buenas)" : "One model (many good answers exist)"}</h4><p>${E(X(c.model))}</p></div>` : `<button type="button" class="btn sm" data-wsrev${words(w.rw) >= 20 ? "" : " disabled"}>${u("model")}</button>${words(w.rw) >= 20 ? "" : ` <span class="muted">${u("writeMore")}</span>`}`}`;
   }
   function caseView(id) {
@@ -1612,7 +1614,7 @@ window.AD_ES = {
     const st = C(id), s = embedded ? lessonWork(c) : segs(c), step = Math.min(4, Math.max(0, +(st.step || 0)));
     if (step===0) return opener(c);
     const stepBody = [null,
-      () => `<p class="lead">${E(T(c.mission))}</p>${video(c)}<details class="transcript"><summary>${u("transcript")} · ${mmss(c.dur)}</summary>${transcript(c)}</details><button type="button" class="btn" data-watched aria-pressed="${st.watched}">${st.watched ? "✓ " + u("watchedDone") : u("watched")}</button>`,
+      () => `<p class="lead">${E(choose("Watch or read the ad. Notice what you see and hear, then decide what the details support.","Mira o lee el anuncio. Fíjate en lo que ves y oyes y luego decide qué respaldan los detalles."))}</p>${video(c)}<details class="transcript"><summary>${u("transcript")} · ${mmss(c.dur)}</summary>${transcript(c)}</details><button type="button" class="btn" data-watched aria-pressed="${st.watched}">${st.watched ? "✓ " + u("watchedDone") : u("watched")}</button>`,
       () => `<p class="lead">${choose("Tag and compare at least three moments to finish this step.","Marca y compara al menos tres momentos para completar este paso.")}</p>${video(c)}${evidence(c)}`,
       () => c.workspace ? workspace(c) : c.analyze.map((it, i) => ({ mc: mcView, sort: gridView, judge: gridView, option: optionView, inspect: inspectView, rewrite: rewriteView })[it.type](c, i, it)).join(""),
       () => `<p class="lead">${choose("Write at least 15 words in your evaluation.","Escribe al menos 15 palabras en tu evaluación.")}</p>${writeBox(c, "eval", c.evaluate, 5)}${S.level === "col" ? `<section class="colbox"><h3>${u("college")}</h3>${writeBox(c, "col", c.college, 5)}</section>` : ""}<section class="xfer"><h3>${u("transfer")}</h3>${writeBox(c, "xfer", { q: c.transfer }, 3)}</section>
@@ -1623,7 +1625,7 @@ window.AD_ES = {
       <section class="wrap panel" id="panel" role="tabpanel" aria-labelledby="tab-${step}" tabindex="-1"><h2>${E(T(U.steps[step]))}</h2>${stepBody[step]()}
         <nav class="stepnav" aria-label="${es() ? "Navegación de pasos" : "Step navigation"}">${step > 0 ? `<button type="button" class="btn" data-step="${step - 1}">${embedded?"← "+E(T(U.steps[step-1])):u("prevStep")}</button>` : "<span></span>"}${step < 4 ? `<button type="button" class="btn primary" data-step="${step + 1}">${embedded?E(T(U.steps[step+1])):choose("Continue","Continuar")} →</button>` : ""}</nav></section>`;
   }
-  const vocabCard = v => v ? `<div class="vc"><p class="vt">${E(v.t[0])}${es() && v.t[1] !== v.t[0] ? ` <span lang="es">(${E(v.t[1])})</span>` : ""}</p><p>${E(T(v.d))}</p><p class="vx">${E(T(v.ex))}</p></div>` : "";
+  const vocabCard = v => v ? `<div class="vc"><p class="vt">${E(T(v.t))}${es() && v.t[1] !== v.t[0] ? ` <span lang="en">(${E(v.t[0])})</span>` : ""}</p><p>${E(T(v.d))}</p><p class="vx">${E(T(v.ex))}</p></div>` : "";
 
   /* ---------- notebook ---------- */
   function writtenAnalysis(c){
@@ -1671,7 +1673,7 @@ window.AD_ES = {
   }
   function notebook() {
     const any = selectedCases().some(c => Object.keys(C(c.id).tags).length || Object.keys(C(c.id).a).length);
-    return `<div class="wrap block"><h1>${u("nbTitle")}</h1><p class="lead">${u("nbP")}</p>
+    return `<div class="wrap block"><h1>${u("nbTitle")}</h1><p class="lead">${u("nbP")}</p>${starter("In case ___, my evidence was ___. I think ___ because ___.","En el caso ___, mi prueba fue ___. Pienso ___ porque ___.")}
       ${paired?`<h2>${allCases?choose("All investigations","Todas las investigaciones"):choose("Lesson ","Lección ")+("6."+(7+(pairStart-1)/2))}</h2><button type="button" class="btn" data-showpairs>${allCases?choose("Show this lesson only","Ver solo esta lección"):choose("View all investigations","Ver todas las investigaciones")}</button><p>${choose("Your notes stay in this browser. Return to the lesson to submit your code and reflection in Canvas.","Tus apuntes se guardan en este navegador. Vuelve a la lección para entregar tu código y tu reflexión en Canvas.")}</p>`:''}
       ${any ? selectedCases().map(c => { const st = C(c.id), cards = c.moments.map((m, j) => ({ m, j, t: st.tags[j] || [] })).filter(x => x.t.length || st.why[x.j]);
         return `<section class="nbcase"><h2>${ring(c, 40)} ${E(T(c.title))}</h2>${cards.length || (S.custom[c.id] || []).length ? `<ul class="nbcards">${cards.map(x => `<li class="ecard"><span class="ts">${mmss(x.m.t)}</span><span class="mq">${E(X(x.m.q))}</span><p class="etags">${x.t.map(id => `<span class="etag t-${D.TAGS.find(t => t.id === id).tone}">${E(T(D.TAGS.find(t => t.id === id).n))}</span>`).join("")}</p>${st.why[x.j] ? `<p>${E(st.why[x.j])}</p>` : ""}</li>`).join("")}${(S.custom[c.id] || []).map(o => `<li class="ecard own"><q>${E(o.q)}</q><p>${E(o.why)}</p></li>`).join("")}</ul>` : `<p class="muted">${es() ? "Sin tarjetas de evidencia todavía." : "No evidence cards yet."}</p>`}
@@ -1701,7 +1703,7 @@ window.AD_ES = {
   const rubricTable = () => `<div class="tablewrap"><table><thead><tr><th scope="col">${es() ? "Criterio" : "Criterion"}</th><th scope="col">4</th><th scope="col">3</th><th scope="col">2</th><th scope="col">1</th></tr></thead><tbody>${D.RUBRIC.map(r => `<tr><th scope="row">${E(X(r[0]))}</th>${r.slice(1).map(x => `<td>${E(X(x))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 
   /* ---------- glossary ---------- */
-  const glossary = () => `<div class="wrap block"><h1>${u("glossary")}</h1><p class="lead">${es() ? "Definiciones sencillas con ejemplos. El término en inglés se muestra para que lo uses en clase." : "Plain definitions with examples. Spanish terms are shown in Spanish mode."}</p><div class="vocab big">${D.VOCAB.map(vocabCard).join("")}</div><h2>${es() ? "Etiquetas de técnicas" : "Technique tags"}</h2><ul class="taglegend">${D.TAGS.map(t => `<li><span class="etag t-${t.tone}">${E(T(t.n))}</span></li>`).join("")}</ul><p class="muted">${es() ? "Ámbar: apelación. Coral: posible falla o afirmación engañosa. Verde azulado: afirmación honesta." : "Amber: an appeal. Coral: a possible flaw or misleading claim. Teal: an honest claim."}</p></div>`;
+  const glossary = () => `<div class="wrap block"><h1>${u("glossary")}</h1><p class="lead">${es() ? "Definiciones sencillas con ejemplos. El término en inglés se muestra para que lo uses en clase." : "Plain definitions with examples. Spanish terms are shown in Spanish mode."}</p><div class="vocab big">${D.VOCAB.map(vocabCard).join("")}</div><h2>${es() ? "Etiquetas de técnicas" : "Technique tags"}</h2><ul class="taglegend">${D.TAGS.map(t => `<li><span class="etag t-${t.tone}">${E(T(t.n))}</span></li>`).join("")}</ul><p class="muted">${es() ? "Morado: apelación. Rojo: posible problema de razonamiento. Verde: afirmación honesta." : "Purple: an appeal. Red: a potential reasoning problem. Green: an honest claim."}</p></div>`;
 
   /* ---------- teacher ---------- */
   function teacher() {
@@ -1735,12 +1737,14 @@ window.AD_ES = {
     document.documentElement.lang = S.lang;
     document.title = (r.name === "case" ? `${T(D.CASES.find(c => c.id === r.id)?.title || ["", ""])} | ` : "") + "Ad Detective";
     const app = $("#app");
+    const helpOpen = $("details.tag-help")?.open;
     app.innerHTML = embedded ? '<main id="main" tabindex="-1">'+main+'</main>' : shell(main);
     if(embedded){
       document.body.classList.add("inlineAd");
       app.querySelectorAll('.adstatus a,.adFinish a,.adFinish + a').forEach(a=>a.remove());
       reportWork();
     }
+    if(helpOpen && $("details.tag-help")) $("details.tag-help").open=true;
     wireVideo();
     const key = location.hash;
     if (focusSel) { const el = $(focusSel); if (el) el.focus({preventScroll:embedded && (focusSel===".title78"||focusSel.startsWith("#tab-"))}); }
@@ -1796,16 +1800,16 @@ window.AD_ES = {
     }
     if (d.watched !== undefined) { C(c.id).watched = !C(c.id).watched; save(); return render("[data-watched]"); }
     if (d.tag) { const st = C(c.id), j = +d.m, arr = st.tags[j] = st.tags[j] || []; const k = arr.indexOf(d.tag); k >= 0 ? arr.splice(k, 1) : arr.push(d.tag); st.cmp[j] = false; save(); return render(`[data-tag="${d.tag}"][data-m="${j}"]`); }
-    if (d.cmp) { C(c.id).cmp[+d.cmp] = true; save(); return render(`[data-cmp="${d.cmp}"]`); }
+    if (d.cmp) { const st=C(c.id),j=+d.cmp; if(!st.tags[j]?.length || !attempted(st.why[j]))return; st.cmp[j] = true; save(); return render(`[data-cmp="${d.cmp}"]`); }
     if (d.addown) { const sel = $("#own-line"), why = $("#own-why").value.trim(); const rows = c.transcript.filter(r => r[1] !== "s"), row = rows[+sel.value]; if (!why) { $("#own-why").focus(); return; } (S.custom[c.id] = S.custom[c.id] || []).push({ q: `${mmss(row[0])} ${row[2]}`, why }); save(); render(); const det = $("details.own"); if (det) det.open = true; return; }
     if (d.delown) { S.custom[c.id].splice(+d.delown, 1); save(); render(); const det = $("details.own"); if (det) det.open = true; return; }
     if (d.retrymc !== undefined) { C(c.id).a[+d.retrymc] = {}; save(); return render('input[data-mc="'+d.retrymc+'"]'); }
     if (d.showans) { const i = +d.showans, it = c.analyze[i], a = A(c.id, i); a.shown = true; a.sel = it.o.findIndex(o => o[2]); a.ok = true; save(); return render(`input[data-mc="${i}"]`); }
     if (d.gridchk) { const a = A(c.id, +d.gridchk); a.n = (a.n || 0) + 1; save(); return render(`[data-gridchk="${d.gridchk}"], select[data-grid="${d.gridchk}"]`); }
-    if (d.rev) { A(c.id, +d.rev).rev = true; save(); return render(); }
-    if (d.insp) { const a = A(c.id, +d.insp); a.rev = a.rev || {}; a.rev[+d.j] = true; save(); return render(`#need-${c.id}-${d.j}`); }
+    if (d.rev) { const a=A(c.id,+d.rev),it=c.analyze[+d.rev]; if(it.type==="option" ? String(a.t||"").split("\n").filter(l=>/\p{L}/u.test(l)).length<3 : words(a.t)<8 || !attempted(a.t))return; a.rev = true; save(); return render(); }
+    if (d.insp) { const a = A(c.id, +d.insp); if(!attempted(a.need?.[+d.j]))return; a.rev = a.rev || {}; a.rev[+d.j] = true; save(); return render(`#need-${c.id}-${d.j}`); }
     if (d.wschk !== undefined) { const w = A(c.id, "ws"); w.n = (w.n || 0) + 1; save(); return render("[data-wschk]"); }
-    if (d.wsrev !== undefined) { A(c.id, "ws").rev = true; save(); return render(); }
+    if (d.wsrev !== undefined) { const w=A(c.id,"ws"); if(words(w.rw)<20 || !attempted(w.rw))return; w.rev = true; save(); return render(); }
     if (d.frame) { const a = A(c.id, d.frame); if (!a.t) { a.t = d.f + " "; save(); } return render(`#w-${c.id}-${d.frame}`); }
     if (d.wsframe) { const w = A(c.id, "ws"); if (!w[d.wsframe]) { w[d.wsframe] = d.f + " "; save(); } return render(`#ws-${d.wsframe}`); }
     if (d.rpframe) { if (!S.report.f[d.rpframe]) { S.report.f[d.rpframe] = d.f + " "; save(); } return render(`#rp-${d.rpframe}`); }
@@ -1832,7 +1836,7 @@ window.AD_ES = {
     if (d.rpf) { S.report.f[d.rpf] = t.value; save(); const p = $(".progressline"); if (p) p.textContent = `${D.REPORT.filter(f => words(S.report.f[f.id]) >= 3).length} / ${D.REPORT.length} ${es() ? "secciones" : "sections"}`; return; }
     if (d.rpreal !== undefined) { S.report.real = t.value; save(); return; }
     if (!c) return;
-    if (d.why) { C(c.id).why[+d.why] = t.value; save(); return; }
+    if (d.why) { const st=C(c.id),j=+d.why; st.why[j]=t.value; save(); const b=$(`[data-cmp="${j}"]`); if(b)b.disabled=!(st.tags[j]?.length && attempted(t.value)); return; }
     if (d.w) { A(c.id, d.w).t = t.value; save(); const msgBox=$("#adCompletion"); if(msgBox && d.w==="eval") msgBox.innerHTML=finish(c); const n = $(`#cnt-${c.id}-${d.w}`); if (n) n.textContent = `${words(t.value)} ${es() ? "palabras" : "words"}`; return; }
     if (d.text) { const i = +d.text, a = A(c.id, i); a.t = t.value; save(); const it = c.analyze[i]; const btn = $(`[data-rev="${i}"]`); if (btn) btn.disabled = it.type === "option" ? String(t.value).split("\n").filter(s => s.trim()).length < 3 : words(t.value) < 8; return; }
     if (d.need) { const a = A(c.id, +d.need); a.need = a.need || {}; a.need[+d.j] = t.value; save(); const btn = $(`[data-insp="${d.need}"][data-j="${d.j}"]`); if (btn) btn.disabled = words(t.value) < 3; return; }

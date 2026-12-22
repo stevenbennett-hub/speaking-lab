@@ -70,22 +70,60 @@
       "id": "term-1",
       "term": {
         "en": "Bandwagon",
-        "es": "Apelación a la mayoría"
+        "es": "Efecto de arrastre (bandwagon)"
+      },
+      "example": {
+        "en": "Join the chess club because everyone else is joining.",
+        "es": "Únete al club de ajedrez porque todos los demás se están inscribiendo."
       },
       "def": {
-        "en": "Treating popularity as proof that something works.",
-        "es": "Usar la popularidad como prueba de que algo funciona."
+        "en": "Treating popularity as proof that something is good or true.",
+        "es": "Tratar la popularidad como prueba de que algo es bueno o verdadero."
       }
     },
     {
       "id": "term-2",
       "term": {
-        "en": "False choice",
-        "es": "Falsa elección"
+        "en": "False dilemma",
+        "es": "Falso dilema"
+      },
+      "example": {
+        "en": "Either join the chess club or waste your afternoons.",
+        "es": "O te unes al club de ajedrez o desperdicias las tardes."
       },
       "def": {
-        "en": "Making two options sound like the only possibilities when others exist.",
-        "es": "Presentar dos opciones como las únicas posibles cuando existen otras."
+        "en": "Presenting two choices as the only possibilities when alternatives exist.",
+        "es": "Presentar dos opciones como las únicas posibles cuando hay otras alternativas."
+      }
+    },
+    {
+      "id": "term-3",
+      "term": {
+        "en": "Misleading claim or implication",
+        "es": "Afirmación o implicación engañosa"
+      },
+      "example": {
+        "en": "A sale sign says “half off” but only one item has that discount.",
+        "es": "Un letrero dice «mitad de precio», pero solo un artículo tiene ese descuento."
+      },
+      "def": {
+        "en": "Words, images, or omissions that create an inaccurate impression, even if some details are true.",
+        "es": "Palabras, imágenes u omisiones que crean una impresión incorrecta, aunque algunos detalles sean ciertos."
+      }
+    },
+    {
+      "id": "term-4",
+      "term": {
+        "en": "Fear appeal",
+        "es": "Apelación al miedo"
+      },
+      "example": {
+        "en": "A poster warns that unlocked bikes can be stolen.",
+        "es": "Un cartel advierte que pueden robar bicicletas sin candado."
+      },
+      "def": {
+        "en": "Persuasion that uses worry about a possible threat; it may be reasonable or exaggerated.",
+        "es": "Persuasión que usa la preocupación por una posible amenaza; puede ser razonable o exagerada."
       }
     }
   ],
@@ -194,7 +232,9 @@
       ],
       "terms": [
         "term-1",
-        "term-2"
+        "term-2",
+        "term-3",
+        "term-4"
       ],
       "mll": {
         "frames": {
@@ -234,8 +274,8 @@
       "type": "concept",
       "id": "c04",
       "heading": {
-        "en": "Everybody's Buying It",
-        "es": "Todos lo están comprando"
+        "en": "The Sneaker Ad",
+        "es": "El anuncio de los tenis"
       },
       "body": {
         "en": [
@@ -253,8 +293,8 @@
       "type": "concept",
       "id": "c05",
       "heading": {
-        "en": "The False Choice",
-        "es": "La falsa elección"
+        "en": "The Tablet Ad",
+        "es": "El anuncio de la tableta"
       },
       "body": {
         "en": [

@@ -72,6 +72,10 @@
         "en": "Sample",
         "es": "Muestra"
       },
+      "example": {
+        "en": "Ten volunteers answer a library survey.",
+        "es": "Diez voluntarios responden una encuesta de la biblioteca."
+      },
       "def": {
         "en": "The people or items actually studied.",
         "es": "Las personas o los elementos que se estudiaron."
@@ -83,9 +87,43 @@
         "en": "Qualified claim",
         "es": "Afirmación matizada"
       },
+      "example": {
+        "en": "Nine of ten volunteers liked the library event.",
+        "es": "A nueve de diez voluntarios les gustó el evento de la biblioteca."
+      },
       "def": {
-        "en": "A statement that says when, for whom or under what conditions it holds.",
+        "en": "A statement that says when, for whom, or under what conditions it holds.",
         "es": "Una afirmación que indica cuándo, para quién o en qué condiciones se cumple."
+      }
+    },
+    {
+      "id": "term-3",
+      "term": {
+        "en": "Statistics problem",
+        "es": "Problema estadístico"
+      },
+      "example": {
+        "en": "A survey of three club members is described as the opinion of the whole school.",
+        "es": "Una encuesta de tres miembros de un club se presenta como la opinión de toda la escuela."
+      },
+      "def": {
+        "en": "Using numbers in a way that hides context, misrepresents a group, or suggests more than the data establish.",
+        "es": "Usar cifras de una manera que oculta el contexto, representa mal a un grupo o sugiere más de lo que demuestran los datos."
+      }
+    },
+    {
+      "id": "term-4",
+      "term": {
+        "en": "Honest, checkable claim",
+        "es": "Afirmación honesta y verificable"
+      },
+      "example": {
+        "en": "The library flyer says it opens at 9 a.m. and lists its hours.",
+        "es": "El folleto de la biblioteca dice que abre a las 9 y muestra su horario."
+      },
+      "def": {
+        "en": "A specific, accurate statement that the audience can verify without being misled.",
+        "es": "Una afirmación específica y precisa que el público puede comprobar sin ser engañado."
       }
     }
   ],
@@ -194,7 +232,9 @@
       ],
       "terms": [
         "term-1",
-        "term-2"
+        "term-2",
+        "term-3",
+        "term-4"
       ],
       "mll": {
         "frames": {
@@ -234,8 +274,8 @@
       "type": "concept",
       "id": "c04",
       "heading": {
-        "en": "Numbers Don’t Lie—or Do They?",
-        "es": "Los números no mienten… ¿o sí?"
+        "en": "The Study App Ad",
+        "es": "El anuncio de la aplicación de estudio"
       },
       "body": {
         "en": [
@@ -253,8 +293,8 @@
       "type": "concept",
       "id": "c05",
       "heading": {
-        "en": "Become the Advertiser",
-        "es": "Conviértete en publicista"
+        "en": "The Bottle Ad",
+        "es": "El anuncio de la botella"
       },
       "body": {
         "en": [

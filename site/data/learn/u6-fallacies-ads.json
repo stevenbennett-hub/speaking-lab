@@ -69,23 +69,61 @@
     {
       "id": "term-1",
       "term": {
-        "en": "Emotional appeal",
-        "es": "Apelación a las emociones"
+        "en": "Pathos (emotion)",
+        "es": "Pathos (emoción)"
+      },
+      "example": {
+        "en": "A violin plays in a library fundraiser video.",
+        "es": "Suena un violín en un video para recaudar fondos para una biblioteca."
       },
       "def": {
-        "en": "A choice that makes us feel something to influence a decision.",
-        "es": "Un recurso que provoca una emoción para influir en una decisión."
+        "en": "Persuasion through feelings such as hope, pride, or belonging.",
+        "es": "Persuasión mediante sentimientos como la esperanza, el orgullo o la pertenencia."
       }
     },
     {
       "id": "term-2",
       "term": {
-        "en": "Credibility",
-        "es": "Credibilidad"
+        "en": "Ethos (credibility)",
+        "es": "Ethos (credibilidad)"
+      },
+      "example": {
+        "en": "A trained mechanic explains how to check a bike.",
+        "es": "Un mecánico capacitado explica cómo revisar una bicicleta."
       },
       "def": {
-        "en": "How much reason we have to trust a source on this particular question.",
-        "es": "Las razones que tenemos para confiar en una fuente sobre este tema específico."
+        "en": "Persuasion through the trustworthiness or relevant experience of a source.",
+        "es": "Persuasión mediante la confiabilidad o experiencia pertinente de una fuente."
+      }
+    },
+    {
+      "id": "term-3",
+      "term": {
+        "en": "Logos (logic, numbers)",
+        "es": "Logos (lógica, números)"
+      },
+      "example": {
+        "en": "A store compares the cost per page of two notebooks.",
+        "es": "Una tienda compara el costo por página de dos cuadernos."
+      },
+      "def": {
+        "en": "Persuasion through reasoning, facts, or numerical evidence.",
+        "es": "Persuasión mediante razonamientos, hechos o pruebas numéricas."
+      }
+    },
+    {
+      "id": "term-5",
+      "term": {
+        "en": "Questionable authority",
+        "es": "Autoridad cuestionable"
+      },
+      "example": {
+        "en": "A famous singer recommends a bicycle lock without testing it.",
+        "es": "Un cantante famoso recomienda un candado para bicicletas sin probarlo."
+      },
+      "def": {
+        "en": "Relying on fame or a title instead of evidence or relevant expertise.",
+        "es": "Confiar en la fama o un título en vez de pruebas o conocimientos pertinentes."
       }
     }
   ],
@@ -194,7 +232,9 @@
       ],
       "terms": [
         "term-1",
-        "term-2"
+        "term-2",
+        "term-3",
+        "term-5"
       ],
       "mll": {
         "frames": {
@@ -234,8 +274,8 @@
       "type": "concept",
       "id": "c04",
       "heading": {
-        "en": "The Emotional Hook",
-        "es": "El gancho emocional"
+        "en": "The Running Ad",
+        "es": "El anuncio de la corredora"
       },
       "body": {
         "en": [
@@ -253,8 +293,8 @@
       "type": "concept",
       "id": "c05",
       "heading": {
-        "en": "Trust Me, I'm an Expert",
-        "es": "Confía en mí, soy experto"
+        "en": "The Headphone Ad",
+        "es": "El anuncio de los audífonos"
       },
       "body": {
         "en": [

@@ -3162,7 +3162,7 @@ function render(root,L,o,i,cards,finish){
         add(back,'span',v.def[o.lang],'adMeaning');
         const example=add(back,'span','','adUsage');
         add(example,'strong',t('Example','Ejemplo'));
-        add(example,'span',pair.examples[j]);
+        add(example,'span',v.example?.[o.lang]||pair.examples[j]);
         add(back,'span',t('↻  Flip back','↻  Volver al término'),'adTurn');
         // Keep both faces in the grid for stable height, but expose only one to readers.
         function show(answer){
@@ -3230,17 +3230,15 @@ function render(root,L,o,i,cards,finish){
      const [src,skill,name,question,model]=review[number-1];
      const panel=add(grid,'section'),img=add(panel,'img');
      img.alt='';img.src='media/ad-detective/'+src+'.webp';
-     add(panel,'small',skill);
+     add(panel,'small',t('Case ','Caso ')+number);
      add(panel,'h3',name);
      showNotes(panel,number,o.lang,t('My evidence · ','Mis pruebas · ')+name);
-     add(panel,'p',question);
-     const example=add(panel,'details');
-     add(example,'summary',t('See a sample answer','Ver un ejemplo de respuesta'));
-     add(example,'p',model);
+     add(panel,'p',t('Which detail did you notice? What does it support, and what would you still check?','¿Qué detalle notaste? ¿Qué respalda y qué comprobarías todavía?'));
+     const help=add(panel,'details');add(help,'summary',t('Sentence starter (optional)','Inicio de oración (opcional)'));add(help,'p',t('I noticed ___. It supports ___ because ___. I would check ___.','Noté ___. Respalda ___ porque ___. Comprobaría ___.'));
    }
    const model=add(card,'div','','adLine'),portrait=add(model,'img');
    portrait.alt='';portrait.src='media/conversations/portraits/'+pair.model.toLowerCase()+'.webp';
-   const speech=add(model,'div');add(speech,'strong',pair.model+t(' · Sample comparison',' · Ejemplo de comparación'));add(speech,'p',pair.comparison);
+   const speech=add(model,'div');add(speech,'strong',pair.model+t(' · Practice comparison',' · Comparación de práctica'));add(speech,'p',t('A library flyer lists opening hours. A club poster says everyone is joining. I can check the library hours; for the club, I would ask what activities it offers. Now compare your own two ads.','Un folleto de la biblioteca muestra su horario. Un cartel de un club dice que todos se inscriben. Puedo comprobar el horario; para el club, preguntaría qué actividades ofrece. Ahora compara tus dos anuncios.'));
    if(links.length){
      const more=add(card,'details','','adTheory');
      add(more,'summary',t('Explore the theory (optional)','Explora la teoría (opcional)'));
