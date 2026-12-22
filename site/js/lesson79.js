@@ -3283,7 +3283,7 @@ function render(root,L,o,i,cards,finish){
   if(c.cases){
     title.textContent=t('Reflect on your learning','Reflexiona sobre lo aprendido');
     const banner=add(area,'div','','adLine'),duke=add(banner,'img');
-    duke.src='media/companion/duke-portrait-256.webp';duke.alt='Duke';
+    duke.src='media/companion/duke-portrait-640.webp';duke.alt='Duke';
     const message=add(banner,'div');
     add(message,'strong',t('Quick Check complete!','¡Comprobación completa!'));
     add(message,'p',t('You answered both questions. Now use your evidence to reflect.','Respondiste las dos preguntas. Ahora reflexiona con tus pruebas.'));
