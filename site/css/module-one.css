@@ -103,3 +103,22 @@ body.m1-sheet #nextLink:not([hidden]){color:white!important}
 .m1-review .cm-maplink.is-current .cm-tag{color:var(--m1-accent);background:transparent}
 .m1-review .cm-nav .btn{border-radius:12px;min-height:44px}
 .m1-review .ur-q{padding:14px 18px;background:var(--m1-speak);color:var(--m1-speak-ink);border-radius:14px}
+/* The preview theme sets link colors with !important. Keep overrides on Module 1 only. */
+html body .m1b-mod[data-m1b-mod="1"] .m1b-list>li>a{
+ border-radius:13px!important;background:var(--m1-panel)!important;color:var(--m1-ink)!important;
+ border:1px solid var(--m1-line)!important;text-decoration:none!important;padding:10px 12px!important
+}
+html body .m1b-mod[data-m1b-mod="1"] .m1b-list>li>a:is(:hover,:focus-visible){
+ border-color:var(--m1-accent)!important;background:var(--m1-soft)!important
+}
+html body .m1b-mod[data-m1b-mod="1"] .m1b-list>li.m1-practice>a{
+ background:var(--m1-speak)!important;color:var(--m1-speak-ink)!important;border-color:transparent!important
+}
+html body .m1b-mod[data-m1b-mod="1"] .m1b-list>li.m1-practice>a:is(:hover,:focus-visible){border-color:var(--m1-teal)!important}
+html body .m1b-mod[data-m1b-mod="1"] .m1b-list>li.m1b-revlink>a{
+ background:#5134b1!important;color:white!important;border-color:transparent!important;min-height:48px
+}
+html body .m1b-mod[data-m1b-mod="1"] .m1b-list>li.m1b-revlink>a:is(:hover,:focus-visible){background:#402398!important}
+@media(max-width:400px){
+ html body .m1b-mod[data-m1b-mod="1"] .m1b-list>li>a{padding:10px 8px!important}
+}
