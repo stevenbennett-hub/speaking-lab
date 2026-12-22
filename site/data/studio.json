@@ -294,6 +294,40 @@
         "by": "Steven Bennett",
         "date": "2026-12-17",
         "scope": "Studio wording approved for the preview in chat, Dec 17, 2026, 19:25 CT (recorded as Steven Bennett's approval). Spanish fluent review pending. Preview integration only."
+      },
+      "lead": {
+        "status": "Module 1 redesign preview candidate (Dec 21, 18:19 CT: Steven Bennett asked, via Scout, to roll out the overnight redesign to the public preview after verification). Uses existing art files in place (no copies). Caption and prompt wording are drafts in English and Spanish, pending review; Spanish fluent review pending",
+        "convoBelow": true,
+        "portraits": [
+          {
+            "src": "media/conversations/portraits/jordan.webp",
+            "name": "Jordan"
+          },
+          {
+            "src": "media/conversations/portraits/mateo.webp",
+            "name": "Mateo"
+          }
+        ],
+        "alt": {
+          "en": "Portraits of Jordan and Mateo, side by side.",
+          "es": "Retratos de Jordan y Mateo, uno al lado del otro."
+        },
+        "caption": {
+          "en": "Jordan explains a club project to Mateo. Mateo doesn’t say a word. He tilts his head and points at a different page.",
+          "es": "Jordan le explica un proyecto del club a Mateo. Mateo no dice nada. Inclina la cabeza y señala otra página."
+        },
+        "prompt": {
+          "en": "Mateo’s reaction is a message. What does his tilted head and pointing tell Jordan? What could Jordan ask him?",
+          "es": "La reacción de Mateo es un mensaje. ¿Qué le dicen a Jordan su cabeza inclinada y su gesto? ¿Qué podría preguntarle Jordan?"
+        },
+        "revealLabel": {
+          "en": "See what Jordan asked",
+          "es": "Ver qué preguntó Jordan"
+        },
+        "reveal": {
+          "en": "Jordan asked which page Mateo was on. Then they were on the same track. (From Speaking Lab Conversations, Episode 2.)",
+          "es": "Jordan le preguntó en qué página estaba. Así por fin pudieron entenderse. (De Conversaciones de Speaking Lab, episodio 2.)"
+        }
       }
     },
     "u1-communication-barriers": {
@@ -3010,6 +3044,27 @@
             }
           }
         ]
+      },
+      "lead": {
+        "status": "Module 1 redesign preview candidate (Dec 21, 18:19 CT: Steven Bennett asked, via Scout, to roll out the overnight redesign to the public preview after verification). Uses existing art files in place (no copies). Caption and prompt wording are drafts in English and Spanish, pending review; Spanish fluent review pending",
+        "img": {
+          "src": "media/art/m1/maya-presents-960.webp",
+          "srcset": "media/art/m1/maya-presents-480.webp 480w, media/art/m1/maya-presents-960.webp 960w, media/art/m1/maya-presents-1600.webp 1600w",
+          "w": 1902,
+          "h": 827
+        },
+        "alt": {
+          "en": "Maya stands holding a note card and speaks; Jordan, Imani and Mateo sit at a table, smiling and listening.",
+          "es": "Maya, de pie con una tarjeta de notas, habla; Jordan, Imani y Mateo, sentados a una mesa, sonríen y escuchan."
+        },
+        "caption": {
+          "en": "Maya tells her class how a lunchtime chess club began. Jordan, Imani and Mateo are listening.",
+          "es": "Maya le cuenta a su clase cómo nació un club de ajedrez del almuerzo. Jordan, Imani y Mateo escuchan."
+        },
+        "prompt": {
+          "en": "Notice: Maya’s first line is a question. Where could a short pause help Jordan, Imani and Mateo think about it? Try: say “What could you do with one empty bench?” out loud, then wait one beat before you go on.",
+          "es": "Observa: la primera frase de Maya es una pregunta. ¿Dónde ayudaría una pausa corta a que Jordan, Imani y Mateo piensen en ella? Prueba: di en voz alta «¿Qué podrías hacer con una banca vacía?» y espera un momento antes de seguir."
+        }
       }
     },
     "u1-ethical-communication": {

@@ -2330,6 +2330,10 @@
       var speech={"u1-delivery-fundamentals": ["I can say the same reminder two ways and ask a partner which version made the time clearer.", "Puedo decir el mismo recordatorio de dos maneras y preguntar a mi compañero en cuál se entendió mejor la hora."], "u1-ethical-communication": ["I can name my source out loud and explain to a partner which ideas are mine.", "Puedo citar mi fuente en voz alta y explicar a un compañero qué ideas son mías."], "u1-keyword-rehearsal": ["I can give a short pitch from keywords and ask a listener to repeat my main idea.", "Puedo presentar una propuesta con palabras clave y pedir a quien me escucha que repita mi idea principal."]};
       if(speech[L.id])L.objectives.lang={en:speech[L.id][0],es:speech[L.id][1]};
       if(voiceNumber(L.id))L.title=voiceTitles[L.id];
+      // Dec 21 fix 1 (Scout for Steven): the seven-step 1.2 shows its own summary (its learning objective) wherever Today lists it, not the old lesson's
+      if(voiceNumber(L.id)===2)L.summary={en:"I can explain how a nonverbal clue can change what the same words seem to mean.",es:"Puedo explicar cómo una pista no verbal puede cambiar el significado que les damos a las mismas palabras."};
+      // Dec 21 fix 2 (corrected 12:47 by Scout for Steven): 1.3 is the approved eight-step "My virtual locker" lesson; one title wherever it is listed, matching My Modules and the lesson's own first step
+      if(L.id==="u1-symbols-and-meaning")L.title={en:"My virtual locker",es:"Mi casillero virtual"};
     }
     var voiceTitles={"u1-classroom-orientation": {"en": "Finding Your Voice", "es": "Encuentra tu voz"}, "u1-respectful-audience": {"en": "Same Words, Different Meanings", "es": "Mismas palabras, distintos significados"}};
     function voiceNumber(id) {
@@ -2337,6 +2341,10 @@
       if(id==='u1-classroom-orientation'&&new URLSearchParams(root.location.search).get('essentials')==='1')return 0;
       return id==='u1-classroom-orientation'?1:2
     }
+    /** Dec 21 fix 3: where the earlier 1.2 cards still show (print, college path), they are an ungraded archive: no code to submit. */
+    function archive12(lang){var es=lang==="es",q=new URLSearchParams(root.location.search);q.delete("essentials");q.set("lang",es?"es":"en");
+      return '<div class="cc-draftend" data-cc-archive><p><strong>'+(es?"Archivo · práctica sin calificación":"Archive · ungraded practice")+"</strong></p><p>"+(es?"Esta es la versión anterior de la lección 1.2. No da un código de Canvas. Para la tarea 1.2 de Canvas, usa la lección de siete pasos.":"This is the earlier version of Lesson 1.2. It gives no Canvas code. For Canvas Assignment 1.2, use the seven-step lesson.")+'</p><p><a class="btn primary" href="lesson12.html?'+q.toString()+'">'+(es?"Abrir la lección 1.2 de siete pasos":"Open the seven-step Lesson 1.2")+" →</a></p></div>"}
+    function legacyDone(L,pth){try{var C=CC();if(!C||!L)return false;var ids=ccIdsLegacy(L,cardsFor(L,pth));if(!ids.length)return false;var S=C.summary(L.id,ids);return S.answered>=S.n||!!(C.honored&&C.scoredOnly&&C.scoredOnly(L.id)&&C.honored(L.id,ids))}catch(e){return false}}
     function voiceStatus(id){try{return JSON.parse(root.localStorage.getItem('voice-v2:'+id)||'{}')||{}}catch(e){return {}}}
     function voiceScreen(s){return s&&s.screen==='concept'&&s.place&&s.place.kind==='initial'&&GL.F.path!=='col'&&voiceNumber(s.place.lesson)}
     function voiceFrame(el,L,o,num){
@@ -2578,6 +2586,10 @@
     /** The scored check ids on this path: authored checks, and walkthrough choices that have one right answer. */
     function ccIds(L, cards) {
       if(voiceNumber(L.id))return [];
+      return ccIdsLegacy(L, cards);
+    }
+    /** Dec 21 fix 3: the scored set a lesson had before the voice lessons (used only to keep credit a student already earned). */
+    function ccIdsLegacy(L, cards) {
       if(L.id==="u1-symbols-and-meaning" && root.SLBuild && root.SLBuild.preview && CC() && CC().rec(L.id,"locker55a") && CC().rec(L.id,"locker55b")) return ["locker55a","locker55b"]; var C = CC(); if (!C) return []; var only = C.scoredOnly ? C.scoredOnly(L.id) : null; return cards.filter(function (c) { var w = L.id === DAY1.lesson ? DAY1W.cards[c.id] : lwOf(L, c); return (!only || only.indexOf(c.id) >= 0) && (C.of(L.id, c.id) || (w && w.act === "choice" && w.best) || (c.type === "check" && c.check)); }).map(function (c) { return c.id; }); }   // Dec 16: scoredOnly = 1.8 V6 "replace" (Mr. Bennett's choice; off by default)
     /* Dec 16 grading policy: the end screen names the cards whose question is still unanswered, and, where a redesign
        replaced the scored set (card-check data staged.scoring "replace"), the earlier set so a finished earlier code is kept. */
@@ -2865,7 +2877,7 @@
       var CCx = CC() && CUR.src === "site" ? CC() : null, ccM = d1mem(key);
       o.ccBox = CCx && i < cards.length && ccMode(L,cards[i].id)!=="superseded" ? CCx.html(L.id, cards[i].id, o.lang, d1on && ccHeld(L, cards, cards[i], key), ccM.ccSel[cards[i].id], ccMode(L, cards[i].id)) : "";
       if (CCx) { CCIDS[L.id] = ccIds(L, cards); var lg0 = ccOpt(L, cards, o.lang).legacy; if (lg0) CCLEG[L.id] = lg0; }   // Dec 14: remembered so the class wrap-up can list this lesson's code
-      o.ccEnd = CCx && i >= cards.length && !o.teacher ? CCx.endHtml(L.id, ccIds(L, cards), o.lang, ccOpt(L, cards, o.lang)) : "";
+      o.ccEnd = CCx && i >= cards.length && !o.teacher ? (voiceNumber(L.id) === 2 ? archive12(o.lang) : CCx.endHtml(L.id, ccIds(L, cards), o.lang, ccOpt(L, cards, o.lang))) : "";
       if (o.ccEnd && /^u1-/.test(L.id)) { var stC = api.ccStatus(L.id).state; if (stC === "complete" || stC === "honored") o.ccEnd = winHtml(L, o) + o.ccEnd; }
       if (i < cards.length && CUR.ccShown !== key + ":" + cards[i].id) { CUR.ccShown = key + ":" + cards[i].id; CCAT[cards[i].id] = Date.now(); }
       el.innerHTML = toolbar(r, o) + problems(CUR.v) + view.guided(L, o, i);
@@ -2943,8 +2955,8 @@
         var lessons = (E.visible || []).map(function (x) {
           var g = null; try { g = root.SLSkill && root.SLSkill.gate ? root.SLSkill.gate(x.lesson, pth) : null; } catch (e) { g = null; }
           if(pth==='hs'&&voiceNumber(x.lesson)){
-            var vs=voiceStatus(x.lesson);
-            return {lesson:x.lesson,L:Object.assign({},x.L,{title:voiceTitles[x.lesson]}),pid:x.pid,requirement:'cards',complete:!!vs.done,by:vs.done?'cards':null,gate:null,rec:vs}
+            var vs=voiceStatus(x.lesson), lg=!vs.done&&legacyDone(x.L,pth);   // Dec 21 fix 3: credit already earned on the earlier lesson is kept (read only)
+            return {lesson:x.lesson,L:Object.assign({},x.L,{title:voiceTitles[x.lesson]}),pid:x.pid,requirement:'cards',complete:!!vs.done||lg,by:vs.done?'cards':lg?'legacy':null,gate:null,rec:vs}
           }
           var rec = (P.placements || {})[x.pid] || {};
           var skill = !!(g && g.required !== false); // required null = not known: never counted complete by cards
@@ -3797,7 +3809,8 @@
         var cards = s.screen === "concept" ? cmCards(s) : (s.place ? cmCards(s) : (s.lessonData ? placementCards(s.lessonData, { kind: "initial" }, GL.F.path) : []));
         var pre = GL.screens.filter(function (x) { return x.lessonNo === s.lessonNo && (x.screen === "goals" || x.screen === "check"); }).length;
         var total = pre + cards.length + 1, at;
-        if (s.screen === "concept") { var pk = posKeyFor(s.placement), ci = POS[pk] == null ? 0 : POS[pk]; at = pre + ci + 1; right = ci >= cards.length ? cmx("endPanel") : cmx("cardOf", { n: ci + 1, t: cards.length }); }
+        if (s.screen === "concept" && voiceScreen(s)) { at = pre + 1; right = ""; }   // Dec 21 fix 1: the framed seven-step lesson has its own step counter; never the old lesson's "Card 1 of 9"
+        else if (s.screen === "concept") { var pk = posKeyFor(s.placement), ci = POS[pk] == null ? 0 : POS[pk]; at = pre + ci + 1; right = ci >= cards.length ? cmx("endPanel") : cmx("cardOf", { n: ci + 1, t: cards.length }); }
         else { at = GL.screens.filter(function (x, n) { return n <= i && x.lessonNo === s.lessonNo; }).length; right = tl(s.title); }
         if (cmLock(s)) { at = 0; right = cmx("unlock80"); sub = s.lessonData ? tl(s.lessonData.summary) : ""; } // Finding 010: a lock panel is not "today's goals"
         var mins = s.lessonData ? placementMinutes(s.lessonData, { kind: "initial" }, GL.F.path) : 0;

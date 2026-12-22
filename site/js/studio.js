@@ -90,9 +90,20 @@
       esc(pick(L.objectives && L.objectives.lang)) + "</p></section></div>" +
       (sc.length ? '<details class="stu-successfold"><summary>' + esc(Lx("Success criteria", "Criterios de éxito")) + "</summary><ul>" + sc.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></details>" : "");
   }
+  /* Dec 21 PRIVATE visual candidate: a lesson may open with existing art that leads into something students do: the
+     picture (approved art, or the cast's own portraits), a caption and a notice/try prompt about the same characters, and an
+     optional reveal. Nothing is stored, scored or required; the objective cards follow. */
+  function leadHtml(D) {
+    if (!D) return "";
+    var pic = D.img ? '<img class="stu-leadimg" src="' + esc(D.img.src) + '"' + (D.img.srcset ? ' srcset="' + esc(D.img.srcset) + '" sizes="(max-width: 700px) 100vw, 680px"' : "") + ' width="' + (D.img.w || "") + '" height="' + (D.img.h || "") + '" alt="' + esc(pick(D.alt)) + '" decoding="async">'
+      : '<div class="stu-leadcast" role="img" aria-label="' + esc(pick(D.alt)) + '">' + (D.portraits || []).map(function (c) { return '<span class="stu-leadwho"><img src="' + esc(c.src) + '" alt="" width="120" height="120" decoding="async"><b>' + esc(c.name) + "</b></span>"; }).join('<span class="stu-leadarrow" aria-hidden="true">⇄</span>') + "</div>";
+    return '<figure class="stu-lead">' + pic + '<figcaption>' + esc(pick(D.caption)) + "</figcaption></figure>" +
+      '<p class="stu-leadprompt">' + esc(pick(D.prompt)) + "</p>" +
+      (D.reveal ? '<details class="stu-leadreveal"><summary>' + esc(pick(D.revealLabel)) + "</summary><p>" + esc(pick(D.reveal)) + "</p></details>" : "");
+  }
   function goalsPanel(L, id, first) {
     var eq = pick(L.essentialQuestion);
-    if (first) return '<section class="stu-objectives" data-stu-goals aria-labelledby="stu-goals-h"><p class="stu-tag">' + esc(Lx("Start here", "Empieza aquí")) + '</p><h2 class="stu-h" id="stu-goals-h">' + esc(Lx("What will I learn?", "¿Qué voy a aprender?")) + "</h2>" +
+    if (first) return '<section class="stu-objectives" data-stu-goals aria-labelledby="stu-goals-h"><p class="stu-tag">' + esc(Lx("Start here", "Empieza aquí")) + "</p>" + leadHtml(CFG.lessons[id] && CFG.lessons[id].lead) + '<h2 class="stu-h" id="stu-goals-h">' + esc(Lx("What will I learn?", "¿Qué voy a aprender?")) + "</h2>" +
       (eq ? '<div class="stu-essential"><span class="stu-eyebrow">' + esc(Lx("Think about this", "Piensa en esto")) + '</span><p class="stu-question">' + esc(eq) + "</p></div>" : "") + pairHtml(L, id) + "</section>";
     return '<details class="stu-compact" data-stu-goals><summary>' + esc(Lx("View learning goals", "Ver metas de aprendizaje")) + "</summary>" + goalsHtml(L, id) + "</details>";
   }
@@ -187,6 +198,9 @@
     if (HD && h1 && !h1.hasAttribute("data-stu-hd")) { h1.setAttribute("data-stu-hd", ""); h1.textContent = (HD.number ? HD.number + " " : "") + pick(HD.title); if (HD.subtitle) h1.insertAdjacentHTML("afterend", '<p class="stu-subtitle">' + esc(pick(HD.subtitle)) + "</p>"); }
     var stage = les.querySelector(".lr-stage"), art = stage && stage.querySelector("article.lr-card"), end = art && art.classList.contains("lr-end");
     if (stage && !les.querySelector("[data-stu-goals]")) stage.insertAdjacentHTML("beforebegin", goalsPanel(L, id, idx === "0"));
+    // Dec 21 PRIVATE visual candidate: with a lead picture, the optional conversation moves below the first card (same element, so it still fills and plays).
+    var LD = CFG.lessons[id] && CFG.lessons[id].lead, cvs = LD && LD.convoBelow && idx === "0" ? les.querySelector("[data-cv-slot]") : null;
+    if (cvs && stage && !cvs.hasAttribute("data-stu-below")) { cvs.setAttribute("data-stu-below", ""); stage.parentNode.insertBefore(cvs, stage.nextSibling); }
     if (art && !end) {
       if (idx === "0") [].forEach.call(art.querySelectorAll(".lr-eq, .lr-goals"), function (x) { x.hidden = true; x.setAttribute("data-stu-hid", ""); });
       var type = (/lr-type-([a-z]+)/.exec(art.className) || [])[1], h = art.querySelector("#lr-h");
