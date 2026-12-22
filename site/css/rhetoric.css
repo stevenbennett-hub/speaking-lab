@@ -50,5 +50,37 @@
 #sl2 .rh .rh-say p{margin:10px 0 0}#sl2 .rh .rh-yes b{color:var(--rh-good)}
 #sl2 .rh .rh-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;margin:20px 0}
 #sl2 .rh .rh-nav a{display:inline-flex;align-items:center;min-height:44px}
-#sl2 .rh-door{display:block;margin:0 0 14px;padding:14px 16px;border:1px solid var(--app-line);border-radius:16px;background:var(--app-surface);color:var(--app-ink);text-decoration:none}
-#sl2 .rh-door b{display:block;text-decoration:underline}
+/* Banner (Dec 22): words are real text; the approved art fills the right side, uncropped at the sides. */
+#sl2 .rh .rh-hero{display:grid;grid-template-columns:minmax(0,1fr) min(48%,480px);min-height:240px;margin:6px 0 22px;overflow:hidden;border:1px solid var(--app-line);border-radius:20px;background:linear-gradient(105deg,var(--app-surface),var(--rh-tint))}
+#sl2 .rh .rh-hero-copy{align-self:center;min-width:0;padding:24px clamp(20px,3.4vw,44px)}
+#sl2 .rh .rh-hero-copy h1{margin:0 0 10px;text-wrap:balance}#sl2 .rh .rh-hero-copy p{margin:0;max-width:34ch}
+#sl2 .rh .rh-hero img{display:block;width:100%;height:100%;max-height:none;min-height:0;position:relative;object-fit:cover;object-position:50% 0}
+@media(min-width:761px){#sl2 .rh .rh-hero{grid-auto-rows:240px}}
+@media(max-width:760px){#sl2 .rh .rh-hero{grid-template-columns:minmax(0,1fr);min-height:0}#sl2 .rh .rh-hero-copy{padding:18px 18px 16px}#sl2 .rh .rh-hero img{height:auto;aspect-ratio:2/1}}
+
+/* Theory Library: the Rhetoric in Action feature tile and the entry tiles */
+#sl2 .rh-door{--rh-strong:#4a31b5;display:flex;align-items:stretch;gap:0;position:relative;margin:4px 0 18px;overflow:hidden;border:1px solid var(--app-line);border-radius:20px;background:var(--app-surface);color:var(--app-ink);text-decoration:none;transition:border-color .2s,box-shadow .2s}
+[data-theme="dark"] #sl2 .rh-door{--rh-strong:#c7b8ff}
+#sl2 .rh-door img{display:block;flex:none;width:min(42%,330px);height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 0}
+#sl2 .rh-door-copy{align-self:center;flex:1;min-width:0;padding:16px 60px 16px clamp(16px,2.6vw,30px);line-height:1.45;color:var(--app-muted)}
+#sl2 .rh-door-copy b{display:block;margin-bottom:4px;color:var(--app-ink);font:800 clamp(1.3rem,2.2vw,1.7rem)/1.15 var(--display,"Inter Tight",Inter,system-ui,sans-serif);letter-spacing:-.02em}
+#sl2 .rh-door .rh-go{position:absolute;right:20px;top:50%;width:26px;height:26px;margin-top:-13px;fill:none;stroke:var(--rh-strong);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#sl2 .rh-door:is(:hover,:focus-visible){border-color:var(--rh-strong);box-shadow:0 10px 26px #1a144026}
+#sl2 .tl-tiles{list-style:none;margin:12px 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#sl2 .tl-tiles .tl-item{position:relative;min-width:0;margin:0;padding:14px 16px 16px;border:1px solid var(--app-line);border-radius:16px;background:var(--app-surface);color:var(--app-ink);overflow-wrap:break-word;transition:border-color .2s,box-shadow .2s}
+#sl2 .tl-tiles .tl-top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+#sl2 .tl-tiles .tl-mark{flex:none;display:block;width:92px;padding:6px 8px;border-radius:12px}
+#sl2 .tl-tiles .tl-mark svg{display:block;width:100%;height:auto}
+#sl2 .tl-tiles .tl-mark [class^="s-"]{fill:none}#sl2 .tl-tiles .tl-mark [class*="s-"]{stroke-width:4}#sl2 .tl-tiles .tl-mark .dash{stroke-dasharray:1 8}
+#sl2 .tl-tiles .tl-chips{display:flex;flex-wrap:wrap;gap:5px;min-width:0;margin:0}
+#sl2 .tl-tiles :is(h2,h3){margin:0 0 6px;font-size:18px;line-height:1.25;text-transform:none;letter-spacing:0;color:var(--app-ink)}
+#sl2 .tl-tiles :is(h2,h3) a{color:inherit;text-decoration:none}
+#sl2 .tl-tiles :is(h2,h3) a::after{content:"";position:absolute;inset:0;border-radius:16px}   /* the whole tile opens the entry */
+#sl2 .tl-tiles .tl-item>p{margin:0;font-size:15px;line-height:1.5;color:var(--app-muted)}
+#sl2 .tl-tiles .tl-item:is(:hover,:focus-within){border-color:var(--rh-strong);box-shadow:0 8px 20px #1a14401f}
+#sl2 .tl-tiles :is(h2,h3) a:hover{text-decoration:underline}
+#sl2 .tl-tiles :is(h2,h3) a:focus-visible{outline:none}#sl2 .tl-tiles :is(h2,h3) a:focus-visible::after{outline:3px solid var(--rh-strong);outline-offset:2px}
+@media(max-width:1000px){#sl2 .tl-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#sl2 .tl-tiles{grid-template-columns:minmax(0,1fr);gap:10px}#sl2 .rh-door{flex-direction:column}#sl2 .rh-door img{width:100%;aspect-ratio:5/2;object-position:50% 14%}#sl2 .rh-door-copy{padding:14px 52px 16px 16px;align-self:stretch}#sl2 .rh-door .rh-go{top:auto;bottom:22px;right:16px}}
+@media(prefers-reduced-motion:reduce){#sl2 .rh-door,#sl2 .tl-tiles .tl-item{transition:none}}
+#sl2 .tl-filters label{min-width:0;max-width:100%}   /* long module names stay inside a 320px screen */

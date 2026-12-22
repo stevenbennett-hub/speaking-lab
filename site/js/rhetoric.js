@@ -6,7 +6,8 @@
    The question is practice only: nothing is stored, scored or sent. Spanish awaits a fluent review. */
 (function (root) {
   "use strict";
-  var doc = root.document, BASE = "#/theory/rhetoric-in-action";
+  var doc = root.document, BASE = "#/theory/rhetoric-in-action", BANNER = "media/phase1/rhetoric-banner-v1.webp";   // decorative; the words stay real text
+ 
   var RICE = "https://www.presidency.ucsb.edu/documents/address-rice-university-houston-the-nations-space-effort";
   var GETT = "https://www.abrahamlincolnonline.org/lincoln/speeches/gettysburg.htm";
   var JFK = "https://www.archives.gov/milestone-documents/president-john-f-kennedys-inaugural-address";
@@ -118,7 +119,7 @@
     douglass: ["This is the 1852 text. The tape is a modern reading of excerpts by Douglass’s descendants.", "Este es el texto de 1852. En la cinta, descendientes de Douglass leen fragmentos en una lectura moderna."] };
 
   function byId(id) { for (var i = 0; i < DEVICES.length; i++) if (DEVICES[i].id === id) return DEVICES[i]; return null; }
-  root.SLRhetoric = { devices: DEVICES, byId: byId, base: BASE, view: view, on: on };
+  root.SLRhetoric = { devices: DEVICES, byId: byId, base: BASE, banner: BANNER, view: view, on: on };
   if (!doc) return;
 
   var PICK = {};   // page memory only: the last choice on each question
@@ -140,8 +141,8 @@
     return '<nav class="sl2-back app-crumbs sl2-noprint" aria-label="' + T("Breadcrumb", "Ruta") + '"><a href="' + lib + '">' + (d ? "" : "← ") + T("Theory Library", "Biblioteca de teorías") + "</a>" + (d ? ' <span aria-hidden="true">/</span> <a href="' + BASE + '">' + T("Rhetoric in Action", "Retórica en acción") + "</a>" : "") + "</nav>";
   }
   function hub() {
-    return '<div class="wrap sl2 app-view tl rh" id="sl2-main" data-notr>' + crumbs() + '<h1 class="sl2-h1">' + T("Rhetoric in Action", "Retórica en acción") + '</h1><p class="sl2-lead">' +
-      T("Pick a device, find it in a real speech and try one question.", "Elige un recurso, búscalo en un discurso real y responde una pregunta.") + '</p><ul class="rh-grid">' +
+    return '<div class="wrap sl2 app-view tl rh" id="sl2-main" data-notr>' + crumbs() + '<header class="rh-hero"><div class="rh-hero-copy"><h1 class="sl2-h1">' + T("Rhetoric in Action", "Retórica en acción") + '</h1><p class="sl2-lead">' +
+      T("Pick a device, find it in a real speech and try one question.", "Elige un recurso, búscalo en un discurso real y responde una pregunta.") + '</p></div><img src="' + BANNER + '" alt="" width="1200" height="800" decoding="async"></header><ul class="rh-grid">' +
       DEVICES.map(function (d) { return '<li><a class="rh-tile" href="' + BASE + "/" + d.id + '">' + art(d, "rh-art") + '<span class="rh-body"><b>' + esc(two(d.name)) + "</b><span>" + esc(two(d.ex)) + '</span></span><svg class="rh-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>'; }).join("") + "</ul>" +
       '<section class="rh-more"><h2 class="sl2-h2">' + T("Find more speeches", "Encuentra más discursos") + "</h2><p>" + ext("https://www.americanrhetoric.com/", "American Rhetoric") + " " + T("is an outside archive for finding speeches. Check with your teacher before you use one in class.", "es un archivo externo, en inglés, para buscar discursos. Consulta con tu docente antes de usar uno en clase.") + '</p></section><p class="sl2-small">' +
       T("Optional practice. Nothing here is saved or scored.", "Práctica opcional. Aquí nada se guarda ni se califica.") + "</p></div>";
