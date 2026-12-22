@@ -1382,6 +1382,1135 @@
      build the printable version. o = { lang: "en"|"es", path: "hs"|"col", support: "guided"|"supported"|"growing"|"independent",
      teacher: bool (teacher view or preview: status details, answer notes, planned visuals), placement: { kind },
      labs: units.json labNames, studios: id → studios.json entry, adHref?: fn }. */
+
+  // Lesson openings in the high-school development preview. Existing recordings and print copy retain their scripts.
+  var openings77 = {
+  "u1-transactional-communication": {
+    "n": "1.4",
+    "cast": [
+      "Jordan",
+      "Mateo"
+    ],
+    "lines": [
+      [
+        "When you pointed at the other page, I stopped explaining.",
+        "But I hadn’t even said anything yet!"
+      ],
+      [
+        "Cuando señalaste la otra página, dejé de explicar.",
+        "¡Pero si todavía no había dicho nada!"
+      ]
+    ],
+    "speak": null,
+    "practice": [
+      "Use the word feedback to explain how a raised eyebrow changed what the speaker said next.",
+      "Usa la palabra retroalimentación para explicar cómo una ceja levantada cambió lo que dijo el hablante."
+    ],
+    "code": "SL.9–10.8 / SL.11–12.8"
+  },
+  "u1-communication-barriers": {
+    "n": "1.5",
+    "cast": [
+      "Mateo",
+      "Jordan"
+    ],
+    "lines": [
+      [
+        "I said “above the line.” Why are our drawings different?",
+        "Can you tell me exactly where your circle is?"
+      ],
+      [
+        "Dije «encima de la línea». ¿Por qué nos salieron dibujos distintos?",
+        "¿Me dices exactamente dónde está tu círculo?"
+      ]
+    ],
+    "speak": null,
+    "practice": [
+      "Give a drawing direction, ask what your partner heard and clarify one detail.",
+      "Da una indicación para dibujar, pregunta qué entendió tu compañero y aclara un detalle."
+    ],
+    "code": "SL.9–10.1 / SL.11–12.1"
+  },
+  "u1-speech-anxiety": {
+    "n": "1.6",
+    "cast": [
+      "Imani",
+      "Mateo"
+    ],
+    "lines": [
+      [
+        "I know my opening. My hands are still shaking.",
+        "Want to try just the first sentence with me?"
+      ],
+      [
+        "Me sé el inicio. Todavía me tiemblan las manos.",
+        "¿Quieres ensayar solo la primera frase conmigo?"
+      ]
+    ],
+    "speak": null,
+    "practice": [
+      "Try a calming technique, then say your opening sentence to one person.",
+      "Prueba una técnica para calmarte y dile tu primera frase a una persona."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u1-delivery-fundamentals": {
+    "n": "1.7",
+    "cast": [
+      "Maya",
+      "Jordan"
+    ],
+    "lines": [
+      [
+        "I told everyone we’d meet at four. Half the group heard five.",
+        "Can I hear exactly how you said it?"
+      ],
+      [
+        "Les dije que nos veríamos a las cuatro. La mitad entendió a las cinco.",
+        "¿Puedes repetirlo tal como lo dijiste?"
+      ]
+    ],
+    "speak": null,
+    "practice": [
+      "Say the reminder twice. Ask which version made the meeting time clearer.",
+      "Di el recordatorio dos veces. Pregunta en qué versión quedó más clara la hora de la reunión."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u1-speaking-way": {
+    "n": "1.8",
+    "cast": [
+      "Jordan",
+      "Maya"
+    ],
+    "lines": [
+      [
+        "When you asked about the empty bench, I pictured our chess club.",
+        "What did I do with my voice right there?"
+      ],
+      [
+        "Cuando preguntaste por el banco vacío, me imaginé nuestro club de ajedrez.",
+        "¿Qué hice con la voz justo ahí?"
+      ]
+    ],
+    "speak": null,
+    "practice": [
+      "Use a PVLEGS term to name one strength and suggest one change.",
+      "Usa un término de PVLEGS para señalar un acierto y proponer una mejora."
+    ],
+    "code": "SL.9–10.8 / SL.11–12.8"
+  },
+  "u1-ethical-communication": {
+    "n": "1.9",
+    "cast": [
+      "Mateo",
+      "Imani"
+    ],
+    "lines": [
+      [
+        "I want to tell everyone how many bikes we fixed.",
+        "Were you counting, or did you read the club report?"
+      ],
+      [
+        "Quiero contarles a todos cuántas bicicletas arreglamos.",
+        "¿Las contaste tú o leíste el informe del club?"
+      ]
+    ],
+    "speak": null,
+    "practice": [
+      "Name the Bike Club report as you share its finding about the repairs.",
+      "Menciona el informe del club de bicicletas al explicar el resultado de las reparaciones."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u1-keyword-rehearsal": {
+    "n": "1.10",
+    "cast": [
+      "Imani",
+      "Maya"
+    ],
+    "lines": [
+      [
+        "I fit my whole pitch on one card. Now I can barely read it.",
+        "What would you need to see to remember your next idea?"
+      ],
+      [
+        "Me cupo toda la propuesta en una ficha. Ahora casi no puedo leerla.",
+        "¿Qué tendrías que ver para recordar tu siguiente idea?"
+      ]
+    ],
+    "speak": null,
+    "practice": [
+      "Use one keyword to explain a point without reading a full sentence.",
+      "Usa una palabra clave para explicar una idea sin leer una oración completa."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u2-audience-analysis": {
+    "n": "2.1",
+    "cast": [
+      "Maya",
+      "Mateo"
+    ],
+    "lines": [
+      [
+        "I’m explaining the garden to the club and to new volunteers.",
+        "Would you start the same way with both groups?"
+      ],
+      [
+        "Voy a explicar el huerto al club y a los voluntarios nuevos.",
+        "¿Empezarías igual con los dos grupos?"
+      ]
+    ],
+    "speak": [
+      "I can explain the same idea to two audiences using different examples.",
+      "Puedo explicar una misma idea a dos públicos con ejemplos distintos."
+    ],
+    "practice": [
+      "Explain the garden project to a beginner, then to an experienced gardener. Say what you changed.",
+      "Explica el proyecto del huerto a un principiante y luego a alguien con experiencia. Di qué cambiaste."
+    ],
+    "code": "SL.9–10.6 / SL.11–12.6"
+  },
+  "u2-listening-peer-feedback": {
+    "n": "2.2",
+    "cast": [
+      "Jordan",
+      "Imani"
+    ],
+    "lines": [
+      [
+        "Everyone said “good job.” I still don’t know what to practice.",
+        "Can I tell you where I lost track of your story?"
+      ],
+      [
+        "Todos dijeron «bien hecho». Todavía no sé qué practicar.",
+        "¿Te puedo decir dónde perdí el hilo de tu historia?"
+      ]
+    ],
+    "speak": [
+      "I can tell a speaker what worked and suggest one specific change.",
+      "Puedo decirle a quien habló qué funcionó y sugerirle un cambio concreto."
+    ],
+    "practice": [
+      "Tell a speaker one detail that worked and suggest a specific next step.",
+      "Dile al orador qué detalle funcionó y sugiere un paso concreto para mejorar."
+    ],
+    "code": "SL.9–10.1 / SL.11–12.1"
+  },
+  "u2-apa-references": {
+    "n": "2.7",
+    "cast": [
+      "Mateo",
+      "Imani"
+    ],
+    "lines": [
+      [
+        "My citation tool gave me a date I don’t recognize.",
+        "Does it match the date on the article?"
+      ],
+      [
+        "El generador de citas me dio una fecha que no reconozco.",
+        "¿Coincide con la fecha del artículo?"
+      ]
+    ],
+    "speak": [
+      "I can explain how I checked the author, date and title in a reference.",
+      "Puedo explicar cómo verifiqué la autoría, la fecha y el título de una referencia."
+    ],
+    "practice": [
+      "Walk a partner through an APA reference and point out one detail you checked against the source.",
+      "Explica una referencia APA a un compañero y señala un detalle que verificaste en la fuente."
+    ],
+    "code": "W.9–10.8 / W.11–12.8"
+  },
+  "u2-oral-citations": {
+    "n": "2.8",
+    "cast": [
+      "Imani",
+      "Jordan"
+    ],
+    "lines": [
+      [
+        "I put the article link on my last slide.",
+        "While I’m listening, how will I know who said it?"
+      ],
+      [
+        "Puse el enlace al artículo en la última diapositiva.",
+        "Mientras te escucho, ¿cómo voy a saber quién lo dijo?"
+      ]
+    ],
+    "speak": [
+      "I can introduce a source aloud so listeners know who said it, where and when.",
+      "Puedo presentar una fuente en voz alta para que se sepa quién lo dijo, dónde y cuándo."
+    ],
+    "practice": [
+      "Introduce a fact aloud with the author, expertise, publication and date.",
+      "Presenta un dato en voz alta e indica el autor, su experiencia, la publicación y la fecha."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u2-thesis-organization": {
+    "n": "2.9",
+    "cast": [
+      "Maya",
+      "Mateo"
+    ],
+    "lines": [
+      [
+        "I’ve got three great stories. They sound like three separate speeches.",
+        "What ties them together?"
+      ],
+      [
+        "Tengo tres historias buenísimas. Parecen tres discursos distintos.",
+        "¿Qué tienen en común?"
+      ]
+    ],
+    "speak": [
+      "I can say my thesis and preview three points in order.",
+      "Puedo decir mi tesis y anticipar tres puntos en orden."
+    ],
+    "practice": [
+      "Say your thesis and explain why you ordered your three points that way.",
+      "Di tu tesis y explica por qué organizaste tus tres puntos en ese orden."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u2-speech-outlines": {
+    "n": "2.10",
+    "cast": [
+      "Jordan",
+      "Imani"
+    ],
+    "lines": [
+      [
+        "My outline helped me plan, but now I keep reading it.",
+        "Which words do you actually look for when you get stuck?"
+      ],
+      [
+        "Mi esquema me ayudó a organizarme, pero ahora no dejo de leerlo.",
+        "¿Qué palabras buscas cuando pierdes el hilo?"
+      ]
+    ],
+    "speak": [
+      "I can explain one idea aloud from a few words on my speaking outline.",
+      "Puedo explicar una idea en voz alta con unas palabras de mi esquema."
+    ],
+    "practice": [
+      "Use a short cue from your speaking outline to explain one idea without reading the full outline.",
+      "Usa una pista breve de tu esquema para explicar una idea sin leer todo el esquema."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u2-supporting-evidence": {
+    "n": "2.11",
+    "cast": [
+      "Mateo",
+      "Jordan"
+    ],
+    "lines": [
+      [
+        "I keep saying this changed the whole neighborhood.",
+        "What could you show me that would make me believe it?"
+      ],
+      [
+        "Siempre digo que esto cambió todo el barrio.",
+        "¿Qué podrías mostrarme para convencerme?"
+      ]
+    ],
+    "speak": [
+      "I can give evidence and tell listeners how it supports my point.",
+      "Puedo presentar pruebas y explicar cómo respaldan mi idea."
+    ],
+    "practice": [
+      "State a point, give one example and explain how it supports the point.",
+      "Presenta una idea, da un ejemplo y explica cómo la respalda."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u3-informative-foundations": {
+    "n": "3.1",
+    "cast": [
+      "Imani",
+      "Jordan"
+    ],
+    "lines": [
+      [
+        "Should my Black History Month speech convince people or teach them something?",
+        "Read me your first line. What do you want me to learn?"
+      ],
+      [
+        "¿Mi discurso del Mes de la Historia Afroamericana debe convencer o enseñar?",
+        "Léeme tu primera frase. ¿Qué quieres que aprenda?"
+      ]
+    ],
+    "speak": [
+      "I can explain to a partner how my opening informs or persuades.",
+      "Puedo explicarle a un compañero cómo mi introducción informa o persuade."
+    ],
+    "practice": [
+      "Say one sentence to inform, then change it to persuade. Explain how your purpose changed.",
+      "Di una oración para informar y luego cámbiala para persuadir. Explica cómo cambió tu propósito."
+    ],
+    "code": "SL.9–10.6 / SL.11–12.6"
+  },
+  "u3-speech-openings-closings": {
+    "n": "3.2",
+    "cast": [
+      "Maya",
+      "Mateo"
+    ],
+    "lines": [
+      [
+        "My speech starts with “Today I’m going to talk about…” It feels flat.",
+        "Mine ends with “That’s it.” Can we try something else?"
+      ],
+      [
+        "Empiezo con «Hoy voy a hablar de…». Suena aburrido.",
+        "Yo termino con «Eso es todo». ¿Probamos otra cosa?"
+      ]
+    ],
+    "speak": [
+      "I can deliver my opening and guide listeners into my first point.",
+      "Puedo presentar mi introducción y guiar al público hacia mi primer punto."
+    ],
+    "practice": [
+      "Deliver your opening and use a transition to lead into your first point.",
+      "Presenta tu introducción y usa una transición para pasar al primer punto."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u3-roots-achievements": {
+    "n": "3.3",
+    "cast": [
+      "Jordan",
+      "Maya"
+    ],
+    "lines": [
+      [
+        "I found ten facts about her childhood. How many belong in my speech?",
+        "Which one helped you understand what she achieved later?"
+      ],
+      [
+        "Encontré diez datos sobre su infancia. ¿Cuántos incluyo en mi discurso?",
+        "¿Cuál te ayudó a entender lo que logró después?"
+      ]
+    ],
+    "speak": [
+      "I can use a short slide phrase to explain an achievement in my own words.",
+      "Puedo usar una frase de la diapositiva para explicar un logro con mis propias palabras."
+    ],
+    "practice": [
+      "Point to a short slide phrase and explain how an early experience shaped an achievement.",
+      "Señala una frase de la diapositiva y explica cómo una experiencia temprana influyó en un logro."
+    ],
+    "code": "SL.9–10.5 / SL.11–12.5"
+  },
+  "u3-challenges-legacy": {
+    "n": "3.4",
+    "cast": [
+      "Mateo",
+      "Imani"
+    ],
+    "lines": [
+      [
+        "Talking about his struggles makes me sad. Should I just celebrate his achievements?",
+        "Would his story still make sense without the hard parts?"
+      ],
+      [
+        "Me entristece hablar de sus dificultades. ¿Me concentro en sus logros?",
+        "¿Se entendería su historia sin los momentos difíciles?"
+      ]
+    ],
+    "speak": [
+      "I can explain how a person’s response to a challenge still matters today.",
+      "Puedo explicar por qué la forma en que una persona superó un reto sigue siendo importante hoy."
+    ],
+    "practice": [
+      "Explain one obstacle and connect the response to a lasting impact.",
+      "Explica un obstáculo y relaciona la respuesta con un efecto duradero."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u3-true-stories": {
+    "n": "3.5",
+    "cast": [
+      "Imani",
+      "Mateo"
+    ],
+    "lines": [
+      [
+        "This story sounds amazing, but no other source mentions it. Use it anyway?",
+        "I’d love to hear it. How could we check it first?"
+      ],
+      [
+        "Esta historia parece increíble, pero ninguna otra fuente la menciona. ¿La cuento?",
+        "Me encantaría escucharla. ¿Cómo podríamos comprobarla primero?"
+      ]
+    ],
+    "speak": [
+      "I can tell a brief true story and explain how it supports my point.",
+      "Puedo contar una historia real breve y explicar cómo respalda mi idea."
+    ],
+    "practice": [
+      "Tell a brief true story in order and connect it to a main point.",
+      "Cuenta una historia real breve en orden y relaciónala con un punto principal."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u3-presentation-aids": {
+    "n": "3.6",
+    "cast": [
+      "Maya",
+      "Jordan"
+    ],
+    "lines": [
+      [
+        "I found the perfect photo online. Can I just put it on my slide?",
+        "I did that once. Someone asked me where it came from."
+      ],
+      [
+        "Encontré la foto perfecta en internet. ¿La pongo en mi diapositiva y ya?",
+        "Yo hice eso una vez. Alguien me preguntó de dónde salió."
+      ]
+    ],
+    "speak": [
+      "I can credit an image aloud and explain what it shows.",
+      "Puedo mencionar la fuente de una imagen en voz alta y explicar qué muestra."
+    ],
+    "practice": [
+      "Show a visual, credit its source and explain what it helps listeners understand.",
+      "Muestra una imagen, menciona la fuente y explica qué ayuda a comprender."
+    ],
+    "code": "SL.9–10.5 / SL.11–12.5"
+  },
+  "u3-rehearse-revise": {
+    "n": "3.7",
+    "cast": [
+      "Jordan",
+      "Imani"
+    ],
+    "lines": [
+      [
+        "I timed my speech at home. It ran a whole minute over.",
+        "Want me to listen for places where you repeat yourself?"
+      ],
+      [
+        "Cronometré mi discurso en casa. Me pasé un minuto entero.",
+        "¿Quieres que te diga si repites alguna idea?"
+      ]
+    ],
+    "speak": [
+      "I can ask for specific feedback and deliver a revised section.",
+      "Puedo pedir comentarios concretos y presentar una parte mejorada."
+    ],
+    "practice": [
+      "Ask a partner which part was unclear, then rehearse that part again.",
+      "Pregunta a un compañero qué parte le resultó confusa y vuelve a ensayarla."
+    ],
+    "code": "SL.9–10.1 / SL.11–12.1"
+  },
+  "u4-delivery-methods": {
+    "n": "4.1",
+    "cast": [
+      "Mateo",
+      "Maya"
+    ],
+    "lines": [
+      [
+        "For my demonstration, should I memorize every word or speak from notes?",
+        "I tried memorizing once and went blank halfway through."
+      ],
+      [
+        "Para mi demostración, ¿memorizo cada palabra o uso notas?",
+        "Una vez intenté memorizar todo y me quedé en blanco a la mitad."
+      ]
+    ],
+    "speak": [
+      "I can demonstrate two delivery methods and explain which fits my audience.",
+      "Puedo demostrar dos formas de presentar y explicar cuál se adapta a mi público."
+    ],
+    "practice": [
+      "Demonstrate two ways to deliver a line and explain which suits your audience.",
+      "Demuestra dos formas de decir una frase y explica cuál se adapta mejor a tu público."
+    ],
+    "code": "SL.9–10.6 / SL.11–12.6"
+  },
+  "u4-concrete-directions": {
+    "n": "4.2",
+    "cast": [
+      "Imani",
+      "Jordan"
+    ],
+    "lines": [
+      [
+        "My step says “add some water.” Is that clear enough?",
+        "I’d probably pour the whole bottle. How much is “some”?"
+      ],
+      [
+        "Mi paso dice «agrega un poco de agua». ¿Está claro?",
+        "Yo echaría toda la botella. ¿Cuánto es «un poco»?"
+      ]
+    ],
+    "speak": [
+      "I can give precise directions and signal what comes next.",
+      "Puedo dar instrucciones precisas e indicar qué sigue."
+    ],
+    "practice": [
+      "Replace a vague instruction with an exact action and amount. Say what comes next.",
+      "Cambia una indicación vaga por una acción y una cantidad precisas. Di qué sigue."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u4-plan-process": {
+    "n": "4.3",
+    "cast": [
+      "Maya",
+      "Mateo"
+    ],
+    "lines": [
+      [
+        "My craft needs hot glue. Can I even bring that to class?",
+        "Let’s check the rules. Could you show the steps with paper instead?"
+      ],
+      [
+        "Mi manualidad requiere silicona caliente. ¿Puedo llevar eso a clase?",
+        "Revisemos las reglas. ¿Podrías mostrar los pasos con papel?"
+      ]
+    ],
+    "speak": [
+      "I can guide a partner through a safe process with clear spoken directions.",
+      "Puedo guiar a un compañero con instrucciones orales claras y seguras."
+    ],
+    "practice": [
+      "Talk a partner through the steps using clear commands and a safety reminder.",
+      "Guía a un compañero con instrucciones claras y un recordatorio de seguridad."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u4-step-visuals": {
+    "n": "4.4",
+    "cast": [
+      "Jordan",
+      "Imani"
+    ],
+    "lines": [
+      [
+        "I’m working on a tiny table. Can you see from the back row?",
+        "I can see your hands, but I can’t see what changed."
+      ],
+      [
+        "Trabajo en una mesa pequeña. ¿Ves bien desde la última fila?",
+        "Veo tus manos, pero no veo qué cambió."
+      ]
+    ],
+    "speak": [
+      "I can point to a photo and explain what changes at that step.",
+      "Puedo señalar una foto y explicar qué cambia en ese paso."
+    ],
+    "practice": [
+      "Point to each step photo and tell listeners what change to look for.",
+      "Señala cada foto y explica qué cambio debe observar el público."
+    ],
+    "code": "SL.9–10.5 / SL.11–12.5"
+  },
+  "u4-props-and-speaking": {
+    "n": "4.5",
+    "cast": [
+      "Mateo",
+      "Jordan"
+    ],
+    "lines": [
+      [
+        "With both hands full, where do I put my notes?",
+        "Last time I put mine down, I lost my place."
+      ],
+      [
+        "Con las dos manos ocupadas, ¿dónde pongo mis notas?",
+        "La última vez que dejé las mías en la mesa, perdí el hilo."
+      ]
+    ],
+    "speak": [
+      "I can explain a step while showing it to my audience.",
+      "Puedo explicar un paso mientras se lo muestro al público."
+    ],
+    "practice": [
+      "Explain a step while using a prop, then check whether the audience can follow.",
+      "Explica un paso mientras usas un objeto y comprueba si el público puede seguirte."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u4-demo-rehearsal": {
+    "n": "4.6",
+    "cast": [
+      "Imani",
+      "Maya"
+    ],
+    "lines": [
+      [
+        "What if my bracelet cord snaps halfway through my demonstration?",
+        "Would you have time to start over? Let’s time it."
+      ],
+      [
+        "¿Y si se rompe el cordón de mi pulsera a media demostración?",
+        "¿Te daría tiempo de volver a empezar? Vamos a cronometrarlo."
+      ]
+    ],
+    "speak": [
+      "I can rehearse a difficult step aloud and explain my backup plan.",
+      "Puedo ensayar en voz alta un paso difícil y explicar mi plan alternativo."
+    ],
+    "practice": [
+      "Rehearse the slowest step aloud and explain what you will do if a prop fails.",
+      "Ensaya en voz alta el paso más lento y explica qué harás si falla un objeto."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u5-stories-attention": {
+    "n": "5.1",
+    "cast": [
+      "Maya",
+      "Jordan"
+    ],
+    "lines": [
+      [
+        "Everyone tuned out during my first sentence. How do stories grab people so fast?",
+        "My grandpa does it at dinner. I still can’t explain how."
+      ],
+      [
+        "Todos se distrajeron al empezar. ¿Cómo captan tan rápido nuestra atención las historias?",
+        "Mi abuelo lo logra durante la cena. Todavía no sé cómo."
+      ]
+    ],
+    "speak": [
+      "I can tell an anecdote and explain how it draws listeners into a story.",
+      "Puedo contar una anécdota y explicar cómo capta la atención del público."
+    ],
+    "practice": [
+      "Retell an anecdote and explain how it draws listeners into a longer narrative.",
+      "Cuenta una anécdota y explica cómo despierta el interés por una narración más larga."
+    ],
+    "code": "SL.9–10.8 / SL.11–12.8"
+  },
+  "u5-choose-story": {
+    "n": "5.2",
+    "cast": [
+      "Jordan",
+      "Mateo"
+    ],
+    "lines": [
+      [
+        "My best story is about a family argument. Is that too personal for class?",
+        "You get to choose. Is there another story you’d feel comfortable sharing?"
+      ],
+      [
+        "Mi mejor historia trata de una pelea familiar. ¿Es demasiado personal para la clase?",
+        "Tú decides. ¿Hay otra historia que te gustaría compartir?"
+      ]
+    ],
+    "speak": [
+      "I can tell a partner the lesson of a story I am comfortable sharing.",
+      "Puedo contar a un compañero la enseñanza de una historia que quiero compartir."
+    ],
+    "practice": [
+      "Summarize a story you feel comfortable sharing and tell a partner its lesson.",
+      "Resume una historia que quieras compartir y explica a un compañero qué aprendiste."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u5-narrative-arc": {
+    "n": "5.3",
+    "cast": [
+      "Mateo",
+      "Imani"
+    ],
+    "lines": [
+      [
+        "My story just lists what happened. First this, then that.",
+        "When did you realize things weren’t going to go as planned?"
+      ],
+      [
+        "Mi historia solo enumera lo que pasó. Primero esto, luego aquello.",
+        "¿Cuándo te diste cuenta de que las cosas no saldrían como esperabas?"
+      ]
+    ],
+    "speak": [
+      "I can use time words to guide a listener through a turning point.",
+      "Puedo usar expresiones de tiempo para guiar al público por un momento decisivo."
+    ],
+    "practice": [
+      "Tell what happened before, during and after the turning point.",
+      "Cuenta qué pasó antes, durante y después del momento decisivo."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u5-vivid-details": {
+    "n": "5.4",
+    "cast": [
+      "Imani",
+      "Maya"
+    ],
+    "lines": [
+      [
+        "I wrote “the beach was nice.” My partner couldn’t picture it.",
+        "I wrote “the food was good.” Same problem."
+      ],
+      [
+        "Escribí «la playa era bonita». Mi compañera no podía imaginársela.",
+        "Yo escribí «la comida estaba rica». Tengo el mismo problema."
+      ]
+    ],
+    "speak": [
+      "I can describe a moment so a listener can picture it.",
+      "Puedo describir un momento para que quien me escucha pueda imaginarlo."
+    ],
+    "practice": [
+      "Describe a moment with two sensory details. Ask what your listener pictured.",
+      "Describe un momento con dos detalles sensoriales. Pregunta qué imaginó quien te escuchaba."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u5-narrative-rehearsal": {
+    "n": "5.5",
+    "cast": [
+      "Maya",
+      "Mateo"
+    ],
+    "lines": [
+      [
+        "If I put my script away, I forget the middle of my story.",
+        "If I read mine, I sound like a robot. What else could we try?"
+      ],
+      [
+        "Si guardo el guion, se me olvida la parte del medio.",
+        "Si leo el mío, sueno como un robot. ¿Qué más podemos probar?"
+      ]
+    ],
+    "speak": [
+      "I can tell my story aloud from keywords without reading a script.",
+      "Puedo contar mi historia en voz alta con palabras clave sin leer un guion."
+    ],
+    "practice": [
+      "Tell your story in three to five minutes using only keywords for reminders.",
+      "Cuenta tu historia en tres a cinco minutos usando solo palabras clave como apoyo."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u6-understanding-persuasion": {
+    "n": "6.1",
+    "cast": [
+      "Jordan",
+      "Maya"
+    ],
+    "lines": [
+      [
+        "I want people to care about the cafeteria menu. Is caring enough?",
+        "I want them to sign a petition. Is that a different goal?"
+      ],
+      [
+        "Quiero que a la gente le importe el menú de la cafetería. ¿Basta con eso?",
+        "Yo quiero que firmen una petición. ¿Es una meta diferente?"
+      ]
+    ],
+    "speak": [
+      "I can explain what a speaker wants the audience to do and cite a clue.",
+      "Puedo explicar qué quiere el orador que haga el público y mencionar una pista."
+    ],
+    "practice": [
+      "Identify the response the speaker wants and quote a phrase that led you to that conclusion.",
+      "Identifica la reacción que busca el orador y cita una frase que te llevó a esa conclusión."
+    ],
+    "code": "SL.9–10.3 / SL.11–12.3"
+  },
+  "u6-ethos-pathos-logos": {
+    "n": "6.2",
+    "cast": [
+      "Mateo",
+      "Imani"
+    ],
+    "lines": [
+      [
+        "My whole speech is sad stories. Is that enough to convince anyone?",
+        "Mine is all statistics. My sister fell asleep listening."
+      ],
+      [
+        "Solo cuento historias tristes en mi discurso. ¿Eso basta para convencer a alguien?",
+        "El mío tiene tantas estadísticas que mi hermana se durmió al escucharlo."
+      ]
+    ],
+    "speak": [
+      "I can explain to a partner how an ad tries to persuade us.",
+      "Puedo explicarle a un compañero cómo intenta persuadirnos un anuncio."
+    ],
+    "practice": [
+      "Explain how an ad uses one appeal and judge whether it supports the claim.",
+      "Explica cómo usa un anuncio un recurso persuasivo y evalúa si respalda la afirmación."
+    ],
+    "code": "SL.9–10.3 / SL.11–12.3"
+  },
+  "u6-debatable-question": {
+    "n": "6.3",
+    "cast": [
+      "Imani",
+      "Jordan"
+    ],
+    "lines": [
+      [
+        "My question is “Is bullying bad?” Nobody disagrees. Is that a problem?",
+        "What happens if you ask how schools should respond?"
+      ],
+      [
+        "Mi pregunta es «¿Es malo el acoso escolar?». Todos dicen que sí. ¿Es un problema?",
+        "¿Qué pasa si preguntas cómo deberían responder las escuelas?"
+      ]
+    ],
+    "speak": [
+      "I can ask a debatable question and describe both positions aloud.",
+      "Puedo plantear una pregunta debatible y explicar las dos posturas en voz alta."
+    ],
+    "practice": [
+      "Ask a debatable question aloud and explain what evidence each side would need.",
+      "Plantea en voz alta una pregunta debatible y explica qué pruebas necesitaría cada parte."
+    ],
+    "code": "W.9–10.7 / W.11–12.7"
+  },
+  "u6-claim-arguments": {
+    "n": "6.4",
+    "cast": [
+      "Maya",
+      "Mateo"
+    ],
+    "lines": [
+      [
+        "I have five reasons for a longer lunch. Is that too many?",
+        "Read them to me. Do any make the same point?"
+      ],
+      [
+        "Tengo cinco razones para alargar el almuerzo. ¿Son demasiadas?",
+        "Léemelas. ¿Hay dos que expresen la misma idea?"
+      ]
+    ],
+    "speak": [
+      "I can state my claim and preview three reasons that support it.",
+      "Puedo expresar mi postura y anticipar tres razones que la respaldan."
+    ],
+    "practice": [
+      "State your claim and preview three different reasons that support it.",
+      "Expón tu postura y anticipa tres razones distintas que la respalden."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u6-evidence-map": {
+    "n": "6.5",
+    "cast": [
+      "Jordan",
+      "Imani"
+    ],
+    "lines": [
+      [
+        "I have tons of facts, but which reason does each one support?",
+        "Let’s try one. What does the wait time in line tell us?"
+      ],
+      [
+        "Tengo muchísimos datos, pero ¿qué razón apoya cada uno?",
+        "Probemos con uno. ¿Qué nos dice el tiempo de espera en la fila?"
+      ]
+    ],
+    "speak": [
+      "I can name a source and explain how it supports one argument.",
+      "Puedo nombrar una fuente y explicar cómo respalda un argumento."
+    ],
+    "practice": [
+      "Name one source and explain why its evidence fits a particular argument.",
+      "Nombra una fuente y explica por qué sus pruebas respaldan un argumento específico."
+    ],
+    "code": "W.9–10.8 / W.11–12.8"
+  },
+  "u6-sound-reasoning": {
+    "n": "6.6",
+    "cast": [
+      "Mateo",
+      "Maya"
+    ],
+    "lines": [
+      [
+        "One school changed its start time and grades went up. That proves it, right?",
+        "What else changed at that school that year?"
+      ],
+      [
+        "Una escuela cambió la hora de entrada y mejoraron las notas. ¿Eso lo demuestra?",
+        "¿Qué más cambió en esa escuela ese año?"
+      ]
+    ],
+    "speak": [
+      "I can explain to a partner where an argument breaks down.",
+      "Puedo explicarle a un compañero dónde falla un argumento."
+    ],
+    "practice": [
+      "Name the flaw in a spoken argument and explain which link is missing.",
+      "Señala la falla de un argumento oral y explica qué conexión falta."
+    ],
+    "code": "SL.9–10.3 / SL.11–12.3"
+  },
+  "u6-fallacies-ads": {
+    "n": "6.7",
+    "cast": [
+      "Imani",
+      "Mateo"
+    ],
+    "lines": [
+      [
+        "This ad says everyone’s buying these shoes. Should that convince me?",
+        "It worked on me. I bought them last month."
+      ],
+      [
+        "El anuncio dice que todos compran estos tenis. ¿Eso debería convencerme?",
+        "A mí me convenció. Los compré el mes pasado."
+      ]
+    ],
+    "speak": [
+      "I can point out a flaw in an ad and say a fairer version aloud.",
+      "Puedo señalar una falla en un anuncio y expresar una versión más justa."
+    ],
+    "practice": [
+      "Explain the weak reasoning in an ad and deliver a fairer version of its claim.",
+      "Explica la falla del razonamiento en un anuncio y presenta una afirmación más justa."
+    ],
+    "code": "SL.9–10.3 / SL.11–12.3"
+  },
+  "u6-persuasive-slides": {
+    "n": "6.8",
+    "cast": [
+      "Maya",
+      "Jordan"
+    ],
+    "lines": [
+      [
+        "My slide has my whole argument on it. Is that bad?",
+        "Mine is just one huge photo. What should people see while we speak?"
+      ],
+      [
+        "Mi diapositiva tiene todo mi argumento. ¿Está mal?",
+        "La mía solo tiene una foto enorme. ¿Qué debería ver el público mientras hablamos?"
+      ]
+    ],
+    "speak": [
+      "I can present my claim and evidence without reading the slide.",
+      "Puedo presentar mi postura y mis pruebas sin leer la diapositiva."
+    ],
+    "practice": [
+      "Use one slide to explain a claim and its evidence without reading the slide.",
+      "Usa una diapositiva para explicar una afirmación y sus pruebas sin leerla."
+    ],
+    "code": "SL.9–10.5 / SL.11–12.5"
+  },
+  "u6-counterargument": {
+    "n": "6.9",
+    "cast": [
+      "Jordan",
+      "Mateo"
+    ],
+    "lines": [
+      [
+        "If I mention the other side’s argument, won’t that make mine weaker?",
+        "I thought so too. But ignoring it feels like hiding something."
+      ],
+      [
+        "Si menciono el argumento contrario, ¿no debilito el mío?",
+        "Yo también lo pensé. Pero si lo ignoro, parece que oculto algo."
+      ]
+    ],
+    "speak": [
+      "I can state an opposing view fairly and respond with evidence.",
+      "Puedo presentar con respeto una postura contraria y responder con pruebas."
+    ],
+    "practice": [
+      "State the strongest opposing view fairly and respond with evidence.",
+      "Expón con imparcialidad la postura contraria más sólida y responde con pruebas."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u6-persuasive-closing": {
+    "n": "6.10",
+    "cast": [
+      "Mateo",
+      "Imani"
+    ],
+    "lines": [
+      [
+        "I end with “Thanks for listening.” Will anyone actually do anything?",
+        "I say “Think about it.” I’m not sure that’s better."
+      ],
+      [
+        "Termino con «Gracias por escuchar». ¿Alguien hará algo después?",
+        "Yo digo «Piénsenlo». No sé si eso es mejor."
+      ]
+    ],
+    "speak": [
+      "I can deliver a closing that asks listeners to take a specific action.",
+      "Puedo presentar un cierre que invite al público a realizar una acción concreta."
+    ],
+    "practice": [
+      "Deliver a closing that tells listeners one specific action they can take.",
+      "Presenta un cierre que indique al público una acción concreta que puede realizar."
+    ],
+    "code": "SL.9–10.4 / SL.11–12.4"
+  },
+  "u6-persuasive-rehearsal": {
+    "n": "6.11",
+    "cast": [
+      "Imani",
+      "Maya"
+    ],
+    "lines": [
+      [
+        "My speech is tomorrow. Can you listen to one last run?",
+        "Sure. Which part are you least confident about?"
+      ],
+      [
+        "Mi discurso es mañana. ¿Puedes escuchar mi último ensayo?",
+        "Claro. ¿Qué parte te preocupa más?"
+      ]
+    ],
+    "speak": [
+      "I can ask which argument needs work and rehearse it again.",
+      "Puedo preguntar qué argumento debo mejorar y volver a ensayarlo."
+    ],
+    "practice": [
+      "Ask which argument was least convincing, listen and rehearse a stronger version.",
+      "Pregunta qué argumento convenció menos, escucha y ensaya una versión más sólida."
+    ],
+    "code": "SL.9–10.1 / SL.11–12.1"
+  }
+};
+  function dialogue77(id, spanish) {
+    var item=openings77[id];
+    if(!item)return '';
+    return '<div class="exchange77" data-notr data-opening="'+item.n+'">'+item.cast.map(function(name,i){
+      return '<div><img width="54" height="54" alt="" src="media/conversations/portraits/'+name.toLowerCase()+'.webp"><p><strong>'+esc(name)+'</strong>'+esc(item.lines[spanish?1:0][i])+'</p></div>';
+    }).join('')+'</div>';
+  }
+  function opening77(L,o,ob){
+    var item=openings77[L.id], es=o.lang==='es';
+    var label=es?'Objetivo de aprendizaje':'Learning objective', oral=es?'Objetivo de expresión oral':'Speaking objective';
+    var cover=L.id==='u6-persuasive-slides'?'<img style="width:100%;height:auto;border-radius:16px" src="media/art/m1/maya-presents-960.webp" alt="'+(es?'Maya presenta su idea al grupo.':'Maya presents her idea to the group.')+'">':'';
+    return cover+dialogue77(L.id,es)+'<div class="lr-goals lr-goalpair goalpair openingGoals77" data-notr>'+
+      '<section class="goalpair-learn"><h3>'+label+'</h3><p>'+T('span',ob.learn,o,'',true)+'</p></section>'+
+      '<section class="goalpair-speak"><h3>'+oral+'</h3><p>'+esc(item.speak[es?1:0])+'</p></section></div>'+
+      '<details class="ks77" data-ks65 data-notr><summary>'+(es?'Conexión con los estándares de Kansas':'How this connects to Kansas standards')+
+      '</summary><p>'+esc(skill77[item.code.split(' / ')[0]][es?1:0])+'</p><a href="https://www.ksde.gov/docs/default-source/csas/ela-standards-horizontal-document.pdf" target="_blank" rel="noopener">KSDE · '+item.code+' ↗</a></details>'+
+      '<p class="practice77" data-notr><strong>'+(es?'En voz alta · ':'Try it aloud · ')+'</strong>'+esc(item.practice[es?1:0])+'</p>';
+  }
+  var skill77={
+   'SL.9–10.1':['You listen to a partner and use their response to improve your next attempt.','Escuchas a un compañero y usas su respuesta para mejorar tu próximo intento.'],
+   'SL.9–10.3':['You examine a speaker’s reasoning and explain how well the evidence supports the message.','Analizas el razonamiento de quien habla y explicas cómo las pruebas respaldan su mensaje.'],
+   'SL.9–10.4':['You organize details so listeners can follow your main point.','Organizas los detalles para que el público pueda seguir tu idea principal.'],
+   'SL.9–10.5':['You use a visual to help listeners understand an idea.','Usas un recurso visual para ayudar al público a entender una idea.'],
+   'SL.9–10.6':['You adapt how you speak to your audience and purpose.','Adaptas tu manera de hablar al público y a tu propósito.'],
+   'SL.9–10.8':['You use the vocabulary of storytelling to explain how a story works.','Usas el vocabulario de la narración para explicar cómo funciona una historia.'],
+   'W.9–10.7':['You narrow a topic to a question you can investigate.','Delimitas el tema para formular una pregunta que puedas investigar.'],
+   'W.9–10.8':['You check the information you use and show where it came from.','Verificas la información que usas e indicas de dónde proviene.']
+  };
   var UI = {
     card: ["Card", "Tarjeta"], of: ["of", "de"], back: ["Back", "Atrás"], cont: ["Continue", "Continuar"], finish: ["Finish", "Terminar"],
     start: ["Start again", "Empezar de nuevo"], cards: ["Cards in this lesson", "Tarjetas de esta lección"], progScope: ["Lesson progress", "Progreso de la lección"], goTo: ["Go to card", "Ir a la tarjeta"],
@@ -2033,6 +3162,7 @@
       var ob = L.objectives || {};
       if (forPrint) out.push('<ul class="lr-goals">' + (o.path === "col" && ob.college ? '<li><b>' + ui("colobj", o) + ":</b> " + T("span", ob.college, o, "", true) + "</li>" : "") +
         "<li><b>" + ui("lobj", o) + ":</b> " + T("span", ob.learn, o, "", true) + "</li><li><b>" + ui("langobj", o) + ":</b> " + T("span", ob.lang, o, "", true) + "</li></ul>");
+      else if(!o.inGuide && o.path!=='col' && root.SLBuild && root.SLBuild.preview && openings77[L.id] && openings77[L.id].speak) out.push(opening77(L,o,ob));
       // Dec 21 standards (private): on screen the opening shows the two-card objective pair. The labels stay the approved,
       // narrated ones ("Today's goal" / "Language goal", C10.4), so the card's recording still matches what it shows.
       else out.push('<div class="lr-goals lr-goalpair goalpair">' + '<section class="goalpair-learn"><h3>' + ui("lobj", o) + "</h3><p>" + T("span", ob.learn, o, "", true) + "</p>" +
@@ -2278,7 +3408,7 @@
   };
 
   /* ---------- browser: data loading (L1) and the teacher/preview renderer (L2) ---------- */
-  var api = { core: core };
+  var api = { core: core, dialogue77: dialogue77 };
   if (root.document && root.fetch) {
     var get = function (url, empty) {
       return root.fetch(url, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : empty; })
@@ -2452,7 +3582,7 @@
       var pair=paired?'<div class="m1-gatepair"><section><h2>'+(es?'Objetivo de aprendizaje':'Learning objective')+'</h2><p>'+view.esc(learn)+'</p></section><section><h2>'+(es?'Objetivo de expresión oral':'Speaking objective')+'</h2><p>'+view.esc(lang)+'</p></section></div>':'';
       return '<section class="lr-goalgate" data-lr-goal="' + view.esc(g.gid) + '" aria-labelledby="lr-goal-h"><p class="app-eyebrow">' + view.esc(pick2(L.title)) + '</p>' +
         '<h1 class="sl2-h1" id="lr-goal-h" tabindex="-1">' + (es ? "Revisa la meta" : "Check the Goal") + "</h1>" +
-        opening + (paired && L.id==='u1-transactional-communication'?'<p>'+(es?'Mientras Mateo explica su idea, una compañera levanta una ceja. Mateo se detiene. ¿Quién acaba de enviar un mensaje?':'As Mateo explains his idea, a classmate raises an eyebrow. Mateo stops. Who just sent a message?')+'</p>':'') +
+        opening + (paired ? dialogue77(L.id,es) : '') +
         pair + (paired ? '<p class="cm-note">'+(es?'Elige la respuesta que coincide con la meta. Puedes volver a intentarlo. No se califica.':'Choose the answer that matches the goal. You can try again. This is ungraded.')+'</p>' :
         '<p class="cm-note">' + (es ? "Lee el objetivo y elige la respuesta que coincide con él. Inténtalo las veces que necesites. Nunca se califica." : "Read the objective, then choose the answer that matches it. Try as many times as you need. It is never graded.") + "</p>") +
         g.checks.map(function (c) {

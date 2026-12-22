@@ -84,6 +84,7 @@
     var col = !!(L.objectives && L.objectives.college) && typeof level !== "undefined" && level === "col" && root.SL2 && root.SL2.colUnlocked && root.SL2.colUnlocked();
     var hooks={"transactional-communication": [1, "Mateo raises an eyebrow while I explain the plan. Which of us is sending a message?", "Mateo levanta una ceja mientras explico el plan. ¿Quién está enviando un mensaje?"], "communication-barriers": [2, "I said “above the line.” My partner drew the circle on it. What should I ask?", "Dije «por encima de la línea». Mi compañero dibujó el círculo sobre ella. ¿Qué le pregunto?"], "speech-anxiety": [3, "I know my opening. Why are my hands still shaking?", "Me sé el inicio. ¿Por qué todavía me tiemblan las manos?"], "delivery-fundamentals": [0, "“Meet at four, not five.” Which word would you emphasize?", "«Nos vemos a las cuatro, no a las cinco». ¿Qué palabra destacarías?"], "speaking-way": [1, "After my pitch, what could you tell me that would help more than “good job”?", "Después de mi propuesta, ¿qué me ayudaría más que decir «buen trabajo»?"], "ethical-communication": [2, "I found the number in the Bike Club report. How should I say where it came from?", "Encontré la cifra en el informe del Club de Ciclismo. ¿Cómo menciono la fuente?"], "keyword-rehearsal": [3, "I have one small card and a whole speech. Which words should I keep?", "Tengo una tarjeta pequeña y todo un discurso. ¿Qué palabras debo conservar?"]}, prompt=hooks[L.id.replace(/^u1-/,'')], person=prompt&&['Jordan','Maya','Imani','Mateo'][prompt[0]];
     var intro=prompt?'<div class="voice-scene"><img src="media/conversations/portraits/'+person.toLowerCase()+'.webp" alt=""><div><strong>'+person+'</strong><p>'+esc(Lx(prompt[1],prompt[2]))+'</p></div></div>':'';
+    if(root.SLBuild && root.SLBuild.preview && root.SLLearn && root.SLLearn.dialogue77 && root.SLLearn.dialogue77(id,es())) intro=root.SLLearn.dialogue77(id,es());
     var sc = criteria(id);
     return intro+'<div class="goalpair stu-goalpair"><section class="goalpair-learn"><h3>' + esc(Lx("Learning objective", "Objetivo de aprendizaje")) + "</h3><p>" + esc(pick(L.objectives && L.objectives.learn)) + "</p>" +
       (col ? '<p class="stu-colobj">' + esc(pick(L.objectives.college)) + "</p>" : "") + '</section><section class="goalpair-speak"><h3>' + esc(Lx("Speaking objective", "Objetivo de expresión oral")) + "</h3><p>" +
@@ -201,6 +202,10 @@
     // Dec 21 PRIVATE visual candidate: with a lead picture, the optional conversation moves below the first card (same element, so it still fills and plays).
     var LD = CFG.lessons[id] && CFG.lessons[id].lead, cvs = LD && LD.convoBelow && idx === "0" ? les.querySelector("[data-cv-slot]") : null;
     if (cvs && stage && !cvs.hasAttribute("data-stu-below")) { cvs.setAttribute("data-stu-below", ""); stage.parentNode.insertBefore(cvs, stage.nextSibling); }
+    if (art && !end && idx === "0" && !LD && root.SLBuild && root.SLBuild.preview) {
+      var top77=les.querySelector('[data-stu-goals] .stu-tag'), fig77=art.querySelector('figure.lr-figure--hero.lr-figure--scene');
+      if(top77 && fig77 && !fig77.querySelector('button,details')) top77.after(fig77);
+    }
     if (art && !end) {
       if (idx === "0") [].forEach.call(art.querySelectorAll(".lr-eq, .lr-goals"), function (x) { x.hidden = true; x.setAttribute("data-stu-hid", ""); });
       var type = (/lr-type-([a-z]+)/.exec(art.className) || [])[1], h = art.querySelector("#lr-h");
