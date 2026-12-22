@@ -67,6 +67,24 @@ body>header .center-nav a{min-height:44px;display:flex;align-items:center;justif
 .static{position:absolute;inset:-20%;background:repeating-radial-gradient(circle at 17% 32%,#fff 0 1px,#444 1px 2px,#999 2px 3px);opacity:.75;display:none}
 .screen.noise .static{display:block;animation:fz .12s steps(3) infinite}@keyframes fz{to{transform:translate(4%,-3%)}}
 
+
+#journal{width:100%;min-width:0;margin-top:14px;background:#fff9e9;color:#203733;border-radius:12px;box-shadow:0 4px #d8cba9;color-scheme:light}
+#journal summary{cursor:pointer;padding:12px 16px;font-weight:800}
+#journal summary span{float:right;font-weight:500;font-size:.88rem}
+#journal[open] summary{border-bottom:1px solid #dacfb6}
+#journal #jFinish,#journal #jCopy{background:#5135b4;color:white;padding-inline:12px}
+#journal article{padding:9px 16px 12px}
+#journal div{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+#journal button{background:transparent;color:#244e49;border:0;border-radius:7px;font:inherit;font-weight:650;font-size:.9rem;cursor:pointer;padding:7px;min-height:36px}
+#journal button:hover{background:#ede2c9}
+#journal button[aria-pressed=true]{background:#194c47;color:white}
+#journal p{font-size:.94rem;line-height:1.4;margin:9px 0}
+#journal label{display:block;font-weight:750;line-height:1.35}
+#journal textarea{display:block;width:100%;box-sizing:border-box;min-height:62px;resize:vertical;border:1px solid #948e7f;border-radius:6px;font:inherit;line-height:26px;color:#153732;padding:2px 9px;background:repeating-linear-gradient(#fffef9 0 25px,#d1e3ea 25px 26px);margin:7px 0}
+#journal a{color:#225853}
+#journal small{margin-right:auto}
+#journal :focus-visible{outline-color:#7047b5}
+#journal[open] + .now{margin-top:14px}
 /* now playing */
 .now{width:100%;margin-top:18px;background:var(--deep);border-radius:14px;padding:14px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start}
 .now[hidden]{display:none}
@@ -126,6 +144,16 @@ body>header .center-nav a{min-height:44px;display:flex;align-items:center;justif
     <div class="row"><span class="rec"></span><span class="lcd" id="lcd" aria-hidden="true">--:--</span><button type="button" class="eject" id="eject" disabled data-t="eject"></button></div>
     <div class="brand" aria-hidden="true">SPEECHTUBE · VIDEO</div></div>
    <div class="feet" aria-hidden="true"><i></i><i></i></div>
+   <details id="journal" hidden><summary id="jTitle"></summary><article>
+    <div id="jSteps"></div><p id="jInfo"></p><label for="jNote" id="jQuestion"></label>
+    <textarea id="jNote" rows="2"></textarea>
+    <div><small id="jSave" role="status"></small><button id="jClear" type="button"></button><button type="button" id="jFinish"></button></div>
+    <section id="jExport" hidden>
+      <p id="jDirections"></p>
+      <textarea aria-labelledby="jDirections" readonly id="jReview" rows="5"></textarea>
+      <div><button type="button" id="jCopy"></button><button type="button" id="jDownload"></button><small role="status" id="jResult"></small></div>
+    </section>
+   </article></details>
    <div class="now" id="now" hidden></div>
   </section>
   <section data-l="shelves">
@@ -154,7 +182,7 @@ const TAPES=[
  {"k":"malala-un","s":"course","who":"Malala Yousafzai","en":"Speech to the UN Youth Assembly","es":"Discurso ante la Asamblea Juvenil de la ONU","y":2013,"l":"en","id":"3rNhZu3ttIU","ch":"United Nations","sec":1063,"read":"https://malala.org/news-and-voices/malala-un-speech"},
  {"k":"overcome","s":"course","who":"Lyndon B. Johnson","en":"“We Shall Overcome”","es":"“Venceremos”","y":1965,"l":"en","id":"5NvPhiuGZ6I","ch":"TheLBJLibrary","sec":2933,"read":"https://www.presidency.ucsb.edu/documents/special-message-the-congress-the-american-promise"},
  {"k":"hamer","s":"course","who":"Fannie Lou Hamer","en":"Testimony before the Credentials Committee","es":"Testimonio ante el Comité de Credenciales","y":1964,"l":"en","id":"07PwNVCZCcY","ch":"American Experience | PBS","n":["Part of her testimony of August 22, 1964, shown inside a PBS film. Read the full text for the rest.","Parte de su testimonio del 22 de agosto de 1964, dentro de un documental de PBS. Lee el texto completo para ver el resto."],"tag":["Clip","Clip"],"sec":221,"read":"https://americanradioworks.publicradio.org/features/sayitplain/flhamer.html"},
- {"k":"dream","s":"course","who":"Martin Luther King Jr.","en":"“I Have a Dream”","es":"“Tengo un sueño”","y":1963,"l":"en","id":"vW8IsNGEDmQ","ch":"The Australian","tag":["Clip","Clip"],"n":["A short clip, although the video title says “in full.”","Un clip corto, aunque el título del video dice “in full” (completo)."],"sec":158},
+ {"k":"dream","read":"https://kinginstitute.stanford.edu/king-resources/freedoms-ring-i-have-dream-speech","s":"course","who":"Martin Luther King Jr.","en":"“I Have a Dream”","es":"“Tengo un sueño”","y":1963,"l":"en","id":"vW8IsNGEDmQ","ch":"The Australian","tag":["Clip","Clip"],"n":["A short clip, although the video title says “in full.”","Un clip corto, aunque el título del video dice “in full” (completo)."],"sec":158},
  {"k":"mountaintop","s":"course","who":"Martin Luther King Jr.","en":"“I’ve Been to the Mountaintop”","es":"“He estado en la cima de la montaña”","y":1968,"l":"en","id":"v5YWS_fYREw","ch":"Democracy Now!","tag":["Clip","Clip"],"n":["A news segment with part of the speech.","Un segmento de noticias con parte del discurso."],"sec":631,"read":"https://afscme.org/about/history/mlk/mountaintop/"},
  {"k":"ballot","s":"course","who":"Malcolm X","en":"“The Ballot or the Bullet”","es":"“El voto o la bala”","y":1964,"l":"en","id":"F36JI0fhiE4","ch":"The Price Bandit","small":1,"sec":3165,"read":"https://teachingamericanhistory.org/document/the-ballot-or-the-bullet-2/"},
  {"k":"jobs","s":"new","who":"Steve Jobs","en":"Stanford commencement address","es":"Discurso de graduación en Stanford","y":2005,"l":"en","id":"UF8uR6Z6KLc","ch":"Stanford","sec":905},
@@ -290,7 +318,73 @@ function drawShelf(){
 }
 
 /* ---- TV ---- */
+
+const journalKey="slpreview:speechtube:dream:notes:1";
+let page=0,entries=["","",""],saved=true;
+try{
+ const a=JSON.parse(localStorage.getItem(journalKey));
+ if(Array.isArray(a)&&a.length===3&&a.every(x=>typeof x==="string"))entries=a;
+}catch{saved=false}
+function notebook(active){
+ const book=$("#journal");$("#jExport").hidden=true;
+ book.hidden=!active;
+ if(!active){book.open=false;page=0;return}
+ const pages=[
+ [t("Before","Antes"),
+ t("On August 28, 1963, about 250,000 people marched in Washington, D.C., for jobs and freedom. A civil rights bill was stalled in Congress.","El 28 de agosto de 1963, unas 250 000 personas marcharon en Washington D. C. por el empleo y la libertad. Un proyecto de ley de derechos civiles estaba estancado en el Congreso.")+" "+ext("https://www.archives.gov/legislative/features/march-on-washington",t("Source ↗","Fuente ↗")),
+ t("What made it urgent for King to speak that day?","¿Por qué era urgente que King hablara ese día?"),
+ t("It mattered that day because…","Era urgente porque…")],
+ [t("Listen","Escucha"),
+ t("An audience can include people beyond the crowd. Listen for words King repeats or stresses.","El público puede incluir a personas que no estaban allí. Escucha qué palabras repite o destaca King."),
+ t("Which words stand out? Who might King be trying to reach with them?","¿Qué palabras te llaman la atención? ¿A quién intenta llegar King con ellas?"),
+ t("When King says ___, I think of…","Cuando King dice ___, pienso en…")],
+ [t("Reflect","Reflexiona"),
+ t("A speaker’s purpose is the change they hope to make. Use a moment from the clip as evidence.","El propósito de quien habla es el cambio que busca lograr. Usa un momento del video como evidencia."),
+ t("What did King want his listeners to think or do differently?","¿Qué quería King que su público pensara o hiciera de otra manera?"),
+ t("I think King wanted ___ because he said…","Creo que King quería que ___ porque dijo…")]
+ ];
+ $("#jTitle").textContent=t("Speech notebook · I Have a Dream","Cuaderno · Tengo un sueño");
+ const steps=$("#jSteps"),note=$("#jNote"),status=$("#jSave");
+ function report(){status.textContent=saved?t("Notes stay in this browser","Notas solo en este navegador"):t("Unsaved · Copy before leaving","Sin guardar · Copia antes de salir")}
+ function save(){
+ try{if(entries.some(Boolean))localStorage.setItem(journalKey,JSON.stringify(entries));else localStorage.removeItem(journalKey);saved=true}catch{saved=false}
+ report()
+ }
+ steps.replaceChildren();
+ pages.forEach(([name],i)=>{
+ const b=document.createElement("button");b.type="button";b.textContent=(i+1)+" "+name;
+ b.setAttribute("aria-pressed",String(i===page));
+ b.onclick=()=>{page=i;notebook(true);steps.children[i].focus({preventScroll:true})};
+ steps.append(b)
+ });
+ const [,hint,question,stem]=pages[page];
+ $("#jInfo").innerHTML=hint;$("#jQuestion").textContent=question;
+ note.placeholder=stem;note.value=entries[page];note.oninput=()=>{$("#jExport").hidden=true;entries[page]=note.value;save()};report();
+ $("#jClear").textContent=t("Clear","Borrar");
+ $("#jClear").onclick=()=>{if(confirm(t("Clear all three notes for this speech?","¿Borrar las tres notas de este discurso?"))){$("#jExport").hidden=true;entries.fill("");note.value="";save()}};
+
+ const finish=$("#jFinish"),review=$("#jReview"),result=$("#jResult");
+ finish.textContent=t("Finish review","Terminar reseña");
+ finish.onclick=()=>{
+ const missing=entries.findIndex(e=>!e.trim());
+ if(missing>=0){page=missing;notebook(true);status.textContent=t("Add a note here first.","Primero escribe una nota aquí.");note.focus();return}
+ review.value=["SpeechTube · Martin Luther King Jr. · "+title(TAPES[cur])+" (1963)",...pages.map((p,i)=>(i+1)+". "+p[2]+"\n"+entries[i].trim())].join("\n\n");
+ $("#jDirections").textContent=t("Not submitted yet. Copy your review or download it. In Canvas, open SpeechTube Reviews → I Have a Dream. Paste your text or upload the file, then select Submit Assignment.","Aún no has enviado la reseña. Cópiala o descárgala. En Canvas, abre SpeechTube Reviews → I Have a Dream. Pega el texto o sube el archivo y selecciona Enviar tarea.");
+ result.textContent="";$("#jExport").hidden=false;review.focus();review.scrollTop=0;
+ };
+ $("#jCopy").textContent=t("Copy for Canvas","Copiar para Canvas");
+ $("#jCopy").onclick=async()=>{
+ try{await navigator.clipboard.writeText(review.value);result.textContent=t("Copied. Paste in Canvas.","Copia lista para pegar en Canvas.")}
+ catch{review.focus();review.select();result.textContent=t("Copy the selected text.","Copia el texto seleccionado.")}
+ };
+ $("#jDownload").textContent=t("Download .txt","Descargar .txt");
+ $("#jDownload").onclick=()=>{
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([review.value],{type:"text/plain;charset=utf-8"}));
+ a.download="SpeechTube-I-Have-a-Dream.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ };
+}
 function drawNow(){
+ notebook(TAPES[cur]?.k==="dream");
  const x=TAPES[cur],box=$("#now");box.hidden=!x;if(!x){box.innerHTML="";return}
  const p=PHOTOS[x.who],blocked=!$("#now .help")||$("#now .help").hidden;
  $("#card").innerHTML=`<div class="face">${face(x)}</div><div><b>${esc(x.who)}</b><span>${esc(title(x))}</span><span>${esc(meta(x))}</span>${x.id?"":`<span>${esc(L("novid"))}</span>`}</div>`;
@@ -387,5 +481,5 @@ $("#skip").addEventListener("click",()=>run&&run.skip());
 addEventListener("keydown",e=>{if(e.key==="Escape"&&run)run.skip()});
 drawAll();
 // speechtube.html#dream opens with that tape at the front of the search, ready to pick (nothing plays by itself).
-{const x=TAPES.find(x=>"#"+x.k===location.hash);if(x){$("#find").value=x.who;drawShelf();const b=$(`.tape[data-i="${TAPES.indexOf(x)}"]`);if(b)b.focus()}}
+{const x=TAPES.find(x=>"#"+x.k===location.hash);if(x){$("#find").value=x.k==="dream"?x.en:x.who;drawShelf();const b=$(`.tape[data-i="${TAPES.indexOf(x)}"]`);if(b)b.focus()}}
 </script></body></html>
