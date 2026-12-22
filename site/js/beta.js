@@ -201,7 +201,7 @@
     // Phone: the four destinations as two rows of two, so none is scrolled out of sight (Mr. Bennett's iPhone walkthrough).
     "@media (max-width:480px),(max-height:500px){html.sl-m1beta header{position:static!important}}" +   // RC: on phones and short (landscape) screens the tall header scrolls away instead of staying pinned
     "@media (max-width:480px){html.sl-m1beta header nav.links{display:grid!important;grid-template-columns:1fr 1fr;overflow:visible;gap:0}html.sl-m1beta header nav.links>a{text-align:center;white-space:normal;padding:10px 4px}html.sl-m1beta header nav.links:has(>a[data-m1b-games]){grid-template-columns:repeat(6,1fr)}html.sl-m1beta header nav.links:has(>a[data-m1b-games])>a{grid-column:span 2;font-size:14px;padding:8px 2px}html.sl-m1beta header nav.links:has(>a[data-m1b-games])>a[data-m1b-games]{grid-column:span 4}html.sl-m1beta header nav.links:has(>a[data-m1b-about]):not(:has(>a[data-m1b-games])){grid-template-columns:repeat(6,1fr)}html.sl-m1beta header nav.links:has(>a[data-m1b-about])>a{grid-column:span 2;font-size:14px;padding:8px 2px}html.sl-m1beta header nav.links:has(>a[data-m1b-about]):not(:has(>a[data-m1b-games]))>a[data-m1b-about]{grid-column:span 4}html.sl-m1beta header nav.links:has(>a[data-m1b-games]):has(>a[data-m1b-about])>a,html.sl-m1beta header nav.links:has(>a[data-m1b-games]):has(>a[data-m1b-about])>a[data-m1b-games]{grid-column:span 2}}" +
-    // Dec 14 (next preview): phones in landscape (481–900 px wide) wrapped nothing, so Speech Games and About sat off the right
+    // Dec 14 (next preview): phones in landscape (481–900 px wide) wrapped nothing, so Games and About sat off the right
     // edge of a sideways-scrolling tab row. The row now wraps onto a second line; every tab is on screen without swiping.
     "@media (min-width:481px) and (max-width:900px){html.sl-m1beta header nav.links{flex-wrap:wrap!important;overflow-x:visible!important;row-gap:2px}}" +
     ".m1b-home{max-width:760px;margin:24px auto;padding:0 16px}.m1b-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}" +
@@ -249,11 +249,11 @@
     if (p[0] === "progress") return true;                                         // Phase 1: My Progress
     if (p[0] === "finish" && root.SLFinish && root.SLFinish.allowed(p)) return true;  // Dec 18 PRIVATE pilot: module finish line and certificates (js/finish.js)
     if (p[0] === "preferences" && !p[1]) return true;
-    if (p[0] === "games" && (!p[1] || /^(impromptu|switch-sides|back-to-back|tongue-twisters)$/.test(p[1]) || (p[1] === "debate-me" && SCOPE && SCOPE.draftGames && SCOPE.draftGames.games.indexOf("debate-me") >= 0)) && !p[2]) return true;   // checkpoint 2: Speech Games (js/games.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
+    if (p[0] === "games" && (!p[1] || /^(impromptu|switch-sides|back-to-back|tongue-twisters)$/.test(p[1]) || (p[1] === "debate-me" && SCOPE && SCOPE.draftGames && SCOPE.draftGames.games.indexOf("debate-me") >= 0)) && !p[2]) return true;   // checkpoint 2: Games (js/games.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
     if (p[0] === "about" && !p[1] && root.SLAbout) return true;                   // checkpoint 3: About Speaking Lab (js/about.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
     if (p[0] === "resources" && !p[1]) return true;                               // Phase 1: Resources (this file's approved-only view)
     // Dec 14 (preview-to-official plan, Checkpoint A): the official site's own Rubrics and Voices of Change sections, hosted
-    // unchanged; the three labs reconnected from their lessons and the original Impromptu wheel (Speech Games).
+    // unchanged; the three labs reconnected from their lessons and the original Impromptu wheel (Games).
     if (p[0] === "resources" && /^(rubrics|voices)$/.test(p[1] || "") && !p[2]) return true;
     // Dec 16 (Resources V2, private): the review's full resource list moves to #/resources/library (optionally at a section)
     if (p[0] === "resources" && p[1] === "library" && (!p[2] || /^(tb|cg|th|vid|ci|sa|hh|gl|rs|rf|vc|lt)$/.test(p[2])) && !p[3]) return true;
@@ -278,7 +278,7 @@
   var LABRET = null; try { LABRET = JSON.parse(root.sessionStorage.getItem("slpreview:labret") || "null"); } catch (er) {}
   var LASTU = 1, PREV = "", NEXT = "", RESGO = "";   // the module a student last opened, and the address before this one (for Today's hand-off)
   root.addEventListener("hashchange", function (e) { PREV = (e.oldURL || "").split("#")[1] ? "#" + e.oldURL.split("#")[1] : ""; NEXT = (e.newURL || "").split("#")[1] ? "#" + e.newURL.split("#")[1] : ""; var m = /^#\/(?:unit\/(\d)|concept\/u(\d)-|review\/u(\d))/.exec(location.hash); if (m) { var n = Number(m[1] || m[2] || m[3]); if (modOpen(n)) LASTU = n; }
-    var lm = /^#\/labs\/([a-z]+)$/.exec(NEXT);   // a lab opened from a lesson, a class day or Speech Games remembers where to go back to
+    var lm = /^#\/labs\/([a-z]+)$/.exec(NEXT);   // a lab opened from a lesson, a class day or Games remembers where to go back to
     if (lm && /^#\/(concept|unit|games|review|resources)\b/.test(PREV)) { LABRET = { lab: lm[1], to: PREV.replace(/\/card\/c\d+$/, "") }; try { root.sessionStorage.setItem("slpreview:labret", JSON.stringify(LABRET)); } catch (er) {} } }, true);
   /** Dec 17 (Scout's UI fix): a link inside the page to a lab this preview doesn't open (for example The Art of Listening in
       the Respectful Audience lab) used to land back on the same labs page. It now reads as plain text marked
@@ -411,15 +411,17 @@
       if(location.hash.indexOf("#/arena")===0)ar.setAttribute("aria-current","page");else ar.removeAttribute("aria-current");
       if(pr&&pr.nextSibling!==ar)nav.insertBefore(ar,pr.nextSibling);
       if(rs&&ar.nextSibling!==rs)nav.insertBefore(rs,ar.nextSibling);
-      if (pr) pr.textContent = t("progress"); if (rs) rs.textContent = t("resources");
-      // Checkpoint 2 (Dec 11): Speech Games, last in the header (full width on a phone). Only when js/games.js is present.
+      if (pr) pr.textContent = t("progress"); if(rs){rs.setAttribute("data-notr","");rs.textContent=es()?'Recursos':'Resources'}
+      if(rs&&rs.nextSibling!==climb)nav.insertBefore(climb,rs.nextSibling);
+      if(climb.nextSibling!==research)nav.insertBefore(research,climb.nextSibling);
+      // Checkpoint 2 (Dec 11): Games, last in the header (full width on a phone). Only when js/games.js is present.
       var gm = nav.querySelector("a[data-m1b-games]");
       if (root.SLGames && !gm) { gm = doc.createElement("a"); gm.setAttribute("href", "#/games"); gm.setAttribute("data-m1b-games", ""); gm.setAttribute("data-notr", ""); }
-      if (gm) { var last = rs || pr || td; if (last.nextSibling !== gm) nav.insertBefore(gm, last.nextSibling); gm.textContent = es() ? "Juegos de expresión oral" : "Speech Games"; markGames(); }
+      if (gm) { var last = research; if (last.nextSibling !== gm) nav.insertBefore(gm, last.nextSibling); gm.textContent = es() ? "Juegos" : "Games"; markGames(); }
       // Checkpoint 3 (Dec 11): About Speaking Lab, last in the header (wide on a phone). Only when js/about.js is present.
       var ab = nav.querySelector("a[data-m1b-about]");
       if (root.SLAbout && !ab) { ab = doc.createElement("a"); ab.setAttribute("href", "#/about"); ab.setAttribute("data-m1b-about", ""); ab.setAttribute("data-notr", ""); }
-      if (ab) { var last = gm || rs || pr || td; if (last.nextSibling !== ab) nav.insertBefore(ab, last.nextSibling); ab.textContent = es() ? "Acerca de Speaking Lab" : "About Speaking Lab"; markAbout(); }
+      if (ab) { var last = gm || research; if (last.nextSibling !== ab) nav.insertBefore(ab, last.nextSibling); ab.textContent = es() ? "Acerca de" : "About"; markAbout(); }
     }
   }
 var style59=doc.createElement("style");style59.textContent="#open56 .choices59{display:grid;gap:12px;max-width:740px;margin:18px 0}#open56 .choices59 button.btn{display:flex!important;align-items:center;justify-content:flex-start;gap:14px;width:100%;min-height:58px;margin:0!important;background:#5033b4!important;color:#fff!important;border:2px solid #40228e!important;border-radius:14px;padding:12px 16px;text-align:left;font-size:1.05rem;font-weight:700;line-height:1.4;box-shadow:0 3px 0 #311971}#open56 .choices59 button:before{content:attr(data-open56);text-transform:uppercase;display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:white;color:#382183;font-weight:800}#open56 .choices59 button.btn:hover{background:#341b85!important}#open56 .choices59 button.btn:active{transform:translateY(2px)}#open56 .exit59{border-top:1px solid #89849f;margin-top:22px;padding-top:10px}#open56 .exit59 button.btn{border:2px solid #6145ad!important;color:#40258d!important;background:#f5f2ff!important;min-height:44px}#open56 .exit59 button.btn:hover{background:#e5ddff!important}#open56 .prompt59{font-size:clamp(1.2rem,2.5vw,1.5rem)!important;text-transform:none!important;letter-spacing:normal;line-height:1.32;color:inherit!important;margin:12px 0}#open56 button.btn:focus-visible{outline:3px solid #241455!important;outline-offset:5px!important}[data-theme=dark] #open56 .choices59 button.btn{background:#c6b8ff!important;color:#1a103e!important;border-color:#ded6ff!important}[data-theme=dark] #open56 .choices59 button.btn:hover{background:#e9e3ff!important}[data-theme=dark] #open56 .choices59 button:before{background:#32216d;color:#fff}[data-theme=dark] #open56 .exit59 button.btn{background:#241e39!important;color:#f6f4ff!important;border-color:#baacff!important}[data-theme=dark] #open56 button.btn:focus-visible{outline-color:#ffda69!important}";doc.head.appendChild(style59);
@@ -521,7 +523,7 @@ function open56(){
       }
       if (!LESSONS.some(function(l){return l.id === resume && modOpen(l.mod);})) resume = "";
       var featured = active && modOpen(active) ? active : (modOpen(LASTU) ? LASTU : 1);
-      return '<section class="m1b-home ds-home" data-notr aria-labelledby="m1b-h"><h1 id="m1b-h">' + esc(NAVL[e]) + '</h1><section class="ds-home-hero"><div class="ds-hero-copy"><h2>' + esc(e ? "Cada voz importa." : "Every voice matters.") + '</h2><p>' + esc(e ? "Gana confianza. Encuentra tu voz. Comunícate con propósito." : "Build confidence. Find your voice. Communicate with purpose.") + '</p><div class="ds-hero-actions"><a class="btn primary" href="' + (resume ? "#/concept/"+encodeURIComponent(resume) : "#/today") + '" data-m1b-start>' + esc(resume ? (e ? "Continúa donde te quedaste" : "Continue where you left off") : e ? "Empezar el aprendizaje de hoy" : "Start Today’s Learning") + ' →</a>' + (root.SLGames ? ' <a class="btn" href="#/games" data-m1b-games-home>' + esc(e ? "Juegos de expresión oral" : "Speech Games") + " →</a>" : "") + '</div></div><img class="ds-home-art" src="media/home-polish/hero-1600.webp" srcset="media/home-polish/hero-960.webp 960w, media/home-polish/hero-1600.webp 1600w" sizes="(max-width:700px) 100vw, 68vw" alt="" decoding="async"></section>' +
+      return '<section class="m1b-home ds-home" data-notr aria-labelledby="m1b-h"><h1 id="m1b-h">' + esc(NAVL[e]) + '</h1><section class="ds-home-hero"><div class="ds-hero-copy"><h2>' + esc(e ? "Cada voz importa." : "Every voice matters.") + '</h2><p>' + esc(e ? "Gana confianza. Encuentra tu voz. Comunícate con propósito." : "Build confidence. Find your voice. Communicate with purpose.") + '</p><div class="ds-hero-actions"><a class="btn primary" href="' + (resume ? "#/concept/"+encodeURIComponent(resume) : "#/today") + '" data-m1b-start>' + esc(resume ? (e ? "Continúa donde te quedaste" : "Continue where you left off") : e ? "Empezar el aprendizaje de hoy" : "Start Today’s Learning") + ' →</a>' + (root.SLGames ? ' <a class="btn" href="#/games" data-m1b-games-home>' + esc(e ? "Juegos" : "Games") + " →</a>" : "") + '</div></div><img class="ds-home-art" src="media/home-polish/hero-1600.webp" srcset="media/home-polish/hero-960.webp 960w, media/home-polish/hero-1600.webp 1600w" sizes="(max-width:700px) 100vw, 68vw" alt="" decoding="async"></section>' +
         '<ol class="m1b-mods">' +
         [1, 2, 3, 4, 5, 6].map(function (n) {
           var L = LESSONS.filter(function (l) { return l.mod === n; }), dr = L.some(function (l) { return l.draft; });
@@ -667,7 +669,7 @@ function open56(){
      motion, Duke, the student's own learning supports, and progress backup. Removed from the page (not just hidden): the
      Teacher access card (teacher tools, Learning Support Manager) and the College pathway option, whose choice starts the
      instructor-authorization flow; this beta carries no college content. No new wording. */
-  function markGames() {   // the site's header marks its own routes; Speech Games is the beta's, so mark it here
+  function markGames() {   // the site's header marks its own routes; Games is the beta's, so mark it here
     var gm = doc.querySelector("header nav.links a[data-m1b-games]"); if (!gm) return;
     if (/^#\/games(\/|$)/.test(location.hash)) gm.setAttribute("aria-current", "page"); else gm.removeAttribute("aria-current");
   }
@@ -860,7 +862,7 @@ function open56(){
       a.parentNode.replaceChild(s, a);
     });
   }
-  /* Dec 14 (Checkpoint A): a lab opened from a lesson (or a class day, or Speech Games) shows one link back to that place.
+  /* Dec 14 (Checkpoint A): a lab opened from a lesson (or a class day, or Games) shows one link back to that place.
      The lesson reopens on the card the student was on (its own saved place); language and theme are site settings, untouched. */
   function fixLabBack() {
     var m = /^#\/labs\/([a-z]+)$/.exec(location.hash), main = doc.querySelector("#sl2 #sl2-main");
@@ -872,7 +874,7 @@ function open56(){
     main.insertBefore(a, main.firstChild);
   }
   root.addEventListener("hashchange", function () { if (/^#\/(labs|games)\b/.test(location.hash)) [0, 300, 1200].forEach(function (ms) { setTimeout(function () { fixLabBack(); fixGames(); }, ms); }); });   // the Spanish page can redraw after the last pass
-  function fixGames() {   // the original Impromptu Speaking Challenge (wheel, bilingual prompts, timer, reflection) on Speech Games
+  function fixGames() {   // the original Impromptu Speaking Challenge (wheel, bilingual prompts, timer, reflection) on Games
     if (!/^#\/games\/?$/.test(location.hash)) return;
     var ul = doc.querySelector("#sl2 .gm-cards"); if (!ul || ul.querySelector("[data-m1b-wheel]")) return;
     var e = es() ? 1 : 0, li = doc.createElement("li"); li.className = "app-card gm-card"; li.setAttribute("data-m1b-wheel", "");

@@ -98,6 +98,16 @@
   }
   /** Resolve a card for this environment: its link (or null), its picker links (reachable ones only, plus the ones that are not). */
   function resolve(it) {
+    if(env()==='beta' && ['textbook','research','policy'].indexOf(it.id)>=0){
+      var q=new URLSearchParams(location.search);q.set('lang',es()?'es':'en');q.delete('lesson');
+      var url='research.html?'+q.toString();
+      it=Object.assign({},it,{pick:null,extras:[],go:url+({research:'',textbook:'#books',policy:'#ai'})[it.id]});
+      if(it.id==='research'){
+       it.t=['Research Center','Centro de investigación'];it.d=['Find sources, check bias and cite evidence.','Busca fuentes, analiza sesgos y cita evidencia.'];
+       it.k+=' procon npr keywords palabras clave bias sesgo wikipedia';it.extras=[{t:'Gale',href:url+'#library'},{t:'APA 7',href:url+'#apa'},{t:L('Heritage Month','Mes de la Herencia'),href:'#/research-hub'}];
+      }
+      if(it.id==='policy'){it.d=['Review AI expectations and practice giving credit.','Revisa las reglas de IA y practica cómo citar.'];it.extras=[{t:L('Avoid plagiarism','Evita el plagio'),href:url+'#credit'}]}
+    }
     var r = { it: it };
     // grading & expectations: in the preview review only #/course's welcome is carried (it opens About); grading is not.
     if (it.hideIn === "beta-course") { r.go = null; r.off = true; return r; }
@@ -133,7 +143,7 @@
       return "<li>" + (r.pick && !r.off ? '<button type="button" class="rv2-short" data-rv2-pick="' + r.it.id + '" aria-haspopup="dialog">' + inner + "</button>" : r.go ? '<a class="rv2-short" href="' + esc(r.go) + '">' + inner + "</a>" : "") + "</li>";
     }).join("");
     return '<div class="wrap sl2 app-view rv2" id="sl2-main" data-notr data-rv2-env="' + env() + '">' +
-      '<section class="rv2-hero"><img src="media/module-art/module-02-research-refined.webp" alt="" width="950" height="821" decoding="async"><p class="rv2-eyebrow">' + esc(L("Course library", "Biblioteca")) + '</p><h1 class="sl2-h1" tabindex="-1">' + esc(L("Resources", "Recursos")) + '</h1><p class="rv2-lead">' + esc(L("Find a source, watch a speech or get ready to present.", "Busca una fuente, mira un discurso o prepara tu presentación.")) + "</p>" +
+      '<section class="rv2-hero"><div class="people69" aria-hidden="true"><img alt="" src="media/conversations/portraits/maya.webp"><img alt="" src="media/conversations/portraits/jordan.webp"></div><p class="rv2-eyebrow">' + esc(L("Speak Up · Wyandotte", "Speak Up · Wyandotte")) + '</p><h1 class="sl2-h1" tabindex="-1">' + esc(L("Resource Library", "Biblioteca de recursos")) + '</h1><p class="rv2-lead">' + esc(L("Find assignments, rubrics and examples for your next speech.", "Encuentra tareas, rúbricas y ejemplos para tu próximo discurso.")) + "</p>" +
       '<label class="rv2-find"><span class="sr">' + esc(L("Search resources", "Buscar recursos")) + "</span>" + icon("search") + '<input type="search" id="rv2-q" autocomplete="off" value="' + esc(Q) + '" placeholder="' + esc(L("Search for APA, videos, rubrics…", "Busca APA, videos, rúbricas…")) + '"></label></section>' +
       '<nav aria-label="' + esc(L("Shortcuts", "Accesos directos")) + '"><ul class="rv2-shortlist">' + shortHtml + "</ul></nav>" +
       '<div class="rv2-bar"><h2 class="sl2-h2" id="rv2-h">' + esc(L("Browse resources", "Explorar recursos")) + '</h2><p class="rv2-count" role="status" aria-live="polite">' + shown.length + L(" of ", " de ") + all.length + "</p></div>" +
@@ -144,7 +154,7 @@
       '<dialog class="rv2-dlg" id="rv2-dlg" aria-labelledby="rv2-dlg-h"><div class="rv2-dlghead"><h2 class="sl2-h2" id="rv2-dlg-h"></h2><button type="button" class="btn" data-rv2-close>' + esc(L("Close", "Cerrar")) + '</button></div><ul class="rv2-opts" id="rv2-opts"></ul></dialog></div>';
   }
   function notHere() { return env() === "beta" ? L("Not in this preview", "No está en esta vista previa") : L("Not available on this site yet", "Aún no está disponible en este sitio"); }
-  function id2short(id) { return { textbook: L("Textbook", "Libro de texto"), research: L("Research Hub", "Investigación"), assignments: L("Assignment guides", "Guías de tareas"), rubrics: L("Rubrics", "Rúbricas") }[id]; }
+  function id2short(id) { return { textbook: L("Textbook", "Libro de texto"), research: L("Research Center", "Investigación"), assignments: L("Assignment guides", "Guías de tareas"), rubrics: L("Rubrics", "Rúbricas") }[id]; }
   function openPick(id, btn) {
     var r = items().map(resolve).filter(function (x) { return x.it.id === id; })[0], dlg = doc.getElementById("rv2-dlg"); if (!r || !dlg) return;
     LAST = btn;
@@ -177,3 +187,4 @@
   doc.addEventListener("click", function (e) { var l = e.target && e.target.closest ? e.target.closest("#rv2-dlg a[href^='#/']") : null; if (l) { var d = doc.getElementById("rv2-dlg"); if (d && d.close) { LAST = null; d.close(); } } }, true);
   root.SLResV2 = { on: on, view: view, env: env, items: function () { return items().map(resolve); }, norm: norm };
 })(typeof window !== "undefined" ? window : this);
+
