@@ -194,7 +194,7 @@
   doc.documentElement.classList.add("sl-m1beta");
   doc.documentElement.setAttribute("data-m1beta", "on");
   var css = doc.createElement("style");
-  css.textContent = "html.sl-m1beta header nav.links > a:not([href='#/m1beta']):not([data-m1b-today]):not([href='#/progress']):not([href='#/resources']):not([data-arena55]):not([data-m1b-games]):not([data-m1b-about]):not([data-climb]):not([data-research68]):not([data-speechtube]),html.sl-m1beta .app-today .sl2-meta,html.sl-m1beta header nav.links .navmore,html.sl-m1beta header .navmore{display:none!important}" +
+  css.textContent = "html.sl-m1beta header nav.links > a:not([href='#/m1beta']):not([data-m1b-today]):not([href='#/calendar']):not([href='#/progress']):not([href='#/resources']):not([data-arena55]):not([data-m1b-games]):not([data-m1b-about]):not([data-climb]):not([data-research68]):not([data-speechtube]),html.sl-m1beta .app-today .sl2-meta,html.sl-m1beta header nav.links .navmore,html.sl-m1beta header .navmore{display:none!important}" +
     "html.sl-m1beta .mw-more-h,html.sl-m1beta .mw-more{display:none!important}" +
     // Dec 14 (next preview): restored module pages keep teacher-only parts and the held AI Coaching Studio out
     "html.sl-m1beta #audience-refresher,html.sl-m1beta #listening-refresher,html.sl-m1beta a[href='#audience-refresher'],html.sl-m1beta a[href='#listening-refresher'],html.sl-m1beta .rf-teacher,html.sl-m1beta #sl2 a[href='#/ai'],html.sl-m1beta #sl2 li:has(> a[href='#/ai']){display:none!important}" +   // the module sidebar's links to omitted surfaces
@@ -248,6 +248,7 @@
     if(p[0]==="arena")return true;
     if (p[0] === "progress") return true;                                         // Phase 1: My Progress
     if (p[0] === "finish" && root.SLFinish && root.SLFinish.allowed(p)) return true;  // Dec 18 PRIVATE pilot: module finish line and certificates (js/finish.js)
+    if (h === "#/calendar") return true;
     if (p[0] === "preferences" && !p[1]) return true;
     if (p[0] === "games" && (!p[1] || /^(impromptu|switch-sides|back-to-back|tongue-twisters)$/.test(p[1]) || (p[1] === "debate-me" && SCOPE && SCOPE.draftGames && SCOPE.draftGames.games.indexOf("debate-me") >= 0)) && !p[2]) return true;   // checkpoint 2: Games (js/games.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
     if (p[0] === "about" && !p[1] && root.SLAbout) return true;                   // checkpoint 3: About Speaking Lab (js/about.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
@@ -424,9 +425,18 @@ function mobileMenu74(nav,spanish){
       var td = nav.querySelector("a[data-m1b-today]");
       if (!td) { td = doc.createElement("a"); td.setAttribute("href", "#/today"); td.setAttribute("data-m1b-today", ""); td.setAttribute("data-notr", ""); a.parentNode.insertBefore(td, a.nextSibling); }
       td.textContent = es() ? "El aprendizaje de hoy" : "Today’s Learning";
-      // Phase 1: My Progress and Resources follow Today's Learning, in that order (the site's own links and labels).
+      var cal = nav.querySelector("a[href='#/calendar']");
+      if (!cal) {
+        cal = doc.createElement("a");
+        cal.setAttribute("href", "#/calendar");
+        cal.setAttribute("data-notr", "");
+      }
+      cal.textContent = es() ? "Calendario" : "Calendar";
+      if (td.nextSibling !== cal) nav.insertBefore(cal, td.nextSibling);
+      if (location.hash === "#/calendar") cal.setAttribute("aria-current", "page");
+      else cal.removeAttribute("aria-current");
       var pr = nav.querySelector(":scope > a[href='#/progress']"), rs = nav.querySelector(":scope > a[href='#/resources']");
-      if (pr && td.nextSibling !== pr) nav.insertBefore(pr, td.nextSibling);
+      if (pr && cal.nextSibling !== pr) nav.insertBefore(pr, cal.nextSibling);
       var ar=nav.querySelector("[data-arena55]");
       if(!ar){ar=doc.createElement("a");ar.href="#/arena";ar.setAttribute("data-arena55","");ar.setAttribute("data-notr","");nav.appendChild(ar)}
       ar.textContent=es()?"Arena SkillScore":"SkillScore Arena";

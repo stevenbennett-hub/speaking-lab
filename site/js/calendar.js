@@ -222,13 +222,14 @@
   function view() {
     const g = X.group(), t = X.today();
     if (!ST.cursor) ST.cursor = t;
+    if (ST.group !== g) { ST.group = g; ST.sel = null; }
     const head = `<p class="app-eyebrow">${L("Plan ahead", "Planea con tiempo")}</p><h1 class="sl2-h1">${L("Calendar", "Calendario")}</h1>`;
     if (!g) return `<div class="wrap sl2 app-view cal" id="sl2-main" data-notr>${head}<div class="sl2-card">${X.groupBar()}</div></div>`;
     const ev = events(), vis = visible(ev);
     const filt = `<div class="cal-filters" role="group" aria-label="${L("Show on the calendar", "Mostrar en el calendario")}">${CATS.map(c => `<button type="button" class="cal-f cal-${c}" data-cal-filter="${c}" aria-pressed="${!ST.off.has(c)}">${icon(c)}${h(T(LABEL[c]))}</button>`).join("")}</div>`;
     return `<div class="wrap sl2 app-view cal" id="sl2-main" data-notr>${head}
-      <p class="sl2-lead">${L("Your class days, speeches, graded work and no-school days, from the same schedule as Today’s Lesson.", "Tus días de clase, discursos, trabajo calificado y días sin clases, del mismo calendario que la Lección de hoy.")}</p>
-      <p class="sl2-meta">${L("Showing", "Mostrando")}: <b>${h(groupLabel(g, es()))}</b> (${h(es() ? D.calendar.block.groups[g].d[1] : D.calendar.block.groups[g].d[0])}${L(" + every other Wednesday", " + un miércoles sí y otro no")}) · <a href="#/">${L("Change on My Course", "Cambiar en Mi curso")}</a>${X.teacherOn() ? ` · <label class="cal-prop"><input type="checkbox" data-cal-proposed${ST.proposed ? " checked" : ""}> ${L("Teacher view: include proposed grading", "Vista del maestro: incluir calificaciones propuestas")}</label>${root.SL_DRAFT_PREVIEW ? ` · <b>${L("Showing your unpublished drafts", "Mostrando tus borradores sin publicar")}</b>` : ""}` : ""}</p>
+      <p class="sl2-lead">${L("Your class days, speeches, graded work and no-school days, based on your class schedule.", "Tus días de clase, discursos, trabajo calificado y días sin clases, según el horario de tu clase.")}</p>
+      <p class="sl2-meta">${L("Showing", "Mostrando")}: <b>${h(groupLabel(g, es()))}</b> (${h(es() ? D.calendar.block.groups[g].d[1] : D.calendar.block.groups[g].d[0])}${L(" + every other Wednesday", " + un miércoles sí y otro no")}) · <button type="button" class="linkbtn" data-sl2-grp="">${L("Change class periods", "Cambiar periodos de clase")}</button>${X.teacherOn() ? ` · <label class="cal-prop"><input type="checkbox" data-cal-proposed${ST.proposed ? " checked" : ""}> ${L("Teacher view: include proposed grading", "Vista del maestro: incluir calificaciones propuestas")}</label>${root.SL_DRAFT_PREVIEW ? ` · <b>${L("Showing your unpublished drafts", "Mostrando tus borradores sin publicar")}</b>` : ""}` : ""}</p>
       <div class="cal-bar"><div class="semtog cal-views" role="group" aria-label="${L("Calendar view", "Vista del calendario")}"><button type="button" data-cal-view="month" aria-pressed="${ST.view === "month"}">${L("Month", "Mes")}</button><button type="button" data-cal-view="week" aria-pressed="${ST.view === "week"}">${L("Week agenda", "Agenda semanal")}</button></div>
         <button type="button" class="btn" data-cal-today>${L("Today", "Hoy")}</button></div>
       ${filt}

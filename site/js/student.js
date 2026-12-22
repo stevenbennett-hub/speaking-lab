@@ -233,10 +233,10 @@
   /** In the student view, "My course" is the current header link. */
   function markNav(on) {
     // Today's Lesson while in a unit's Today tab, My Achievements on that page, Lesson Manager for teacher pages, else My Course.
-    // TA6.2 (Mr. Bennett, Dec 2, 14:56 and 16:51): four destinations. Today = the dashboard and the class meeting; My Modules =
-    // modules, lessons, reviews; My Progress = achievements and the learning journey; Resources = calendar, labs catalog,
+    // TA6.2 (Mr. Bennett, Dec 2, 14:56 and 16:51): student destinations. Today = the dashboard and the class meeting; My Modules =
+    // modules, lessons, reviews; My Progress = achievements and the learning journey; Calendar = class schedule; Resources = labs catalog,
     // Theory Library, Speaking Way and the rest. Old addresses keep working and light up their new home.
-    const r = route || {}, NAVR = { home: "#/", start: "#/", today: "#/", modules: "#/modules", unit: "#/modules", concept: "#/modules", review: "#/modules", apply: "#/modules", progress: "#/progress", achievements: "#/progress", portfolio: "#/progress", certificate: "#/progress", calendar: "#/resources", labs: "#/resources", resources: "#/resources", preferences: "#/preferences", btp: "#/resources", ai: "#/resources", research: "#/resources", theory: "#/resources", "speaking-way": "#/resources", course: "#/resources", wyandotte: "#/resources", extended: "#/resources" };
+    const r = route || {}, NAVR = { home: "#/", start: "#/", today: "#/", modules: "#/modules", unit: "#/modules", concept: "#/modules", review: "#/modules", apply: "#/modules", progress: "#/progress", achievements: "#/progress", portfolio: "#/progress", certificate: "#/progress", calendar: "#/calendar", labs: "#/resources", resources: "#/resources", preferences: "#/preferences", btp: "#/resources", ai: "#/resources", research: "#/resources", theory: "#/resources", "speaking-way": "#/resources", course: "#/resources", wyandotte: "#/resources", extended: "#/resources" };
     const cur = !on ? null : r.name === "unit" && r.tab === "today" && !r.day ? "#/" : NAVR[r.name] || (EXTRA[r.name] && ["teacher", "present", "sub", "demo"].includes(r.name) ? "#/teacher" : "#/");
     document.querySelectorAll("header nav.links a, header a.navteacher, header a.prefbtn").forEach(a => { if (on && a.getAttribute("href") === cur) a.setAttribute("aria-current", "page"); else if (on || a.getAttribute("aria-current") === "page") a.removeAttribute("aria-current"); });
   }
