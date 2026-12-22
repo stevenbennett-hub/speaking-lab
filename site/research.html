@@ -15,7 +15,7 @@ img{width:90px;border-radius:50%;aspect-ratio:1;object-fit:cover}.row>div{flex:1
 </style><style>
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:14px;margin:20px 0}.grid a,.books a{border-radius:20px;display:block;text-decoration:none;padding:21px;color:#201f41;background:#e5dfff;border:2px solid transparent;font-weight:450}.grid a:nth-child(5n+2),.books a:nth-child(2){background:#c9f2e7}.grid a:nth-child(5n+3),.books a:nth-child(3){background:#ffdfc6}.grid a:nth-child(5n+4),.books a:nth-child(4){background:#d4eaff}.grid a:nth-child(5n+5){background:#ffdae7}.grid a:hover,.books a:hover{border-color:#6146bd}.grid b,.books b{display:block;font-size:1.3rem;line-height:1.2;margin:10px 0}.grid small{background:#ffffffb3;padding:3px 9px;border-radius:20px}.grid span{float:right;font-size:1.4rem}.books{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))}input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit;margin:4px 0 12px}main{overflow-wrap:anywhere}summary{line-height:1.5}output{display:block;white-space:pre-wrap}.hero{padding-bottom:26px;background:linear-gradient(120deg,#203366,#5432a3)}.hero p{max-width:640px}.hero small{color:#caf5ed}article{margin-top:18px}article a{display:inline-block;margin:6px 6px 6px 0}h3{margin-top:18px}
 </style>
-<link rel="stylesheet" href="css/resources-v2.css?v=70"><body class="center69"><header></header><main></main>
+<link rel="stylesheet" href="css/resources-v2.css?v=74"><body class="center69"><header></header><main></main>
 <script>
   var ICON = { book: "M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 6v15", lib: "M4 3h16v18H4zM8 8h8M8 12h8M8 16h5", play: "M3 6h18v13H3zM10 9l5 3-5 3z", cal: "M3 4h18v16H3zM8 2v5M16 2v5M3 10h18M7 15h3",
     pen: "M4 20l4-1L21 6l-3-3L5 16zM14 7l3 3", check: "M3 6l2 2 4-5M12 6h9M3 14l2 2 4-5M12 14h9M12 20h9", search: "M11 3a8 8 0 1 0 .01 16A8 8 0 0 0 11 3M17 17l5 5", shield: "M12 2L3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6",
@@ -27,11 +27,24 @@ function centerLink(file,hash=''){
  for(let k of ['date','v'])if(q.has(k))url.searchParams.set(k,q.get(k));
  url.searchParams.set('lang',es?'es':'en');url.hash=hash;return url.href
 }
+function mobileMenu74(nav,spanish){
+  var toggle=nav.querySelector('[data-toggle74]');
+  if(!toggle){
+    toggle=document.createElement('button');toggle.type='button';toggle.setAttribute('data-toggle74','');toggle.setAttribute('data-notr','');
+    toggle.setAttribute('aria-expanded','false');nav.prepend(toggle);
+    function close(){toggle.setAttribute('aria-expanded','false')}
+    toggle.addEventListener('click',function(){toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'))});
+    nav.addEventListener('keydown',function(e){if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){close();toggle.focus()}});
+    nav.addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  }
+  var label=spanish?'Menú':'Menu';
+  if(toggle.textContent!==label)toggle.textContent=label;
+}
 function centerNav(here){
  let nav=document.createElement('nav');nav.className='center-nav';
  let items=[['m1beta','My Modules','Mis módulos'],['today','Today’s Learning','El aprendizaje de hoy'],['progress','My Progress','Mi progreso'],['arena','SkillScore Arena','Arena SkillScore'],['resources','Resources','Recursos'],['confidence','Confidence Center','Centro de confianza'],['research','Research Center','Centro de investigación'],['games','Games','Juegos'],['about','About','Acerca de']];
  nav.innerHTML=items.map(([id,en,sp])=>'<a '+(here===id?'aria-current="page" ':'')+'href="'+(id==='research'||id==='confidence'?centerLink(id+'.html'):centerLink('index.html','/'+id))+'">'+t(en,sp)+'</a>').join('');
- $('header').firstElementChild.replaceWith(nav);
+ mobileMenu74(nav,es);$('header').firstElementChild.replaceWith(nav);
 }
 function people(x,y){
  return '<div class="people69" aria-hidden="true">'+[x,y].map(n=>'<img alt="" src="media/conversations/portraits/'+n+'.webp">').join('')+'</div>';

@@ -12,7 +12,7 @@ h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.
 img{width:90px;border-radius:50%;aspect-ratio:1;object-fit:cover}.row>div{flex:1;min-width:min(210px,100%)}#clock{text-align:center}#orb{width:86px;height:86px;display:grid;place-items:center;border-radius:100%;background:var(--mint);font-size:1.4rem;margin:26px auto;box-shadow:0 0 0 9px var(--lav)}
 @media(prefers-reduced-motion:no-preference){.pulse{animation:air 10s 3}}@keyframes air{40%{transform:scale(1.24)}}
 @media(max-width:680px){.pair{grid-template-columns:1fr}header{font-size:.94rem}}main{padding-bottom:50px}textarea{background:var(--card);color:inherit;width:100%;border-radius:12px;border:1px solid var(--line);padding:12px;font:inherit}progress{width:100%;accent-color:#7752da}
-</style><link rel="stylesheet" href="css/resources-v2.css?v=70"><body class="center69"><header></header><main></main>
+</style><link rel="stylesheet" href="css/resources-v2.css?v=74"><body class="center69"><header></header><main></main>
 <script>
   var ICON = { book: "M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 6v15", lib: "M4 3h16v18H4zM8 8h8M8 12h8M8 16h5", play: "M3 6h18v13H3zM10 9l5 3-5 3z", cal: "M3 4h18v16H3zM8 2v5M16 2v5M3 10h18M7 15h3",
     pen: "M4 20l4-1L21 6l-3-3L5 16zM14 7l3 3", check: "M3 6l2 2 4-5M12 6h9M3 14l2 2 4-5M12 14h9M12 20h9", search: "M11 3a8 8 0 1 0 .01 16A8 8 0 0 0 11 3M17 17l5 5", shield: "M12 2L3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6",
@@ -24,11 +24,24 @@ function centerLink(file,hash=''){
  for(let k of ['date','v'])if(q.has(k))url.searchParams.set(k,q.get(k));
  url.searchParams.set('lang',es?'es':'en');url.hash=hash;return url.href
 }
+function mobileMenu74(nav,spanish){
+  var toggle=nav.querySelector('[data-toggle74]');
+  if(!toggle){
+    toggle=document.createElement('button');toggle.type='button';toggle.setAttribute('data-toggle74','');toggle.setAttribute('data-notr','');
+    toggle.setAttribute('aria-expanded','false');nav.prepend(toggle);
+    function close(){toggle.setAttribute('aria-expanded','false')}
+    toggle.addEventListener('click',function(){toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'))});
+    nav.addEventListener('keydown',function(e){if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){close();toggle.focus()}});
+    nav.addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  }
+  var label=spanish?'Menú':'Menu';
+  if(toggle.textContent!==label)toggle.textContent=label;
+}
 function centerNav(here){
  let nav=document.createElement('nav');nav.className='center-nav';
  let items=[['m1beta','My Modules','Mis módulos'],['today','Today’s Learning','El aprendizaje de hoy'],['progress','My Progress','Mi progreso'],['arena','SkillScore Arena','Arena SkillScore'],['resources','Resources','Recursos'],['confidence','Confidence Center','Centro de confianza'],['research','Research Center','Centro de investigación'],['games','Games','Juegos'],['about','About','Acerca de']];
  nav.innerHTML=items.map(([id,en,sp])=>'<a '+(here===id?'aria-current="page" ':'')+'href="'+(id==='research'||id==='confidence'?centerLink(id+'.html'):centerLink('index.html','/'+id))+'">'+t(en,sp)+'</a>').join('');
- $('header').firstElementChild.replaceWith(nav);
+ mobileMenu74(nav,es);$('header').firstElementChild.replaceWith(nav);
 }
 function people(x,y){
  return '<div class="people69" aria-hidden="true">'+[x,y].map(n=>'<img alt="" src="media/conversations/portraits/'+n+'.webp">').join('')+'</div>';
@@ -138,7 +151,7 @@ switch(b.id){
 case 'switchMode':q.set('lang',es?'es':'en');if(lesson)q.delete('lesson');else q.set('lesson','1');location.search=q.toString();return;
 case 'theme':document.body.classList.toggle('dark');try{localStorage.setItem('speakup-theme',document.body.classList.contains('dark')?'dark':'light')}catch{}q.set('dark',document.body.classList.contains('dark')?'1':'0');return;
 case 'lang':es=!es;break;
-case 'now':$('#start').focus();run();return;
+case 'now':$('#clock').scrollIntoView({block:'start'});$('#stop').focus({preventScroll:true});run();return;
 case 'start':run();return;
 case 'stop':clearInterval(timer);$('#orb').classList.remove('pulse');$('#orb').textContent='30';$('#cue').textContent=t('Stopped. Take your time.','En pausa. Tómate tu tiempo.');return;
 case 'tried':tried=b.checked;save();return;
@@ -148,5 +161,5 @@ case 'back':step--;break;
 case 'next':if(step===2&&!tried||step===3&&!own||step===4&&(checks[0]==null||checks[1]==null)){$('#msg').textContent=step===4?t('Answer both questions first.','Responde las dos preguntas.'):t('Try the activity and check the box.','Haz la actividad y marca la casilla.');return}step++;break;
 default:return}save();render(true)});
 render(false);
-if(!lesson&&['#toolkit','#stories','#watch'].includes(location.hash))$(location.hash+' h2').focus()
+if(!lesson&&['#toolkit','#stories','#watch','#help','#reflect','#climb'].includes(location.hash))$(location.hash).scrollIntoView()
 </script></html>

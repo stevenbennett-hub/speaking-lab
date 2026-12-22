@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speak Up · Screen size review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#efeff9;color:#232044;font:16px/1.4 system-ui,sans-serif}header{display:flex;gap:14px;justify-content:center;align-items:center;padding:15px;background:white;flex-wrap:wrap;border-bottom:1px solid #deddf1}h1{font-size:1.15rem;margin:0}select,button,a{font:inherit;color:#442ba3;background:#f6f4ff;border:1px solid #c2bcde;padding:10px;border-radius:12px;min-height:44px}button{cursor:pointer}main{width:fit-content;margin:18px auto;max-width:100%;text-align:center}iframe{border:0;display:block;background:white;box-shadow:0 0 0 5px #282345,0 18px 38px #30215825;margin:14px auto;max-width:calc(100vw - 28px);border-radius:15px}output{font-weight:600}p{max-width:34rem;margin:20px auto;color:#474361;padding:0 14px}
+</style>
+<header><h1>Speak Up · Layout review</h1>
+<select aria-label="Page" id="page"><option value="research">Research Center</option><option value="confidence">Confidence Center</option><option value="lesson">Before Virtual Locker</option><option value="resources">Resource Library</option></select>
+<select aria-label="Screen size" id="size"><option>320 × 568</option><option selected>390 × 844</option><option>430 × 932</option><option>768 × 1024</option><option>844 × 390</option></select>
+<button id="reset">Reload page</button><a id="link" target="_blank" rel="noopener">Open full size ↗</a></header>
+<main><output></output><iframe title="Interactive preview"></iframe><p>Use the language and theme controls inside the preview. These are the live preview pages and share saved progress with this browser.</p></main>
+<script>
+const f=document.querySelector('iframe'),size=document.querySelector('#size'),page=document.querySelector('#page'),out=document.querySelector('output');
+function measure(){out.textContent=f.clientWidth+' × '+f.clientHeight+' CSS pixels'}
+function resize(){let [w,h]=size.value.split(' × ');f.width=w;f.height=h;measure()}
+function load(){let k=page.value,u=new URL(k==='resources'?'index.html':k==='research'?'research.html':'confidence.html',location.href),q=new URLSearchParams(location.search);
+u.searchParams.set('date',q.get('date')||'2027-01-06');if(q.has('v'))u.searchParams.set('v',q.get('v'));if(k==='resources')u.hash='/resources';if(k==='lesson')u.searchParams.set('lesson','1');f.src=u.href;document.querySelector('#link').href=u.href}
+page.onchange=load;size.onchange=resize;document.querySelector('#reset').onclick=load;window.onresize=measure;resize();load()
+</script></html>
