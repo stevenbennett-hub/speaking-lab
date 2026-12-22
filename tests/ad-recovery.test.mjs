@@ -4,11 +4,11 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 const read = p=>readFileSync(new URL('../site/'+p,import.meta.url),'utf8');
 const scripts = [...read('ad-detective.html').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
-function boot(lang,store){
+function boot(lang,store,from="labs"){
  const events={},app={focus(){},setAttribute(){}};
- const ctx={URLSearchParams,location:{search:'?lang='+lang,hash:'#/'},
+ const ctx={URLSearchParams,location:{search:'?lang='+lang+'&from='+from,hash:'#/'},
    localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},
-   document:{documentElement:{},querySelector:s=>['#app','#main'].includes(s)?app:null,addEventListener:(k,f)=>events[k]=f},
+   document:{documentElement:{dataset:{}},querySelector:s=>['#app','#main'].includes(s)?app:null,addEventListener:(k,f)=>events[k]=f},
    scrollTo(){},addEventListener:(k,f)=>events[k]=f};
  ctx.window=ctx;
  for(const script of scripts)vm.runInNewContext(script,ctx);
@@ -25,6 +25,12 @@ for(const lang of ['en','es']) test('Ad Detective preview '+lang,()=>{
    go('case/'+c.id);
    for(const step of ['0','1','2','3','4']){
      const html=click({step});
+     if(step==='0'){
+       assert.equal((html.match(/class="adLine"/g)||[]).length,2);
+       assert.ok(html.includes(lang==='es'?'Objetivo de expresión oral':'Speaking objective'));
+       assert.equal((html.match(/class="btn primary" data-step/g)||[]).length,1);
+       assert.ok(!html.includes('data-begin'));
+     }
      if(step==='1'){
        assert.ok(html.includes('/ad-detective/assets/videos/'+c.file+'.mp4'));
        for(const code of ['en','es'])assert.ok(html.includes(c.file+'.'+code+'.vtt'));
@@ -62,4 +68,15 @@ test('All three entry points target the preview copy',()=>{
  for(const name of ['resources-v2','learn','student','build']){
   const src=read('js/'+name+'.js');new vm.Script(src);assert.match(src,/ad-detective\.html/);
  }
+});
+
+test('Course handoff, saved case and shared theme',()=>{
+ const store=new Map([['slpreview:speakup-theme','dark']]);
+ const {go,click,ctx}=boot('en',store,'lesson');
+ assert.match(go('case/3'),/Back to Lesson 6.7/);
+ assert.equal(ctx.document.documentElement.dataset.theme,'dark');
+ click({step:'1'});
+ assert.match(go(''),/href="#\/case\/3">Continue where you left off/);
+ assert.match(boot('es',store,'resources').go('case/2'),/Volver a Recursos/);
+ assert.match(boot('en',store,'unknown').go('case/2'),/Back to Module 6 labs/);
 });
