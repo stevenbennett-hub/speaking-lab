@@ -42,3 +42,9 @@ test("Speech of the Week: the week turns at midnight Central Time", () => {
 });
 test("Navigation still has twelve tabs and no new one", () => { assert.doesNotMatch(read("js/student.js") + page.match(/const items=\[.*\];/)[0], /rhetoric/i); });
 test("Rhetoric in Action loads before the Theory Library draws", () => { const b = read("js/boot.js"); assert.ok(b.indexOf('"js/rhetoric.js"') > 0 && b.indexOf('"js/rhetoric.js"') < b.indexOf('"js/theory.js"')); });
+test("Rhetoric in Action: every device has its own decorative mark, drawn in the page", () => {
+  vm.runInContext(read("js/rhetoric-art.js"), ctx); const A = ctx.SLRhetoricArt;
+  assert.deepEqual([...A.ids], [...D].map(d => d.id)); const seen = new Set();
+  for (const d of D) { const h = A.html(d.id, "rh-art"); seen.add(h); assert.match(h, /^<span[^>]* aria-hidden="true"><svg /); assert.doesNotMatch(h, /<text|<image|<title|href|url\(|NaN|undefined/); }
+  assert.equal(seen.size, 12);
+});

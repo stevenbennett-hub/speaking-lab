@@ -127,6 +127,7 @@
   function T(en, sp) { return es() ? sp : en; }
   function two(v) { return v[es() ? 1 : 0]; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function art(d, cls) { return root.SLRhetoricArt ? root.SLRhetoricArt.html(d.id, cls) : ""; }   // js/rhetoric-art.js; the page works without it
   function ext(u, l) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(l) + ' <span aria-hidden="true">↗</span><span class="sr">' + esc(T("(opens in a new tab)", "(se abre en otra pestaña)")) + "</span></a>"; }
   /** The matching tape, keeping the previewed date and language; ?device= gives SpeechTube its way back. */
   function tapeUrl(d) {
@@ -141,7 +142,7 @@
   function hub() {
     return '<div class="wrap sl2 app-view tl rh" id="sl2-main" data-notr>' + crumbs() + '<h1 class="sl2-h1">' + T("Rhetoric in Action", "Retórica en acción") + '</h1><p class="sl2-lead">' +
       T("Pick a device, find it in a real speech and try one question.", "Elige un recurso, búscalo en un discurso real y responde una pregunta.") + '</p><ul class="rh-grid">' +
-      DEVICES.map(function (d) { return '<li><a class="rh-tile" href="' + BASE + "/" + d.id + '"><b>' + esc(two(d.name)) + "</b><span>" + esc(two(d.ex)) + "</span></a></li>"; }).join("") + "</ul>" +
+      DEVICES.map(function (d) { return '<li><a class="rh-tile" href="' + BASE + "/" + d.id + '">' + art(d, "rh-art") + '<span class="rh-body"><b>' + esc(two(d.name)) + "</b><span>" + esc(two(d.ex)) + '</span></span><svg class="rh-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>'; }).join("") + "</ul>" +
       '<section class="rh-more"><h2 class="sl2-h2">' + T("Find more speeches", "Encuentra más discursos") + "</h2><p>" + ext("https://www.americanrhetoric.com/", "American Rhetoric") + " " + T("is an outside archive for finding speeches. Check with your teacher before you use one in class.", "es un archivo externo, en inglés, para buscar discursos. Consulta con tu docente antes de usar uno en clase.") + '</p></section><p class="sl2-small">' +
       T("Optional practice. Nothing here is saved or scored.", "Práctica opcional. Aquí nada se guarda ni se califica.") + "</p></div>";
   }
@@ -157,7 +158,7 @@
   }
   function page(d) {
     var i = DEVICES.indexOf(d), next = DEVICES[(i + 1) % DEVICES.length], prev = DEVICES[(i + DEVICES.length - 1) % DEVICES.length], sp = es(), note = WNOTE[d.tape];
-    return '<div class="wrap sl2 app-view tl rh" id="sl2-main" data-notr>' + crumbs(d) + '<h1 class="sl2-h1">' + esc(two(d.name)) + '</h1><p class="sl2-lead">' + esc(two(d.def)) + "</p>" +
+    return '<div class="wrap sl2 app-view tl rh" id="sl2-main" data-notr>' + crumbs(d) + '<div class="rh-top">' + art(d, "rh-mark") + '<div><h1 class="sl2-h1">' + esc(two(d.name)) + '</h1><p class="sl2-lead">' + esc(two(d.def)) + "</p></div></div>" +
       '<div class="rh-say-ex"><img src="media/conversations/portraits/' + d.who.toLowerCase() + '.webp" alt="" width="64" height="64"><div><b>' + d.who + "</b><p>" + esc(two(d.ex)) + "</p></div></div>" +
       '<section class="rh-speech" aria-labelledby="rh-s"><h2 class="sl2-h2" id="rh-s">' + T("Find it in a speech", "Búscalo en un discurso") + '</h2><p class="rh-meta"><b>' + esc(two(SPEECH[d.tape])) + '</b> <span class="tl-chip">' + esc(two(WHERE[d.where])) + "</span></p><p>" + esc(two(d.find)) + "</p>" +
       '<p class="rh-notice">' + esc(two(d.notice)) + "</p>" + (note ? '<p class="sl2-small">' + esc(two(note)) + "</p>" : "") +
