@@ -332,6 +332,8 @@ body .return78{font:700 15px/1.45 system-ui;background:transparent;border:1px so
 body .cover78 .notes78{margin:16px 0}
 body .cover78 .notes78 .lr-eq,body .cover78 .notes78 .practice77{display:none}
 @media(max-width:610px){body .cover78 .sheet78{border-radius:18px;padding:16px}body .cover78 .pair78{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}body .cover78 .pair78>*{padding:14px!important}body .cover78 .pic78{height:auto!important;aspect-ratio:2/1!important}body .cover78 div.pic78{height:auto!important}body .cover78 .label78{font-size:12px}body .cover78 .foot78 .start78{width:100%}}
+body .cover78.casehead .pic78{object-position:50% 25%}
+@media(max-width:610px){body .cover78.casehead .pic78{aspect-ratio:3/1!important}}
 body .cover78.casehead{width:calc(100% - 28px);padding-top:0}
 body .cover78 .exchange77{display:grid;gap:12px;margin:16px 0}
 body .cover78 .exchange77>div{display:flex;align-items:flex-start;gap:14px}
@@ -1370,7 +1372,32 @@ window.AD_ES = {
       <article class="sheet78">
       <p class="label78">${u("caseN")} ${c.id} · ${choose("Step","Paso")} 1 / 5</p>
       <h1 class="title78" tabindex="-1">${E(T(c.title))}</h1>
-      <img class="pic78" src="media/learn/u6-fallacies-ads/u6-fallacies-ads-c01-c1010.webp" alt="${choose("A student holding a printed page gestures toward a classmate who listens.","Una estudiante que sostiene una hoja impresa gesticula ante un compañero que escucha.")}">
+      <img class="pic78" src="media/ad-detective/${c.file}.webp" alt="${E(choose(...[
+  [
+    "Imani holds a sports bottle as Mateo cheers and a runner crosses the finish line.",
+    "Imani sostiene una botella deportiva mientras Mateo anima a una corredora que cruza la meta."
+  ],
+  [
+    "Jordan tries on headphones beside Maya as a man in a lab coat presents the same pair on screen.",
+    "Jordan se prueba unos audífonos junto a Maya. En la pantalla, un hombre con bata muestra el mismo modelo."
+  ],
+  [
+    "Mateo shows Imani a white and teal sneaker matching the ones on the court.",
+    "Mateo le muestra a Imani un tenis blanco y verde azulado como los que llevan los jugadores en la cancha."
+  ],
+  [
+    "Maya holds up loose papers while Jordan shows her a tablet.",
+    "Maya levanta unas hojas mientras Jordan le muestra una tableta."
+  ],
+  [
+    "Imani points to the base of two bars of different heights as Maya studies the graph.",
+    "Imani señala la base de dos barras de distintas alturas mientras Maya estudia la gráfica."
+  ],
+  [
+    "Jordan operates a camera while Mateo presents a bottle with a glowing green ring.",
+    "Jordan maneja la cámara mientras Mateo presenta una botella con un aro verde luminoso."
+  ]
+][c.id-1]))}">
       <div class="exchange77">${turn(a,choose(en1,es1))}${turn(b,choose(en2,es2))}</div>
       <div class="lr-goals lr-goalpair goalpair openingGoals77 pair78">
         <section class="goalpair-learn"><h3>${choose("Learning objective","Objetivo de aprendizaje")}</h3><p>${E(T(c.target))}</p></section>

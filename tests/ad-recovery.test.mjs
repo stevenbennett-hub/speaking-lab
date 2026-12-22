@@ -26,6 +26,9 @@ for(const lang of ['en','es']) test('Ad Detective preview '+lang,()=>{
    for(const step of ['0','1','2','3','4']){
      const html=click({step});
      if(step==='0'){
+       assert.ok(html.includes('media/ad-detective/'+c.file+'.webp'));
+       assert.ok(readFileSync(new URL('../site/media/ad-detective/'+c.file+'.webp',import.meta.url)).length>1000);
+       assert.match(html,lang==='es'?/class="pic78"[^>]+alt="[^"]*(sostiene|se prueba|muestra|señala|maneja)/:/class="pic78"[^>]+alt="[^"]*(holds|tries|shows|points|operates)/);
        assert.equal((html.match(/media\/conversations\/portraits\//g)||[]).length,2);
        assert.ok(html.includes(lang==='es'?'Objetivo de expresión oral':'Speaking objective'));
        assert.equal((html.match(/class="start78" data-step/g)||[]).length,1);
