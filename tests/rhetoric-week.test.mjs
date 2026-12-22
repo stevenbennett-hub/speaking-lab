@@ -48,3 +48,17 @@ test("Rhetoric in Action: every device has its own decorative mark, drawn in the
   for (const d of D) { const h = A.html(d.id, "rh-art"); seen.add(h); assert.match(h, /^<span[^>]* aria-hidden="true"><svg /); assert.doesNotMatch(h, /<text|<image|<title|href|url\(|NaN|undefined/); }
   assert.equal(seen.size, 12);
 });
+test("Rhetoric in Action: the approved banner is on the page and on the Theory Library tile", () => {
+  const at = "media/phase1/rhetoric-banner-v1.webp"; assert.equal(ctx.SLRhetoric.banner, at); assert.ok(existsSync(new URL(at, S)));
+  assert.match(read("js/rhetoric.js"), /<header class="rh-hero">.*<h1 class="sl2-h1">/); assert.match(read("js/theory.js"), /class="rh-door".*rhetoric\(\)\.banner \+ '" alt=""/);
+});
+test("Theory Library: all 22 entries have their own decorative mark, and college-only entries stay off the high school list", () => {
+  vm.runInContext(read("js/theory-art.js"), ctx); vm.runInContext(read("js/theory.js"), ctx);
+  const L = JSON.parse(read("data/theory-library.json")), A = ctx.SLTheoryArt, seen = new Set();
+  assert.equal(L.entries.length, 22); assert.deepEqual([...A.ids].sort(), L.entries.map(e => e.id).sort());
+  for (const e of L.entries) { const h = A.html(e.id, e.kind); seen.add(h); assert.match(h, /^<span class="tl-mark rh-t[vta]" aria-hidden="true"><svg /); assert.doesNotMatch(h, /<text|<image|<title|href|url\(|NaN|undefined/); }
+  assert.equal(seen.size, 22);
+  const f = path => ctx.SLTheory.core.filter(L, { path }).map(e => e.id);
+  assert.equal(f("col").length, 22); assert.equal(f("hs").length, 18); for (const id of ["narrative", "toulmin", "elm", "framing"]) assert.ok(!f("hs").includes(id));
+  const b = read("js/boot.js"); assert.ok(b.indexOf('"js/theory-art.js"') > 0 && b.indexOf('"js/theory-art.js"') < b.indexOf('"js/theory.js"'));
+});

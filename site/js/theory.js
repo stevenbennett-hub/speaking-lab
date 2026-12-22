@@ -200,6 +200,11 @@
       // notice on draft entries (which only teacher view and the preview show).
       '<p class="sl2-small">' + (e.status !== "approved" && notes() ? E("Draft reference for review. ", "Referencia en borrador para revisión. ") : "") + E("Reading this page is never recorded or scored.", "Leer esta página nunca se registra ni se califica.") + '</p><p class="sl2-btns sl2-noprint"><button type="button" class="btn" data-tl-print>' + E("Print this entry", "Imprimir esta entrada") + "</button></p></div>";
   }
+  /** Entry tiles, shared with the preview's Resources page (js/beta.js). h: heading level; more(e): an extra chip. */
+  function tiles(L, h, more) {
+    return '<ul class="tl-tiles rh">' + L.map(function (e) {
+      return '<li class="tl-item"><div class="tl-top">' + (root.SLTheoryArt ? root.SLTheoryArt.html(e.id, e.kind) : "") + '<p class="tl-chips">' + chip(e.kind) + " " + originChip(e.origin) + (more ? more(e) : "") + "</p></div><" + h + ' class="sl2-h3"><a href="#/theory/' + esc(encodeURIComponent(e.id)) + '">' + esc(tx(e.title)) + "</a></" + h + "><p>" + esc(tx(e.definition)) + "</p></li>"; }).join("") + "</ul>";
+  }
   function listHtml() {
     var p = path(), L = filter(D, { q: F.q, module: F.module, kind: F.kind, origin: F.origin, path: p, teacher: teacher() });
     var opt = function (v, t, cur) { return '<option value="' + esc(v) + '"' + (String(cur) === String(v) ? " selected" : "") + ">" + esc(t) + "</option>"; };
@@ -211,14 +216,13 @@
       '<label>' + E("Type", "Tipo") + ' <select data-tl="kind">' + opt("", E("All types", "Todos los tipos"), F.kind) + KINDS.map(function (k) { return opt(k, lang() === "es" ? KN[k][1] : KN[k][0], F.kind); }).join("") + "</select></label>" +
       '<label>' + E("Origin", "Origen") + ' <select data-tl="origin">' + opt("", E("All origins", "Todos los orígenes"), F.origin) + ORIGINS.map(function (o) { return opt(o, tx(D.origins[o]), F.origin); }).join("") + "</select></label></div>" +
       '<p class="sl2-small" role="status" id="tl-count">' + E(L.length + " entries", L.length + " entradas") + (p === "hs" && !teacher() ? " · " + E("High school view: college-only entries are hidden.", "Vista de preparatoria: las entradas solo para universidad están ocultas.") : "") + (F.module && notes() ? " · " + E("A module shows entries taught there first and entries proposed for review there.", "Un módulo muestra las entradas que se enseñan allí primero y las propuestas para repasar allí.") : "") + "</p>" +
-      (L.length ? '<ul class="tl-list">' + L.map(function (e) { var rev = F.module && e.primaryModule !== Number(F.module);
-        return '<li class="sl2-card tl-item"><p class="tl-chips">' + chip(e.kind) + " " + originChip(e.origin) + (rev ? ' <span class="tl-chip tl-rev">' + E("Proposed revisit", "Repaso propuesto") + "</span>" : "") + '</p><h2 class="sl2-h3"><a href="#/theory/' + esc(e.id) + '">' + esc(tx(e.title)) + '</a></h2><p>' + esc(tx(e.definition)) + "</p></li>"; }).join("") + "</ul>"
+      (L.length ? tiles(L, "h2", function (e) { return F.module && e.primaryModule !== Number(F.module) ? ' <span class="tl-chip tl-rev">' + E("Proposed revisit", "Repaso propuesto") + "</span>" : ""; })
         : '<p role="status">' + E("No entries match. Try another word, or clear a filter.", "Ninguna entrada coincide. Prueba otra palabra o quita un filtro.") + "</p>") +
       '<p class="sl2-small">' + (notes() ? E("Draft library prepared for Mr. Bennett's review. ", "Biblioteca en borrador para la revisión del Sr. Bennett. ") : "") + E("Established communication scholarship is labeled separately from instructional frameworks such as PVLEGS.", "La investigación en comunicación se distingue de los marcos didácticos como PVLEGS.") + "</p></div>";
   }
   /* Dec 22: Rhetoric in Action (js/rhetoric.js) is a collection inside this library; preview only. */
   function rhetoric() { return root.SLRhetoric && root.SLRhetoric.on() ? root.SLRhetoric : null; }
-  function rhetoricDoor() { return rhetoric() ? '<a class="rh-door" href="' + rhetoric().base + '"><b>' + E("Rhetoric in Action", "Retórica en acción") + "</b> " + E("Twelve devices to find in real speeches.", "Doce recursos para buscar en discursos reales.") + "</a>" : ""; }
+  function rhetoricDoor() { return rhetoric() ? '<a class="rh-door" href="' + rhetoric().base + '"><img src="' + rhetoric().banner + '" alt="" width="1200" height="800" decoding="async"><span class="rh-door-copy"><b>' + E("Rhetoric in Action", "Retórica en acción") + "</b> <span>" + E("Twelve devices to find in real speeches.", "Doce recursos para buscar en discursos reales.") + '</span></span><svg class="rh-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' : ""; }
   function view(r) {
     if (r && r.args && r.args[0] === "rhetoric-in-action" && rhetoric()) return rhetoric().view(r.args[1]);
     if (!D) return '<div class="wrap sl2 app-view" id="sl2-main" data-notr><p class="sl2-small">' + E("The Theory Library isn't available.", "La biblioteca de teorías no está disponible.") + "</p></div>";
@@ -249,5 +253,5 @@
     X.addRoute("theory", { view: view });
     ready.then(function () { try { var r = X.route && X.route(); if (r && (r.name === "theory" || (r.name === "resources" && !(r.args && r.args[0]))) && X.refresh) X.refresh(); /* Resources lists the library once its data is here */ } catch (e) {} });
   }
-  root.SLTheory = { rhetoricDoor: rhetoricDoor, ready: ready, data: function () { return D; }, core: core, exploreHtml: exploreHtml, returnTo: function () { return RETURN; }, pilot: function () { return PILOT; }, pilotOn: function () { return pilotOn(); } };
+  root.SLTheory = { rhetoricDoor: rhetoricDoor, tiles: tiles, ready: ready, data: function () { return D; }, core: core, exploreHtml: exploreHtml, returnTo: function () { return RETURN; }, pilot: function () { return PILOT; }, pilotOn: function () { return pilotOn(); } };
 })(typeof window !== "undefined" ? window : this);

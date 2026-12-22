@@ -7574,6 +7574,28 @@
         "scope": "Ad Detective opening banner for misleading-statistics. English and Spanish, public development preview only.",
         "statement": "After review of all six Ad Detective banners for live preview, Steven replied “Looks good, lets move forward”."
       }
+    },
+    {
+      "file": "media/phase1/rhetoric-banner-v1.webp",
+      "use": "Rhetoric in Action page banner and Theory Library feature tile; decorative, alt=\"\"",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "16cb9b1eda27207eb9d4944739d420037bf646957184c3824b8b7040a87a8b44",
+      "status": "instructor-approved",
+      "provenance": "Original Rhetoric in Action banner artwork prepared by Scout, Dec 22, 2026 (asset commit 9871460).",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "This exact file as the Rhetoric in Action page banner and as the Rhetoric in Action feature tile in the Theory Library. English and Spanish, public development preview only.",
+        "statement": "Relayed by Scout: “Steven explicitly approved this banner art and design in chat Dec 22, 2026.”"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "This exact file as the Rhetoric in Action page banner and as the Rhetoric in Action feature tile in the Theory Library. English and Spanish, public development preview only.",
+        "statement": "Relayed by Scout: “Steven explicitly approved this banner art and design in chat Dec 22, 2026.”"
+      }
     }
   ]
 }
