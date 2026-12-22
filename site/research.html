@@ -42,8 +42,8 @@ function mobileMenu74(nav,spanish){
 }
 function centerNav(here){
  let nav=document.createElement('nav');nav.className='center-nav';
- let items=[['m1beta','My Modules','Mis módulos'],['today','Today’s Learning','El aprendizaje de hoy'],['progress','My Progress','Mi progreso'],['arena','SkillScore Arena','Arena SkillScore'],['resources','Resources','Recursos'],['confidence','Confidence Center','Centro de confianza'],['research','Research Center','Centro de investigación'],['games','Games','Juegos'],['about','About','Acerca de']];
- nav.innerHTML=items.map(([id,en,sp])=>'<a '+(here===id?'aria-current="page" ':'')+'href="'+(id==='research'||id==='confidence'?centerLink(id+'.html'):centerLink('index.html','/'+id))+'">'+t(en,sp)+'</a>').join('');
+ let items=[['m1beta','My Modules','Mis módulos'],['today','Today’s Learning','El aprendizaje de hoy'],['progress','My Progress','Mi progreso'],['arena','SkillScore Arena','Arena SkillScore'],['resources','Resources','Recursos'],['confidence','Confidence Center','Centro de confianza'],['research','Research Center','Centro de investigación'],['speechtube','SpeechTube','SpeechTube'],['games','Games','Juegos'],['about','About','Acerca de']];
+ nav.innerHTML=items.map(([id,en,sp])=>'<a '+(here===id?'aria-current="page" ':'')+'href="'+(id==='research'||id==='confidence'||id==='speechtube'?centerLink(id+'.html'):centerLink('index.html','/'+id))+'">'+t(en,sp)+'</a>').join('');
  mobileMenu74(nav,es);$('header').firstElementChild.replaceWith(nav);
 }
 function people(x,y){

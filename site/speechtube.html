@@ -1,0 +1,351 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Speak Up · SpeechTube</title>
+<link rel="stylesheet" href="css/resources-v2.css?v=74">
+<style>
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff) format("woff")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff) format("woff")}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff) format("woff")}
+@font-face{font-family:"Inter Tight";font-weight:800;font-display:swap;src:url(fonts/inter-display-latin-800-normal.woff) format("woff")}
+@font-face{font-family:"SpeechTube Marker";src:local("Permanent Marker"),local("Marker Felt"),local("Segoe Print"),local("Comic Sans MS")}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{--card:white;--line:#cac8df;background:#f6f6fc;color:#191933;font:1rem/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body.dark{--card:#202039;--line:#575575;background:#141426;color:#fafaff;color-scheme:dark}
+button{font:inherit;color:inherit}
+body>header{width:min(1100px,94%);margin:auto;padding:16px 0 12px;display:flex;flex-wrap:wrap;align-items:center}
+body>header a{color:#5337b9;font-weight:700}body.dark>header a{color:#c6baff}
+body>header button{border:1px solid var(--line);background:var(--card);min-height:44px;font-weight:650;cursor:pointer}
+body>header .center-nav a{min-height:44px;display:flex;align-items:center;justify-content:center}
+:focus-visible{outline:3px solid #df8d16;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* the room */
+.center69 main.room{--wall:#2b6e6a;--wall2:#245d5a;--ink:#f3f7f5;--soft:#d6e8e4;--wood:#7a4a2b;--wood2:#5c3620;--rec:#e5482f;--deep:#173f3c;width:100%;max-width:none;margin:0;padding:0;color:var(--ink);color-scheme:dark;background:repeating-linear-gradient(90deg,var(--wall) 0 46px,var(--wall2) 46px 48px)}
+.room a{color:#ffe08a}.room :focus-visible{outline-color:#ffd84a}
+.top,.floor,.notes .in{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
+.top{padding-top:24px}
+.top h1{font:800 clamp(34px,7vw,52px)/1.05 "Inter Tight",Inter,system-ui,sans-serif;margin:0;letter-spacing:-.03em}
+.top h1:focus{outline:none}
+.top h1 span{display:inline-block;background:#c93a23;color:#fff;border-radius:10px;padding:0 10px;margin-left:4px}
+.top p{margin:8px 0 0;color:var(--soft);max-width:60ch}
+.floor{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start;padding-block:18px 36px}
+@media(min-width:861px){.set{position:sticky;top:12px}}
+@media(max-width:860px){.floor{grid-template-columns:minmax(0,1fr)}}
+
+/* TV */
+.set{display:grid;justify-items:center;scroll-margin-top:12px}
+.tv{width:100%;background:repeating-linear-gradient(100deg,#6b3f22 0 7px,#7c4a2a 7px 15px,#71432450 15px 17px),#6b3f22;border-radius:22px;padding:clamp(12px,3vw,20px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(10px,2vw,16px);box-shadow:inset 0 2px 0 #ffffff30,inset 0 -6px 0 #00000040,0 18px 0 -6px #00000040}
+.bezel{background:#2a2622;border-radius:18px;padding:clamp(6px,1.6vw,12px);box-shadow:inset 0 0 0 2px #0006}
+.screen{position:relative;aspect-ratio:3/2;border-radius:22px;overflow:hidden;background:#0b0d10}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 30% 20%,#ffffff22,transparent 45%),repeating-linear-gradient(0deg,#0000 0 2px,#0000002a 2px 3px);border-radius:inherit}
+.screen.video{border-radius:6px}.screen.video::after{display:none}   /* nothing may cover the YouTube player */
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.panel{display:grid;align-content:start;gap:12px;padding-top:6px}
+.knob{width:clamp(22px,3.4vw,34px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8d3c8,#8b857a 60%,#5d584f);box-shadow:0 2px 0 #0005}
+.grill{width:clamp(22px,3.4vw,34px);height:60px;background:repeating-linear-gradient(0deg,#3b2414 0 3px,#0000 3px 6px);border-radius:4px}
+.feet{display:flex;justify-content:space-between;width:80%;height:10px}.feet i{width:18%;background:var(--wood2);border-radius:0 0 6px 6px}
+.vcr{width:94%;margin-top:14px;background:linear-gradient(#c9ccd0,#a7abb1);border-radius:8px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;color:#1d2024;box-shadow:inset 0 1px 0 #fff8,0 8px 0 -3px #0004}
+.vcr.thunk{animation:thunk .22s}@keyframes thunk{30%{transform:translateY(2px)}60%{transform:translateY(-1px)}}
+.slot{height:34px;border-radius:5px;background:#060607;box-shadow:inset 0 4px 6px #000;position:relative;perspective:200px}
+.flap{position:absolute;inset:2px;border-radius:4px;background:linear-gradient(#3a3d43,#26282c);transform-origin:50% 0;transition:transform .18s ease-out;display:grid;place-items:center}
+.flap::after{content:"";width:40%;height:3px;border-radius:2px;background:#55595f}
+.slot.open .flap{transform:rotateX(-78deg)}
+.vcr .row{display:flex;gap:10px;align-items:center;justify-content:end}
+.lcd{font:700 18px/1 ui-monospace,Consolas,monospace;background:#16211f;color:#9fe3d6;padding:7px 8px;border-radius:4px;min-width:92px;text-align:center}
+.rec{width:10px;height:10px;border-radius:50%;background:#5a1e14}.loaded .rec{background:var(--rec);box-shadow:0 0 6px var(--rec)}
+.eject{border:0;background:#2a2d32;color:#eef0f2;border-radius:6px;min-height:44px;padding:0 14px;font-weight:600;cursor:pointer}.eject:disabled{opacity:.5;cursor:default}
+.vcr :focus-visible{outline-color:#7a2a00}
+.brand{grid-column:1/-1;font-weight:600;font-size:13px;line-height:1;color:#33383d}
+.idle,.card{position:absolute;inset:0;background:#1d3fbf;color:#e9f2ff}
+.idle{display:grid;place-items:center;text-align:center;padding:8%;font:700 clamp(20px,3.4vw,30px)/1.15 ui-monospace,Consolas,monospace}
+.idle small{display:block;font-size:.62em;font-weight:500;margin-top:8px}
+.card{display:none;grid-template-columns:30% minmax(0,1fr);gap:5%;align-items:center;padding:6% 7%}
+.screen.on .card{display:grid}.screen.on .idle,.screen.video .card{display:none}
+.card .face{border-radius:8px;box-shadow:0 0 0 2px #ffffff40}
+.card b{display:block;font:800 clamp(17px,2.7vw,28px)/1.1 "Inter Tight",Inter,system-ui,sans-serif;color:#fff}
+.card span{display:block;margin-top:6px;font-size:clamp(13px,1.7vw,17px);line-height:1.3}
+.face{aspect-ratio:3/4;overflow:hidden;background:#0d1a4a}.face img,.face svg{width:100%;height:100%;object-fit:cover;display:block}
+.pop .face{animation:pop .5s ease-out}@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.static{position:absolute;inset:-20%;background:repeating-radial-gradient(circle at 17% 32%,#fff 0 1px,#444 1px 2px,#999 2px 3px);opacity:.75;display:none}
+.screen.noise .static{display:block;animation:fz .12s steps(3) infinite}@keyframes fz{to{transform:translate(4%,-3%)}}
+
+/* now playing */
+.now{width:100%;margin-top:18px;background:var(--deep);border-radius:14px;padding:14px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start}
+.now[hidden]{display:none}
+.now .face{border-radius:8px}
+.now h2{margin:0;font:800 1.3rem/1.2 "Inter Tight",Inter,system-ui,sans-serif}.now h2:focus{outline:none}
+.now p{margin:4px 0 0;color:var(--soft);font-size:.94rem;overflow-wrap:anywhere}.now p.t{color:#fff;font-size:1rem}
+.now .credit{grid-column:1/-1;margin:0;font-size:.84rem}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:#ffffff1c;color:#fff;text-decoration:none;font-weight:600;font-size:.94rem}.links a:hover{background:#ffffff30}
+.now p.help{grid-column:1/-1;margin:0;background:#ffe08a;color:#2a2000;border-radius:8px;padding:10px 12px}
+.now p.help[hidden]{display:none}
+
+/* shelves */
+.find{display:block;margin:0 0 10px}.find input{width:100%;min-height:48px;border-radius:12px;border:2px solid #ffffff55;background:#0f2f2d;color:#fff;font:inherit;font-size:16px;padding:0 14px}.find input::placeholder{color:#c3d8d4;opacity:1}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{border:0;background:#00000040;border-radius:999px;min-height:44px;padding:0 16px;font-weight:600;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.rack{margin:0 0 22px}.rack h2{font:800 1.25rem/1.2 "Inter Tight",Inter,system-ui,sans-serif;margin:0 0 2px}.rack>p{margin:0 0 10px;color:var(--soft);font-size:.92rem}
+.unit{background:linear-gradient(var(--wood),var(--wood2));border-radius:10px;padding:12px 12px 0;box-shadow:inset 0 2px 0 #ffffff30}
+.stack{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.board{height:16px;margin:12px -12px 0;background:linear-gradient(#9a6237,#6b3f22);border-radius:0 0 10px 10px}
+.tape{width:100%;min-height:72px;border:0;cursor:pointer;background:linear-gradient(#26262a,#1c1c1f);border-radius:5px;padding:7px 9px;display:grid;grid-template-columns:44px minmax(0,1fr) 26px;gap:9px;align-items:center;text-align:left;box-shadow:inset 0 1px 0 #ffffff1c,0 3px 0 #00000055;transition:transform .15s;overflow:hidden;position:relative}
+.tape:hover{transform:translateX(-4px)}.tape.out{visibility:hidden}
+.tape .face{width:44px;border-radius:3px}
+.label{background:#f6f2e8;color:#1a1a1a;border-radius:3px;padding:4px 10px 5px;border-top:6px solid var(--c)}
+.label b{display:block;font:700 1.08rem/1.2 "SpeechTube Marker","Inter Tight",Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.label i,.label span{display:block;font-size:.84rem;line-height:1.35;font-style:normal}.label i{color:#262626}.label span{color:#4d4d4d}
+.label em{font-style:normal;background:#1a1a1a;color:#f6f2e8;border-radius:3px;padding:0 5px;margin-left:5px}
+.reel{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#55555b 0 3px,#121214 3px 7px,#3a3a40 7px)}
+.flying{position:fixed;z-index:20;margin:0;pointer-events:none;transform-origin:0 0;transition:none}.shade{position:absolute;inset:0;background:#000;opacity:0}
+.skip{position:fixed;right:16px;bottom:16px;z-index:30;border:0;background:#fff;color:#111;font-weight:700;min-height:48px;padding:0 20px;border-radius:999px;box-shadow:0 4px 14px #0006;cursor:pointer;display:none}.skip.show{display:block}
+
+/* sources */
+.notes{background:var(--deep);padding-block:20px 48px}
+.notes summary{cursor:pointer;font:800 1.3rem/1.2 "Inter Tight",Inter,system-ui,sans-serif;min-height:48px;padding-block:12px}
+.notes h3{margin:22px 0 6px}.notes p,.notes li{color:var(--soft);max-width:75ch}
+.notes table{width:100%;border-collapse:collapse;font-size:.88rem}.notes th{text-align:left;border-bottom:1px solid #ffffff55;padding:6px 8px}.notes td{border-bottom:1px solid #ffffff22;padding:6px 8px;vertical-align:top;color:var(--soft);overflow-wrap:anywhere}
+.notes td:first-child{color:#fff}.flag{color:#ffc2b5}
+@media(max-width:600px){
+ .tv{grid-template-columns:minmax(0,1fr);border-radius:16px;padding:8px}.panel{display:none}.bezel{padding:5px;border-radius:12px}.screen{aspect-ratio:4/3;border-radius:12px}
+ .vcr{width:100%;padding:10px 12px}.lcd{min-width:76px;font-size:16px}
+ .notes thead{display:none}.notes tr{display:block;padding:10px 0;border-bottom:1px solid #ffffff22}.notes td{display:block;border:0;padding:2px 0}
+}
+@media(prefers-reduced-motion:reduce){.tape,.flap{transition:none}.tape:hover{transform:none}.screen.noise .static,.vcr.thunk,.pop .face{animation:none}}
+@media print{.skip,.set{display:none}}
+</style></head>
+<body class="center69"><header></header>
+<main class="room">
+ <div class="top"><h1 tabindex="-1">Speech<span>Tube</span></h1><p data-t="sub"></p></div>
+ <div class="floor">
+  <section class="set" id="set" data-l="tv">
+   <div class="tv"><div class="bezel"><div class="screen" id="screen">
+     <div class="idle"><div><span data-t="insert"></span><small data-t="insert2"></small></div></div>
+     <div class="card" id="card"></div><div class="static"></div>
+   </div></div><div class="panel" aria-hidden="true"><div class="knob"></div><div class="knob"></div><div class="grill"></div></div></div>
+   <div class="vcr" id="vcr"><div class="slot" id="slot"><div class="flap"></div></div>
+    <div class="row"><span class="rec"></span><span class="lcd" id="lcd" aria-hidden="true">--:--</span><button type="button" class="eject" id="eject" disabled data-t="eject"></button></div>
+    <div class="brand" aria-hidden="true">SPEECHTUBE · VIDEO</div></div>
+   <div class="feet" aria-hidden="true"><i></i><i></i></div>
+   <div class="now" id="now" hidden></div>
+  </section>
+  <section data-l="shelves">
+   <label class="find"><span class="sr" data-t="find"></span><input id="find" type="search" autocomplete="off"></label>
+   <div class="filters" role="group" id="filters"></div><p class="sr" role="status" id="count"></p><div id="racks"></div>
+  </section>
+ </div>
+ <section class="notes"><div class="in"><details><summary data-t="notesH"></summary><div id="notes"></div></details></div></section>
+</main>
+<button type="button" class="skip" id="skip" data-t="skip"></button><div class="sr" aria-live="polite" id="live"></div>
+<script>
+/* SpeechTube (preview tab). Pick a tape and it plays on the TV through YouTube's privacy-enhanced player.
+   Nothing is requested from YouTube until a student picks a tape. n = caveat, tag = shelf sticker, sec = length in seconds,
+   small = the video is on a small channel, read = the text the course already links to. */
+const TAPES=[
+ {"k":"gettysburg","s":"course","who":"Abraham Lincoln","en":"The Gettysburg Address","es":"El Discurso de Gettysburg","y":1863,"l":"en","id":"Mn4pUQmimOc","ch":"National Museum of American History","n":["A modern reading by Colin Powell. No recording of Lincoln exists.","Una lectura moderna de Colin Powell. No existe ninguna grabación de Lincoln."],"tag":["Reading","Lectura"],"sec":178,"read":"https://www.abrahamlincolnonline.org/lincoln/speeches/gettysburg.htm"},
+ {"k":"sotomayor","s":"course","who":"Sonia Sotomayor","en":"Opening statement at her Supreme Court hearing","es":"Declaración inicial en su audiencia para la Corte Suprema","y":2009,"l":"en","id":"EgimID6nsNI","ch":"Senate Democrats","sec":467,"read":"https://epic.org/wp-content/uploads/privacy/sotomayor/sotomoyor_transcript.pdf"},
+ {"k":"infamy","s":"course","who":"Franklin D. Roosevelt","en":"“A Date Which Will Live in Infamy”","es":"“Una fecha que vivirá en la infamia”","y":1941,"l":"en","id":"cnCkUY7jJ6k","ch":"US National Archives","sec":668,"read":"https://www.archives.gov/milestone-documents/joint-address-to-congress-declaration-of-war-against-japan"},
+ {"k":"menchu","s":"course","who":"Rigoberta Menchú Tum","en":"Nobel Peace Prize lecture","es":"Discurso del Premio Nobel de la Paz","y":1992,"l":"es","id":null,"ch":"NobelPrize.org","n":["No video on a trusted channel yet. The official Nobel page has the lecture text.","Aún no hay video en un canal confiable. La página oficial del Nobel tiene el texto."],"tag":["No video yet","Sin video"],"read":"https://www.nobelprize.org/prizes/peace/1992/tum/lecture/"},
+ {"k":"douglass","s":"course","who":"Frederick Douglass","en":"“What to the Slave Is the Fourth of July?”","es":"“¿Qué es para el esclavo el 4 de julio?”","y":1852,"l":"en","id":"NBe5qbnkqoM","ch":"NPR","n":["Read aloud by his descendants. No recording of Douglass exists.","Leído por sus descendientes. No existe ninguna grabación de Douglass."],"tag":["Reading","Lectura"],"sec":419,"read":"https://housedivided.dickinson.edu/sites/teagle/texts/frederick-douglass-fifth-of-july-speech-1852/"},
+ {"k":"moon","s":"course","who":"John F. Kennedy","en":"“We Choose to Go to the Moon”","es":"“Elegimos ir a la Luna”","y":1962,"l":"en","id":"iQV9CAJWlVY","ch":"John F. Kennedy Library Foundation","tag":["Clip","Clip"],"n":["A short clip, not the full speech.","Un clip corto, no el discurso completo."],"sec":80,"read":"https://www.presidency.ucsb.edu/documents/address-rice-university-houston-the-nations-space-effort"},
+ {"k":"challenger","s":"course","who":"Ronald Reagan","en":"Address on the Challenger disaster","es":"Discurso sobre el desastre del Challenger","y":1986,"l":"en","id":"OkJZDxX4w6k","ch":"Ronald Reagan Presidential Foundation & Institute","sec":258,"read":"https://www.reaganlibrary.gov/archives/speech/address-nation-explosion-space-shuttle-challenger"},
+ {"k":"oneil","s":"course","who":"Buck O’Neil","en":"Baseball Hall of Fame induction speech","es":"Discurso de ingreso al Salón de la Fama del Béisbol","y":2006,"l":"en","id":"LtE2I6jsung","ch":"National Baseball Hall of Fame and Museum","sec":446,"read":"https://speakola.com/sports/buck-oneil-hall-of-fame-2006"},
+ {"k":"hope","s":"course","who":"Harvey Milk","en":"“The Hope Speech”","es":"“El discurso de la esperanza”","y":1978,"l":"en","id":"P7wpvL9q4fc","ch":"The Activist Archive","small":1,"tag":["Clip","Clip"],"n":["A short recording of part of the speech, not all of it.","Una grabación corta de una parte del discurso, no completo."],"sec":146,"read":"https://terpconnect.umd.edu/~jklumpp/ARD/MilkSpeech.pdf"},
+ {"k":"huerta","s":"course","who":"Dolores Huerta","en":"“How to End Racism”","es":"“Cómo acabar con el racismo”","y":"TEDx","l":"en","id":"MZpIZUsyHZg","ch":"TEDx Talks","sec":391},
+ {"k":"malala-un","s":"course","who":"Malala Yousafzai","en":"Speech to the UN Youth Assembly","es":"Discurso ante la Asamblea Juvenil de la ONU","y":2013,"l":"en","id":"3rNhZu3ttIU","ch":"United Nations","sec":1063,"read":"https://malala.org/news-and-voices/malala-un-speech"},
+ {"k":"overcome","s":"course","who":"Lyndon B. Johnson","en":"“We Shall Overcome”","es":"“Venceremos”","y":1965,"l":"en","id":"5NvPhiuGZ6I","ch":"TheLBJLibrary","sec":2933,"read":"https://www.presidency.ucsb.edu/documents/special-message-the-congress-the-american-promise"},
+ {"k":"hamer","s":"course","who":"Fannie Lou Hamer","en":"Testimony before the Credentials Committee","es":"Testimonio ante el Comité de Credenciales","y":1964,"l":"en","id":"07PwNVCZCcY","ch":"American Experience | PBS","n":["Part of her testimony of August 22, 1964, shown inside a PBS film. Read the full text for the rest.","Parte de su testimonio del 22 de agosto de 1964, dentro de un documental de PBS. Lee el texto completo para ver el resto."],"tag":["Clip","Clip"],"sec":221,"read":"https://americanradioworks.publicradio.org/features/sayitplain/flhamer.html"},
+ {"k":"dream","s":"course","who":"Martin Luther King Jr.","en":"“I Have a Dream”","es":"“Tengo un sueño”","y":1963,"l":"en","id":"vW8IsNGEDmQ","ch":"The Australian","tag":["Clip","Clip"],"n":["A short clip, although the video title says “in full.”","Un clip corto, aunque el título del video dice “in full” (completo)."],"sec":158},
+ {"k":"mountaintop","s":"course","who":"Martin Luther King Jr.","en":"“I’ve Been to the Mountaintop”","es":"“He estado en la cima de la montaña”","y":1968,"l":"en","id":"v5YWS_fYREw","ch":"Democracy Now!","tag":["Clip","Clip"],"n":["A news segment with part of the speech.","Un segmento de noticias con parte del discurso."],"sec":631,"read":"https://afscme.org/about/history/mlk/mountaintop/"},
+ {"k":"ballot","s":"course","who":"Malcolm X","en":"“The Ballot or the Bullet”","es":"“El voto o la bala”","y":1964,"l":"en","id":"F36JI0fhiE4","ch":"The Price Bandit","small":1,"sec":3165,"read":"https://teachingamericanhistory.org/document/the-ballot-or-the-bullet-2/"},
+ {"k":"jobs","s":"new","who":"Steve Jobs","en":"Stanford commencement address","es":"Discurso de graduación en Stanford","y":2005,"l":"en","id":"UF8uR6Z6KLc","ch":"Stanford","sec":905},
+ {"k":"adichie","s":"new","who":"Chimamanda Ngozi Adichie","en":"“The Danger of a Single Story”","es":"“El peligro de una sola historia”","y":2009,"l":"en","id":"D9Ihs241zeg","ch":"TED","sec":1157},
+ {"k":"watson","s":"new","who":"Emma Watson","en":"HeForShe speech at the United Nations","es":"Discurso HeForShe en las Naciones Unidas","y":2014,"l":"en","id":"gkjW9PZBRfk","ch":"United Nations","sec":796},
+ {"k":"malala-nobel","s":"new","who":"Malala Yousafzai","en":"Nobel Peace Prize lecture","es":"Discurso del Premio Nobel de la Paz","y":2014,"l":"en","id":"c2DHzlkUI6s","ch":"Nobel Prize","sec":1709},
+ {"k":"jfk-inaugural","s":"new","who":"John F. Kennedy","en":"Inaugural address (“Ask not…”)","es":"Discurso inaugural (“No pregunten…”)","y":1961,"l":"en","id":"tnEbFJY4MZk","ch":"CBS News","sec":913},
+ {"k":"wall","s":"new","who":"Ronald Reagan","en":"“Tear Down This Wall”","es":"“Derribe este muro”","y":1987,"l":"en","id":"5MDFX-dNtsM","ch":"Ronald Reagan Presidential Foundation & Institute","sec":1603},
+ {"k":"bush-911","s":"new","who":"George W. Bush","en":"Address to the nation after September 11","es":"Mensaje a la nación después del 11 de septiembre","y":2001,"l":"en","id":"WA8-KEnfWbQ","ch":"PBS NewsHour","sec":264},
+ {"k":"obama-2004","s":"new","who":"Barack Obama","en":"2004 Democratic convention keynote","es":"Discurso principal de la Convención Demócrata de 2004","y":2004,"l":"en","id":"eWynt87PaJ0","ch":"C-SPAN","sec":1128},
+ {"k":"mandela","s":"new","who":"Nelson Mandela","en":"Speech after his release from prison","es":"Discurso al salir de prisión","y":1990,"l":"en","id":"vU_JEw14MlQ","ch":"SABC News","n":["Only part of the speech.","Solo una parte del discurso."],"tag":["Clip","Clip"],"sec":260},
+ {"k":"wiesel","s":"new","who":"Elie Wiesel","en":"“The Perils of Indifference”","es":"“Los peligros de la indiferencia”","y":1999,"l":"en","id":"ldylvNscW54","ch":"clintonlibrary42","n":["The video is the whole White House event, with introductions before his speech.","El video es todo el evento de la Casa Blanca, con presentaciones antes de su discurso."],"sec":6736},
+ {"k":"rfk","s":"new","who":"Robert F. Kennedy","en":"On the death of Martin Luther King Jr.","es":"Sobre la muerte de Martin Luther King Jr.","y":1968,"l":"en","id":"_bDlET_gK68","ch":"HISTORY","n":["The video may not include every word of the remarks.","Es posible que el video no incluya todas las palabras del discurso."],"sec":331},
+ {"k":"beijing","s":"new","who":"Hillary Rodham Clinton","en":"“Women’s rights are human rights”","es":"“Los derechos de la mujer son derechos humanos”","y":1995,"l":"en","id":"L7evFMipVZE","ch":"Clinton Foundation","n":["A short excerpt, not the full speech.","Un fragmento corto, no el discurso completo."],"tag":["Clip","Clip"],"sec":133},
+ {"k":"gehrig","s":"new","who":"Lou Gehrig","en":"Farewell to baseball","es":"Despedida del béisbol","y":1939,"l":"en","id":"nNLKPaThYkE","ch":"MLB","n":["Only part of the speech was filmed.","Solo se filmó una parte del discurso."],"tag":["Clip","Clip"],"sec":70},
+ {"k":"valvano","s":"new","who":"Jim Valvano","en":"“Don’t give up… don’t ever give up”","es":"“No se rindan… nunca se rindan”","y":1993,"l":"en","id":"SHKzH6zR8xE","ch":"ESPN Throwback","sec":602},
+ {"k":"thunberg","s":"new","who":"Greta Thunberg","en":"UN Climate Action Summit","es":"Cumbre de Acción Climática de la ONU","y":2019,"l":"en","id":"TMrtLsQbaok","ch":"Guardian News","sec":275},
+ {"k":"truth","s":"new","who":"Sojourner Truth","en":"“Ain’t I a Woman?”","es":"“¿Acaso no soy una mujer?”","y":1851,"l":"en","id":"4vr_vKsk_h8","ch":"Voices of a People’s History","n":["Read by the actor Alfre Woodard. No recording exists.","Leído por la actriz Alfre Woodard. No existe ninguna grabación."],"tag":["Reading","Lectura"],"sec":224},
+ {"k":"garbulsky","s":"new","who":"Juli Garbulsky","en":"“Zombies at School”","es":"“Zombies en la escuela”","y":2017,"l":"es","id":"g6zBmBUOMhY","ch":"TEDx Talks","sec":547},
+ {"k":"garcia-marquez","s":"new","who":"Gabriel García Márquez","en":"“The Solitude of Latin America” (Nobel lecture)","es":"“La soledad de América Latina” (discurso Nobel)","y":1982,"l":"es","id":"3uRbIC27YCM","ch":"Canal Siete","tag":["Clip","Clip"],"n":["A short clip, not the full lecture.","Un clip corto, no el discurso completo."],"sec":115},
+ {"k":"vargas-llosa","s":"new","who":"Mario Vargas Llosa","en":"“In Praise of Reading and Fiction” (Nobel lecture)","es":"“Elogio de la lectura y la ficción” (discurso Nobel)","y":2010,"l":"es","id":"VAb2ZO4tKoc","ch":"Nobel Prize","tag":["Clip","Clip"],"n":["A short clip, not the full lecture.","Un clip corto, no el discurso completo."],"sec":97},
+ {"k":"santos","s":"new","who":"Juan Manuel Santos","en":"Nobel Peace Prize lecture","es":"Discurso del Premio Nobel de la Paz","y":2016,"l":"es","id":"pqrpAue1TQc","ch":"Nobel Prize","sec":2256},
+ {"k":"mujica","s":"new","who":"José Mujica","en":"Address to the UN General Assembly","es":"Discurso ante la Asamblea General de la ONU","y":2013,"l":"es","id":"-E6d_kZ-QPY","ch":"Presidencia Uruguay","sec":2703},
+ {"k":"23f","s":"new","who":"Juan Carlos I","en":"TV message during the 1981 coup attempt","es":"Mensaje televisado durante el golpe del 23-F","y":1981,"l":"es","id":"N0Wmh4DEfaM","ch":"Vozpópuli","sec":87},
+ {"k":"clemente","s":"new","who":"Roberto Clemente","en":"Blessing to his parents after the World Series","es":"“La bendición” tras la Serie Mundial","y":1971,"l":"es","id":"dtnRtZWkc08","ch":"La Vida Baseball","n":["A short TV interview moment, not a formal speech.","Un momento corto de una entrevista, no un discurso formal."],"tag":["Clip","Clip"]},
+ {"k":"mancini","s":"new","who":"Pía Mancini","en":"“Hacking Politics”","es":"“Hackear la política”","y":2014,"l":"es","id":"VHhtB7y6Hk0","ch":"TEDx Talks","sec":799}
+];
+/* Original illustrated VHS sleeves. */
+const SYM={
+book:'<path d="M2 7Q10 4 19 10V35Q10 29 2 32ZM38 7Q30 4 21 10V35Q30 29 38 32Z"/>',
+star:'<path d="M20 1L26 13L39 15L29 24L32 38L20 31L8 38L11 24L1 15L14 13Z"/>',
+broadcast:'<circle cx="20" cy="20" r="4"/><path d="M12 12Q5 20 12 28M28 12Q35 20 28 28M7 6Q-5 20 7 34M33 6Q45 20 33 34" fill="none" stroke="currentColor" stroke-width="3"/>',
+globe:'<g fill="none" stroke="currentColor" stroke-width="3"><circle cx="20" cy="20" r="17"/><ellipse cx="20" cy="20" rx="8" ry="17"/><path d="M3 20H37M6 11H34M6 29H34"/></g>',
+mic:'<rect x="14" y="3" width="12" height="19" rx="6"/><path d="M10 17a10 10 0 0 0 20 0" fill="none" stroke="currentColor" stroke-width="3"/><rect x="18.5" y="27" width="3" height="7"/><rect x="12" y="33" width="16" height="3" rx="1.5"/>',
+pencil:'<path d="M7 33l2-9 21-21 7 7-21 21z"/><path d="M7 33l2-9 7 7z" fill="#f6d7a7"/>'
+},SYMK={"menchu": "book", "douglass": "book", "wiesel": "book", "adichie": "book", "garcia-marquez": "book", "vargas-llosa": "book", "truth": "book", "moon": "star", "oneil": "star", "gehrig": "star", "valvano": "star", "clemente": "star", "challenger": "star", "malala-nobel": "star", "infamy": "broadcast", "23f": "broadcast", "bush-911": "broadcast", "wall": "broadcast", "rfk": "broadcast", "hamer": "broadcast", "jfk-inaugural": "broadcast", "mujica": "globe", "malala-un": "globe", "beijing": "globe", "thunberg": "globe", "santos": "globe", "watson": "globe", "mandela": "globe", "sotomayor": "pencil", "jobs": "pencil", "garbulsky": "pencil", "mancini": "pencil", "gettysburg": "pencil"};
+function art(x){
+ let rays="";for(let a=0;a<360;a+=20){const r=a*Math.PI/180;rays+=`M45 46L${(45+90*Math.cos(r)).toFixed(1)} ${(46+90*Math.sin(r)).toFixed(1)}`}
+ return `<svg viewBox="0 0 90 120" aria-hidden="true"><rect width="90" height="120" fill="${x.c}"/><path d="${rays}" stroke="#fff" stroke-opacity=".16" stroke-width="5"/><circle cx="45" cy="46" r="15" fill="#14203c"/><path d="M14 120C14 84 30 68 45 68S76 84 76 120Z" fill="#14203c"/><circle cx="68" cy="94" r="19" fill="#fff" stroke="#14203c" stroke-width="2.5"/><g transform="translate(55 81) scale(.65)" fill="#14203c" color="#14203c">${SYM[SYMK[x.k]]||SYM.mic}</g></svg>`;
+}
+const T={
+ en:{tv:"TV",shelves:"Shelves",sub:"Where you come to watch speeches. Pick a tape, slide it into the player, and the speech plays on the TV.",insert:"INSERT A TAPE",insert2:"Choose a speech from the shelf",eject:"Eject",skip:"Skip",find:"Search speeches",ph:"Search a speaker, title or year",filter:"Filter",
+  l_en:"English",l_es:"Spanish",from:"Video: {ch} on YouTube",fromRead:"Text: {ch}",watch:"Watch on YouTube ↗",read:"Read the speech ↗",now:"Now playing: {who}",shown:"Tape loaded: {who}",ejected:"Tape ejected",photo:"Photo",photoEdit:"cropped",illus:"Illustrated cover, not a photo of the speaker.",novid:"NO VIDEO YET",
+  help:"The video didn’t load. Your network may block YouTube. Try the YouTube link, or read the speech if there is a text link.",local:"The TV can’t play videos in this copy of the page. Use the YouTube link.",
+  all:"All",course:"In the course",nw:"New picks",esF:"In Spanish",count:"{n} tapes",one:"1 tape",none:"No tapes match. Try another word or choose All.",
+  r1:"In the course: Voices of Change",r1d:"Speeches you watch, read and analyze in class.",r2:"New picks in English",r2d:"More speeches that moved people.",r3:"New picks in Spanish",r3d:"Speeches given in Spanish.",
+  notesH:"Sources and video lengths",srcH:"Videos",photoH:"Speaker photos",th:["Speech","Channel","Length","Notes"],ph3:["Speaker","Photo by","License","Source"],small:"Small channel, not an official upload.",
+  srcP:"Videos stay on YouTube and can change or disappear, so preview a tape before class."},
+ es:{tv:"Televisor",shelves:"Estantes",sub:"Aquí vienes a ver discursos. Elige una cinta, métela en el reproductor y el discurso se ve en la tele.",insert:"INSERTA UNA CINTA",insert2:"Elige un discurso del estante",eject:"Expulsar",skip:"Saltar",find:"Buscar discursos",ph:"Busca por persona, título o año",filter:"Filtrar",
+  l_en:"Inglés",l_es:"Español",from:"Video: {ch} en YouTube",fromRead:"Texto: {ch}",watch:"Ver en YouTube ↗",read:"Leer el discurso ↗",now:"Ahora se reproduce: {who}",shown:"Cinta cargada: {who}",ejected:"Cinta expulsada",photo:"Foto",photoEdit:"recortada",illus:"Portada ilustrada, no es una foto de la persona.",novid:"AÚN SIN VIDEO",
+  help:"El video no cargó. Es posible que tu red bloquee YouTube. Prueba el enlace de YouTube o lee el discurso si hay un enlace al texto.",local:"La tele no puede reproducir videos en esta copia de la página. Usa el enlace de YouTube.",
+  all:"Todas",course:"En el curso",nw:"Nuevas",esF:"En español",count:"{n} cintas",one:"1 cinta",none:"Ninguna cinta coincide. Prueba otra palabra o elige Todas.",
+  r1:"En el curso: Voces del cambio",r1d:"Discursos que ves, lees y analizas en clase.",r2:"Nuevas en inglés",r2d:"Más discursos que conmovieron a la gente.",r3:"Nuevas en español",r3d:"Discursos dados en español.",
+  notesH:"Fuentes y duración de los videos",srcH:"Videos",photoH:"Fotos de los oradores",th:["Discurso","Canal","Duración","Notas"],ph3:["Persona","Foto de","Licencia","Fuente"],small:"Canal pequeño; no es una publicación oficial.",
+  srcP:"Los videos están en YouTube y pueden cambiar o desaparecer; revisa la cinta antes de la clase."}
+};
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),reduce=matchMedia("(prefers-reduced-motion: reduce)");
+let es=q.get("lang")==="es",cur=-1,filter="all",run=null,seen=false,player=null;
+const t=(a,b)=>es?b:a,L=k=>T[es?"es":"en"][k],two=a=>a[es?1:0];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SEEN="slpreview:speechtube-seen",HOST="https://www.youtube-nocookie.com";
+try{if(!q.has("lang"))es=localStorage.getItem("slpreview:speakup-lang")==="es";document.body.classList.toggle("dark",q.get("dark")==="1"||localStorage.getItem("slpreview:speakup-theme")==="dark");seen=localStorage.getItem(SEEN)==="1"}catch{}
+// YouTube refuses to play inside a page opened straight from a file, so that copy keeps the link instead.
+const canEmbed=/^https?:$/.test(location.protocol)&&!document.documentElement.hasAttribute("data-noembed");
+const clock=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,"0");return h?h+":"+String(m).padStart(2,"0")+":"+x:m+":"+x};
+const title=x=>es?x.es:x.en,ext=(u,l)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`;
+const colors=["#f2c230","#e5482f","#3d8fd6","#7fbf6a","#e98ac0","#f08a3c","#9b7fe0","#45c1b5"];TAPES.forEach((x,i)=>x.c=colors[i%colors.length]);
+const face=art;
+const meta=x=>[x.y,L("l_"+x.l),x.sec?clock(x.sec):""].filter(Boolean).join(" · ");
+
+/* ---- shared header (same bar as Research Center and Confidence Center) ---- */
+function centerLink(file,hash=""){const u=new URL(file,location.href);u.search="";for(const k of ["date","v"])if(q.has(k))u.searchParams.set(k,q.get(k));u.searchParams.set("lang",es?"es":"en");u.hash=hash;return u.href}
+function drawHeader(){
+ const items=[["m1beta","My Modules","Mis módulos"],["today","Today’s Learning","El aprendizaje de hoy"],["progress","My Progress","Mi progreso"],["arena","SkillScore Arena","Arena SkillScore"],["resources","Resources","Recursos"],["confidence","Confidence Center","Centro de confianza"],["research","Research Center","Centro de investigación"],["speechtube","SpeechTube","SpeechTube"],["games","Games","Juegos"],["about","About","Acerca de"]];
+ $("header").innerHTML=`<nav class="center-nav"><button type="button" data-toggle74 aria-expanded="false">${t("Menu","Menú")}</button>${items.map(([id,a,b])=>`<a ${id==="speechtube"?'aria-current="page" ':""}href="${esc(/^(research|confidence|speechtube)$/.test(id)?centerLink(id+".html"):centerLink("index.html","/"+id))}">${t(a,b)}</a>`).join("")}</nav><button type="button" id="lang" lang="${es?"en":"es"}">${es?"English":"Español"}</button><button type="button" id="mode">${t("Light / dark","Claro / oscuro")}</button>`;
+ const tg=$("[data-toggle74]");tg.onclick=()=>tg.setAttribute("aria-expanded",String(tg.getAttribute("aria-expanded")!=="true"));
+ $(".center-nav").onkeydown=e=>{if(e.key==="Escape"&&tg.getAttribute("aria-expanded")==="true"){tg.setAttribute("aria-expanded","false");tg.focus()}};
+ $("#lang").onclick=()=>{es=!es;q.set("lang",es?"es":"en");try{localStorage.setItem("slpreview:speakup-lang",q.get("lang"))}catch{}history.replaceState(null,"","?"+q+location.hash);drawAll();$("#lang").focus()};
+ $("#mode").onclick=()=>{const on=document.body.classList.toggle("dark");try{localStorage.setItem("slpreview:speakup-theme",on?"dark":"light")}catch{}};
+}
+
+/* ---- shelves ---- */
+const AKA={"John F. Kennedy":"JFK","Martin Luther King Jr.":"MLK","Franklin D. Roosevelt":"FDR","Lyndon B. Johnson":"LBJ","Robert F. Kennedy":"RFK Bobby","Juan Carlos I":"23-F rey king"};
+const by=p=>es?p.by.replace("Unknown photographer","Fotógrafo desconocido"):p.by;
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function tapeHTML(x){const i=TAPES.indexOf(x),tag=x.tag?two(x.tag):"";
+ return `<li><button type="button" class="tape${i===cur?" out":""}" data-i="${i}" style="--c:${x.c}" aria-label="${esc([x.who,title(x),meta(x),tag].filter(Boolean).join(", "))}"><span class="face" aria-hidden="true">${face(x)}</span><span class="label"><b>${esc(x.who)}</b><i>${esc(title(x))}</i><span>${esc(meta(x))}${tag?`<em>${esc(tag)}</em>`:""}</span></span><span class="reel" aria-hidden="true"></span></button></li>`}
+const shown=()=>{const w=norm($("#find").value).trim().split(/\s+/);return TAPES.filter(x=>(filter==="all"||(filter==="es"?x.l==="es":x.s===filter))&&w.every(k=>norm([x.who,AKA[x.who],x.en,x.es,x.y,x.ch].join(" ")).includes(k)))};
+function drawShelf(){
+ const list=shown(),n=k=>k===1?L("one"):L("count").replace("{n}",k);
+ $("#filters").innerHTML=[["all","all"],["course","course"],["new","nw"],["es","esF"]].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${filter===k}">${esc(L(l))}</button>`).join("");
+ $("#racks").innerHTML=[["r1",x=>x.s==="course"],["r2",x=>x.s==="new"&&x.l==="en"],["r3",x=>x.s==="new"&&x.l==="es"]].map(([k,f])=>{const r=list.filter(f);return r.length?`<section class="rack"><h2>${esc(L(k))}</h2><p>${esc(L(k+"d"))} ${esc(n(r.length))}.</p><div class="unit"><ul class="stack">${r.map(tapeHTML).join("")}</ul><div class="board"></div></div></section>`:""}).join("")||`<p>${esc(L("none"))}</p>`;
+ $("#count").textContent=n(list.length);
+}
+
+/* ---- TV ---- */
+function drawNow(){
+ const x=TAPES[cur],box=$("#now");box.hidden=!x;if(!x){box.innerHTML="";return}
+ const blocked=!$("#now .help")||$("#now .help").hidden;
+ $("#card").innerHTML=`<div class="face">${face(x)}</div><div><b>${esc(x.who)}</b><span>${esc(title(x))}</span><span>${esc(meta(x))}</span>${x.id?"":`<span>${esc(L("novid"))}</span>`}</div>`;
+ box.innerHTML=`<div class="face">${face(x)}</div><div><h2 tabindex="-1">${esc(x.who)}</h2><p class="t">${esc(title(x))}</p><p>${esc(meta(x))}</p>${x.n?`<p>${esc(two(x.n))}</p>`:""}<p>${esc(L(x.id?"from":"fromRead").replace("{ch}",x.ch))}</p>
+ <div class="links">${x.id?ext("https://www.youtube.com/watch?v="+x.id,L("watch")):""}${x.read?ext(x.read,L("read")):""}</div></div>
+ <p class="help" role="status"${blocked&&(canEmbed||!x.id)?" hidden":""}>${esc(L(canEmbed?"help":"local"))}</p>
+ <p class="credit">${esc(L("illus"))}</p>`;
+}
+function stopVideo(){if(!player)return;clearInterval(player.ping);clearTimeout(player.late);player.frame.remove();player=null;$("#screen").classList.remove("video")}
+function playVideo(x){
+ stopVideo();
+ const lg=es?"es":"en",f=document.createElement("iframe"),p={frame:f};
+ f.title=x.who+": "+title(x)+" (YouTube)";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;
+ f.referrerPolicy="strict-origin-when-cross-origin";   // YouTube needs the site's address or it answers "Error 153"
+ f.src=HOST+"/embed/"+x.id+"?"+new URLSearchParams({autoplay:1,rel:0,playsinline:1,cc_load_policy:1,cc_lang_pref:lg,hl:lg,enablejsapi:1,origin:location.origin});
+ player=p;$("#screen").append(f);$("#screen").classList.add("video");
+ // Ask the player to report back (its own message format, no extra script): the clock on the VCR, and a help line if it never answers.
+ p.ping=setInterval(()=>f.contentWindow&&f.contentWindow.postMessage(JSON.stringify({event:"listening",id:"tv",channel:"widget"}),HOST),500);
+ p.late=setTimeout(()=>{if(player===p){clearInterval(p.ping);help(true)}},12000);
+}
+const help=on=>{const h=$("#now .help");if(h)h.hidden=!on};
+addEventListener("message",e=>{
+ if(!player||e.origin!==HOST||e.source!==player.frame.contentWindow)return;
+ let d;try{d=typeof e.data==="string"?JSON.parse(e.data):e.data}catch{return}
+ if(!d||!d.event)return;
+ clearInterval(player.ping);clearTimeout(player.late);
+ if(d.event==="onError"){help(true);return}
+ if(d.info&&typeof d.info.currentTime==="number")$("#lcd").textContent=clock(d.info.currentTime);
+});
+function show(focus){
+ const x=TAPES[cur],s=$("#screen");s.classList.remove("noise");s.classList.add("on");
+ $("#vcr").classList.add("loaded");$("#eject").disabled=false;$("#lcd").textContent=x.id&&canEmbed?"0:00":"TEXT";if(x.id&&!canEmbed)$("#lcd").textContent="LINK";
+ drawNow();$("#live").textContent=L(x.id&&canEmbed?"now":"shown").replace("{who}",x.who);
+ if(focus)$("#now h2").focus({preventScroll:true});
+}
+function eject(quiet){
+ if(cur<0)return;stopVideo();cur=-1;$("#screen").classList.remove("on","noise");$("#card").classList.remove("pop");
+ $("#vcr").classList.remove("loaded");$("#eject").disabled=true;$("#lcd").textContent="--:--";drawShelf();drawNow();
+ if(!quiet){$("#live").textContent=L("ejected");history.replaceState(null,"",location.pathname+location.search)}
+}
+
+/* a run of timed steps that Skip can rush to the end */
+function makeRun(){const r={skipped:false,anims:new Set(),wake:null,
+ wait(ms){return r.skipped?Promise.resolve():new Promise(ok=>{const id=setTimeout(ok,ms);r.wake=()=>{clearTimeout(id);ok()}})},
+ async play(el,k,o){const a=el.animate(k,{...o,duration:r.skipped?1:o.duration,fill:"forwards"});r.anims.add(a);try{await a.finished}catch{}r.anims.delete(a)},
+ skip(){r.skipped=true;r.anims.forEach(a=>a.finish());r.wake&&r.wake()}};return r}
+async function load(i){
+ if(cur===i&&!run){$("#now h2").focus();return}
+ if(run){run.skip();$("#slot").classList.remove("open")}
+ eject(true);cur=i;const x=TAPES[i],btn=$(`.tape[data-i="${i}"]`);history.replaceState(null,"","#"+x.k);
+ const r=run=makeRun(),stale=()=>run!==r||cur!==i,sk=$("#skip"),slot=$("#slot");
+ if(reduce.matches||!btn){drawShelf();show(true);$("#set").scrollIntoView({block:"start"});if(x.id&&canEmbed)playVideo(x);run=null;return}
+ const slow=!seen;sk.classList.add("show");
+ let s=slot.getBoundingClientRect();
+ if(s.top<0||s.bottom>innerHeight){$("#set").scrollIntoView({block:"start",behavior:"smooth"});await r.wait(550)}
+ if(stale())return;
+ const a=btn.getBoundingClientRect();s=slot.getBoundingClientRect();
+ const fly=btn.cloneNode(true),shade=document.createElement("span");fly.classList.add("flying");fly.removeAttribute("data-i");fly.setAttribute("aria-hidden","true");fly.tabIndex=-1;shade.className="shade";fly.append(shade);
+ Object.assign(fly.style,{left:a.left+"px",top:a.top+"px",width:a.width+"px",height:a.height+"px"});document.body.append(fly);btn.classList.add("out");
+ const sx=s.width*.96/a.width,sy=s.height*1.25/a.height,tx=s.left+s.width*.02-a.left,ty=s.top-s.height*.125-a.top,up=Math.min(-40,-s.height*2),at=(X,Y,A,B)=>`translate(${X}px,${Y}px) scale(${A},${B})`;
+ // 1. the tape flies to the player  2. the door opens and it slides in  3. the player takes it, static, then the title card
+ await r.play(fly,[{transform:at(0,0,1,1)},{transform:at(tx*.55,ty*.55+up,(1+sx)/2,(1+sy)/2)+" rotate(-3deg)",offset:.55},{transform:at(tx,ty+up*.6,sx,sy),offset:.85},{transform:at(tx,ty,sx,sy)}],{duration:slow?1100:600,easing:"ease-in-out"});
+ if(stale()){fly.remove();return}
+ slot.classList.add("open");await r.wait(slow?260:120);
+ const d={duration:slow?900:420,easing:"ease-in"};
+ await Promise.all([r.play(fly,[{transform:at(tx,ty,sx,sy)},{transform:at(tx+s.width*.06,ty+s.height*.2,sx*.88,sy*.7)}],d),r.play(shade,[{opacity:0},{opacity:.85}],d)]);
+ fly.remove();if(stale())return;slot.classList.remove("open");
+ $("#lcd").textContent="LOAD";const v=$("#vcr");v.classList.remove("thunk");void v.offsetWidth;if(!r.skipped)v.classList.add("thunk");
+ await r.wait(slow?380:200);if(stale())return;
+ $("#screen").classList.add("noise");await r.wait(slow?520:260);if(stale())return;
+ show(true);$("#card").classList.toggle("pop",!r.skipped);
+ if(!seen){seen=true;try{localStorage.setItem(SEEN,"1")}catch{}}
+ if(x.id&&canEmbed){await r.wait(1600);if(stale())return;playVideo(x)}
+ sk.classList.remove("show");run=null;
+}
+
+function drawNotes(){
+ const row=c=>`<tr>${c.map(v=>`<td>${v}</td>`).join("")}</tr>`,head=h=>`<table><thead><tr>${h.map(v=>`<th>${esc(v)}</th>`).join("")}</tr></thead><tbody>`;
+ $("#notes").innerHTML=`<h3>${esc(L("srcH"))}</h3><p>${esc(L("srcP"))}</p>${head(L("th"))}${TAPES.map(x=>row([esc(x.who+", "+title(x)+" ("+x.y+")"),esc(x.ch),x.sec?clock(x.sec):"–",(x.small?`<span class="flag">${esc(L("small"))}</span> `:"")+(x.n?esc(two(x.n)):"")])).join("")}</tbody></table>`;
+}
+function drawAll(){
+ document.documentElement.lang=es?"es":"en";document.title="Speak Up · SpeechTube";
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=L(e.dataset.t));document.querySelectorAll("[data-l]").forEach(e=>e.setAttribute("aria-label",L(e.dataset.l)));
+ $("#find").placeholder=L("ph");$("#filters").setAttribute("aria-label",L("filter"));
+ drawHeader();drawShelf();if(!run){drawNow();if(cur>=0&&!player)show(false)}drawNotes();
+}
+$("#racks").addEventListener("click",e=>{const b=e.target.closest(".tape");if(b)load(+b.dataset.i)});
+$("#racks").addEventListener("keydown",e=>{const b=e.target.closest(".tape");if(!b||(e.key!=="ArrowDown"&&e.key!=="ArrowUp"))return;e.preventDefault();const all=[...document.querySelectorAll(".tape:not(.out)")];all[(all.indexOf(b)+(e.key==="ArrowDown"?1:-1)+all.length)%all.length].focus()});
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;drawShelf();$(`#filters [data-f="${filter}"]`).focus()});
+$("#find").addEventListener("input",drawShelf);
+$("#eject").addEventListener("click",()=>{const i=cur;if(run){run.skip();run=null;$("#slot").classList.remove("open");$("#skip").classList.remove("show")}eject();const b=$(`.tape[data-i="${i}"]`);if(b)b.focus()});
+$("#skip").addEventListener("click",()=>run&&run.skip());
+addEventListener("keydown",e=>{if(e.key==="Escape"&&run)run.skip()});
+drawAll();
+// speechtube.html#dream opens with that tape at the front of the search, ready to pick (nothing plays by itself).
+{const x=TAPES.find(x=>"#"+x.k===location.hash);if(x){$("#find").value=x.who;drawShelf();const b=$(`.tape[data-i="${TAPES.indexOf(x)}"]`);if(b)b.focus()}}
+</script></body></html>
