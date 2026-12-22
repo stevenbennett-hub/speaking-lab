@@ -205,7 +205,7 @@
     var opt = function (v, t, cur) { return '<option value="' + esc(v) + '"' + (String(cur) === String(v) ? " selected" : "") + ">" + esc(t) + "</option>"; };
     var back = RETURN ? '<p class="sl2-noprint"><a class="btn" href="' + esc(RETURN) + '" data-tl-back>← ' + E("Back to your lesson", "Volver a tu lección") + "</a></p>" : "";
     return '<div class="wrap sl2 app-view tl" id="sl2-main" data-notr>' + back + '<p class="app-eyebrow">' + E("Reference · optional", "Consulta · opcional") + '</p><h1 class="sl2-h1">' + E("Communication Theory Library", "Biblioteca de teorías de la comunicación") + '</h1><p class="sl2-lead">' +
-      E("The ideas behind the skills: theories, models, concepts and frameworks you'll meet across all six modules. Search any time; nothing here is required or scored.", "Las ideas detrás de las habilidades: teorías, modelos, conceptos y marcos que encontrarás en los seis módulos. Busca cuando quieras; nada aquí es obligatorio ni se califica.") + "</p>" + dukeTip() +
+      E("The ideas behind the skills: theories, models, concepts and frameworks you'll meet across all six modules. Search any time; nothing here is required or scored.", "Las ideas detrás de las habilidades: teorías, modelos, conceptos y marcos que encontrarás en los seis módulos. Busca cuando quieras; nada aquí es obligatorio ni se califica.") + "</p>" + rhetoricDoor() + dukeTip() +
       '<div class="tl-filters sl2-noprint"><label>' + E("Search", "Buscar") + ' <input type="search" id="tl-q" data-tl="q" value="' + esc(F.q) + '" autocomplete="off" placeholder="' + E("e.g. warrant, framing, escucha", "p. ej., garantía, encuadre, listening") + '"></label>' +
       '<label>' + E("Module", "Módulo") + ' <select data-tl="module">' + opt("", E("All modules", "Todos los módulos"), F.module) + [1, 2, 3, 4, 5, 6].map(function (m) { return opt(m, E("Module ", "Módulo ") + m + (D.modules[m] ? ": " + tx(D.modules[m]) : ""), F.module); }).join("") + "</select></label>" +
       '<label>' + E("Type", "Tipo") + ' <select data-tl="kind">' + opt("", E("All types", "Todos los tipos"), F.kind) + KINDS.map(function (k) { return opt(k, lang() === "es" ? KN[k][1] : KN[k][0], F.kind); }).join("") + "</select></label>" +
@@ -216,7 +216,11 @@
         : '<p role="status">' + E("No entries match. Try another word, or clear a filter.", "Ninguna entrada coincide. Prueba otra palabra o quita un filtro.") + "</p>") +
       '<p class="sl2-small">' + (notes() ? E("Draft library prepared for Mr. Bennett's review. ", "Biblioteca en borrador para la revisión del Sr. Bennett. ") : "") + E("Established communication scholarship is labeled separately from instructional frameworks such as PVLEGS.", "La investigación en comunicación se distingue de los marcos didácticos como PVLEGS.") + "</p></div>";
   }
+  /* Dec 22: Rhetoric in Action (js/rhetoric.js) is a collection inside this library; preview only. */
+  function rhetoric() { return root.SLRhetoric && root.SLRhetoric.on() ? root.SLRhetoric : null; }
+  function rhetoricDoor() { return rhetoric() ? '<a class="rh-door" href="' + rhetoric().base + '"><b>' + E("Rhetoric in Action", "Retórica en acción") + "</b> " + E("Twelve devices to find in real speeches.", "Doce recursos para buscar en discursos reales.") + "</a>" : ""; }
   function view(r) {
+    if (r && r.args && r.args[0] === "rhetoric-in-action" && rhetoric()) return rhetoric().view(r.args[1]);
     if (!D) return '<div class="wrap sl2 app-view" id="sl2-main" data-notr><p class="sl2-small">' + E("The Theory Library isn't available.", "La biblioteca de teorías no está disponible.") + "</p></div>";
     var id = r && r.args && r.args[0], e = id ? D.entries.filter(function (x) { return x.id === id; })[0] : null;
     if (e && e.pathway === "college" && path() !== "col" && !teacher()) e = null;   // college-only entries stay off the high school pathway
@@ -245,5 +249,5 @@
     X.addRoute("theory", { view: view });
     ready.then(function () { try { var r = X.route && X.route(); if (r && (r.name === "theory" || (r.name === "resources" && !(r.args && r.args[0]))) && X.refresh) X.refresh(); /* Resources lists the library once its data is here */ } catch (e) {} });
   }
-  root.SLTheory = { ready: ready, data: function () { return D; }, core: core, exploreHtml: exploreHtml, returnTo: function () { return RETURN; }, pilot: function () { return PILOT; }, pilotOn: function () { return pilotOn(); } };
+  root.SLTheory = { rhetoricDoor: rhetoricDoor, ready: ready, data: function () { return D; }, core: core, exploreHtml: exploreHtml, returnTo: function () { return RETURN; }, pilot: function () { return PILOT; }, pilotOn: function () { return pilotOn(); } };
 })(typeof window !== "undefined" ? window : this);

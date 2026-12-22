@@ -30,6 +30,7 @@
   "tests/release.test.mjs",
   "tests/ad-recovery.test.mjs",
   "tests/calendar-markers.test.mjs",
+  "tests/rhetoric-week.test.mjs",
   "tests/release-allowlist.json",
   "tests/finish.test.mjs",
   "tests/media-baseline.json",

@@ -1,0 +1,26 @@
+/* Rhetoric in Action (js/rhetoric.js), inside the Theory Library. Uses the site's own colours, so it follows both themes. */
+#sl2 .rh{--rh-tint:#efebfc;--rh-strong:#4a31b5;--rh-good:#17765e}
+[data-theme="dark"] #sl2 .rh{--rh-tint:#2a2440;--rh-strong:#c7b8ff;--rh-good:#7fdcc0}
+#sl2 .rh .rh-grid{list-style:none;margin:16px 0 28px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+#sl2 .rh .rh-grid li{margin:0;min-width:0}
+#sl2 .rh .rh-tile{display:block;height:100%;padding:16px;border:1px solid var(--app-line);border-radius:16px;background:var(--app-surface);color:var(--app-ink);text-decoration:none;overflow-wrap:break-word}
+#sl2 .rh .rh-tile b{display:block;margin-bottom:4px;color:var(--rh-strong);font-size:1.1rem}
+#sl2 .rh .rh-tile:hover{border-color:var(--rh-strong)}
+#sl2 .rh .rh-say-ex{display:flex;gap:14px;align-items:center;margin:16px 0;padding:14px 16px;border-radius:16px;background:var(--rh-tint);color:var(--app-ink)}
+#sl2 .rh .rh-say-ex img{width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover}
+#sl2 .rh .rh-say-ex p{margin:2px 0 0;font-size:1.12rem}
+#sl2 .rh .rh-speech,#sl2 .rh .rh-check{margin:16px 0;padding:clamp(16px,2.4vw,24px);border:1px solid var(--app-line);border-radius:18px;background:var(--app-surface)}
+#sl2 .rh .rh-speech h2,#sl2 .rh .rh-check h2{margin-top:0}
+#sl2 .rh .rh-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+#sl2 .rh .rh-notice{font-weight:700}
+#sl2 .rh .sl2-btns{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+#sl2 .rh .rh-src a{display:inline-flex;align-items:center;min-height:44px;gap:4px}
+#sl2 .rh .rh-opt{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;margin:8px 0;padding:10px 14px;border:2px solid var(--app-line);border-radius:12px;background:var(--app-surface);color:var(--app-ink);font:inherit;text-align:left;cursor:pointer}
+#sl2 .rh .rh-opt b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--rh-tint);color:var(--rh-strong)}
+#sl2 .rh .rh-opt:hover{border-color:var(--rh-strong)}
+#sl2 .rh .rh-opt.is-yes{border-color:var(--rh-good)}#sl2 .rh .rh-opt.is-no{border-style:dashed;border-color:var(--rh-strong)}
+#sl2 .rh .rh-say p{margin:10px 0 0}#sl2 .rh .rh-yes b{color:var(--rh-good)}
+#sl2 .rh .rh-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;margin:20px 0}
+#sl2 .rh .rh-nav a{display:inline-flex;align-items:center;min-height:44px}
+#sl2 .rh-door{display:block;margin:0 0 14px;padding:14px 16px;border:1px solid var(--app-line);border-radius:16px;background:var(--app-surface);color:var(--app-ink);text-decoration:none}
+#sl2 .rh-door b{display:block;text-decoration:underline}
