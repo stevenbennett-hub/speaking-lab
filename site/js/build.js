@@ -8,9 +8,7 @@
    preview behavior by accident. Preview behavior: all six high school units open, any date can be viewed, a
    "Development Preview" banner, and its own saved progress (every localStorage key is stored under "slpreview:",
    so preview testing never reads or changes students' real progress on the same github.io address).
-   Links to Ad Detective (a separate site on the same github.io address) go to its own preview address
-   (/ad-detective-preview/) instead, so preview testing never writes students' real Ad Detective progress; until that
-   preview site exists those links show GitHub's 404 page (see docs/preview/ad-detective-preview.md).
+   Legacy Ad Detective links also use the isolated copy inside the preview.
    The college gate and the teacher-view code work exactly as in production. Like every gate on this site, this is
    a classroom convenience, not security. */
 (function (root) {
@@ -70,7 +68,7 @@
     Object.defineProperty(proto, "__slpreview", { value: true });
     return true;
   }
-  var AD_LIVE = "https://stevenbennett-hub.github.io/ad-detective/", AD_PREVIEW = "https://stevenbennett-hub.github.io/ad-detective-preview/";
+  var AD_LIVE = "https://stevenbennett-hub.github.io/ad-detective/", AD_PREVIEW = "https://stevenbennett-hub.github.io/speaking-lab-preview/ad-detective.html";
   /** Preview only: the Ad Detective address → its preview address (anything else unchanged). */
   function adHref(href) { return typeof href === "string" && href.indexOf(AD_LIVE) === 0 ? AD_PREVIEW + href.slice(AD_LIVE.length) : href; }
   /** Nov 28 (D4): which build is this preview? The preview workflow writes data/preview.json build = { tag, commit, date }
