@@ -53,7 +53,15 @@ body>header .center-nav a{min-height:44px;display:flex;align-items:center;justif
 .rec{width:10px;height:10px;border-radius:50%;background:#5a1e14}.loaded .rec{background:var(--rec);box-shadow:0 0 6px var(--rec)}
 .eject{border:0;background:#2a2d32;color:#eef0f2;border-radius:6px;min-height:44px;padding:0 14px;font-weight:600;cursor:pointer}.eject:disabled{opacity:.5;cursor:default}
 .vcr :focus-visible{outline-color:#7a2a00}
-.brand{grid-column:1/-1;font-weight:600;font-size:13px;line-height:1;color:#33383d}
+.deck{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.transport{display:flex;gap:5px;flex:1 0 235px}
+.transport button{flex:1;border:1px solid #131619;background:linear-gradient(#40464d,#272a2e);color:white;font:700 .92rem/1 system-ui,sans-serif;border-radius:5px;box-shadow:inset 0 1px #ffffff45,0 3px #171a1d;cursor:pointer;min-height:44px;padding:0 3px;white-space:nowrap}
+.transport #togglePlay{flex:1.45;color:#aef7e6}
+.transport button:hover:enabled{background:#1a3435}
+.transport button:active:enabled{transform:translateY(2px);box-shadow:0 1px #171a1d}
+.transport button:disabled{opacity:.55;cursor:default}
+@media(max-width:520px),(min-width:861px) and (max-width:1020px){.deck .brand{display:none}.transport{flex-basis:100%}}
+.brand{font-weight:600;font-size:13px;line-height:1;color:#33383d}
 .idle,.card{position:absolute;inset:0;background:#1d3fbf;color:#e9f2ff}
 .idle{display:grid;place-items:center;text-align:center;padding:8%;font:700 clamp(20px,3.4vw,30px)/1.15 ui-monospace,Consolas,monospace}
 .idle small{display:block;font-size:.62em;font-weight:500;margin-top:8px}
@@ -142,7 +150,12 @@ body>header .center-nav a{min-height:44px;display:flex;align-items:center;justif
    </div></div><div class="panel" aria-hidden="true"><div class="knob"></div><div class="knob"></div><div class="grill"></div></div></div>
    <div class="vcr" id="vcr"><div class="slot" id="slot"><div class="flap"></div></div>
     <div class="row"><span class="rec"></span><span class="lcd" id="lcd" aria-hidden="true">--:--</span><button type="button" class="eject" id="eject" disabled data-t="eject"></button></div>
-    <div class="brand" aria-hidden="true">SPEECHTUBE · VIDEO</div></div>
+    <div class="deck"><div class="brand" aria-hidden="true">SPEECHTUBE · VIDEO</div>
+    <div class="transport" role="group" id="transport">
+     <button id="rew" type="button" disabled>◀︎◀︎ 10 s</button>
+     <button id="togglePlay" type="button" disabled></button>
+     <button id="ff" type="button" disabled>10 s ▶︎▶︎</button>
+    </div></div></div>
    <div class="feet" aria-hidden="true"><i></i><i></i></div>
    <details id="journal" hidden><summary id="jTitle"></summary><article>
     <div id="jSteps"></div><p id="jInfo"></p><label for="jNote" id="jQuestion"></label>
@@ -393,7 +406,31 @@ function drawNow(){
  <p class="help" role="status"${blocked&&(canEmbed||!x.id)?" hidden":""}>${esc(L(canEmbed?"help":"local"))}</p>
  <p class="credit">${p?`${esc(L("photo"))}: ${esc(by(p))} · ${ext(p.lic,p.label)} · ${ext(p.link,"Wikimedia Commons")} (${esc(L("photoEdit"))})`:esc(L("illus"))}</p>`;
 }
-function stopVideo(){if(!player)return;clearInterval(player.ping);clearTimeout(player.late);player.frame.remove();player=null;$("#screen").classList.remove("video")}
+
+function rolling(){return player&&(player.state===1||player.state===3)}
+function deck(){
+ const b=$("#togglePlay"),back=$("#rew"),next=$("#ff");
+ $("#transport").setAttribute("aria-label",t("Playback","Reproducción"));
+ back.setAttribute("aria-label",back.title=t("Rewind 10 seconds","Retroceder 10 segundos"));
+ next.setAttribute("aria-label",next.title=t("Fast forward 10 seconds","Avanzar 10 segundos"));
+ const label=rolling()?t("Pause","Pausar"):t("Play","Reproducir");
+ b.textContent=(rolling()?"Ⅱ ":"▶︎ ")+label;b.setAttribute("aria-label",label);
+ b.disabled=!player?.ready;
+ back.disabled=next.disabled=b.disabled||!Number.isFinite(player.time);
+}
+function sendVideo(func,args=[]){
+ if(player?.ready)player.frame.contentWindow?.postMessage(JSON.stringify({event:"command",func,args,id:"tv",channel:"widget"}),HOST);
+}
+function jump(seconds){
+ if(!player?.ready||!Number.isFinite(player.time))return;
+ const target=Math.max(0,Math.min(player.duration||Infinity,player.time+seconds));
+ sendVideo("seekTo",[target,true]);
+ player.time=target;
+}
+$("#rew").onclick=()=>jump(-10);
+$("#ff").onclick=()=>jump(10);
+$("#togglePlay").onclick=()=>sendVideo(rolling()?"pauseVideo":"playVideo");
+function stopVideo(){if(!player)return;clearInterval(player.ping);clearTimeout(player.late);player.frame.remove();player=null;deck();$("#screen").classList.remove("video")}
 function playVideo(x){
  stopVideo();
  const lg=es?"es":"en",f=document.createElement("iframe"),p={frame:f};
@@ -409,10 +446,24 @@ const help=on=>{const h=$("#now .help");if(h)h.hidden=!on};
 addEventListener("message",e=>{
  if(!player||e.origin!==HOST||e.source!==player.frame.contentWindow)return;
  let d;try{d=typeof e.data==="string"?JSON.parse(e.data):e.data}catch{return}
- if(!d||!d.event)return;
+ if(!d||!["onReady","initialDelivery","infoDelivery","onStateChange","onError"].includes(d.event))return;
  clearInterval(player.ping);clearTimeout(player.late);
- if(d.event==="onError"){help(true);return}
- if(d.info&&typeof d.info.currentTime==="number")$("#lcd").textContent=clock(d.info.currentTime);
+ if(d.event==="onError"){player.ready=false;player.failed=true;deck();help(true);return}
+ if(player.failed)return;
+ const info=d.info||{},state=d.event==="onStateChange"?d.info:info.playerState;
+ let refresh=!player.ready;
+ if(!player.ready){
+  player.ready=true;help(false);
+  sendVideo("addEventListener",["onStateChange"]);
+  sendVideo("addEventListener",["onError"]);
+ }
+ if(Number.isFinite(state)&&state!==player.state){player.state=state;refresh=true}
+ if(Number.isFinite(info.duration)&&info.duration>0)player.duration=info.duration;
+ if(Number.isFinite(info.currentTime)){
+  if(!Number.isFinite(player.time))refresh=true;
+  player.time=info.currentTime;$("#lcd").textContent=clock(player.time);
+ }
+ if(refresh)deck();
 });
 function show(focus){
  const x=TAPES[cur],s=$("#screen");s.classList.remove("noise");s.classList.add("on");
@@ -470,7 +521,7 @@ function drawAll(){
  document.documentElement.lang=es?"es":"en";document.title="Speak Up · SpeechTube";
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=L(e.dataset.t));document.querySelectorAll("[data-l]").forEach(e=>e.setAttribute("aria-label",L(e.dataset.l)));
  $("#find").placeholder=L("ph");$("#filters").setAttribute("aria-label",L("filter"));
- drawHeader();drawShelf();if(!run){drawNow();if(cur>=0&&!player)show(false)}drawNotes();
+ deck();drawHeader();drawShelf();if(!run){drawNow();if(cur>=0&&!player)show(false)}drawNotes();
 }
 $("#racks").addEventListener("click",e=>{const b=e.target.closest(".tape");if(b)load(+b.dataset.i)});
 $("#racks").addEventListener("keydown",e=>{const b=e.target.closest(".tape");if(!b||(e.key!=="ArrowDown"&&e.key!=="ArrowUp"))return;e.preventDefault();const all=[...document.querySelectorAll(".tape:not(.out)")];all[(all.indexOf(b)+(e.key==="ArrowDown"?1:-1)+all.length)%all.length].focus()});
