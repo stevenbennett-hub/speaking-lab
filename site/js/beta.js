@@ -358,7 +358,7 @@
   };
   function attachKS(d,id,spanish){
     var item=ksMap[id];if(!item)return;
-    var goals=d.querySelector('.stu-goalpair,.goals,.goalpair');
+    var goals=d.querySelector('.m1-gatepair,.stu-goalpair,.goals,.goalpair');
     if(!goals&&id==='u1-symbols-and-meaning')goals=d.querySelector('h1');
     if(!goals||goals.nextElementSibling&&goals.nextElementSibling.hasAttribute('data-ks65'))return;
     var a=d.createElement('details');a.setAttribute('data-ks65','');a.setAttribute('data-notr','');

@@ -2450,8 +2450,9 @@
         else opening='<img class="m1-goalphoto" src="media/art/m1/maya-presents-960.webp" alt="'+(es?'Maya presenta ante sus compañeros.':'Maya presents to her classmates.')+'">';
       }
       var pair=paired?'<div class="m1-gatepair"><section><h2>'+(es?'Objetivo de aprendizaje':'Learning objective')+'</h2><p>'+view.esc(learn)+'</p></section><section><h2>'+(es?'Objetivo de expresión oral':'Speaking objective')+'</h2><p>'+view.esc(lang)+'</p></section></div>':'';
-      return '<section class="lr-goalgate" data-lr-goal="' + view.esc(g.gid) + '" aria-labelledby="lr-goal-h">' + opening + '<p class="app-eyebrow">' + view.esc(pick2(L.title)) + '</p>' +
+      return '<section class="lr-goalgate" data-lr-goal="' + view.esc(g.gid) + '" aria-labelledby="lr-goal-h"><p class="app-eyebrow">' + view.esc(pick2(L.title)) + '</p>' +
         '<h1 class="sl2-h1" id="lr-goal-h" tabindex="-1">' + (es ? "Revisa la meta" : "Check the Goal") + "</h1>" +
+        opening + (paired && L.id==='u1-transactional-communication'?'<p>'+(es?'Mientras Jordan explica su dibujo, una compañera levanta una ceja. Jordan se detiene. ¿Quién acaba de enviar un mensaje?':'As Jordan explains his sketch, a classmate raises an eyebrow. Jordan stops. Who just sent a message?')+'</p>':'') +
         pair + (paired ? '<p class="cm-note">'+(es?'Elige la respuesta que coincide con la meta. Puedes volver a intentarlo. No se califica.':'Choose the answer that matches the goal. You can try again. This is ungraded.')+'</p>' :
         '<p class="cm-note">' + (es ? "Lee el objetivo y elige la respuesta que coincide con él. Inténtalo las veces que necesites. Nunca se califica." : "Read the objective, then choose the answer that matches it. Try as many times as you need. It is never graded.") + "</p>") +
         g.checks.map(function (c) {
