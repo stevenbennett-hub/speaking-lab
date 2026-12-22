@@ -7382,14 +7382,14 @@
       "use": "Page banner, Heritage Speeches; decorative, alt=\"\"",
       "source": null,
       "sourceStatus": null,
-      "sha256": "cdb9baa549381eab1912404ac993d764135eef8052960ae847c0c2dc36f9603e",
+      "sha256": "a36a3c93b39bedf6bfa294bee6191b3447d9c97cad4b5a3b8fdcb15c87d27abc",
       "status": "instructor-approved",
-      "provenance": "Original artwork supplied by Scout, Dec 22, 2026, 13:47 CT.",
+      "provenance": "Original Heritage artwork with an AI-generated Roberto Clemente portrait composited into the existing frame by Scout.",
       "approval": {
         "by": "Steven Bennett (instructor), relayed by Scout",
         "date": "2026-12-22",
         "scope": "Page banner, Heritage Speeches. Public development preview only, English and Spanish.",
-        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+        "statement": "Steven Bennett approved replacing César Chávez with Roberto Clemente in the Heritage banner and requested deployment to the live development preview."
       },
       "release": "public-preview",
       "releaseApproval": {
