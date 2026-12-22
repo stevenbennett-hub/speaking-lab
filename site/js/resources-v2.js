@@ -66,6 +66,10 @@
           { t: L("Free research databases", "Bases de datos gratuitas"), href: B ? lib("rs") : null }] },
       { id: "theory", g: 1, ic: "lib", t: ["Communication Theory Library", "Biblioteca de teorías de la comunicación"], d: ["The theories and models behind the skills. Optional; nothing is scored.", "Las teorías y modelos detrás de las habilidades. Opcional; nada se califica."],
         k: "theory teoria models modelos frameworks", go: B ? lib("th") : (T ? "#/theory" : null) },
+      { id: "ad-detective", g: 2, ic: "play", only: function () { return B; },
+        t: ["Ad Detective: The Art of Persuasion", "Ad Detective: El arte de la persuasión"],
+        d: ["Watch six ads, tag evidence and decide whether each claim is fair.", "Mira seis anuncios, marca las pruebas y decide si cada afirmación es justa."],
+        k: "advertising ads commercials persuasion analysis publicidad anuncios comerciales análisis ethos logos pathos fallacies falacias", go: "ad-detective.html?lang=" + (es() ? "es" : "en") },
       { id: "videos", g: 2, ic: "play", t: ["Model speeches and videos", "Discursos modelo y videos"], d: ["Watch student examples and lessons for each module.", "Mira ejemplos de estudiantes y lecciones de cada módulo."],
         k: "model delivery examples ejemplos youtube videos watch ver", go: B ? lib("vid") : "#/resources/videos" },
       { id: "voices", g: 2, ic: "quote", t: ["Voices of Change", "Voces del cambio"], d: ["Explore historic speeches with questions to guide your listening.", "Explora discursos históricos con preguntas para guiar tu escucha."],
@@ -126,7 +130,7 @@
   function cardHtml(r) {
     var it = r.it, title = esc(T2(it.t)), head;
     if (r.pick && !r.off) head = '<button type="button" class="rv2-cardbtn" data-rv2-pick="' + it.id + '" aria-haspopup="dialog">' + title + "</button>";
-    else if (r.go) head = a(r.go, title, false, "rv2-cardlink");
+    else if (r.go) head = a(r.go, title, it.id === "ad-detective", "rv2-cardlink");
     else head = '<span class="rv2-off">' + title + "</span>";
     var extra = (r.extras || []).filter(function (x) { return x.ok; });
     return '<li class="rv2-item' + (r.off ? " is-off" : "") + '" data-g="' + it.g + '" data-rv2="' + it.id + '"><div class="rv2-ic">' + icon(it.ic) + "</div><h3>" + head + "</h3><p>" + esc(T2(it.d)) + "</p>" +
