@@ -8,7 +8,7 @@
   "use strict";
   var doc = root.document;
   var ART = { today: 1, progress: 1, calendar: 1, arena: 1, resources: 1, confidence: 1, research: 1, speechtube: 1, heritage: 1, games: 1, about: 1 };
-  var W = { today: [960, 411], progress: [1672, 941], about: [2172, 724] }, SIZE = [1254, 414];
+  var W = { heritage: [1312, 274], today: [960, 411], progress: [1672, 941], about: [2172, 724] }, SIZE = [1254, 414];
   var COPY = {
     today: { h: ["Let's get started.", "Empecemos."] },   // support line: js/learn.js's own "Here's the plan for today"
     progress: { h: ["Every step counts.", "Cada paso cuenta."], s: ["Take it one step at a time.", "Avanza paso a paso."] },
@@ -31,6 +31,7 @@
     var src = id === "today" ? "media/phase1/today-plan-1600.webp" :
       id === "progress" ? "media/expedition/expedition-" + (o.dark ? "moonlit" : "sunrise") + ".webp" :
       "media/banners/" + id + ".webp";
+    if (id === "heritage") src += "?v=116";
     return '<div class="pb pb-' + id + (ART[id] ? " has-art" : "") + '" data-pb="' + id + '" data-notr><div class="pb-copy"><h2 class="pb-h">' + esc(text(id, "h", o.es)) + "</h2>" +
       (s ? '<p class="pb-s">' + esc(s) + "</p>" : "") + (o.extra ? '<div class="pb-extra">' + o.extra + "</div>" : "") + "</div>" +
       (ART[id] ? '<img class="pb-art" src="' + src + '" width="' + wh[0] + '" height="' + wh[1] + '" alt="" decoding="async">' : "") + "</div>";
