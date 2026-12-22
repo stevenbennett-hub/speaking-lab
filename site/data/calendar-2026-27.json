@@ -58,6 +58,7 @@
       "Possible weather make-up day"
     ]
   ],
+  "quarterEnds": {"1":"2026-10-08","2":"2026-12-17","3":"2027-03-11","4":"2027-05-20"},
   "semesterStart": {
     "fall": "2026-08-13",
     "spring": "2027-01-05"

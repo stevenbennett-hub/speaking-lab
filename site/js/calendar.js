@@ -17,7 +17,7 @@
   "use strict";
 
   /* ======================= core (pure) ======================= */
-  const CATS = ["graded", "speech", "journal", "assessment", "research", "prep", "unit", "noschool", "class"];
+  const CATS = ["graded", "speech", "journal", "assessment", "research", "prep", "unit", "noschool", "quarter", "class"];
   const PREP = /\b(work day|note card|key-word|outline|choose your (object|artifact)|build slides|sign up|draft your|brainstorm|prepare|revisions?)\b/i;
   const REHEARSE = /\brehears/i;
   const RESEARCH = /\b(source|research|citation|bibliograph|references?|annotated)\b/i;
@@ -40,6 +40,10 @@
     const cctx = { data: ctx.checklist, units: ctx.units, level: ctx.level, lessons: ctx.lessons, labNames: ctx.labNames, tr };
     const add = e => out.push({ end: null, graded: null, link: null, note: null, canvas: null, ...e });
 
+    for (const [n, date] of Object.entries(ctx.quarterEnds || {})) {
+      if (date >= first && date <= lastDay) add({ id: "quarter-" + n, date, type: "quarter", cat: "quarter",
+        title: { en: "End of Quarter " + n, es: "Fin del trimestre " + n } });
+    }
     // Class meetings, unit transitions, journal sets, preparation and rehearsals, approved assessments, speeches.
     let prevUnit = null; const speech = {}, assessed = new Set();
     for (const m of ctx.meetings) {
@@ -53,8 +57,8 @@
           title: { en: `Module ${m.unit} begins${U ? `: ${U.title}` : ""}`, es: `Empieza el Módulo ${m.unit}${U ? `: ${tr(U.title)}` : ""}` } }); }
       prevUnit = m.unit || prevUnit;
       if (m.number && m.number % 10 === 0) { const js = ck.journalSet(m.set);
-        add({ id: `journal-set-${m.set}`, type: "journal", cat: "journal", date: m.date, unit: m.unit, graded: { status: "approved", points: 100, category: "practice" },
-          title: { en: `Journal set ${m.set} complete (Journals ${(m.set - 1) * 10 + 1}–${m.set * 10})`, es: `Grupo ${m.set} de diarios completo (Diarios ${(m.set - 1) * 10 + 1}–${m.set * 10})` },
+        add({ id: `journal-set-${m.set}`, type: "journal", cat: "journal", set: m.set, date: m.date, unit: m.unit, graded: { status: "approved", points: 100, category: "practice" },
+          title: { en: `Journals ${(m.set - 1) * 10 + 1}–${m.set * 10} · Check Canvas for the due date`, es: `Diarios ${(m.set - 1) * 10 + 1}–${m.set * 10} · Consulta la fecha de entrega en Canvas` },
           note: { en: "You write the last journal of the set in this class. Mr. Bennett announces when the set is collected.", es: "En esta clase escribes el último diario del grupo. El Sr. Bennett avisa cuándo se recoge." },
           canvas: js.canvas }); }
       for (const it of items) {
@@ -110,7 +114,7 @@
     ctx.v.weeks.forEach((d, i) => { if (d.length && d.length < 5) add({ id: `short-${i + 1}`, type: "short", cat: "noschool", date: ctx.v.mons[i], end: addDays(ctx.v.mons[i], 4), week: i + 1,
       title: { en: `Short week (${d.length} school days)`, es: `Semana corta (${d.length} días de clases)` },
       note: { en: "Some planned lessons fold together this week; your class days show what happens when.", es: "Algunas lecciones planeadas se combinan esta semana; tus días de clase muestran qué pasa cada día." } }); });
-    const rank = { noschool: 0, unit: 1, speech: 2, graded: 3, journal: 4, assessment: 5, research: 6, prep: 7, class: 8 };
+    const rank = { quarter: -1, noschool: 0, unit: 1, speech: 2, graded: 3, journal: 4, assessment: 5, research: 6, prep: 7, class: 8 };
     return out.sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : rank[x.cat] - rank[y.cat]));
   }
   const onDay = (e, d) => (e.days ? e.days.includes(d) : e.end ? d >= e.date && d <= e.end : e.date === d);
@@ -132,6 +136,7 @@
   const span = e => (e.days && e.days.length > 1 ? `${fmt(e.days[0])} – ${fmt(e.days[e.days.length - 1])}` : e.end && e.end !== e.date ? `${fmt(e.date)} – ${fmt(e.end)}` : fmt(e.date));
 
   const LABEL = {
+    quarter: ["Quarter ends", "Fin de trimestre"],
     graded: ["Graded assignment", "Tarea calificada"], speech: ["Speeches", "Discursos"], journal: ["Journals", "Diarios"], assessment: ["Tests and due dates", "Exámenes y entregas"],
     research: ["Research checkpoints", "Puntos de control de investigación"], prep: ["Preparation and rehearsal", "Preparación y ensayo"], unit: ["Modules", "Módulos"],
     noschool: ["No school and short weeks", "Sin clases y semanas cortas"], class: ["My class days", "Mis días de clase"],
@@ -144,6 +149,7 @@
   };
   const P = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"';
   const ICO = {
+    quarter: `<path ${P} d="M4 21V3h15l-3 5 3 5H4M9 3v10m5-10v10M4 8h12"/><path fill="currentColor" d="M4 3h5v5H4zm5 5h5v5H9z"/>`,
     graded: `<path ${P} d="M7 4h10v17H7zM10 4V2.8h4V4M9.5 13l2 2 3.5-4"/>`, speech: `<path ${P} d="M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM6 11a6 6 0 0012 0M12 17v4"/>`,
     journal: `<path ${P} d="M6 3h11v18H6zM9 7h5M9 11h5M4 6h3M4 12h3M4 18h3"/>`, assessment: `<circle ${P} cx="12" cy="12" r="9"/><path ${P} d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1-1.5 2M12 17v.3"/>`,
     research: `<circle ${P} cx="10.5" cy="10.5" r="6"/><path ${P} d="M15 15l5.5 5.5"/>`, prep: `<path ${P} d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/>`,
@@ -163,7 +169,7 @@
     const dues = (typeof root.dueEvents === "function" ? root.dueEvents() : []).map(e => ({ type: e.type, d: isoOf(e.d), end: e.end ? isoOf(e.end) : null, u: e.u || null, t: e.t }));
     const ev = build({ group: g, level: lv, v, meetings: S.meetings(X.opts(g)), partsFor: m => { const p = X.dayParts(null, m.extendOf || m.date, g); return p ? { keys: p.keys, items: p.items.map((x, n) => ({ ...x, key: p.keys[n] })) } : { keys: [], items: [] }; },
       units: D.units.units, ck: CK(), checklist: D.checklist, lessons: D.lessons.days, labNames: D.units.labNames, noSchool: S.noSchoolList(D.calendar, D.overrides), overrides: D.overrides, trOff: r => (typeof REASON_ES !== "undefined" && REASON_ES[r]) || r,
-      dues, finalsEnd: fe ? fe.last : null, tr: s => (typeof trText === "function" ? trText(s) : s), teacher: X.teacherOn() && ST.proposed });
+      dues, quarterEnds: D.calendar.quarterEnds, finalsEnd: fe ? fe.last : null, tr: s => (typeof trText === "function" ? trText(s) : s), teacher: X.teacherOn() && ST.proposed });
     CACHE = { key, events: ev }; return ev;
   }
   const visible = ev => ev.filter(e => !ST.off.has(e.cat));
@@ -226,6 +232,14 @@
     const date = d => fmt(d, {month:"short", day:"numeric"});
     const speeches = ev.filter(e => e.type === "speech");
     const ranges = speeches.map(e => `<a href="${h(e.link)}"><small>${L("Module","Módulo")} ${e.unit}</small><strong>${h(e.days.map(date).join(" · "))}</strong><span>${h(T(e.title).replace(/^(Speeches|Discursos): /,""))}</span></a>`).join("");
+    const milestones = (kind, title, note) => {
+      const dates = ev.filter(e => e.type === kind);
+      if (!dates.length) return "";
+      return `<section><h3>${icon(kind)} ${title}</h3><p>${note}</p><ul>${dates.map(e => {
+        const label = kind === "quarter" ? T(e.title) : L("Journals ", "Diarios ") + ((e.set - 1)*10 + 1) + "–" + e.set*10;
+        return `<li><b>${h(label)}</b><time datetime="${e.date}">${h(date(e.date))}</time></li>`;
+      }).join("")}</ul></section>`;
+    };
     let expanded = false;
     const groups = D.units.units.map(u => {
       const n = Number(u.id), rows = lessons.filter(l => l.mod === n);
@@ -243,7 +257,10 @@
       if (open) expanded = true;
       return `<details${open?" open":""}><summary>${L("Module","Módulo")} ${n} · ${h(X.trText(u.title))}<small>${dates.length ? h(date(dates[0])+" – "+date(dates[dates.length-1])) : ""}</small></summary><ol>${items.map(i=>i.html).join("")}${speech?`<li class="cp-talk"><span>${h(speech.days.map(date).join(" · "))}</span><a href="${h(speech.link)}">${h(T(speech.title))} →</a></li>`:""}</ol></details>`;
     }).join("");
-    return `<section class="cp-plan"><h2>${L("When we present","Cuándo presentamos")}</h2><p>${L("Estimated class presentation days. Check Canvas for your turn.","Días aproximados de presentación en clase. Consulta Canvas para saber tu turno.")}</p><div class="cp-range">${ranges}</div>
+    return `<section class="cp-plan"><h2>${icon("speech")} ${L("When we present","Cuándo presentamos")}</h2><p>${L("Estimated class presentation days. Check Canvas for your turn.","Días aproximados de presentación en clase. Consulta Canvas para saber tu turno.")}</p><div class="cp-range">${ranges}</div>
+      <div class="cp-marks">
+      ${milestones("journal", L("Journal checkpoints","Revisión de diarios"), L("Mr. Bennett grades 10 entries at a time. These dates estimate when you’ll finish each set. Check Canvas for due dates.","El Sr. Bennett califica 10 entradas a la vez. Estas fechas indican cuándo podrías terminar cada grupo. Consulta las fechas de entrega en Canvas."))}
+      ${milestones("quarter", L("Quarter ends","Fin de trimestre"), L("KCKPS district calendar","Calendario del distrito de KCKPS"))}</div>
       <h2>${L("Speaking Lab lessons","Lecciones de Speaking Lab")}</h2><p>${L("Approximate dates for each lesson. Open a module to see the plan.","Fechas aproximadas de cada lección. Abre un módulo para ver el plan.")}</p>${groups || L("Loading lesson dates…","Cargando las fechas de las lecciones…")}</section>`;
   }
   const style = root.document.createElement("style");
@@ -253,6 +270,14 @@
   .cal .cp-hero{background:radial-gradient(circle at 93% 130%,#7151dc 0 17%,transparent 17.2%),radial-gradient(circle at 93% 130%,#5538ac 0 27%,transparent 27.2%),linear-gradient(115deg,#211a4c,#412c8e);color:white;padding:clamp(18px,3vw,36px);border-radius:22px;margin:12px 0 18px}
   .cal .cp-hero h1,.cal .cp-hero p{color:white;margin:0 0 6px;max-width:60ch}.cal .cp-hero b{color:#adf6dc}
   .cal .cp-plan h2{font-size:1.35rem;margin:26px 0 4px;color:var(--ink)}.cp-plan p{margin:0 0 14px;color:var(--muted)}
+  .cp-marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:14px;margin-top:20px}
+  .cal .cp-marks section{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);min-width:0}
+  .cal .cp-marks h3{font-size:1.13rem;margin:0 0 8px;color:var(--ink)}.cal .cp-marks ul{padding:0;margin:0;list-style:none}
+  .cal .cp-marks li{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px 0;gap:6px}
+  .cp-marks time{font-weight:700;color:var(--cp);font-variant-numeric:tabular-nums}
+  .cal .cp-plan .cal-ic{width:1.2em;height:1.2em;color:var(--cp);vertical-align:-.24em;margin-right:4px}
+  .cal .cp-plan h2 .cal-ic,.cal .cp-marks section:last-child .cal-ic{color:var(--cp-talk)}
+  .cal .cal-quarter{border-left:4px solid var(--cp-talk);font-weight:700}
   .cp-range{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:12px}
   .cal .cp-range a{display:grid;align-content:start;gap:6px;background:var(--cp-tint);color:var(--cp);border-radius:16px;padding:16px;text-decoration:none}
   .cp-range a:hover,.cp-plan summary:hover{outline:2px solid var(--cp)}.cp-range small{font-weight:750;letter-spacing:.06em;text-transform:uppercase}
