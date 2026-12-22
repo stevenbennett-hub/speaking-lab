@@ -277,35 +277,75 @@ h1,.herotext h1{font-size:clamp(1.8rem,4vw,2.55rem);line-height:1.12}
 .wrap.casehead,.wrap.panel{max-width:886px}
 .steps{margin-top:16px}.steps button{font-size:.93rem}
 .wrap.panel{margin:16px auto 32px;padding:clamp(16px,3vw,32px);border:1px solid var(--line);background:var(--panel);border-radius:20px;box-shadow:0 5px 18px #26165708}
-.adTalk{display:grid;gap:12px;margin:18px 0 24px}
-.adLine{display:flex;gap:14px;align-items:center}
-.adLine img{border-radius:50%;object-fit:cover;flex:none;background:var(--panel2)}
-.adLine p{margin:0;padding:12px 18px;background:var(--panel2);border-radius:4px 18px 18px 18px;max-width:62ch}
-.adLine strong{display:block;color:var(--ds-brand)}
-.adLine:nth-child(2){flex-direction:row-reverse}
-.adLine:nth-child(2) p{border-radius:18px 4px 18px 18px;background:var(--ds-brand-soft)}
-.adGoal{padding:14px 18px;border-radius:14px;margin:12px 0;background:var(--ds-learn-bg);border:1px solid var(--ds-learn-line)}
-.adGoal strong{display:block;color:var(--ds-learn-label)}
-.adGoal.oral{background:var(--ds-lang-bg);border-color:var(--ds-lang-line)}
-.adGoal.oral strong{color:var(--ds-lang-label)}
-details.extra,details.transcript{background:var(--panel2);margin:16px 0;padding:14px 16px;border-radius:12px}
+details.transcript{background:var(--panel2);margin:16px 0;padding:14px 16px;border-radius:12px}
 summary{cursor:pointer;font-weight:700}details[open]>summary{margin-bottom:16px}
 body .chip[aria-pressed=true][class],body .etag[class]{color:var(--bg)}
 .warn{background:var(--ds-lang-bg);color:var(--ds-lang-label)}
 textarea:focus,select:focus{box-shadow:0 0 0 3px var(--ds-brand-tint)}
 .caselist{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .caserow{height:100%}.stepnav{flex-wrap:wrap}.stepnav>:last-child{margin-left:auto}
-fieldset,.ctitle>div,.herogrid>*,.caserow>span,.adLine p{min-width:0}
+fieldset,.ctitle>div,.herogrid>*,.caserow>span{min-width:0}
 .q legend{max-width:100%}.player video{aspect-ratio:16/9}
 .adFinish{margin-top:20px;border-radius:12px;background:var(--panel2);padding:16px}.adFinish p{margin:0 0 10px}
 @media(max-width:760px){
 .wrap{width:calc(100% - 28px)}.topin{gap:8px}.top nav{width:100%;order:3}.top nav ul{gap:2px}.top nav a{font-size:.86rem;padding:7px}
 .seg button{padding:6px 8px}.steps{gap:4px}.steps button{font-size:.84rem;gap:4px;padding:5px}
-.ctitle{gap:10px}.ctitle .ring{width:48px;height:48px}.adLine img{width:48px;height:48px}.adLine{gap:8px}.adLine p{padding:10px 12px}
+.ctitle{gap:10px}.ctitle .ring{width:48px;height:48px}
 .meta,.vocab,.distinct,.cycle,.grid li{grid-template-columns:1fr}.adbar .wrap{font-size:.82rem}
 .q,.card,.own{padding:12px}.stepnav .btn{padding:10px 12px}.herogrid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:480px){.switches{width:100%}.adbar .wrap{display:grid}.stepnav .btn{width:100%}.stepnav>span:empty{display:none}.top .brand small{display:none}}
+</style>
+<style>
+/* Lesson cover rules from learn.js. The release test compares them verbatim. */
+body .cover78{--ink78:#1b1933;--line78:#dcdbe7;--paper78:white;--learn78:#f0eefc;--speak78:#e1f3ee;--deep78:#174a43;--sub78:#565269;--accent78:#5135ae;display:block;color:var(--ink78);text-align:left;box-sizing:border-box;width:100%;max-width:902px;margin:10px auto 18px;font:400 17px/1.5 system-ui,sans-serif;overflow-wrap:anywhere;letter-spacing:normal}
+:is([data-theme=dark],body.dark,body.night,.obsidian) .cover78{--ink78:#faf9ff;--line78:#575269;--paper78:#201f32;--learn78:#342e51;--speak78:#1c4241;--deep78:#dffaf5;--sub78:#cec9e1;--accent78:#cabaff}
+body .cover78[hidden],body .retired78,body .more78[hidden]{display:none!important}
+body .cover78 *{box-sizing:border-box}
+body .cover78 .sheet78{padding:clamp(18px,3.2vw,40px);background:var(--paper78);border:1px solid var(--line78);border-radius:24px;margin-top:10px;color:var(--ink78)}
+body .cover78 .meter78{height:8px;width:100%;border-radius:9px;background:var(--line78);overflow:hidden}
+body .cover78 .meter78 span{display:block;height:100%;background:#197969;border-radius:8px}
+body .cover78 .label78{font:800 13px/1.5 system-ui;letter-spacing:.075em;text-transform:uppercase;color:var(--sub78);margin:0}
+body .cover78 h1{font:800 clamp(28px,3vw,40px)/1.12 system-ui;letter-spacing:-.035em;color:inherit;margin:10px 0 18px;text-wrap:balance}
+body .cover78 .pic78{display:block!important;width:100%!important;float:none!important;max-width:none!important;min-height:0!important;height:clamp(180px,23vw,248px)!important;max-height:none!important;object-fit:cover!important;object-position:50% 45%;border-radius:16px!important;margin:0!important}
+body .cover78 .pair78{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin:14px 0!important;padding:0!important;background:none!important;border:0!important}
+body .cover78 .pair78>*{display:block!important;min-width:0!important;border:0!important;border-radius:16px!important;padding:16px 18px!important;margin:0!important;box-shadow:none!important;background:var(--learn78)!important;color:var(--ink78)!important}
+body .cover78 .pair78>*+*{background:var(--speak78)!important;color:var(--deep78)!important}
+body .cover78 .pair78 :is(h2,h3,b,strong){font:750 22px/1.22 system-ui!important;letter-spacing:-.025em!important;margin:0 0 10px!important;color:inherit!important;text-transform:none!important}
+body .cover78 .pair78 p{font:400 17px/1.5 system-ui!important;color:inherit!important;margin:0!important}
+body .cover78 .exchange77>div>p>strong{color:var(--accent78)!important}
+body .cover78 .exchange77>div>p{color:var(--ink78)!important}
+body .cover78 .exchange77>div+div{border-color:var(--line78)!important}
+body .cover78 details{border:1px solid var(--line78)!important;border-radius:14px!important;padding:0 14px!important;background:var(--paper78)!important;color:var(--ink78)!important;margin:12px 0!important}
+body .cover78 summary{display:list-item!important;color:inherit!important;font:700 15.36px/1.5 system-ui!important;min-height:46px;padding:12px 0!important;cursor:pointer}
+body .cover78 details a{color:var(--accent78)!important}
+body .cover78 details[open]{padding-bottom:14px!important}
+body .cover78 .ready78 h2{color:inherit;font:750 18px/1.3 system-ui;letter-spacing:normal;margin:18px 0 5px}
+body .cover78 .ready78 ul{display:block;margin:0;padding:0 0 0 23px;list-style:disc}
+body .cover78 .ready78 li{display:list-item;color:inherit;list-style:disc;font:400 17px/1.5 system-ui;margin:4px 0;padding:0}
+body .cover78 .ready78 li::marker{color:var(--accent78)}
+body .cover78 .foot78{border-top:1px solid var(--line78);padding-top:18px;margin:20px 0 0;display:flex;justify-content:flex-end}
+body .cover78 button.start78{background:#5737bb!important;color:white!important;border:0!important;border-radius:12px!important;font:750 16px/1.4 system-ui!important;min-height:48px;padding:12px 20px!important;width:auto;cursor:pointer}
+body .cover78 button.start78:hover{background:#402592!important}
+body .cover78 :focus-visible,body .return78:focus-visible{outline:3px solid #db9215;outline-offset:3px}
+body .return78{font:700 15px/1.45 system-ui;background:transparent;border:1px solid currentColor;color:inherit;cursor:pointer;border-radius:12px;padding:10px 14px;margin:10px 0}
+body .cover78 .notes78{margin:16px 0}
+body .cover78 .notes78 .lr-eq,body .cover78 .notes78 .practice77{display:none}
+@media(max-width:610px){body .cover78 .sheet78{border-radius:18px;padding:16px}body .cover78 .pair78{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}body .cover78 .pair78>*{padding:14px!important}body .cover78 .pic78{height:auto!important;aspect-ratio:2/1!important}body .cover78 div.pic78{height:auto!important}body .cover78 .label78{font-size:12px}body .cover78 .foot78 .start78{width:100%}}
+body .cover78.casehead{width:calc(100% - 28px);padding-top:0}
+body .cover78 .exchange77{display:grid;gap:12px;margin:16px 0}
+body .cover78 .exchange77>div{display:flex;align-items:flex-start;gap:14px}
+body .cover78 .exchange77>div+div{border-top:1px solid var(--line78);padding-top:12px}
+body .cover78 .exchange77 img{width:54px;height:54px;flex:none;border-radius:50%;object-fit:cover}
+body .cover78 .exchange77 p{font:400 16.64px/1.5 system-ui,sans-serif;margin:0}
+body .cover78 .exchange77 strong{display:block;font-weight:750;margin:0 0 2px}
+body .cover78 .pair78{font-size:16px}
+body .cover78 details:not([open])>summary{margin:0}
+body .cover78 .lr-sources{font-size:14px}
+body .cover78 .foot78 button{display:block}
+body .cover78 .foot78 button.start78{box-shadow:none}
+.caseProgress{height:8px;border-radius:9px;background:var(--line);margin-bottom:12px;overflow:hidden}
+.caseProgress span{display:block;background:#197969;height:100%}
 </style>
 </head>
 <body>
@@ -1192,7 +1232,7 @@ window.AD_ES = {
     compareList: ["Compare with the investigator's list", "Comparar con la lista del investigador"], reveal: ["Reveal the hidden details", "Mostrar los detalles ocultos"], needFirst: ["What would you need to know first?", "¿Qué necesitarías saber primero?"], hidden: ["Hidden details", "Detalles ocultos"], accurate: ["A more accurate version", "Una versión más exacta"],
     model: ["Compare with a model answer", "Comparar con una respuesta modelo"], writeMore: ["Write a little more to unlock the model.", "Escribe un poco más para desbloquear el modelo."],
     evaluate: ["Your judgment", "Tu juicio"], frame: ["Sentence starter", "Inicio de oración"], selfCheck: ["Self-check", "Autoevaluación"], college: ["College challenge", "Reto universitario"], transfer: ["Beyond the classroom", "Fuera del salón"],
-    done: ["Case complete", "Caso completo"], nextCase: ["Next case", "Siguiente caso"], prevStep: ["Previous", "Anterior"], nextStep: ["Next", "Siguiente"],
+    done: ["Case complete", "Caso completo"], nextCase: ["Next case", "Siguiente caso"], prevStep: ["← Back", "← Atrás"], nextStep: ["Next", "Siguiente"],
     actEnglish: ["Activities are in English for now; use the Spanish transcript and vocabulary cards for support.", "Por ahora las actividades están en inglés; usa la transcripción en español y las tarjetas de vocabulario como apoyo."],
     nbTitle: ["Detective Notebook", "Cuaderno del detective"], nbP: ["Everything you've tagged and written, in one place. Review it before you submit.", "Todo lo que has etiquetado y escrito, en un solo lugar. Revísalo antes de entregarlo."],
     copy: ["Copy my work", "Copiar mi trabajo"], download: ["Download (.txt)", "Descargar (.txt)"], backup: ["Download a backup", "Descargar una copia de seguridad"], restore: ["Restore a backup", "Restaurar una copia"], clear: ["Delete all my work", "Borrar todo mi trabajo"],
@@ -1316,12 +1356,41 @@ window.AD_ES = {
   }
   function opener(c){
     const [a,b,en1,es1,en2,es2,goal,meta,ready,listo]=openings[c.id-1];
-    const turn=(name,line)=>`<div class="adLine"><img alt="" src="media/conversations/portraits/${name.toLowerCase()}.webp" width="68" height="68"><p><strong>${name}</strong>${E(line)}</p></div>`;
-    return `<div class="adTalk">${turn(a,choose(en1,es1))}${turn(b,choose(en2,es2))}</div>
-    <p class="adGoal"><strong>${choose("Learning objective","Objetivo de aprendizaje")}</strong>${E(T(c.target))}</p>
-    <p class="adGoal oral"><strong>${choose("Speaking objective","Objetivo de expresión oral")}</strong>${E(choose(goal,meta))}</p>
-    <p><strong>${choose("I’m ready when…","Estoy listo cuando…")}</strong><br>${E(choose(ready,listo))}</p>`;
-  }
+    const turn=(name,line)=>`<div><img width="54" height="54" alt="" src="media/conversations/portraits/${name.toLowerCase()}.webp"><p><strong>${name}</strong>${E(line)}</p></div>`;
+    const [link,conexion,check,criterio]=[
+      ["Explain how the music and the timing of the product shot shape what you believe about the drink.","Explica cómo la música y el momento en que aparece la bebida influyen en lo que crees sobre ella.","I can separate what I felt from what the ad proved.","Distingo lo que sentí de lo que demostró el anuncio."],
+      ["Check whether the speaker’s expertise supports the claim about headphones and explain what other evidence you need.","Evalúa si la especialidad de quien habla respalda lo que afirma sobre los audífonos y explica qué otras pruebas necesitas.","I can explain whether the speaker has the right expertise for this claim.","Explico si la persona tiene los conocimientos necesarios para respaldar esta afirmación."],
+      ["Explain how the crowd influences the audience. Decide whether its size supports a claim about the quality of the shoes.","Explica cómo influye la multitud en el público. Decide si el tamaño de la fila demuestra la calidad de los tenis.","I can explain why the crowd makes the shoes seem appealing.","Explico por qué la multitud hace que los tenis parezcan atractivos."],
+      ["Identify the choice the speaker leaves out and explain how that omission weakens the argument.","Identifica qué opción omite la persona que habla y explica cómo esa omisión debilita su argumento.","I can say a fairer version of the tablet ad’s claim.","Puedo reformular de manera más justa la afirmación del anuncio de la tableta."],
+      ["Examine how the speaker uses a number. Explain which missing details could change what that number means.","Analiza cómo se usa una cifra. Explica qué datos faltan y cómo podrían cambiar su significado.","I can tell a partner what the number actually supports.","Puedo decirle a un compañero qué demuestra realmente la cifra."],
+      ["Evaluate the advertiser’s reasoning and explain how changing the wording makes the pitch more accurate.","Evalúa el razonamiento del anunciante y explica cómo cambiar las palabras hace más preciso el mensaje.","I can explain why my new pitch is fairer to the listener.","Puedo explicar por qué mi nueva propuesta es más justa para quien escucha."]
+    ][c.id-1];
+    return `<div class="cover78 casehead" data-case="${c.id}">
+      <div class="meter78" aria-hidden="true"><span style="width:20%"></span></div>
+      <article class="sheet78">
+      <p class="label78">${u("caseN")} ${c.id} · ${choose("Step","Paso")} 1 / 5</p>
+      <h1 class="title78" tabindex="-1">${E(T(c.title))}</h1>
+      <img class="pic78" src="media/learn/u6-fallacies-ads/u6-fallacies-ads-c01-c1010.webp" alt="${choose("A student holding a printed page gestures toward a classmate who listens.","Una estudiante que sostiene una hoja impresa gesticula ante un compañero que escucha.")}">
+      <div class="exchange77">${turn(a,choose(en1,es1))}${turn(b,choose(en2,es2))}</div>
+      <div class="lr-goals lr-goalpair goalpair openingGoals77 pair78">
+        <section class="goalpair-learn"><h3>${choose("Learning objective","Objetivo de aprendizaje")}</h3><p>${E(T(c.target))}</p></section>
+        <section class="goalpair-speak"><h3>${choose("Speaking objective","Objetivo de expresión oral")}</h3><p>${E(choose(goal,meta))}</p></section>
+      </div>
+      <details class="ks77" data-ks65><summary>${choose("How this connects to Kansas standards","Conexión con los estándares de Kansas")}</summary>
+        <p>${choose("You examine a speaker’s reasoning and explain how well the evidence supports the message.","Analizas el razonamiento de quien habla y explicas cómo las pruebas respaldan su mensaje.")}</p>
+        <p>${E(choose(link,conexion))}</p>
+        <a href="https://www.ksde.gov/docs/default-source/csas/ela-standards-horizontal-document.pdf" target="_blank" rel="noopener">KSDE · SL.9–10.3 / SL.11–12.3 ↗</a>
+      </details>
+      <div class="ready78"><h2>${choose("I’m ready when…","Puedo avanzar cuando…")}</h2><ul><li>${E(choose(ready,listo))}</li><li>${E(choose(check,criterio))}</li></ul></div>
+      <div class="foot78"><button type="button" class="start78" data-step="1">${choose("Let’s get started →","Empecemos →")}</button></div>
+      <details class="notes78"><summary>${choose("Lesson notes and practice","Apuntes y práctica de la lección")}</summary>
+        <p><strong>${choose("Try it aloud","En voz alta")}</strong> · ${choose("Tell a partner what the ad claims and which detail supports or weakens it.","Dile a un compañero qué afirma el anuncio y qué detalle respalda o debilita esa afirmación.")}</p>
+        <h3>${u("keyWords")}</h3><div class="vocab">${c.vocab.map(v => vocabCard(D.VOCAB.find(x => x.id === v))).join("")}</div>
+        <h3>${u("worked")}</h3><p class="example">${E(X(c.example))}</p>
+      </details>
+      <details class="lr-sources"><summary>${choose("Sources and credits","Fuentes y créditos")}</summary><p>${E(T(c.ad))} · ${u("fictional")}</p><p>Speak Up · Ad Detective · ${choose("Lesson","Lección")} 6.7</p></details>
+      </article></div>`;
+}
   function finish(c){
     const progress=segs(c);
     const missing=progress.findIndex(x=>!x);
@@ -1467,21 +1536,18 @@ window.AD_ES = {
     const c = D.CASES.find(x => x.id === id); if (!c) return notFound();
     S.recent=id;
     const st = C(id), s = segs(c), step = Math.min(4, Math.max(0, +(st.step || 0)));
-    const stepBody = [
-      () => `${opener(c)}<details class="extra"><summary>${choose("Words you’ll use and an example","Vocabulario y ejemplo")}</summary>
-        <h3>${u("keyWords")}</h3><div class="vocab">${c.vocab.map(v => vocabCard(D.VOCAB.find(x => x.id === v))).join("")}</div>
-        <h3>${u("worked")}</h3><p class="example">${E(X(c.example))}</p>
-        </details>`,
+    if (step===0) return opener(c);
+    const stepBody = [null,
       () => `<p class="lead">${E(T(c.mission))}</p>${video(c)}<details class="transcript"><summary>${u("transcript")} · ${mmss(c.dur)}</summary>${transcript(c)}</details><button type="button" class="btn" data-watched aria-pressed="${st.watched}">${st.watched ? "✓ " + u("watchedDone") : u("watched")}</button>`,
-      () => `${video(c)}${evidence(c)}`,
+      () => `<p class="lead">${choose("Tag and compare at least three moments to finish this step.","Marca y compara al menos tres momentos para completar este paso.")}</p>${video(c)}${evidence(c)}`,
       () => c.workspace ? workspace(c) : c.analyze.map((it, i) => ({ mc: mcView, sort: gridView, judge: gridView, option: optionView, inspect: inspectView, rewrite: rewriteView })[it.type](c, i, it)).join(""),
-      () => `${writeBox(c, "eval", c.evaluate, 5)}${S.level === "col" ? `<section class="colbox"><h3>${u("college")}</h3>${writeBox(c, "col", c.college, 5)}</section>` : ""}<section class="xfer"><h3>${u("transfer")}</h3>${writeBox(c, "xfer", { q: c.transfer }, 3)}</section>
+      () => `<p class="lead">${choose("Write at least 15 words in your evaluation.","Escribe al menos 15 palabras en tu evaluación.")}</p>${writeBox(c, "eval", c.evaluate, 5)}${S.level === "col" ? `<section class="colbox"><h3>${u("college")}</h3>${writeBox(c, "col", c.college, 5)}</section>` : ""}<section class="xfer"><h3>${u("transfer")}</h3>${writeBox(c, "xfer", { q: c.transfer }, 3)}</section>
         <div class="adFinish"><div id="adCompletion">${finish(c)}</div><p>${choose("Tell a partner what the ad claims, what evidence is missing and how you would say it more fairly.","Dile a un compañero qué afirma el anuncio, qué pruebas faltan y cómo lo dirías de forma más justa.")}</p>${backLink()}</div>${id < 6 ? `<a class="btn primary" href="#/case/${id + 1}">${u("nextCase")}</a>` : `<a class="btn primary" href="#/report">${u("rpTitle")}</a>`}`
     ];
-    return `<div class="wrap casehead"><div class="adstatus"><a href="#/">Ad Detective</a> ${u("caseN")} ${id} · ${choose("Step","Paso")} ${step+1} / 5 <span>${storageOK?choose("Saved on this browser","Guardado en este navegador"):""}</span></div><div class="ctitle">${ring(c, 64)}<div><h1>${E(T(c.title))}</h1><p class="sub">${E(T(c.ad))}</p></div></div>
+    return `<div class="wrap casehead"><div class="caseProgress" aria-hidden="true"><span style="width:${(step+1)*20}%"></span></div><div class="adstatus"><a href="#/">Ad Detective</a> ${u("caseN")} ${id} · ${choose("Step","Paso")} ${step+1} / 5 <span>${storageOK?choose("Saved on this browser","Guardado en este navegador"):""}</span></div><div class="ctitle">${ring(c, 64)}<div><h1>${E(T(c.title))}</h1><p class="sub">${E(T(c.ad))}</p></div></div>
       <ol class="steps" role="tablist" aria-label="${es() ? "Pasos de la investigación" : "Investigation steps"}">${U.steps.map((n, k) => `<li role="presentation"><button type="button" role="tab" id="tab-${k}" aria-controls="panel" aria-selected="${k === step}" tabindex="${k === step ? 0 : -1}" data-step="${k}" class="${s[k] ? "complete" : ""}"><span class="sn">${k + 1}</span>${E(T(n))}${s[k] ? '<span class="sr"> ✓</span>' : ""}</button></li>`).join("")}</ol></div>
       <section class="wrap panel" id="panel" role="tabpanel" aria-labelledby="tab-${step}" tabindex="-1"><h2>${E(T(U.steps[step]))}</h2>${stepBody[step]()}
-        <nav class="stepnav" aria-label="${es() ? "Navegación de pasos" : "Step navigation"}">${step > 0 ? `<button type="button" class="btn" data-step="${step - 1}">${u("prevStep")}</button>` : "<span></span>"}${step < 4 ? `<button type="button" class="btn primary" data-step="${step + 1}">${step===0?choose("Let’s get started","Empecemos"):choose("Continue","Continuar")} →</button>` : ""}</nav></section>`;
+        <nav class="stepnav" aria-label="${es() ? "Navegación de pasos" : "Step navigation"}">${step > 0 ? `<button type="button" class="btn" data-step="${step - 1}">${u("prevStep")}</button>` : "<span></span>"}${step < 4 ? `<button type="button" class="btn primary" data-step="${step + 1}">${choose("Continue","Continuar")} →</button>` : ""}</nav></section>`;
   }
   const vocabCard = v => v ? `<div class="vc"><p class="vt">${E(v.t[0])}${es() && v.t[1] !== v.t[0] ? ` <span lang="es">(${E(v.t[1])})</span>` : ""}</p><p>${E(T(v.d))}</p><p class="vx">${E(T(v.ex))}</p></div>` : "";
 
@@ -1607,8 +1673,8 @@ window.AD_ES = {
     if (!c && !("nbcopy" in d || "nbdl" in d || "backup" in d || "clear" in d || "rpcopy" in d || "rpdl" in d || "rpframe" in d)) return;
     if (d.step) {
       if (+d.step === 1 && !C(c.id).step) C(c.id).brief = true;
-      C(c.id).step = +d.step; save(); render(`#tab-${d.step}`);
-      if(!t.hasAttribute?.("role")) $(".casehead")?.scrollIntoView({block:"start"});
+      C(c.id).step = +d.step; save(); render(+d.step===0?".title78":`#tab-${d.step}`);
+      if(+d.step===0||!t.hasAttribute?.("role")) $(".casehead")?.scrollIntoView({block:"start"});
       return;
     }
     if (d.watched !== undefined) { C(c.id).watched = !C(c.id).watched; save(); return render("[data-watched]"); }
