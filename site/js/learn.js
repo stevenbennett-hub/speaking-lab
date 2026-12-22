@@ -4098,6 +4098,7 @@
       if (o.ccEnd && /^u1-/.test(L.id)) { var stC = api.ccStatus(L.id).state; if (stC === "complete" || stC === "honored") o.ccEnd = winHtml(L, o) + o.ccEnd; }
       if (i < cards.length && CUR.ccShown !== key + ":" + cards[i].id) { CUR.ccShown = key + ":" + cards[i].id; CCAT[cards[i].id] = Date.now(); }
       el.innerHTML = toolbar(r, o) + problems(CUR.v) + view.guided(L, o, i);
+      if (CUR.embedded && api.cmSyncHead && !flow79) api.cmSyncHead();
       if (LS && i < cards.length) LS.chunk(el);
       if (CV && (i === (o.convoAt || 0) || i >= cards.length)) CV.fill(el, { lang: o.lang, teacher: o.teacher, instructor: !!ctx().teacher, support: o.support, local: isLocal(), cards: L.cards.map(function (c) { return { id: c.id, heading: c.heading }; }) });
       if (flow79) {
@@ -5333,9 +5334,12 @@
             (s.minutes ? '<small>' + Lx("About ", "Aprox. ") + view.esc(String(s.minutes)) + ' min</small>' : '') + '</li>'; }).join("");
         };
         var visible = first ? lessons.filter(function(s){return s.placement.split("@")[0] === DAY1.lesson;}).map(function(s){return Object.assign({},s,{title:voiceTitles[DAY1.lesson],minutes:null});}) : lessons;
-        main.outerHTML = rows(visible);
+        // A mixed meeting keeps the existing presentation row ahead of the lesson rows.
+        if (pieces.speech) main.insertAdjacentHTML("afterend", rows(visible));
+        else main.outerHTML = rows(visible);
         var plan = box.querySelector("[data-ag-plan]");
         if (plan) plan.innerHTML = (pieces.journalId ? "<li>" + view.esc(cmx("journalShareT")) + "</li>" : "") +
+          (pieces.speech ? "<li>" + Lx("Present and listen","Presenta y escucha") + "</li>" : "") +
           visible.map(function(step) {
             var p = F.placements.find(function(x){return x.id === step.placement;});
             return "<li><b>" + view.esc(tl(step.title)) + "</b> " + view.esc(p && p.lessonData.summary ? tl(p.lessonData.summary) : "") + "</li>";
