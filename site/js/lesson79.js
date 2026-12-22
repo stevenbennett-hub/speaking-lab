@@ -3058,9 +3058,13 @@ function render(root,L,o,i,cards,finish){
    return;
   }
   if(cards[i].type==='practice'){
-   if(c.cases)card.querySelector('.lr-skip')?.remove();
+   if(c.cases){
+     const skip=card.querySelector('.lr-skip')?.closest('p');
+     if(skip?.previousElementSibling?.matches('.lr-small'))skip.previousElementSibling.remove();
+     skip?.remove();
+   }
    const prompt=add(card,'section','','practice79');
-   add(prompt,'strong',t('Try it aloud','Pruébalo en voz alta'));add(prompt,'p',c.practice[es]);
+   add(prompt,'strong',t('Try it aloud','Pruébalo en voz alta'));add(prompt,'p',c.cases?t('Compare the two ads with a partner, rehearse on your own, or use your speaking alternative. Nothing is recorded. Select the button below when you finish.','Compara los dos anuncios con un compañero, ensaya por tu cuenta o usa tu alternativa de expresión oral. No se graba nada. Selecciona el botón de abajo cuando termines.'):c.practice[es]);
    const b=button(prompt,t('I practiced or used my alternative','Practiqué o usé mi alternativa'),()=>{
     s.tried=true;save(id,s);b.setAttribute('aria-pressed','true');b.textContent=t('✓ Practice complete','✓ Práctica completa');if(next){next.disabled=false;next.classList.remove("is-locked");w.SLLearn.cmGateSync?.()};
    });
@@ -3111,6 +3115,7 @@ function render(root,L,o,i,cards,finish){
   }
   if(total(s)!==2)return;
   if(c.cases)add(area,'h3',t('Quick Check complete!','¡Comprobación completa!'));
+  if(c.cases)add(area,'small',t('JOURNAL · ','DIARIO · ')+c.num);
   const label=add(area,'label',c.prompt[es]);label.htmlFor='journal79';
   add(area,'p',t('Write one or two sentences in your own words.','Escribe una o dos oraciones con tus propias palabras.'));
   const field=add(area,'textarea');field.id='journal79';field.value=s.text;field.rows=4;field.maxLength=2000;
