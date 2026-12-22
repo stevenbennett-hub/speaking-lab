@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Speak Up · SpeechTube</title>
-<link rel="stylesheet" href="css/resources-v2.css?v=88">
+<link rel="stylesheet" href="css/resources-v2.css?v=88"><link rel="stylesheet" href="css/page-banner.css?v=1">
 <style>
 @font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff) format("woff")}
 @font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff) format("woff")}
@@ -25,7 +25,7 @@ body>header .center-nav a{min-height:44px;display:flex;align-items:center;justif
 .top h1{font:800 clamp(34px,7vw,52px)/1.05 "Inter Tight",Inter,system-ui,sans-serif;margin:0;letter-spacing:-.03em}
 .top h1:focus{outline:none}
 .top h1 span{display:inline-block;background:#c93a23;color:#fff;border-radius:10px;padding:0 10px;margin-left:4px}
-.top p{margin:8px 0 0;color:var(--soft);max-width:60ch}
+
 .floor{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start;padding-block:18px 36px}
 @media(min-width:861px){.set{position:sticky;top:12px}}
 @media(max-width:860px){.floor{grid-template-columns:minmax(0,1fr)}}
@@ -141,7 +141,7 @@ body>header .center-nav a{min-height:44px;display:flex;align-items:center;justif
 </style></head>
 <body class="center69"><header></header>
 <main class="room">
- <div class="top"><h1 tabindex="-1">Speech<span>Tube</span></h1><p data-t="sub"></p></div>
+ <div class="top"><h1 tabindex="-1">Speech<span>Tube</span></h1><div id="banner"></div></div>
  <div class="floor">
   <section class="set" id="set" data-l="tv">
    <div class="tv"><div class="bezel"><div class="screen" id="screen">
@@ -177,7 +177,7 @@ body>header .center-nav a{min-height:44px;display:flex;align-items:center;justif
  <section class="notes"><div class="in"><details><summary data-t="notesH"></summary><div id="notes"></div></details></div></section>
 </main>
 <button type="button" class="skip" id="skip" data-t="skip"></button><div class="sr" aria-live="polite" id="live"></div>
-<script>
+<script src="js/page-banner.js?v=1"></script><script>
 /* SpeechTube (preview tab). Pick a tape and it plays on the TV through YouTube's privacy-enhanced player.
    Nothing is requested from YouTube until a student picks a tape. n = caveat, tag = shelf sticker, sec = length in seconds,
    small = the video is on a small channel, read = the text the course already links to. */
@@ -581,6 +581,7 @@ function drawNotes(){
 }
 function drawAll(){
  document.documentElement.lang=es?"es":"en";document.title="Speak Up · SpeechTube";
+ $("#banner").innerHTML=SLBanner.html("speechtube",{es});
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=L(e.dataset.t));document.querySelectorAll("[data-l]").forEach(e=>e.setAttribute("aria-label",L(e.dataset.l)));
  $("#find").placeholder=L("ph");$("#filters").setAttribute("aria-label",L("filter"));
  deck();drawHeader();drawShelf();if(!run){drawNow();if(cur>=0&&!player)show(false)}drawNotes();

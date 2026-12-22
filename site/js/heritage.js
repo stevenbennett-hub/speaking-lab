@@ -132,7 +132,7 @@ function ask(k,label=""){
 
 /* ---- landing ---- */
 function home(){
- return `<div class="hero"><small>${t("OPTIONAL PRACTICE · ANY TIME OF YEAR","PRÁCTICA OPCIONAL · TODO EL AÑO")}</small><h1 tabindex="-1">${t("Heritage Speeches","Discursos de herencia")}</h1><p>${t("Find a person whose story you want to tell. Then plan a short speech, one step at a time.","Busca a una persona cuya historia quieras contar. Luego prepara un discurso breve, paso a paso.")}</p></div>
+ return `<h1 tabindex="-1">${t("Heritage Speeches","Discursos de herencia")}</h1>${SLBanner.html("heritage",{es})}
  <div class="shelf">${Object.values(COLL).map((c,i)=>{C=c;s=WORK[c.k];const r=starter();return `<a href="#${c.k}" aria-labelledby="t-${c.k}" aria-describedby="d-${c.k}" style="--tone:var(--c-${i?"mint":"violet"})"><span class="art"><img src="media/heritage/cover-${c.k}.webp" alt="" width="1254" height="627"></span><h2 id="t-${c.k}">${two(c.title)}</h2><p id="d-${c.k}">${two(c.blurb)}</p><span class="go">${r?t("Continue →","Continuar →"):t("Explore people →","Conocer a las personas →")}</span></a>`}).join("")}</div>
  ${fold(t("When are the heritage months?","¿Cuándo son los meses de la herencia?"),Object.values(COLL).map(c=>p(`<b>${two(c.title)}.</b> ${two(c.month[0])} ${link(...c.month[1])}`)).join("")+p(t("You can use this page all year. Tell one person’s story without speaking for a whole community.","Puedes usar esta página todo el año. Cuenta la historia de una persona sin hablar por toda una comunidad.")))}
  ${fold(t("Is this graded?","¿Se califica?"),p(t("No. This is extra practice, and there is nothing to submit. For an assigned lesson, go to My Modules.","No. Es práctica adicional y no hay nada que entregar. Para una lección asignada, ve a Mis módulos.")))}`;

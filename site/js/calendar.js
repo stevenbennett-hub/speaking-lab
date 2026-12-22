@@ -267,8 +267,6 @@
   style.textContent = `
   .cal{--cp:#6041c9;--cp-tint:#f1edff;--cp-talk:#006456;--cp-mint:#e3f8f1}
   [data-theme=dark] .cal{--cp:#c6baff;--cp-tint:#30284f;--cp-talk:#92ecd4;--cp-mint:#133c3a}
-  .cal .cp-hero{background:radial-gradient(circle at 93% 130%,#7151dc 0 17%,transparent 17.2%),radial-gradient(circle at 93% 130%,#5538ac 0 27%,transparent 27.2%),linear-gradient(115deg,#211a4c,#412c8e);color:white;padding:clamp(18px,3vw,36px);border-radius:22px;margin:12px 0 18px}
-  .cal .cp-hero h1,.cal .cp-hero p{color:white;margin:0 0 6px;max-width:60ch}.cal .cp-hero b{color:#adf6dc}
   .cal .cp-plan h2{font-size:1.35rem;margin:26px 0 4px;color:var(--ink)}.cp-plan p{margin:0 0 14px;color:var(--muted)}
   .cp-marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:14px;margin-top:20px}
   .cal .cp-marks section{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);min-width:0}
@@ -290,14 +288,16 @@
   .cp-plan li span{color:var(--muted);font-size:.93rem}.cal .cp-plan li a{color:var(--cp);overflow-wrap:anywhere;text-underline-offset:3px}.cp-plan li b{margin-right:6px}
   .cal .cp-plan .cp-talk{background:var(--cp-mint)}.cal .cp-talk a,.cal .cp-talk span{color:var(--cp-talk);font-weight:700}
   .cal .cal-bar,.cal .cal-views{flex-wrap:wrap;gap:6px}.cal .cal-views button[aria-pressed=true]{background:var(--cp);color:var(--bg)}
-  @media(max-width:560px){.cal .cp-plan li{grid-template-columns:1fr;gap:3px}.cal .cp-range{grid-template-columns:1fr}.cal .cp-range a{padding:12px;gap:2px}.cal .cp-hero{background:#352673}}
+  @media(max-width:560px){.cal .cp-plan li{grid-template-columns:1fr;gap:3px}.cal .cp-range{grid-template-columns:1fr}.cal .cp-range a{padding:12px;gap:2px}}
   `;
   root.document.head.appendChild(style);
   function view() {
     const g = X.group(), t = X.today();
     if (!ST.cursor) ST.cursor = t;
     if (ST.group !== g) { ST.group = g; ST.sel = null; }
-    const head = `<div class="cp-hero"><h1 class="sl2-h1">${L("Calendar","Calendario")}</h1><p>${L("Lesson and speech dates are approximate.","Las fechas de las lecciones y los discursos son aproximadas.")}</p><b>${L("Always check Canvas first for exact dates and deadlines.","Consulta siempre Canvas primero para confirmar las fechas exactas y los plazos de entrega.")}</b></div>`;
+    // The Canvas reminder is written here, not in the shared banner, so no banner change can remove it.
+    const canvas = `<p class="pb-note" data-canvas-first>${L("Always check Canvas first for exact dates and deadlines.","Consulta siempre Canvas primero para confirmar las fechas exactas y los plazos de entrega.")}</p>`;
+    const head = `<h1 class="sl2-h1">${L("Calendar","Calendario")}</h1>${root.SLBanner ? root.SLBanner.html("calendar", { es: es(), extra: canvas }) : canvas}`;
     if (!g) return `<div class="wrap sl2 app-view cal" id="sl2-main" data-notr>${head}<div class="sl2-card">${X.groupBar()}</div></div>`;
     const ev = events(), vis = visible(ev);
     const filt = `<div class="cal-filters" role="group" aria-label="${L("Show on the calendar", "Mostrar en el calendario")}">${CATS.map(c => `<button type="button" class="cal-f cal-${c}" data-cal-filter="${c}" aria-pressed="${!ST.off.has(c)}">${icon(c)}${h(T(LABEL[c]))}</button>`).join("")}</div>`;

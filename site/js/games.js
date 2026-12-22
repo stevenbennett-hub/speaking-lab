@@ -111,7 +111,7 @@
     return label ? '<p class="gm-badge">' + esc(tx(label)) + "</p>" : "";
   }
   function hub() {
-    return frame(es() ? "Arcade de oratoria" : "Speaking Arcade", '<p class="sl2-lead">' + esc(U("lead")) + "</p>" + timerToggle() + '<ul class="gm-cards">' +
+    return frame(es() ? "Arcade de oratoria" : "Speaking Arcade", root.SLBanner.html("games", { es: es(), support: U("lead") }) + timerToggle() + '<ul class="gm-cards">' +
       D.games.map(function (g) { return '<li class="app-card gm-card">' + (storyArt(g.id) || gameMark(g.id)) + '<h2 class="sl2-h2">' + esc(tx(g.title)) + "</h2>" + gameLabel(g) + "<p>" + esc(tx(g.blurb)) + '</p><p><a class="btn primary" href="#/games/' + g.id + '" data-gm-play="' + g.id + '">' + esc(U("play")) + '<span class="sr">: ' + esc(tx(g.title)) + "</span> →</a></p></li>"; }).join("") + "</ul>");
   }
 

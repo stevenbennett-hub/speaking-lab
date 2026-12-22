@@ -225,7 +225,7 @@
     var panel=M.g47?progress47(M):null;
     var label = t("scene") + (dark() ? t("sceneDark") : "");
     return '<div class="xpd-hero">' +
-      '<div class="xpd-intro"><span class="xpd-micro">' + esc(t("kick")) + '</span><h2 class="xpd-h" id="xpd-h">' + esc(t("h")) + '</h2><p class="xpd-lead">' + esc(t("lead")) + "</p></div>" +
+      '<div class="xpd-intro"><span class="xpd-micro">' + esc(t("h")) + '</span><h2 class="xpd-h" id="xpd-h">' + esc(root.SLBanner.text("progress", "h", es())) + '</h2><p class="xpd-lead">' + esc(root.SLBanner.text("progress", "s", es())) + "</p></div>" +
       (panel?panel.summary:primaryHtml(M) + statsHtml(M)) +
       '<div class="xpd-scene" role="img" aria-label="' + esc(label) + '">' + mapHtml(M) + '</div>' +
       '<div class="xpd-route">' + campsHtml(M) + "</div>" +

@@ -10,7 +10,8 @@
     "media/instructor/",
     "media/arcade/",
     "media/speechtube/",
-    "media/heritage/"
+    "media/heritage/",
+    "media/banners/"
   ],
   "placements": [
     {
@@ -7241,6 +7242,204 @@
         "date": "2026-12-22",
         "scope": "Heritage Speeches v10 • Heritage Speeches collection card • Black History collection cover, text-free illustration • English and Spanish development preview only",
         "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/banners/calendar.webp",
+      "use": "Page banner, Calendar; decorative, alt=\"\"",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "d1461431e3d13e826958f5f6f6e1f2152f6ccc3b85df3e85da9c6a0e991b5018",
+      "status": "instructor-approved",
+      "provenance": "Original artwork supplied by Scout, Dec 22, 2026, 13:47 CT.",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, Calendar. Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, Calendar. Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      }
+    },
+    {
+      "file": "media/banners/arena.webp",
+      "use": "Page banner, SkillScore Arena; decorative, alt=\"\"",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "0ff0091ba51bf9fcb1867780489c20b80098f7d91db403216a6410dd860f4376",
+      "status": "instructor-approved",
+      "provenance": "Original artwork supplied by Scout, Dec 22, 2026, 13:47 CT.",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, SkillScore Arena. Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, SkillScore Arena. Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      }
+    },
+    {
+      "file": "media/banners/resources.webp",
+      "use": "Page banner, Resources; decorative, alt=\"\"",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "719b21326bdf934ce0f5420d0152b570a24b48a80351a8d4de4b7dfc8cefd72f",
+      "status": "instructor-approved",
+      "provenance": "Original artwork supplied by Scout, Dec 22, 2026, 13:47 CT.",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, Resources. Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, Resources. Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      }
+    },
+    {
+      "file": "media/banners/confidence.webp",
+      "use": "Page banner, Confidence Center; decorative, alt=\"\"",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "a5457f630b12762c3b1d8160781cdccdd1535d27e70c469f13572bb13abef75a",
+      "status": "instructor-approved",
+      "provenance": "Original artwork supplied by Scout, Dec 22, 2026, 13:49 CT (corrected version, replaces the 13:47 file).",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, Confidence Center. Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, Confidence Center. Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      }
+    },
+    {
+      "file": "media/banners/research.webp",
+      "use": "Page banner, Research Center; decorative, alt=\"\"",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "57ed4612da410b91f6869fafbfc5d001b198071d06119e7ceebec5b01eb6448c",
+      "status": "instructor-approved",
+      "provenance": "Original artwork supplied by Scout, Dec 22, 2026, 13:47 CT.",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, Research Center. Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, Research Center. Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      }
+    },
+    {
+      "file": "media/banners/speechtube.webp",
+      "use": "Page banner, SpeechTube; decorative, alt=\"\"",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "cd776f515119edd963517adc40ac5218d0a304600062387e401094d0cc4bfd10",
+      "status": "instructor-approved",
+      "provenance": "Original artwork supplied by Scout, Dec 22, 2026, 13:47 CT.",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, SpeechTube. Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, SpeechTube. Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      }
+    },
+    {
+      "file": "media/banners/heritage.webp",
+      "use": "Page banner, Heritage Speeches; decorative, alt=\"\"",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "cdb9baa549381eab1912404ac993d764135eef8052960ae847c0c2dc36f9603e",
+      "status": "instructor-approved",
+      "provenance": "Original artwork supplied by Scout, Dec 22, 2026, 13:47 CT.",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, Heritage Speeches. Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, Heritage Speeches. Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      }
+    },
+    {
+      "file": "media/banners/games.webp",
+      "use": "Page banner, Games (arcade list only); decorative, alt=\"\"",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "a13a4661e4c782b9c374beec6c44c6c2f0acef58089e976f1c05f8d03b648149",
+      "status": "instructor-approved",
+      "provenance": "Original artwork supplied by Scout, Dec 22, 2026, 13:47 CT.",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, Games (arcade list only). Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, Games (arcade list only). Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      }
+    },
+    {
+      "file": "media/banners/about.webp",
+      "use": "Page banner, About; five people, never cropped; decorative, alt=\"\"",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "27f94f23594eddc75d4638853d66f87136eb5601d578aebfec252fb734d85d89",
+      "status": "instructor-approved",
+      "provenance": "Original artwork supplied by Scout, Dec 22, 2026, 13:47 CT.",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, About. Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-22",
+        "scope": "Page banner, About. Public development preview only, English and Spanish.",
+        "statement": "Steven explicitly approves all nine banners including confidence-v2 and the five-person About for public development preview and requests all 12 tabs live now."
       }
     }
   ]

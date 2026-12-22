@@ -511,7 +511,7 @@ function open56(){
  paint(false)
 }
   root.SL2.addRoute("arena",{
-    view:function(){return '<div class="wrap sl2 app-view" id="sl2-main"><h1>'+ (es()?"Arena SkillScore":"SkillScore Arena")+'</h1><p>'+(es()?"Elige una actividad para empezar. Es opcional y no afecta tu nota ni tu certificado.":"Start any activity below. Practice is optional and won’t affect your grade or certificate.")+'</p><div id="open56" data-notr></div><div id="arena55" aria-live="polite">…</div></div>'},
+    view:function(){return '<div class="wrap sl2 app-view" id="sl2-main"><h1 class="sl2-h1">'+ (es()?"Arena SkillScore":"SkillScore Arena")+'</h1>'+root.SLBanner.html("arena",{es:es()})+'<div id="open56" data-notr></div><div id="arena55" aria-live="polite">…</div></div>'},
     after:function(){
       open56();var box=doc.getElementById("arena55"),api=root.SLLearn,sk=root.SLSkill,lg=es()?"es":"en",t55=function(a,b){return lg==="es"?b:a};
       if(!box)return;
