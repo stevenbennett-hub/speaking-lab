@@ -76,7 +76,12 @@
    ],
    "date": "2026-12-22",
    "statement": "Steven Bennett, Dec 22, 2026, 12:32 CT: \"I want to get the games out as soon as possible on the preview, we need to have chat gpt review the work also\"",
-   "conditions": "Development preview only, after ChatGPT's review. Shown with a Draft for review label. Exact wording not yet approved. Spanish fluent review pending. No microphone, stored responses or live AI."
+   "conditions": "Development preview only. Wording approved for preview without draft labels. Independent fluent Spanish review pending. No microphone, stored responses or live AI.",
+   "approval": {
+    "by": "Steven Bennett",
+    "date": "2026-12-22",
+    "statement": "Looks good, I approve the wording for all three new games. Let’s go ahead and remove the draft for review labels on the live preview."
+   }
   }
  }
 }

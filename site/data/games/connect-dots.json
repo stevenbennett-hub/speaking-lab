@@ -1,15 +1,15 @@
 {
  "$comment": "Connect the Dots / Une los puntos (private checkpoint, Dec 22, 2026). Draw two, three or four words from different groups and tell a 1-2 minute story that links them. Skill: transitions. No microphone, score, storage, network or live AI. Original prompts written for Speaking Lab.",
  "schema": 1,
- "status": "draft",
+ "status": "preview-approved",
  "review": {
-  "en": "draft",
+  "en": "approved",
   "es": "draft"
  },
  "reviewBasis": {
-  "publicPreview": "pending: Mr. Bennett asked for this game and its preview release on Dec 22, 2026; its exact wording is not yet approved",
+  "publicPreview": "Looks good, I approve the wording for all three new games. Let’s go ahead and remove the draft for review labels on the live preview.",
   "fluentSpanish": "pending: independent fluent Spanish review has not been done",
-  "scope": "development preview only, labelled as a draft, after ChatGPT's review (see data/preview-scope.json); not student-use or stable-release clearance"
+  "scope": "Steven Bennett approved the wording for the development preview only on Dec 22, 2026. Independent Spanish review remains pending."
  },
  "game": {
   "id": "connect-dots",
@@ -20,10 +20,6 @@
   "blurb": {
    "en": "Draw two words that don't belong together. Then tell a short story that connects them.",
    "es": "Saca dos palabras que no tienen nada que ver. Luego cuenta una historia corta que las conecte."
-  },
-  "draftBadge": {
-   "en": "Draft for review",
-   "es": "Borrador en revisión"
   },
   "counts": [
    2,

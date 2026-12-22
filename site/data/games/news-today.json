@@ -1,15 +1,15 @@
 {
  "$comment": "In the News Today / Las noticias de hoy (private checkpoint, Dec 22, 2026). Report a small school event as news: plan who, what, when, where, why and how, keep up to three keywords for each, then report from the keywords. Skill: organizing information. No microphone, score, storage, network or live AI. Original prompts written for Speaking Lab.",
  "schema": 1,
- "status": "draft",
+ "status": "preview-approved",
  "review": {
-  "en": "draft",
+  "en": "approved",
   "es": "draft"
  },
  "reviewBasis": {
-  "publicPreview": "pending: Mr. Bennett asked for this game and its preview release on Dec 22, 2026; its exact wording is not yet approved",
+  "publicPreview": "Looks good, I approve the wording for all three new games. Let’s go ahead and remove the draft for review labels on the live preview.",
   "fluentSpanish": "pending: independent fluent Spanish review has not been done",
-  "scope": "development preview only, labelled as a draft, after ChatGPT's review (see data/preview-scope.json); not student-use or stable-release clearance"
+  "scope": "Steven Bennett approved the wording for the development preview only on Dec 22, 2026. Independent Spanish review remains pending."
  },
  "game": {
   "id": "news-today",
@@ -20,10 +20,6 @@
   "blurb": {
    "en": "Turn a small school event into breaking news. Plan six facts, keep a few keywords, then report it.",
    "es": "Convierte un pequeño suceso escolar en noticia de última hora. Planea seis datos, quédate con unas palabras clave y da la noticia."
-  },
-  "draftBadge": {
-   "en": "Draft for review",
-   "es": "Borrador en revisión"
   },
   "speakOptions": [
    30,

@@ -262,6 +262,21 @@ test("publication clearance: no draft scene art and no draft scenario in a relea
       assert.ok(!d.game.draftBadge);
       continue;
     }
+    // Instructor-approved story games on the development preview only.
+    if (gameDraft(p) && /^site\/data\/games\/(connect-dots|news-today|end-lines)\.json$/.test(p) && d.status === "preview-approved") {
+      const record = SCOPE.draftGames.addedDec22;
+      assert.equal(p, "site/data/games/" + d.game.id + ".json");
+      assert.ok(record.games.includes(d.game.id));
+      assert.equal(record.approval.by, "Steven Bennett");
+      assert.equal(record.approval.date, "2026-12-22");
+      assert.match(record.approval.statement, /I approve the wording for all three new games/);
+      assert.equal(d.reviewBasis.publicPreview, record.approval.statement);
+      assert.equal(d.review.en, "approved");
+      assert.equal(d.review.es, "draft");
+      assert.match(d.reviewBasis.fluentSpanish, /^pending/);
+      assert.ok(!d.game.draftBadge);
+      continue;
+    }
     if (gameDraft(p)) { assert.ok(d.status === "draft" && d.game && d.game.draftBadge, p + ": a scoped draft game must stay labelled as a draft"); continue; }
     assert.ok(d.status === "approved" && d.review && d.review.en === "approved" && d.review.es === "approved", p + ": Speech Games wording awaiting clearance");
   }

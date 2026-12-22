@@ -1,15 +1,15 @@
 {
  "$comment": "End Lines / Frases finales (private checkpoint, Dec 22, 2026). Draw a last line, plan backward from it (just before, start, turning point), then tell a 1-2 minute story that lands on it. Skill: planning toward an ending. No microphone, score, storage, network or live AI. Original prompts written for Speaking Lab.",
  "schema": 1,
- "status": "draft",
+ "status": "preview-approved",
  "review": {
-  "en": "draft",
+  "en": "approved",
   "es": "draft"
  },
  "reviewBasis": {
-  "publicPreview": "pending: Mr. Bennett asked for this game and its preview release on Dec 22, 2026; its exact wording is not yet approved",
+  "publicPreview": "Looks good, I approve the wording for all three new games. Let’s go ahead and remove the draft for review labels on the live preview.",
   "fluentSpanish": "pending: independent fluent Spanish review has not been done",
-  "scope": "development preview only, labelled as a draft, after ChatGPT's review (see data/preview-scope.json); not student-use or stable-release clearance"
+  "scope": "Steven Bennett approved the wording for the development preview only on Dec 22, 2026. Independent Spanish review remains pending."
  },
  "game": {
   "id": "end-lines",
@@ -20,10 +20,6 @@
   "blurb": {
    "en": "Draw the last line of a story. Then build a story that lands on it.",
    "es": "Saca la última frase de una historia. Luego crea una historia que termine con ella."
-  },
-  "draftBadge": {
-   "en": "Draft for review",
-   "es": "Borrador en revisión"
   },
   "speakOptions": [
    60,
