@@ -152,7 +152,7 @@
   const icon = c => `<svg class="cal-ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[c] || ""}</svg>`;
 
   // Page state (this view only; nothing is stored).
-  const ST = { view: "month", cursor: null, sel: null, off: new Set(), proposed: false };
+  const ST = { view: "plan", cursor: null, sel: null, off: new Set(), proposed: false };
   let CACHE = { key: "", events: [] };
   function events() {
     const g = X.group(), lv = typeof level !== "undefined" ? level : "hs";
@@ -213,29 +213,77 @@
   }
   function deadlines(ev, t) {
     const list = upcoming(ev.filter(e => !ST.off.has(e.cat)), t, 6);
-    return `<section class="sl2-card cal-dead" aria-labelledby="calDeadH"><h2 class="sl2-h3" id="calDeadH">${L("Upcoming deadlines", "Próximas fechas")}</h2>
+    return `<section class="sl2-card cal-dead" aria-labelledby="calDeadH"><h2 class="sl2-h3" id="calDeadH">${L("Upcoming estimates", "Fechas aproximadas")}</h2>
       ${list.length ? `<ul class="cal-dlist">${list.map(e => `<li><button type="button" class="linkbtn cal-dl" data-cal-ev="${h(e.id)}" data-cal-go="${h(e.date)}">${icon(e.cat)} <b>${h(T(e.title))}</b></button>
         <span class="cal-dmeta">${h(T(TYPE[e.type] || LABEL[e.cat]))} · ${h(span(e))}${e.graded && e.graded.status === "approved" ? ` · <b class="cal-g">${L("Graded", "Calificado")}</b>${e.graded.points != null ? ` ${e.graded.points} ${L("pts", "pts")}` : ""}${e.graded.category && root.SLChecklist && CK().CATEGORY ? ` · ${h(T(CK().CATEGORY[e.graded.category]))}` : ""}` : ""}</span>
         ${e.canvas ? `<span class="cal-dmeta">${h(T(e.canvas))}</span>` : ""}${e.link && /guide$/.test(e.link) ? `<a class="cal-dmeta" href="${h(e.link)}">${L("Requirements and rubric", "Requisitos y rúbrica")} →</a>` : ""}</li>`).join("")}</ul>` : `<p class="sl2-small">${L("Nothing coming up this semester.", "No hay nada próximo este semestre.")}</p>`}
       <p class="sl2-small">${L("Only work Mr. Bennett has designated as graded is marked Graded. Canvas is the official place for assignments, submissions and grades.", "Solo el trabajo que el Sr. Bennett designó como calificado aparece como Calificado. Canvas es el lugar oficial para tareas, entregas y calificaciones.")}</p></section>`;
   }
+  function coursePlan(ev, today) {
+    const lessons = root.SLBeta?.catalog47?.() || [];
+    const classes = ev.filter(e => e.type === "class");
+    const weeks = X.weeks().weeks;
+    const date = d => fmt(d, {month:"short", day:"numeric"});
+    const speeches = ev.filter(e => e.type === "speech");
+    const ranges = speeches.map(e => `<a href="${h(e.link)}"><small>${L("Module","Módulo")} ${e.unit}</small><strong>${h(e.days.map(date).join(" · "))}</strong><span>${h(T(e.title).replace(/^(Speeches|Discursos): /,""))}</span></a>`).join("");
+    let expanded = false;
+    const groups = D.units.units.map(u => {
+      const n = Number(u.id), rows = lessons.filter(l => l.mod === n);
+      if (!rows.length) return "";
+      const speech = speeches.find(e => e.unit === n);
+      const items = rows.map((l,i) => {
+        const meeting = classes.find(e => e.keys.includes(l.planKey));
+        const week = weeks[Number((l.planKey || "").slice(1,3))-1] || [];
+        const d = meeting?.date || week[0];
+        const when = meeting ? date(d) : d ? L("Week of ","Semana del ") + date(S.monOf(d)) : L("Check Canvas","Consulta Canvas");
+        return {d, html:`<li><span>${h(when)}</span><a href="#/concept/${encodeURIComponent(l.id)}"><b>${n}.${i+1}</b> ${h(T(l.title))}</a></li>`};
+      });
+      const dates = items.map(i => i.d).concat(speech?.days || []).filter(Boolean).sort();
+      const open = !expanded && dates.length && dates[dates.length-1] >= today;
+      if (open) expanded = true;
+      return `<details${open?" open":""}><summary>${L("Module","Módulo")} ${n} · ${h(X.trText(u.title))}<small>${dates.length ? h(date(dates[0])+" – "+date(dates[dates.length-1])) : ""}</small></summary><ol>${items.map(i=>i.html).join("")}${speech?`<li class="cp-talk"><span>${h(speech.days.map(date).join(" · "))}</span><a href="${h(speech.link)}">${h(T(speech.title))} →</a></li>`:""}</ol></details>`;
+    }).join("");
+    return `<section class="cp-plan"><h2>${L("When we present","Cuándo presentamos")}</h2><p>${L("Estimated class presentation days. Check Canvas for your turn.","Días aproximados de presentación en clase. Consulta Canvas para saber tu turno.")}</p><div class="cp-range">${ranges}</div>
+      <h2>${L("Speaking Lab lessons","Lecciones de Speaking Lab")}</h2><p>${L("Approximate dates for each lesson. Open a module to see the plan.","Fechas aproximadas de cada lección. Abre un módulo para ver el plan.")}</p>${groups || L("See My Modules for lessons.","Consulta Mis módulos para ver las lecciones.")}</section>`;
+  }
+  const style = root.document.createElement("style");
+  style.textContent = `
+  .cal{--cp:#6041c9;--cp-tint:#f1edff;--cp-talk:#006456;--cp-mint:#e3f8f1}
+  [data-theme=dark] .cal{--cp:#c6baff;--cp-tint:#30284f;--cp-talk:#92ecd4;--cp-mint:#133c3a}
+  .cal .cp-hero{background:radial-gradient(circle at 93% 130%,#7151dc 0 17%,transparent 17.2%),radial-gradient(circle at 93% 130%,#5538ac 0 27%,transparent 27.2%),linear-gradient(115deg,#211a4c,#412c8e);color:white;padding:clamp(18px,3vw,36px);border-radius:22px;margin:12px 0 18px}
+  .cal .cp-hero h1,.cal .cp-hero p{color:white;margin:0 0 6px;max-width:60ch}.cal .cp-hero b{color:#adf6dc}
+  .cal .cp-plan h2{font-size:1.35rem;margin:26px 0 4px;color:var(--ink)}.cp-plan p{margin:0 0 14px;color:var(--muted)}
+  .cp-range{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:12px}
+  .cal .cp-range a{display:grid;align-content:start;gap:6px;background:var(--cp-tint);color:var(--cp);border-radius:16px;padding:16px;text-decoration:none}
+  .cp-range a:hover,.cp-plan summary:hover{outline:2px solid var(--cp)}.cp-range small{font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+  .cp-range strong{font-size:1.1rem}.cp-range span{font-size:.94rem;color:var(--ink)}
+  .cp-plan details,.cal .cal-wrap{border:1px solid var(--line);border-radius:16px;background:var(--bg);margin-bottom:10px;overflow:hidden}
+  .cal .cal-wrap{overflow:auto}.cal .cal-grid td.is-today{box-shadow:inset 0 0 0 2px var(--cp)}.cal .cal-grid .cal-ev{border-radius:8px;white-space:normal}
+  .cal .cp-plan summary{padding:16px;cursor:pointer;font-weight:750;color:var(--ink);outline-offset:-2px}
+  .cp-plan summary small{display:block;margin:4px 0 0 18px;color:var(--muted)}.cal .cp-plan ol{padding:0;margin:0;list-style:none}
+  .cal .cp-plan li{display:grid;grid-template-columns:minmax(130px,21%) 1fr;gap:8px;padding:13px 18px;margin:0;border-top:1px solid var(--line);align-items:baseline}
+  .cp-plan li span{color:var(--muted);font-size:.93rem}.cal .cp-plan li a{color:var(--cp);overflow-wrap:anywhere;text-underline-offset:3px}.cp-plan li b{margin-right:6px}
+  .cal .cp-plan .cp-talk{background:var(--cp-mint)}.cal .cp-talk a,.cal .cp-talk span{color:var(--cp-talk);font-weight:700}
+  .cal .cal-bar,.cal .cal-views{flex-wrap:wrap;gap:6px}.cal .cal-views button[aria-pressed=true]{background:var(--cp);color:var(--bg)}
+  @media(max-width:560px){.cal .cp-plan li{grid-template-columns:1fr;gap:3px}.cal .cp-range{grid-template-columns:1fr}.cal .cp-range a{padding:12px;gap:2px}.cal .cp-hero{background:#352673}}
+  `;
+  root.document.head.appendChild(style);
   function view() {
     const g = X.group(), t = X.today();
     if (!ST.cursor) ST.cursor = t;
     if (ST.group !== g) { ST.group = g; ST.sel = null; }
-    const head = `<p class="app-eyebrow">${L("Plan ahead", "Planea con tiempo")}</p><h1 class="sl2-h1">${L("Calendar", "Calendario")}</h1>`;
+    const head = `<div class="cp-hero"><h1 class="sl2-h1">${L("Calendar","Calendario")}</h1><p>${L("Lesson and speech dates are approximate.","Las fechas de las lecciones y los discursos son aproximadas.")}</p><b>${L("Always check Canvas first for exact dates and deadlines.","Consulta siempre Canvas primero para confirmar las fechas exactas y los plazos de entrega.")}</b></div>`;
     if (!g) return `<div class="wrap sl2 app-view cal" id="sl2-main" data-notr>${head}<div class="sl2-card">${X.groupBar()}</div></div>`;
     const ev = events(), vis = visible(ev);
     const filt = `<div class="cal-filters" role="group" aria-label="${L("Show on the calendar", "Mostrar en el calendario")}">${CATS.map(c => `<button type="button" class="cal-f cal-${c}" data-cal-filter="${c}" aria-pressed="${!ST.off.has(c)}">${icon(c)}${h(T(LABEL[c]))}</button>`).join("")}</div>`;
     return `<div class="wrap sl2 app-view cal" id="sl2-main" data-notr>${head}
-      <p class="sl2-lead">${L("Your class days, speeches, graded work and no-school days, based on your class schedule.", "Tus días de clase, discursos, trabajo calificado y días sin clases, según el horario de tu clase.")}</p>
       <p class="sl2-meta">${L("Showing", "Mostrando")}: <b>${h(groupLabel(g, es()))}</b> (${h(es() ? D.calendar.block.groups[g].d[1] : D.calendar.block.groups[g].d[0])}${L(" + every other Wednesday", " + un miércoles sí y otro no")}) · <button type="button" class="linkbtn" data-sl2-grp="">${L("Change class periods", "Cambiar periodos de clase")}</button>${X.teacherOn() ? ` · <label class="cal-prop"><input type="checkbox" data-cal-proposed${ST.proposed ? " checked" : ""}> ${L("Teacher view: include proposed grading", "Vista del maestro: incluir calificaciones propuestas")}</label>${root.SL_DRAFT_PREVIEW ? ` · <b>${L("Showing your unpublished drafts", "Mostrando tus borradores sin publicar")}</b>` : ""}` : ""}</p>
-      <div class="cal-bar"><div class="semtog cal-views" role="group" aria-label="${L("Calendar view", "Vista del calendario")}"><button type="button" data-cal-view="month" aria-pressed="${ST.view === "month"}">${L("Month", "Mes")}</button><button type="button" data-cal-view="week" aria-pressed="${ST.view === "week"}">${L("Week agenda", "Agenda semanal")}</button></div>
+      <div class="cal-bar"><div class="semtog cal-views" role="group" aria-label="${L("Calendar view", "Vista del calendario")}"><button type="button" data-cal-view="plan" aria-pressed="${ST.view === "plan"}">${L("Course plan","Plan del curso")}</button><button type="button" data-cal-view="month" aria-pressed="${ST.view === "month"}">${L("Month", "Mes")}</button><button type="button" data-cal-view="week" aria-pressed="${ST.view === "week"}">${L("Week agenda", "Agenda semanal")}</button></div>
         <button type="button" class="btn" data-cal-today>${L("Today", "Hoy")}</button></div>
-      ${filt}
+      ${ST.view === "plan" ? coursePlan(ev,t) : `${filt}
       <div class="cal-layout"><div class="cal-main">${ST.view === "month" ? monthGrid(vis, t) : weekAgenda(vis, t)}</div>
         <aside class="cal-side">${deadlines(ev, t)}<section class="sl2-card cal-det" aria-labelledby="calDetT" aria-live="polite"><h2 class="sl2-h3" id="calDetT">${L("Event details", "Detalles del evento")}</h2>${details(ev)}</section></aside></div>
-      <p class="sl2-small">${L("Dates come from the district calendar, your class periods and Mr. Bennett’s published plans; changes appear here, on Today’s Lesson and in your checklist at the same time. Canvas is the official gradebook.", "Las fechas vienen del calendario del distrito, tus periodos y los planes publicados del Sr. Bennett; los cambios aparecen aquí, en la Lección de hoy y en tu lista al mismo tiempo. Canvas es el registro oficial de calificaciones.")}</p></div>`;
+      `}</div>`;
   }
 
   const refocus = sel => { const el = root.document.querySelector(sel); if (el) el.focus(); };
@@ -243,8 +291,8 @@
     if (!X.route() || X.route().name !== "calendar") return;
     const b = e.target.closest("[data-cal-step],[data-cal-today],[data-cal-view],[data-cal-filter],[data-cal-ev]"); if (!b) return;
     if (b.dataset.calStep) { const n = Number(b.dataset.calStep); if (ST.view === "month") { const d = new Date(ST.cursor.slice(0, 7) + "-15T12:00:00Z"); d.setUTCMonth(d.getUTCMonth() + n); ST.cursor = d.toISOString().slice(0, 10); } else ST.cursor = S.addDays(ST.cursor, 7 * n); X.refresh(); refocus(`[data-cal-step="${n}"]`); return; }
-    if (b.hasAttribute("data-cal-today")) { ST.cursor = X.today(); X.refresh(); refocus("[data-cal-today]"); return; }
-    if (b.dataset.calView) { ST.view = b.dataset.calView === "week" ? "week" : "month"; X.refresh(); refocus(`[data-cal-view="${ST.view}"]`); return; }
+    if (b.hasAttribute("data-cal-today")) { if (ST.view === "plan") ST.view = "week"; ST.cursor = X.today(); X.refresh(); refocus("[data-cal-today]"); return; }
+    if (b.dataset.calView) { ST.view = ["week","plan"].includes(b.dataset.calView) ? b.dataset.calView : "month"; X.refresh(); refocus(`[data-cal-view="${ST.view}"]`); return; }
     if (b.dataset.calFilter) { const c = b.dataset.calFilter; if (ST.off.has(c)) ST.off.delete(c); else ST.off.add(c); X.refresh(); refocus(`[data-cal-filter="${c}"]`); return; }
     if (b.dataset.calEv) { ST.sel = b.dataset.calEv; if (b.dataset.calGo) ST.cursor = b.dataset.calGo; X.refresh(); refocus("#calDetH"); }
   });

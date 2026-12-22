@@ -933,18 +933,18 @@ function open56(){
   fetch("data/preview-scope.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (S) {
     SCOPE = S && S.schema === 1 && Array.isArray(S.draftModules) && S.approval && S.approval.date ? S : null;
     return fetch("data/learn/index.json", { cache: "no-cache" }); }).then(function (r) { return r.json(); }).then(function (I) {
-    var seen = {}, ids = (I.placements || []).filter(function (p) { var n = modOf(p.lesson); return n && p.kind !== "review" && (n === 1 || (SCOPE && SCOPE.draftModules.indexOf(n) >= 0)); })
+    var keys = {}, seen = {}, ids = (I.placements || []).filter(function (p) { var n = modOf(p.lesson); return n && p.kind !== "review" && (n === 1 || (SCOPE && SCOPE.draftModules.indexOf(n) >= 0)); })
       .sort(function (a, b) { return a.key < b.key ? -1 : a.key > b.key ? 1 : (a.order || 0) - (b.order || 0); })
-      .map(function (p) { return p.lesson; }).filter(function (id) { return seen[id] ? false : (seen[id] = true); });
+      .map(function (p) { if(!keys[p.lesson]) keys[p.lesson]=p.key; return p.lesson; }).filter(function (id) { return seen[id] ? false : (seen[id] = true); });
     return Promise.all(ids.map(function (id) { return fetch("data/learn/" + id + ".json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }))
       .then(function (Ls) { LESSONS = Ls.filter(function (L) { if (!L) return false; var n = modOf(L.id); return L.status === "approved" || (n > 1 && SCOPE && SCOPE.draftModules.indexOf(n) >= 0 && L.status === "draft"); })
-        .map(function (L) { return { id: L.id, title: voiceTitles[L.id] || research60[L.id] || (L.id==="u1-symbols-and-meaning"?{en:"My virtual locker",es:"Mi casillero virtual"}:L.title), mod: modOf(L.id), draft: !research60[L.id] && L.status !== "approved" }; }); });
+        .map(function (L) { return { id: L.id, planKey:keys[L.id], title: ({"u1-keyword-rehearsal":{en:"Keyword Rehearsal",es:"Ensayo con palabras clave"},"u2-topic-and-purpose":{en:"Discover Your Person",es:"Descubre a tu protagonista"},"u2-credible-sources":{en:"Build Your Speech Plan",es:"Planifica tu discurso"}})[L.id] || voiceTitles[L.id] || research60[L.id] || (L.id==="u1-symbols-and-meaning"?{en:"My virtual locker",es:"Mi casillero virtual"}:L.title), mod: modOf(L.id), draft: !research60[L.id] && L.status !== "approved" }; }); });
   }).catch(function () { LESSONS = []; }).then(function () {
     ready = true; homeLink(); fixGames(); if(root.SLExpedition && root.SLExpedition.place) root.SLExpedition.place();
     root.addEventListener("hashchange", guard); if(studio43()) return;
     // Choosing High school or College on the entrance re-draws without a hash change: check the address again afterwards.
     doc.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-sl2-path]")) setTimeout(guard, 0); });
-    if (!allowed(location.hash)) location.replace(landing(location.hash)); else if (/^#\/(m1beta|progress|resources)/.test(location.hash)) root.SL2.refresh && root.SL2.refresh();
+    if (!allowed(location.hash)) location.replace(landing(location.hash)); else if (/^#\/(m1beta|progress|resources|calendar)/.test(location.hash)) root.SL2.refresh && root.SL2.refresh();
     fixProgress(); fixToday(); fixPrefs(); fixTheory(); fixArt(); markObj();
     // Dec 12: Resources and My Modules are drawn in the reader's language, so a language switch draws them again.
     // Dec 13 fix: only an actual language change redraws. Re-setting the same lang value (the page dictionary does this while
