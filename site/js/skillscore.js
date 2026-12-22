@@ -1047,7 +1047,7 @@
             "<td>" + (function () { var g0 = x.B ? gate(x.B, r, ENV.path) : null, st = standing(g0, !!(pr && pr.finished), !!(pr && pr.viewed));
               return (st === "proficient" || st === "alternative" ? "✓ " : "") + esc(standingLabel(st, ENV.lang)); })() + "</td>" +
             qcCell(x.L.id) +
-            "<td>" + (!x.B ? '<span class="sl2-small">' + L2("Challenge coming", "Desafío próximamente") + "</span>" : r.seen.length ? "<b>" + s.score + "</b> · " + esc(lvl(s.level)) + (s.best > s.score ? '<br><span class="sl2-small">' + L2("Highest ", "Más alto ") + s.best + "</span>" : "") : L2("Not started", "Sin empezar")) + "</td>" +
+            "<td>" + (!x.B ? '<span class="sl2-small">' + L2("No SkillScore required", "No se requiere SkillScore") + "</span>" : r.seen.length ? "<b>" + s.score + "</b> · " + esc(lvl(s.level)) + (s.best > s.score ? '<br><span class="sl2-small">' + L2("Highest ", "Más alto ") + s.best + "</span>" : "") : L2("Not started", "Sin empezar")) + "</td>" +
             // Finding 014: advancement (what opens the next lesson) and proficiency (SkillScore 80 on this pathway) are
             // separate columns; a teacher's authorization or a high school result never shows as proficiency.
             (function () { var g = x.B ? gate(x.B, r, ENV.path) : null;
