@@ -1,11 +1,11 @@
 {
- "$comment": "Module 1 beta: no studios (each leads to an omitted surface). Dec 13 (all-six candidate): two entries listed as held so the lessons that name them validate; neither links anywhere.",
+ "$comment": "Preview has an isolated Ad Detective copy. APA Academy is still held.",
  "version": 1,
  "experiences": [
   {
    "id": "ad-detective",
    "kind": "experience",
-   "status": "held",
+   "status": "available",
    "units": [
     6
    ],
@@ -20,7 +20,8 @@
     "en": "Investigate six fictional ads for persuasive appeals, logical fallacies, misleading claims and ethical persuasion.",
     "es": "Investiga seis anuncios ficticios para encontrar apelaciones persuasivas, falacias lógicas, afirmaciones engañosas y persuasión ética."
    },
-   "$comment": "Dec 13, 2026 (all-six candidate): referenced by a Modules 2-6 lesson; shown as an unavailable button. The preview copy of Ad Detective does not load (the preview build rewrites the link to it); linking the live app needs a decision."
+   "$comment": "Preview notebook uses slpreview: storage. Only case dates are shared with achievements.",
+   "href": "ad-detective.html"
   },
   {
    "id": "apa-academy",
