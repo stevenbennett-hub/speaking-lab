@@ -30,7 +30,7 @@
     o = o || {}; var s = o.support || text(id, "s", o.es), wh = W[id] || SIZE;
     var src = id === "today" ? "media/phase1/today-plan-1600.webp" :
       id === "progress" ? "media/expedition/expedition-" + (o.dark ? "moonlit" : "sunrise") + ".webp" :
-      "media/banners/" + id + ".webp";
+      "media/banners/" + id + ".webp" + (id === "heritage" ? "?v=8d0bf5d" : "");
     return '<div class="pb pb-' + id + (ART[id] ? " has-art" : "") + '" data-pb="' + id + '" data-notr><div class="pb-copy"><h2 class="pb-h">' + esc(text(id, "h", o.es)) + "</h2>" +
       (s ? '<p class="pb-s">' + esc(s) + "</p>" : "") + (o.extra ? '<div class="pb-extra">' + o.extra + "</div>" : "") + "</div>" +
       (ART[id] ? '<img class="pb-art" src="' + src + '" width="' + wh[0] + '" height="' + wh[1] + '" alt="" decoding="async">' : "") + "</div>";
