@@ -26,10 +26,18 @@ for(const lang of ['en','es']) test('Ad Detective preview '+lang,()=>{
    for(const step of ['0','1','2','3','4']){
      const html=click({step});
      if(step==='0'){
-       assert.equal((html.match(/class="adLine"/g)||[]).length,2);
+       assert.equal((html.match(/media\/conversations\/portraits\//g)||[]).length,2);
        assert.ok(html.includes(lang==='es'?'Objetivo de expresión oral':'Speaking objective'));
-       assert.equal((html.match(/class="btn primary" data-step/g)||[]).length,1);
+       assert.equal((html.match(/class="start78" data-step/g)||[]).length,1);
        assert.ok(!html.includes('data-begin'));
+       const order=['meter78','sheet78','label78','title78','pic78','exchange77','goalpair-learn','goalpair-speak','ks77','ready78','foot78','notes78','lr-sources'];
+       let last=-1;
+       for(const k of order){const pos=html.indexOf('class="'+k+'"');assert.ok(pos>last,k);last=pos}
+       assert.ok(html.includes(lang==='es'?'Conexión con los estándares de Kansas':'How this connects to Kansas standards'));
+       assert.ok(html.includes('SL.9–10.3 / SL.11–12.3'));
+       assert.ok(html.includes('https://www.ksde.gov/docs/default-source/csas/ela-standards-horizontal-document.pdf'));
+       assert.equal((html.split('class="ready78"')[1].split('</ul>')[0].match(/<li>/g)||[]).length,2);
+       assert.ok(!html.includes('class="steps"'));
      }
      if(step==='1'){
        assert.ok(html.includes('/ad-detective/assets/videos/'+c.file+'.mp4'));
@@ -79,4 +87,14 @@ test('Course handoff, saved case and shared theme',()=>{
  assert.match(go(''),/href="#\/case\/3">Continue where you left off/);
  assert.match(boot('es',store,'resources').go('case/2'),/Volver a Recursos/);
  assert.match(boot('en',store,'unknown').go('case/2'),/Back to Module 6 labs/);
+});
+
+test('Ad Detective keeps the master lesson cover styles in both themes and at the phone breakpoint',()=>{
+ const source=read('js/learn.js');
+ const start=source.indexOf('body .cover78{--ink78:');
+ const end=source.indexOf('\\n}\\n@media print',start);
+ assert.ok(start>=0&&end>start);
+ const css=source.slice(start,end).replaceAll('\\n','\n');
+ assert.ok(css.includes('--learn78:') && css.includes('--speak78:') && css.includes('pair78') && css.includes('data-theme=dark'));
+ assert.ok(read('ad-detective.html').includes(css),'Compare the Ad Detective cover against the current lesson template');
 });
