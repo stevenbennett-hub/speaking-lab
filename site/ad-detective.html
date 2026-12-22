@@ -8,9 +8,6 @@
 <meta name="description" content="Investigate the persuasion behind six fictional advertisements: appeals, fallacies, misleading claims, and ethical persuasion.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F1626'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%23EEF2F8' stroke-width='3'/%3E%3Cpath d='M19 19l8 8' stroke='%23EEF2F8' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M9 13h8' stroke='%23F5B83D' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 400; font-display: swap; src: url(https://stevenbennett-hub.github.io/ad-detective/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2"); }
-@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 700; font-display: swap; src: url(https://stevenbennett-hub.github.io/ad-detective/assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2"); }
-@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(https://stevenbennett-hub.github.io/ad-detective/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2-variations"); }
 /* Ad Detective — design tokens. Accents always mean the same thing:
    amber = evidence you marked / an appeal; coral = a flaw or misleading claim; teal = sound reasoning. */
 :root {
@@ -75,7 +72,7 @@ p { margin: 0 0 1em; }
 .herotext .sub { font: 600 1.35rem/1.3 var(--display); color: var(--evidence); max-width: 26ch; }
 .herotext .lede { color: var(--muted); max-width: 52ch; }
 .specimen { margin: 0; }
-.frame { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-lg); overflow: hidden; background: linear-gradient(160deg, #241808 0%, #0A0E18 70%); border: 1px solid var(--line); }
+.specimen .frame { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-lg); overflow: hidden; background: linear-gradient(160deg, #241808 0%, #0A0E18 70%); border: 1px solid var(--line); }
 .beam { position: absolute; inset: -20% 25% 0 35%; background: radial-gradient(closest-side, rgba(245, 184, 61, .35), transparent); filter: blur(10px); }
 .bottle { position: absolute; left: 46%; top: 16%; height: 66%; fill: #E9A23B; stroke: #FFD48A; stroke-width: 1.2; }
 .bottle .lbl { fill: #2A1A05; }
@@ -237,7 +234,7 @@ code { background: var(--panel2); padding: 1px 6px; border-radius: 4px; font-siz
 }
 @media (max-width: 560px) {
   .note { position: static; display: block; max-width: none; margin: 8px; opacity: 1; transform: none; }
-  .frame { aspect-ratio: auto; min-height: 380px; }
+  .specimen .frame { aspect-ratio: auto; min-height: 380px; }
   .switches { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -245,6 +242,70 @@ code { background: var(--panel2); padding: 1px 6px; border-radius: 4px; font-siz
   .note { opacity: 1; transform: none; }
 }
 
+</style>
+<link rel="stylesheet" href="css/theme-prism.css">
+<link rel="stylesheet" href="css/ds-tokens.css">
+<style>
+:root{--bg:var(--ds-page);--panel:var(--ds-surface);--panel2:var(--ds-surface-2);--text:var(--ds-text);--muted:var(--ds-muted);--line:var(--ds-line);--evidence:var(--ds-brand);--flaw:#ae3046;--sound:var(--ds-success-label);--focus:var(--ds-brand);color-scheme:light}
+:root[data-theme=dark]{--flaw:#ff9d97;color-scheme:dark}
+body{font:16px/1.55 var(--body);overflow-wrap:anywhere}
+h1,h2,h3,.ctitle h1{color:var(--ds-ink);font-family:var(--display);letter-spacing:-.025em}
+h1,.herotext h1{font-size:clamp(1.8rem,4vw,2.55rem);line-height:1.12}
+.panel>h2{font-size:clamp(1.55rem,3vw,2.25rem)}
+.top{position:static;background:var(--panel)}
+.topin{justify-content:space-between}.switches{margin-left:0;align-items:center}
+.top nav a,.btn,.seg,.seg button{border-radius:12px}
+.seg button[aria-pressed=true],.steps button[aria-selected=true] .sn{background:var(--ds-brand-fill);color:white}
+.btn{border:1px solid var(--ds-outline);background:var(--panel);color:var(--ds-ink);justify-content:center;text-align:center;line-height:1.35}
+.btn.primary,.btn.primary:hover{color:white}
+.btn.primary{background:var(--ds-brand-fill);border-color:var(--ds-brand-fill)}
+.btn.primary:hover{background:var(--ds-brand-fill-hover);border-color:var(--ds-brand-fill-hover)}
+.adbar{background:var(--ds-brand-soft);font-size:.9rem;padding:10px 0}
+.adbar .wrap,.adstatus{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 18px}
+.adbar a,.adstatus{font-weight:700}
+.adstatus{font-size:15px;margin-bottom:14px}
+.adstatus span{font-weight:500;color:var(--muted)}
+.hero{background:linear-gradient(125deg,var(--ds-brand-soft),var(--ds-page));padding:30px 0}
+.herogrid{gap:24px}
+.specimen .frame{--evidence:#f5b83d;--sound:#52d6bc;--flaw:#ff8270;color:#f5f3ff}
+.note{color:#f5f3ff}
+@media(max-width:560px){.specimen .frame{padding-top:220px}.specimen .bottle{height:155px;top:24px;left:60%}.specimen .slogan{bottom:auto;top:46px}.specimen .fine{bottom:auto;top:165px;width:85%}.specimen .note{margin:8px 12px}.specimen .frame{min-height:0}.specimen{margin:0}}
+.adFinish+.btn{margin-top:18px}.steps button:focus-visible{outline:3px solid var(--ds-brand)}
+.linkbtn.frame{width:auto;height:auto;min-height:44px}
+.adstatus a{color:var(--ds-brand)}
+
+.wrap.casehead,.wrap.panel{max-width:886px}
+.steps{margin-top:16px}.steps button{font-size:.93rem}
+.wrap.panel{margin:16px auto 32px;padding:clamp(16px,3vw,32px);border:1px solid var(--line);background:var(--panel);border-radius:20px;box-shadow:0 5px 18px #26165708}
+.adTalk{display:grid;gap:12px;margin:18px 0 24px}
+.adLine{display:flex;gap:14px;align-items:center}
+.adLine img{border-radius:50%;object-fit:cover;flex:none;background:var(--panel2)}
+.adLine p{margin:0;padding:12px 18px;background:var(--panel2);border-radius:4px 18px 18px 18px;max-width:62ch}
+.adLine strong{display:block;color:var(--ds-brand)}
+.adLine:nth-child(2){flex-direction:row-reverse}
+.adLine:nth-child(2) p{border-radius:18px 4px 18px 18px;background:var(--ds-brand-soft)}
+.adGoal{padding:14px 18px;border-radius:14px;margin:12px 0;background:var(--ds-learn-bg);border:1px solid var(--ds-learn-line)}
+.adGoal strong{display:block;color:var(--ds-learn-label)}
+.adGoal.oral{background:var(--ds-lang-bg);border-color:var(--ds-lang-line)}
+.adGoal.oral strong{color:var(--ds-lang-label)}
+details.extra,details.transcript{background:var(--panel2);margin:16px 0;padding:14px 16px;border-radius:12px}
+summary{cursor:pointer;font-weight:700}details[open]>summary{margin-bottom:16px}
+body .chip[aria-pressed=true][class],body .etag[class]{color:var(--bg)}
+.warn{background:var(--ds-lang-bg);color:var(--ds-lang-label)}
+textarea:focus,select:focus{box-shadow:0 0 0 3px var(--ds-brand-tint)}
+.caselist{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.caserow{height:100%}.stepnav{flex-wrap:wrap}.stepnav>:last-child{margin-left:auto}
+fieldset,.ctitle>div,.herogrid>*,.caserow>span,.adLine p{min-width:0}
+.q legend{max-width:100%}.player video{aspect-ratio:16/9}
+.adFinish{margin-top:20px;border-radius:12px;background:var(--panel2);padding:16px}.adFinish p{margin:0 0 10px}
+@media(max-width:760px){
+.wrap{width:calc(100% - 28px)}.topin{gap:8px}.top nav{width:100%;order:3}.top nav ul{gap:2px}.top nav a{font-size:.86rem;padding:7px}
+.seg button{padding:6px 8px}.steps{gap:4px}.steps button{font-size:.84rem;gap:4px;padding:5px}
+.ctitle{gap:10px}.ctitle .ring{width:48px;height:48px}.adLine img{width:48px;height:48px}.adLine{gap:8px}.adLine p{padding:10px 12px}
+.meta,.vocab,.distinct,.cycle,.grid li{grid-template-columns:1fr}.adbar .wrap{font-size:.82rem}
+.q,.card,.own{padding:12px}.stepnav .btn{padding:10px 12px}.herogrid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:480px){.switches{width:100%}.adbar .wrap{display:grid}.stepnav .btn{width:100%}.stepnav>span:empty{display:none}.top .brand small{display:none}}
 </style>
 </head>
 <body>
@@ -1120,7 +1181,7 @@ window.AD_ES = {
     cantPlay: ["This browser can't play the video. Try Chrome or Safari, or use the transcript below; it has everything you need.", "Este navegador no puede reproducir el video. Prueba con Chrome o Safari, o usa la transcripción de abajo; tiene todo lo que necesitas."],
     videoMissing: ["The video for this case hasn't been added yet. Everything you need is in the transcript.", "El video de este caso todavía no se ha añadido. Todo lo que necesitas está en la transcripción."],
     transcript: ["Transcript", "Transcripción"], see: ["See", "Ves"], hear: ["Narrator", "Narrador"], onscreen: ["On screen", "En pantalla"], sound: ["Sound", "Sonido"],
-    watched: ["I've watched or read the ad", "Ya vi o leí el anuncio"], watchedDone: ["Watched", "Visto"],
+    watched: ["I've watched or read the ad", "Ya vi o leí el anuncio"], watchedDone: ["Watched or read", "Visto o leído"],
     evidenceP: ["Tag each moment with the techniques you see. A moment can use more than one, and some use none. Then compare with the investigator.", "Etiqueta cada momento con las técnicas que ves. Un momento puede usar más de una, y algunos no usan ninguna. Luego compara con el investigador."],
     whyNote: ["Your explanation (evidence card)", "Tu explicación (tarjeta de evidencia)"], compare: ["Compare with the investigator", "Comparar con el investigador"],
     both: ["You both tagged", "Ambos etiquetaron"], missed: ["The investigator also tagged", "El investigador también etiquetó"], extra: ["Only you tagged", "Solo tú etiquetaste"],
@@ -1136,7 +1197,7 @@ window.AD_ES = {
     nbTitle: ["Detective Notebook", "Cuaderno del detective"], nbP: ["Everything you've tagged and written, in one place. Review it before you submit.", "Todo lo que has etiquetado y escrito, en un solo lugar. Revísalo antes de entregarlo."],
     copy: ["Copy my work", "Copiar mi trabajo"], download: ["Download (.txt)", "Descargar (.txt)"], backup: ["Download a backup", "Descargar una copia de seguridad"], restore: ["Restore a backup", "Restaurar una copia"], clear: ["Delete all my work", "Borrar todo mi trabajo"],
     copied: ["Copied. Paste it into a Google Doc or Canvas.", "Copiado. Pégalo en un documento de Google o en Canvas."], downloaded: ["Downloaded.", "Descargado."],
-    submit: ["To turn it in: Copy or Download, paste into a Google Doc, then submit it in Canvas.", "Para entregarlo: copia o descarga, pégalo en un documento de Google y entrégalo en Canvas."],
+    submit: ["Check Canvas for what to submit. You can copy or download your work here.", "Consulta Canvas para saber qué debes entregar. Aquí puedes copiar o descargar tu trabajo."],
     empty: ["Nothing here yet. Open a case to start collecting evidence.", "Todavía no hay nada aquí. Abre un caso para empezar a reunir evidencia."],
     rpTitle: ["Advertising Investigation Report", "Informe de investigación publicitaria"], rpP: ["Analyze an ad you haven't studied yet. Your report contains only your own words.", "Analiza un anuncio que todavía no hayas estudiado. Tu informe contiene solo tus propias palabras."],
     rpStory: ["The \u201cOpen Shelf\u201d library storyboard", "El guion gráfico de la biblioteca \u201cEstante abierto\u201d"], rpReal: ["A real ad I've seen", "Un anuncio real que he visto"], rpRealP: ["Describe the ad: where you saw it, what you saw and heard, and any words on screen.", "Describe el anuncio: dónde lo viste, qué viste y oíste, y las palabras en pantalla."],
@@ -1171,28 +1232,138 @@ window.AD_ES = {
   }
 
   /* ---------- shell ---------- */
+  const openings = [
+  [
+    "Imani",
+    "Mateo",
+    "I got chills when she crossed the finish line.",
+    "A mí se me puso la piel de gallina cuando cruzó la meta.",
+    "Me too. Would we feel that way without the music?",
+    "A mí también. ¿Sentiríamos lo mismo sin la música?",
+    "I can describe how one sound changes the way I feel about the drink.",
+    "Puedo explicar cómo un sonido cambia lo que siento por la bebida.",
+    "I can name the sound and say what the ad wants me to believe.",
+    "Puedo identificar el sonido y decir qué quiere que crea el anuncio."
+  ],
+  [
+    "Jordan",
+    "Maya",
+    "The doctor says these headphones help you focus.",
+    "El médico dice que estos audífonos te ayudan a concentrarte.",
+    "What would you ask him before taking his advice?",
+    "¿Qué le preguntarías antes de seguir su consejo?",
+    "I can explain aloud why a source is worth trusting or questioning.",
+    "Puedo explicar en voz alta por qué confiar en una fuente o cuestionarla.",
+    "I can ask about the speaker’s expertise and who pays them.",
+    "Puedo preguntar por la especialidad de quien habla y quién le paga."
+  ],
+  [
+    "Mateo",
+    "Imani",
+    "Those are the shoes I told you about. Look at that line!",
+    "¡Son los tenis de los que te hablé! ¡Mira esa fila!",
+    "What could we ask someone who’s worn them for a month?",
+    "¿Qué le preguntaríamos a alguien que lleva un mes usándolos?",
+    "I can tell a partner what a crowd can and cannot prove.",
+    "Puedo explicarle a un compañero qué demuestra una multitud y qué no.",
+    "I can name one fact about the shoes that the crowd cannot tell me.",
+    "Puedo decir un dato sobre los tenis que la multitud no me revela."
+  ],
+  [
+    "Maya",
+    "Jordan",
+    "So I have to buy that tablet to do well in school?",
+    "¿O sea que tengo que comprar esa tableta para que me vaya bien en la escuela?",
+    "How did you finish your last project?",
+    "¿Cómo terminaste tu último proyecto?",
+    "I can say a fairer version of the claim that leaves room for another choice.",
+    "Puedo reformular la afirmación en voz alta para incluir otra opción.",
+    "I can name a missing choice and explain why it matters.",
+    "Puedo mencionar una opción que falta y explicar por qué importa."
+  ],
+  [
+    "Imani",
+    "Maya",
+    "Nine out of ten students recommend it. That sounds convincing.",
+    "Nueve de cada diez estudiantes lo recomiendan. Suena convincente.",
+    "Which students did they ask?",
+    "¿A qué estudiantes les preguntaron?",
+    "I can explain what I need to know before quoting a statistic.",
+    "Puedo explicar qué necesito saber antes de citar una estadística.",
+    "I can ask who was surveyed and how the comparison was made.",
+    "Puedo preguntar a quiénes encuestaron y cómo hicieron la comparación."
+  ],
+  [
+    "Jordan",
+    "Mateo",
+    "Could you sell me this bottle without promising it’ll last forever?",
+    "¿Podrías venderme esta botella sin prometerme que durará para siempre?",
+    "Give me ten seconds. I want to try a new ending.",
+    "Dame diez segundos. Quiero probar otro final.",
+    "I can deliver an honest pitch and explain one change I made.",
+    "Puedo presentar un anuncio honesto y explicar un cambio que hice.",
+    "I can replace an exaggerated promise with a claim I can support.",
+    "Puedo cambiar una promesa exagerada por una afirmación que pueda respaldar."
+  ]
+];
+  const choose = (a,b)=>es()?b:a;
+  const origin = new URLSearchParams(location.search).get("from");
+  function backLink(){
+    const [url,label] = origin==="lesson" ? ["#/concept/u6-fallacies-ads",choose("Back to Lesson 6.7","Volver a la lección 6.7")] :
+      origin==="resources" ? ["#/resources",choose("Back to Resources","Volver a Recursos")] :
+      ["#/unit/6/labs",choose("Back to Module 6 labs","Volver a los laboratorios del módulo 6")];
+    return `<a href="./index.html${url}">← ${label}</a>`;
+  }
+  function opener(c){
+    const [a,b,en1,es1,en2,es2,goal,meta,ready,listo]=openings[c.id-1];
+    const turn=(name,line)=>`<div class="adLine"><img alt="" src="media/conversations/portraits/${name.toLowerCase()}.webp" width="68" height="68"><p><strong>${name}</strong>${E(line)}</p></div>`;
+    return `<div class="adTalk">${turn(a,choose(en1,es1))}${turn(b,choose(en2,es2))}</div>
+    <p class="adGoal"><strong>${choose("Learning objective","Objetivo de aprendizaje")}</strong>${E(T(c.target))}</p>
+    <p class="adGoal oral"><strong>${choose("Speaking objective","Objetivo de expresión oral")}</strong>${E(choose(goal,meta))}</p>
+    <p><strong>${choose("I’m ready when…","Estoy listo cuando…")}</strong><br>${E(choose(ready,listo))}</p>`;
+  }
+  function finish(c){
+    const progress=segs(c);
+    const missing=progress.findIndex(x=>!x);
+    const label=missing===4?choose("Write at least 15 words in your evaluation.","Escribe al menos 15 palabras en tu evaluación."):
+      missing<0?'✓ '+u("done"):choose("Still to finish","Falta completar")+' · '+E(T(U.steps[missing]));
+    return `<p role="status">${label}</p>${missing>=0&&missing<4?`<button type="button" class="btn" data-step="${missing}">${choose("Go to that step","Ir a ese paso")}</button>`:''}`;
+  }
+  function resumeCase(){
+    const last=D.CASES.find(c=>c.id===S.recent&&!segs(c).every(Boolean));
+    const c=last||D.CASES.find(c=>!segs(c).every(Boolean));
+    if (!c) return `<a class="btn primary" href="#/report">${u("rpTitle")} →</a>`;
+    const label=last||C(c.id).step?choose("Continue where you left off","Continúa donde te quedaste"):choose("Open case","Abrir caso");
+    return `<a class="btn primary" href="#/case/${c.id}">${label} · ${c.id} →</a>`;
+  }
+  function applyTheme(){
+    let mode="light";
+    try{if(localStorage.getItem("slpreview:speakup-theme")==="dark") mode="dark"}catch{}
+    document.documentElement.dataset.theme=mode;
+  }
+  applyTheme();
   function shell(main) {
     const r = route();
-    const nav = [["#/", "cases"], ["#/notebook", "notebook"], ["#/report", "report"], ["#/glossary", "glossary"], ["#/teacher", "teacher"]];
+    const nav = [["#/", "cases"], ["#/notebook", "notebook"], ["#/report", "report"], ["#/glossary", "glossary"]];
     return `<a class="skip" href="#main" data-skip>${u("skip")}</a>
-    <div style="padding:10px 16px;background:#382566;color:white;text-align:center;font-weight:700"><a style="color:inherit" href="./index.html#/unit/6/labs">← ${es() ? "Módulo 6" : "Module 6"}</a> · ${es() ? "Vista previa · Tu progreso se guarda por separado." : "Development preview · Progress is saved separately."}</div>
+    <div class="adbar"><div class="wrap">${backLink()}<span>Speak Up · ${choose("Development preview","Vista previa")}</span></div></div>
     <header class="top"><div class="wrap topin">
       <a class="brand" href="#/"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 20l8 8" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M9 13h8" stroke="var(--evidence)" stroke-width="3" stroke-linecap="round"/></svg><span><b>Ad Detective</b><small>${es() ? "El arte de la persuasión" : "The Art of Persuasion"}</small></span></a>
       <nav aria-label="${es() ? "Principal" : "Main"}"><ul>${nav.map(([h, k]) => `<li><a href="${h}"${(r.name === (h.slice(2) || "home") || (k === "cases" && r.name === "case")) ? ' aria-current="page"' : ""}>${u(k)}</a></li>`).join("")}</ul></nav>
-      <div class="switches">
+      <div class="switches"><button type="button" class="btn sm" data-theme-toggle>${document.documentElement.dataset.theme==="dark"?choose("Light theme","Tema claro"):choose("Dark theme","Tema oscuro")}</button>
         <div class="seg" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="${!es()}">English</button><button type="button" data-lang="es" aria-pressed="${es()}">Español</button></div>
         <div class="seg" role="group" aria-label="${u("level")}"><button type="button" data-level="hs" aria-pressed="${S.level === "hs"}">${u("hs")}</button><button type="button" data-level="col" aria-pressed="${S.level === "col"}">${u("col")}</button></div>
       </div></div></header>
     ${storageOK ? "" : `<p class="warn wrap" role="alert">${u("noStorage")}</p>`}
     <main id="main" tabindex="-1">${main}</main>
-    <footer class="foot"><div class="wrap"><p>${u("fictional")}</p><p>${u("privacy")}</p><p>${es() ? "Compañero de" : "A companion to"} <a href="./index.html#/unit/6/labs">The Speaking Lab</a>.</p></div></footer>`;
+    <footer class="foot"><div class="wrap"><p><a href="#/teacher">${u("teacher")}</a></p><p>${u("fictional")}</p><p>${u("privacy")}</p><p>${es() ? "Compañero de" : "A companion to"} <a href="./index.html#/unit/6/labs">The Speaking Lab</a>.</p></div></footer>`;
   }
 
   /* ---------- home ---------- */
   function home() {
     return `<section class="hero"><div class="wrap herogrid">
       <div class="herotext"><h1>Ad Detective</h1><p class="sub">${u("tagline")}</p><p class="lede">${u("heroP")}</p>
-        <div class="row"><a class="btn primary" href="#/case/${nextCaseId()}">${nextCaseId() === 1 && !C(1).brief ? u("startCase1") : u("cont")}</a></div></div>
+        <div class="row">${resumeCase()}</div><p class="muted">${choose("For Lesson 6.7, choose the assigned ad. Bring one claim and a fairer version back to your partner.","Para la lección 6.7, elige el anuncio asignado. Comparte una afirmación y una versión más justa con tu compañero.")}</p></div>
       <figure class="specimen" aria-labelledby="spec-cap">
         <div class="frame" aria-hidden="true"><div class="beam"></div><svg class="bottle" viewBox="0 0 60 140"><rect x="22" y="2" width="16" height="16" rx="3"/><path d="M18 22h24l4 14v96a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6V36z"/><rect class="lbl" x="14" y="62" width="32" height="34"/></svg>
           <p class="slogan">Built for Champions.</p><p class="fine">Hydration drink. Not a substitute for training.</p>
@@ -1206,7 +1377,6 @@ window.AD_ES = {
     <section class="wrap block"><h2>${u("distinct")}</h2><div class="distinct">${D.DISTINCT.map(d => `<div class="dk dk-${d.k}"><h3>${E(T(d.n))}</h3><p>${E(T(d.d))}</p><p class="dq">${E(T(d.q))}</p></div>`).join("")}</div></section>
     <section class="wrap block"><h2>${u("cycle")}</h2><ol class="cycle">${U.steps.map((s, i) => `<li><b>${E(T(s))}</b><span>${E(T(U.stepsHelp[i]))}</span></li>`).join("")}</ol><p class="muted">${u("privacy")}</p></section>`;
   }
-  const nextCaseId = () => (D.CASES.find(c => !segs(c).every(Boolean)) || D.CASES[0]).id;
 
   /* ---------- case ---------- */
   const KIND = { v: "see", n: "hear", x: "onscreen", s: "sound" };
@@ -1295,22 +1465,23 @@ window.AD_ES = {
   }
   function caseView(id) {
     const c = D.CASES.find(x => x.id === id); if (!c) return notFound();
+    S.recent=id;
     const st = C(id), s = segs(c), step = Math.min(4, Math.max(0, +(st.step || 0)));
     const stepBody = [
-      () => `<p class="lead">${E(T(c.mission))}</p><dl class="meta"><dt>${u("focus")}</dt><dd>${E(T(c.focus))}</dd><dt>${u("target")}</dt><dd>${E(T(c.target))}</dd></dl>
+      () => `${opener(c)}<details class="extra"><summary>${choose("Words you’ll use and an example","Vocabulario y ejemplo")}</summary>
         <h3>${u("keyWords")}</h3><div class="vocab">${c.vocab.map(v => vocabCard(D.VOCAB.find(x => x.id === v))).join("")}</div>
         <h3>${u("worked")}</h3><p class="example">${E(X(c.example))}</p>
-        ${st.brief ? "" : `<button type="button" class="btn primary" data-begin>${u("begin")}</button>`}`,
-      () => `<p class="lead">${E(T(c.ad))}</p>${video(c)}${transcript(c)}<button type="button" class="btn${st.watched ? "" : " primary"}" data-watched aria-pressed="${st.watched}">${st.watched ? "✓ " + u("watchedDone") : u("watched")}</button>`,
+        </details>`,
+      () => `<p class="lead">${E(T(c.mission))}</p>${video(c)}<details class="transcript"><summary>${u("transcript")} · ${mmss(c.dur)}</summary>${transcript(c)}</details><button type="button" class="btn" data-watched aria-pressed="${st.watched}">${st.watched ? "✓ " + u("watchedDone") : u("watched")}</button>`,
       () => `${video(c)}${evidence(c)}`,
       () => c.workspace ? workspace(c) : c.analyze.map((it, i) => ({ mc: mcView, sort: gridView, judge: gridView, option: optionView, inspect: inspectView, rewrite: rewriteView })[it.type](c, i, it)).join(""),
       () => `${writeBox(c, "eval", c.evaluate, 5)}${S.level === "col" ? `<section class="colbox"><h3>${u("college")}</h3>${writeBox(c, "col", c.college, 5)}</section>` : ""}<section class="xfer"><h3>${u("transfer")}</h3>${writeBox(c, "xfer", { q: c.transfer }, 3)}</section>
-        ${s.every(Boolean) ? `<p class="done" role="status">✓ ${u("done")}</p>` : ""}${id < 6 ? `<a class="btn primary" href="#/case/${id + 1}">${u("nextCase")}</a>` : `<a class="btn primary" href="#/report">${u("rpTitle")}</a>`}`
+        <div class="adFinish"><div id="adCompletion">${finish(c)}</div><p>${choose("Tell a partner what the ad claims, what evidence is missing and how you would say it more fairly.","Dile a un compañero qué afirma el anuncio, qué pruebas faltan y cómo lo dirías de forma más justa.")}</p>${backLink()}</div>${id < 6 ? `<a class="btn primary" href="#/case/${id + 1}">${u("nextCase")}</a>` : `<a class="btn primary" href="#/report">${u("rpTitle")}</a>`}`
     ];
-    return `<div class="wrap casehead"><p class="crumb"><a href="#/">${u("cases")}</a> / ${u("caseN")} ${id}</p><div class="ctitle">${ring(c, 64)}<div><h1>${E(T(c.title))}</h1><p class="sub">${E(T(c.ad))}</p></div></div>
+    return `<div class="wrap casehead"><div class="adstatus"><a href="#/">Ad Detective</a> ${u("caseN")} ${id} · ${choose("Step","Paso")} ${step+1} / 5 <span>${storageOK?choose("Saved on this browser","Guardado en este navegador"):""}</span></div><div class="ctitle">${ring(c, 64)}<div><h1>${E(T(c.title))}</h1><p class="sub">${E(T(c.ad))}</p></div></div>
       <ol class="steps" role="tablist" aria-label="${es() ? "Pasos de la investigación" : "Investigation steps"}">${U.steps.map((n, k) => `<li role="presentation"><button type="button" role="tab" id="tab-${k}" aria-controls="panel" aria-selected="${k === step}" tabindex="${k === step ? 0 : -1}" data-step="${k}" class="${s[k] ? "complete" : ""}"><span class="sn">${k + 1}</span>${E(T(n))}${s[k] ? '<span class="sr"> ✓</span>' : ""}</button></li>`).join("")}</ol></div>
       <section class="wrap panel" id="panel" role="tabpanel" aria-labelledby="tab-${step}" tabindex="-1"><h2>${E(T(U.steps[step]))}</h2>${stepBody[step]()}
-        <nav class="stepnav" aria-label="${es() ? "Navegación de pasos" : "Step navigation"}">${step > 0 ? `<button type="button" class="btn" data-step="${step - 1}">${u("prevStep")}</button>` : "<span></span>"}${step < 4 ? `<button type="button" class="btn primary" data-step="${step + 1}">${u("nextStep")}: ${E(T(U.steps[step + 1]))}</button>` : ""}</nav></section>`;
+        <nav class="stepnav" aria-label="${es() ? "Navegación de pasos" : "Step navigation"}">${step > 0 ? `<button type="button" class="btn" data-step="${step - 1}">${u("prevStep")}</button>` : "<span></span>"}${step < 4 ? `<button type="button" class="btn primary" data-step="${step + 1}">${step===0?choose("Let’s get started","Empecemos"):choose("Continue","Continuar")} →</button>` : ""}</nav></section>`;
   }
   const vocabCard = v => v ? `<div class="vc"><p class="vt">${E(v.t[0])}${es() && v.t[1] !== v.t[0] ? ` <span lang="es">(${E(v.t[1])})</span>` : ""}</p><p>${E(T(v.d))}</p><p class="vx">${E(T(v.ex))}</p></div>` : "";
 
@@ -1410,7 +1581,7 @@ window.AD_ES = {
       fetch(src.src, { method: "HEAD" }).then(r => { if (r.ok && ph) ph.querySelector("p").textContent = u("cantPlay"); }).catch(() => {});
     };
     src.addEventListener("error", missing); v.addEventListener("error", missing);
-    v.addEventListener("ended", () => { const st = C(+v.dataset.case); if (!st.watched) { st.watched = true; save(); } });
+    v.addEventListener("ended", () => { const st = C(+v.dataset.case); if (!st.watched) { st.watched = true; save(); const btn=$("[data-watched]"); if(btn){btn.setAttribute("aria-pressed","true");btn.textContent="✓ "+u("watchedDone")} } });
   }
   function seek(t) { const v = $("#vid"); if (v && !v.hidden) { try { v.currentTime = t; v.play().catch(() => {}); v.focus(); } catch (e) {} } }
   const curCase = () => { const r = route(); return r.name === "case" ? D.CASES.find(c => c.id === r.id) : null; };
@@ -1422,13 +1593,24 @@ window.AD_ES = {
   document.addEventListener("click", e => {
     const t = e.target.closest("button, [data-skip]"); if (!t) return; const d = t.dataset, c = curCase();
     if (d.skip !== undefined) { e.preventDefault(); $("#main").focus(); return; }
-    if (d.lang) { S.lang = d.lang; history.replaceState(null,"","?lang="+d.lang+location.hash); save(); return render(`[data-lang="${d.lang}"]`); }
+    if ("themeToggle" in d) {
+      const mode=document.documentElement.dataset.theme==="dark"?"light":"dark";
+      document.documentElement.dataset.theme=mode;
+      try{localStorage.setItem("slpreview:speakup-theme",mode)}catch{}
+      t.textContent=mode==="dark"?choose("Light theme","Tema claro"):choose("Dark theme","Tema oscuro");
+      return;
+    }
+    if (d.lang) { S.lang = d.lang; const params=new URLSearchParams(location.search);params.set("lang",d.lang);history.replaceState(null,"","?"+params+location.hash); save(); return render(`[data-lang="${d.lang}"]`); }
     if (d.level) { S.level = d.level; save(); return render(`[data-level="${d.level}"]`); }
     if (d.replay !== undefined) return playSpecimen();
     if (d.seek) return seek(+d.seek);
     if (!c && !("nbcopy" in d || "nbdl" in d || "backup" in d || "clear" in d || "rpcopy" in d || "rpdl" in d || "rpframe" in d)) return;
-    if (d.step) { if (+d.step === 1 && !C(c.id).step) C(c.id).brief = true; C(c.id).step = +d.step; save(); return render(`#tab-${d.step}`); }
-    if (d.begin !== undefined) { C(c.id).brief = true; C(c.id).step = 1; save(); return render("#tab-1"); }
+    if (d.step) {
+      if (+d.step === 1 && !C(c.id).step) C(c.id).brief = true;
+      C(c.id).step = +d.step; save(); render(`#tab-${d.step}`);
+      if(!t.hasAttribute?.("role")) $(".casehead")?.scrollIntoView({block:"start"});
+      return;
+    }
     if (d.watched !== undefined) { C(c.id).watched = !C(c.id).watched; save(); return render("[data-watched]"); }
     if (d.tag) { const st = C(c.id), j = +d.m, arr = st.tags[j] = st.tags[j] || []; const k = arr.indexOf(d.tag); k >= 0 ? arr.splice(k, 1) : arr.push(d.tag); st.cmp[j] = false; save(); return render(`[data-tag="${d.tag}"][data-m="${j}"]`); }
     if (d.cmp) { C(c.id).cmp[+d.cmp] = true; save(); return render(`[data-cmp="${d.cmp}"]`); }
@@ -1468,7 +1650,7 @@ window.AD_ES = {
     if (d.rpreal !== undefined) { S.report.real = t.value; save(); return; }
     if (!c) return;
     if (d.why) { C(c.id).why[+d.why] = t.value; save(); return; }
-    if (d.w) { A(c.id, d.w).t = t.value; save(); const n = $(`#cnt-${c.id}-${d.w}`); if (n) n.textContent = `${words(t.value)} ${es() ? "palabras" : "words"}`; return; }
+    if (d.w) { A(c.id, d.w).t = t.value; save(); const msgBox=$("#adCompletion"); if(msgBox && d.w==="eval") msgBox.innerHTML=finish(c); const n = $(`#cnt-${c.id}-${d.w}`); if (n) n.textContent = `${words(t.value)} ${es() ? "palabras" : "words"}`; return; }
     if (d.text) { const i = +d.text, a = A(c.id, i); a.t = t.value; save(); const it = c.analyze[i]; const btn = $(`[data-rev="${i}"]`); if (btn) btn.disabled = it.type === "option" ? String(t.value).split("\n").filter(s => s.trim()).length < 3 : words(t.value) < 8; return; }
     if (d.need) { const a = A(c.id, +d.need); a.need = a.need || {}; a.need[+d.j] = t.value; save(); const btn = $(`[data-insp="${d.need}"][data-j="${d.j}"]`); if (btn) btn.disabled = words(t.value) < 3; return; }
     if (d.wsw) { const w = A(c.id, "ws"); w[d.wsw] = t.value; save(); if (d.wsw === "rw") { const n = $("#cnt-ws-rw"); if (n) n.textContent = `${words(t.value)} ${es() ? "palabras" : "words"}`; const b = $("[data-wsrev]"); if (b) b.disabled = words(t.value) < 20; } return; }
