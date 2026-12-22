@@ -2441,16 +2441,26 @@
       var es = lng() === "es", D = root.SL_DATA || {}, d = ((D.lessons && D.lessons.days) || {})[g.key] || {}, pick2 = function (v) { return isObj(v) ? (es ? v.es || v.en : v.en) : v || ""; };
       if (g.own && L.objectives) d = { learn: L.objectives.learn, lang: L.objectives.lang, col: L.objectives.college };
       var col = o.path === "col" && d.col, learn = pick2(col ? d.col : d.learn), lang = pick2(d.lang), st = RGC[g.gid] || (RGC[g.gid] = {});
+      if(L.objectives && !g.checks.some(function(c){return c.aligns==="lang"})) lang=pick2(L.objectives.lang)||lang;
+      var paired = !!(root.SLBuild && root.SLBuild.preview && o.path!=="col" && learn && lang && /^u1-(transactional-communication|communication-barriers|delivery-fundamentals|speech-anxiety|speaking-way|ethical-communication|keyword-rehearsal)$/.test(L.id));
+      var scene = ((L.cards||[])[0]||{}).image, opening = "";
+      if(paired){
+        if(L.id==="u1-transactional-communication") opening='<img class="m1-goalphoto" src="media/art/m1/why-mateo-960.webp" alt="'+(es?'Mateo sostiene una tarjeta frente a sus compañeros.':'Mateo holds a note card as his classmates listen.')+'">';
+        else if(scene && scene.present && typeof scene.src==="string" && /\.webp$/.test(scene.src)) opening='<img class="m1-goalphoto" src="'+view.esc(scene.src)+'" alt="'+view.esc(pick2(scene.alt))+'">';
+        else opening='<img class="m1-goalphoto" src="media/art/m1/maya-presents-960.webp" alt="'+(es?'Maya presenta ante sus compañeros.':'Maya presents to her classmates.')+'">';
+      }
+      var pair=paired?'<div class="m1-gatepair"><section><h2>'+(es?'Objetivo de aprendizaje':'Learning objective')+'</h2><p>'+view.esc(learn)+'</p></section><section><h2>'+(es?'Objetivo de expresión oral':'Speaking objective')+'</h2><p>'+view.esc(lang)+'</p></section></div>':'';
       return '<section class="lr-goalgate" data-lr-goal="' + view.esc(g.gid) + '" aria-labelledby="lr-goal-h"><p class="app-eyebrow">' + view.esc(pick2(L.title)) + '</p>' +
         '<h1 class="sl2-h1" id="lr-goal-h" tabindex="-1">' + (es ? "Revisa la meta" : "Check the Goal") + "</h1>" +
-        // TA1-13 (Nov 30): one short direction, and each question directly under the objective it asks about.
-        '<p class="cm-note">' + (es ? "Lee el objetivo y elige la respuesta que coincide con él. Inténtalo las veces que necesites. Nunca se califica." : "Read the objective, then choose the answer that matches it. Try as many times as you need. It is never graded.") + "</p>" +
+        opening + (paired && L.id==='u1-transactional-communication'?'<p>'+(es?'Mientras Mateo explica su idea, una compañera levanta una ceja. Mateo se detiene. ¿Quién acaba de enviar un mensaje?':'As Mateo explains his idea, a classmate raises an eyebrow. Mateo stops. Who just sent a message?')+'</p>':'') +
+        pair + (paired ? '<p class="cm-note">'+(es?'Elige la respuesta que coincide con la meta. Puedes volver a intentarlo. No se califica.':'Choose the answer that matches the goal. You can try again. This is ungraded.')+'</p>' :
+        '<p class="cm-note">' + (es ? "Lee el objetivo y elige la respuesta que coincide con él. Inténtalo las veces que necesites. Nunca se califica." : "Read the objective, then choose the answer that matches it. Try as many times as you need. It is never graded.") + "</p>") +
         g.checks.map(function (c) {
           var k = Object.assign({}, c, { id: c.key + c.id }), dd = d;
           if (c.lesson && LCACHE[c.lesson] && LCACHE[c.lesson].objectives) { var o2 = LCACHE[c.lesson].objectives; dd = { learn: o2.learn, lang: o2.lang, col: o2.college }; }
           var f = c.aligns === "col" && dd.col ? "col" : c.aligns === "lang" && dd.lang ? "lang" : "learn", txt = pick2(dd[f]);
           var lab = f === "lang" ? (es ? "Objetivo de lenguaje" : "Language objective") : f === "col" ? (es ? "Objetivo de aprendizaje (universidad)" : "College learning objective") : (es ? "Objetivo de aprendizaje" : "Learning objective");
-          return '<div class="gl-objcheck cm-choices cg-item" data-gl-objcheck="' + view.esc(k.id) + '">' + (txt ? '<div class="cm-obj"><p class="cm-objk">' + lab + '</p><p class="cm-objt">' + view.esc(txt) + "</p></div>" : "") +
+          return '<div class="gl-objcheck cm-choices cg-item" data-gl-objcheck="' + view.esc(k.id) + '">' + (txt && !paired ? '<div class="cm-obj"><p class="cm-objk">' + lab + '</p><p class="cm-objt">' + view.esc(txt) + "</p></div>" : "") +
             view.checkInteractive(k, Object.assign({}, o, { gate: true, checks: st, lessonId: null })) + "</div>"; }).join("") + '<div class="lr-goalready"></div></section>';
     }
     function routeGoalCheck(box, id, fs) {

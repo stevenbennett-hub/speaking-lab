@@ -27,20 +27,20 @@
 [data-m1b-mod="1"] .m1b-list>.m1b-revlink>a{background:#5134b1;color:white;justify-content:center;border-color:#5134b1}
 [data-m1b-mod="1"] .m1b-list>.m1b-revlink>a:hover{background:#402398;color:white}
 /* Goal pairs use the same hierarchy and collapse at the same width. */
-body :is(.m1-sheet .goals,.m1-warm .pair,.stu-studio[data-stu-done^="u1-"] .stu-goalpair){
+body :is(.lr-goalgate .m1-gatepair,.m1-sheet .goals,.m1-warm .pair,.stu-studio[data-stu-done^="u1-"] .stu-goalpair){
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 14px;padding:0
 }
-body :is(.m1-sheet .goals,.m1-warm .pair,.stu-studio[data-stu-done^="u1-"] .stu-goalpair)>:is(div,section){
+body :is(.lr-goalgate .m1-gatepair,.m1-sheet .goals,.m1-warm .pair,.stu-studio[data-stu-done^="u1-"] .stu-goalpair)>:is(div,section){
  min-width:0;border:0;box-shadow:none;padding:18px 19px;margin:0;border-radius:16px;
  font:400 1rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere;background:var(--m1-learn);color:var(--m1-learn-ink)
 }
-body :is(.m1-sheet .goals,.m1-warm .pair,.stu-studio[data-stu-done^="u1-"] .stu-goalpair)>:last-child{
+body :is(.lr-goalgate .m1-gatepair,.m1-sheet .goals,.m1-warm .pair,.stu-studio[data-stu-done^="u1-"] .stu-goalpair)>:last-child{
  background:var(--m1-speak);color:var(--m1-speak-ink)
 }
-body :is(.m1-sheet .goals,.m1-warm .pair,.stu-studio[data-stu-done^="u1-"] .stu-goalpair) :is(h2,h3){
+body :is(.lr-goalgate .m1-gatepair,.m1-sheet .goals,.m1-warm .pair,.stu-studio[data-stu-done^="u1-"] .stu-goalpair) :is(h2,h3){
  font:750 1.375rem/1.22 system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 9px;color:inherit;text-transform:none
 }
-body :is(.m1-sheet .goals,.m1-warm .pair,.stu-goalpair) p{margin:0;line-height:1.55}
+body :is(.lr-goalgate .m1-gatepair,.m1-sheet .goals,.m1-warm .pair,.stu-goalpair) p{margin:0;line-height:1.55}
 .m1-sheet,.m1-warm,.stu-studio[data-stu-done^="u1-"]{font-family:system-ui,sans-serif;overflow-wrap:anywhere}
 body.m1-sheet h1,.m1-warm .hero h1,.stu-studio[data-stu-done^="u1-"] h1{font-size:clamp(1.65rem,4.5vw,2.4rem);line-height:1.13;letter-spacing:-.035em;text-wrap:balance}
 .m1-sheet progress,.m1-warm progress{width:100%;height:8px;accent-color:#6946cc}
@@ -80,7 +80,7 @@ body details[data-ks65] a{color:var(--m1-accent);background:none;border:none;pad
 .stu-studio[data-stu-done^="u1-"] .stu-leadprompt{border-inline-start:4px solid var(--m1-teal);border-radius:0 12px 12px 0;color:var(--m1-speak-ink);background:var(--m1-speak);padding:14px 18px;line-height:1.55}
 :is(.m1-sheet,.m1-warm,.stu-studio[data-stu-done^="u1-"],[data-m1b-mod="1"]) :focus-visible{outline:3px solid #e79c22;outline-offset:3px}
 @media(max-width:680px){
- body :is(.m1-sheet .goals,.m1-warm .pair,.stu-studio[data-stu-done^="u1-"] .stu-goalpair){grid-template-columns:minmax(0,1fr);gap:12px}
+ body :is(.lr-goalgate .m1-gatepair,.m1-sheet .goals,.m1-warm .pair,.stu-studio[data-stu-done^="u1-"] .stu-goalpair){grid-template-columns:minmax(0,1fr);gap:12px}
  [data-m1b-mod="1"] .m1b-list>li>a{padding:10px;gap:9px}
  .m1-num,.m1-practice svg{flex-basis:2.8rem}
  .m1-arrow{display:none}
@@ -122,3 +122,7 @@ html body .m1b-mod[data-m1b-mod="1"] .m1b-list>li.m1b-revlink>a:is(:hover,:focus
 @media(max-width:400px){
  html body .m1b-mod[data-m1b-mod="1"] .m1b-list>li>a{padding:10px 8px!important}
 }
+
+.lr-goalgate .m1-goalphoto{display:block;width:100%;aspect-ratio:3.15;object-fit:cover;object-position:50% 38%;border-radius:16px;margin:0 0 18px}
+body .lr-goalgate .m1-gatepair section p{font:inherit;color:inherit;margin:0}
+@media(max-width:600px){.lr-goalgate .m1-goalphoto{aspect-ratio:2.15}}
