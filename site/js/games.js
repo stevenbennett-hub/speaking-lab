@@ -14,7 +14,7 @@
   // Private checkpoints (Dec 12, 2026): optional extra games, each in its own file (data/games/<id>.json, one "game"), so the
   // approved speech-games.json stays unchanged. A draft extra shows only in a review build (data-sl-review) or on this
   // computer (localhost); the release gate refuses any games file that is not approved, so drafts never reach a public build.
-  var EXTRA = ["tongue-twisters", "debate-me"];
+  var EXTRA = ["tongue-twisters", "debate-me", "connect-dots", "news-today", "end-lines"];
   var reviewOk = function () { return doc.documentElement.getAttribute("data-sl-review") === "1" || /^(localhost|127\.0\.0\.1)$/.test(root.location.hostname); };
   var getJson = function (u) { return root.fetch(u, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
   /* Dec 13 (all-six review candidate; Scout's handoff): a draft extra listed in data/preview-scope.json (draftGames, with its
@@ -82,7 +82,10 @@
       "switch-sides":["00665f","cef8ef","67ead4","113e3c","M6 21v-2a6 6 0 0 1 6-6h28m-8-8 8 8-8 8M42 27v2a6 6 0 0 1-6 6H8m8-8-8 8 8 8"],
       "back-to-back":["164fa3","deedff","93caff","172f52","M5 15a9 9 0 1 1 18 0 9 9 0 1 1-18 0M9 23v14h4M23 15h5M18 32 36 14l6 6-18 18-9 3zM32 18l6 6"],
       "tongue-twisters":["ac352a","ffe5dd","ffab9c","50252a","M4 24q10-15 15-9 5-6 14 9-14 23-29 0zM5 24q13-3 27 0M37 18q5 6 0 12M41 12q9 12 0 24"],
-      "debate-me":["5930b4","ece4ff","c9adff","382559","M29 20V11q0-4-4-4H9q-4 0-4 4v11q0 4 4 4h1v7l8-7M13 15h8M20 25q0-4 4-4h15q4 0 4 4v9q0 4-4 4h-2v6l-8-6h-5q-4 0-4-4zM28 29h7"]
+      "debate-me":["5930b4","ece4ff","c9adff","382559","M29 20V11q0-4-4-4H9q-4 0-4 4v11q0 4 4 4h1v7l8-7M13 15h8M20 25q0-4 4-4h15q4 0 4 4v9q0 4-4 4h-2v6l-8-6h-5q-4 0-4-4zzM28 29h7"],
+      "connect-dots":["0b5f8a","ddf1fc","8fd3f7","12384c","M12 14m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M37 11m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M34 37m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M18 13l14-1M16 19l13 14"],
+      "news-today":["8a2458","ffe2ee","ff9fc6","4c1a34","M17 5h14v15a7 7 0 0 1-14 0zM17 11h6M17 17h6M10 20a14 14 0 0 0 28 0M24 34v8M16 42h16"],
+      "end-lines":["3f6212","ebf6d3","bfe37a","28400f","M10 43V6M10 8h28l-7 9 7 9H10M17 14h9M17 20h6"]
     }[id];
     return !m ? "" : '<span aria-hidden="true" class="gm-mark" style="--ink:#'+m[0]+';--wash:#'+m[1]+';--night:#'+m[2]+';--deep:#'+m[3]+'"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="'+m[4]+'"/></svg></span>';
   }
@@ -109,7 +112,7 @@
   }
   function hub() {
     return frame(es() ? "Arcade de oratoria" : "Speaking Arcade", '<p class="sl2-lead">' + esc(U("lead")) + "</p>" + timerToggle() + '<ul class="gm-cards">' +
-      D.games.map(function (g) { return '<li class="app-card gm-card">' + gameMark(g.id) + '<h2 class="sl2-h2">' + esc(tx(g.title)) + "</h2>" + gameLabel(g) + "<p>" + esc(tx(g.blurb)) + '</p><p><a class="btn primary" href="#/games/' + g.id + '" data-gm-play="' + g.id + '">' + esc(U("play")) + '<span class="sr">: ' + esc(tx(g.title)) + "</span> →</a></p></li>"; }).join("") + "</ul>");
+      D.games.map(function (g) { return '<li class="app-card gm-card">' + (storyArt(g.id) || gameMark(g.id)) + '<h2 class="sl2-h2">' + esc(tx(g.title)) + "</h2>" + gameLabel(g) + "<p>" + esc(tx(g.blurb)) + '</p><p><a class="btn primary" href="#/games/' + g.id + '" data-gm-play="' + g.id + '">' + esc(U("play")) + '<span class="sr">: ' + esc(tx(g.title)) + "</span> →</a></p></li>"; }).join("") + "</ul>");
   }
 
   /* ---------- 1. Impromptu Lab ---------- */
@@ -138,6 +141,7 @@
       if (s.step === "wrap") b += '<section class="gm-step" aria-labelledby="gm-st"><h2 class="sl2-h2" id="gm-st" tabindex="-1">' + esc(s.timeUp ? G(g, "speakOver") : G(g, "done")) + "</h2><p>" + esc(G(g, "wrap")) + '</p><p class="sl2-btns"><button type="button" class="btn primary" data-gm="imp-again">' + esc(G(g, "again")) + '</button> <button type="button" class="btn" data-gm="imp-draw">' + esc(G(g, "drawAnother")) + "</button></p></section>";
     }
     b += '<p class="sl2-btns gm-restart"><button type="button" class="btn" data-gm="restart">' + esc(U("startOver")) + "</button></p>";
+    if (!t) b = storyArt(g.id) + b;
     return frame(tx(g.title), b, "impromptu");
   }
 
@@ -172,6 +176,7 @@
       if (s.step === "wrap") b += '<section class="gm-step" aria-labelledby="gm-w"><h2 class="sl2-h2" id="gm-w" tabindex="-1">' + esc(G(g, "finish")) + "</h2><p>" + esc(G(g, "wrap")) + '</p><p class="sl2-btns"><button type="button" class="btn primary" data-gm="ws-draw">' + esc(G(g, "drawAnother")) + "</button></p></section>";
     }
     b += '<p class="sl2-btns gm-restart"><button type="button" class="btn" data-gm="restart">' + esc(U("startOver")) + "</button></p>";
+    if (!p) b = storyArt(g.id) + b;
     return frame(tx(g.title), b, "switch-sides");
   }
 
@@ -239,6 +244,7 @@
       b += "</section>";
     }
     b += '<p class="sl2-btns gm-restart"><button type="button" class="btn" data-gm="restart">' + esc(U("startOver")) + "</button></p>";
+    if (!s.version) b = storyArt(g.id) + b;
     return frame(tx(g.title), b, "back-to-back");
   }
 
@@ -271,6 +277,7 @@
       b += '<div class="gm-frame"><p class="gm-frame-h">' + esc(G(g, "tipsHead")) + "</p><ul>" + g.text.tips.map(function (x) { return "<li>" + esc(tx(x)) + "</li>"; }).join("") + "</ul></div>";
     }
     b += '<p class="sl2-btns gm-restart"><button type="button" class="btn" data-gm="restart">' + esc(U("startOver")) + "</button></p>";
+    if (s.step==="see") b = storyArt(g.id) + b;
     return frame(tx(g.title), b, "tongue-twisters");
   }
 
@@ -296,7 +303,8 @@
     if (tp) b += '<fieldset class="app-fs gm-fs"><legend>' + esc(G(g, "chooseSide")) + "</legend>" + ["for", "against"].map(function (k) { return '<label class="app-radio"><input type="radio" name="gm-dm-side" value="' + k + '" data-gm-dm-side' + (s.side === k ? " checked" : "") + "> " + esc(G(g, k)) + "</label>"; }).join("") + "</fieldset>";
     b += '<div class="gm-opts"><label class="app-check gm-switch"><input type="checkbox" data-gm-dm-timer' + (s.timer ? " checked" : "") + "> " + esc(G(g, "timerOn")) + '</label><p class="sl2-small">' + esc(G(g, "timerNote")) + "</p></div>";
       b += '<button type="button" class="btn primary" data-gm="dm-start"' + (tp && s.side ? "" : " disabled") + '>' + esc(G(g,"startRound")) + ' →</button>';
-      return frame(tx(g.title), b, "debate-me");
+      if (!i) b = storyArt(g.id) + b;
+    return frame(tx(g.title), b, "debate-me");
     }
     if (tp && s.side) {
       var tmr = function (k) { return s.timer ? (T && T.kind === k ? timerBox(k, G(g, k === "dm1" ? "step1" : "step3")) : '<p class="sl2-btns"><button type="button" class="btn" data-gm="dm-timer" data-k="' + k + '">' + esc(G(g, "startTimer")) + "</button></p>") + (s.timeUp === k ? '<p class="gm-note">' + esc(G(g, "timeUp")) + "</p>" : "") : ""; };
@@ -327,19 +335,157 @@
     return frame(tx(g.title), b, "debate-me");
   }
 
+  /* ---------- 6-8. Connect the Dots, In the News Today, End Lines (private checkpoints, Dec 22, 2026; draft) ----------
+     Mr. Bennett asked for these three. Each has its own file (data/games/<id>.json) and shares the helpers below.
+     State and notes live in page memory only (never stored or sent); notes clear on Start over, a new draw or leaving the game.
+     Timers follow the site's own "use timers" choice. No microphone, score or live AI. */
+  var STORY = { "connect-dots": "cd", "news-today": "nt", "end-lines": "el" };
+  function resetStory(gid) {
+    var g = game(gid) || {}, len = g.speakDefault || 60;
+    if (gid === "connect-dots") S.cd = { step: "draw", count: 2, words: [], think: g.thinkDefault || 30, len: len, help: false, example: false };
+    if (gid === "news-today") S.nt = { step: "draw", kind: null, story: null, seen: [], notes: {}, keys: {}, hit: {}, len: len, help: false };
+    if (gid === "end-lines") S.el = { step: "draw", line: null, seen: [], notes: {}, len: len, help: false };
+  }
+  Object.keys(STORY).forEach(resetStory);
+  function storyNow() { var v = doc.querySelector(".gm-view"), gid = v && v.getAttribute("data-gm-game"); return STORY[gid] ? { id: gid, g: game(gid), s: S[STORY[gid]] } : null; }
+  function gBtn(act, label, primary, extra) { return '<button type="button" class="btn' + (primary ? " primary" : "") + '" data-gm="' + act + '"' + (extra || "") + ">" + esc(label) + "</button>"; }
+  function gBtns(list) { return '<p class="sl2-btns">' + list.join(" ") + "</p>"; }
+  function gStep(head, body) { return '<section class="gm-step" aria-labelledby="gm-st"><h2 class="sl2-h2" id="gm-st" tabindex="-1">' + esc(head) + "</h2>" + body + "</section>"; }
+  function gPath(g, steps, now) {
+    var i = steps.indexOf(now);
+    return '<ol class="dm-path gm-path" style="--n:' + steps.length + '">' + steps.map(function (k, j) { return "<li" + (i === j ? ' aria-current="step"' : "") + ">" + (j < i ? "✓ " : (j + 1) + " ") + esc(G(g, "p" + (j + 1))) + "</li>"; }).join("") + "</ol>";
+  }
+  function gHelp(g, s) {
+    return gBtns([gBtn("st-help", G(g, "starterShow"), false, ' aria-expanded="' + s.help + '"')]) +
+      (s.help ? '<div class="gm-frame"><p class="gm-frame-h">' + esc(G(g, "starterHead")) + "</p><ul>" + g.text.starters.map(function (x) { return "<li>" + esc(tx(x)) + "</li>"; }).join("") + "</ul></div>" : "");
+  }
+  function gSelect(attr, label, opts, val) {
+    return "<p><label>" + esc(label) + " <select " + attr + ">" + opts.map(function (n) { return '<option value="' + n + '"' + (n === val ? " selected" : "") + ">" + n + " " + esc(U("seconds")) + "</option>"; }).join("") + "</select></label></p>";
+  }
+  function gTell(g, s, before) {   // the speaking step, the same in all three games
+    var b = "<p>" + esc(G(g, "speakLead")) + "</p>" + (s.thinkOver ? '<p class="gm-note">' + esc(G(g, "thinkOver")) + "</p>" : "") + (before || "");
+    if (!timersOn()) b += "<p>" + esc(U("untimed")) + "</p>" + gBtns([gBtn("st-done", G(g, "done"), true)]);
+    else if (T && T.kind === "st-speak") b += timerBox("st-speak", G(g, "lenLabel"));
+    else b += gSelect("data-gm-len", G(g, "lenLabel"), g.speakOptions, s.len) + gBtns([gBtn("st-speak", G(g, "startSpeak"), true), gBtn("st-done", G(g, "done"))]);
+    return gStep(G(g, "speakNow"), b + gHelp(g, s));
+  }
+  function gFoot(g, s) { return '<p class="sl2-btns gm-restart">' + (s.step === "draw" ? "" : gBtn("st-back", "← " + G(g, "back")) + " ") + gBtn("restart", U("startOver")) + "</p>"; }
+  function storyArt(id) {
+    if (!id) return "";
+    return '<img class="story-art" width="1236" height="412" alt="" src="media/arcade/' + id + '.webp">';
+  }
+  function gIntro(g) { return storyArt(g.id) + gameLabel(g) + '<p class="sl2-lead">' + esc(tx(g.blurb)) + "</p>" + timerToggle(); }
+  function gNotes(g, s) {
+    return '<div class="gm-boxes">' + g.boxes.map(function (x) {
+      return '<p class="gm-notes"><label for="gm-n-' + x.id + '">' + esc(tx(x.q)) + '</label><span class="sl2-small" id="gm-nh-' + x.id + '">' + esc(tx(x.h)) + '</span><textarea id="gm-n-' + x.id + '" rows="2" maxlength="160" data-gm-note="' + x.id + '" autocomplete="off" spellcheck="true" aria-describedby="gm-nh-' + x.id + '">' + esc(s.notes[x.id]) + "</textarea></p>";
+    }).join("") + '</div><p class="sl2-small">' + esc(G(g, "notesHint")) + "</p>";
+  }
+
+  /* 6. Connect the Dots: every word comes from a different group, so the words are really unrelated. */
+  function cdPick(g, have) {
+    var used = have.map(function (i) { return g.words[i].k; }), last = S.cd.last || [], pool = [];
+    g.words.forEach(function (w, i) { if (used.indexOf(w.k) < 0 && last.indexOf(i) < 0) pool.push(i); });
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function cdDraw(g, s) { s.last = s.words; s.words = []; while (s.words.length < s.count) s.words.push(cdPick(g, s.words)); }
+  function connectDots() {
+    var g = game("connect-dots"), s = S.cd, b = gPath(g, ["draw", "think", "speak", "wrap"], s.step);
+    if (s.step === "draw") {
+      b += gIntro(g) + '<fieldset class="app-fs gm-fs gm-counts"><legend>' + esc(G(g, "howMany")) + "</legend>" + g.counts.map(function (n) { return '<label class="app-radio"><input type="radio" name="gm-count" value="' + n + '" data-gm-count' + (s.count === n ? " checked" : "") + "> " + n + "</label>"; }).join("") + '<p class="sl2-small">' + esc(G(g, "countHint")) + "</p></fieldset>" +
+        gBtns([gBtn("cd-draw", G(g, "draw"), true), gBtn("cd-example", G(g, "exampleShow"), false, ' aria-expanded="' + s.example + '"')]) +
+        (s.example ? '<div class="gm-frame"><p class="gm-frame-h">' + esc(G(g, "exampleHead")) + '</p><p class="gm-ex">' + esc(G(g, "example")) + "</p></div>" : "");
+    } else {
+      b += '<section class="gm-prompt" aria-labelledby="gm-ph"><p class="app-eyebrow" id="gm-ph">' + esc(G(g, "yourWords")) + '</p><ul class="gm-dots" id="gm-prompt" tabindex="-1">' + s.words.map(function (i) { return "<li>" + esc(tx(g.words[i].w)) + "</li>"; }).join("") + "</ul>" +
+        (s.step === "think" ? gBtns([gBtn("cd-draw", G(g, "drawAnother"))]) : "") + "</section>";
+      if (s.step === "think") b += gStep(G(g, "thinkHead"), "<p>" + esc(G(g, "thinkLead")) + "</p>" +
+        (!timersOn() ? "<p>" + esc(U("untimed")) + "</p>" + gBtns([gBtn("st-ready", G(g, "ready"), true)]) :
+          T && T.kind === "st-think" ? timerBox("st-think", G(g, "thinkTime")) :
+            gSelect("data-gm-st-think", G(g, "thinkTime"), g.thinkOptions, s.think) + gBtns([gBtn("st-think", G(g, "startThink"), true), gBtn("st-ready", G(g, "ready"))])) + gHelp(g, s));
+      if (s.step === "speak") b += gTell(g, s);
+      if (s.step === "wrap") b += gStep(G(g, "wrapHead"), "<p>" + esc(G(g, "wrap")) + "</p>" + gBtns([gBtn("cd-draw", G(g, "drawAnother"), true), gBtn("st-again", G(g, "again"))].concat(s.words.length < 4 ? [gBtn("cd-add", G(g, "addWord"))] : [])));
+    }
+    return frame(tx(g.title), b + gFoot(g, s), "connect-dots");
+  }
+
+  /* 7. In the News Today: six facts, then up to three keywords from each, then the report from the keywords only. */
+  function ntWords(v) { return String(v || "").trim().split(/\s+/).map(function (w) { return w.replace(/^[^\p{L}\p{N}$]+|[^\p{L}\p{N}%]+$/gu, ""); }).filter(Boolean); }
+  function ntKeys(s, id) { var w = ntWords(s.notes[id]); return (s.keys[id] || []).slice().sort(function (a, b) { return a - b; }).map(function (i) { return w[i]; }).filter(Boolean); }
+  function newsToday() {
+    var g = game("news-today"), s = S.nt, b = gPath(g, ["draw", "plan", "keys", "speak", "wrap"], s.step);
+    var typed = g.boxes.some(function (x) { return ntWords(s.notes[x.id]).length; });
+    if (s.step === "draw") b += gIntro(g);
+    if (!s.kind) b += gStep(G(g, "choose"), gBtns([gBtn("nt-draw", G(g, "practice"), true), gBtn("nt-real", G(g, "real"))]));
+    else if (s.step !== "speak") b += '<section class="gm-prompt" aria-labelledby="gm-ph"><p class="app-eyebrow" id="gm-ph">' + esc(G(g, "yourStory")) + '</p><p class="gm-big" id="gm-prompt" tabindex="-1">' + esc(s.kind === "real" ? G(g, "realHead") : tx(g.stories[s.story])) + "</p>" +
+      (s.step === "draw" || s.step === "plan" ? "<p>" + esc(G(g, s.kind === "real" ? "realNote" : "practiceNote")) + "</p>" : "") +
+      (s.step === "draw" ? gBtns([gBtn("nt-plan", G(g, "toPlan"), true)].concat(s.kind === "real" ? [gBtn("nt-draw", G(g, "practice"))] : [gBtn("nt-draw", G(g, "drawAnother")), gBtn("nt-real", G(g, "real"))])) : "") + "</section>";
+    if (s.step === "plan") b += gStep(G(g, "planHead"), "<p>" + esc(G(g, "planLead")) + "</p>" + gNotes(g, s) + gBtns([gBtn("nt-keys", G(g, "toKeys"), true)]));
+    if (s.step === "keys") b += gStep(G(g, "keysHead"), (typed ? "<p>" + esc(G(g, "keysLead")) + '</p><div class="gm-boxes">' + g.boxes.map(function (x) {
+      var w = ntWords(s.notes[x.id]), on = s.keys[x.id] || [];
+      return '<div class="gm-keybox" role="group" aria-labelledby="gm-k-' + x.id + '"><h3 class="gm-cap" id="gm-k-' + x.id + '">' + esc(tx(x.q)) + (w.length ? ' <small class="key-count">' + on.length + ' / ' + g.maxKeys + '</small>' : '') + "</h3>" + (w.length ? '<p class="gm-words">' + w.map(function (t, i) { var k = on.indexOf(i) >= 0; return '<button type="button" class="btn' + (k ? " primary" : "") + '" aria-pressed="' + k + '" data-gm="nt-key" data-box="' + x.id + '" data-i="' + i + '">' + (k ? '<span aria-hidden="true">✓ </span>' : "") + esc(t) + "</button>"; }).join(" ") + "</p>" : '<p class="sl2-small">' + esc(G(g, "keysEmpty")) + "</p>") +
+        (s.full === x.id ? '<p class="gm-note">' + esc(G(g, "keysFull")) + "</p>" : "") + "</div>";
+    }).join("") + "</div>" : "<p>" + esc(G(g, "keysPaper")) + "</p>") + gBtns([gBtn("st-ready", G(g, "toReport"), true)]));
+    if (s.step === "speak") b += gTell(g, s, '<div class="gm-cue"><p class="gm-cap">' + esc(G(g, "yourKeys")) + "</p><dl>" + g.boxes.map(function (x) { var k = ntKeys(s, x.id); return "<div><dt>" + esc(tx(x.q)) + "</dt><dd>" + (k.length ? esc(k.join(" · ")) : "—") + "</dd></div>"; }).join("") + "</dl></div>");
+    if (s.step === "wrap") b += gStep(G(g, "wrapHead"), '<fieldset class="app-fs gm-fs gm-checks"><legend>' + esc(G(g, "wrap")) + "</legend>" + g.boxes.map(function (x) { return '<label class="app-check"><input type="checkbox" value="' + x.id + '" data-gm-hit' + (s.hit[x.id] ? " checked" : "") + "> " + esc(tx(x.q)) + "</label>"; }).join("") + "</fieldset><p>" + esc(G(g, "wrapFollow")) + "</p>" + gBtns([gBtn("st-again", G(g, "again"), true), gBtn("nt-new", G(g, "newStory"))]));
+    return frame(tx(g.title), b + gFoot(g, s), "news-today");
+  }
+
+  /* 8. End Lines: the planner starts at the end of the story; the plan is then shown in telling order. */
+  function endLines() {
+    var g = game("end-lines"), s = S.el, b = gPath(g, ["draw", "plan", "speak", "wrap"], s.step);
+    if (s.step === "draw") b += gIntro(g) + gBtns([gBtn("el-draw", G(g, "draw"), true)]);
+    else {
+      var line = tx(g.lines[s.line]);
+      b += '<section class="gm-prompt" aria-labelledby="gm-ph"><p class="app-eyebrow" id="gm-ph">' + esc(G(g, "yourLine")) + '</p><p class="gm-big" id="gm-prompt" tabindex="-1">' + esc(es() ? "«" + line.replace(/\.$/, "") + "»." : "“" + line + "”") + "</p>" + (s.step === "plan" ? gBtns([gBtn("el-draw", G(g, "drawAnother"))]) : "") + "</section>";
+      if (s.step === "plan") b += gStep(G(g, "planHead"), "<p>" + esc(G(g, "planLead")) + "</p><p>" + esc(G(g, "privacy")) + "</p>" + gNotes(g, s) + gBtns([gBtn("st-ready", G(g, "ready"), true)]));
+      if (s.step === "speak") {
+        var rows = ["start", "turn", "before"].map(function (id) { return g.boxes.filter(function (x) { return x.id === id; })[0]; }).filter(function (x) { return (s.notes[x.id] || "").trim(); });
+        b += gTell(g, s, rows.length ? '<div class="gm-cue gm-plan"><p class="gm-cap">' + esc(G(g, "yourPlan")) + "</p><dl>" + rows.map(function (x) { return "<div><dt>" + esc(tx(x.q)) + "</dt><dd>" + esc(s.notes[x.id].trim()) + "</dd></div>"; }).join("") + "</dl></div>" : "");
+      }
+      if (s.step === "wrap") b += gStep(G(g, "wrapHead"), "<p>" + esc(G(g, "wrap")) + "</p>" + gBtns([gBtn("st-again", G(g, "again"), true), gBtn("el-revise", G(g, "revise")), gBtn("el-draw", G(g, "drawAnother"))]));
+    }
+    return frame(tx(g.title), b + gFoot(g, s), "end-lines");
+  }
+  function storyClick(a, t) {   // true when the click belonged to one of these three games
+    var c = storyNow(); if (!c) return false; var g = c.g, s = c.s;
+    var go = function (step, sel) { stopTimer(); s.step = step; s.thinkOver = false; s.full = null; rerender(sel || "#gm-st"); };
+    var end = function (skipped) { s.step = "wrap"; if (!skipped) say(G(g, "speakOver")); focusSel("#gm-st"); };
+    switch (a) {
+      case "st-help": s.help = !s.help; rerender("[data-gm='st-help']"); return true;
+      case "st-think": startTimer("st-think", s.think, function (skipped) { s.step = "speak"; s.thinkOver = !skipped; if (!skipped) say(G(g, "thinkOver")); focusSel("#gm-st"); }); return true;
+      case "st-ready": go("speak"); return true;
+      case "st-speak": s.thinkOver = false; startTimer("st-speak", s.len, end); return true;
+      case "st-done": go("wrap"); return true;
+      case "st-again": s.hit = {}; go("speak"); return true;
+      case "st-back": var order = c.id === "connect-dots" ? ["draw", "think", "speak", "wrap"] : c.id === "news-today" ? ["draw", "plan", "keys", "speak", "wrap"] : ["draw", "plan", "speak", "wrap"], to = order[Math.max(0, order.indexOf(s.step) - 1)]; go(to, to === "draw" ? "#gm-h" : "#gm-st"); return true;
+      case "cd-draw": cdDraw(g, s); go("think", "#gm-prompt"); return true;
+      case "cd-add": s.words = s.words.concat(cdPick(g, s.words)); s.count = s.words.length; go("think", "#gm-prompt"); say(G(g, "added")); return true;
+      case "cd-example": s.example = !s.example; rerender("[data-gm='cd-example']"); return true;
+      case "nt-draw": case "nt-real": s.kind = a === "nt-real" ? "real" : "practice"; if (s.kind === "practice") s.story = draw(g.stories, s.seen); s.notes = {}; s.keys = {}; s.hit = {}; go("draw", "#gm-prompt"); return true;
+      case "nt-plan": go("plan"); return true;
+      case "nt-keys": go("keys"); return true;
+      case "nt-key": var id = t.getAttribute("data-box"), i = Number(t.getAttribute("data-i")), k = s.keys[id] = s.keys[id] || [], at = k.indexOf(i); s.full = null;
+        if (at >= 0) k.splice(at, 1); else if (k.length < g.maxKeys) k.push(i); else { s.full = id; say(G(g, "keysFull")); }
+        rerender("[data-gm='nt-key'][data-box='" + id + "'][data-i='" + i + "']"); return true;
+      case "nt-new": s.kind = null; s.notes = {}; s.keys = {}; s.hit = {}; go("draw"); return true;
+      case "el-draw": s.line = draw(g.lines, s.seen); s.notes = {}; go("plan", "#gm-prompt"); return true;
+      case "el-revise": go("plan"); return true;
+    }
+    return false;
+  }
+
   /* ---------- route ---------- */
-  var VIEWS = { impromptu: impromptu, "switch-sides": switchSides, "back-to-back": backToBack, "tongue-twisters": tongueTwisters, "debate-me": debateMe };
+  var VIEWS = { impromptu: impromptu, "switch-sides": switchSides, "back-to-back": backToBack, "tongue-twisters": tongueTwisters, "debate-me": debateMe, "connect-dots": connectDots, "news-today": newsToday, "end-lines": endLines };
   var lastGame = null;
   X.addRoute("games", {
     view: function (r) {
       if (!D) return '<div class="wrap sl2 app-view" id="sl2-main"><p class="sl2-small" role="status">…</p></div>';
       var id = r.args && r.args[0];
-      if (id !== lastGame) { if (T) stopTimer(); if (lastGame === "debate-me") { resetDm(); } lastGame = id; }   // leaving a game stops its timer; Debate Me notes clear
+      if (id !== lastGame) { if (T) stopTimer(); if (lastGame === "debate-me") { resetDm(); } if (STORY[lastGame]) resetStory(lastGame); lastGame = id; }   // leaving a game stops its timer; Debate Me notes clear
       return id && VIEWS[id] && game(id) && !r.args[1] ? VIEWS[id]() : hub();
     },
     after: function () { var f = doc.querySelector("[data-gm-focus]"); if (f) f.removeAttribute("data-gm-focus"); }
   });
-  root.addEventListener("hashchange", function () { if (!/^#\/games\//.test(location.hash) && T) stopTimer(); if (lastGame === "debate-me" && location.hash !== "#/games/debate-me") resetDm(); });
+  root.addEventListener("hashchange", function () { if (!/^#\/games\//.test(location.hash) && T) stopTimer(); if (lastGame === "debate-me" && location.hash !== "#/games/debate-me") resetDm(); if (STORY[lastGame] && location.hash !== "#/games/" + lastGame) resetStory(lastGame); });
 
   function rerender(sel) { X.refresh(); if (sel) focusSel(sel); }
   doc.addEventListener("click", function (e) {
@@ -347,7 +493,8 @@
     var a = t.getAttribute("data-gm"), si = S.imp, sw = S.ws, sb = S.b2b, gi = game("impromptu"), gw = game("switch-sides");
     if (a === "pause" && T) { if (T.paused) { T.end = Date.now() + T.left; T.paused = false; } else { T.left = T.end - Date.now(); T.paused = true; } rerender("[data-gm='pause']"); return; }
     if (a === "skiptimer" && T) { var f = T.onEnd; stopTimer(); if (f) f(true); rerender("#gm-st, #gm-r1, #gm-r2"); return; }
-    if (a === "restart") { stopTimer(); var gid = doc.querySelector(".gm-view").getAttribute("data-gm-game"); if (gid === "impromptu") resetImp(); if (gid === "switch-sides") resetWs(); if (gid === "back-to-back") resetB2b(); if (gid === "tongue-twisters") resetTt(); if (gid === "debate-me") resetDm(true); rerender("#gm-h"); say(U("startOver")); return; }
+    if (a === "restart") { stopTimer(); var gid = doc.querySelector(".gm-view").getAttribute("data-gm-game"); if (gid === "impromptu") resetImp(); if (gid === "switch-sides") resetWs(); if (gid === "back-to-back") resetB2b(); if (gid === "tongue-twisters") resetTt(); if (gid === "debate-me") resetDm(true); if (STORY[gid]) resetStory(gid); rerender("#gm-h"); say(U("startOver")); return; }
+    if (storyClick(a, t)) return;   // Connect the Dots, In the News Today, End Lines
     // Impromptu Lab
     if (a === "imp-draw") { stopTimer(); si.prompt = draw(topics(), si.seen); si.step = "think"; si.thinkOver = false; si.timeUp = false; rerender("#gm-prompt"); return; }
     if (a === "imp-again") { si.step = "think"; si.thinkOver = false; si.timeUp = false; rerender("#gm-st"); return; }
@@ -389,6 +536,11 @@
   doc.addEventListener("change", function (e) {
     var t = e.target; if (!doc.querySelector(".gm-view")) return;
     if (t.matches("[data-gm-timers]")) { setTimers(t.checked); if (!t.checked) stopTimer(); rerender("[data-gm-timers]"); return; }
+    var c = storyNow();
+    if (c && t.matches("[data-gm-count]")) { c.s.count = Number(t.value); return; }
+    if (c && t.matches("[data-gm-st-think]")) { c.s.think = Number(t.value); return; }
+    if (c && t.matches("[data-gm-len]")) { c.s.len = Number(t.value); return; }
+    if (c && t.matches("[data-gm-hit]")) { c.s.hit[t.value] = t.checked; return; }
     if (t.matches("[data-gm-think]")) { S.imp.think = Number(t.value) || 30; return; }
     if (t.matches("[data-gm-alone]")) { S.ws.alone = t.checked; rerender("[data-gm-alone]"); return; }
     if (t.matches("[data-gm-ver]")) { var r = S.b2b.role; resetB2b(); S.b2b.version = t.value; S.b2b.role = r; rerender("[data-gm-ver][value='" + t.value + "']"); return; }
@@ -402,7 +554,8 @@
   });
 
   // Debate Me notes: kept in page memory while typing (never stored or sent), so a re-render does not lose them.
-  doc.addEventListener("input", function (e) { var t = e.target; if (t && t.matches && t.matches("[data-gm-dm-notes]")) S.dm.notes[t.getAttribute("data-gm-dm-notes")] = t.value; });
+  doc.addEventListener("input", function (e) { var t = e.target; if (t && t.matches && t.matches("[data-gm-dm-notes]")) S.dm.notes[t.getAttribute("data-gm-dm-notes")] = t.value;
+    var c = t && t.matches && t.matches("[data-gm-note]") && storyNow(); if (c) { var id = t.getAttribute("data-gm-note"); c.s.notes[id] = t.value; if (c.s.keys) c.s.keys[id] = []; } });
   /* Combined private review build (Dec 12, 2026): the full site's header has no Speech Games link (on the Module 1 preview,
      js/beta.js adds it), so add one here, labelled in the reader's language. */
   function navLink() {
@@ -434,10 +587,19 @@
     "@media (max-width:480px){.gm-view .gm-tt-phrase{font-size:1.35rem}.gm-view .gm-chunk-now{font-size:1.6rem}}" +
     ".dm-recap{padding:12px 16px;margin:12px 0;border-inline-start:4px solid var(--m1,#6241cb);overflow-wrap:anywhere}.dm-recap p{margin:4px 0;white-space:pre-wrap}" +
     ".dm-path,.dm-pair{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.gm-view .dm-path{padding:0;list-style:none;grid-template-columns:repeat(4,minmax(0,1fr));font-size:.9rem;font-weight:650}.dm-path li{border-top:5px solid var(--app-line,#dad6ed);padding:8px 0}.dm-path [aria-current]{border-color:var(--m1,#6241cb);font-weight:850}.gm-view[data-gm-game=debate-me] .app-radio{display:flex;align-items:center;gap:12px;border:1px solid var(--app-line,#dad6ed);border-radius:14px;padding:14px;margin:7px 0;cursor:pointer}.gm-view[data-gm-game=debate-me] .app-radio:has(:checked){outline:2px solid var(--m1,#6241cb)}.dm-pair>*{min-width:0}@media(max-width:740px){.dm-pair{grid-template-columns:1fr}.gm-view .dm-path{font-size:.77rem;gap:5px;overflow-wrap:anywhere}}" +
+    // Connect the Dots, In the News Today, End Lines (Dec 22, 2026)
+    ".gm-view .gm-path{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}.gm-view .gm-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px 18px}.gm-view .gm-notes .sl2-small{margin:0}" +
+    ".gm-view .gm-dots{list-style:none;padding:0;margin:8px 0 12px;display:flex;flex-wrap:wrap;gap:10px 34px}.gm-view .gm-dots li{position:relative;font-size:1.35rem;font-weight:700;line-height:1.3;padding:10px 16px;border:2px solid var(--m1,#14666C);border-radius:14px;background:var(--app-surface,#fff)}.gm-view .gm-dots li+li::before{content:'';position:absolute;right:100%;top:50%;width:34px;margin-right:2px;border-top:3px dotted var(--m1,#14666C)}" +
+    ".gm-view select[data-gm-len],.gm-view select[data-gm-st-think]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--app-line,#999);border-radius:10px;background:var(--app-surface,#fff);color:inherit}.gm-view .gm-counts .app-radio{display:inline-flex;align-items:center;min-height:44px;margin-inline-end:22px}@media(max-width:360px){.gm-view .gm-path{font-size:.68rem;gap:4px}}" +
+    ".gm-view .gm-frame .gm-ex{font-weight:400;line-height:1.55}.gm-view .gm-keybox{min-width:0}.gm-view .gm-words{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.gm-view .gm-words .btn{min-height:44px;max-width:100%;overflow-wrap:anywhere}" +
+    ".gm-view .gm-cue{border:2px solid var(--app-line,#999);border-radius:14px;padding:10px 16px;margin:12px 0;background:var(--app-surface,transparent)}.gm-view .gm-cue dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 18px;margin:6px 0}.gm-view .gm-cue dt{font-weight:700;font-size:.9rem}.gm-view .gm-cue dd{margin:0;font-size:1.15rem;overflow-wrap:anywhere}.gm-view .gm-plan dl{grid-template-columns:1fr}" +
+    ".gm-view .gm-checks .app-check{display:inline-flex;align-items:center;min-height:44px;margin-inline-end:18px}@media(max-width:480px){.gm-view .gm-dots{flex-direction:column;gap:22px}.gm-view .gm-dots li+li::before{right:auto;left:28px;top:-24px;width:0;height:22px;margin:0;border-top:0;border-left:3px dotted var(--m1,#14666C)}}" +
     // Debate Me: the practice opponent's card, rebuttal starters, optional notes
     ".gm-view .gm-opponent{border:2px dashed var(--app-line,#999);border-radius:14px;padding:12px 16px;margin:8px 0;background:var(--app-surface,transparent)}.gm-view .gm-opp-t{font-size:1.15rem;line-height:1.5;margin:4px 0}" +
     ".gm-view .gm-starters{list-style:none;padding:6px 12px}.gm-view .gm-starters li{margin:4px 0;font-weight:600}" +
     ".gm-view .gm-notes{display:flex;flex-direction:column;gap:4px;margin:10px 0 2px}.gm-view .gm-notes label{font-weight:600}.gm-view .gm-notes textarea{font:inherit;font-size:16px;min-height:64px;max-width:100%;padding:8px 10px;border:2px solid var(--app-line,#999);border-radius:10px;background:var(--app-surface,#fff);color:inherit}";
+  css.textContent += ".gm-view .story-art{display:block;width:100%;height:auto;aspect-ratio:3;border-radius:12px;margin:0 0 14px}\n.gm-view .gm-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}\n.gm-view .gm-card{min-width:0;padding:16px;border-radius:18px}\n.gm-view .gm-card h2{font-size:1.24rem;line-height:1.2;letter-spacing:-.025em;margin-bottom:4px}\n.gm-view .gm-card .gm-badge{align-self:flex-start}\n.gm-view .gm-card p{margin:8px 0 16px}\n.gm-view .gm-card p:last-child{padding-top:8px}\n.gm-view .gm-card .btn{width:100%}\n.gm-view .gm-card:focus-within{outline:3px solid #927bff;outline-offset:3px}\n@media(max-width:900px){.gm-view .gm-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:590px){.gm-view .gm-cards{grid-template-columns:minmax(0,1fr)}}\n .gm-view>.story-art{max-width:540px;margin:15px auto}\n";
+  css.textContent += ".gm-view .gm-card:has(.story-art){display:flex;flex-direction:column}\n.gm-view .gm-card:has(.story-art)>p:last-child{margin-top:auto;margin-bottom:0}\n.gm-view .gm-card:has(.story-art) .btn{display:block;text-align:center}\n.gm-view .key-count{float:right;font-size:.9rem;font-variant-numeric:tabular-nums}\n.gm-view:has(.gm-path) :is(.btn,select,textarea,.gm-keybox,.gm-cue,.gm-fs,.gm-step){min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}\n.gm-view:has(.gm-path) :is(button,select){min-height:44px}\n.gm-view:has(.gm-path) .gm-path li[aria-current]{font-weight:800;text-decoration:underline;text-underline-offset:4px}\n@media(max-width:600px){.gm-view:has(.gm-path) h1{font-size:1.65rem;margin:.45em 0}.gm-view:has(.gm-path) .gm-path{display:flex;flex-wrap:wrap;gap:6px}.gm-view:has(.gm-path) .gm-path li{flex:auto;font-size:.87rem}.gm-view:has(.gm-path) .gm-boxes{grid-template-columns:1fr}}\n";
   doc.head.appendChild(css);
   root.SLGames = { ready: ready };
 })(window);

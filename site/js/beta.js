@@ -250,7 +250,7 @@
     if (p[0] === "finish" && root.SLFinish && root.SLFinish.allowed(p)) return true;  // Dec 18 PRIVATE pilot: module finish line and certificates (js/finish.js)
     if (h === "#/calendar") return true;
     if (p[0] === "preferences" && !p[1]) return true;
-    if (p[0] === "games" && (!p[1] || /^(impromptu|switch-sides|back-to-back|tongue-twisters)$/.test(p[1]) || (p[1] === "debate-me" && SCOPE && SCOPE.draftGames && SCOPE.draftGames.games.indexOf("debate-me") >= 0)) && !p[2]) return true;   // checkpoint 2: Games (js/games.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
+    if (p[0] === "games" && (!p[1] || /^(impromptu|switch-sides|back-to-back|tongue-twisters|connect-dots|news-today|end-lines)$/.test(p[1]) || (p[1] === "debate-me" && SCOPE && SCOPE.draftGames && SCOPE.draftGames.games.indexOf("debate-me") >= 0)) && !p[2]) return true;   // checkpoint 2: Games (js/games.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
     if (p[0] === "about" && !p[1] && root.SLAbout) return true;                   // checkpoint 3: About Speaking Lab (js/about.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
     if (p[0] === "resources" && !p[1]) return true;                               // Phase 1: Resources (this file's approved-only view)
     // Dec 14 (preview-to-official plan, Checkpoint A): the official site's own Rubrics and Voices of Change sections, hosted
@@ -915,7 +915,7 @@ function open56(){
     if (!/^#\/games\/?$/.test(location.hash)) return;
     var ul = doc.querySelector("#sl2 .gm-cards"); if (!ul || ul.querySelector("[data-m1b-wheel]")) return;
     var e = es() ? 1 : 0, li = doc.createElement("li"); li.className = "app-card gm-card"; li.setAttribute("data-m1b-wheel", "");
-    li.innerHTML = '<span class="gm-mark" aria-hidden="true" style="background:#eee9ff;overflow:hidden"><img src="media/arcade/topic-wheel.webp" width="74" height="74" style="display:block;width:100%;height:100%" alt=""></span><h2 class="sl2-h2">' + esc(GTX.wheelH[e]) + "</h2><p>" + esc(GTX.wheelD[e]) + '</p><p><a class="btn primary" href="#/labs/implab">' + esc(GTX.wheelGo[e]) + "</a></p>";
+    li.innerHTML = '<img class="story-art" width="1236" height="412" alt="" src="media/arcade/wheel.webp"><h2 class="sl2-h2">' + esc(GTX.wheelH[e]) + "</h2><p>" + esc(GTX.wheelD[e]) + '</p><p><a class="btn primary" href="#/labs/implab">' + esc(GTX.wheelGo[e]) + "</a></p>";
     ul.appendChild(li);
   }
   var GTX = { wheelH: ["Impromptu Speaking Challenge: the wheel", "Reto de discurso improvisado: la ruleta"], wheelD: ["The original wheel: spin for a topic, plan with the timer, speak, then reflect.", "La ruleta original: gira para obtener un tema, planea con el temporizador, habla y luego reflexiona."], wheelGo: ["Spin the wheel", "Girar la ruleta"] };   // draft wording

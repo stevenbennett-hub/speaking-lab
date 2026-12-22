@@ -1,0 +1,652 @@
+{
+ "$comment": "Connect the Dots / Une los puntos (private checkpoint, Dec 22, 2026). Draw two, three or four words from different groups and tell a 1-2 minute story that links them. Skill: transitions. No microphone, score, storage, network or live AI. Original prompts written for Speaking Lab.",
+ "schema": 1,
+ "status": "draft",
+ "review": {
+  "en": "draft",
+  "es": "draft"
+ },
+ "reviewBasis": {
+  "publicPreview": "pending: Mr. Bennett asked for this game and its preview release on Dec 22, 2026; its exact wording is not yet approved",
+  "fluentSpanish": "pending: independent fluent Spanish review has not been done",
+  "scope": "development preview only, labelled as a draft, after ChatGPT's review (see data/preview-scope.json); not student-use or stable-release clearance"
+ },
+ "game": {
+  "id": "connect-dots",
+  "title": {
+   "en": "Connect the Dots",
+   "es": "Une los puntos"
+  },
+  "blurb": {
+   "en": "Draw two words that don't belong together. Then tell a short story that connects them.",
+   "es": "Saca dos palabras que no tienen nada que ver. Luego cuenta una historia corta que las conecte."
+  },
+  "draftBadge": {
+   "en": "Draft for review",
+   "es": "Borrador en revisión"
+  },
+  "counts": [
+   2,
+   3,
+   4
+  ],
+  "thinkOptions": [
+   15,
+   30,
+   60
+  ],
+  "thinkDefault": 30,
+  "speakOptions": [
+   60,
+   90,
+   120
+  ],
+  "speakDefault": 60,
+  "words": [
+   {
+    "k": "animal",
+    "w": {
+     "en": "a penguin",
+     "es": "un pingüino"
+    }
+   },
+   {
+    "k": "animal",
+    "w": {
+     "en": "a goldfish",
+     "es": "un pez dorado"
+    }
+   },
+   {
+    "k": "animal",
+    "w": {
+     "en": "an owl",
+     "es": "un búho"
+    }
+   },
+   {
+    "k": "animal",
+    "w": {
+     "en": "a turtle",
+     "es": "una tortuga"
+    }
+   },
+   {
+    "k": "animal",
+    "w": {
+     "en": "an octopus",
+     "es": "un pulpo"
+    }
+   },
+   {
+    "k": "animal",
+    "w": {
+     "en": "a bee",
+     "es": "una abeja"
+    }
+   },
+   {
+    "k": "animal",
+    "w": {
+     "en": "a giraffe",
+     "es": "una jirafa"
+    }
+   },
+   {
+    "k": "animal",
+    "w": {
+     "en": "a cat",
+     "es": "un gato"
+    }
+   },
+   {
+    "k": "food",
+    "w": {
+     "en": "a pizza",
+     "es": "una pizza"
+    }
+   },
+   {
+    "k": "food",
+    "w": {
+     "en": "a watermelon",
+     "es": "una sandía"
+    }
+   },
+   {
+    "k": "food",
+    "w": {
+     "en": "a taco",
+     "es": "un taco"
+    }
+   },
+   {
+    "k": "food",
+    "w": {
+     "en": "a birthday cake",
+     "es": "un pastel de cumpleaños"
+    }
+   },
+   {
+    "k": "food",
+    "w": {
+     "en": "popcorn",
+     "es": "palomitas de maíz"
+    }
+   },
+   {
+    "k": "food",
+    "w": {
+     "en": "a pickle",
+     "es": "un pepinillo"
+    }
+   },
+   {
+    "k": "food",
+    "w": {
+     "en": "hot chocolate",
+     "es": "chocolate caliente"
+    }
+   },
+   {
+    "k": "food",
+    "w": {
+     "en": "a sandwich",
+     "es": "un sándwich"
+    }
+   },
+   {
+    "k": "nature",
+    "w": {
+     "en": "a thunderstorm",
+     "es": "una tormenta"
+    }
+   },
+   {
+    "k": "nature",
+    "w": {
+     "en": "the moon",
+     "es": "la luna"
+    }
+   },
+   {
+    "k": "nature",
+    "w": {
+     "en": "a volcano",
+     "es": "un volcán"
+    }
+   },
+   {
+    "k": "nature",
+    "w": {
+     "en": "a rainbow",
+     "es": "un arcoíris"
+    }
+   },
+   {
+    "k": "nature",
+    "w": {
+     "en": "snow",
+     "es": "la nieve"
+    }
+   },
+   {
+    "k": "nature",
+    "w": {
+     "en": "a river",
+     "es": "un río"
+    }
+   },
+   {
+    "k": "nature",
+    "w": {
+     "en": "a cactus",
+     "es": "un cactus"
+    }
+   },
+   {
+    "k": "nature",
+    "w": {
+     "en": "the wind",
+     "es": "el viento"
+    }
+   },
+   {
+    "k": "home",
+    "w": {
+     "en": "a flashlight",
+     "es": "una linterna"
+    }
+   },
+   {
+    "k": "home",
+    "w": {
+     "en": "a mirror",
+     "es": "un espejo"
+    }
+   },
+   {
+    "k": "home",
+    "w": {
+     "en": "a ladder",
+     "es": "una escalera"
+    }
+   },
+   {
+    "k": "home",
+    "w": {
+     "en": "an alarm clock",
+     "es": "un despertador"
+    }
+   },
+   {
+    "k": "home",
+    "w": {
+     "en": "a pillow",
+     "es": "una almohada"
+    }
+   },
+   {
+    "k": "home",
+    "w": {
+     "en": "a key",
+     "es": "una llave"
+    }
+   },
+   {
+    "k": "home",
+    "w": {
+     "en": "a broom",
+     "es": "una escoba"
+    }
+   },
+   {
+    "k": "home",
+    "w": {
+     "en": "a bathtub",
+     "es": "una bañera"
+    }
+   },
+   {
+    "k": "place",
+    "w": {
+     "en": "a library",
+     "es": "una biblioteca"
+    }
+   },
+   {
+    "k": "place",
+    "w": {
+     "en": "an airport",
+     "es": "un aeropuerto"
+    }
+   },
+   {
+    "k": "place",
+    "w": {
+     "en": "a museum",
+     "es": "un museo"
+    }
+   },
+   {
+    "k": "place",
+    "w": {
+     "en": "a lighthouse",
+     "es": "un faro"
+    }
+   },
+   {
+    "k": "place",
+    "w": {
+     "en": "a castle",
+     "es": "un castillo"
+    }
+   },
+   {
+    "k": "place",
+    "w": {
+     "en": "a farm",
+     "es": "una granja"
+    }
+   },
+   {
+    "k": "place",
+    "w": {
+     "en": "a stadium",
+     "es": "un estadio"
+    }
+   },
+   {
+    "k": "place",
+    "w": {
+     "en": "a bridge",
+     "es": "un puente"
+    }
+   },
+   {
+    "k": "travel",
+    "w": {
+     "en": "a bicycle",
+     "es": "una bicicleta"
+    }
+   },
+   {
+    "k": "travel",
+    "w": {
+     "en": "a school bus",
+     "es": "un autobús escolar"
+    }
+   },
+   {
+    "k": "travel",
+    "w": {
+     "en": "a hot-air balloon",
+     "es": "un globo aerostático"
+    }
+   },
+   {
+    "k": "travel",
+    "w": {
+     "en": "a train",
+     "es": "un tren"
+    }
+   },
+   {
+    "k": "travel",
+    "w": {
+     "en": "an elevator",
+     "es": "un elevador"
+    }
+   },
+   {
+    "k": "travel",
+    "w": {
+     "en": "a skateboard",
+     "es": "una patineta"
+    }
+   },
+   {
+    "k": "travel",
+    "w": {
+     "en": "a map",
+     "es": "un mapa"
+    }
+   },
+   {
+    "k": "travel",
+    "w": {
+     "en": "a taxi",
+     "es": "un taxi"
+    }
+   },
+   {
+    "k": "wear",
+    "w": {
+     "en": "a bow tie",
+     "es": "una corbata de moño"
+    }
+   },
+   {
+    "k": "wear",
+    "w": {
+     "en": "one lost sock",
+     "es": "un calcetín perdido"
+    }
+   },
+   {
+    "k": "wear",
+    "w": {
+     "en": "a cowboy hat",
+     "es": "un sombrero vaquero"
+    }
+   },
+   {
+    "k": "wear",
+    "w": {
+     "en": "a superhero cape",
+     "es": "una capa de superhéroe"
+    }
+   },
+   {
+    "k": "wear",
+    "w": {
+     "en": "sunglasses",
+     "es": "lentes de sol"
+    }
+   },
+   {
+    "k": "wear",
+    "w": {
+     "en": "a backpack",
+     "es": "una mochila"
+    }
+   },
+   {
+    "k": "wear",
+    "w": {
+     "en": "a red scarf",
+     "es": "una bufanda roja"
+    }
+   },
+   {
+    "k": "wear",
+    "w": {
+     "en": "a wristwatch",
+     "es": "un reloj de pulsera"
+    }
+   },
+   {
+    "k": "make",
+    "w": {
+     "en": "a guitar",
+     "es": "una guitarra"
+    }
+   },
+   {
+    "k": "make",
+    "w": {
+     "en": "a paintbrush",
+     "es": "un pincel"
+    }
+   },
+   {
+    "k": "make",
+    "w": {
+     "en": "a yo-yo",
+     "es": "un yoyo"
+    }
+   },
+   {
+    "k": "make",
+    "w": {
+     "en": "a kite",
+     "es": "una cometa"
+    }
+   },
+   {
+    "k": "make",
+    "w": {
+     "en": "a camera",
+     "es": "una cámara"
+    }
+   },
+   {
+    "k": "make",
+    "w": {
+     "en": "a chess set",
+     "es": "un juego de ajedrez"
+    }
+   },
+   {
+    "k": "make",
+    "w": {
+     "en": "a jigsaw puzzle",
+     "es": "un rompecabezas"
+    }
+   },
+   {
+    "k": "make",
+    "w": {
+     "en": "a drum",
+     "es": "un tambor"
+    }
+   }
+  ],
+  "text": {
+   "lenLabel": {
+    "en": "Talk time",
+    "es": "Tiempo para hablar"
+   },
+   "startSpeak": {
+    "en": "Start the timer",
+    "es": "Iniciar el temporizador"
+   },
+   "done": {
+    "en": "I'm done",
+    "es": "Terminé"
+   },
+   "back": {
+    "en": "Back one step",
+    "es": "Volver un paso"
+   },
+   "speakOver": {
+    "en": "Time. Finish your sentence.",
+    "es": "Tiempo. Termina tu oración."
+   },
+   "notesHint": {
+    "en": "Notes are optional. They aren't saved or sent, and they clear when you leave.",
+    "es": "Las notas son opcionales. No se guardan ni se envían, y se borran cuando sales."
+   },
+   "p1": {
+    "en": "Draw",
+    "es": "Saca"
+   },
+   "p2": {
+    "en": "Think",
+    "es": "Piensa"
+   },
+   "p3": {
+    "en": "Tell",
+    "es": "Cuenta"
+   },
+   "p4": {
+    "en": "Reflect",
+    "es": "Reflexiona"
+   },
+   "howMany": {
+    "en": "How many words?",
+    "es": "¿Cuántas palabras?"
+   },
+   "countHint": {
+    "en": "Start with two. Try three or four when you want a challenge.",
+    "es": "Empieza con dos. Prueba con tres o cuatro cuando quieras un reto."
+   },
+   "draw": {
+    "en": "Draw my words",
+    "es": "Sacar mis palabras"
+   },
+   "drawAnother": {
+    "en": "Draw new words",
+    "es": "Sacar palabras nuevas"
+   },
+   "yourWords": {
+    "en": "Your words",
+    "es": "Tus palabras"
+   },
+   "thinkHead": {
+    "en": "Find the link",
+    "es": "Busca la conexión"
+   },
+   "thinkLead": {
+    "en": "What could bring these words into one story? It can be true, made up or silly.",
+    "es": "¿Qué podría juntar estas palabras en una historia? Puede ser real, inventada o chistosa."
+   },
+   "thinkTime": {
+    "en": "Thinking time",
+    "es": "Tiempo para pensar"
+   },
+   "startThink": {
+    "en": "Start thinking time",
+    "es": "Empezar el tiempo para pensar"
+   },
+   "ready": {
+    "en": "I'm ready to talk",
+    "es": "Ya puedo hablar"
+   },
+   "thinkOver": {
+    "en": "Thinking time is over. Start when you're ready.",
+    "es": "Se acabó el tiempo para pensar. Empieza cuando quieras."
+   },
+   "starterShow": {
+    "en": "Show transition phrases (optional)",
+    "es": "Mostrar frases de transición (opcional)"
+   },
+   "starterHead": {
+    "en": "Phrases that connect ideas",
+    "es": "Frases que conectan ideas"
+   },
+   "starters": [
+    {
+     "en": "At first, ___.",
+     "es": "Al principio, ___."
+    },
+    {
+     "en": "Because of that, ___.",
+     "es": "Por eso, ___."
+    },
+    {
+     "en": "Meanwhile, ___.",
+     "es": "Mientras tanto, ___."
+    },
+    {
+     "en": "That reminded me of ___.",
+     "es": "Eso me recordó ___."
+    },
+    {
+     "en": "In the end, ___.",
+     "es": "Al final, ___."
+    }
+   ],
+   "exampleShow": {
+    "en": "Show an example",
+    "es": "Mostrar un ejemplo"
+   },
+   "exampleHead": {
+    "en": "Example: an owl + a pizza",
+    "es": "Ejemplo: un búho + una pizza"
+   },
+   "example": {
+    "en": "At first, I thought nobody was at the door. Then I saw an owl sitting on the step. Because of that, the delivery driver was afraid to come closer. In the end, she slid the pizza through the window, and the owl watched me eat every slice.",
+    "es": "Al principio, pensé que no había nadie en la puerta. Entonces vi un búho sentado en el escalón. Por eso, la repartidora tenía miedo de acercarse. Al final, pasó la pizza por la ventana, y el búho me vio comer cada rebanada."
+   },
+   "speakNow": {
+    "en": "Tell your story out loud",
+    "es": "Cuenta tu historia en voz alta"
+   },
+   "speakLead": {
+    "en": "Use every word. Let your listener hear how you get from one to the next.",
+    "es": "Usa todas las palabras. Haz que se escuche cómo pasas de una a otra."
+   },
+   "wrapHead": {
+    "en": "Listen back in your mind",
+    "es": "Repásala en tu mente"
+   },
+   "wrap": {
+    "en": "How did you move from one word to the next? Say that sentence again, a little more clearly.",
+    "es": "¿Cómo pasaste de una palabra a la siguiente? Di esa oración otra vez, con un poco más de claridad."
+   },
+   "again": {
+    "en": "Try the same words again",
+    "es": "Intentar con las mismas palabras"
+   },
+   "addWord": {
+    "en": "Add one more word",
+    "es": "Agregar una palabra más"
+   },
+   "added": {
+    "en": "One word added.",
+    "es": "Se agregó una palabra."
+   }
+  }
+ }
+}

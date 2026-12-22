@@ -1,0 +1,338 @@
+{
+ "$comment": "In the News Today / Las noticias de hoy (private checkpoint, Dec 22, 2026). Report a small school event as news: plan who, what, when, where, why and how, keep up to three keywords for each, then report from the keywords. Skill: organizing information. No microphone, score, storage, network or live AI. Original prompts written for Speaking Lab.",
+ "schema": 1,
+ "status": "draft",
+ "review": {
+  "en": "draft",
+  "es": "draft"
+ },
+ "reviewBasis": {
+  "publicPreview": "pending: Mr. Bennett asked for this game and its preview release on Dec 22, 2026; its exact wording is not yet approved",
+  "fluentSpanish": "pending: independent fluent Spanish review has not been done",
+  "scope": "development preview only, labelled as a draft, after ChatGPT's review (see data/preview-scope.json); not student-use or stable-release clearance"
+ },
+ "game": {
+  "id": "news-today",
+  "title": {
+   "en": "In the News Today",
+   "es": "Las noticias de hoy"
+  },
+  "blurb": {
+   "en": "Turn a small school event into breaking news. Plan six facts, keep a few keywords, then report it.",
+   "es": "Convierte un pequeño suceso escolar en noticia de última hora. Planea seis datos, quédate con unas palabras clave y da la noticia."
+  },
+  "draftBadge": {
+   "en": "Draft for review",
+   "es": "Borrador en revisión"
+  },
+  "speakOptions": [
+   30,
+   60,
+   90
+  ],
+  "speakDefault": 60,
+  "maxKeys": 3,
+  "stories": [
+   {
+    "en": "The vending machine gives everyone two snacks",
+    "es": "La máquina expendedora le da dos botanas a todo el mundo"
+   },
+   {
+    "en": "A lost backpack turns up in the gym",
+    "es": "Aparece una mochila perdida en el gimnasio"
+   },
+   {
+    "en": "The cafeteria tries a new menu",
+    "es": "La cafetería prueba un menú nuevo"
+   },
+   {
+    "en": "The bell rings ten minutes early",
+    "es": "El timbre suena diez minutos antes"
+   },
+   {
+    "en": "A bird gets into the hallway",
+    "es": "Un pájaro entra al pasillo"
+   },
+   {
+    "en": "The art class paints a new mural",
+    "es": "La clase de arte pinta un mural nuevo"
+   },
+   {
+    "en": "The robotics team fixes the scoreboard",
+    "es": "El equipo de robótica arregla el marcador"
+   },
+   {
+    "en": "The power goes out during lunch",
+    "es": "Se va la luz durante el almuerzo"
+   },
+   {
+    "en": "Someone leaves thank-you notes on every locker",
+    "es": "Alguien deja notas de agradecimiento en todos los casilleros"
+   },
+   {
+    "en": "The library opens a quiet game corner",
+    "es": "La biblioteca abre un rincón de juegos tranquilos"
+   },
+   {
+    "en": "A snowstorm changes the bus schedule",
+    "es": "Una nevada cambia el horario de los autobuses"
+   },
+   {
+    "en": "The school garden grows its first tomatoes",
+    "es": "El huerto escolar da sus primeros tomates"
+   }
+  ],
+  "boxes": [
+   {
+    "id": "who",
+    "q": {
+     "en": "Who?",
+     "es": "¿Quién?"
+    },
+    "h": {
+     "en": "Who was there?",
+     "es": "¿Quién estaba ahí?"
+    }
+   },
+   {
+    "id": "what",
+    "q": {
+     "en": "What?",
+     "es": "¿Qué?"
+    },
+    "h": {
+     "en": "What happened?",
+     "es": "¿Qué pasó?"
+    }
+   },
+   {
+    "id": "when",
+    "q": {
+     "en": "When?",
+     "es": "¿Cuándo?"
+    },
+    "h": {
+     "en": "What day or time?",
+     "es": "¿Qué día o a qué hora?"
+    }
+   },
+   {
+    "id": "where",
+    "q": {
+     "en": "Where?",
+     "es": "¿Dónde?"
+    },
+    "h": {
+     "en": "Which place?",
+     "es": "¿En qué lugar?"
+    }
+   },
+   {
+    "id": "why",
+    "q": {
+     "en": "Why?",
+     "es": "¿Por qué?"
+    },
+    "h": {
+     "en": "What caused it?",
+     "es": "¿Qué lo causó?"
+    }
+   },
+   {
+    "id": "how",
+    "q": {
+     "en": "How?",
+     "es": "¿Cómo?"
+    },
+    "h": {
+     "en": "How did it happen or end?",
+     "es": "¿Cómo ocurrió o terminó?"
+    }
+   }
+  ],
+  "text": {
+   "lenLabel": {
+    "en": "Talk time",
+    "es": "Tiempo para hablar"
+   },
+   "startSpeak": {
+    "en": "Start the timer",
+    "es": "Iniciar el temporizador"
+   },
+   "done": {
+    "en": "I'm done",
+    "es": "Terminé"
+   },
+   "back": {
+    "en": "Back one step",
+    "es": "Volver un paso"
+   },
+   "speakOver": {
+    "en": "Time. Finish your sentence.",
+    "es": "Tiempo. Termina tu oración."
+   },
+   "notesHint": {
+    "en": "Notes are optional. They aren't saved or sent, and they clear when you leave.",
+    "es": "Las notas son opcionales. No se guardan ni se envían, y se borran cuando sales."
+   },
+   "p1": {
+    "en": "Story",
+    "es": "Noticia"
+   },
+   "p2": {
+    "en": "Plan",
+    "es": "Plan"
+   },
+   "p3": {
+    "en": "Keywords",
+    "es": "Claves"
+   },
+   "p4": {
+    "en": "Report",
+    "es": "Informa"
+   },
+   "p5": {
+    "en": "Reflect",
+    "es": "Revisa"
+   },
+   "choose": {
+    "en": "Choose your news",
+    "es": "Elige tu noticia"
+   },
+   "practice": {
+    "en": "Draw a practice story",
+    "es": "Sacar una noticia de práctica"
+   },
+   "real": {
+    "en": "Use something that really happened",
+    "es": "Usar algo que pasó de verdad"
+   },
+   "yourStory": {
+    "en": "Your headline",
+    "es": "Tu titular"
+   },
+   "realHead": {
+    "en": "Something small that happened at school today",
+    "es": "Algo pequeño que pasó hoy en la escuela"
+   },
+   "practiceNote": {
+    "en": "This story is made up. Invent the details.",
+    "es": "Esta noticia es inventada. Imagina los detalles."
+   },
+   "realNote": {
+    "en": "Use only facts you know. Leave out classmates' names and anything private or embarrassing.",
+    "es": "Usa solo datos que conoces. No digas nombres de compañeros ni nada privado o vergonzoso."
+   },
+   "drawAnother": {
+    "en": "Draw another story",
+    "es": "Sacar otra noticia"
+   },
+   "change": {
+    "en": "Choose a different story",
+    "es": "Elegir otra noticia"
+   },
+   "toPlan": {
+    "en": "Plan the report",
+    "es": "Planear el reportaje"
+   },
+   "planHead": {
+    "en": "Plan six facts",
+    "es": "Planea seis datos"
+   },
+   "planLead": {
+    "en": "Type a short answer in each box, or plan on paper. If you don't know a fact, say so in your report.",
+    "es": "Escribe una respuesta corta en cada cuadro, o planea en papel. Si no sabes un dato, dilo en tu reportaje."
+   },
+   "toKeys": {
+    "en": "Make keyword notes",
+    "es": "Hacer notas con palabras clave"
+   },
+   "keysHead": {
+    "en": "Keep only the keywords",
+    "es": "Quédate solo con las palabras clave"
+   },
+   "keysLead": {
+    "en": "Tap up to three words in each box. They will be your notes while you talk.",
+    "es": "Toca hasta tres palabras en cada cuadro. Serán tus notas mientras hablas."
+   },
+   "keysFull": {
+    "en": "Three is the limit. Tap a chosen word to remove it.",
+    "es": "El límite es tres. Toca una palabra elegida para quitarla."
+   },
+   "keysEmpty": {
+    "en": "No note. Say this fact from memory or from your paper.",
+    "es": "Sin nota. Di este dato de memoria o con tu papel."
+   },
+   "keysPaper": {
+    "en": "You haven't typed any notes, so use your paper. Circle one to three keywords for each fact.",
+    "es": "No escribiste notas, así que usa tu papel. Encierra de una a tres palabras clave por dato."
+   },
+   "toReport": {
+    "en": "I'm ready to report",
+    "es": "Ya puedo dar la noticia"
+   },
+   "speakNow": {
+    "en": "You're on the air",
+    "es": "Estás al aire"
+   },
+   "speakLead": {
+    "en": "Look up and tell the story in full sentences. Glance at your keywords only when you need them.",
+    "es": "Levanta la mirada y cuenta la noticia con oraciones completas. Mira tus palabras clave solo cuando las necesites."
+   },
+   "starterShow": {
+    "en": "Show news phrases (optional)",
+    "es": "Mostrar frases de noticiero (opcional)"
+   },
+   "starterHead": {
+    "en": "Sound like a reporter",
+    "es": "Habla como reportero o reportera"
+   },
+   "starters": [
+    {
+     "en": "Good morning. Here's today's top story.",
+     "es": "Buenos días. Esta es la noticia principal de hoy."
+    },
+    {
+     "en": "It happened at ___, when ___.",
+     "es": "Ocurrió en ___, cuando ___."
+    },
+    {
+     "en": "Here's how it happened: ___.",
+     "es": "Así ocurrió: ___."
+    },
+    {
+     "en": "We don't know yet why ___.",
+     "es": "Todavía no sabemos por qué ___."
+    },
+    {
+     "en": "That's the news for today.",
+     "es": "Esas son las noticias de hoy."
+    }
+   ],
+   "yourKeys": {
+    "en": "Your keyword notes",
+    "es": "Tus notas con palabras clave"
+   },
+   "wrapHead": {
+    "en": "Check your report",
+    "es": "Revisa tu reportaje"
+   },
+   "wrap": {
+    "en": "Which questions did your report answer? If you had a partner, ask what they heard.",
+    "es": "¿Qué preguntas respondió tu reportaje? Si tuviste pareja, pregúntale qué escuchó."
+   },
+   "wrapFollow": {
+    "en": "Pick one fact that was missing or unclear. Say it again in one sentence.",
+    "es": "Elige un dato que faltó o no quedó claro. Dilo otra vez en una oración."
+   },
+   "again": {
+    "en": "Report it again",
+    "es": "Dar la noticia otra vez"
+   },
+   "newStory": {
+    "en": "Choose a new story",
+    "es": "Elegir otra noticia"
+   }
+  }
+ }
+}

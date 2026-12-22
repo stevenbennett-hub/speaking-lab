@@ -4153,6 +4153,195 @@
         "scope": "Hispanic Heritage people pictures reviewed in the v9 portrait placement package, for the Heritage Speeches tab on the public development preview only; relayed by Scout",
         "statement": "Looks good, lets move forward with our plan."
       }
+    },
+    {
+      "file": "media/arcade/impromptu.webp",
+      "use": "Decorative Speaking Arcade card for impromptu and game opening",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "f11b6a04bdd9bce0fca1527c38d2a73eed2612713561f5fca313d89a446fe845",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for impromptu and game opening in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for impromptu and game opening in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/arcade/switch-sides.webp",
+      "use": "Decorative Speaking Arcade card for switch-sides and game opening",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "4bc3c554a30ca697f1754161786eceb77610d97afa29dd5bbc26a7a5cb1fa407",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for switch-sides and game opening in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for switch-sides and game opening in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/arcade/back-to-back.webp",
+      "use": "Decorative Speaking Arcade card for back-to-back and game opening",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "0c934173b68aef6be2ed0107cbe3ca90813c0f6ae05ed6368369da6e2c1832c6",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for back-to-back and game opening in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for back-to-back and game opening in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/arcade/tongue-twisters.webp",
+      "use": "Decorative Speaking Arcade card for tongue-twisters and game opening",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "b90f72ca376d9ac1ce3faa4384a88780c85b03b091f7acf7bf2e49b6b29ef565",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for tongue-twisters and game opening in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for tongue-twisters and game opening in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/arcade/debate-me.webp",
+      "use": "Decorative Speaking Arcade card for debate-me and game opening",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "34a072d409bc28062919596a70607c5ab71745aa8500c6d4a8ab204c45491345",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for debate-me and game opening in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for debate-me and game opening in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/arcade/wheel.webp",
+      "use": "Decorative Speaking Arcade card for wheel",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "af2113c871497594b55db37421898cdefebd31de29b9fa207472cd517d6c15f2",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for wheel in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for wheel in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/arcade/connect-dots.webp",
+      "use": "Decorative Speaking Arcade card for connect-dots and game opening",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "0ed82f053edb5ae03ff8195b9bc2dde8858792f173d81c523908848d17ed8d9a",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for connect-dots and game opening in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for connect-dots and game opening in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/arcade/news-today.webp",
+      "use": "Decorative Speaking Arcade card for news-today and game opening",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "6e5e14cb4257d760819ac20307734f6cf90cec653d28dc72a21eefd5affe8bf4",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for news-today and game opening in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for news-today and game opening in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/arcade/end-lines.webp",
+      "use": "Decorative Speaking Arcade card for end-lines and game opening",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "f4a9299946196c5bd9d1aa3b00303fa66a563269e535b83ecefe7ee6746da94b",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for end-lines and game opening in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Decorative Speaking Arcade card for end-lines and game opening in English and Spanish on the development preview only.",
+        "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
+      }
     }
   ]
 }

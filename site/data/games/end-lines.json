@@ -1,0 +1,260 @@
+{
+ "$comment": "End Lines / Frases finales (private checkpoint, Dec 22, 2026). Draw a last line, plan backward from it (just before, start, turning point), then tell a 1-2 minute story that lands on it. Skill: planning toward an ending. No microphone, score, storage, network or live AI. Original prompts written for Speaking Lab.",
+ "schema": 1,
+ "status": "draft",
+ "review": {
+  "en": "draft",
+  "es": "draft"
+ },
+ "reviewBasis": {
+  "publicPreview": "pending: Mr. Bennett asked for this game and its preview release on Dec 22, 2026; its exact wording is not yet approved",
+  "fluentSpanish": "pending: independent fluent Spanish review has not been done",
+  "scope": "development preview only, labelled as a draft, after ChatGPT's review (see data/preview-scope.json); not student-use or stable-release clearance"
+ },
+ "game": {
+  "id": "end-lines",
+  "title": {
+   "en": "End Lines",
+   "es": "Frases finales"
+  },
+  "blurb": {
+   "en": "Draw the last line of a story. Then build a story that lands on it.",
+   "es": "Saca la última frase de una historia. Luego crea una historia que termine con ella."
+  },
+  "draftBadge": {
+   "en": "Draft for review",
+   "es": "Borrador en revisión"
+  },
+  "speakOptions": [
+   60,
+   90,
+   120
+  ],
+  "speakDefault": 60,
+  "lines": [
+   {
+    "en": "Next time, I'm reading the instructions.",
+    "es": "La próxima vez voy a leer las instrucciones."
+   },
+   {
+    "en": "The door had been open the whole time.",
+    "es": "La puerta había estado abierta todo el tiempo."
+   },
+   {
+    "en": "And we laughed about it all the way home.",
+    "es": "Y nos reímos de eso todo el camino a casa."
+   },
+   {
+    "en": "It turned out the dog knew all along.",
+    "es": "Resultó que el perro lo sabía desde el principio."
+   },
+   {
+    "en": "Nobody ever found the other shoe.",
+    "es": "Nadie encontró jamás el otro zapato."
+   },
+   {
+    "en": "I still have the map.",
+    "es": "Todavía tengo el mapa."
+   },
+   {
+    "en": "After all that, it was only Tuesday.",
+    "es": "Después de todo eso, apenas era martes."
+   },
+   {
+    "en": "My grandmother was right again.",
+    "es": "Mi abuela tenía razón otra vez."
+   },
+   {
+    "en": "Then the lights came back on, and everyone cheered.",
+    "es": "Entonces volvió la luz y todo el mundo aplaudió."
+   },
+   {
+    "en": "That was the best sandwich of my life.",
+    "es": "Ese fue el mejor sándwich de mi vida."
+   },
+   {
+    "en": "So I took a deep breath and pressed the button again.",
+    "es": "Así que respiré hondo y volví a presionar el botón."
+   },
+   {
+    "en": "We never found out who sent the letter.",
+    "es": "Nunca supimos quién mandó la carta."
+   },
+   {
+    "en": "And that's how I learned to ask for help.",
+    "es": "Y así aprendí a pedir ayuda."
+   },
+   {
+    "en": "I kept the ticket, just in case.",
+    "es": "Guardé el boleto, por si acaso."
+   },
+   {
+    "en": "The bus was right on time, for once.",
+    "es": "Por una vez, el autobús llegó a tiempo."
+   },
+   {
+    "en": "It was worth the wait.",
+    "es": "Valió la pena esperar."
+   }
+  ],
+  "boxes": [
+   {
+    "id": "before",
+    "q": {
+     "en": "Just before the end",
+     "es": "Justo antes del final"
+    },
+    "h": {
+     "en": "What happens right before your last line?",
+     "es": "¿Qué pasa justo antes de tu última frase?"
+    }
+   },
+   {
+    "id": "start",
+    "q": {
+     "en": "The start",
+     "es": "El comienzo"
+    },
+    "h": {
+     "en": "Who is in the story, and where?",
+     "es": "¿Quién está en la historia y dónde?"
+    }
+   },
+   {
+    "id": "turn",
+    "q": {
+     "en": "The turning point",
+     "es": "El momento clave"
+    },
+    "h": {
+     "en": "What problem or surprise changes things?",
+     "es": "¿Qué problema o sorpresa cambia las cosas?"
+    }
+   }
+  ],
+  "text": {
+   "lenLabel": {
+    "en": "Talk time",
+    "es": "Tiempo para hablar"
+   },
+   "startSpeak": {
+    "en": "Start the timer",
+    "es": "Iniciar el temporizador"
+   },
+   "done": {
+    "en": "I'm done",
+    "es": "Terminé"
+   },
+   "back": {
+    "en": "Back one step",
+    "es": "Volver un paso"
+   },
+   "speakOver": {
+    "en": "Time. Finish your sentence.",
+    "es": "Tiempo. Termina tu oración."
+   },
+   "notesHint": {
+    "en": "Notes are optional. They aren't saved or sent, and they clear when you leave.",
+    "es": "Las notas son opcionales. No se guardan ni se envían, y se borran cuando sales."
+   },
+   "p1": {
+    "en": "Draw",
+    "es": "Saca"
+   },
+   "p2": {
+    "en": "Plan",
+    "es": "Planea"
+   },
+   "p3": {
+    "en": "Tell",
+    "es": "Cuenta"
+   },
+   "p4": {
+    "en": "Reflect",
+    "es": "Reflexiona"
+   },
+   "draw": {
+    "en": "Draw a last line",
+    "es": "Sacar una frase final"
+   },
+   "drawAnother": {
+    "en": "Draw another last line",
+    "es": "Sacar otra frase final"
+   },
+   "yourLine": {
+    "en": "Your story must end with",
+    "es": "Tu historia debe terminar con"
+   },
+   "planHead": {
+    "en": "Plan backward from the end",
+    "es": "Planea desde el final hacia atrás"
+   },
+   "planLead": {
+    "en": "Start with the moment just before your last line. Then plan how the story gets there.",
+    "es": "Empieza con el momento justo antes de tu última frase. Luego planea cómo llega ahí la historia."
+   },
+   "privacy": {
+    "en": "Make it up, or use a true story you're happy to share. Keep private things private.",
+    "es": "Invéntala, o usa una historia real que quieras compartir. Lo privado, déjalo en privado."
+   },
+   "ready": {
+    "en": "I'm ready to tell it",
+    "es": "Ya puedo contarla"
+   },
+   "starterShow": {
+    "en": "Show story phrases (optional)",
+    "es": "Mostrar frases para contar (opcional)"
+   },
+   "starterHead": {
+    "en": "Move the story along",
+    "es": "Haz avanzar la historia"
+   },
+   "starters": [
+    {
+     "en": "It all started when ___.",
+     "es": "Todo empezó cuando ___."
+    },
+    {
+     "en": "At first, ___.",
+     "es": "Al principio, ___."
+    },
+    {
+     "en": "But then ___.",
+     "es": "Pero entonces ___."
+    },
+    {
+     "en": "Just when I thought ___, ___.",
+     "es": "Justo cuando pensaba que ___, ___."
+    }
+   ],
+   "yourPlan": {
+    "en": "Your plan",
+    "es": "Tu plan"
+   },
+   "speakNow": {
+    "en": "Tell your story out loud",
+    "es": "Cuenta tu historia en voz alta"
+   },
+   "speakLead": {
+    "en": "Tell it from the start. Pause, then say your last line slowly.",
+    "es": "Cuéntala desde el comienzo. Haz una pausa y di tu última frase despacio."
+   },
+   "wrapHead": {
+    "en": "Did the ending land?",
+    "es": "¿Funcionó el final?"
+   },
+   "wrap": {
+    "en": "Which moment prepared your listener for the last line? What could you add or cut to make the ending stronger?",
+    "es": "¿Qué momento preparó a quien te escuchaba para la última frase? ¿Qué podrías agregar o quitar para que el final sea más fuerte?"
+   },
+   "again": {
+    "en": "Tell it again",
+    "es": "Contarla otra vez"
+   },
+   "revise": {
+    "en": "Change my plan",
+    "es": "Cambiar mi plan"
+   }
+  }
+ }
+}

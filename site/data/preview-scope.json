@@ -57,13 +57,26 @@
  },
  "draftGames": {
   "games": [
-   "debate-me"
+   "debate-me",
+   "connect-dots",
+   "news-today",
+   "end-lines"
   ],
   "approval": {
    "date": "2026-12-18",
    "statement": "Steven Bennett approved Debate Me v2 for preview with a practice label.",
    "conditions": "Prewritten replies only. No microphone, stored responses or live AI. Spanish fluent review pending.",
    "approved": "Debate Me v2 approved for development preview only."
+  },
+  "addedDec22": {
+   "games": [
+    "connect-dots",
+    "news-today",
+    "end-lines"
+   ],
+   "date": "2026-12-22",
+   "statement": "Steven Bennett, Dec 22, 2026, 12:32 CT: \"I want to get the games out as soon as possible on the preview, we need to have chat gpt review the work also\"",
+   "conditions": "Development preview only, after ChatGPT's review. Shown with a Draft for review label. Exact wording not yet approved. Spanish fluent review pending. No microphone, stored responses or live AI."
   }
  }
 }
