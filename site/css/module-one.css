@@ -139,3 +139,10 @@ body details.ks77[open]{padding-bottom:14px}
 body details.ks77 p{margin:0 0 10px}
 body details.ks77 a{color:var(--m1-accent,#5031b5);text-decoration:underline}
 @media(max-width:500px){body .exchange77>div>img{width:44px;height:44px;min-width:44px}body .exchange77>div{gap:10px}}
+
+/* Keep the standing speaker in frame, including the embedded 1.1 opening. */
+body .cover78 img.pic78[src*="maya-presents"],body img[src*="maya-presents-"]{
+  object-position:center top!important;height:auto!important;aspect-ratio:2.86!important;
+  max-height:none!important;object-fit:cover!important;
+}
+@media(max-width:620px){body .cover78 img.pic78[src*="maya-presents"],body img[src*="maya-presents-"]{aspect-ratio:auto!important}}
