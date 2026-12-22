@@ -3050,6 +3050,19 @@ function render(root,L,o,i,cards,finish){
  if(assigned){let d=add(top,'details');add(d,'summary',t('Assigned reading','Lectura asignada'));d.append(assigned.cloneNode(true))}
  if(c.cases && i>0){
    top.classList.add('adTools');
+   // The navigation wraps at laptop widths. Measure it after the lesson moves focus.
+   box.addEventListener('focusin',event=>{
+     if(event.target.id!=='lr-h')return;
+     w.requestAnimationFrame(()=>{
+       if(!top.isConnected || document.activeElement!==event.target)return;
+       const header=document.querySelector('header');
+       const inset=header && ['sticky','fixed'].includes(w.getComputedStyle(header).position)
+         ? Math.max(0,header.getBoundingClientRect().bottom) : 0;
+       const y=top.getBoundingClientRect().top;
+       if(y<inset+12 || y>w.innerHeight/2)
+         w.scrollTo({top:Math.max(0,w.scrollY+y-inset-12),behavior:'instant'});
+     });
+   },{once:true});
    top.querySelector('.step79').textContent=c.num+' · Ad Detective · '+t('Step ','Paso ')+step+'/'+n;
    objectives.querySelector('summary').textContent=t('Objectives','Objetivos');
    objectives.querySelectorAll('p').forEach((p,k)=>{
