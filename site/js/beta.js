@@ -194,7 +194,7 @@
   doc.documentElement.classList.add("sl-m1beta");
   doc.documentElement.setAttribute("data-m1beta", "on");
   var css = doc.createElement("style");
-  css.textContent = "html.sl-m1beta header nav.links > a:not([href='#/m1beta']):not([data-m1b-today]):not([href='#/progress']):not([href='#/resources']):not([data-arena55]):not([data-m1b-games]):not([data-m1b-about]),html.sl-m1beta .app-today .sl2-meta,html.sl-m1beta header nav.links .navmore,html.sl-m1beta header .navmore{display:none!important}" +
+  css.textContent = "html.sl-m1beta header nav.links > a:not([href='#/m1beta']):not([data-m1b-today]):not([href='#/progress']):not([href='#/resources']):not([data-arena55]):not([data-m1b-games]):not([data-m1b-about]):not([data-climb]),html.sl-m1beta .app-today .sl2-meta,html.sl-m1beta header nav.links .navmore,html.sl-m1beta header .navmore{display:none!important}" +
     "html.sl-m1beta .mw-more-h,html.sl-m1beta .mw-more{display:none!important}" +
     // Dec 14 (next preview): restored module pages keep teacher-only parts and the held AI Coaching Studio out
     "html.sl-m1beta #audience-refresher,html.sl-m1beta #listening-refresher,html.sl-m1beta a[href='#audience-refresher'],html.sl-m1beta a[href='#listening-refresher'],html.sl-m1beta .rf-teacher,html.sl-m1beta #sl2 a[href='#/ai'],html.sl-m1beta #sl2 li:has(> a[href='#/ai']){display:none!important}" +   // the module sidebar's links to omitted surfaces
@@ -337,11 +337,65 @@
   }
   function guard() { if(studio43()) return; if (ready && !allowed(location.hash)) location.replace(landing(location.hash)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function climbHref(lesson){
+    var q=new URLSearchParams(location.search);q.delete("essentials");q.set("lang",es()?"es":"en");
+    if(lesson)q.set("lesson","1");
+    return 'confidence.html?'+q.toString()
+  }
+  var ksMap={
+    "u1-classroom-orientation":[4,"Choose a message for a specific audience and purpose.","Elige un mensaje para un público y propósito específicos."],
+    "u1-respectful-audience":[1,"Ask a question to check what a partner means.","Haz una pregunta para aclarar lo que quiere decir tu pareja."],
+    "u1-symbols-and-meaning":[5,"Use a digital image to help listeners understand your story.","Usa una imagen digital para ayudar al público a entender tu historia."],
+    "u1-transactional-communication":[8,"Use communication terms to explain an exchange.","Usa términos de comunicación para explicar un intercambio."],
+    "u1-communication-barriers":[1,"Clarify directions and respond to a partner’s feedback.","Aclara instrucciones y responde a los comentarios de tu pareja."],
+    "u1-delivery-fundamentals":[4,"Use emphasis to make the key detail clear.","Destaca el detalle clave para que quede claro."],
+    "u1-speech-anxiety":[4,"Practice a clear opening for your audience. Nerves are never graded.","Practica una introducción clara para tu público. Los nervios no se califican."],
+    "u1-speaking-way":[8,"Use precise delivery terms to give a classmate feedback.","Usa términos precisos de expresión oral para dar comentarios a un compañero."],
+    "u1-ethical-communication":[4,"Identify the source of the evidence that supports your claim.","Identifica la fuente de la evidencia que apoya tu afirmación."],
+    "u1-keyword-rehearsal":[4,"Organize ideas so listeners can follow your reasoning.","Organiza las ideas para que el público siga tu razonamiento."]
+  };
+  function attachKS(d,id,spanish){
+    var item=ksMap[id];if(!item)return;
+    var goals=d.querySelector('.stu-goalpair,.goals,.goalpair');
+    if(!goals&&id==='u1-symbols-and-meaning')goals=d.querySelector('h1');
+    if(!goals||goals.nextElementSibling&&goals.nextElementSibling.hasAttribute('data-ks65'))return;
+    var a=d.createElement('details');a.setAttribute('data-ks65','');a.setAttribute('data-notr','');a.style.cssText='border:1px solid #9086b7;padding:12px 16px;border-radius:14px;margin:12px 0;color:inherit;background:transparent';
+    a.innerHTML='<summary style="cursor:pointer;color:inherit;font-weight:700">'+(spanish?'Conexión con los estándares de Kansas':'How this connects to Kansas standards')+'</summary><p>'+(spanish?'Practicas una parte del estándar. ':'You practice one part of the standard. ')+item[spanish?2:1]+'</p><a style="color:inherit;text-decoration:underline" target="_blank" rel="noopener" href="https://www.ksde.gov/docs/default-source/csas/ela-standards-horizontal-document.pdf">KSDE · SL.9-10.'+item[0]+' · SL.11-12.'+item[0]+' ↗</a>';
+    goals.after(a)
+  }
+  function syncClimb(){
+    var match=/^#\/concept\/(u1-[a-z-]+)/.exec(location.hash);if(!match)return;
+    var id=match[1],f=doc.querySelector('#voiceLesson,#locker55');
+    if(!f){attachKS(doc,id,es());return}
+    if(f.id==='locker55'&&!doc.getElementById('beforeLocker')){
+      var p=doc.createElement('div');p.id='beforeLocker';p.setAttribute('data-notr','');p.style.cssText='padding:14px;border:1px solid #8d83b8;border-radius:14px;margin-bottom:12px';
+      p.innerHTML='<a href="'+esc(climbHref(true))+'">'+(es()?'Antes de presentar · Practica con Mateo':'Before presenting · Practice with Mateo')+'</a><p>'+(es()?'Puedes usar tu idioma principal, inglés o ambos. Tu elección puede afectar la nota. Revisa la rúbrica con el Sr. Bennett.':'You may use your primary language, English or both. Your choice can affect your score. Check the rubric with Mr. Bennett.')+'</p>';f.before(p)
+    }
+    function wire(){
+      var d=f.contentDocument;if(!d||!d.body||d.body.hasAttribute('data-wired65'))return;
+      d.body.setAttribute('data-wired65','');
+      function update(){
+        attachKS(d,id,d.documentElement.lang==='es');
+        if(id==='u1-respectful-audience'){
+          var link=d.getElementById('nextLink');
+          if(link&&link.getAttribute('href')!==climbHref(true))link.setAttribute('href',climbHref(true))
+        }
+      }
+      update();new MutationObserver(update).observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})
+    }
+    if(!f.hasAttribute('data-wired65')){f.setAttribute('data-wired65','');f.addEventListener('load',wire);wire()}
+  }
+  var pending65=false;
+  new MutationObserver(function(){if(!pending65){pending65=true;root.requestAnimationFrame(function(){pending65=false;syncClimb()})}}).observe(doc.documentElement,{subtree:true,childList:true});
   function homeLink() {
     var nav = doc.querySelector("header nav.links"), a = nav && nav.querySelector("a[href='#/'], a[href='#/m1beta']");
     if (a) { a.setAttribute("href", "#/m1beta"); a.textContent = NAVL[es() ? 1 : 0]; }
     var brand = doc.querySelector("header .brand"); if (brand) brand.setAttribute("href", "#/m1beta");
     if (nav && a) {
+      var climb=nav.querySelector('[data-climb]');
+      if(!climb){climb=doc.createElement('a');climb.setAttribute('data-climb','');climb.setAttribute('data-notr','');nav.appendChild(climb)}
+      climb.href=climbHref(false);climb.textContent=es()?'Centro de confianza':'Confidence Center';
+      nav.style.flexWrap='wrap';
       var td = nav.querySelector("a[data-m1b-today]");
       if (!td) { td = doc.createElement("a"); td.setAttribute("href", "#/today"); td.setAttribute("data-m1b-today", ""); td.setAttribute("data-notr", ""); a.parentNode.insertBefore(td, a.nextSibling); }
       td.textContent = es() ? "El aprendizaje de hoy" : "Today’s Learning";
@@ -469,8 +523,8 @@ function open56(){
         [1, 2, 3, 4, 5, 6].map(function (n) {
           var L = LESSONS.filter(function (l) { return l.mod === n; }), dr = L.some(function (l) { return l.draft; });
           if (!L.length) return '<li class="m1b-mod is-off" data-m1b-mod="' + n + '"><p class="m1b-modh"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span></p><p class="m1b-not">' + esc(NOTIN[e]) + "</p></li>";
-          return '<li class="m1b-mod is-open' + (n === featured ? " ds-featured" : "") + '" data-m1b-mod="' + n + '"><h2 class="m1b-modh" id="m1b-m' + n + '-h"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span> <span class="m1b-tag' + (dr ? " m1b-drafttag" : "") + '">' + esc(dr ? DRAFT[e] : OPEN1[e]) + '</span></h2><details class="ds-module-lessons"' + (n === featured ? ' open' : '') + '><summary>' + esc(e ? "Lecciones del módulo" : "Module lessons") + '</summary><ul class="m1b-list" aria-labelledby="m1b-m' + n + '-h">' +
-            L.map(function (l, j) { if(n===2 && (l.id==="u2-topic-and-purpose" || l.id==="u2-credible-sources")) l=Object.assign({},l,{title:l.id==="u2-topic-and-purpose"?{en:"Black History Month Topic Gallery",es:"Galería de temas del Mes de la Historia Negra"}:{en:"Build Your Speech Plan",es:"Planifica tu discurso"}}); return (n === featured && j === 3 ? '<li class="ds-more"><details><summary title="' + esc(e ? "Más lecciones" : "More lessons") + '">' + esc(e ? "Mostrar "+(L.length-3)+" lecciones más" : "Show "+(L.length-3)+" more lessons") + '</summary><ul class="m1b-list">' : "") + '<li><a href="#/concept/' + encodeURIComponent(l.id) + '" lang="' + (e ? "es" : "en") + '">' + (earned44(l.id)?"🏅 ":"")+esc(n+"."+(j+1)+" · ")+esc((l.title && (e ? l.title.es : l.title.en)) || l.id) + "</a></li>"; }).join("") + (n === featured && L.length > 3 ? "</ul></details></li>" : "") +
+          return '<li class="m1b-mod is-open' + (n === featured ? " ds-featured" : "") + '" data-m1b-mod="' + n + '"><h2 class="m1b-modh" id="m1b-m' + n + '-h"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span> <span class="m1b-tag' + (dr ? " m1b-drafttag" : "") + '">' + esc(dr ? DRAFT[e] : OPEN1[e]) + '</span></h2><details class="ds-module-lessons"' + (n === 1 || n === featured ? ' open' : '') + '><summary>' + esc(e ? "Lecciones del módulo" : "Module lessons") + '</summary><ul class="m1b-list" aria-labelledby="m1b-m' + n + '-h">' +
+            L.map(function (l, j) { if(n===2 && (l.id==="u2-topic-and-purpose" || l.id==="u2-credible-sources")) l=Object.assign({},l,{title:l.id==="u2-topic-and-purpose"?{en:"Black History Month Topic Gallery",es:"Galería de temas del Mes de la Historia Negra"}:{en:"Build Your Speech Plan",es:"Planifica tu discurso"}}); return (l.id==='u1-symbols-and-meaning'?'<li><a href="'+esc(climbHref(true))+'">'+(e?'Antes de 1.3 · Hablar con nervios':'Before 1.3 · Speaking when you feel nervous')+'</a></li>':'') + (n !== 1 && n === featured && j === 3 ? '<li class="ds-more"><details><summary title="' + esc(e ? "Más lecciones" : "More lessons") + '">' + esc(e ? "Mostrar "+(L.length-3)+" lecciones más" : "Show "+(L.length-3)+" more lessons") + '</summary><ul class="m1b-list">' : "") + '<li><a href="#/concept/' + encodeURIComponent(l.id) + '" lang="' + (e ? "es" : "en") + '">' + (earned44(l.id)?"🏅 ":"")+esc(n+"."+(j+1)+" · ")+esc((l.title && (e ? l.title.es : l.title.en)) || l.id) + "</a></li>"; }).join("") + (n !== 1 && n === featured && L.length > 3 ? "</ul></details></li>" : "") +
             (SCOPE && SCOPE.scoreTools && SCOPE.scoreTools.reviews.indexOf(n) >= 0 ? '<li class="m1b-revlink"><a href="#/review/u' + n + '" data-m1b-review="' + n + '">' + esc((n === 1 ? REV1 : REVN)[e]) + " →</a>" + (n === 1 ? "" : " <span class=\"m1b-tag m1b-drafttag\">" + esc(DRAFT[e]) + "</span>") + "</li>" : "") + "</ul></details></li>";
         }).join("") +
         "</ol></section>";
