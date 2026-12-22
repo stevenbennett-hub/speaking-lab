@@ -4853,12 +4853,21 @@
         return '<li class="cm-ph' + (here ? " is-here" : past ? " is-past" : "") + '" data-cm-phase="' + p + '"' + (here ? ' aria-current="step"' : "") + '><span class="cm-ph-n" aria-hidden="true">' + (j + 1) + "</span>" + view.esc(cmx("ph_" + p)) + "</li>";
       }).join("") + "</ol>";
     }
+    function meetingGoal(F, pieces) {
+      var placement = F.placements.find(function (p) { return !p.fallback && !(p.repeat && p.repeat.finished) && p.lessonData && p.lessonData.objectives; });
+      var o = placement && placement.lessonData.objectives;
+      return (o && tl(F.path === "col" && o.college ? o.college : o.learn)) || pieces.focus || pieces.title || "";
+    }
     function cmGoal() {
       // The day's learning objective(s) from lessons.json (authoritative), one per planned day of the meeting.
       var D = root.SL_DATA || {}, days = (D.lessons && D.lessons.days) || {}, seen = {}, out = [];
       var nids = [];
       GL.F.keys.forEach(function (k) { var col = GL.F.path === "col" && d0(k) && d0(k).col && d0(k).col.learn, d = days[k], o = d && (col ? d.col.learn : d.learn), t = o ? tlx(o) : ""; if (t && !seen[t]) { seen[t] = 1; out.push(t); nids.push("day:" + k + ":" + (col ? "col" : "learn")); } });
       function d0(k) { return days[k]; }
+      if (!out.length) {
+        var goal = meetingGoal(GL.F, GL.pieces);
+        if (goal) out.push(goal);
+      }
       /* Phase 2 (Dec 10, 2026; Mr. Bennett's walkthrough, approved 22:34): one Listen on the visible goals. One goal: its own
          recording (day:<key>:learn, the same words; audioState plays it only when it matches). Two or more: one Listen that
          plays them in order (js/narration.js), each one's own control folded into it. */
@@ -4872,14 +4881,48 @@
       return out.length ? '<div class="cm-goal" data-cm-goal><p class="cm-kick">' + view.esc(cmx("goalH")) + (ctl ? " " + ctl : "") + "</p>" + out.map(function (t, i) { return (i === 1 && firstMeeting() ? '<details class="cm-fold"><summary>' + Lx("Upcoming goals", "Próximas metas") + "</summary>" : "") + '<p class="cm-goal-t">' + view.esc(t) + "</p>"; }).join("") + (firstMeeting() && out.length > 1 ? "</details>" : "") + "</div>" : "";
     }
     function cmAgenda() {
-      var rows = [], P = GL.pieces;
-      if (GL.screens.some(function (s) { return s.screen === "journal"; })) rows.push([cmx("journalShare"), cmx("journalShareT")]);
-      GL.screens.filter(function (s) { return s.screen === "concept"; }).forEach(function (s) { rows.push([(firstMeeting() && (s.placement || "").split("@")[0] !== DAY1.lesson ? Lx("Up next · ", "Después · ") : "") + tl(s.title), s.lessonData ? tl(s.lessonData.summary) : ""]); });
-      // C8: recovered essential work from a short week stays visible in the overview, not only in the folded agenda.
-      (P.agendaItems || []).filter(function (x) { return x.recover; }).forEach(function (x) { rows.push([x.t, ""]); });
-      if (GL.screens.some(function (s) { return s.screen === "apply"; })) rows.push([tl(TITLES.apply), cmx("applyT")]);
-      rows.push([cmx("wrap"), cmx("wrapT")]);
-      var n = GL.screens.filter(function (s) { return s.screen === "concept"; }).length;
+      var P = GL.pieces, screens = GL.screens;
+      var later = [], now = [], detail = [], seen = {};
+      function fold(label, body) {
+        return body ? '<details class="cm-fold ag-fold"><summary>' + view.esc(label) + '</summary>' + body + '</details>' : "";
+      }
+      function item(title, time, note) {
+        return '<li><span>' + view.esc(title) + '</span>' +
+          (time ? '<small>' + view.esc(time) + '</small>' : '') +
+          (note ? '<p>' + view.esc(note) + '</p>' : '') + '</li>';
+      }
+      function list(items) { return items.length ? '<ol class="ag-list">' + items.join("") + '</ol>' : ""; }
+      var first = firstMeeting();
+      screens.forEach(function (step) {
+        var title, time = "", note = "", future = false;
+        if (step.screen === "journal") {
+          title = cmx("journalShare"); time = Lx("10 min writing", "10 min de escritura"); note = cmx("journalShareT");
+        } else if (step.screen === "concept") {
+          title = tl(step.title); note = step.lessonData ? tl(step.lessonData.summary) : "";
+          if (step.optional) title = Lx("Optional · ", "Opcional · ") + title;
+          if (step.minutes) time = Lx("About ", "Aprox. ") + step.minutes + " min";
+          future = first && step.placement.split("@")[0] !== DAY1.lesson;
+          seen[step.placement.split("@")[0]] = true;
+        } else if (step.screen === "apply") { title = tl(TITLES.apply); note = cmx("applyT"); }
+        else if (step.screen === "wrap") { title = cmx("wrap"); note = cmx("wrapT"); }
+        else return;
+        if (future) later.push(item(title, time, note));
+        else { now.push(item(title, time)); detail.push(item(title, time, note)); }
+      });
+      // Show only later, already available titles from the current module. Never unlock a lesson.
+      var dates = api.firstMeetings ? api.firstMeetings(GL.group) : {};
+      (api.manifest.placements || []).filter(function (p) {
+        return p.kind === "initial" && !p.awaiting && p.lesson.indexOf("u" + P.unit + "-") === 0 &&
+          dates[p.lesson + "@" + p.key] > GL.day;
+      }).sort(function (a,b) { return keyOrder(a.key)-keyOrder(b.key) || (a.order||0)-(b.order||0); }).forEach(function(p) {
+        var lesson = LCACHE_PUBLIC(p.lesson);
+        if (!seen[p.lesson] && lesson) { seen[p.lesson] = true; later.push(item(tl(lesson.title))); }
+      });
+      var resume = GL.agendaReturn > 0 && screens[GL.agendaReturn] ? GL.agendaReturn : 0;
+      var action = '<button class="btn primary ag-action sl2-noprint" type="button" ' +
+        (resume ? 'data-ag-resume data-cm-go="' + resume + '"' : 'data-cm-step="1"') + '>' +
+        view.esc(resume ? Lx("Continue where you left off", "Continuar donde lo dejaste") :
+          Lx("Start today’s learning", "Empezar la lección de hoy")) + ' →</button>';
       var D0 = root.SL_DATA || {}, blk = D0.calendar && D0.calendar.block && D0.calendar.block.minutes;   // Dec 14: the meeting length, from the calendar
       // Phase 1: presentation-only, one project for this meeting's module and pathway.
       var unit = ((D0.units && D0.units.units) || []).filter(function (u) { return u.id === GL.pieces.unit; })[0];
@@ -4892,11 +4935,14 @@
       var art = unit && MODART[unit.id];
       var artImg = art ? '<img class="ds-project-art' + (art[2] ? ' is-tall' : '') + '" src="media/module-art/' + art[0] + '"' + (art[1] ? ' srcset="media/module-art/' + art[0] + ' 960w, media/module-art/' + art[1] + ' 1600w" sizes="(max-width: 620px) 100vw, 240px"' : '') + ' alt="" decoding="async">' : '';
       var project = asg && asg.name ? '<aside class="ds-project' + (art ? ' ds-has-art' : '') + '" aria-label="' + view.esc(Lx("Current module project", "Proyecto del módulo actual")) + '"><p class="ds-project-k">' + view.esc(Lx("Current module project", "Proyecto del módulo actual")) + '</p><h3>' + view.esc(tlx(asg.name)) + '</h3>' + (Array.isArray(asg.meta) ? '<p>' + asg.meta.map(function (x) { return view.esc(tlx(x)); }).join(" · ") + '</p>' : '') + '<a class="btn" href="#/unit/' + unit.id + '/guide">' + view.esc(Lx("Requirements and rubric", "Requisitos y rúbrica")) + ' →</a>' + artImg + '</aside>' : '';
-      return '<div class="ds-agenda-hero"><div><p class="cm-kick">' + view.esc(cmx("yourMeeting")) + '</p><h2 class="cm-ch">' + view.esc(root.SLBanner.text("today", "h", Lx(0, 1))) + '</h2><p class="ds-agenda-line">' + view.esc(cmx("planH")) + '</p></div><img src="media/phase1/today-plan-960.webp" srcset="media/phase1/today-plan-960.webp 960w, media/phase1/today-plan-1600.webp 1600w" sizes="(max-width: 620px) 100vw, 560px" alt="" decoding="async"></div>' + cmGoal() + "<p>" + view.esc(firstMeeting() ? Lx("Start with Journal #1 and lesson 1.1. Your teacher will tell you how far to go today.", "Empieza con el diario n.º 1 y la lección 1.1. Tu profesor te dirá hasta dónde avanzar hoy.") : n === 1 ? cmx("planLead1") : cmx("planLead", { n: n })) + "</p>" + (blk ? '<p class="lr-small cm-meetlen">' + view.esc(cmx("meetingLen", { m: blk })) + "</p>" : "") +
-        '<ol class="cm-agenda">' + rows.map(function (r, j) { return '<li><span class="cm-num" aria-hidden="true">' + (j + 1) + '</span><div><p class="cm-at">' + view.esc(r[0]) + "</p>" + (r[1] ? '<p class="cm-ad">' + view.esc(r[1]) + "</p>" : "") + "</div></li>"; }).join("") + "</ol>" + project +
-        // 001: the teacher's own agenda keeps its recorded narration (day:<key>:agenda), exactly the words it reads.
-        (function () { var au = cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":agenda", Lx("the agenda", "la agenda")]; }));
-          return '<details class="cm-fold"' + (P.speech ? " open" : "") + "><summary>" + cmx(au ? "teacherAgenda" : "teacherAgendaPlain") + "</summary>" + (P.agenda || "") + au + "</details>"; })();
+      return '<div class="ds-agenda-hero"><div><p class="cm-kick">' + view.esc(cmx("yourMeeting")) + '</p><h2 class="cm-ch">' + view.esc(root.SLBanner.text("today", "h", Lx(0, 1))) + '</h2><p class="ds-agenda-line">' + view.esc(cmx("planH")) + '</p>' + action + '</div><img src="media/phase1/today-plan-960.webp" srcset="media/phase1/today-plan-960.webp 960w, media/phase1/today-plan-1600.webp 1600w" sizes="(max-width: 620px) 100vw, 560px" alt="" decoding="async"></div>' + cmGoal() +
+        (first ? '<p class="ag-first">' + Lx("Start with Journal #1 and lesson 1.1. Your teacher will tell you how far to go today.", "Empieza con el diario n.º 1 y la lección 1.1. Tu profesor te dirá hasta dónde avanzar hoy.") + '</p>' : '') +
+        (P.important || "") + '<div data-ag-open></div>' + list(now) +
+        fold(Lx("View detailed agenda", "Ver la agenda detallada"), (blk ? '<p>' + view.esc(cmx("meetingLen", {m:blk})) + '</p>' : '') + list(detail)) +
+        fold(Lx("Upcoming lessons", "Próximas lecciones"), list(later)) +
+        fold(Lx("Current module project", "Proyecto del módulo actual"), project) +
+        fold(Lx("Teacher’s notes and directions", "Notas e instrucciones del profesor"), (P.agenda || "") +
+          cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":agenda", Lx("the agenda", "la agenda")]; })));
     }
     /* 008: the journal timer. Optional and never advances the class: Start / Pause / Resume / Reset / Hide, the teacher's
        duration (10 minutes) or approved extended time, elapsed time measured from the clock (accurate after sleeping tabs),
@@ -5055,7 +5101,7 @@
       if (!lk && cmTarget(i, 0) !== i) { i = GL.i = cmTarget(i, 0); s = SC[i]; lk = cmLock(s); }
       if ((s.screen !== "concept" || lk) && CUR && CUR.embedded) CUR = null;
       var drafts = notesOn() && GL.F.placements.some(function (p) { return p.lessonData.status !== "approved"; });
-      var nav = cmNav(i);
+      var nav = s.screen === "agenda" ? "" : cmNav(i);
       var resume = GL.resumed && i > 0 && s.screen !== "concept" ? '<p class="cm-resume" role="note">' + cmx("resumed") + ' <button type="button" class="linkbtn" data-cm-go="0">' + cmx("fromStart") + "</button></p>" : "";
       el.innerHTML = '<div class="cm-shell" data-cm-screen="' + view.esc(s.screen) + '">' + cmMap() +
         '<div class="cm-main" data-nr-seq-scope="' + view.esc(s.id) + '"><button type="button" class="btn cm-maptoggle sl2-noprint" data-cm-map="open" aria-controls="cm-map" aria-expanded="false">☰ ' + cmx("map") + "</button>" +
@@ -5067,7 +5113,8 @@
         (s.screen !== "concept" && s.screen !== "check" && !lk && root.SLNarration && root.SLNarration.seqHtml ? root.SLNarration.seqHtml(lng(), { primary: true }) : "") + (lk ? cmLockBody(s, lk) : cmNudge(s) + cmBody(s)) + "</section>" +
         nav + '<p class="sr" role="status" aria-live="polite" id="gl-live"></p></div></div>';
       cmMapCount();
-      if (s.screen === "concept" && !lk) glConcept(s);
+      if (s.screen === "agenda") showOpen(el, GL.pieces.unit, GL.day, GL.group, GL.F.path);
+      if (s.screen === "concept" && !lk) { glConcept(s); cmSyncHead(); }
       if (s.screen === "journal") tTick();
       if (root.SLNarration && root.SLNarration.sync) root.SLNarration.sync();
       if (focus) {
@@ -5152,18 +5199,19 @@
     var GLKEEP = null;
     root.document.addEventListener("change", function (e) {
       var c = e.target && e.target.closest ? e.target.closest("#gl-tasks [data-ck-toggle]") : null;
-      if (c && GL) GLKEEP = { day: GL.day, id: c.id, on: c.checked };
+      if (c && GL) GLKEEP = { day: GL.day, agenda: GL.i === 0, id: c.id, on: c.checked };
       if (e.target && e.target.matches && e.target.matches('select[data-cm-timer="min"]') && GL) { var t = tLoad(); if (!t.startedAt) { t.min = Number(e.target.value) || 10; t.elapsed = 0; tSave(t); cmRedrawCard(); var s2 = root.document.querySelector('select[data-cm-timer="min"]'); if (s2) s2.focus(); } }
     }, true);
     root.document.addEventListener("toggle", function (e) { if (e.target && e.target.id === "gl-tasks" && GL) GL.tasksOpen = e.target.open; }, true);
     function glGo(n, dir) {
       if (!GL || !GL.F) return;
+      if (n === 0 && GL.i > 0) GL.agendaReturn = GL.screens[GL.i].screen === "wrap" ? 0 : GL.i;
       GL.i = cmTarget(Math.max(0, Math.min(n, GL.screens.length - 1)), dir || 0); GL.resumed = false; CMSEEN[GL.day] = 1;
       var s = GL.screens[GL.i];
       // Coming back into a lesson from the next screen lands on its wrap-up (closing + SkillScore), not its first card.
       if (s.screen === "concept" && dir < 0) POS[posKeyFor(s.placement)] = cmCards(s).length;
       if (s.screen === "concept" && dir > 0 && POS[posKeyFor(s.placement)] != null && POS[posKeyFor(s.placement)] >= cmCards(s).length) POS[posKeyFor(s.placement)] = 0;
-      saveP(onStage(loadP(), GL.day, s.id)); // the place only: nothing is marked done
+      if (GL.i || !GL.agendaReturn) saveP(onStage(loadP(), GL.day, s.id)); // the place only: nothing is marked done
       if (root.SLNarration && root.SLNarration.stop) root.SLNarration.stop();
       glRender(true);
     }
@@ -5188,10 +5236,71 @@
       if (d < 0) while (to > 0 && cmLock(GL.screens[to]) && cmFirstOf(to) !== to) to--;
       glGo(to, d);
     }
+    var launchDay = null;
+    // A previously opened, unfinished lesson is a link, never a new requirement.
+    function showOpen(box, unit, day, group, path) {
+      var target = box.querySelector("[data-ag-open]");
+      if (!target || !unit) return;
+      moduleProgress(unit, path).then(function(result) {
+        if (!target.isConnected) return;
+        var dates = firstMeetings(group);
+        var open = result.lessons.filter(function(x) {
+          if (x.complete || !(dates[x.pid] < day)) return false;
+          if (x.rec && (x.rec.card || x.rec.viewed)) return true;
+          if (path === "col") return false;
+          if (voiceNumber(x.lesson)) return Object.keys(voiceStatus(x.lesson)).length > 0;
+          if (root.SL79 && root.SL79.catalog[x.lesson]) {
+            var record = root.SL79.read(x.lesson);
+            return !!(record && (record.atEnd || record.step > 0));
+          }
+          return false;
+        });
+        if (open.length) target.innerHTML = '<p><b>' + Lx("Still open", "Pendiente") + '</b> · ' +
+          open.map(function(x) { return '<a href="#/concept/' + view.esc(x.lesson) + '">' + view.esc(tl(x.L.title)) + '</a>'; }).join(" · ") + '</p>';
+      });
+    }
+    function fullAgenda(w, box) {
+      var day = w.getAttribute("data-gl-day"), group = X.group(), pieces = X.glPieces(day);
+      if (!group || !pieces) return;
+      api.forMeeting(day, group).then(function (F) {
+        if (!F || !box.isConnected) return;
+        showOpen(box, pieces.unit, day, group, F.path);
+        var goal = box.querySelector("[data-ag-goal]");
+        if (goal && goal.hasAttribute("data-ag-fallback")) goal.textContent = meetingGoal(F, pieces);
+        var lessons = F.stages.filter(function (s) { return s.kind === "concept" && !s.optional; });
+        var first = F.path !== "col" && lessons.some(function(s){return s.placement.split("@")[0] === DAY1.lesson;});
+        var main = box.querySelector("[data-ag-main]"), upcoming = box.querySelector("[data-ag-upcoming]");
+        if (upcoming) {
+          var dates = firstMeetings(group);
+          moduleEntry(pieces.unit).then(function(result) {
+            if (!upcoming.isConnected) return;
+            var later = result.visible.filter(function(x){return dates[x.pid] > day;});
+            upcoming.insertAdjacentHTML("beforeend", later.map(function(x){return '<li><span>' + view.esc(tl(x.L.title)) + '</span></li>';}).join(""));
+          });
+        }
+        if (!main || !lessons.length) return;
+        var rows = function (items) {
+          return items.map(function(s){ return '<li><span>' + view.esc(tl(s.title)) + '</span>' +
+            (s.minutes ? '<small>' + Lx("About ", "Aprox. ") + view.esc(String(s.minutes)) + ' min</small>' : '') + '</li>'; }).join("");
+        };
+        var visible = first ? lessons.filter(function(s){return s.placement.split("@")[0] === DAY1.lesson;}) : lessons;
+        if (first && upcoming) upcoming.innerHTML = rows(lessons.filter(function(s){return visible.indexOf(s)<0;}));
+        main.outerHTML = rows(visible);
+        var plan = box.querySelector("[data-ag-plan]");
+        if (plan) plan.innerHTML = (pieces.journalId ? "<li>" + view.esc(cmx("journalShareT")) + "</li>" : "") +
+          visible.map(function(step) {
+            var p = F.placements.find(function(x){return x.id === step.placement;});
+            return "<li><b>" + view.esc(tl(step.title)) + "</b> " + view.esc(p && p.lessonData.summary ? tl(p.lessonData.summary) : "") + "</li>";
+          }).join("") + "<li>" + view.esc(pieces.exit || cmx("wrapT")) + "</li>";
+      });
+    }
     function glMount(rootEl) {
       var w = rootEl && rootEl.querySelector ? rootEl.querySelector(".gl-wrap") : null, el = $("gl-root");
+      var quick = w && !el && rootEl.querySelector(".ag-full");
+      if (quick) fullAgenda(w, quick);
       if (!w || !el) { if (GL && CUR && CUR.embedded) CUR = null; GL = null; if (TT) { root.clearInterval(TT); TT = null; } return; }
       var day = w.getAttribute("data-gl-day"), g = X && X.group ? X.group() : null; if (!g) return;
+      var launch = launchDay === day; launchDay = null;
       var token = {}; GL = { token: token, day: day, group: g, i: 0, checks: {} };
       api.forMeeting(day, g).then(function (F) {
         if (!GL || GL.token !== token) return;
@@ -5214,7 +5323,12 @@
           // "Welcome back" until the student moves in this page load (a redraw after moving is not a return).
           GL.i = at2 > 0 ? at2 : 0; GL.resumed = at2 > 0 && !CMSEEN[day];
           var keep = GLKEEP && GLKEEP.day === day ? GLKEEP : null; GLKEEP = null;
+          if (keep && keep.agenda) { GL.agendaReturn = GL.i; GL.i = 0; }
           if (keep) { GL.tasksOpen = true; GL.resumed = false; }
+          if (launch && !keep) {
+            if (!GL.i) glGo(1, 1); else glRender(true);
+            return;
+          }
           glRender(false);
           if (keep) { var again = $(keep.id), live = $("ckLive"); if (again) again.focus(); if (live) live.textContent = keep.on ? Lx("Checked. Saved in this browser.", "Marcado. Guardado en este navegador.") : Lx("Unchecked.", "Desmarcado."); }
         });
@@ -5242,6 +5356,7 @@
       }
       if (t.hasAttribute("data-cm-goend")) { var ge = Number(t.getAttribute("data-cm-goend")), gs = GL && GL.screens && GL.screens[ge]; if (gs) { POS[posKeyFor(gs.placement)] = cmCards(gs).length; glGo(ge, -1); } return; }
       if (t.hasAttribute("data-gl-mode")) {
+        launchDay = t.getAttribute("data-ag-start");
         var v = t.getAttribute("data-gl-mode"); saveP(onView(loadP(), v));
         if (root.SLNarration && root.SLNarration.stop) root.SLNarration.stop();
         if (X && X.refresh) X.refresh();
@@ -5274,7 +5389,7 @@
         return;
       }
       if (t.hasAttribute("data-cm-step")) { if (t.disabled) return; cmStep(Number(t.getAttribute("data-cm-step"))); return; }
-      if (t.hasAttribute("data-cm-go")) { var mp = $("cm-map"); if (mp) mp.classList.remove("is-open"); glGo(Number(t.getAttribute("data-cm-go")) || 0, 1); return; }
+      if (t.hasAttribute("data-cm-go")) { var mp = $("cm-map"); if (mp) mp.classList.remove("is-open"); glGo(Number(t.getAttribute("data-cm-go")) || 0, t.hasAttribute("data-ag-resume") ? 0 : 1); return; }
       if (t.hasAttribute("data-gl-go")) { if (t.disabled) return; glGo(Number(t.getAttribute("data-gl-go")) || 0, 1); return; }
       // An objective check (Check the Goal): answered on the screen; the answers are never stored. Finding 011 (Nov 29): only
       // the pass of the whole day's check is kept (onGoal: day id and date).
@@ -5308,7 +5423,10 @@
       GL.screens.forEach(function (s, n) { if (j < 0 && (s.id === id || (id === "objectives" && s.screen === "goals") || (id === "objcheck" && s.screen === "check"))) j = n; });
       if (j >= 0) glGo(j, 1); return j;
     }
-    root.SLGuided = { mode: glMode, mount: glMount, go: glGo, goStage: goStage, step: cmStep, state: function () { return GL && GL.F && GL.screens ? { day: GL.day, step: GL.i, stages: GL.F.stages.map(function (s) { return s.id; }), screens: GL.screens.map(function (s) { return s.id; }), screen: GL.screens[GL.i] && GL.screens[GL.i].id } : null; } };
+    root.SLGuided = { hasPlace: function (day) {
+      var place = (loadP().days[day] || {}).stage;
+      return !!place && place !== "agenda";
+    }, mode: glMode, mount: glMount, go: glGo, goStage: goStage, step: cmStep, state: function () { return GL && GL.F && GL.screens ? { day: GL.day, step: GL.i, stages: GL.F.stages.map(function (s) { return s.id; }), screens: GL.screens.map(function (s) { return s.id; }), screen: GL.screens[GL.i] && GL.screens[GL.i].id } : null; } };
     // learn.js loads after the page's first draw: if a lesson day is already on screen, draw it again with Guided Learning.
     if (root.document.querySelector && root.document.querySelector(".gl-wrap, #tm-concepts") && X && X.refresh) X.refresh();
 

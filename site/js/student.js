@@ -576,6 +576,7 @@
       <h1 class="sl2-h1">${L("Today’s Lesson", "Lección de hoy")}</h1>
       <p class="sl2-meta">${h(trText(u.title))} · <a href="#/unit/${u.id}/lessons">${L("Lessons and journals", "Lecciones y diarios")}</a> · <a href="#/unit/${u.id}/guide">${L("Module guide", "Guía del módulo")}</a></p>
       ${i.preview ? teacherNote(i.at) : ""}
+      ${body.includes('data-gl-day=') && GLP[today()] ? GLP[today()].quick || "" : ""}
       ${window.SLChecklist && SLChecklist.panel && !guidedLesson ? SLChecklist.panel() : ""}
       <div class="sl2-panel">${body}</div></div></div>`;
   }
@@ -732,19 +733,24 @@
         ${gm ? "" : digitalJournal(day, m, j)}
         ${exp ? `<p class="sl2-small">${L("Connected experience:", "Experiencia relacionada:")} ${exp.status === "available" && exp.route ? `<a href="${h(exp.route)}">${h(pick(exp.title))}</a>` : h(pick(exp.title))}${exp.status === "available" ? "" : ` (${L("coming soon", "próximamente")})`}</p>` : ""}
       </section>` : `<section class="sl2-card sl2-journal"><p>${L("No journal is assigned for this class.", "No hay diario asignado para esta clase.")}${m.note ? ` (${h(m.note)})` : ""}</p></section>`;
+    // Display-only exception. Keep calendar, grading and completion records intact.
+    const canvasSpeech = u.id === 1 && g === "odd" && /^2027-01-/.test(day);
+    const speechNote = L("Check Canvas for your Module 1 speech date.", "Consulta Canvas para saber la fecha de tu discurso del módulo 1.");
+    const agendaItems = M.agenda.filter(x => !canvasSpeech || !x.speech);
+    const dueItems = M.dues.filter(x => !canvasSpeech || x.type !== "speech");
     const canvas = M.canvas.map(c => `<li><b>${L("Canvas:", "Canvas:")}</b> <a href="${h(c.url)}" target="_blank" rel="noopener">${h(c.label ? pick(c.label) : L("Open the assignment", "Abrir la tarea"))}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`);
-    const agenda = [`<li>${L("Daily Learning Journal: write for 10 minutes, then stand and share with someone new.", "Diario de aprendizaje: escribe 10 minutos y luego levántate y comparte con alguien nuevo.")}</li>`]
-      .concat(M.agenda.map(x => `<li>${x.speech ? `<b>${L("Speeches:", "Discursos:")}</b> ` : ""}${h(x.t)}</li>`))
+    const agenda = (j ? [`<li>${L("Daily Learning Journal: write for 10 minutes, then stand and share with someone new.", "Diario de aprendizaje: escribe 10 minutos y luego levántate y comparte con alguien nuevo.")}</li>`] : [])
+      .concat(agendaItems.map(x => `<li>${x.speech ? `<b>${L("Speeches:", "Discursos:")}</b> ` : ""}${h(x.t)}</li>`))
       .concat(canvas)
-      .concat(M.dues.map(e => `<li><b>${L("Turn in:", "Entregar:")}</b> ${h(es() ? e.t[1] : e.t[0])} · <a href="https://myapps.classlink.com/home" target="_blank" rel="noopener">${L("Canvas through ClassLink", "Canvas por ClassLink")}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`))
+      .concat(dueItems.map(e => `<li><b>${L("Turn in:", "Entregar:")}</b> ${h(es() ? e.t[1] : e.t[0])} · <a href="https://myapps.classlink.com/home" target="_blank" rel="noopener">${L("Canvas through ClassLink", "Canvas por ClassLink")}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`))
       .concat([`<li>${M.exit ? `<b>${L("Exit reflection:", "Reflexión final:")}</b> ${h(pick(M.exit))}` : L("Exit check: test yourself against today's success criteria.", "Revisión final: compárate con los criterios de éxito de hoy.")}</li>`]).join("");
     // L6: Guided Learning's agenda shows the teacher-set activity type and its short description (never inferred).
     const AT = window.SLManage && SLManage.AGENDA_TYPES ? Object.fromEntries(SLManage.AGENDA_TYPES.map(x => [x.id, x])) : {};
     const uniqTypes = a => [...new Set(a.map(x => x.type).filter(Boolean))];
-    const glAgenda = [`<li>${L("Daily Learning Journal: write for 10 minutes, then stand and share with someone new.", "Diario de aprendizaje: escribe 10 minutos y luego levántate y comparte con alguien nuevo.")}</li>`]
-      .concat(M.agenda.map(x => { const t = x.type && AT[x.type]; return `<li>${x.speech ? `<b>${L("Speeches:", "Discursos:")}</b> ` : ""}${h(x.t)}${t ? ` <span class="gl-type">${h(pick(t.label))}</span><br><span class="lr-small">${h(pick(t.expect))}</span>` : ""}</li>`; }))
+    const glAgenda = (j ? [`<li>${L("Daily Learning Journal: write for 10 minutes, then stand and share with someone new.", "Diario de aprendizaje: escribe 10 minutos y luego levántate y comparte con alguien nuevo.")}</li>`] : [])
+      .concat(agendaItems.map(x => { const t = x.type && AT[x.type]; return `<li>${x.speech ? `<b>${L("Speeches:", "Discursos:")}</b> ` : ""}${h(x.t)}${t ? ` <span class="gl-type">${h(pick(t.label))}</span><br><span class="lr-small">${h(pick(t.expect))}</span>` : ""}</li>`; }))
       .concat(canvas)
-      .concat(M.dues.map(e => `<li><b>${L("Turn in:", "Entregar:")}</b> ${h(es() ? e.t[1] : e.t[0])} · <a href="https://myapps.classlink.com/home" target="_blank" rel="noopener">${L("Canvas through ClassLink", "Canvas por ClassLink")}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`))
+      .concat(dueItems.map(e => `<li><b>${L("Turn in:", "Entregar:")}</b> ${h(es() ? e.t[1] : e.t[0])} · <a href="https://myapps.classlink.com/home" target="_blank" rel="noopener">${L("Canvas through ClassLink", "Canvas por ClassLink")}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`))
       .concat([`<li>${M.exit ? `<b>${L("Exit reflection:", "Reflexión final:")}</b> ${h(pick(M.exit))}` : L("Exit check: test yourself against today's success criteria.", "Revisión final: compárate con los criterios de éxito de hoy.")}</li>`]).join("");
     const labIds = M.activities.length ? M.activities.concat((UNIT_LABS[u.id] || []).filter(x => !M.activities.includes(x))) : (UNIT_LABS[u.id] || []);
     const labs = labIds.filter(id => LAB_NAMES[id]).map((id, n) => `<button type="button" class="btn${n < M.activities.length ? " primary" : ""}" data-sl2-lab="${id}">${h(es() ? LAB_NAMES[id][1] : LAB_NAMES[id][0])}</button>`).join(" ");
@@ -759,7 +765,7 @@
       <p class="sl2-small">${L("Self-check progress saved in this browser; not a grade. Canvas is the official record.", "Progreso de autoevaluación guardado en este navegador; no es una calificación. Canvas es el registro oficial.")}</p><p><a href="#/achievements">${L("My Achievements", "Mis logros")} →</a></p>`;
     // L5: the Guided Learning steps reuse these pieces (no second copy of the lesson data).
     GLP[day] = {
-      unit: u.id, day, keys: M.keys, journalId: j ? j.id : null, number: m.number, speech: M.agenda.some(x => x.speech), extendOf: M.extendOf, draft: M.draft,
+      unit: u.id, day, keys: M.keys, journalId: j ? j.id : null, number: m.number, speech: agendaItems.some(x => x.speech), extendOf: M.extendOf, draft: M.draft,
       title: M.title, objectives: objs || `<p>${L("No objectives are set for this day.", "No hay objetivos para este día.")}</p>`,
       success: M.success.length ? `<ul class="sl2-success">${M.success.map(x => `<li>${ICON.check} ${h(x)}</li>`).join("")}</ul>` : "",
       journal: j ? `<p class="sl2-kicker">${ICON.pen} ${L("Daily Learning Journal", "Diario de aprendizaje")} #${m.number}</p><h3 class="sl2-h3">${h(pick(j.title || j.focus))}</h3>${two(j.prompt, "sl2-prompt")}
@@ -767,13 +773,45 @@
       // Nov 28 (class meeting): the journal without its own heading (the screen gives it), and Canvas work only when assigned.
       journalTitle: j ? pick(j.title || j.focus) : "", journalBody: j ? `${two(j.prompt, "sl2-prompt")}
         <p class="sl2-how"><b>${h(pick(j.expect || DEFAULT_EXPECT))}</b>${j.alt ? ` <span>${L("Prefer not to share something personal?", "¿Prefieres no compartir algo personal?")} ${h(pick(j.alt))}</span>` : ""}</p>${jCols}${jSteps}${gm ? digitalJournal(day, m, j) : ""}` : "",
-      canvas: canvas.length || M.dues.length ? `<ul class="sl2-agenda">${canvas.join("")}${M.dues.map(e => `<li><b>${L("Turn in:", "Entregar:")}</b> ${h(es() ? e.t[1] : e.t[0])} · <a href="https://myapps.classlink.com/home" target="_blank" rel="noopener">${L("Canvas through ClassLink", "Canvas por ClassLink")}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`).join("")}</ul>` : "",
+      canvas: canvas.length || dueItems.length ? `<ul class="sl2-agenda">${canvas.join("")}${dueItems.map(e => `<li><b>${L("Turn in:", "Entregar:")}</b> ${h(es() ? e.t[1] : e.t[0])} · <a href="https://myapps.classlink.com/home" target="_blank" rel="noopener">${L("Canvas through ClassLink", "Canvas por ClassLink")}<span class="sr"> ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a></li>`).join("")}</ul>` : "",
       share: j ? `<div class="sl2-share">${ICON.people} <div>${two(j.share)}<p class="sl2-small">${L("When you finish writing, stand up and share with someone new in the room.", "Cuando termines de escribir, levántate y comparte con alguien nuevo del salón.")}</p></div></div>` : "",
-      agenda: `<ol class="sl2-agenda">${glAgenda}</ol>`, agendaTypes: uniqTypes(M.agenda), agendaItems: M.agenda.map(x => ({ t: x.t, speech: !!x.speech, type: x.type || null, recover: x.recover || null })),
+      agenda: `<ol class="sl2-agenda">${glAgenda}</ol>`, agendaTypes: uniqTypes(agendaItems), agendaItems: agendaItems.map(x => ({ t: x.t, speech: !!x.speech, type: x.type || null, recover: x.recover || null })),
       apply: `<h3 class="sl2-h3">${M.activities.length ? L("Today's activities", "Actividades de hoy") : L("Activities for this module", "Actividades de este módulo")}</h3><p class="sl2-btns">${labs}</p>${studios.length ? `<ul class="sl2-studios">${studios.map(x => studioCard(x, u.id)).join("")}</ul>` : ""}<p class="sl2-small"><a href="#/labs">${L("All Learning Labs", "Todos los laboratorios")} →</a></p>`,
       tasks: gm && window.SLChecklist && SLChecklist.lessonSummary ? (day2, open) => SLChecklist.lessonSummary(day2, { guided: true, open }) : null,
       hasActivities: M.activities.length > 0, hasLabs: labIds.some(id => LAB_NAMES[id]) || studios.length > 0, exit: M.exit ? pick(M.exit) : null, ai: aiCard(M.ai, true)
     };
+    // Both views keep obligations outside the optional readings.
+    const pieces = GLP[day];
+    pieces.focus = (agendaItems.find(x => !x.recover) || {}).t || M.title;
+    const urgent = agendaItems.filter(x => x.recover || x.speech).map(x => `<li>${h(x.t)}</li>`).join("");
+    const reminder = canvasSpeech ? speechNote : dueItems.length || M.canvas.length || pieces.speech ? L("Check Canvas for exact dates and deadlines.", "Consulta Canvas para ver las fechas y los plazos exactos.") : "";
+    pieces.important = urgent || pieces.canvas || reminder ? `<div class="ag-important">${reminder ? `<a href="https://myapps.classlink.com/home" target="_blank" rel="noopener">${h(reminder)}</a>` : ""}${urgent ? `<ul>${urgent}</ul>` : ""}${pieces.canvas}</div>` : "";
+    if (!gm && window.SLGuided && !isPast) {
+      const resume = SLGuided.hasPlace && SLGuided.hasPlace(day);
+      const fold = (label, html) => html ? `<details class="ag-fold"><summary>${label}</summary>${html}</details>` : "";
+      const label = resume ? L("Continue where you left off", "Continuar donde lo dejaste") : L("Start today’s learning", "Empezar la lección de hoy");
+      const goal = M.objectives[0] && M.objectives[0].learn;
+      const project = asg ? `<p>${h(trText(asg.name))} · ${(asg.meta||[]).map(x=>h(trText(x))).join(" · ")} · <a href="#/unit/${u.id}/guide">${L("Requirements and rubric","Requisitos y rúbrica")}</a></p>` : "";
+      const activities = agendaItems.filter(x=>!x.recover && !x.speech);
+      const main = (activities[0] && activities[0].t) || M.title;
+      const plan = [j && L("Journal and Stand & Share", "Diario y Levántate y comparte"), main, M.exit && pick(M.exit)].filter(Boolean);
+      pieces.quick = `<section class="ag-full" aria-labelledby="ag-heading">
+        <h2 class="sl2-h3" id="ag-heading">${L("Today’s agenda","Agenda de hoy")}</h2>
+        <p><b>${L("Today’s goal","Meta de hoy")}</b> · <span data-ag-goal${goal ? "" : " data-ag-fallback"}>${goal ? h(pick(goal)) : h(pieces.focus)}</span></p>
+        <button type="button" class="btn primary ag-action sl2-noprint" data-gl-mode="guided" data-ag-start="${h(day)}">${label} →</button>
+        ${pieces.important}<div data-ag-open></div>
+        <ol class="ag-list">
+          ${j ? `<li><span>${L("Journal and Stand & Share","Diario y Levántate y comparte")}</span><small>${L("10 min writing","10 min de escritura")}</small></li>` : ""}
+          <li data-ag-main><span>${h(main || pieces.focus || L("Practice","Práctica"))}</span></li>
+          ${pieces.hasActivities || pieces.hasLabs ? `<li><span>${L("Practice and apply","Practica y aplica")}</span></li>` : ""}
+          <li><span>${L("Class wrap-up","Cierre de la clase")}</span></li>
+        </ol>
+        ${fold(L("View detailed agenda","Ver la agenda detallada"),`<ol class="sl2-agenda" data-ag-plan>${plan.map(x => `<li>${h(x)}</li>`).join("")}</ol>`)}
+        ${fold(L("Upcoming lessons","Próximas lecciones"),`<ol class="ag-list" data-ag-upcoming></ol><p><a href="#/unit/${u.id}/lessons">${L("Lessons and journals","Lecciones y diarios")}</a></p>`)}
+        ${fold(L("Current module project","Proyecto del módulo actual"),project)}
+        ${fold(L("Teacher’s notes and directions","Notas e instrucciones del profesor"),pieces.agenda)}
+      </section>`;
+    }
     const modeBar = window.SLGuided ? `<div class="gl-modes sl2-noprint" role="group" aria-label="${L("How to show today's lesson", "Cómo mostrar la lección de hoy")}">
       <button type="button" class="gl-mode${gm ? " is-on" : ""}" data-gl-mode="guided" aria-pressed="${gm}">${L("Guided Learning", "Aprendizaje guiado")}</button><button type="button" class="gl-mode${gm ? "" : " is-on"}" data-gl-mode="full" aria-pressed="${!gm}">${L("Full Lesson view", "Vista completa de la lección")}</button>
       <span class="sl2-small">${gm ? L("One step at a time. The whole agenda is always one click away.", "Un paso a la vez. La agenda completa siempre está a un clic.") : L("Everything for today on one page.", "Todo lo de hoy en una sola página.")}</span></div>` : "";
@@ -788,7 +826,7 @@
       <div class="sl2-daymain">
       <section class="sl2-card app-step" aria-label="${L("Objectives", "Objetivos")}"><p class="app-eyebrow">01 · ${L("Learning objectives", "Objetivos de aprendizaje")}</p>${objs || `<p>${L("No objectives are set for this day.", "No hay objetivos para este día.")}</p>`}</section>
       ${journal}
-      <section class="sl2-card app-step"><p class="app-eyebrow">03 · ${L("Today’s learning", "El aprendizaje de hoy")}</p><h2 class="sl2-h3">${L("Today's agenda", "Agenda de hoy")}</h2><ol class="sl2-agenda">${agenda}</ol></section>
+      ${pieces.quick && route && route.name === "today" ? "" : `<details class="sl2-card app-step ag-fold"><summary>${L("View detailed agenda", "Ver la agenda detallada")}</summary><ol class="sl2-agenda">${agenda}</ol></details>`}
       <section class="sl2-card app-step"><p class="app-eyebrow">04 · ${L("Practice", "Práctica")}</p><h2 class="sl2-h3">${M.activities.length ? L("Today's activities", "Actividades de hoy") : L("Activities for this module", "Actividades de este módulo")}</h2><p class="sl2-btns">${labs}</p>
         ${studios.length ? `<ul class="sl2-studios">${studios.map(x => studioCard(x, u.id)).join("")}</ul>` : ""}<p class="sl2-small"><a href="#/labs">${L("All Learning Labs", "Todos los laboratorios")} →</a></p></section>
       </div>
@@ -800,7 +838,7 @@
         ${reads ? `<p class="sl2-small"><b>${L("Textbook", "Libro de texto")}</b></p><ul class="sl2-links">${reads}</ul>` : ""}
         ${models ? `<p class="sl2-small"><b>${L("Model speeches", "Discursos modelo")}</b></p><ul class="sl2-links">${models}</ul>` : ""}
         ${vids ? `<p class="sl2-small"><b>${L("Example videos", "Videos de ejemplo")}</b></p><ul class="sl2-links">${vids}</ul><p class="sl2-small"><a href="#/resources/videos">${L("All example videos", "Todos los videos")} →</a></p>` : ""}</section>` : ""}
-      ${asg ? `<section class="sl2-card"><h2 class="sl2-h3">${L("Assignment reminder", "Recordatorio de la tarea")}</h2><p><b>${h(trText(asg.name))}</b></p><p class="sl2-small">${asg.meta.map(x => h(trText(x))).join(" · ")}</p><p class="sl2-small"><a href="#/unit/${u.id}/guide">${L("Requirements and rubric", "Requisitos y rúbrica")} →</a></p></section>` : ""}
+      ${asg && !(pieces.quick && route && route.name === "today") ? `<section class="sl2-card"><h2 class="sl2-h3">${L("Assignment reminder", "Recordatorio de la tarea")}</h2><p><b>${h(trText(asg.name))}</b></p><p class="sl2-small">${asg.meta.map(x => h(trText(x))).join(" · ")}</p><p class="sl2-small"><a href="#/unit/${u.id}/guide">${L("Requirements and rubric", "Requisitos y rúbrica")} →</a></p></section>` : ""}
       <section class="sl2-card"><h2 class="sl2-h3">${L("My progress in this module", "Mi progreso en este módulo")}</h2>${progress}</section>
       </aside>
       </div>

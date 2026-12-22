@@ -41,3 +41,18 @@
  #sl2 .pb-today .pb-art{aspect-ratio:2.34}
 }
 @media(forced-colors:active){#sl2 .pb-progress .pb-art{mask-image:none}}
+
+/* Daily overview, shared across meeting types and modules. */
+#sl2 .ag-full{margin:1rem 0;padding:clamp(14px,2vw,24px);border:1px solid var(--ds-line,#aca5c5);border-radius:18px}
+#sl2 .ag-full h2{margin:0}
+#sl2 .ag-action{margin:6px 0 10px;max-width:100%;white-space:normal;line-height:1.35;min-height:44px}
+#sl2 .ag-list{list-style:none;counter-reset:step;padding:0;margin:4px 0 12px}
+#sl2 .ag-list>li{counter-increment:step;display:grid;grid-template-columns:1.65rem 1fr auto;gap:2px 10px;align-items:center;padding:7px 0;font-weight:650;overflow-wrap:anywhere}
+#sl2 .ag-list>li:before{content:counter(step);display:grid;place-items:center;width:1.65rem;height:1.65rem;border-radius:50%;background:#eee9ff;color:#4429a7;font-size:.86rem}
+#sl2 .ag-list small{font-size:.875rem;font-weight:500}
+#sl2 .ag-list p{grid-column:2/-1;margin:0;font-weight:400;font-size:.96rem}
+#sl2 .ag-fold{border-top:1px solid var(--ds-line,#aca5c5);margin:0;padding:0 4px}
+#sl2 .ag-fold>summary{cursor:pointer;padding:12px 2px;font-weight:650;line-height:1.4}
+#sl2 .ag-important{border-inline-start:4px solid #9972f7;padding-inline-start:10px;margin:.6rem 0}
+#sl2 .ag-important ul{padding-inline-start:1.2rem;margin:.3rem 0}
+@media(max-width:620px){#sl2 .ag-list>li{grid-template-columns:1.65rem 1fr}#sl2 .ag-list small{grid-column:2}#sl2 .ag-action{width:100%}}
