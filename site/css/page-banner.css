@@ -74,15 +74,15 @@
 #main .pb.pb-heritage.has-art{display:flex;flex-direction:column;align-items:stretch}
 #main .pb.pb-heritage.has-art::before{content:none}
 #main .pb.pb-heritage.has-art .pb-art{position:static;aspect-ratio:1312/274;height:auto;mask-image:none}
-@media screen and (min-width:960px){
+@media screen and (min-width:70em){
  #main .pb.pb-heritage.has-art{display:grid;grid-template-columns:33% 1fr;align-items:center}
  #main .pb.pb-heritage.has-art::before{content:"";grid-column:1/-1;grid-row:1;padding-top:20.89%}
- #main .pb.pb-heritage.has-art .pb-art{position:absolute;grid-column:1/-1;inset:0;width:100%;height:100%;object-fit:fill;z-index:-1}
+ #main .pb.pb-heritage.has-art .pb-art{position:absolute;grid-column:1/-1;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;z-index:-1}
  #main .pb.pb-heritage.has-art .pb-copy{padding:16px 10px 20% 7%}
- #main .pb.pb-heritage.has-art .pb-h{font-size:clamp(1.6rem,2.35vw,1.92rem)}
+ #main .pb.pb-heritage.has-art .pb-h{font-size:clamp(1.6rem,2.32vw,1.92rem)}
  #main .pb.pb-heritage.has-art .pb-s{line-height:1.32}
 }
-@media screen and (max-width:959px){
+@media screen and (width < 70em){
  #main .pb.pb-heritage.has-art .pb-copy{padding:20px 22px}
  #main .pb.pb-heritage.has-art .pb-art{width:148.4%;max-width:none;align-self:flex-end;flex:none}
 }
