@@ -342,6 +342,8 @@
     if(lesson)q.set("lesson","1");
     return 'confidence.html?'+q.toString()
   }
+  var m1Styles=doc.createElement('link');
+  m1Styles.rel='stylesheet';m1Styles.href='css/module-one.css?v=76';doc.head.appendChild(m1Styles);
   var ksMap={
     "u1-classroom-orientation":[4,"Choose a message for a specific audience and purpose.","Elige un mensaje para un público y propósito específicos."],
     "u1-respectful-audience":[1,"Ask a question to check what a partner means.","Haz una pregunta para aclarar lo que quiere decir tu pareja."],
@@ -359,8 +361,8 @@
     var goals=d.querySelector('.stu-goalpair,.goals,.goalpair');
     if(!goals&&id==='u1-symbols-and-meaning')goals=d.querySelector('h1');
     if(!goals||goals.nextElementSibling&&goals.nextElementSibling.hasAttribute('data-ks65'))return;
-    var a=d.createElement('details');a.setAttribute('data-ks65','');a.setAttribute('data-notr','');a.style.cssText='border:1px solid #9086b7;padding:12px 16px;border-radius:14px;margin:12px 0;color:inherit;background:transparent';
-    a.innerHTML='<summary style="cursor:pointer;color:inherit;font-weight:700">'+(spanish?'Conexión con los estándares de Kansas':'How this connects to Kansas standards')+'</summary><p>'+(spanish?'Practicas una parte del estándar. ':'You practice one part of the standard. ')+item[spanish?2:1]+'</p><a style="color:inherit;text-decoration:underline" target="_blank" rel="noopener" href="https://www.ksde.gov/docs/default-source/csas/ela-standards-horizontal-document.pdf">KSDE · SL.9-10.'+item[0]+' · SL.11-12.'+item[0]+' ↗</a>';
+    var a=d.createElement('details');a.setAttribute('data-ks65','');a.setAttribute('data-notr','');
+    a.innerHTML='<summary>'+(spanish?'Conexión con los estándares de Kansas':'How this connects to Kansas standards')+'</summary><p>'+(spanish?'Practicas una parte del estándar. ':'You practice one part of the standard. ')+item[spanish?2:1]+'</p><a style="color:inherit;text-decoration:underline" target="_blank" rel="noopener" href="https://www.ksde.gov/docs/default-source/csas/ela-standards-horizontal-document.pdf">KSDE · SL.9-10.'+item[0]+' · SL.11-12.'+item[0]+' ↗</a>';
     goals.after(a)
   }
   function syncClimb(){
@@ -374,6 +376,13 @@
     function wire(){
       var d=f.contentDocument;if(!d||!d.body||d.body.hasAttribute('data-wired65'))return;
       d.body.setAttribute('data-wired65','');
+      if(f.id==='locker55'){
+        function theme76(){d.body.classList.toggle('dark',doc.documentElement.getAttribute('data-theme')==='dark')}
+        theme76();
+        var watcher=new MutationObserver(theme76);
+        watcher.observe(doc.documentElement,{attributes:true,attributeFilter:['data-theme']});
+        d.defaultView.addEventListener('pagehide',function(){watcher.disconnect()},{once:true})
+      }
       function update(){
         attachKS(d,id,d.documentElement.lang==='es');
         if(id==='u1-respectful-audience'){
@@ -543,7 +552,7 @@ function open56(){
           var L = LESSONS.filter(function (l) { return l.mod === n; }), dr = L.some(function (l) { return l.draft; });
           if (!L.length) return '<li class="m1b-mod is-off" data-m1b-mod="' + n + '"><p class="m1b-modh"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span></p><p class="m1b-not">' + esc(NOTIN[e]) + "</p></li>";
           return '<li class="m1b-mod is-open' + (n === featured ? " ds-featured" : "") + '" data-m1b-mod="' + n + '"><h2 class="m1b-modh" id="m1b-m' + n + '-h"><span class="m1b-modn">' + esc(mod(n)) + '</span> <span data-notr>' + esc(mt(n)) + '</span> <span class="m1b-tag' + (dr ? " m1b-drafttag" : "") + '">' + esc(dr ? DRAFT[e] : OPEN1[e]) + '</span></h2><details class="ds-module-lessons"' + (n === 1 || n === featured ? ' open' : '') + '><summary>' + esc(e ? "Lecciones del módulo" : "Module lessons") + '</summary><ul class="m1b-list" aria-labelledby="m1b-m' + n + '-h">' +
-            L.map(function (l, j) { if(n===2 && (l.id==="u2-topic-and-purpose" || l.id==="u2-credible-sources")) l=Object.assign({},l,{title:l.id==="u2-topic-and-purpose"?{en:"Black History Month Topic Gallery",es:"Galería de temas del Mes de la Historia Negra"}:{en:"Build Your Speech Plan",es:"Planifica tu discurso"}}); return (l.id==='u1-symbols-and-meaning'?'<li><a href="'+esc(climbHref(true))+'">'+(e?'Antes de 1.3 · Hablar con nervios':'Before 1.3 · Speaking when you feel nervous')+'</a></li>':'') + (n !== 1 && n === featured && j === 3 ? '<li class="ds-more"><details><summary title="' + esc(e ? "Más lecciones" : "More lessons") + '">' + esc(e ? "Mostrar "+(L.length-3)+" lecciones más" : "Show "+(L.length-3)+" more lessons") + '</summary><ul class="m1b-list">' : "") + '<li><a href="#/concept/' + encodeURIComponent(l.id) + '" lang="' + (e ? "es" : "en") + '">' + (earned44(l.id)?"🏅 ":"")+esc(n+"."+(j+1)+" · ")+esc((l.title && (e ? l.title.es : l.title.en)) || l.id) + "</a></li>"; }).join("") + (n !== 1 && n === featured && L.length > 3 ? "</ul></details></li>" : "") +
+            L.map(function (l, j) { if(n===1 && l.id==='u1-keyword-rehearsal') l=Object.assign({},l,{title:{en:'Keyword Rehearsal',es:'Ensayo con palabras clave'}}); if(n===2 && (l.id==="u2-topic-and-purpose" || l.id==="u2-credible-sources")) l=Object.assign({},l,{title:l.id==="u2-topic-and-purpose"?{en:"Black History Month Topic Gallery",es:"Galería de temas del Mes de la Historia Negra"}:{en:"Build Your Speech Plan",es:"Planifica tu discurso"}}); return (l.id==='u1-symbols-and-meaning'?'<li class="m1-practice"><a href="'+esc(climbHref(true))+'"><svg width="28" height="26" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 22 13 4l6 10 3-4 5 12Z M9 11l4 2 3-3"/></svg>'+(e?'Antes de 1.3 · Hablar con nervios':'Before 1.3 · Speaking when you feel nervous')+'</a></li>':'') + (n !== 1 && n === featured && j === 3 ? '<li class="ds-more"><details><summary title="' + esc(e ? "Más lecciones" : "More lessons") + '">' + esc(e ? "Mostrar "+(L.length-3)+" lecciones más" : "Show "+(L.length-3)+" more lessons") + '</summary><ul class="m1b-list">' : "") + '<li><a href="#/concept/' + encodeURIComponent(l.id) + '" lang="' + (e ? "es" : "en") + '">' + (earned44(l.id)?"🏅 ":"")+(n===1?'<span class="m1-num">1.'+(j+1)+'</span><span><span class="sr"> · </span>'+esc((l.title && (e ? l.title.es : l.title.en)) || l.id)+'</span><span class="m1-arrow" aria-hidden="true">›</span>':esc(n+"."+(j+1)+" · ")+esc((l.title && (e ? l.title.es : l.title.en)) || l.id)) + "</a></li>"; }).join("") + (n !== 1 && n === featured && L.length > 3 ? "</ul></details></li>" : "") +
             (SCOPE && SCOPE.scoreTools && SCOPE.scoreTools.reviews.indexOf(n) >= 0 ? '<li class="m1b-revlink"><a href="#/review/u' + n + '" data-m1b-review="' + n + '">' + esc((n === 1 ? REV1 : REVN)[e]) + " →</a>" + (n === 1 ? "" : " <span class=\"m1b-tag m1b-drafttag\">" + esc(DRAFT[e]) + "</span>") + "</li>" : "") + "</ul></details></li>";
         }).join("") +
         "</ol></section>";
