@@ -194,7 +194,7 @@
   doc.documentElement.classList.add("sl-m1beta");
   doc.documentElement.setAttribute("data-m1beta", "on");
   var css = doc.createElement("style");
-  css.textContent = "html.sl-m1beta header nav.links > a:not([href='#/m1beta']):not([data-m1b-today]):not([href='#/calendar']):not([href='#/progress']):not([href='#/resources']):not([data-arena55]):not([data-m1b-games]):not([data-m1b-about]):not([data-climb]):not([data-research68]):not([data-speechtube]),html.sl-m1beta .app-today .sl2-meta,html.sl-m1beta header nav.links .navmore,html.sl-m1beta header .navmore{display:none!important}" +
+  css.textContent = "html.sl-m1beta header nav.links > a:not([href='#/m1beta']):not([data-m1b-today]):not([href='#/calendar']):not([href='#/progress']):not([href='#/resources']):not([data-arena55]):not([data-m1b-games]):not([data-m1b-about]):not([data-climb]):not([data-research68]):not([data-speechtube]):not([data-heritage]),html.sl-m1beta .app-today .sl2-meta,html.sl-m1beta header nav.links .navmore,html.sl-m1beta header .navmore{display:none!important}" +
     "html.sl-m1beta .mw-more-h,html.sl-m1beta .mw-more{display:none!important}" +
     // Dec 14 (next preview): restored module pages keep teacher-only parts and the held AI Coaching Studio out
     "html.sl-m1beta #audience-refresher,html.sl-m1beta #listening-refresher,html.sl-m1beta a[href='#audience-refresher'],html.sl-m1beta a[href='#listening-refresher'],html.sl-m1beta .rf-teacher,html.sl-m1beta #sl2 a[href='#/ai'],html.sl-m1beta #sl2 li:has(> a[href='#/ai']){display:none!important}" +   // the module sidebar's links to omitted surfaces
@@ -421,6 +421,9 @@ function mobileMenu74(nav,spanish){
       var tube=nav.querySelector('[data-speechtube]');
       if(!tube){tube=doc.createElement('a');tube.setAttribute('data-speechtube','');tube.setAttribute('data-notr','');nav.appendChild(tube)}
       tube.href=climbHref(false).replace('confidence.html','speechtube.html');tube.textContent='SpeechTube';
+      var heritage=nav.querySelector('[data-heritage]');
+      if(!heritage){heritage=doc.createElement('a');heritage.setAttribute('data-heritage','');heritage.setAttribute('data-notr','');nav.appendChild(heritage)}
+      heritage.href=climbHref(false).replace('confidence.html','heritage.html');heritage.textContent=es()?'Discursos de herencia':'Heritage Speeches';
       nav.style.flexWrap='wrap';
       var td = nav.querySelector("a[data-m1b-today]");
       if (!td) { td = doc.createElement("a"); td.setAttribute("href", "#/today"); td.setAttribute("data-m1b-today", ""); td.setAttribute("data-notr", ""); a.parentNode.insertBefore(td, a.nextSibling); }
@@ -447,14 +450,15 @@ function mobileMenu74(nav,spanish){
       if(rs&&rs.nextSibling!==climb)nav.insertBefore(climb,rs.nextSibling);
       if(climb.nextSibling!==research)nav.insertBefore(research,climb.nextSibling);
       if(research.nextSibling!==tube)nav.insertBefore(tube,research.nextSibling);
+      if(tube.nextSibling!==heritage)nav.insertBefore(heritage,tube.nextSibling);
       // Checkpoint 2 (Dec 11): Games, last in the header (full width on a phone). Only when js/games.js is present.
       var gm = nav.querySelector("a[data-m1b-games]");
       if (root.SLGames && !gm) { gm = doc.createElement("a"); gm.setAttribute("href", "#/games"); gm.setAttribute("data-m1b-games", ""); gm.setAttribute("data-notr", ""); }
-      if (gm) { var last = tube; if (last.nextSibling !== gm) nav.insertBefore(gm, last.nextSibling); gm.textContent = es() ? "Juegos" : "Games"; markGames(); }
+      if (gm) { var last = heritage; if (last.nextSibling !== gm) nav.insertBefore(gm, last.nextSibling); gm.textContent = es() ? "Juegos" : "Games"; markGames(); }
       // Checkpoint 3 (Dec 11): About Speaking Lab, last in the header (wide on a phone). Only when js/about.js is present.
       var ab = nav.querySelector("a[data-m1b-about]");
       if (root.SLAbout && !ab) { ab = doc.createElement("a"); ab.setAttribute("href", "#/about"); ab.setAttribute("data-m1b-about", ""); ab.setAttribute("data-notr", ""); }
-      if (ab) { var last = gm || tube; if (last.nextSibling !== ab) nav.insertBefore(ab, last.nextSibling); ab.textContent = es() ? "Acerca de" : "About"; markAbout(); }
+      if (ab) { var last = gm || heritage; if (last.nextSibling !== ab) nav.insertBefore(ab, last.nextSibling); ab.textContent = es() ? "Acerca de" : "About"; markAbout(); }
     }
   }
 var style59=doc.createElement("style");style59.textContent="#open56 .choices59{display:grid;gap:12px;max-width:740px;margin:18px 0}#open56 .choices59 button.btn{display:flex!important;align-items:center;justify-content:flex-start;gap:14px;width:100%;min-height:58px;margin:0!important;background:#5033b4!important;color:#fff!important;border:2px solid #40228e!important;border-radius:14px;padding:12px 16px;text-align:left;font-size:1.05rem;font-weight:700;line-height:1.4;box-shadow:0 3px 0 #311971}#open56 .choices59 button:before{content:attr(data-open56);text-transform:uppercase;display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:white;color:#382183;font-weight:800}#open56 .choices59 button.btn:hover{background:#341b85!important}#open56 .choices59 button.btn:active{transform:translateY(2px)}#open56 .exit59{border-top:1px solid #89849f;margin-top:22px;padding-top:10px}#open56 .exit59 button.btn{border:2px solid #6145ad!important;color:#40258d!important;background:#f5f2ff!important;min-height:44px}#open56 .exit59 button.btn:hover{background:#e5ddff!important}#open56 .prompt59{font-size:clamp(1.2rem,2.5vw,1.5rem)!important;text-transform:none!important;letter-spacing:normal;line-height:1.32;color:inherit!important;margin:12px 0}#open56 button.btn:focus-visible{outline:3px solid #241455!important;outline-offset:5px!important}[data-theme=dark] #open56 .choices59 button.btn{background:#c6b8ff!important;color:#1a103e!important;border-color:#ded6ff!important}[data-theme=dark] #open56 .choices59 button.btn:hover{background:#e9e3ff!important}[data-theme=dark] #open56 .choices59 button:before{background:#32216d;color:#fff}[data-theme=dark] #open56 .exit59 button.btn{background:#241e39!important;color:#f6f4ff!important;border-color:#baacff!important}[data-theme=dark] #open56 button.btn:focus-visible{outline-color:#ffda69!important}";doc.head.appendChild(style59);

@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Speak Up · SpeechTube</title>
-<link rel="stylesheet" href="css/resources-v2.css?v=74">
+<link rel="stylesheet" href="css/resources-v2.css?v=88">
 <style>
 @font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff) format("woff")}
 @font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff) format("woff")}
@@ -311,8 +311,8 @@ const meta=x=>[x.y,L("l_"+x.l),x.sec?clock(x.sec):""].filter(Boolean).join(" · 
 /* ---- shared header (same bar as Research Center and Confidence Center) ---- */
 function centerLink(file,hash=""){const u=new URL(file,location.href);u.search="";for(const k of ["date","v"])if(q.has(k))u.searchParams.set(k,q.get(k));u.searchParams.set("lang",es?"es":"en");u.hash=hash;return u.href}
 function drawHeader(){
- const items=[["m1beta","My Modules","Mis módulos"],["today","Today’s Learning","El aprendizaje de hoy"],["progress","My Progress","Mi progreso"],["arena","SkillScore Arena","Arena SkillScore"],["resources","Resources","Recursos"],["confidence","Confidence Center","Centro de confianza"],["research","Research Center","Centro de investigación"],["speechtube","SpeechTube","SpeechTube"],["games","Games","Juegos"],["about","About","Acerca de"]];
- $("header").innerHTML=`<nav class="center-nav"><button type="button" data-toggle74 aria-expanded="false">${t("Menu","Menú")}</button>${items.map(([id,a,b])=>`<a ${id==="speechtube"?'aria-current="page" ':""}href="${esc(/^(research|confidence|speechtube)$/.test(id)?centerLink(id+".html"):centerLink("index.html","/"+id))}">${t(a,b)}</a>`).join("")}</nav><button type="button" id="lang" lang="${es?"en":"es"}">${es?"English":"Español"}</button><button type="button" id="mode">${t("Light / dark","Claro / oscuro")}</button>`;
+ const items=[["m1beta","My Modules","Mis módulos"],["today","Today’s Learning","El aprendizaje de hoy"],["progress","My Progress","Mi progreso"],["arena","SkillScore Arena","Arena SkillScore"],["resources","Resources","Recursos"],["confidence","Confidence Center","Centro de confianza"],["research","Research Center","Centro de investigación"],["speechtube","SpeechTube","SpeechTube"],["heritage","Heritage Speeches","Discursos de herencia"],["games","Games","Juegos"],["about","About","Acerca de"]];
+ $("header").innerHTML=`<nav class="center-nav"><button type="button" data-toggle74 aria-expanded="false">${t("Menu","Menú")}</button>${items.map(([id,a,b])=>`<a ${id==="speechtube"?'aria-current="page" ':""}href="${esc(/^(research|confidence|speechtube|heritage)$/.test(id)?centerLink(id+".html"):centerLink("index.html","/"+id))}">${t(a,b)}</a>`).join("")}</nav><button type="button" id="lang" lang="${es?"en":"es"}">${es?"English":"Español"}</button><button type="button" id="mode">${t("Light / dark","Claro / oscuro")}</button>`;
  const tg=$("[data-toggle74]");tg.onclick=()=>tg.setAttribute("aria-expanded",String(tg.getAttribute("aria-expanded")!=="true"));
  $(".center-nav").onkeydown=e=>{if(e.key==="Escape"&&tg.getAttribute("aria-expanded")==="true"){tg.setAttribute("aria-expanded","false");tg.focus()}};
  $("#lang").onclick=()=>{es=!es;q.set("lang",es?"es":"en");try{localStorage.setItem("slpreview:speakup-lang",q.get("lang"))}catch{}history.replaceState(null,"","?"+q+location.hash);drawAll();$("#lang").focus()};

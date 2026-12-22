@@ -112,6 +112,7 @@
 @media(min-width:1000px){
  html.sl-m1beta header nav.links,.center69 .center-nav{gap:2px!important;justify-content:space-between;flex-wrap:wrap!important;max-width:100%}
  html.sl-m1beta header nav.links>a,.center69 .center-nav a{padding:10px 6px!important;font-size:clamp(13px,1.07vw,15px)!important;letter-spacing:-.015em;white-space:normal}
+ .center69 .center-nav a{padding:10px 4px!important;font-size:13.5px!important;font-weight:600}
  html[lang=es].sl-m1beta header nav.links>a,html[lang=es] .center69 .center-nav a{max-width:11%;text-align:center;line-height:1.22}
 }
 @media(min-width:641px) and (max-width:999px){.center69 .center-nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}}
