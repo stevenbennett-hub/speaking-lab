@@ -118,6 +118,7 @@ test('Three paired investigations keep native navigation, lesson numbers and cre
    if(i>8)continue;
    const L=JSON.parse(read('data/learn/'+id+'.json'));
    assert.equal(core.validateLesson(L,{file:id}).errors.length,0);
+   assert.deepEqual([...core.cardsFor(L,'hs')].map(card=>card.id),['c01','c02','c03','c04','c05','c09','c07']);
    const s={a:[0,0],text:'I compared the ads.',tried:true,cases:{}};
    assert.equal(flow.generate(cfg,s),false);
    const [a,b]=cfg.cases;
@@ -143,6 +144,8 @@ for(const lang of ['en','es'])test('Embedded case handoff, notebook and revision
  for(let id=1;id<=6;id++){
    const {ctx,app,reports,click,input,change}=open(id),c=ctx.AD.CASES[id-1];
    assert.equal(reports.at(-1).missing,0);
+   assert.ok(app.innerHTML.includes(c.file+'.webp'));
+   assert.doesNotMatch(app.innerHTML,/class="meter78"|class="ks77"|class="ready78"/);
    click({step:'1'});assert.ok(app.innerHTML.includes(c.file+'.mp4'));click({watched:''});click({step:'2'});
    for(let i=0;i<3;i++){click({tag:c.moments[i].tags[0],m:String(i)});click({cmp:String(i)})}
    assert.equal(reports.at(-1).missing,3);click({step:'3'});
@@ -157,6 +160,17 @@ for(const lang of ['en','es'])test('Embedded case handoff, notebook and revision
    click({step:'4'});input({w:'eval'},'too short');assert.equal(reports.at(-1).missing,4);
    input({w:'eval'},'Evaluation '+id+' '+sentence);assert.equal(reports.at(-1).missing,-1);
    assert.equal(open(id).reports.at(-1).missing,-1);
+ }
+ for(const pair of [1,3,5]){
+   const session=boot(lang,saved,'lesson&pair='+pair);
+   const shown=session.go('notebook');
+   for(let i=1;i<=6;i++){
+     const here=i===pair||i===pair+1;
+     assert.equal(shown.includes('Evaluation '+i),here);
+     assert.equal(session.ctx.__AD.nbText().includes('Evaluation '+i),here);
+   }
+   assert.ok(session.click({showpairs:''}).includes('Evaluation 6'));
+   assert.ok(session.ctx.__AD.nbText().includes('Evaluation 1'));
  }
  const nb=boot(lang,saved).go('notebook');
  for(let i=1;i<=6;i++)assert.ok(nb.includes('Evaluation '+i));

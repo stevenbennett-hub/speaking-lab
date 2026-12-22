@@ -355,7 +355,19 @@ body.inlineAd,body.inlineAd #app,body.inlineAd main{margin:0;padding:0;min-heigh
 .inlineAd .wrap,.inlineAd .cover78{margin-inline:auto;width:100%!important}
 .inlineAd .sheet78{padding:12px!important}
 .inlineAd .cover78 .pic78{aspect-ratio:3/1!important;height:auto!important}
-.inlineAd .adFinish+.btn{display:none}
+.inlineAd .adFinish+.btn,.inlineAd .caseProgress,.inlineAd .ctitle>svg,.inlineAd .ctitle>.ring,.inlineAd .adFinish>p{display:none}
+.inlineAd .cover78 .sheet78{border:0!important;box-shadow:none!important;background:transparent!important}
+.inlineAd .steps{margin:8px 0;gap:5px;display:flex;flex-wrap:wrap}
+.inlineAd .steps button{padding:7px 9px;font-size:14px}
+.inlineAd .ctitle h1{font-size:clamp(23px,3vw,30px)}
+.inlineAd .panel{padding:clamp(10px,2vw,20px);box-shadow:none}
+.inlineAd .stepnav{flex-wrap:wrap;gap:8px}
+.inlineAd .stepnav button{white-space:normal}
+body.adExcerpt{margin:0;padding:0;background:transparent;overflow-wrap:anywhere}
+.adExcerpt #app{padding:0;min-height:0}
+.adExcerpt section{font-size:16px;padding:12px;border-radius:12px;background:var(--panel2);line-height:1.45}
+.adExcerpt p{margin:5px 0}
+.adExcerpt summary{cursor:pointer;font-weight:650}
 </style></head>
 <body>
 <div id="app"><p style="padding:2rem">Ad Detective needs JavaScript to run.</p></div>
@@ -1380,9 +1392,9 @@ window.AD_ES = {
       ["Evaluate the advertiser’s reasoning and explain how changing the wording makes the pitch more accurate.","Evalúa el razonamiento del anunciante y explica cómo cambiar las palabras hace más preciso el mensaje.","I can explain why my new pitch is fairer to the listener.","Puedo explicar por qué mi nueva propuesta es más justa para quien escucha."]
     ][c.id-1];
     return `<div class="cover78 casehead" data-case="${c.id}">
-      <div class="meter78" aria-hidden="true"><span style="width:20%"></span></div>
+      ${embedded?'':'<div class="meter78" aria-hidden="true"><span style="width:20%"></span></div>'}
       <article class="sheet78">
-      <p class="label78">${u("caseN")} ${c.id} · ${choose("Step","Paso")} 1 / 5</p>
+      <p class="label78">${u("caseN")} ${c.id} · ${embedded?E(T(c.ad)):choose("Step 1 / 5","Paso 1 / 5")}</p>
       <h1 class="title78" tabindex="-1">${E(T(c.title))}</h1>
       <img class="pic78" src="media/ad-detective/${c.file}.webp" alt="${E(choose(...[
   [
@@ -1411,7 +1423,7 @@ window.AD_ES = {
   ]
 ][c.id-1]))}">
       <div class="exchange77">${turn(a,choose(en1,es1))}${turn(b,choose(en2,es2))}</div>
-      <div class="lr-goals lr-goalpair goalpair openingGoals77 pair78">
+      ${embedded?`<p>${E(T(c.mission))}</p>`:`<div class="lr-goals lr-goalpair goalpair openingGoals77 pair78">
         <section class="goalpair-learn"><h3>${choose("Learning objective","Objetivo de aprendizaje")}</h3><p>${E(T(c.target))}</p></section>
         <section class="goalpair-speak"><h3>${choose("Speaking objective","Objetivo de expresión oral")}</h3><p>${E(choose(goal,meta))}</p></section>
       </div>
@@ -1420,15 +1432,16 @@ window.AD_ES = {
         <p>${E(choose(link,conexion))}</p>
         <a href="https://www.ksde.gov/docs/default-source/csas/ela-standards-horizontal-document.pdf" target="_blank" rel="noopener">KSDE · SL.9–10.3 / SL.11–12.3 ↗</a>
       </details>
-      <div class="ready78"><h2>${choose("I’m ready when…","Puedo avanzar cuando…")}</h2><ul><li>${E(choose(ready,listo))}</li><li>${E(choose(check,criterio))}</li></ul></div>
-      <div class="foot78"><button type="button" class="start78" data-step="1">${choose("Let’s get started →","Empecemos →")}</button></div>
-      <details class="notes78"><summary>${choose("Lesson notes and practice","Apuntes y práctica de la lección")}</summary>
+      <div class="ready78"><h2>${choose("I’m ready when…","Puedo avanzar cuando…")}</h2><ul><li>${E(choose(ready,listo))}</li><li>${E(choose(check,criterio))}</li></ul></div>`}
+      <div class="foot78"><button type="button" class="start78" data-step="1">${embedded?choose("Watch or read the ad →","Mira o lee el anuncio →"):choose("Let’s get started →","Empecemos →")}</button></div>
+      <details class="notes78"><summary>${embedded?choose("Words and example","Palabras y ejemplo"):choose("Lesson notes and practice","Apuntes y práctica de la lección")}</summary>
         <p><strong>${choose("Try it aloud","En voz alta")}</strong> · ${choose("Tell a partner what the ad claims and which detail supports or weakens it.","Dile a un compañero qué afirma el anuncio y qué detalle respalda o debilita esa afirmación.")}</p>
         <h3>${u("keyWords")}</h3><div class="vocab">${c.vocab.map(v => vocabCard(D.VOCAB.find(x => x.id === v))).join("")}</div>
         <h3>${u("worked")}</h3><p class="example">${E(X(c.example))}</p>
       </details>
       <details class="lr-sources"><summary>${choose("Sources and credits","Fuentes y créditos")}</summary><p>${E(T(c.ad))} · ${u("fictional")}</p><p>Speak Up · Ad Detective · ${choose("Lesson","Lección")} 6.${7+Math.floor((c.id-1)/2)}</p></details>
       </article></div>`;
+
 }
   // One embedded case per course card. Both modes write to the same local notebook.
   const inlineCase = Number(new URLSearchParams(location.search).get("inline"));
@@ -1605,10 +1618,10 @@ window.AD_ES = {
       () => `<p class="lead">${choose("Write at least 15 words in your evaluation.","Escribe al menos 15 palabras en tu evaluación.")}</p>${writeBox(c, "eval", c.evaluate, 5)}${S.level === "col" ? `<section class="colbox"><h3>${u("college")}</h3>${writeBox(c, "col", c.college, 5)}</section>` : ""}<section class="xfer"><h3>${u("transfer")}</h3>${writeBox(c, "xfer", { q: c.transfer }, 3)}</section>
         <div class="adFinish"><div id="adCompletion">${finish(c)}</div><p>${choose("Tell a partner what the ad claims, what evidence is missing and how you would say it more fairly.","Dile a un compañero qué afirma el anuncio, qué pruebas faltan y cómo lo dirías de forma más justa.")}</p>${backLink()}</div>${id < 6 ? `<a class="btn primary" href="#/case/${id + 1}">${u("nextCase")}</a>` : `<a class="btn primary" href="#/report">${u("rpTitle")}</a>`}`
     ];
-    return `<div class="wrap casehead"><div class="caseProgress" aria-hidden="true"><span style="width:${(step+1)*20}%"></span></div><div class="adstatus"><a href="#/">Ad Detective</a> ${u("caseN")} ${id} · ${choose("Step","Paso")} ${step+1} / 5 <span>${storageOK?choose("Saved on this browser","Guardado en este navegador"):""}</span></div><div class="ctitle">${ring(c, 64)}<div><h1>${E(T(c.title))}</h1><p class="sub">${E(T(c.ad))}</p></div></div>
+    return `<div class="wrap casehead"><div class="caseProgress" aria-hidden="true"><span style="width:${(step+1)*20}%"></span></div><div class="adstatus"><a href="#/">Ad Detective</a> ${u("caseN")} ${id} · ${embedded?"":choose("Step","Paso")+" "+(step+1)+" / 5"} <span>${storageOK?choose("Saved on this browser","Guardado en este navegador"):""}</span></div><div class="ctitle">${ring(c, 64)}<div><h1>${E(T(c.title))}</h1><p class="sub">${E(T(c.ad))}</p></div></div>
       <ol class="steps" role="tablist" aria-label="${es() ? "Pasos de la investigación" : "Investigation steps"}">${U.steps.map((n, k) => `<li role="presentation"><button type="button" role="tab" id="tab-${k}" aria-controls="panel" aria-selected="${k === step}" tabindex="${k === step ? 0 : -1}" data-step="${k}" class="${s[k] ? "complete" : ""}"><span class="sn">${k + 1}</span>${E(T(n))}${s[k] ? '<span class="sr"> ✓</span>' : ""}</button></li>`).join("")}</ol></div>
       <section class="wrap panel" id="panel" role="tabpanel" aria-labelledby="tab-${step}" tabindex="-1"><h2>${E(T(U.steps[step]))}</h2>${stepBody[step]()}
-        <nav class="stepnav" aria-label="${es() ? "Navegación de pasos" : "Step navigation"}">${step > 0 ? `<button type="button" class="btn" data-step="${step - 1}">${u("prevStep")}</button>` : "<span></span>"}${step < 4 ? `<button type="button" class="btn primary" data-step="${step + 1}">${choose("Continue","Continuar")} →</button>` : ""}</nav></section>`;
+        <nav class="stepnav" aria-label="${es() ? "Navegación de pasos" : "Step navigation"}">${step > 0 ? `<button type="button" class="btn" data-step="${step - 1}">${embedded?"← "+E(T(U.steps[step-1])):u("prevStep")}</button>` : "<span></span>"}${step < 4 ? `<button type="button" class="btn primary" data-step="${step + 1}">${embedded?E(T(U.steps[step+1])):choose("Continue","Continuar")} →</button>` : ""}</nav></section>`;
   }
   const vocabCard = v => v ? `<div class="vc"><p class="vt">${E(v.t[0])}${es() && v.t[1] !== v.t[0] ? ` <span lang="es">(${E(v.t[1])})</span>` : ""}</p><p>${E(T(v.d))}</p><p class="vx">${E(T(v.ex))}</p></div>` : "";
 
@@ -1628,11 +1641,27 @@ window.AD_ES = {
     }
     return rows;
   }
+  const pairStart=origin==="lesson"?Number(new URLSearchParams(location.search).get("pair")):0;
+  const paired=[1,3,5].includes(pairStart);
+  let allCases=!paired;
+  const selectedCases=()=>allCases?D.CASES:D.CASES.slice(pairStart-1,pairStart+1);
+  // Keep student writing in the notebook document. Render text only, without a progress message.
+  function excerpt(c){
+    const st=C(c.id), evaluation=st.a.eval?.t, pitch=st.a.ws?.rw;
+    const moments=c.moments.flatMap((m,j)=>st.cmp[j]&&st.tags[j]?.length?
+      ['<p><b>'+mmss(m.t)+'</b> '+E(X(m.q))+(st.why[j]?'<br>'+E(st.why[j]):'')+'</p>']:[]);
+    if(pitch && new URLSearchParams(location.search).get("practice")==="1")
+      return '<section><b>'+choose("My revised pitch","Mi anuncio revisado")+'</b><p>'+E(pitch)+'</p></section>';
+    return '<section><b>'+choose('From my notebook','De mi cuaderno')+'</b>'+
+      (moments[0]||'<p>'+choose('Think of one moment from this ad.','Recuerda un momento de este anuncio.')+'</p>')+
+      (moments.length>1||evaluation||pitch?'<details><summary>'+choose('More of my notes','Más apuntes')+'</summary>'+moments.slice(1).join('')+
+      (evaluation?'<p>'+E(evaluation)+'</p>':'')+(pitch?'<p>'+E(pitch)+'</p>':'')+'</details>':'')+'</section>';
+  }
   function nbText() {
     const out = ["AD DETECTIVE — " + T(U.nbTitle), (S.level === "col" ? "College challenge" : "High School") + " · " + new Date().toLocaleDateString(), ""];
-    D.CASES.forEach(c => {
+    selectedCases().forEach(c => {
       const st = C(c.id), lines = [];
-      c.moments.forEach((m, j) => { const t = st.tags[j] || []; if (t.length || st.why[j]) lines.push(`  [${mmss(m.t)}] "${m.q}"\n     Tags: ${t.map(x => T(D.TAGS.find(y => y.id === x).n)).join(", ") || "—"}\n     Explanation: ${st.why[j] || "—"}`); });
+      c.moments.forEach((m, j) => { const t = st.tags[j] || []; if (t.length || st.why[j]) lines.push(`  [${mmss(m.t)}] "${X(m.q)}"\n     Tags: ${t.map(x => T(D.TAGS.find(y => y.id === x).n)).join(", ") || "—"}\n     Explanation: ${st.why[j] || "—"}`); });
       (S.custom[c.id] || []).forEach(o => lines.push(`  [My evidence] "${o.q}"\n     Explanation: ${o.why}`));
       for(const [label,value] of writtenAnalysis(c))lines.push("  "+label+": "+value);
       [["eval", "My judgment"], ["col", "College challenge"], ["xfer", "Beyond the classroom"]].forEach(([k, n]) => { const t = A(c.id, k).t; if (t) lines.push(`  ${n}: ${t}`); });
@@ -1641,15 +1670,16 @@ window.AD_ES = {
     return out.join("\n");
   }
   function notebook() {
-    const any = D.CASES.some(c => Object.keys(C(c.id).tags).length || Object.keys(C(c.id).a).length);
+    const any = selectedCases().some(c => Object.keys(C(c.id).tags).length || Object.keys(C(c.id).a).length);
     return `<div class="wrap block"><h1>${u("nbTitle")}</h1><p class="lead">${u("nbP")}</p>
-      ${any ? D.CASES.map(c => { const st = C(c.id), cards = c.moments.map((m, j) => ({ m, j, t: st.tags[j] || [] })).filter(x => x.t.length || st.why[x.j]);
+      ${paired?`<h2>${allCases?choose("All investigations","Todas las investigaciones"):choose("Lesson ","Lección ")+("6."+(7+(pairStart-1)/2))}</h2><button type="button" class="btn" data-showpairs>${allCases?choose("Show this lesson only","Ver solo esta lección"):choose("View all investigations","Ver todas las investigaciones")}</button><p>${choose("Your notes stay in this browser. Return to the lesson to submit your code and reflection in Canvas.","Tus apuntes se guardan en este navegador. Vuelve a la lección para entregar tu código y tu reflexión en Canvas.")}</p>`:''}
+      ${any ? selectedCases().map(c => { const st = C(c.id), cards = c.moments.map((m, j) => ({ m, j, t: st.tags[j] || [] })).filter(x => x.t.length || st.why[x.j]);
         return `<section class="nbcase"><h2>${ring(c, 40)} ${E(T(c.title))}</h2>${cards.length || (S.custom[c.id] || []).length ? `<ul class="nbcards">${cards.map(x => `<li class="ecard"><span class="ts">${mmss(x.m.t)}</span><span class="mq">${E(X(x.m.q))}</span><p class="etags">${x.t.map(id => `<span class="etag t-${D.TAGS.find(t => t.id === id).tone}">${E(T(D.TAGS.find(t => t.id === id).n))}</span>`).join("")}</p>${st.why[x.j] ? `<p>${E(st.why[x.j])}</p>` : ""}</li>`).join("")}${(S.custom[c.id] || []).map(o => `<li class="ecard own"><q>${E(o.q)}</q><p>${E(o.why)}</p></li>`).join("")}</ul>` : `<p class="muted">${es() ? "Sin tarjetas de evidencia todavía." : "No evidence cards yet."}</p>`}
         ${writtenAnalysis(c).map(([label,value])=>'<p class="nbw" style="white-space:pre-wrap"><b>'+E(label)+": </b>"+E(value)+"</p>").join("")}
         ${["eval", "col", "xfer"].map(k => A(c.id, k).t ? `<p class="nbw"><b>${k === "eval" ? u("evaluate") : k === "col" ? u("college") : u("transfer")}:</b> ${E(A(c.id, k).t)}</p>` : "").join("")}
-        <a href="#/case/${c.id}" class="linkbtn">${es() ? "Revisar este caso" : "Revise this case"}</a></section>`; }).join("") : `<p class="emptyst">${u("empty")} <a href="#/case/1">${u("startCase1")}</a></p>`}
-      <section class="exportbox"><h2>${es() ? "Entregar y guardar" : "Turn in and save"}</h2><p>${u("submit")}</p><div class="row"><button type="button" class="btn primary" data-nbcopy>${u("copy")}</button><button type="button" class="btn" data-nbdl>${u("download")}</button></div><p id="nbmsg" role="status" class="muted"></p>
-        <h3>${es() ? "Copia de seguridad" : "Backup"}</h3><div class="row"><button type="button" class="btn" data-backup>${u("backup")}</button><label class="btn filebtn">${u("restore")}<input type="file" accept="application/json,.json" data-restore class="sr"></label><button type="button" class="btn danger" data-clear>${u("clear")}</button></div><p class="muted">${u("privacy")}</p></section></div>`;
+        <a href="#/case/${c.id}" class="linkbtn">${es() ? "Revisar este caso" : "Revise this case"}</a></section>`; }).join("") : `<p class="emptyst">${u("empty")} ${paired?backLink():'<a href="#/case/1">'+u("startCase1")+'</a>'}</p>`}
+      <section class="exportbox"><h2>${paired?choose("Save notes","Guardar apuntes"):choose("Turn in and save","Entregar y guardar")}</h2><p>${paired?choose("Copy or download the notes shown above.","Copia o descarga los apuntes que aparecen arriba."):u("submit")}</p><div class="row"><button type="button" class="btn primary" data-nbcopy>${u("copy")}</button><button type="button" class="btn" data-nbdl>${u("download")}</button></div><p id="nbmsg" role="status" class="muted"></p>
+        <h3>${choose("Backup · all investigations","Copia de seguridad · todas las investigaciones")}</h3><div class="row"><button type="button" class="btn" data-backup>${u("backup")}</button><label class="btn filebtn">${u("restore")}<input type="file" accept="application/json,.json" data-restore class="sr"></label><button type="button" class="btn danger" data-clear>${u("clear")}</button></div><p class="muted">${u("privacy")}</p></section></div>`;
   }
 
   /* ---------- report ---------- */
@@ -1697,6 +1727,10 @@ window.AD_ES = {
   let lastRoute = "";
   function render(focusSel) {
     const r = route();
+    if(r.name==="excerpt" && window.parent!==window){
+      const c=D.CASES.find(c=>c.id===Number(new URLSearchParams(location.search).get("evidence")));
+      if(c){document.documentElement.lang=S.lang;document.body.classList.add("adExcerpt");$("#app").innerHTML=excerpt(c);return}
+    }
     const main = r.name === "home" ? home() : r.name === "case" ? caseView(r.id) : r.name === "notebook" ? notebook() : r.name === "report" ? report() : r.name === "glossary" ? glossary() : r.name === "teacher" ? teacher() : notFound();
     document.documentElement.lang = S.lang;
     document.title = (r.name === "case" ? `${T(D.CASES.find(c => c.id === r.id)?.title || ["", ""])} | ` : "") + "Ad Detective";
@@ -1709,7 +1743,7 @@ window.AD_ES = {
     }
     wireVideo();
     const key = location.hash;
-    if (focusSel) { const el = $(focusSel); if (el) el.focus(); }
+    if (focusSel) { const el = $(focusSel); if (el) el.focus({preventScroll:embedded && (focusSel===".title78"||focusSel.startsWith("#tab-"))}); }
     else if (key !== lastRoute) { const h = $("main h1") || $("#main"); if (lastRoute) { h.setAttribute("tabindex", "-1"); h.focus(); window.scrollTo(0, 0); } }
     lastRoute = key;
     if (r.name === "home") playSpecimen();
@@ -1740,6 +1774,7 @@ window.AD_ES = {
   /* ---------- events ---------- */
   document.addEventListener("click", e => {
     const t = e.target.closest("button, [data-skip]"); if (!t) return; const d = t.dataset, c = curCase();
+    if("showpairs" in d){allCases=!allCases;return render("[data-showpairs]")}
     if (d.skip !== undefined) { e.preventDefault(); $("#main").focus(); return; }
     if ("themeToggle" in d) {
       const mode=document.documentElement.dataset.theme==="dark"?"light":"dark";
@@ -1756,7 +1791,7 @@ window.AD_ES = {
     if (d.step) {
       if (+d.step === 1 && !C(c.id).step) C(c.id).brief = true;
       C(c.id).step = +d.step; save(); render(+d.step===0?".title78":`#tab-${d.step}`);
-      if(+d.step===0||!t.hasAttribute?.("role")) $(".casehead")?.scrollIntoView({block:"start"});
+      if(!embedded&&(+d.step===0||!t.hasAttribute?.("role"))) $(".casehead")?.scrollIntoView({block:"start"});
       return;
     }
     if (d.watched !== undefined) { C(c.id).watched = !C(c.id).watched; save(); return render("[data-watched]"); }

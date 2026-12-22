@@ -68,6 +68,7 @@
     if(typeof window!=="undefined" && window.SL79?.catalog[lesson.id] && path!=="col"){
       const flow=window.SL79.catalog[lesson.id];
       if(!["1.8","1.9","1.10"].includes(flow.num))cs=cs.filter(c=>c.type!=="check");
+      if(flow.cases)return cs.filter(c=>c.type!=='practice').concat(cs.filter(c=>c.type==='practice'));
       if(!flow.studio)cs=cs.filter(c=>c.type!=="takeaways").concat(cs.filter(c=>c.type==="takeaways"));
     }
     return S && S.order ? S.order(lesson, cs) : cs;
@@ -2555,7 +2556,11 @@
       '<section class="goalpair-learn"><h3>'+label+'</h3><p>'+T('span',ob.learn,o,'',true)+'</p></section>'+
       '<section class="goalpair-speak"><h3>'+oral+'</h3><p>'+esc(item.speak[es?1:0])+'</p></section></div>'+
       '<details class="ks77" data-ks65 data-notr><summary>'+(es?'Conexión con los estándares de Kansas':'How this connects to Kansas standards')+
-      '</summary><p>'+esc(skill77[item.code.split(' / ')[0]][es?1:0])+'</p><a href="https://www.ksde.gov/docs/default-source/csas/ela-standards-horizontal-document.pdf" target="_blank" rel="noopener">KSDE · '+item.code+' ↗</a></details>'+
+      '</summary><p>'+esc(({
+        'u6-fallacies-ads':['Explain how the music and the expert’s appearance shape trust. Which evidence supports each claim?','Explica cómo influyen la música y la apariencia del experto en la confianza. ¿Qué pruebas respaldan cada afirmación?'],
+        'u6-ad-social-pressure':['Evaluate the crowd as evidence for buying the shoes. Explain how leaving out a choice weakens the tablet pitch.','Evalúa si la multitud es razón suficiente para comprar los tenis. Explica cómo omitir una opción debilita el argumento sobre la tableta.'],
+        'u6-ad-ethical-persuasion':['Examine who was surveyed and what was measured. Revise the bottle pitch so its promise fits the evidence.','Examina a quiénes se encuestó y qué se midió. Ajusta la promesa del anuncio de la botella a las pruebas.']
+      }[L.id]||skill77[item.code.split(' / ')[0]])[es?1:0])+'</p><a href="https://www.ksde.gov/docs/default-source/csas/ela-standards-horizontal-document.pdf" target="_blank" rel="noopener">KSDE · '+item.code+' ↗</a></details>'+
       '<p class="practice77" data-notr><strong>'+(es?'En voz alta · ':'Try it aloud · ')+'</strong>'+esc(item.practice[es?1:0])+'</p>';
   }
   var skill77={

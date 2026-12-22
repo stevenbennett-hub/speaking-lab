@@ -2986,6 +2986,8 @@ w.addEventListener('message',event=>{
 });
 function mountCase(card,nav,lesson,id,s,cid,es,t){
  const frame=document.createElement('iframe'),hint=document.createElement('p'),next=nav.querySelector('.lr-next');
+ const back=nav.querySelector('.lr-back');
+ if(back)back.textContent=cid===lesson.cases[0]?t('← Example','← Ejemplo'):t('← Previous case','← Caso anterior');
  const title=card.querySelector('h2')?.textContent||t('Investigate','Investiga');
  frame.title=t('Case ','Caso ')+cid+' · '+title;
  frame.style.cssText='display:block;width:100%;border:0;height:640px;border-radius:14px;background:transparent';
@@ -3003,13 +3005,19 @@ function mountCase(card,nav,lesson,id,s,cid,es,t){
  let previousStep;
  const update=m=>{
    if(!frame.isConnected||m.id!==cid)return;
-   if(previousStep!=null && previousStep!==m.step)frame.scrollIntoView({block:'start'});previousStep=m.step;
+   if(previousStep!=null && previousStep!==m.step)w.requestAnimationFrame(()=>{
+     if(!frame.isConnected)return;
+     const header=document.querySelector('header');
+     const inset=header&&['sticky','fixed'].includes(w.getComputedStyle(header).position)?header.getBoundingClientRect().bottom:0;
+     w.scrollTo({top:Math.max(0,w.scrollY+frame.getBoundingClientRect().top-inset-12),behavior:'instant'});
+   });
+   previousStep=m.step;
    const done=m.missing===-1;
    if(done&&!s.cases?.[cid]){s.cases=s.cases||{};s.cases[cid]=true;save(id,s)}
    const ready=s.cases?.[cid]||s.code;
    lock(!ready);
    hint.textContent=(ready?t('✓ Case complete.','✓ Caso completo.'):labels[m.missing])+(!m.saved?t(' Your notebook could not be saved.',' No se pudo guardar el cuaderno.'):'');
-   if(next)next.textContent=cid===lesson.cases[0]?t('Next case →','Siguiente caso →'):t('Compare the ads →','Compara los anuncios →');
+   if(next){next.removeAttribute('aria-label');next.textContent=cid===lesson.cases[0]?t('Next case →','Siguiente caso →'):t('Compare the ads →','Compara los anuncios →');}
  };
  activeFrames.set(frame.contentWindow,update);
  frame.onload=()=>{
@@ -3027,8 +3035,61 @@ function mountCase(card,nav,lesson,id,s,cid,es,t){
  };
 }
 
+// Each pair uses one transferable decision before the two independent investigations.
+function teachingPair(first,t){
+ if(first===1)return {
+   examples:[t('A violin plays as donated books fill an empty shelf.','Suena un violín mientras los libros donados llenan un estante vacío.'),t('A librarian knows which books students borrow most.','Una bibliotecaria sabe qué libros piden más los estudiantes.')],
+   cast:['Imani','Mateo'], lines:[t('That music makes me want to help. Will my $10 really buy two books?','Esa música me da ganas de ayudar. ¿De verdad se pueden comprar dos libros con mis 10 dólares?'),t('The librarian says students love these books. What would show us the cost?','La bibliotecaria dice que a los estudiantes les encantan estos libros. ¿Cómo averiguamos cuánto cuestan?')],
+   title:t('What would prove the price?','¿Cómo comprobarías el precio?'),
+   options:[t('A clip of students cheering','Un video de los estudiantes aplaudiendo'),t('A receipt for two books at $5 each','Un recibo de dos libros a 5 dólares cada uno')],best:1,
+   feedback:t('The cheering shows excitement. The receipt gives a price you can check.','Los aplausos muestran entusiasmo. El recibo indica un precio que puedes comprobar.'),
+   model:'Imani', comparison:t('The music made me root for the runner. The lab coat made me trust the speaker. I’d want a fair test of both products.','La música me hizo animar a la corredora. La bata me hizo confiar en el presentador. Quisiera una prueba justa de ambos productos.'),
+   speak:t('Use one moment from each ad. Explain how the music and the speaker affected your trust. What would you check before believing either claim?','Usa un momento de cada anuncio. Explica cómo influyeron la música y el presentador en tu confianza. ¿Qué comprobarías antes de creer cada afirmación?'),
+   start:t('When I heard ___, I felt ___. When I saw ___, I thought ___. I’d check ___.','Cuando escuché ___, sentí ___. Cuando vi ___, pensé ___. Comprobaría ___.'),
+   ask:t('Which detail made you want more evidence?','¿Qué detalle te hizo pedir más pruebas?'),
+   journal:t('The ___ influenced me more because ___. I would check ___.','Me influyó más ___ porque ___. Comprobaría ___.')
+ };
+ if(first===3)return {
+   examples:[t('“Everyone on the team wears these shoes. You should too.”','“Todo el equipo usa estos tenis. Tú también deberías usarlos”.'),t('“Buy this tablet or fail your classes.”','“Compra esta tableta o reprobarás tus clases”.')],
+   cast:['Jordan','Maya'],lines:[t('“Everyone uses this planner. Buy it or miss your deadlines.” Do I really need one?','“Todos usan esta agenda. Cómprala o se te pasarán las fechas de entrega”. ¿De verdad necesito una?'),t('I see why it’s popular. Are those really your only choices?','Entiendo por qué es popular. ¿De verdad solo tienes esas dos opciones?')],
+   title:t('Which reply adds a missing option?','¿Qué respuesta añade otra opción?'),
+   options:[t('I use a free calendar to track deadlines.','Uso un calendario gratuito para recordar las fechas de entrega.'),t('My friends use the planner too.','Mis amigos también usan la agenda.')],best:0,
+   feedback:t('A free calendar is another way to meet deadlines. Counting more users still leaves out other ways to plan.','Un calendario gratuito también sirve para cumplir los plazos. Contar más usuarios sigue dejando fuera otras formas de organizarse.'),
+   model:'Maya',comparison:t('The crowd makes me want to fit in. The tablet ad makes me worry about failing. I could organize my notes on paper.','La multitud me hace querer encajar. El anuncio de la tableta me hace temer reprobar. Podría organizar mis apuntes en papel.'),
+   speak:t('Explain how the sneaker crowd puts pressure on you. Then challenge the tablet ad by naming a missing option and giving a fairer pitch.','Explica cómo te presiona la multitud del anuncio de tenis. Luego menciona una opción que omite el anuncio de la tableta y presenta una versión más justa.'),
+   start:t('The crowd suggests ___. The tablet ad leaves out ___. A fairer claim is ___.','La multitud sugiere ___. El anuncio de la tableta omite ___. Una afirmación más justa sería ___.'),
+   ask:t('Which alternative sounded realistic?','¿Qué alternativa te pareció realista?'),
+   journal:t('I felt pressure when ___. A fairer way to say it is ___.','Sentí presión cuando ___. Una forma más justa de decirlo sería ___.')
+ };
+ return {
+   examples:[t('The ten volunteers who answered a survey make up its sample.','La muestra de una encuesta son los diez voluntarios que respondieron.'),t('“Nine of the ten volunteers liked the app” limits the claim to the people surveyed.','“A nueve de los diez voluntarios les gustó la aplicación” limita la afirmación a las personas encuestadas.')],
+   cast:['Maya','Imani'],lines:[t('Nine out of ten volunteers liked our study group. Can we say 90% of students learned more?','A nueve de diez voluntarios les gustó el grupo de estudio. ¿Podemos decir que el 90 % de los estudiantes aprendió más?'),t('Let’s check who answered and what we actually asked.','Veamos quién respondió y qué preguntamos en realidad.')],
+   title:t('Which claim fits the survey?','¿Qué afirmación concuerda con la encuesta?'),
+   options:[t('90% of all students learned more.','El 90 % de todos los estudiantes aprendió más.'),t('Nine of the ten volunteers liked the group.','A nueve de los diez voluntarios les gustó el grupo.')],best:1,
+   feedback:t('We measured the opinions of ten volunteers. We would need a learning measure to claim students learned more. Check where a graph’s scale starts, too.','Medimos las opiniones de diez voluntarios. Para decir que aprendieron más, tendríamos que medir el aprendizaje. Revisa también dónde empieza la escala de la gráfica.'),
+   model:'Mateo',comparison:t('Downloads tell me how popular the app is. The bottle’s glowing cap shows a feature I can demonstrate. Neither tells me how much my health or grades will improve.','Las descargas indican la popularidad de la aplicación. Puedo mostrar cómo se ilumina la tapa. Ninguno de esos datos indica cuánto mejorarán mi salud o mis notas.'),
+   speak:t('Deliver your revised bottle ad. Name one promise you changed and explain how a statistic from the study app helped you make that decision.','Presenta tu anuncio revisado de la botella. Menciona una promesa que cambiaste y explica cómo una cifra de la aplicación de estudio te ayudó a decidir.'),
+   start:t('Try this bottle for ___. I changed ___ because the app’s numbers only showed ___.','Prueba esta botella para ___. Cambié ___ porque las cifras de la aplicación solo demostraban ___.'),
+   ask:t('Which promise could a buyer verify?','¿Qué promesa podría comprobar un comprador?'),
+   journal:t('My revised pitch is “___.” The app taught me to avoid promising ___ because ___.','Mi nuevo anuncio dice “___”. La aplicación me enseñó a evitar prometer ___ porque ___.')
+ };
+}
+function showNotes(panel,number,lang,title,practice=false){
+ const frame=document.createElement('iframe');
+ frame.className='adNotes';frame.title=title;
+ frame.onload=()=>{
+   const area=frame.contentDocument?.getElementById('app');
+   if(!area)return;
+   const fit=()=>{frame.style.height=Math.ceil(area.getBoundingClientRect().height+3)+'px'};
+   fit();new ResizeObserver(fit).observe(area);
+ };
+ frame.src='ad-detective.html?v='+caseBuild+'&evidence='+number+(practice?'&practice=1':'')+'&lang='+lang+'#/excerpt';
+ panel.append(frame);
+}
+
 function render(root,L,o,i,cards,finish){
  const id=L.id,c=catalog[id],s=read(id),es=+(o.lang==='es'),t=(a,b)=>es?b:a;
+ const pair=c.cases&&teachingPair(c.cases[0],t);
  const box=root.querySelector('.lr-lesson');if(!box)return;
  const end=i===cards.length,n=cards.length+1+(+c.studio),step=i+1+(+c.studio);
  box.classList.add('lesson79');
@@ -3078,6 +3139,30 @@ function render(root,L,o,i,cards,finish){
   delete s.atEnd;save(id,s);
   const next=nav.querySelector('.lr-next');
   if(next)next.textContent=t('Continue →','Continuar →');
+  if(c.cases&&cards[i].id==='c02'){
+    card.querySelector('#lr-h').textContent=t('Words you’ll use','Palabras que usarás');
+    card.querySelectorAll('.lr-flashback').forEach((body,j)=>{
+      if(!body.querySelector('.lr-ex'))add(body,'p',t('Example · ','Ejemplo · ')+pair.examples[j],'lr-ex');
+    });
+  }
+  if(c.cases&&cards[i].id==='c03'){
+    const h=card.querySelector('#lr-h');
+    card.replaceChildren(h);h.textContent=pair.title;
+    pair.cast.forEach((name,j)=>{
+      const row=add(card,'div','','adLine'),img=add(row,'img');
+      img.src='media/conversations/portraits/'+name.toLowerCase()+'.webp';img.alt='';
+      const p=add(row,'div');add(p,'strong',name);add(p,'p',pair.lines[j]);
+    });
+    const choices=add(card,'div','','adOptions'),reply=add(card,'p','','adFeedback');
+    reply.setAttribute('role','status');
+    const choose=j=>{
+      [...choices.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(j===k)));
+      reply.textContent=(j===pair.best?t('Exactly. ','Exacto. '):t('Try again. ','Inténtalo de nuevo. '))+pair.feedback;
+    };
+    pair.options.forEach((line,j)=>button(choices,line,()=>{choose(j);s.modelChoice=j;save(id,s)}));
+    if([0,1].includes(s.modelChoice))choose(s.modelChoice);
+    return;
+  }
   if(c.cases && cards[i].type==='takeaways'){
    const review=[
      ['emotional-hook',t('Emotional appeal','Apelación emocional'),t('Rise Again','Levántate otra vez'),
@@ -3102,7 +3187,8 @@ function render(root,L,o,i,cards,finish){
    const links=[...card.querySelectorAll('a')],h=card.querySelector('#lr-h');
    card.replaceChildren(h);
    card.classList.add('adReview');
-   h.textContent=t('What does each ad prove?','¿Qué demuestra cada anuncio?');
+   h.textContent=t('Compare your evidence','Compara tus pruebas');
+   add(card,'p',t('Pick one detail from each ad. What can each detail actually prove?','Elige un detalle de cada anuncio. ¿Qué demuestra realmente cada detalle?'));
    const grid=add(card,'div','','adPair');
    for(const number of c.cases){
      const [src,skill,name,question,model]=review[number-1];
@@ -3110,17 +3196,21 @@ function render(root,L,o,i,cards,finish){
      img.alt='';img.src='media/ad-detective/'+src+'.webp';
      add(panel,'small',skill);
      add(panel,'h3',name);
+     showNotes(panel,number,o.lang,t('My evidence · ','Mis pruebas · ')+name);
      add(panel,'p',question);
      const example=add(panel,'details');
      add(example,'summary',t('See a sample answer','Ver un ejemplo de respuesta'));
      add(example,'p',model);
    }
+   const model=add(card,'div','','adLine'),portrait=add(model,'img');
+   portrait.alt='';portrait.src='media/conversations/portraits/'+pair.model.toLowerCase()+'.webp';
+   const speech=add(model,'div');add(speech,'strong',pair.model+t(' · Sample comparison',' · Ejemplo de comparación'));add(speech,'p',pair.comparison);
    if(links.length){
      const more=add(card,'details','','adTheory');
      add(more,'summary',t('Explore the theory (optional)','Explora la teoría (opcional)'));
      for(const link of links)add(more,'div').append(link);
    }
-   if(next)next.textContent=t('Quick Check →','Comprobación →');
+   if(next)next.textContent=t('Try it aloud →','Pruébalo en voz alta →');
    return;
   }
   if(c.cases&&['c04','c05'].includes(cards[i].id)){
@@ -3129,12 +3219,18 @@ function render(root,L,o,i,cards,finish){
   }
   if(cards[i].type==='practice'){
    if(c.cases){
-     const skip=card.querySelector('.lr-skip')?.closest('p');
-     if(skip?.previousElementSibling?.matches('.lr-small'))skip.previousElementSibling.remove();
-     skip?.remove();
+     const h=card.querySelector('#lr-h');card.replaceChildren(h);
+     h.textContent=t('Try it aloud','Pruébalo en voz alta');
+     add(card,'p',pair.speak);
+     if(c.num==='6.9')showNotes(card,6,o.lang,t('My revised bottle pitch','Mi anuncio revisado'),true);
+     const starter=add(card,'details','','adHelp');
+     add(starter,'summary',t('Need a starter?','¿Cómo empiezo?'));add(starter,'p',pair.start);
+     add(card,'p',t('Ask a partner or check for yourself. ','Pregúntale a un compañero o evalúa tu presentación. ')+pair.ask);
+     if(next)next.textContent=t('Quick Check →','Comprobación →');
    }
    const prompt=add(card,'section','','practice79');
-   add(prompt,'strong',t('Try it aloud','Pruébalo en voz alta'));add(prompt,'p',c.cases?t('Compare the two ads with a partner, rehearse on your own, or use your speaking alternative. Nothing is recorded. Select the button below when you finish.','Compara los dos anuncios con un compañero, ensaya por tu cuenta o usa tu alternativa de expresión oral. No se graba nada. Selecciona el botón de abajo cuando termines.'):c.practice[es]);
+   if(!c.cases)add(prompt,'strong',t('Try it aloud','Pruébalo en voz alta'));
+   add(prompt,'p',c.cases?t('Practice with a partner, on your own, or use your speaking alternative. Nothing is recorded. Mark your practice complete when you finish.','Practica con un compañero, por tu cuenta o usa tu alternativa de expresión oral. No se graba nada. Marca la práctica como completada cuando termines.'):c.practice[es]);
    const b=button(prompt,t('I practiced or used my alternative','Practiqué o usé mi alternativa'),()=>{
     s.tried=true;save(id,s);b.setAttribute('aria-pressed','true');b.textContent=t('✓ Practice complete','✓ Práctica completa');if(next){next.disabled=false;next.classList.remove("is-locked");w.SLLearn.cmGateSync?.()};
    });
@@ -3184,10 +3280,22 @@ function render(root,L,o,i,cards,finish){
    }
   }
   if(total(s)!==2)return;
-  if(c.cases)add(area,'h3',t('Quick Check complete!','¡Comprobación completa!'));
+  if(c.cases){
+    title.textContent=t('Reflect on your learning','Reflexiona sobre lo aprendido');
+    const banner=add(area,'div','','adLine'),duke=add(banner,'img');
+    duke.src='media/companion/duke-portrait-256.webp';duke.alt='Duke';
+    const message=add(banner,'div');
+    add(message,'strong',t('Quick Check complete!','¡Comprobación completa!'));
+    add(message,'p',t('You answered both questions. Now use your evidence to reflect.','Respondiste las dos preguntas. Ahora reflexiona con tus pruebas.'));
+  }
   if(c.cases)add(area,'small',t('JOURNAL · ','DIARIO · ')+c.num);
   const label=add(area,'label',c.prompt[es]);label.htmlFor='journal79';
   add(area,'p',t('Write one or two sentences in your own words.','Escribe una o dos oraciones con tus propias palabras.'));
+  if(c.cases){
+    const hint=add(area,'details','','adHelp');
+    add(hint,'summary',t('Need a sentence starter?','¿Necesitas ayuda para empezar?'));
+    add(hint,'p',pair.journal);
+  }
   const field=add(area,'textarea');field.id='journal79';field.value=s.text;field.rows=4;field.maxLength=2000;
   const notice=add(area,'small');notice.role='status';
   const note=()=>{notice.textContent=save(id,s)?t('Saved on this device. Clear your writing after submitting on a shared computer.','Se guardó en este dispositivo. Borra tu texto después de entregarlo si compartes el equipo.'):t('Saving unavailable. Copy your work before leaving.','No se pudo guardar. Copia tu trabajo antes de salir.')};note();
@@ -3200,6 +3308,7 @@ function render(root,L,o,i,cards,finish){
   if(!s.code)return;
   add(result,'h3',t('✓ Lesson complete','✓ Lección completada'));
   if(c.cases)add(result,'h3','Canvas · '+c.num);
+  if(c.cases)add(result,'p',t('Submit your code and reflection in Canvas for full practice credit at any score.','Entrega tu código y tu reflexión en Canvas para recibir todo el crédito de práctica con cualquier puntuación.'));
   add(result,'p',t('Both answers count. Paste your code and reflection in Canvas → Modules → Speaking Lab → assignment ','Ambas respuestas cuentan. Pega el código y la reflexión en Canvas → Módulos → Speaking Lab → tarea ')+c.num+'.'+(c.cases?t(' Then select Submit Assignment.',' Después selecciona Entregar tarea.') :''));
   add(result,'code',s.code);
   const copy=async value=>{try{await navigator.clipboard.writeText(value);notice.textContent=t('Copied.','Se copió.')}catch{const f=add(result,'textarea');f.readOnly=true;f.value=value;f.setAttribute('aria-label',t('Copy this text','Copia este texto'));f.select()}};
@@ -3210,6 +3319,7 @@ function render(root,L,o,i,cards,finish){
   field.oninput();
   const review=button(result,t('Review this lesson','Repasar esta lección'),()=>{});review.dataset.lrGo='0';
   const link=add(result,'a',c.next?t('Continue to next lesson →','Continuar a la siguiente lección →'):t('My Modules →','Mis módulos →'),'btn primary');
+  if(c.cases&&catalog[c.next])link.textContent=t('Continue to ','Continuar a ')+catalog[c.next].num+' →';
   link.href=c.next?'#/concept/'+c.next:'#/m1beta';
   if(focus==='done')result.focus();
  }
@@ -3220,6 +3330,20 @@ w.SL79={catalog,earned,read,save,valid,generate,render,status};
 })(window);
 
 if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#sl2 .lesson79{display:flex!important;flex-direction:column;max-width:902px!important;width:100%;min-width:0;margin:12px auto 32px;color:var(--app-text);font-size:17px;line-height:1.55;overflow-wrap:anywhere}\n#sl2 .lesson79>:is(.lr-progress,.lr-head,.stu-mapbox,.stu-objectives,.lr-resume,.lr-return,.d1-gatehint),#sl2 .lesson79 .stu-cardtag,#sl2 .lesson79 .stu-tag,#sl2 .lesson79 [hidden]{display:none!important}\n#sl2 .lesson79:has(>.cover78:not([hidden]))>:not(.cover78){display:none!important}\n#sl2 .lesson79>.cover78{order:-10}\n#sl2 .lesson79>.return78{align-self:flex-start;order:-5}\n#sl2 .lesson79>.top79{order:-4;padding:0 8px 14px}\n#sl2 .lesson79>.lr-stage{order:-3;min-width:0;width:100%}\n#sl2 .lesson79>.lr-nav{order:-2;display:flex;justify-content:space-between;gap:12px}\n#sl2 .lesson79 .lr-card{padding:clamp(16px,4vw,40px);border:1px solid var(--app-border,#a09ab84d);border-radius:24px;min-height:0;margin:0;box-shadow:0 6px 24px #27155109}\n#sl2 .lesson79 .lr-card #lr-h{font-size:clamp(24px,3.2vw,36px);letter-spacing:-.025em;line-height:1.15;margin:0 0 18px}\n#sl2 .lesson79 .top79 progress{display:block;width:100%;height:9px;accent-color:#7451dc}\n#sl2 .lesson79 .step79{font-weight:750;font-size:15px;margin:10px 0 5px}\n#sl2 .lesson79 .top79 details{margin:4px 0;padding:2px 0}\n#sl2 .lesson79 .top79 summary{cursor:pointer;font-weight:650;font-size:15px}\n#sl2 .lesson79 .final79 :is(fieldset,.result79),#sl2 .lesson79 .practice79{padding:18px;margin:22px 0 12px;border:1px solid #897abb88;border-radius:16px;min-width:0;background:#8872cf0d}\n#sl2 .lesson79 .final79 :is(label,legend){font-size:19px;font-weight:700;display:block;max-width:100%;padding:0}\n#sl2 .lesson79 .final79 textarea{padding:14px;color:inherit;background:transparent;border-radius:12px;border:1px solid #9387b7;width:100%;box-sizing:border-box;font:inherit}\n#sl2 .lesson79 .final79 :is(small,code){display:block;margin:8px 0 16px;color:inherit;white-space:normal}\n#sl2 .lesson79 .final79 code{font-weight:bold;font-size:17px}\n#sl2 .lesson79 .btn{min-height:44px;white-space:normal;overflow-wrap:anywhere;height:auto;border-radius:12px;padding:10px 16px}\n#sl2 .lesson79 .final79 .btn{margin:5px 6px 5px 0}\n#sl2 .lesson79 .final79 fieldset .btn{display:block;width:100%;text-align:left;opacity:1;justify-content:flex-start}\n#sl2 .lesson79 .final79 fieldset .chosen79,#sl2 .practice79 button[aria-pressed=true]{outline:2px solid #9172f5;background:#8567dd22;color:inherit}\n#sl2 .lesson79 .final79 .why79{border-inline-start:4px solid #9172f5;padding:8px 14px}\n#sl2 .lesson79 .btn:disabled{cursor:default}\n@media(max-width:560px){#sl2 .lesson79 .final79 fieldset{padding:10px}#sl2 .lesson79 .lr-nav .btn{padding:9px 6px;min-width:0}#sl2 .lesson79 .result79 .btn{width:100%}}\n#sl2 .lesson79 .final79 fieldset{border:none;box-shadow:inset 0 0 0 1px #897abb88;min-inline-size:0}\n#sl2 .lesson79 .final79 fieldset legend{float:left;width:100%;box-sizing:border-box;margin-bottom:12px;line-height:1.38;white-space:normal}\n#sl2 .lesson79 .final79 fieldset legend+button{clear:both}\n";sheet.textContent+=`
+#sl2 .lesson79 .adLine{display:flex;align-items:flex-start;gap:15px;border-radius:16px;background:#8968db14;padding:16px;margin:16px 0}
+#sl2 .lesson79 .adLine img{width:58px;height:58px;object-fit:cover;border-radius:50%;flex:none}
+#sl2 .lesson79 .adLine p{margin:4px 0 0;font-size:17px;line-height:1.45}
+#sl2 .lesson79 .adOptions{display:grid;gap:10px;margin:16px 0}
+#sl2 .lesson79 .adOptions button{white-space:normal;text-align:left;justify-content:flex-start;height:auto;padding:14px 16px;font-size:17px;line-height:1.4}
+#sl2 .lesson79 .adOptions button[aria-pressed=true]{background:#583bc6;color:#fff}
+#sl2 .lesson79 .adFeedback:not(:empty){border-left:4px solid #7761ce;padding:12px}
+#sl2 .lesson79 .adHelp{padding:12px 0}
+#sl2 .lesson79 .adHelp summary{cursor:pointer;color:var(--adAccent,#5034b3);font-weight:650}
+#sl2 .lesson79 .adNotes{display:block;width:100%;box-sizing:border-box;border:none;margin:6px 0 14px;height:125px}
+#sl2 .lesson79:has(>.adTools) .lr-card #lr-h:after{display:none}
+#sl2 .lesson79:has(>.adTools) .lr-nav{flex-wrap:wrap}
+#sl2 .lesson79:has(>.adTools) .lr-nav button{white-space:normal;height:auto}
+@media(max-width:550px){#sl2 .lesson79 .adLine{gap:9px;padding:12px}#sl2 .lesson79 .adLine img{width:40px;height:40px}}
 #sl2 .lesson79>.adTools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 4px 14px}
 #sl2 .adTools progress{flex:1 0 100%;appearance:none;border:none;border-radius:9px;background:#8774c429;overflow:hidden}
 #sl2 .adTools progress::-webkit-progress-bar{background:transparent}
