@@ -111,14 +111,15 @@ const p=(x,c="")=>`<p${c?` class="${c}"`:""}>${x}</p>`,h=x=>`<h2>${x}</h2>`,box=
 const btn=(label,act,c="",more="")=>`<button type="button" class="${c}" data-act="${act}" ${more}>${label}</button>`;
 const link=(u,l,c="")=>`<a ${c?`class="${c}" `:""}href="${esc(u)}" target="_blank" rel="noopener noreferrer">${l} ↗</a>`;
 const read=x=>link(x.u,t("Read","Leer")+" · "+esc(x.s),"btn");
-function face(x,plain){
- const pic=!plain&&HERITAGE_PORTRAITS[C.k][x.n];
+function face(x){
+ const pic=HERITAGE_PORTRAITS[C.k][x.n];
  if(pic)return `<span class="face"><img src="${esc(pic.src)}" alt="" loading="lazy"></span>`;
  const w=x.n.replace(/[“(][^”)]*[”)]/g,"").replace(/,? Jr\.?$/,"").trim().split(/\s+/);
  return `<span class="face" aria-hidden="true" style="--fc:${COLORS[x.c%COLORS.length]}">${esc(w[0][0]+(w.length>1?w[w.length-1][0]:""))}</span>`;
 }
 const ES_CREDIT={"Public domain":"Dominio público","No known copyright restrictions":"Sin restricciones de derechos de autor conocidas","NASA image guidelines":"Normas de uso de imágenes de la NASA"};
-function credit(x){const c=HERITAGE_PORTRAITS[C.k][x.n];if(!c)return "";const l=esc(t(c.license,ES_CREDIT[c.license]||c.license)),ch=[c.cropped&&t("cropped","recortada"),c.resized&&t("resized","tamaño modificado"),c.colorized&&t("colorized","coloreada")].filter(Boolean).join(", ");return p(`${t("Image","Imagen")} · ${esc(t(c.credit,c.credit.replace(/^Unknown photographer/,"Fotógrafo desconocido")))} · ${c.licenseUrl?link(c.licenseUrl,l):l} · ${link(c.page,t("Source","Fuente"))}${ch?" · "+ch:""}`,"credit")}
+function artLabel(x){const d=HERITAGE_PORTRAITS[C.k][x.n];return d?.ai?(d.symbol?t("AI symbol","Símbolo de IA"):t("AI illustration","Ilustración con IA")):d?.historic?t("Historical artwork","Obra histórica"):""}
+function credit(x){const c=HERITAGE_PORTRAITS[C.k][x.n];if(!c)return "";if(c.ai)return p(artLabel(x)+" · Speaking Lab / OpenAI ImageGen · "+(c.symbol?t("A symbol of their story.","Símbolo de su historia."):t("An interpretation. Appearance may differ.","Interpretación artística. El aspecto puede variar.")),"credit");const l=esc(t(c.license,ES_CREDIT[c.license]||c.license)),ch=[c.cropped&&t("cropped","recortada"),c.resized&&t("resized","tamaño modificado"),c.colorized&&t("colorized","coloreada")].filter(Boolean).join(", ");return p(`${t("Image","Imagen")} · ${esc(t(c.credit,c.credit.replace(/^Unknown photographer/,"Fotógrafo desconocido")))} · ${c.licenseUrl?link(c.licenseUrl,l):l} · ${link(c.page,t("Source","Fuente"))}${ch?" · "+ch:""}`,"credit")}
 const caution=x=>C.notes&&C.notes[x.n]?box(`<b>${t("Teacher note","Nota del docente")}</b>`+p(two(C.notes[x.n])),"amber"):"";
 function field(k,label,hint,stems=[]){
  return `<label for="f-${esc(k)}">${label}<span>${hint||""}</span></label><textarea id="f-${esc(k)}" data-note="${esc(k)}" maxlength="1200">${esc(note(k))}</textarea>${stems.length?fold(t("Need a sentence starter?","¿Cómo empiezo?"),`<div class="row">${stems.map(x=>btn(esc(x),"stem","",`data-k="${esc(k)}"`)).join("")}</div>`):""}`;
@@ -132,20 +133,32 @@ function ask(k,label=""){
 /* ---- landing ---- */
 function home(){
  return `<div class="hero"><small>${t("OPTIONAL PRACTICE · ANY TIME OF YEAR","PRÁCTICA OPCIONAL · TODO EL AÑO")}</small><h1 tabindex="-1">${t("Heritage Speeches","Discursos de herencia")}</h1><p>${t("Find a person whose story you want to tell. Then plan a short speech, one step at a time.","Busca a una persona cuya historia quieras contar. Luego prepara un discurso breve, paso a paso.")}</p></div>
- <div class="shelf">${Object.values(COLL).map((c,i)=>{C=c;s=WORK[c.k];const r=starter();return `<a href="#${c.k}" style="--tone:var(--c-${i?"mint":"violet"})"><span class="faces">${c.featured.slice(0,5).map(n=>face(c.by[slug(n)],1)).join("")}</span><h2>${two(c.title)}</h2>${p(two(c.blurb))}<span class="go">${r?t("Continue →","Continuar →"):t("Explore people →","Conocer a las personas →")}</span></a>`}).join("")}</div>
+ <div class="shelf">${Object.values(COLL).map((c,i)=>{C=c;s=WORK[c.k];const r=starter();return `<a href="#${c.k}" aria-labelledby="t-${c.k}" aria-describedby="d-${c.k}" style="--tone:var(--c-${i?"mint":"violet"})"><span class="art"><img src="media/heritage/cover-${c.k}.webp" alt="" width="1254" height="627"></span><h2 id="t-${c.k}">${two(c.title)}</h2><p id="d-${c.k}">${two(c.blurb)}</p><span class="go">${r?t("Continue →","Continuar →"):t("Explore people →","Conocer a las personas →")}</span></a>`}).join("")}</div>
  ${fold(t("When are the heritage months?","¿Cuándo son los meses de la herencia?"),Object.values(COLL).map(c=>p(`<b>${two(c.title)}.</b> ${two(c.month[0])} ${link(...c.month[1])}`)).join("")+p(t("You can use this page all year. Tell one person’s story without speaking for a whole community.","Puedes usar esta página todo el año. Cuenta la historia de una persona sin hablar por toda una comunidad.")))}
  ${fold(t("Is this graded?","¿Se califica?"),p(t("No. This is extra practice, and there is nothing to submit. For an assigned lesson, go to My Modules.","No. Es práctica adicional y no hay nada que entregar. Para una lección asignada, ve a Mis módulos.")))}`;
 }
 
 /* ---- people ---- */
 const chips=()=>[["star",["Featured 12","12 destacados"]],["all",[`All ${C.people.length}`,`Todas (${C.people.length})`]],...(C.people.some(x=>x.ks)?[["ks",["Kansas City & Kansas","Kansas City y Kansas"]]]:[]),...C.cats.map((c,i)=>[String(i),c]).filter(([i])=>C.people.filter(x=>x.c===+i).length>1)];
-const hits=()=>{const w=norm(search).split(" ").filter(Boolean);return C.people.filter(x=>(cat==="all"||(cat==="star"?w.length||C.starred.has(x.id):cat==="ks"?x.ks:x.c===+cat))&&w.every(k=>x.words.some(y=>y.startsWith(k))))};
+// Gallery ordering only. Keep the original roster and saved IDs stable.
+const familyKeys={
+ "Helen Rodríguez Trías":"Rodríguez Trías","Santiago Ramón y Cajal":"Ramón y Cajal",
+ "Guillermo González Camarena":"González Camarena","Gabriel García Márquez":"García Márquez",
+ "Pam Muñoz Ryan":"Muñoz Ryan","Guillermo del Toro":"del Toro","Oscar De La Hoya":"De La Hoya",
+ "W. E. B. Du Bois":"Du Bois","Sojourner Truth":"Truth","Martin Luther King Jr.":"King",
+ "Levi Watkins Jr.":"Watkins","Malcolm X":"X","Bad Bunny":"Bad Bunny","Juan Gabriel":"Juan Gabriel",
+ "Shakira":"Shakira","Prince":"Prince","Marc Anthony":"Anthony","Ketanji Brown Jackson":"Jackson"
+};
+const familyKey=n=>familyKeys[n]||n.replace(/,? Jr\.?$/,"").split(" ").pop();
+const surnameOrder=new Intl.Collator("en",{sensitivity:"base",ignorePunctuation:true});
+const byName=(a,b)=>surnameOrder.compare(familyKey(a.n),familyKey(b.n))||surnameOrder.compare(a.n,b.n);
+const hits=()=>{const w=norm(search).split(" ").filter(Boolean);const matches=C.people.filter(x=>(cat==="all"||(cat==="star"?w.length||C.starred.has(x.id):cat==="ks"?x.ks:x.c===+cat))&&w.every(k=>x.words.some(y=>y.startsWith(k))));return cat==="star"&&!w.length?matches:matches.sort(byName)};
 function gallery(){
  return `<label for="find">${t(`Search all ${C.people.length} by name, interest or place`,`Busca entre ${C.people.length} personas por nombre, interés o lugar`)}</label><input id="find" type="search" autocomplete="off" value="${esc(search)}" placeholder="${esc(two(C.tryIt))}"><div class="chips" id="chips" role="group" aria-label="${t("Filter by interest","Filtrar por interés")}"></div><div id="tray"></div><p id="count" role="status" class="soft"></p><ul class="people" id="people"></ul><div id="more"></div>`;
 }
 function person(x){
  const j=s.ids.indexOf(x.id),full=j<0&&s.ids.length>1;
- return `<li class="${j>=0?"on":""}"><details data-id="${x.id}" ${open.has(x.id)?"open":""}><summary id="s-${x.id}">${face(x)}<span><b>${esc(x.n)}</b><small>${j>=0?`✓ ${j?t("Backup","Alternativa"):t("First choice","Primera opción")}`:two(C.cats[x.c])}</small></span></summary>${caution(x)}${p(two(x.d))}${read(x)}${full?p(t("You have two people. Remove one to choose someone else.","Ya tienes dos personas. Quita una para elegir a otra."),"soft"):btn(j>=0?t("Remove","Quitar"):s.ids.length?t("Choose as backup","Elegir como alternativa"):t("Choose first","Elegir primero"),"pick",j<0?"main":"",`data-id="${x.id}"`)}${credit(x)}</details></li>`;
+ return `<li class="${j>=0?"on":""}"><details data-id="${x.id}" ${open.has(x.id)?"open":""}><summary id="s-${x.id}">${face(x)}<span><b>${esc(x.n)}</b>${artLabel(x)?'<small class="kind">'+artLabel(x)+'</small>':''}<small>${j>=0?`✓ ${j?t("Backup","Alternativa"):t("First choice","Primera opción")}`:two(C.cats[x.c])}</small></span></summary>${caution(x)}${p(two(x.d))}${read(x)}${full?p(t("You have two people. Remove one to choose someone else.","Ya tienes dos personas. Quita una para elegir a otra."),"soft"):btn(j>=0?t("Remove","Quitar"):s.ids.length?t("Choose as backup","Elegir como alternativa"):t("Choose first","Elegir primero"),"pick",j<0?"main":"",`data-id="${x.id}"`)}${credit(x)}</details></li>`;
 }
 function people(){
  const all=hits(),list=all.slice(0,limit);
@@ -260,6 +273,8 @@ const ACT={
 document.addEventListener("click",e=>{const b=e.target.closest("#main [data-act]");if(b&&!b.disabled)ACT[b.dataset.act](b)});
 document.addEventListener("input",e=>{if(e.target.id==="find"){search=e.target.value;limit=24;people()}else if(e.target.dataset.note)writeNote(e.target)});
 document.addEventListener("toggle",e=>{const d=e.target;if(d.isConnected&&d.dataset&&d.dataset.id)d.open?open.add(d.dataset.id):open.delete(d.dataset.id)},true);
+/* a cover that cannot load leaves its plain color panel, never a broken picture */
+document.addEventListener("error",e=>{if(e.target.matches&&e.target.matches(".art img"))e.target.remove()},true);
 window.addEventListener("hashchange",()=>{route();draw()});
 header();route();draw(false);savedLine();
 })();

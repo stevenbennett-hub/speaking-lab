@@ -4342,6 +4342,2906 @@
         "scope": "Decorative Speaking Arcade card for end-lines and game opening in English and Spanish on the development preview only.",
         "statement": "Looks good, I approve the artwork. Let’s get with Claude and get all nine games on the live preview for me to review."
       }
+    },
+    {
+      "file": "media/heritage/b-0.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Frederick Douglass",
+      "sha256": "56983785602054e54e81584b8d27e88f4e5083c006dbacfd4fccfbf866f83a6f",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879)_(cropped).jpg",
+      "credit": "George Kendall Warren (1834–1884)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Frederick Douglass • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Frederick Douglass • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-1.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Harriet Tubman",
+      "sha256": "6c3f7adcaba00ab3288cb684b24c22e73268fdf482f5dd7ed64e73b8a86354e7",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Carte-de-visite_portrait_of_Harriet_Tubman_(cropped).jpg",
+      "credit": "Powelson, Benjamin F. 1823 - 1885",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Harriet Tubman • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Harriet Tubman • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-2.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Sojourner Truth",
+      "sha256": "520c8b43c1d9161c29af2a3703fe89e32e6638e02e22aedc6a28220e447345f9",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Sojourner_Truth,_1870_(cropped,_restored).jpg",
+      "credit": "Randall Studio",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Sojourner Truth • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Sojourner Truth • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-3.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Martin Luther King Jr.",
+      "sha256": "3accd41708f4d693f91101687fffda3ec298c269adb85325c47b0e08afd6f4a4",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Martin_Luther_King,_Jr._and_Lyndon_Johnson_(cropped).jpg",
+      "credit": "Yoichi Okamoto (1915–1985)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Martin Luther King Jr. • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Martin Luther King Jr. • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-4.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Rosa Parks",
+      "sha256": "2b4c32da8afae41de64fcf5baa8364c047d9309d87299b87b83f60ca8cefb18b",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Rosa_Parks,_November_1956_(cropped).jpg",
+      "credit": "Unknown photographer",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Rosa Parks • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Rosa Parks • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-5.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Malcolm X",
+      "sha256": "e4bd6110ae2e5369650aa57bbe285eda89603480e4b92701eb43cd37408d964b",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Malcolm_X_1964_press_photo_(cropped)_(lighting_diff).jpg",
+      "credit": "Eddie Adams (1933–2004)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Malcolm X • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Malcolm X • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-6.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Ida B. Wells",
+      "sha256": "77b4fb6aa287314c97c7bde845aa681b6707afb5cf6465583f324720c69b3d87",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Mary_Garrity_-_Ida_B._Wells-Barnett_-_Google_Art_Project_-_restoration_crop.jpg",
+      "credit": "Original: Mary Garrity Restored by Adam Cuerden",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Ida B. Wells • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Ida B. Wells • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-7.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "John Lewis",
+      "sha256": "42bc107e8958bd3a22b62432ed32ce61f76a859b5b5ae93260d1b26f99a264b3",
+      "provenance": "https://commons.wikimedia.org/wiki/File:John_Lewis-2006_(cropped).jpg",
+      "credit": "United States House of Representatives",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • John Lewis • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • John Lewis • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-8.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Fannie Lou Hamer",
+      "sha256": "f851c26ec6afe1c3610570016f7995b5990f242182e0129893caa1e864eaa44e",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Fannie_Lou_Hamer_1964-08-22.png",
+      "credit": "Warren K. Leffler, U.S. News & World Report Magazine; Restored by Adam Cuerden",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Fannie Lou Hamer • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Fannie Lou Hamer • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-9.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Ella Baker",
+      "sha256": "75735b502eabc1116a4024fa561b9848c4d2d64759492ca8843e25f1d820cacc",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Ella_J._Baker_1953_Edit_(HQ).jpg",
+      "credit": "Jewish Daily Forward",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Ella Baker • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Ella Baker • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-10.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Bayard Rustin",
+      "sha256": "f6f07fdf8ad73465348cecd59b7f513c6e438c2dfe3b53f4308078e784fb0a2c",
+      "provenance": "https://commons.wikimedia.org/wiki/File:BayardRustinAug1963-LibraryOfCongress_crop.jpg",
+      "credit": "Leffler, Warren K., photographer; cropped by Beyond My Ken ( talk ) 09:59, 25 November 2010 (UTC)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Bayard Rustin • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Bayard Rustin • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-11.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "W. E. B. Du Bois",
+      "sha256": "f63f1b806f8ab20ebc2b57935c1a66b65181726b4f8b853ce3af2ff51c1c710e",
+      "provenance": "https://commons.wikimedia.org/wiki/File:W.E.B._Du_Bois_by_James_E._Purdy,_1907_(3x4).jpg",
+      "credit": "James E. Purdy (1858–1933)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • W. E. B. Du Bois • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • W. E. B. Du Bois • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-12.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Thurgood Marshall",
+      "sha256": "9f87905dd2643c8ace546b3cf9fa02ac9fd29e663b1d3dc4e52f50a2a59be4ce",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Thurgood-marshall-2.jpg",
+      "credit": "Robert S. Oakes",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Thurgood Marshall • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Thurgood Marshall • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-13.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Constance Baker Motley",
+      "sha256": "a2cc2d2b8a156266ff10d444bb8f1e3fb2549efef5476ce1f78f2b8442c4de77",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Mrs._Constance_B._Motley,_first_woman_Senator,_21st_Senatorial_District,_N.Y.,_raising_hand_in_V_sign.jpg",
+      "credit": "Walter Albertin (World Telegram & Sun); restored by Adam Cuerden",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Constance Baker Motley • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Constance Baker Motley • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-14.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Shirley Chisholm",
+      "sha256": "49cfbc66f98f00658176e5e2fb4b3477238be5fd275d90a4523b6bb3c32bd857",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Shirley_Chisholm.jpg",
+      "credit": "Thomas J. O'Halloran, U.S. News & World Reports. Light restoration by Adam Cuerden",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Shirley Chisholm • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Shirley Chisholm • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-15.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Barbara Jordan",
+      "sha256": "c3fd890fbd752e7229dc59b616eca4109532b7d8973b5639a4b8fa30fff996b1",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Barbara_Jordan,_Congresswoman,_1972-78_(cropped).tif",
+      "credit": "Bernard Gotfryd (1924–2016)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Barbara Jordan • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Barbara Jordan • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-16.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Barack Obama",
+      "sha256": "6ad018202389517731e8d7c2cc8ecc7bbcde05223b3e8b8931fe811bf1fbf7a9",
+      "provenance": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg",
+      "credit": "Official White House Photo by Pete Souza",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Barack Obama • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Barack Obama • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-17.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Katherine Johnson",
+      "sha256": "a329f4eda45be01ac86143224272f977056683c5a1b0d827c3fa98aa62130924",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Katherine_Johnson_1983.jpg",
+      "credit": "NASA",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Katherine Johnson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Katherine Johnson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-18.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Mary Jackson",
+      "sha256": "7bb72ad6d6f54e4574686f6408463a3a60a7974158cae3ebb932e95806437690",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Mary_Jackson_1979_Portrait_(LRC-1979-B701_P_F002-07086).jpg",
+      "credit": "NASA Langley Research Center, Bob Nye",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Mary Jackson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Mary Jackson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-19.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Mae Jemison",
+      "sha256": "0b9379ee25a6fd2578cc38ed79e054f6cdd363453358d4954cdfc65aa5026d71",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Mae_Carol_Jemison.jpg",
+      "credit": "NASA",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Mae Jemison • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Mae Jemison • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-20.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Guion Bluford",
+      "sha256": "2453fe8eec9e3c7a69df4ade4cbbcfe2d1d81a90cc85e7f365654500d922923d",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Guion_Bluford.jpg",
+      "credit": "NASA; retouched by Cofeeandcrumbs",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Guion Bluford • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Guion Bluford • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-21.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "George Washington Carver",
+      "sha256": "32293d61ef6c93249e8eb0b7a22560c1aabe8a4e2a5d13beee6aacf5221bacd7",
+      "provenance": "https://commons.wikimedia.org/wiki/File:George_Washington_Carver_c1910_-_Restoration.jpg",
+      "credit": "not listed; restored by Adam Cuerden",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • George Washington Carver • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • George Washington Carver • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-22.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Charles Drew",
+      "sha256": "bf3769d06a9f20687a1af6a14f40c5bb21c4439c9d8e341536e73d272ffcec25",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Portrait_of_Charles_Drew.jpg",
+      "credit": "Associated Photographic Services, Inc",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Charles Drew • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Charles Drew • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-23.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Daniel Hale Williams",
+      "sha256": "760723466ae4b4a2a4f6aa84f253049c781e14b64a3f47f29f9d3301c32a877c",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Daniel_Hale_Williams.jpg",
+      "credit": "Unknown photographer",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Daniel Hale Williams • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Daniel Hale Williams • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-24.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Mary McLeod Bethune",
+      "sha256": "9515762c7e87d8c2cbe5e9f3bc93a42e19b838d0abb1db9f828fe6ad334a7477",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Mary_McLeod_Bethune_by_Carl_Van_Vechten.jpg",
+      "credit": "Carl Van Vechten (1880–1964)",
+      "license": "No known copyright restrictions",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Mary McLeod Bethune • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Mary McLeod Bethune • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-25.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Booker T. Washington",
+      "sha256": "72cc75a49a80db6f88dc726c8207610687002a6506d5ff163d4741464c898917",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Booker_T_Washington_retouched_flattened-crop.jpg",
+      "credit": "Harris & Ewing",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Booker T. Washington • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Booker T. Washington • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-26.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Carter G. Woodson",
+      "sha256": "868208033536fe52c3e2b1a58ffb6f897c126e38d169bf9e4fc9d6066cf524d7",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Dr._Carter_G._Woodson_(1875-1950),_Carter_G._Woodson_Home_National_Historic_Site,_1915._(18f7565bf62142c0ad7fff83701ca5f6).jpg",
+      "credit": "Addison N. Scurlock (1883–1964)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Carter G. Woodson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Carter G. Woodson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-27.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Ruby Bridges",
+      "sha256": "0a84e5b04163a9f0df19f8b9395232f831f294ccd1992c03ec85adf1547454d7",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Ruby_Bridges_(16264182739).jpg",
+      "credit": "Texas A&M University-Commerce Marketing Communications Photography",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Ruby Bridges • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Ruby Bridges • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-28.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Langston Hughes",
+      "sha256": "d9637307ef7a2d0f9491d5e8a313b1d73a07b59fd0d780fb7805403a93c40a52",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Langston_Hughes_by_Carl_Van_Vechten_Trim.jpg",
+      "credit": "Carl Van Vechten",
+      "license": "No known copyright restrictions",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Langston Hughes • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Langston Hughes • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-29.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Gwendolyn Brooks",
+      "sha256": "9b0ac9bd2e542a13139d6e4dc077fa4348236d117ce6417d411c7529f32d83e4",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Gwendolyn_Brooks_ACME_1950.jpg",
+      "credit": "ACME Newspictures",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Gwendolyn Brooks • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Gwendolyn Brooks • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-30.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Maya Angelou",
+      "sha256": "89616944cecf687ea48d4fc78a28037e8b54e75317e36722725cade38f5959d4",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Angelou_at_Clinton_inauguration_(cropped_2).jpg",
+      "credit": "Clinton Library",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Maya Angelou • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Maya Angelou • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-31.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Toni Morrison",
+      "sha256": "49bf2c86eecba81c2d215cf0435ff50a0eac4aece856d436d33ac4ed9d97211d",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Toni_Morrison.jpg",
+      "credit": "John Mathew Smith ( celebrity-photos.com )",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Toni Morrison • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Toni Morrison • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-32.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "James Baldwin",
+      "sha256": "24565d3a6598dd968f1d6ee00a00b83f1e32c628bb5c7e02d3ca66ee513105bc",
+      "provenance": "https://commons.wikimedia.org/wiki/File:James_Baldwin_37_Allan_Warren_(cropped).jpg",
+      "credit": "Allan warren",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • James Baldwin • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • James Baldwin • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-33.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Zora Neale Hurston",
+      "sha256": "d787064d1f18cd9b1cba3ad99e34ec773579dc495d8ea18270c1e60eef490f60",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Hurston-Zora-Neale-LOC.jpg",
+      "credit": "Unknown photographer",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Zora Neale Hurston • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Zora Neale Hurston • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-34.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Phillis Wheatley",
+      "sha256": "03b10ff5ce5e3d54d794128756ec4633470c0d3e0e8f847e698631363ee97e2f",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Phillis_Wheatley_frontispiece.jpg",
+      "credit": "Attributed to Scipio Moorhead",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Phillis Wheatley • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Phillis Wheatley • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-35.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Amanda Gorman",
+      "sha256": "9e0a99c12c905f84f549b6f3f4bdd321be55af5467aba650feb3bcd60898a09f",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Amanda_Gorman_2021_(3x4_crop).jpg",
+      "credit": "Chairman of the Joint Chiefs of Staff from Washington D.C, United States",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Amanda Gorman • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Amanda Gorman • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-36.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Louis Armstrong",
+      "sha256": "17339398e773427db877c5511d9a3d39cc2f66f0c104e26e7b16a574d5a48329",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Louis_Armstrong_in_Color_(restored).jpg",
+      "credit": "Harry Warnecke and Gus Schoenbaechler",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Louis Armstrong • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Louis Armstrong • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-37.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Charlie Parker",
+      "sha256": "a615f43ebe552fc58ba74cdea827b78481a3dc4a80cfae2da3b664cc617507a1",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Portrait_of_Charlie_Parker_in_1947.jpg",
+      "credit": "William P. Gottlieb (1917–2006)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Charlie Parker • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Charlie Parker • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-38.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Count Basie",
+      "sha256": "e8807b7e715ea9a218868b087e4cc3fb0c17320ce0173a7709a831a678acc94d",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Count_Basie_(1955_Kriegsmann_portrait_-_square_crop).jpg",
+      "credit": "English: Photograph by James J. Kriegsmann . Distributed by Willard Alexander, Inc. James J. Kriegsmann (1909–1994)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Count Basie • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Count Basie • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-39.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Ella Fitzgerald",
+      "sha256": "6b99c867bc02169c21a59e23240cdcd54f92012c1e2d6a7574defca987c2c56c",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Ella_Fitzgerald_6_(cropped).jpg",
+      "credit": "Carl Van Vechten (1880–1964)",
+      "license": "No known copyright restrictions",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Ella Fitzgerald • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Ella Fitzgerald • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-40.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Marian Anderson",
+      "sha256": "e78efb9ae9256e344a0de00e1f3d6f433c1d93fce5123e46d713ecabf2419263",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Marian_Anderson_by_Carl_Van_Vechten_(cropped).jpg",
+      "credit": "Carl Van Vechten",
+      "license": "No known copyright restrictions",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Marian Anderson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Marian Anderson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-41.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Aretha Franklin",
+      "sha256": "d89c0e12329086cbc155eec60df09a4bb4ac8cd234ccb14415654ba3b1fe722e",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Aretha_Franklin_1968.jpg",
+      "credit": "Atlantic Records",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Aretha Franklin • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Aretha Franklin • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-42.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Gordon Parks",
+      "sha256": "2a44b40b4d069c671bacbde4c937d66a49bd644ccd2fd484dab67532550173ab",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Gordon_Parks,_1984_(cropped).jpg",
+      "credit": "Iris Schneider, Los Angeles Times",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Gordon Parks • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Gordon Parks • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-43.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Sidney Poitier",
+      "sha256": "60608aca13573629c30128e750fb589257ab5dc858ec4dfc567c5113e3e7ffa3",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Sidney_Poitier_1968.jpg",
+      "credit": "Unknown photographer",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Sidney Poitier • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Sidney Poitier • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-44.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Jackie Robinson",
+      "sha256": "c2925482ec95236aed18632a1c55b2fd6820363c71a47d8530d8eace8811615b",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Jackie_Robinson,_NPG_97_135.jpg",
+      "credit": "Harry Warnecke, Frank Livia, Robert F. Cranston and William Klein",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Jackie Robinson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Jackie Robinson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-45.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Buck O’Neil",
+      "sha256": "79a2b05ce5c8f65f282c066e31d737cbcd83aa8db78f1a4801a08356e74463e5",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Buck_O'Neil.jpg",
+      "credit": "Unknown photographer",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Buck O’Neil • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Buck O’Neil • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-46.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Jesse Owens",
+      "sha256": "e0d1f72ac9828ee8093a41388a218b4610b83c7140d428a7158cab84d5103748",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Jesse_Owens_1936.jpg",
+      "credit": "Acme News Photos",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Jesse Owens • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Jesse Owens • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-47.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Wilma Rudolph",
+      "sha256": "896e6818bf69753a12994f39179f3170bdb860dae47a0cb572c5f7449b60dd3d",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Wilma_Rudolph_1960.jpg",
+      "credit": "Lindeboom, Henk / Anefo",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Wilma Rudolph • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Wilma Rudolph • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-48.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Muhammad Ali",
+      "sha256": "68e4585265cad0a61cdc01fda2333a1fc2b9e676db368dcd6915840b61aea3be",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Muhammad_Ali_NYWTS.jpg",
+      "credit": "Ira Rosenberg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Muhammad Ali • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Muhammad Ali • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-49.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Madam C. J. Walker",
+      "sha256": "c490a9785a23c0832f2c4c3afc9cbc201c762c09dac3edc87a434d3826730285",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Madam_C._J._Walker_by_Addison_N._Scurlock.jpg",
+      "credit": "Addison N. Scurlock (1883–1964)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Madam C. J. Walker • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Madam C. J. Walker • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-50.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Ketanji Brown Jackson",
+      "sha256": "e459ddca5a3fe47382472a13cf8db24bf112242202cb7aea2d172439148ace2a",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Ketanji_Brown_Jackson_official_SCOTUS_portrait.jpg",
+      "credit": "Fred Schilling / United States Supreme Court",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Ketanji Brown Jackson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Ketanji Brown Jackson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-51.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Mildred Loving",
+      "sha256": "4a6e7bc8d1c5677935f2e5f394b8c4b5551c322db86dc90a30c497c3107ec6a1",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Mildred_and_Richard_Loving_1967_by_UPI.jpg",
+      "credit": "United Press International",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Mildred Loving • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Mildred Loving • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-52.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Linda Brown",
+      "sha256": "ecb891d18d60f60dbe574fbf7cecde135c5598778a6372ac19b1f07b4baa3fc7",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Linda Brown • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Linda Brown • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-53.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Granville T. Woods",
+      "sha256": "0cd595defb8fa76e72a8449a5ed04beb1e347fa20fde1031807f8959f0dfa56a",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Woodsgr.jpg",
+      "credit": "William J. Simmons",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Granville T. Woods • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Granville T. Woods • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-54.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "James West",
+      "sha256": "66044719b14b0e8de0c3cc2bdbc03b1025941ec85ec9c61913d2a279219814f4",
+      "provenance": "https://commons.wikimedia.org/wiki/File:James_West_(professor)_(cropped).jpg",
+      "credit": "Sonavi Labs",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • James West • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • James West • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-55.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Nat Turner",
+      "sha256": "0f6b7e78f63c0ab0d7ba11d83376331a61bc0872845cffea7e55b34df080e17c",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Nat Turner • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Nat Turner • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-56.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Marcus Garvey",
+      "sha256": "a03e5ad3d7199627abd64342ff858a79511b174e9f84832b52be54698c02c20f",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Marcus_Garvey,_%22Provisional_President_of_Africa%22,_by_the_Keystone_View_Company.jpg",
+      "credit": "Keystone View Company, restored by Creator:Adam Cuerden",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Marcus Garvey • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Marcus Garvey • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-57.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Medgar Evers",
+      "sha256": "51f30639616325958b6d10b143512e44ef864f3dd8f5bd1fc61673163eeba7fa",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Medgar_Evers_press_photo.jpg",
+      "credit": "Unknown; distributed by AP",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Medgar Evers • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Medgar Evers • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-58.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Serena Williams",
+      "sha256": "e84fc3b30f05f8fabddd551e53bcc2c3280413abdb9665d93c3a98bf68ea0902",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Serena-Smiling-2020.png",
+      "credit": "AndrewHenkelman",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Serena Williams • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Serena Williams • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-59.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Stephen Curry",
+      "sha256": "c74725cebf7b49a31c12ce6b10d8b16bf3ab9256cf3d622caf9e9c335bf4a271",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Stephen_Curry,_Olympic_Games_2024_(cropped).jpg",
+      "credit": "Clément Bardot",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Stephen Curry • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Stephen Curry • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-60.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Simone Biles",
+      "sha256": "72b2b23663c700743afbcc706745cdf0c508af22d311c56ea5a6891b5a3de0c8",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Simone_Biles_National_Team_2024.jpg",
+      "credit": "Ocoudis",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Simone Biles • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Simone Biles • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-61.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Lorraine Hansberry",
+      "sha256": "c0f79730af3067d814bf3e302e324f6fdf866ce0c64c8371efe08fb9d8bd5d13",
+      "provenance": "https://commons.wikimedia.org/wiki/File:%22The_Sign_in_Sidney_Brustein's_Window%22,_by_Lorraine_Hansberry_(cropped).tif",
+      "credit": "Jacket design not credited",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Lorraine Hansberry • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Lorraine Hansberry • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-62.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Trevor Noah",
+      "sha256": "3189e0cd825f3af0f836d1fae53707aabb248527d402c04517f98557cfa4013c",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Trevor_Noah_(53554114243)_(portrait_crop).jpg",
+      "credit": "Web Summit Qatar",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Trevor Noah • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Trevor Noah • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-63.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Spike Lee",
+      "sha256": "d698d9f3488d84ba1d4c605d74f2d70261744286910168281e55fdfbabf3352d",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Neil_Grabosky_-_Spike_Lee_-_NEG_0876_(54865282335)_(straightened_crop).jpg",
+      "credit": "Montclair Film",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Spike Lee • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Spike Lee • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-64.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Shonda Rhimes",
+      "sha256": "4ff95b1bac0961ee3917f83581678e34b8f3adac7e38c19d31cd4fad779a5a2a",
+      "provenance": "https://commons.wikimedia.org/wiki/File:ShondaRhimes-byPhilipRomano2.jpg",
+      "credit": "PhilipRomano",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Shonda Rhimes • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Shonda Rhimes • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-65.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Wangari Maathai",
+      "sha256": "7f8a4f8d6edc9fed040d1a8251d582cd3e5988b987b505b2c711d9602e25759c",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Wangari_Maathai_in_2001.jpg",
+      "credit": "Kingkongphoto & www.celebrity-photos.com from Laurel  Maryland, USA",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Wangari Maathai • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Wangari Maathai • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-66.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Russell Wilson",
+      "sha256": "f2828ab47f051d01c84a3abb1bd22729376fdd9ec5e0d7146d36e852a8c3dbbc",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Wilson_2021.jpg",
+      "credit": "All-Pro Reels",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Russell Wilson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Russell Wilson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-67.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Marsha P. Johnson",
+      "sha256": "be3b374e231edb6ac2a484c4c8e8fe2734a0c1afbce5db563fee6b50307887ad",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Marsha P. Johnson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Marsha P. Johnson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-68.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Michael Jackson",
+      "sha256": "ffe9fcb75ef32f4142f7817f3789553e305ae283540007a03c55f6b0cdec48e5",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Michael_Jackson_1983_(3x4_cropped)_(contrast).jpg",
+      "credit": "Matthew Rolston; Distributed by Epic Records",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Michael Jackson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Michael Jackson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-69.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Lonnie Johnson",
+      "sha256": "6bc160cd84b6b79d9772494ab52055349414b410e92032f608411b521ee00129",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Lonnie_Johnson,_Office_of_Naval_Research_(crop).jpg",
+      "credit": "Office of Naval Research",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Lonnie Johnson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Lonnie Johnson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-70.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Rachel Robinson",
+      "sha256": "33b1ccb80eaf97b52ffa7ccbe105b59f04fa2712f667f49a0b070dfe5ba228e2",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Rachel_Robinson_1997.jpg",
+      "credit": "Kingkongphoto & www.celebrity-photos.com from Laurel  Maryland, USA",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Rachel Robinson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Rachel Robinson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-71.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Bob Douglas",
+      "sha256": "172f35e0669ed1fe87e5218ecfc95e72f77915eba346b7cebe05848bbd6fcfaa",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Bob Douglas • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Bob Douglas • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-72.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Patrisse Cullors",
+      "sha256": "acc03849696a6b0d8a7dfdc2fa6cc7ab9ec4be8df0758c661087cd8e333d75a2",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Patrisse_Cullors.jpg",
+      "credit": "The Laura Flanders Show",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Patrisse Cullors • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Patrisse Cullors • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-73.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Alicia Garza",
+      "sha256": "3e85624e4ee228d2c1411a44b578cc555abc23df2bc8f331ce8c04ab49d39f6e",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Alicia_Garza.jpg",
+      "credit": "Citizen University",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Alicia Garza • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Alicia Garza • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-74.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Ayọ Tometi",
+      "sha256": "ac5402faa8c45f733a18be25b6a430c89ef60c1a739f5a552c8abb01e8f369c2",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Ay%E1%BB%8D_Tometi_-_2021_(51648565860)_(cropped).jpg",
+      "credit": "Web Summit - Photo by Stephen McCarthy/Web Summit via Sportsfile",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Ayọ Tometi • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Ayọ Tometi • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-75.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Kamala Harris",
+      "sha256": "1bcbd77a756d04d3d2fe15722d786e9d0fb7750a879e3feb98240a1e3fba2a56",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Kamala_Harris_Vice_Presidential_Portrait.jpg",
+      "credit": "Lawrence Jackson ( fl. 1990–)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Kamala Harris • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Kamala Harris • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-76.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Nelson Mandela",
+      "sha256": "a7f6c9e1ae92cb780f7238ac0b277ebcddad53dae5d68ceb9d53351e5b3d4415",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg",
+      "credit": "Kingkongphoto & www.celebrity-photos.com from Laurel",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Nelson Mandela • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Nelson Mandela • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-77.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Nina Simone",
+      "sha256": "dd335d00f46e249a74e79afdb2447c7a074639af431c4c2c0943e35d995c7b00",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Nina_Simone_-1969.jpg",
+      "credit": "Gerrit de Bruin",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Nina Simone • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Nina Simone • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-78.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Mahalia Jackson",
+      "sha256": "7bf0cce65ae945f5dec26cea3571d6db8be260ef105d1a42d7ad426db654ce40",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Mahalia_Jackson_Com_L10-0125-0004.tif",
+      "credit": "Comet Photo AG (Zürich)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Mahalia Jackson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Mahalia Jackson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-79.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Prince",
+      "sha256": "5bba5716ff8e7589e17f3e12e171d4d5bd7b65c02196fa31ede5701c3f095f01",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Prince_promo_picture_(1988%3B_cropped_and_retouched).png",
+      "credit": "Unknown photographer · Warner-Elektra-Atlantic publicity image",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Prince • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Prince • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-80.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Billie Holiday",
+      "sha256": "9582c0f8e40adfe4ac6c6f27a47fd35e498894b239bf459a53c7fe26a61ed6fa",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Portrait_of_Billie_Holiday_and_Mister,_Downbeat,_New_York,_N.Y.,_ca._Feb._1947_(LOC,_5020400274,_cropped).jpg",
+      "credit": "William P. Gottlieb (1917–2006)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Billie Holiday • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Billie Holiday • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-81.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Whitney Houston",
+      "sha256": "74a794e73692567e72e5daf6ac7c2c8e92c72fdcce4dd7b92ffafa91472dd003",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Whitney_Houston_(cropped3).JPEG",
+      "credit": "PH2 Mark Kettenhofen",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Whitney Houston • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Whitney Houston • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-82.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Dorothy Vaughan",
+      "sha256": "7845c9508151830cdc5e5c0a3329ff3fe6520826d04aea5f5d1551aa5d75121e",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Dorothy_Vaughan_2.jpg",
+      "credit": "NASA on The Commons",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Dorothy Vaughan • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Dorothy Vaughan • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-83.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Sam Cooke",
+      "sha256": "0fa3de3e4f5ce0bd14970944ad953c34a93d9e09d74e621309682d0e3aa87ef2",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Sam_Cooke_2.jpg",
+      "credit": "RCA Victor Records",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Sam Cooke • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Sam Cooke • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-84.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Jesse Jackson",
+      "sha256": "00781b773315d3712a013c135130566f2172b365dae8a534054a0dff8920314b",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Jesse_Jackson,_half-length_portrait_of_Jackson_seated_at_a_table,_July_1,_1983_edit.jpg",
+      "credit": "Warren K. Leffler · edited by Fletcher6",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Jesse Jackson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Jesse Jackson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-85.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Clarence Lester",
+      "sha256": "eaa6e79b8ed8e053838da6f5979d86be2bfa13f652b7630b559b40103b3fb1e1",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Colonel_Clarence_Lester_by_ACME.jpg",
+      "credit": "Jet archive · Johnson Publishing Company",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Clarence Lester • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Clarence Lester • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-86.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Claudette Colvin",
+      "sha256": "e436356eaab4c9dade0633a9213a7dc06a40018090eb350bdc5613e5d0cf2a7b",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Claudette_Colvin.jpg",
+      "credit": "The Visibility Project, Claudette Colvin",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Claudette Colvin • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Claudette Colvin • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-87.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Elizabeth Eckford",
+      "sha256": "4fcc3acca69068a2ece2b233acbafcb5b3a647bf3190d6be1d4d4d7649b4916f",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Elizabeth_Eckford.jpg",
+      "credit": "Ira Wilmer Counts Jr. (1931–2001)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Elizabeth Eckford • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Elizabeth Eckford • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-88.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Barbara Johns",
+      "sha256": "7a9c24cd2dee4023b53c106b6bfe6732fdd937495a2c3c2dc303f3436a49769e",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Barbara Johns • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Barbara Johns • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-89.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Marley Dias",
+      "sha256": "16a54c87fc983e776362acd74efb5e902cc2f19927d42538b3a77b6c6bed0d3f",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Marley_Dias.png",
+      "credit": "WBLS 107.5 NYC",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Marley Dias • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Marley Dias • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-90.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Satchel Paige",
+      "sha256": "7c9f243aefc5cd8045286dfaf58a0c48d05285422683f8c32732151db0e6165c",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Satchel_Paige_seated_next_to_bleachers_(1).jpg",
+      "credit": "Los Angeles Times",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Satchel Paige • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Satchel Paige • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-91.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Bessie Coleman",
+      "sha256": "b89d26cbd601823c041f4ee27a175944607cf20a5653c529243835d43b91db42",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Bessie_Coleman_in_1923.jpg",
+      "credit": "Unknown",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Bessie Coleman • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Bessie Coleman • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-92.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Garrett Morgan",
+      "sha256": "1d6fd1859861f4365579549eea694c9ae7b3759448b5f71379b79099eb0fd533",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Garrett Morgan • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Garrett Morgan • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-93.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Benjamin Banneker",
+      "sha256": "5a858e823fee4f85b94f002375f151b7ec1dfe2f87949b29fc3e8261154f1d7f",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Benjamin Banneker • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Benjamin Banneker • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-94.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Althea Gibson",
+      "sha256": "4caceac3b287f6d62c8f74d868f8ae6cc2539e554c3a0a981a6f1ed17984bc7c",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Althea_Gibson_in_1956_by_Fred_Palumbo_(NYWTS).jpg",
+      "credit": "Fred Palumbo (New York World-Telegram and the Sun staff photographer) Restored by: Adam Cuerden",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Althea Gibson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Althea Gibson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-95.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Aaron Douglas",
+      "sha256": "3f29c465cb533dd1ebef193b5503daa343428d8ca9b4e77561568c39b631aad3",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Aaron_Douglas_-_NARA_-_559198.jpg",
+      "credit": "Betsy Graves Reyneau (1889–1964)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Aaron Douglas • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Aaron Douglas • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-96.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Hattie McDaniel",
+      "sha256": "79c557f7b6df448affb2fc01b720c64cb23b9cc4003c7c1f329c1277cc8da8a5",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Studio_publicity_Hattie_McDaniel.jpg",
+      "credit": "Unknown photographer",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Hattie McDaniel • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Hattie McDaniel • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-97.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Duke Ellington",
+      "sha256": "056a57edb15a2311139446285517a5c83fa334497f855bc4fd491a47f929a2d4",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Duke_Ellington_-_publicity.JPG",
+      "credit": "Unknown photographer",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Duke Ellington • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Duke Ellington • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-98.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "August Wilson",
+      "sha256": "239c736ba4905b4fa77eaff24afd85bb7a701406eb7b8441ad82d10a59893802",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • August Wilson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • August Wilson • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-99.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Edmonia Lewis",
+      "sha256": "f9f0eb32b34dfca932d42bb99d0f267caf52b4797a67aeea561bc90de9c76c02",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Edmonia_Lewis_by_Henry_Rocher.jpg",
+      "credit": "Henry Rocher (1824–1887)",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Edmonia Lewis • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Edmonia Lewis • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-100.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Hamilton Naki",
+      "sha256": "fb107e4c5ce6d98062960b3678bec91a722b1be23797477c141659b62d3fcb7a",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Hamilton Naki • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Hamilton Naki • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-101.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Frederick McKinley Jones",
+      "sha256": "831636cd159b8dcd73630ce10db29cd00c92bb5328875413872c50325d4d6839",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Frederick McKinley Jones • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Frederick McKinley Jones • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-102.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Vivien Thomas",
+      "sha256": "8b06cb25a7ed4600d5e59691e023724f093577dfc3c0fd48e263171145f4dee2",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Vivien Thomas • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Vivien Thomas • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/b-103.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Levi Watkins Jr.",
+      "sha256": "fd21e4c1c029a7e7038c97330d5e89aff9311ebe9eeb3cb10b0b21dfeb3633ff",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Levi_Watkins_(cropped).jpg",
+      "credit": "Kingkongphoto & www.celebrity-photos.com from Laurel  Maryland, USA",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "derivation": "Full frame, converted to WebP and scaled to fit. Source license retained.",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Levi Watkins Jr. • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Levi Watkins Jr. • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-104.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Antonia Pantoja",
+      "sha256": "b21772386ae0cfcdad36405fd6150b065e1ba7a171e812391477b8e12449e7e4",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Antonia Pantoja • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Antonia Pantoja • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-105.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Helen Rodríguez Trías",
+      "sha256": "177df07ff3a488aec8fab9ef0800bb37e8c26244ff7b0270413d84a91f332696",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Helen Rodríguez Trías • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Helen Rodríguez Trías • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-106.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Guillermo González Camarena",
+      "sha256": "0e9f093ec1faa6c1d84d2333ac1c895c48fc9b9209758994413765c49e01ad35",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Guillermo González Camarena • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Guillermo González Camarena • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-107.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Pam Muñoz Ryan",
+      "sha256": "6b6a1af08f0c507e8ddad97da959af53debb9c210a9c3f15aafaf23eb428b054",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Pam Muñoz Ryan • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Pam Muñoz Ryan • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-108.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Rafaela “Lali” Garcia",
+      "sha256": "3f21fe72209d7d20ff5057ea3ccbcd82b395f17c55ec0e30d3d75887c6cc2b57",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Rafaela “Lali” Garcia • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Rafaela “Lali” Garcia • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-109.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Irene H. Ruiz",
+      "sha256": "a9788ca5c7ac0f29d15f32d3cf99c11e4aadcfe272d0be2ec154221e0c24db82",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Irene H. Ruiz • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Irene H. Ruiz • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-110.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Paul Rojas",
+      "sha256": "03b80531cc525fa858e5fc52f9940be04524076e39c5f887520279ae3823eb06",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Paul Rojas • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Paul Rojas • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-111.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Frida Kahlo",
+      "sha256": "b5e9232f0d75be97c19b4c5e2ca255664e7968e6886abd41c17cb818addb4269",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Frida Kahlo • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Frida Kahlo • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-112.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Arturo Moreno",
+      "sha256": "da7869bc3e4fe7f6fbd934373e4ceeaff75b5b04a58aa4507ed89cda16538dab",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Arturo Moreno • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Arturo Moreno • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/art-113.webp",
+      "use": "Heritage Speeches gallery card",
+      "content": "Óscar Romero",
+      "sha256": "fe174e3df7a097e75a6f3fe4a9776e4f0e1072c6f7e22a02311549618f1d3022",
+      "provenance": "Created with OpenAI ImageGen for Speaking Lab. Interpretive artwork only.",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Extracted from generated sheet and encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Óscar Romero • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches gallery card • Óscar Romero • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/cover-hispanic.webp",
+      "use": "Heritage Speeches collection card",
+      "content": "Hispanic Heritage collection cover, text-free illustration",
+      "sha256": "06972786052eb4ba6c23ee05e0293d7aa54e626d8e1620b6d875cc9affba0aa6",
+      "provenance": "Original fictional speaker mosaic generated with OpenAI ImageGen",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Separate panel of a two-panel generated illustration, encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches collection card • Hispanic Heritage collection cover, text-free illustration • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches collection card • Hispanic Heritage collection cover, text-free illustration • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
+    },
+    {
+      "file": "media/heritage/cover-black.webp",
+      "use": "Heritage Speeches collection card",
+      "content": "Black History collection cover, text-free illustration",
+      "sha256": "dc246159849d639456ccc2c9c2c02107a3e9daa03b6f63a7cc9ebb7ecbbf35df",
+      "provenance": "Original fictional speaker mosaic generated with OpenAI ImageGen",
+      "credit": "Speaking Lab · OpenAI ImageGen",
+      "license": "Project illustration",
+      "licenseUrl": "",
+      "derivation": "Separate panel of a two-panel generated illustration, encoded as WebP",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches collection card • Black History collection cover, text-free illustration • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Heritage Speeches v10 • Heritage Speeches collection card • Black History collection cover, text-free illustration • English and Spanish development preview only",
+        "statement": "Looks good, I approve the artwork and placement. Let’s get with Claude and get the updated Heritage Speeches tab on the live preview for me to review."
+      }
     }
   ]
 }

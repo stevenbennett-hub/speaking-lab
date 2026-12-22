@@ -38,16 +38,16 @@ textarea{min-height:88px;resize:vertical}
 
 /* landing */
 .shelf{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
-.shelf a{display:flex;flex-direction:column;background:var(--tone);color:var(--mut69);border:1px solid var(--line);border-radius:24px;padding:24px;text-decoration:none;font-weight:400}
-.shelf a:hover{border-color:#9174ea}.shelf h2{color:var(--ink69);font-size:1.55rem;margin:16px 0 8px}
+.shelf a{display:flex;flex-direction:column;overflow:hidden;background:var(--tone);color:var(--mut69);border:1px solid var(--line);border-radius:24px;padding:0 24px 24px;text-decoration:none;font-weight:400;transition:border-color .2s,box-shadow .2s}
+.shelf a:hover,.shelf a:focus-visible{border-color:#9174ea;box-shadow:0 10px 28px #1a14402b}.shelf h2{color:var(--ink69);font-size:1.55rem;margin:18px 0 8px}
+.art{display:block;aspect-ratio:2/1;margin:0 -24px;overflow:hidden;background:linear-gradient(135deg,#26204b,#5739bb)}.art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.shelf a:hover img,.shelf a:focus-visible img{transform:scale(1.03)}
 .shelf .go{margin-top:auto;padding-top:10px;color:var(--icon69);font-weight:700}
-.faces{display:flex}.faces .face{width:62px;height:62px;border-radius:50%;border:3px solid var(--card);margin-left:-13px;font-size:1.1rem}.faces .face:first-child{margin-left:0}
 .center69 .hero p{max-width:60ch}
 
 /* people */
 .face{display:grid;place-items:center;flex:none;width:76px;height:95px;border-radius:12px;background:var(--fc,#e3dcff);color:#28204d;font-weight:700;font-size:1.45rem;overflow:hidden}
 .face img{width:100%;height:100%;object-fit:contain;display:block}
-.faces .face img{object-fit:cover;object-position:50% 20%}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}.chips button{border-radius:30px;padding:8px 14px;font-size:.94rem}
 .chips [aria-pressed=true]{background:var(--fill);color:#fff;border-color:transparent}
 .people{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
@@ -79,10 +79,11 @@ textarea{min-height:88px;resize:vertical}
 .foot span{flex:1;text-align:right;color:var(--mut69);font-size:.94rem}
 #toast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#211940;color:#fff;border-radius:14px;padding:10px 18px;z-index:9;width:max-content;max-width:92vw}#toast:empty{display:none}
 @media(max-width:850px){.people{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.shelf,.pair,.people,.terms{grid-template-columns:1fr}.terms button{min-height:64px}.face{width:60px;height:75px;font-size:1.2rem}.cover{max-height:170px}.shelf a{padding:18px}.shelf h2{font-size:1.35rem}
+@media(max-width:640px){.shelf,.pair,.people,.terms{grid-template-columns:1fr}.terms button{min-height:64px}.face{width:60px;height:75px;font-size:1.2rem}.cover{max-height:170px}.shelf a{padding:0 18px 18px}.art{margin-inline:-18px}.shelf h2{font-size:1.35rem}
  .chips{flex-wrap:nowrap;overflow-x:auto;padding:4px 4px 8px;margin-inline:-4px;scroll-snap-type:x proximity}.chips button{flex:none;white-space:nowrap;scroll-snap-align:start}.foot span{order:-1;flex-basis:100%;text-align:left}.tray{position:static;box-shadow:none}.tray .row button{flex:1 1 100%}.people summary{scroll-margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.shelf a,.art img{transition:none}.shelf a:hover img,.shelf a:focus-visible img{transform:none}}
 @media print{body{background:#fff;color:#000}body>header,.foot,.noprint,.meter,#toast,#saved,button{display:none!important}section,.panel{border:0;padding:0}}
-</style></head>
+.kind{color:var(--accent);font-weight:700}.face:has(img){height:auto;aspect-ratio:1}.face img{object-fit:contain} </style></head>
 <body class="center69"><header></header><main id="main"></main><div id="toast" role="status"></div>
-<script src="js/heritage-data.js?v=1"></script><script src="js/heritage-portraits.js?v=1"></script><script src="js/heritage.js?v=1"></script>
+<script src="js/heritage-data.js?v=1"></script><script src="js/heritage-portraits.js?v=10"></script><script src="js/heritage.js?v=10"></script>
 </body></html>
