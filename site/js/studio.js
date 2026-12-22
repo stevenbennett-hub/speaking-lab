@@ -155,8 +155,8 @@
     var state = root.SLLearn.ccStatus(id).state;
     var done = state === "complete" || state === "honored";
     return '<section class="stu-status" data-stu-status><h3 class="stu-h3">'+esc(done ? Lx("Quick Check complete","Verificación rápida completada") : Lx("Finish the Quick Check","Termina la verificación rápida"))+'</h3><p>'+esc(done ?
-      Lx("Submit your code in Canvas for full Practice credit. Missed questions do not lower your grade.", "Entrega tu código en Canvas para recibir todo el crédito de práctica. Los errores no bajan tu calificación.") :
-      Lx("Answer every Quick Check question to get your Canvas code. Any answer counts.", "Responde todas las preguntas de la verificación rápida para obtener tu código de Canvas. Cualquier respuesta cuenta."))+'</p><p>'+esc(Lx("SkillScore 80 is a separate mastery goal.", "SkillScore 80 es una meta de dominio independiente."))+'</p></section>';
+      Lx("Submit your code and reflection in Canvas for full Practice credit. Missed questions do not lower your grade.", "Entrega tu código y tu reflexión en Canvas para recibir todo el crédito de práctica. Los errores no bajan tu calificación.") :
+      Lx("Answer both questions and write a reflection to get your Canvas code. Any answer counts.", "Responde ambas preguntas y escribe una reflexión para obtener tu código de Canvas. Cualquier respuesta cuenta."))+'</p><p>'+esc(Lx("SkillScore 80 is a separate mastery goal.", "SkillScore 80 es una meta de dominio independiente."))+'</p></section>';
   }
   function decorate() {
     var el = doc.getElementById("lr-root"), les = el && el.querySelector(".lr-lesson[data-lr-lesson]"); if (!les) return;

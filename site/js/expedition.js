@@ -100,7 +100,7 @@
         var id=["u2-topic-and-purpose","u2-credible-sources","u2-gale-search-strategies","u2-reading-research-notes"][i], name=i===2?tx47("Source Checker","Verificación de fuentes"):i===3?tx47("Source Speaker","Cita oral"):i?(es()?"Planificación del discurso":"Speech Planner"):(es()?"Exploración del tema":"Topic Explorer");
         badges.push({id:"speech-project-"+i,lesson:id,name:name,earned:won,on:null,
           L:{id:id,title:("2."+(3+i)+" · ")+name,complete:won,finished:won},
-          claim:i>=2?tx47("Answer both questions, reflect and get your Canvas code.","Responde ambas preguntas, reflexiona y obtén tu código de Canvas."):es()?"Completa la lección y responde las dos preguntas de repaso.":"Finish the lesson and answer both Quick Check questions.",
+          claim:i>=2?tx47("Answer both questions, reflect and get your Canvas code.","Responde ambas preguntas, reflexiona y obtén tu código de Canvas."):es()?"Responde ambas preguntas, reflexiona y obtén tu código de Canvas.":"Answer both questions, reflect and get your Canvas code.",
           icon:i?"M7 4H25V28H7Z M11 10H21 M11 16H21 M11 22H18":"M23 13a10 10 0 1 1-20 0 10 10 0 1 1 20 0M20 20L29 29"});
       });
       if(root.SLBeta && root.SLBeta.catalog47)badges.push({id:"locker49",lesson:"u1-symbols-and-meaning",name:tx47("Identity Unlocked","Identidad desbloqueada"),claim:tx47("In 1.3, open an item in Maya’s locker and answer the basketball question. This badge is for practice only.","En 1.3, abre un objeto del casillero de Maya y responde la pregunta sobre el balón. Esta insignia es solo de práctica."),icon:"M7 4H25V28H7Z M11 9H21 M11 13H21 M11 20V23",earned:lockerEarned49(),L:byId["u1-symbols-and-meaning"]||null});

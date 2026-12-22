@@ -1000,9 +1000,9 @@
     /* Dec 17 (Scout's release checks, Dec 16 grading policy): the Quick Check (Practice) state, from the same records as the
        lesson's end screen. Completion-based: every question answered = complete, whatever the score; SkillScore is apart. */
     function qcCell(lid) { var q = api.ccStatus ? api.ccStatus(lid) : { state: "none" };
-      if (q.state === "complete") return '<td data-qc="complete">✓ ' + L2("Complete", "Completa") + '<br><span class="sl2-small">' + L2("Full Practice credit after you submit the code in Canvas: ", "Crédito completo de Práctica cuando entregues el código en Canvas: ") + esc(q.where) + "</span></td>";
+      if (q.state === "complete") return '<td data-qc="complete">✓ ' + L2("Complete", "Completa") + '<br><span class="sl2-small">' + L2("For full practice credit, submit your code and reflection in Canvas · ", "Para recibir todo el crédito de práctica, entrega el código y la reflexión en Canvas · ") + esc(q.where) + "</span></td>";
       if (q.state === "honored") return '<td data-qc="honored">✓ ' + L2("Completed earlier", "Completada antes") + '<br><span class="sl2-small">' + L2("Your earlier code still counts. Canvas: ", "Tu código anterior sigue contando. Canvas: ") + esc(q.where) + "</span></td>";
-      if (q.state === "partial") return '<td data-qc="partial">' + L2(q.answered + " of " + q.n + " answered", q.answered + " de " + q.n + " respondidas") + '<br><span class="sl2-small">' + L2("The code appears when every question is answered.", "El código aparece cuando respondas todas las preguntas.") + "</span></td>";
+      if (q.state === "partial") return '<td data-qc="partial">' + L2(q.answered + " of " + q.n + " answered", q.answered + " de " + q.n + " respondidas") + '<br><span class="sl2-small">' + L2("Answer both questions, write your reflection and select Get my Canvas code.", "Responde ambas preguntas, escribe tu reflexión y selecciona Obtener mi código de Canvas.") + "</span></td>";
       if (q.state === "todo") return '<td data-qc="todo">' + L2("Not started", "Sin empezar") + "</td>";
       return '<td data-qc="none">—</td>'; }
     ENV = Object.assign({}, ENV || {}, { lang: lang || (ENV && ENV.lang) || "en", path: (root.SL2 && root.SL2.path && root.SL2.path() === "col") ? "col" : "hs" });
@@ -1070,7 +1070,7 @@
           return;
         }
         el.innerHTML = '<h2 class="sl2-h2" id="sk-journey-h">' + L2("My Learning Journey", "Mi recorrido de aprendizaje") + "</h2>" +
-          '<p class="sl2-small">' + L2("Quick Checks are Practice: answer every question and submit the full code in Canvas for full Practice credit, whatever your score.", "Las comprobaciones rápidas son Práctica: responde todas las preguntas y entrega el código completo en Canvas para obtener el crédito completo de Práctica, sin importar tu resultado.") + "</p>" +
+          '<p class="sl2-small">' + L2("Answer both questions and write a reflection. Submit your code and reflection in Canvas for full practice credit at any score.", "Responde ambas preguntas y escribe una reflexión. Entrega tu código y tu reflexión en Canvas para recibir todo el crédito de práctica sin importar tu puntuación.") + "</p>" +
           '<p class="sl2-small">' + L2("Different things, kept apart: finishing a lesson's cards, demonstrating mastery (SkillScore 80, or your teacher's authorization; a lower score never stops you from going on to the next lesson), proficiency (SkillScore 80 on your pathway), badges for understanding its concepts, and speaking performances, which your teacher assesses in class and in Canvas, not here.",
             "Cosas distintas, por separado: terminar las tarjetas de una lección, demostrar dominio (SkillScore 80 o la autorización de tu profesor; una puntuación menor nunca te impide pasar a la siguiente lección), la competencia (SkillScore 80 en tu ruta), las insignias por comprender sus conceptos y las presentaciones orales, que tu profesor evalúa en clase y en Canvas, no aquí.") + "</p>" +
           '<p><b>' + L2("Module 1 lesson badges: " + earned + " of " + nBadge, "Insignias de lección del módulo 1: " + earned + " de " + nBadge) + "</b> " +

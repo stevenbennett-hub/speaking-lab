@@ -3465,6 +3465,7 @@
       var speech={"u1-delivery-fundamentals": ["I can say the same reminder two ways and ask a partner which version made the time clearer.", "Puedo decir el mismo recordatorio de dos maneras y preguntar a mi compañero en cuál se entendió mejor la hora."], "u1-ethical-communication": ["I can name my source out loud and explain to a partner which ideas are mine.", "Puedo citar mi fuente en voz alta y explicar a un compañero qué ideas son mías."], "u1-keyword-rehearsal": ["I can give a short pitch from keywords and ask a listener to repeat my main idea.", "Puedo presentar una propuesta con palabras clave y pedir a quien me escucha que repita mi idea principal."]};
       if(speech[L.id])L.objectives.lang={en:speech[L.id][0],es:speech[L.id][1]};
       if(voiceNumber(L.id))L.title=voiceTitles[L.id];
+      if(root.SL79&&L.id==='u1-keyword-rehearsal')L.title={en:'Keyword Rehearsal',es:'Ensayo con palabras clave'};
       // Dec 21 fix 1 (Scout for Steven): the seven-step 1.2 shows its own summary (its learning objective) wherever Today lists it, not the old lesson's
       if(voiceNumber(L.id)===2)L.summary={en:"I can explain how a nonverbal clue can change what the same words seem to mean.",es:"Puedo explicar cómo una pista no verbal puede cambiar el significado que les damos a las mismas palabras."};
       // Dec 21 fix 2 (corrected 12:47 by Scout for Steven): 1.3 is the approved eight-step "My virtual locker" lesson; one title wherever it is listed, matching My Modules and the lesson's own first step
@@ -3760,7 +3761,20 @@
     /** Dec 17 (Scout's release checks): a lesson's Quick Check status for My Progress and the checklist, from the same
         records as the lesson's end screen. state: "none" (no checks), "todo", "partial", "complete", "honored". */
     api.ccStatus = function (lid) {
-      if(root.SL79?.catalog[lid] && opts().path!=="col")return root.SL79.status(lid);
+      if(root.SL79 && opts().path!=="col"){
+        if(root.SL79.catalog[lid])return root.SL79.status(lid);
+        const vn=voiceNumber(lid);
+        if(vn||lid==="u1-symbols-and-meaning"){
+          const state79=vn?voiceStatus(lid):null;
+          let raw79={};
+          try{raw79=JSON.parse(root.localStorage.getItem(vn?(vn===1?'voice11PreviewV4':'wySeven12v1'):'speaking-lab-virtual-locker-1.3-v55')||'{}')||{}}catch{}
+          const work=vn?raw79.S?.[raw79.u]:raw79;
+          const answers=vn?[work?.a,work?.b]:work?.answers||[];
+          const count=answers.filter(x=>x!=null).length;
+          const ok=vn?state79.done:raw79.finished||CC()?.rec(lid,"locker55a")&&CC()?.rec(lid,"locker55b");
+          if(ok||count)return {state:ok?'complete':'partial',answered:ok?2:count,n:2,where:'1.'+(vn||3)};
+        }
+      }
       var C = CC(), S0 = ccSets(lid); if (!C || !S0 || !S0.ids.length) return { state: "none" };
       var S = C.summary(lid, S0.ids), hon = S.answered < S.n && C.honored(lid, S0.legacy);
       return { state: hon ? "honored" : S.answered >= S.n ? "complete" : S.answered ? "partial" : "todo", n: S.n, answered: S.answered, right: S.right, where: C.assignment(lid, lng()) }; };
@@ -4940,7 +4954,7 @@
         (P.exit ? '<p><b>' + gx("exitRefl") + ":</b> " + view.esc(P.exit) + "</p>" + wrapAud(cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":exit", gx("exitRefl")]; }))) : "<p>" + gx("exitCheck") + "</p>") +
         (P.success ? '<h3 class="sl2-h3">' + gx("success") + "</h3>" + (fold ? '<details class="cm-fold"><summary>' + Lx("Check only the goals you practiced today", "Revisa solo las metas que practicaste hoy") + "</summary>" : "") + P.success + wrapAud(cmAudio(GL.F.keys.map(function (k) { return ["day:" + k + ":success", gx("success")]; }))) + (fold ? "</details>" : "") : "") +
         // 006/007 and finding 12: Canvas is named only when this meeting has assigned work; never a pretend submission.
-        (P.canvas ? '<div class="cm-assigned"><p class="cm-kick">' + cmx("assigned") + "</p>" + P.canvas + "</div>" : '<p class="cm-note">' + (codes ? Lx("Submit each code in the matching Canvas assignment. Check Canvas for due dates.", "Entrega cada código en la tarea correspondiente de Canvas. Consulta las fechas de entrega en Canvas.") : cmx("noAssigned")) + "</p>") +
+        (P.canvas ? '<div class="cm-assigned"><p class="cm-kick">' + cmx("assigned") + "</p>" + P.canvas + "</div>" : '<p class="cm-note">' + (codes ? Lx("Submit each code and reflection in the matching Canvas assignment. Check Canvas for due dates.", "Entrega cada código con su reflexión en la tarea correspondiente de Canvas. Consulta las fechas de entrega en Canvas.") : cmx("noAssigned")) + "</p>") +
         (GL.pieces.tasks ? '<div class="cm-tasks">' + GL.pieces.tasks(GL.day, !!GL.tasksOpen) + "</div>" : "") +
         '<p class="cm-note">' + gx("noGrade") + "</p>" + codes + finishedEarly();
     }
