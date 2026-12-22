@@ -3469,6 +3469,7 @@
   var api = { core: core, dialogue77: dialogue77 };
   if (root.document && root.fetch) {
     var get = function (url, empty) {
+      if(root.SLBuild?.preview && root.SLBuild.build?.commit && /^data\/learn\/(index|u6-[a-z-]+)\.json$/.test(url))url+="?v="+encodeURIComponent(root.SLBuild.build.commit);
       return root.fetch(url, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : empty; })
         .catch(function () { return empty; }).then(function (j) { return isObj(j) ? j : empty; });
     };
@@ -4110,7 +4111,10 @@
       if (CUR.embedded && api.cmGateSync) root.setTimeout(api.cmGateSync, 0);
       if (o.d1stopped) { var lv0 = $("lr-live"); if (lv0) root.setTimeout(function () { lv0.textContent = d1s("gateHint", o); }, 60); }
       if (FOCUS) { FOCUS = false; var hh = $("lr-h"); if (hh) { hh.focus({ preventScroll: true }); var top = hh.getBoundingClientRect().top; if (top < 70 || top > root.innerHeight - 80) hh.scrollIntoView({ block: "start" }); }
-        var live = $("lr-live"), cnt = $("lr-count"); if (live && cnt && hh) live.textContent = cnt.textContent + ": " + hh.textContent; }
+        var live = $("lr-live"), cnt = $("lr-count"); if (live && cnt && hh) {
+          var step79=el.querySelector(".step79");
+          live.textContent=(step79?step79.textContent:cnt.textContent)+": "+(hh.title||hh.textContent);
+        } }
       if (typeof root.applyLang === "function") { /* the lesson area is data-notr: the page dictionary never rewrites it */ }
     }
     function indexHtml() {

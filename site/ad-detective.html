@@ -1596,7 +1596,7 @@ window.AD_ES = {
   function caseView(id) {
     const c = D.CASES.find(x => x.id === id); if (!c) return notFound();
     S.recent=id;
-    const st = C(id), s = segs(c), step = Math.min(4, Math.max(0, +(st.step || 0)));
+    const st = C(id), s = embedded ? lessonWork(c) : segs(c), step = Math.min(4, Math.max(0, +(st.step || 0)));
     if (step===0) return opener(c);
     const stepBody = [null,
       () => `<p class="lead">${E(T(c.mission))}</p>${video(c)}<details class="transcript"><summary>${u("transcript")} · ${mmss(c.dur)}</summary>${transcript(c)}</details><button type="button" class="btn" data-watched aria-pressed="${st.watched}">${st.watched ? "✓ " + u("watchedDone") : u("watched")}</button>`,
@@ -1613,14 +1613,28 @@ window.AD_ES = {
   const vocabCard = v => v ? `<div class="vc"><p class="vt">${E(v.t[0])}${es() && v.t[1] !== v.t[0] ? ` <span lang="es">(${E(v.t[1])})</span>` : ""}</p><p>${E(T(v.d))}</p><p class="vx">${E(T(v.ex))}</p></div>` : "";
 
   /* ---------- notebook ---------- */
+  function writtenAnalysis(c){
+    const rows=[];
+    const add=(label,value)=>{if(value&&value.trim())rows.push([label,value.trim()])};
+    c.analyze.forEach((it,i)=>{
+      const a=A(c.id,i);
+      if(it.type==="option")add(choose("Other options","Otras opciones"),a.t);
+      if(it.type==="rewrite")add(choose("My rewrite","Mi nueva versión"),a.t);
+      if(it.type==="inspect")it.items.forEach((x,j)=>add(X(x[0]),a.need?.[j]));
+    });
+    if(c.workspace){
+      const w=A(c.id,"ws");
+      ["p1","p2","rw","cc"].forEach((k,i)=>add(choose(["Problem 1","Problem 2","My rewrite","Credible claim"][i],["Problema 1","Problema 2","Mi nueva versión","Afirmación creíble"][i]),w[k]));
+    }
+    return rows;
+  }
   function nbText() {
     const out = ["AD DETECTIVE — " + T(U.nbTitle), (S.level === "col" ? "College challenge" : "High School") + " · " + new Date().toLocaleDateString(), ""];
     D.CASES.forEach(c => {
       const st = C(c.id), lines = [];
       c.moments.forEach((m, j) => { const t = st.tags[j] || []; if (t.length || st.why[j]) lines.push(`  [${mmss(m.t)}] "${m.q}"\n     Tags: ${t.map(x => T(D.TAGS.find(y => y.id === x).n)).join(", ") || "—"}\n     Explanation: ${st.why[j] || "—"}`); });
       (S.custom[c.id] || []).forEach(o => lines.push(`  [My evidence] "${o.q}"\n     Explanation: ${o.why}`));
-      c.analyze.forEach((it, i) => { const a = A(c.id, i); if (it.type === "option" && a.t) lines.push(`  Hidden options I found:\n     ${a.t.replace(/\n/g, "\n     ")}`); if (it.type === "rewrite" && a.t) lines.push(`  My rewrite: ${a.t}`); if (it.type === "inspect") it.items.forEach((x, j) => { if (a.need && a.need[j]) lines.push(`  ${x[0]} — What I'd need to know: ${a.need[j]}`); }); });
-      if (c.workspace) { const w = A(c.id, "ws"); ["p1", "p2", "rw", "cc"].forEach((k, x) => { if (w[k]) lines.push(`  ${["Problem 1", "Problem 2", "My rewrite", "Credible claim"][x]}: ${w[k]}`); }); }
+      for(const [label,value] of writtenAnalysis(c))lines.push("  "+label+": "+value);
       [["eval", "My judgment"], ["col", "College challenge"], ["xfer", "Beyond the classroom"]].forEach(([k, n]) => { const t = A(c.id, k).t; if (t) lines.push(`  ${n}: ${t}`); });
       if (lines.length) out.push(`CASE ${c.id}: ${T(c.title)}`, ...lines, "");
     });
@@ -1631,6 +1645,7 @@ window.AD_ES = {
     return `<div class="wrap block"><h1>${u("nbTitle")}</h1><p class="lead">${u("nbP")}</p>
       ${any ? D.CASES.map(c => { const st = C(c.id), cards = c.moments.map((m, j) => ({ m, j, t: st.tags[j] || [] })).filter(x => x.t.length || st.why[x.j]);
         return `<section class="nbcase"><h2>${ring(c, 40)} ${E(T(c.title))}</h2>${cards.length || (S.custom[c.id] || []).length ? `<ul class="nbcards">${cards.map(x => `<li class="ecard"><span class="ts">${mmss(x.m.t)}</span><span class="mq">${E(X(x.m.q))}</span><p class="etags">${x.t.map(id => `<span class="etag t-${D.TAGS.find(t => t.id === id).tone}">${E(T(D.TAGS.find(t => t.id === id).n))}</span>`).join("")}</p>${st.why[x.j] ? `<p>${E(st.why[x.j])}</p>` : ""}</li>`).join("")}${(S.custom[c.id] || []).map(o => `<li class="ecard own"><q>${E(o.q)}</q><p>${E(o.why)}</p></li>`).join("")}</ul>` : `<p class="muted">${es() ? "Sin tarjetas de evidencia todavía." : "No evidence cards yet."}</p>`}
+        ${writtenAnalysis(c).map(([label,value])=>'<p class="nbw" style="white-space:pre-wrap"><b>'+E(label)+": </b>"+E(value)+"</p>").join("")}
         ${["eval", "col", "xfer"].map(k => A(c.id, k).t ? `<p class="nbw"><b>${k === "eval" ? u("evaluate") : k === "col" ? u("college") : u("transfer")}:</b> ${E(A(c.id, k).t)}</p>` : "").join("")}
         <a href="#/case/${c.id}" class="linkbtn">${es() ? "Revisar este caso" : "Revise this case"}</a></section>`; }).join("") : `<p class="emptyst">${u("empty")} <a href="#/case/1">${u("startCase1")}</a></p>`}
       <section class="exportbox"><h2>${es() ? "Entregar y guardar" : "Turn in and save"}</h2><p>${u("submit")}</p><div class="row"><button type="button" class="btn primary" data-nbcopy>${u("copy")}</button><button type="button" class="btn" data-nbdl>${u("download")}</button></div><p id="nbmsg" role="status" class="muted"></p>
