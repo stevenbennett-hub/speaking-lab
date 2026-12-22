@@ -244,7 +244,7 @@
       return `<details${open?" open":""}><summary>${L("Module","Módulo")} ${n} · ${h(X.trText(u.title))}<small>${dates.length ? h(date(dates[0])+" – "+date(dates[dates.length-1])) : ""}</small></summary><ol>${items.map(i=>i.html).join("")}${speech?`<li class="cp-talk"><span>${h(speech.days.map(date).join(" · "))}</span><a href="${h(speech.link)}">${h(T(speech.title))} →</a></li>`:""}</ol></details>`;
     }).join("");
     return `<section class="cp-plan"><h2>${L("When we present","Cuándo presentamos")}</h2><p>${L("Estimated class presentation days. Check Canvas for your turn.","Días aproximados de presentación en clase. Consulta Canvas para saber tu turno.")}</p><div class="cp-range">${ranges}</div>
-      <h2>${L("Speaking Lab lessons","Lecciones de Speaking Lab")}</h2><p>${L("Approximate dates for each lesson. Open a module to see the plan.","Fechas aproximadas de cada lección. Abre un módulo para ver el plan.")}</p>${groups || L("See My Modules for lessons.","Consulta Mis módulos para ver las lecciones.")}</section>`;
+      <h2>${L("Speaking Lab lessons","Lecciones de Speaking Lab")}</h2><p>${L("Approximate dates for each lesson. Open a module to see the plan.","Fechas aproximadas de cada lección. Abre un módulo para ver el plan.")}</p>${groups || L("Loading lesson dates…","Cargando las fechas de las lecciones…")}</section>`;
   }
   const style = root.document.createElement("style");
   style.textContent = `

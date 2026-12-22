@@ -44,7 +44,21 @@ export function prepare(site, { tag, commit, date }) {
     const out = t.replace(/<script src="js\/([a-z0-9-]+)\.js"><\/script>/g, (_m, n) => `<script src="js/${n}.js?v=${v}"></script>`)
       .replace(/<link rel="stylesheet" href="css\/([a-z0-9.-]+)\.css">/g, (_m, n) => `<link rel="stylesheet" href="css/${n}.css?v=${v}">`);
     if (!/js\/build\.js\?v=/.test(out) || !/js\/boot\.js\?v=/.test(out)) throw new Error("index.html: expected js/build.js and js/boot.js script tags");
-    writeFileSync(idx, out);
+    // Keep navigation and calendar on the same build even when a cache ignores URL queries.
+    const boot = join(site, "js/boot.js");
+    let html = out;
+    if (existsSync(boot)) {
+      let source = readFileSync(boot, "utf8");
+      for (const name of ["student", "calendar", "beta"]) {
+        const src = "js/" + name + ".js", dest = "js/" + name + "-" + v + ".js";
+        if (!existsSync(join(site, src))) continue;
+        writeFileSync(join(site, dest), readFileSync(join(site, src)));
+        source = source.replaceAll('"' + src + '"', '"' + dest + '"');
+      }
+      writeFileSync(join(site, "js/boot-" + v + ".js"), source);
+      html = html.replace('src="js/boot.js?v=', 'src="js/boot-' + v + '.js?v=');
+    }
+    writeFileSync(idx, html);
   }
   return { pages, result: check(site, { preview: true }) };
 }
