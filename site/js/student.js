@@ -536,9 +536,9 @@
     const intro = x.introduces === uid && x.units.length > 1 ? ` <span class="sl2-pill">${L("Introduced in this module", "Se presenta en este módulo")}</span>` : "";
     const act = x.status !== "available" ? `<span class="sl2-soon">${L("Coming soon", "Próximamente")}</span>`
       : x.route ? `<a class="btn" href="${h(x.route)}">${L("Open", "Abrir")}<span class="sr"> ${h(pick(x.title))}</span></a>`
-      : x.href ? `<a class="btn" href="${h(x.href)}" target="_blank" rel="noopener">${L("Open", "Abrir")}<span class="sr"> ${h(pick(x.title))} ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a>`
+      : x.href ? `<a class="btn" href="${h(x.href + (x.href === "ad-detective.html" ? "?lang=" + (es() ? "es" : "en") : ""))}" target="_blank" rel="noopener">${L("Open", "Abrir")}<span class="sr"> ${h(pick(x.title))} ${L("(opens in a new tab)", "(se abre en una pestaña nueva)")}</span> ↗</a>`
       : x.lab ? `<button type="button" class="btn" data-sl2-lab="${h(x.lab)}">${L("Open", "Abrir")} ${h(es() ? LAB_NAMES[x.lab][1] : LAB_NAMES[x.lab][0])}</button>` : "";
-    return `<li class="sl2-card sl2-studio${x.featured ? " is-featured" : ""}"><h3>${h(pick(x.title))}${intro}</h3><p>${h(pick(x.blurb))}</p>${act}</li>`;
+    return `<li class="sl2-card sl2-studio${x.featured ? " is-featured" : ""}">${x.href === "ad-detective.html" ? '<img src="media/learn/u6-fallacies-ads/u6-fallacies-ads-c01-c1010.webp" alt="" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px" loading="lazy">' : ""}<h3>${h(pick(x.title))}${intro}</h3><p>${h(pick(x.blurb))}</p>${act}</li>`;
   }
 
   /* ---------- Daily Learning Dashboard ---------- */
