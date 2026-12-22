@@ -3228,7 +3228,7 @@
     // print keeps the card's own text. The card's Continue rule is unchanged.
     if (!forPrint && L && L.id === "u6-fallacies-ads" && c.id === "c07" && root.SLBuild && root.SLBuild.preview) {
       var adEs = o.lang === "es";
-      out.push('<p><a class="btn" target="_blank" rel="noopener" href="ad-detective.html?lang=' + (adEs ? 'es' : 'en') + '">' +
+      out.push('<p><a class="btn" target="_blank" rel="noopener" href="ad-detective.html?from=lesson&lang=' + (adEs ? 'es' : 'en') + '">' +
         (adEs ? 'Abrir Ad Detective para elegir un anuncio' : 'Open Ad Detective to choose an ad') +
         ' ↗<span class="sr">' + (adEs ? ' (se abre en otra pestaña)' : ' (opens in a new tab)') + '</span></a></p>');
     }
