@@ -182,7 +182,46 @@ const TAPES=[
  {"k":"clemente","s":"new","who":"Roberto Clemente","en":"Blessing to his parents after the World Series","es":"“La bendición” tras la Serie Mundial","y":1971,"l":"es","id":"dtnRtZWkc08","ch":"La Vida Baseball","n":["A short TV interview moment, not a formal speech.","Un momento corto de una entrevista, no un discurso formal."],"tag":["Clip","Clip"]},
  {"k":"mancini","s":"new","who":"Pía Mancini","en":"“Hacking Politics”","es":"“Hackear la política”","y":2014,"l":"es","id":"VHhtB7y6Hk0","ch":"TEDx Talks","sec":799}
 ];
-/* Original illustrated VHS sleeves. */
+/* Portraits: files in media/speechtube/. Every one is free-licensed on Wikimedia Commons; cropped to 3:4 and resized. */
+const PHOTOS={
+ "Abraham Lincoln":{"f":"abraham-lincoln","by":"Alexander Gardner","label":"Public domain","lic":"https://creativecommons.org/publicdomain/mark/1.0/","link":"https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg"},
+ "Sonia Sotomayor":{"f":"sonia-sotomayor","by":"Steve Petteway, Supreme Court of the United States","label":"Public domain","lic":"https://creativecommons.org/publicdomain/mark/1.0/","link":"https://commons.wikimedia.org/wiki/File:Sonia_Sotomayor_in_SCOTUS_robe.jpg"},
+ "Franklin D. Roosevelt":{"f":"franklin-d-roosevelt","by":"Leon Perskie","label":"CC BY 2.0","lic":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:FDR_1944_Color_Portrait.jpg"},
+ "John F. Kennedy":{"f":"john-f-kennedy","by":"Cecil W. Stoughton","label":"Public domain","lic":"https://creativecommons.org/publicdomain/mark/1.0/","link":"https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait.jpg"},
+ "Ronald Reagan":{"f":"ronald-reagan","by":"Michael Evans","label":"Public domain","lic":"https://creativecommons.org/publicdomain/mark/1.0/","link":"https://commons.wikimedia.org/wiki/File:Official_Portrait_of_President_Reagan_1981.jpg"},
+ "Harvey Milk":{"f":"harvey-milk","by":"Daniel Nicoletta","label":"CC BY-SA 3.0","lic":"https://creativecommons.org/licenses/by-sa/3.0/","link":"https://commons.wikimedia.org/wiki/File:Harvey_Milk_in_1978_at_Mayor_Moscone%27s_Desk.jpg"},
+ "Dolores Huerta":{"f":"dolores-huerta","by":"Gage Skidmore","label":"CC BY-SA 3.0","lic":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:Dolores_Huerta_by_Gage_Skidmore.jpg"},
+ "Malala Yousafzai":{"f":"malala-yousafzai","by":"DFID, UK Department for International Development","label":"CC BY 2.0","lic":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Malala_Yousafzai_2015.jpg"},
+ "Lyndon B. Johnson":{"f":"lyndon-b-johnson","by":"Arnold Newman, White House Press Office","label":"Public domain","lic":"https://creativecommons.org/publicdomain/mark/1.0/","link":"https://commons.wikimedia.org/wiki/File:37_Lyndon_Johnson_3x4.jpg"},
+ "Steve Jobs":{"f":"steve-jobs","by":"Matthew Yohe, edited by MetalGearLiquid","label":"CC BY-SA 3.0","lic":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010-CROP2.jpg"},
+ "Chimamanda Ngozi Adichie":{"f":"chimamanda-ngozi-adichie","by":"Tammi L. Coles","label":"CC BY-SA 4.0","lic":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Chimamanda_Ngozi_Adichie_2014_(cropped).jpg"},
+ "Emma Watson":{"f":"emma-watson","by":"Georges Biard","label":"CC BY-SA 3.0","lic":"https://creativecommons.org/licenses/by-sa/3.0","link":"https://commons.wikimedia.org/wiki/File:Emma_Watson_2013.jpg"},
+ "George W. Bush":{"f":"george-w-bush","by":"Eric Draper","label":"Public domain","lic":"https://creativecommons.org/publicdomain/mark/1.0/","link":"https://commons.wikimedia.org/wiki/File:George-W-Bush.jpeg"},
+ "Nelson Mandela":{"f":"nelson-mandela","by":"John Mathew Smith (Kingkongphoto), celebrity-photos.com","label":"CC BY-SA 2.0","lic":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg"},
+ "Elie Wiesel":{"f":"elie-wiesel","by":"David Shankbone","label":"CC BY 3.0","lic":"https://creativecommons.org/licenses/by/3.0","link":"https://commons.wikimedia.org/wiki/File:Elie_Wiesel_2012_Shankbone.JPG"},
+ "Robert F. Kennedy":{"f":"robert-f-kennedy","by":"Yoichi R. Okamoto, LBJ Library","label":"Public domain","lic":"https://creativecommons.org/publicdomain/mark/1.0/","link":"https://commons.wikimedia.org/wiki/File:Robert_F._Kennedy_1964.jpeg"},
+ "Hillary Rodham Clinton":{"f":"hillary-rodham-clinton","by":"United States Department of State","label":"Public domain","lic":"https://creativecommons.org/publicdomain/mark/1.0/","link":"https://commons.wikimedia.org/wiki/File:Hillary_Clinton_official_Secretary_of_State_portrait_crop.jpg"},
+ "Lou Gehrig":{"f":"lou-gehrig","by":"Pacific & Atlantic Photos, Inc","label":"Public domain","lic":"https://creativecommons.org/publicdomain/mark/1.0/","link":"https://commons.wikimedia.org/wiki/File:Lou_Gehrig_as_a_new_Yankee_11_Jun_1923.jpg"},
+ "Greta Thunberg":{"f":"greta-thunberg","by":"Anders Hellberg","label":"CC BY-SA 4.0","lic":"https://creativecommons.org/licenses/by-sa/4.0","link":"https://commons.wikimedia.org/wiki/File:Greta_Thunberg_4.jpg"},
+ "Gabriel García Márquez":{"f":"gabriel-garcia-marquez","by":"Jose Lara","label":"CC BY-SA 2.0","lic":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:Gabriel_Garcia_Marquez.jpg"},
+ "Mario Vargas Llosa":{"f":"mario-vargas-llosa","by":"power axle","label":"CC BY 2.0","lic":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Mario_Vargas_Llosa_(crop_2).jpg"},
+ "Juan Manuel Santos":{"f":"juan-manuel-santos","by":"Cancillería del Perú","label":"CC BY-SA 2.0","lic":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:Juan_Manuel_Santos_in_2018.jpg"},
+ "José Mujica":{"f":"jose-mujica","by":"Roosewelt Pinheiro/ABr","label":"CC BY 3.0 br","lic":"https://creativecommons.org/licenses/by/3.0/br/deed.en","link":"https://commons.wikimedia.org/wiki/File:Pepemujica2.jpg"},
+ "Pía Mancini":{"f":"pia-mancini","by":"Brian Flanagan","label":"CC BY 2.0","lic":"https://creativecommons.org/licenses/by/2.0","link":"https://commons.wikimedia.org/wiki/File:Pia_Mancini.jpg"},
+ "Rigoberta Menchú Tum":{"f":"rigoberta-menchu-tum","by":"Surizar","label":"CC BY-SA 2.0","lic":"https://creativecommons.org/licenses/by-sa/2.0","link":"https://commons.wikimedia.org/wiki/File:Rigoberta_Menchu_2009.jpg"},
+ "Roberto Clemente":{"f":"roberto-clemente","by":"Unknown photographer","label":"Public domain","lic":"https://creativecommons.org/publicdomain/mark/1.0/","link":"https://commons.wikimedia.org/wiki/File:Roberto_Clemente_1965.jpg"},
+ "Jim Valvano":{"f":"jim-valvano","by":"The Chronicle (Duke University)","label":"Public domain","lic":"https://creativecommons.org/publicdomain/mark/1.0/","link":"https://commons.wikimedia.org/wiki/File:Jim_Valvano,_Duke_Chronicle_1982-11-30.jpg"},
+ "Juan Carlos I":{"f":"juan-carlos-i","by":"א (Aleph), color by Rainer Z.","label":"CC BY-SA 2.5","lic":"https://creativecommons.org/licenses/by-sa/2.5","link":"https://commons.wikimedia.org/wiki/File:Juan_Carlos_I_of_Spain_2007.jpg"},
+ "Frederick Douglass":{"f":"frederick-douglass","by":"George Kendall Warren","label":"Public domain","lic":"https://creativecommons.org/publicdomain/mark/1.0/","link":"https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879)_(cropped).jpg"},
+ "Martin Luther King Jr.":{"f":"martin-luther-king-jr","by":"Hugo van Gelderen / Anefo","label":"CC0","lic":"https://creativecommons.org/publicdomain/zero/1.0/deed.en","link":"https://commons.wikimedia.org/wiki/File:Ds_Martin_Luther_King_op_Schiphol,_(kop),_Bestanddeelnr_916-7705_(cropped).jpg"},
+ "Malcolm X":{"f":"malcolm-x","by":"Eddie Adams","label":"Public domain","lic":"https://creativecommons.org/publicdomain/mark/1.0/","link":"https://commons.wikimedia.org/wiki/File:Malcolm_X_1964_press_photo_(cropped)_(lighting_diff).jpg"},
+ "Fannie Lou Hamer":{"f":"fannie-lou-hamer","by":"Warren K. Leffler, restored by Adam Cuerden","label":"Public domain","lic":"https://creativecommons.org/publicdomain/mark/1.0/","link":"https://commons.wikimedia.org/wiki/File:Fannie_Lou_Hamer_1964-08-22.png"},
+ "Barack Obama":{"f":"barack-obama","by":"Pete Souza, White House","label":"Public domain","lic":"https://creativecommons.org/publicdomain/mark/1.0/","link":"https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg"},
+ "Buck O’Neil":{"f":"buck-oneil","by":"Unknown photographer","label":"Public domain","lic":"https://creativecommons.org/publicdomain/mark/1.0/","link":"https://commons.wikimedia.org/wiki/File:Buck_O%27Neil.jpg"},
+ "Sojourner Truth":{"f":"sojourner-truth","by":"Randall Studio","label":"Public domain","lic":"https://creativecommons.org/publicdomain/mark/1.0/","link":"https://commons.wikimedia.org/wiki/File:Sojourner_Truth,_1870_(cropped,_restored).jpg"}
+};
+/* Illustrated cover for a speaker without a free-license photo. */
+
 const SYM={
 book:'<path d="M2 7Q10 4 19 10V35Q10 29 2 32ZM38 7Q30 4 21 10V35Q30 29 38 32Z"/>',
 star:'<path d="M20 1L26 13L39 15L29 24L32 38L20 31L8 38L11 24L1 15L14 13Z"/>',
@@ -201,15 +240,15 @@ const T={
   help:"The video didn’t load. Your network may block YouTube. Try the YouTube link, or read the speech if there is a text link.",local:"The TV can’t play videos in this copy of the page. Use the YouTube link.",
   all:"All",course:"In the course",nw:"New picks",esF:"In Spanish",count:"{n} tapes",one:"1 tape",none:"No tapes match. Try another word or choose All.",
   r1:"In the course: Voices of Change",r1d:"Speeches you watch, read and analyze in class.",r2:"New picks in English",r2d:"More speeches that moved people.",r3:"New picks in Spanish",r3d:"Speeches given in Spanish.",
-  notesH:"Sources and video lengths",srcH:"Videos",photoH:"Speaker photos",th:["Speech","Channel","Length","Notes"],ph3:["Speaker","Photo by","License","Source"],small:"Small channel, not an official upload.",
-  srcP:"Videos stay on YouTube and can change or disappear, so preview a tape before class."},
+  notesH:"Sources, video lengths and photo credits",srcH:"Videos",photoH:"Speaker photos",th:["Speech","Channel","Length","Notes"],ph3:["Speaker","Photo by","License","Source"],small:"Small channel, not an official upload.",
+  srcP:"Videos stay on YouTube and can change or disappear, so preview a tape before class.",photoP:"All photos come from Wikimedia Commons. Each was cropped and resized; cropped CC BY-SA photos stay under the same license."},
  es:{tv:"Televisor",shelves:"Estantes",sub:"Aquí vienes a ver discursos. Elige una cinta, métela en el reproductor y el discurso se ve en la tele.",insert:"INSERTA UNA CINTA",insert2:"Elige un discurso del estante",eject:"Expulsar",skip:"Saltar",find:"Buscar discursos",ph:"Busca por persona, título o año",filter:"Filtrar",
   l_en:"Inglés",l_es:"Español",from:"Video: {ch} en YouTube",fromRead:"Texto: {ch}",watch:"Ver en YouTube ↗",read:"Leer el discurso ↗",now:"Ahora se reproduce: {who}",shown:"Cinta cargada: {who}",ejected:"Cinta expulsada",photo:"Foto",photoEdit:"recortada",illus:"Portada ilustrada, no es una foto de la persona.",novid:"AÚN SIN VIDEO",
   help:"El video no cargó. Es posible que tu red bloquee YouTube. Prueba el enlace de YouTube o lee el discurso si hay un enlace al texto.",local:"La tele no puede reproducir videos en esta copia de la página. Usa el enlace de YouTube.",
   all:"Todas",course:"En el curso",nw:"Nuevas",esF:"En español",count:"{n} cintas",one:"1 cinta",none:"Ninguna cinta coincide. Prueba otra palabra o elige Todas.",
   r1:"En el curso: Voces del cambio",r1d:"Discursos que ves, lees y analizas en clase.",r2:"Nuevas en inglés",r2d:"Más discursos que conmovieron a la gente.",r3:"Nuevas en español",r3d:"Discursos dados en español.",
-  notesH:"Fuentes y duración de los videos",srcH:"Videos",photoH:"Fotos de los oradores",th:["Discurso","Canal","Duración","Notas"],ph3:["Persona","Foto de","Licencia","Fuente"],small:"Canal pequeño; no es una publicación oficial.",
-  srcP:"Los videos están en YouTube y pueden cambiar o desaparecer; revisa la cinta antes de la clase."}
+  notesH:"Fuentes, duración de los videos y créditos de las fotos",srcH:"Videos",photoH:"Fotos de los oradores",th:["Discurso","Canal","Duración","Notas"],ph3:["Persona","Foto de","Licencia","Fuente"],small:"Canal pequeño; no es una publicación oficial.",
+  srcP:"Los videos están en YouTube y pueden cambiar o desaparecer; revisa la cinta antes de la clase.",photoP:"Todas las fotos son de Wikimedia Commons. Se recortaron y se redujeron; las fotos CC BY-SA recortadas conservan la misma licencia."}
 };
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),reduce=matchMedia("(prefers-reduced-motion: reduce)");
 let es=q.get("lang")==="es",cur=-1,filter="all",run=null,seen=false,player=null;
@@ -222,7 +261,7 @@ const canEmbed=/^https?:$/.test(location.protocol)&&!document.documentElement.ha
 const clock=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,"0");return h?h+":"+String(m).padStart(2,"0")+":"+x:m+":"+x};
 const title=x=>es?x.es:x.en,ext=(u,l)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`;
 const colors=["#f2c230","#e5482f","#3d8fd6","#7fbf6a","#e98ac0","#f08a3c","#9b7fe0","#45c1b5"];TAPES.forEach((x,i)=>x.c=colors[i%colors.length]);
-const face=art;
+const face=x=>{const p=PHOTOS[x.who];return p?`<img src="media/speechtube/${p.f}.webp" alt="" width="360" height="480" loading="lazy">`:art(x)};
 const meta=x=>[x.y,L("l_"+x.l),x.sec?clock(x.sec):""].filter(Boolean).join(" · ");
 
 /* ---- shared header (same bar as Research Center and Confidence Center) ---- */
@@ -253,12 +292,12 @@ function drawShelf(){
 /* ---- TV ---- */
 function drawNow(){
  const x=TAPES[cur],box=$("#now");box.hidden=!x;if(!x){box.innerHTML="";return}
- const blocked=!$("#now .help")||$("#now .help").hidden;
+ const p=PHOTOS[x.who],blocked=!$("#now .help")||$("#now .help").hidden;
  $("#card").innerHTML=`<div class="face">${face(x)}</div><div><b>${esc(x.who)}</b><span>${esc(title(x))}</span><span>${esc(meta(x))}</span>${x.id?"":`<span>${esc(L("novid"))}</span>`}</div>`;
  box.innerHTML=`<div class="face">${face(x)}</div><div><h2 tabindex="-1">${esc(x.who)}</h2><p class="t">${esc(title(x))}</p><p>${esc(meta(x))}</p>${x.n?`<p>${esc(two(x.n))}</p>`:""}<p>${esc(L(x.id?"from":"fromRead").replace("{ch}",x.ch))}</p>
  <div class="links">${x.id?ext("https://www.youtube.com/watch?v="+x.id,L("watch")):""}${x.read?ext(x.read,L("read")):""}</div></div>
  <p class="help" role="status"${blocked&&(canEmbed||!x.id)?" hidden":""}>${esc(L(canEmbed?"help":"local"))}</p>
- <p class="credit">${esc(L("illus"))}</p>`;
+ <p class="credit">${p?`${esc(L("photo"))}: ${esc(by(p))} · ${ext(p.lic,p.label)} · ${ext(p.link,"Wikimedia Commons")} (${esc(L("photoEdit"))})`:esc(L("illus"))}</p>`;
 }
 function stopVideo(){if(!player)return;clearInterval(player.ping);clearTimeout(player.late);player.frame.remove();player=null;$("#screen").classList.remove("video")}
 function playVideo(x){
@@ -329,8 +368,9 @@ async function load(i){
 }
 
 function drawNotes(){
- const row=c=>`<tr>${c.map(v=>`<td>${v}</td>`).join("")}</tr>`,head=h=>`<table><thead><tr>${h.map(v=>`<th>${esc(v)}</th>`).join("")}</tr></thead><tbody>`;
- $("#notes").innerHTML=`<h3>${esc(L("srcH"))}</h3><p>${esc(L("srcP"))}</p>${head(L("th"))}${TAPES.map(x=>row([esc(x.who+", "+title(x)+" ("+x.y+")"),esc(x.ch),x.sec?clock(x.sec):"–",(x.small?`<span class="flag">${esc(L("small"))}</span> `:"")+(x.n?esc(two(x.n)):"")])).join("")}</tbody></table>`;
+ const row=c=>`<tr>${c.map(v=>`<td>${v}</td>`).join("")}</tr>`,head=h=>`<table><thead><tr>${h.map(v=>`<th>${esc(v)}</th>`).join("")}</tr></thead><tbody>`,none=[...new Set(TAPES.filter(x=>!PHOTOS[x.who]).map(x=>x.who))];
+ $("#notes").innerHTML=`<h3>${esc(L("srcH"))}</h3><p>${esc(L("srcP"))}</p>${head(L("th"))}${TAPES.map(x=>row([esc(x.who+", "+title(x)+" ("+x.y+")"),esc(x.ch),x.sec?clock(x.sec):"–",(x.small?`<span class="flag">${esc(L("small"))}</span> `:"")+(x.n?esc(two(x.n)):"")])).join("")}</tbody></table>
+ <h3>${esc(L("photoH"))}</h3><p>${esc(L("photoP"))}${none.length?" "+esc(t("Illustrated cover · ","Portada ilustrada · ")+none.join(", ")):""}</p>${head(L("ph3"))}${Object.entries(PHOTOS).map(([w,p])=>row([esc(w),esc(by(p)),ext(p.lic,p.label),ext(p.link,"Wikimedia Commons")])).join("")}</tbody></table>`;
 }
 function drawAll(){
  document.documentElement.lang=es?"es":"en";document.title="Speak Up · SpeechTube";

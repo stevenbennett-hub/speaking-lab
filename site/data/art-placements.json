@@ -8,7 +8,8 @@
     "media/expedition/",
     "media/learn-studio/",
     "media/instructor/",
-    "media/arcade/"
+    "media/arcade/",
+    "media/speechtube/"
   ],
   "placements": [
     {
@@ -950,6 +951,881 @@
         "date": "2026-12-19",
         "scope": "Meet Mr. Bennett oval portrait on development preview",
         "statement": "Let’s add this photo to show under meet Mr.Bennett (the oval spot holder)"
+      }
+    },
+    {
+      "file": "media/speechtube/abraham-lincoln.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Abraham Lincoln",
+      "sha256": "510bb5a8801f0bf684c5dbddf97822e63acff17cb6167a694f941ccef8436fcc",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg",
+      "credit": "Alexander Gardner",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/sonia-sotomayor.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Sonia Sotomayor",
+      "sha256": "fb1de1263960d6a212c06c4366b1ff0c1c2f5837906c78d02e0bb14e88a823ca",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Sonia_Sotomayor_in_SCOTUS_robe.jpg",
+      "credit": "Steve Petteway, Supreme Court of the United States",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/franklin-d-roosevelt.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Franklin D. Roosevelt",
+      "sha256": "1ff88e90b19fcbd4b6ded100800406aa8a3731f239e1f38cb1772bd865448c1b",
+      "provenance": "https://commons.wikimedia.org/wiki/File:FDR_1944_Color_Portrait.jpg",
+      "credit": "Leon Perskie",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/john-f-kennedy.webp",
+      "use": "SpeechTube cover and player",
+      "content": "John F. Kennedy",
+      "sha256": "27c5e7e1c1b232305888f6917eb99246ed5f4eeb720b1563333b7c41a437caef",
+      "provenance": "https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait.jpg",
+      "credit": "Cecil W. Stoughton",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/ronald-reagan.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Ronald Reagan",
+      "sha256": "a2666b0cf605e6a0e5bdb03d1c18aa636a151ca38c4a5f849bd2b1e6f5653f4d",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Official_Portrait_of_President_Reagan_1981.jpg",
+      "credit": "Michael Evans",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/harvey-milk.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Harvey Milk",
+      "sha256": "7cd4fb5aab8ed5777389d36d077a764e3304f2250f7a3f307a9468fa9ed7844d",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Harvey_Milk_in_1978_at_Mayor_Moscone%27s_Desk.jpg",
+      "credit": "Daniel Nicoletta",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/dolores-huerta.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Dolores Huerta",
+      "sha256": "35ab1b828d047c7d58c81cdf59c941381b67b15f7614f8ad358d9cf7a922844e",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Dolores_Huerta_by_Gage_Skidmore.jpg",
+      "credit": "Gage Skidmore",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/malala-yousafzai.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Malala Yousafzai",
+      "sha256": "69d411e3954b2ec9843177cab32a1755953a9f907a4e6d4d11f7eece9cb1a22c",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Malala_Yousafzai_2015.jpg",
+      "credit": "DFID, UK Department for International Development",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/lyndon-b-johnson.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Lyndon B. Johnson",
+      "sha256": "30d2aa90169b16d2ccb86b8adcfa513ac095182ad2ba39cb4b340b6dee73a9d6",
+      "provenance": "https://commons.wikimedia.org/wiki/File:37_Lyndon_Johnson_3x4.jpg",
+      "credit": "Arnold Newman, White House Press Office",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/steve-jobs.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Steve Jobs",
+      "sha256": "590efbd47f090ae9476a6b7ce67821a785fabcfff6dc9f0d7bc5bc1a69195612",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010-CROP2.jpg",
+      "credit": "Matthew Yohe, edited by MetalGearLiquid",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/chimamanda-ngozi-adichie.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Chimamanda Ngozi Adichie",
+      "sha256": "d46683e007e9002bd17a9bdc1f181e435cd367ae271b9deb133dc61889f5b966",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Chimamanda_Ngozi_Adichie_2014_(cropped).jpg",
+      "credit": "Tammi L. Coles",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/emma-watson.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Emma Watson",
+      "sha256": "14373911bfbb355a0a3ef46628b3e0ca871261276701499ba0d35e9f8a8e1d17",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Emma_Watson_2013.jpg",
+      "credit": "Georges Biard",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/george-w-bush.webp",
+      "use": "SpeechTube cover and player",
+      "content": "George W. Bush",
+      "sha256": "93fb5989e8774e18dc427512110dc4748bf091dbf625c425ff0279c4ec6cc2bd",
+      "provenance": "https://commons.wikimedia.org/wiki/File:George-W-Bush.jpeg",
+      "credit": "Eric Draper",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/nelson-mandela.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Nelson Mandela",
+      "sha256": "d08f941f6c2cd23ed712cbe0aa8688f9b71230e9dad1bba274d785bbefffd508",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg",
+      "credit": "John Mathew Smith (Kingkongphoto), celebrity-photos.com",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/elie-wiesel.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Elie Wiesel",
+      "sha256": "5852927d5011a62c0536b355f3e8f9ca5676ffd6d4c433cafbdb1510a317bc8c",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Elie_Wiesel_2012_Shankbone.JPG",
+      "credit": "David Shankbone",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/robert-f-kennedy.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Robert F. Kennedy",
+      "sha256": "3adecb48a14d56aa4bba4107f51fb0f03f572e6a468e743114aa1c9ce1cf2bf5",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Robert_F._Kennedy_1964.jpeg",
+      "credit": "Yoichi R. Okamoto, LBJ Library",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/hillary-rodham-clinton.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Hillary Rodham Clinton",
+      "sha256": "d08ac1d1a6963f51323547fc134c36c1f84c7df6438fd1357122225f7db96a0b",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Hillary_Clinton_official_Secretary_of_State_portrait_crop.jpg",
+      "credit": "United States Department of State",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/lou-gehrig.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Lou Gehrig",
+      "sha256": "ef754ad38ab2bf0ac098c76655183dab0012004917707c052f4e37934cedaaec",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Lou_Gehrig_as_a_new_Yankee_11_Jun_1923.jpg",
+      "credit": "Pacific & Atlantic Photos, Inc",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/greta-thunberg.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Greta Thunberg",
+      "sha256": "f03f78dbcd5bb508434307b446de1dedd65afcae2401aad1d554a81d16e67ddc",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Greta_Thunberg_4.jpg",
+      "credit": "Anders Hellberg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/gabriel-garcia-marquez.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Gabriel García Márquez",
+      "sha256": "fefb25a78e1f5902cab66be74c478a5b74df402a64638ca892d456074d855293",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Gabriel_Garcia_Marquez.jpg",
+      "credit": "Jose Lara",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/mario-vargas-llosa.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Mario Vargas Llosa",
+      "sha256": "9af1ae33921c0be04fc64a7cd834f65f6a0949ead38f5a758e3392cf141fa07c",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Mario_Vargas_Llosa_(crop_2).jpg",
+      "credit": "power axle",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/juan-manuel-santos.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Juan Manuel Santos",
+      "sha256": "9d57df4f5295816c39ba9bfbeb8ecca34af41aec253f7a67bd1bd3f9398909df",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Juan_Manuel_Santos_in_2018.jpg",
+      "credit": "Cancillería del Perú",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/jose-mujica.webp",
+      "use": "SpeechTube cover and player",
+      "content": "José Mujica",
+      "sha256": "24a55a41121adbbb0b51148a1c9cec01c9ae23255715eb0fc60236db92a45e48",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Pepemujica2.jpg",
+      "credit": "Roosewelt Pinheiro/ABr",
+      "license": "CC BY 3.0 br",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/br/deed.en",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/pia-mancini.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Pía Mancini",
+      "sha256": "4e52eabd129fdfc5963cbd3cc4af09fb85a84f51868706d0b897077a85f50319",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Pia_Mancini.jpg",
+      "credit": "Brian Flanagan",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/rigoberta-menchu-tum.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Rigoberta Menchú Tum",
+      "sha256": "ba7a7ef3e2f70ede6b3c08c1898647ba017283d577fc32c4845b2d361ae53668",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Rigoberta_Menchu_2009.jpg",
+      "credit": "Surizar",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/roberto-clemente.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Roberto Clemente",
+      "sha256": "2b1b5d2c26fd15fe4a31f83689c592020b30a99886fc74639820f7310714375b",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Roberto_Clemente_1965.jpg",
+      "credit": "Unknown photographer",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/jim-valvano.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Jim Valvano",
+      "sha256": "191654a3707707aafd8cd1ed73372dc2eb2f199cdfdb9c03af2bc6e251b5eb64",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Jim_Valvano,_Duke_Chronicle_1982-11-30.jpg",
+      "credit": "The Chronicle (Duke University)",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/juan-carlos-i.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Juan Carlos I",
+      "sha256": "245049cb96b859683d3ca5805b63e0598114c20545b5f7a93437866f947ee505",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Juan_Carlos_I_of_Spain_2007.jpg",
+      "credit": "א (Aleph), color by Rainer Z.",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/frederick-douglass.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Frederick Douglass",
+      "sha256": "a445cd7dde7eaba58612a9353c2208c3871e8f3138ba5248e9a3e82308f86124",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879)_(cropped).jpg",
+      "credit": "George Kendall Warren",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/martin-luther-king-jr.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Martin Luther King Jr.",
+      "sha256": "3be3b209813b845baae1f8becc56e2b129c4962011e41aedc5fc3ecf6c6b8c9c",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Ds_Martin_Luther_King_op_Schiphol,_(kop),_Bestanddeelnr_916-7705_(cropped).jpg",
+      "credit": "Hugo van Gelderen / Anefo",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/malcolm-x.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Malcolm X",
+      "sha256": "db8000daee784191f01323d235da821481f3b5d66cb9caa35127bc90fe6567d4",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Malcolm_X_1964_press_photo_(cropped)_(lighting_diff).jpg",
+      "credit": "Eddie Adams",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/fannie-lou-hamer.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Fannie Lou Hamer",
+      "sha256": "296fdfc9de8fec34030eb1bbde4b834a119777e1014ceed663e217cc9c971386",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Fannie_Lou_Hamer_1964-08-22.png",
+      "credit": "Warren K. Leffler, restored by Adam Cuerden",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/barack-obama.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Barack Obama",
+      "sha256": "6a3ae8786a1c11825302f7b14ce4db55a4ca933f2c2d62103dfb5c19979b27bb",
+      "provenance": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg",
+      "credit": "Pete Souza, White House",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/buck-oneil.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Buck O’Neil",
+      "sha256": "419e237d516e5080224d591a25501ac09779a12f8314645fb66fb0cf201194b8",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Buck_O%27Neil.jpg",
+      "credit": "Unknown photographer",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      }
+    },
+    {
+      "file": "media/speechtube/sojourner-truth.webp",
+      "use": "SpeechTube cover and player",
+      "content": "Sojourner Truth",
+      "sha256": "e5c270d2dc05b37f954e4ddcf4a9355667f379f288dae6cec0fd0d4a5ca3eea9",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Sojourner_Truth,_1870_(cropped,_restored).jpg",
+      "credit": "Randall Studio",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "derivation": "Cropped and resized to 360 × 480 WebP",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett",
+        "date": "2026-12-22",
+        "scope": "Speaker portraits for SpeechTube tapes and player on the public development preview in English and Spanish",
+        "statement": "Yes I would like that"
       }
     }
   ]
