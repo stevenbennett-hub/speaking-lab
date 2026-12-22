@@ -53,7 +53,7 @@
     kept: ["What each column means", "Qué significa cada columna"]
   };
   var TX = {   // Phase 1 checkpoint strings (approved by Mr. Bennett Dec 10, 22:15; Spanish fluent review signed off, relayed)
-    progress: ["My Progress", "Mi progreso"], resources: ["Resources", "Recursos"],
+    progress: ["My Progress", "Mi progreso"], resources: ["Resource Library", "Biblioteca de recursos"],
     recent: ["Recently completed", "Completado recientemente"], none: ["No other lessons completed yet.", "Todavía no has completado otras lecciones."],
     finished: ["All cards finished", "Todas las tarjetas terminadas"], just: ["Just finished", "Recién terminada"],
     back: ["Return to this lesson", "Volver a esta lección"],

@@ -12,8 +12,47 @@ h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.
 img{width:90px;border-radius:50%;aspect-ratio:1;object-fit:cover}.row>div{flex:1;min-width:min(210px,100%)}#clock{text-align:center}#orb{width:86px;height:86px;display:grid;place-items:center;border-radius:100%;background:var(--mint);font-size:1.4rem;margin:26px auto;box-shadow:0 0 0 9px var(--lav)}
 @media(prefers-reduced-motion:no-preference){.pulse{animation:air 10s 3}}@keyframes air{40%{transform:scale(1.24)}}
 @media(max-width:680px){.pair{grid-template-columns:1fr}header{font-size:.94rem}}main{padding-bottom:50px}textarea{background:var(--card);color:inherit;width:100%;border-radius:12px;border:1px solid var(--line);padding:12px;font:inherit}progress{width:100%;accent-color:#7752da}
-</style><header></header><main></main>
+</style><link rel="stylesheet" href="css/resources-v2.css?v=69"><body class="center69"><header></header><main></main>
 <script>
+  var ICON = { book: "M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 6v15", lib: "M4 3h16v18H4zM8 8h8M8 12h8M8 16h5", play: "M3 6h18v13H3zM10 9l5 3-5 3z", cal: "M3 4h18v16H3zM8 2v5M16 2v5M3 10h18M7 15h3",
+    pen: "M4 20l4-1L21 6l-3-3L5 16zM14 7l3 3", check: "M3 6l2 2 4-5M12 6h9M3 14l2 2 4-5M12 14h9M12 20h9", search: "M11 3a8 8 0 1 0 .01 16A8 8 0 0 0 11 3M17 17l5 5", shield: "M12 2L3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6",
+    quote: "M4 4h16v13H9l-5 4zM8 9h8M8 13h4", school: "M3 10l9-8 9 8v11H3zM9 21v-8h6v8", cap: "M2 8l10-5 10 5-10 5zM6 10v7q6 5 12 0v-7M22 8v8", lab: "M9 2h6M10 2v7L3 21h18L14 9V2M7 15h10",
+    info: "M12 2a10 10 0 1 0 .01 20A10 10 0 0 0 12 2M12 11v6M12 7v.01", home: "M3 11l9-8 9 8M5 10v10h14V10" };
+  function icon(n) { return '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + ICON[n] + '"/></svg>'; }
+function centerLink(file,hash=''){
+ let url=new URL(file,location.href);
+ for(let k of ['date','v'])if(q.has(k))url.searchParams.set(k,q.get(k));
+ url.searchParams.set('lang',es?'es':'en');url.hash=hash;return url.href
+}
+function centerNav(here){
+ let nav=document.createElement('nav');nav.className='center-nav';
+ let items=[['m1beta','My Modules','Mis módulos'],['today','Today’s Learning','El aprendizaje de hoy'],['progress','My Progress','Mi progreso'],['arena','SkillScore Arena','Arena SkillScore'],['resources','Resource Library','Biblioteca de recursos'],['confidence','Confidence Center','Centro de confianza'],['research','Research Center','Centro de investigación'],['games','Games','Juegos'],['about','About','Acerca de']];
+ nav.innerHTML=items.map(([id,en,sp])=>'<a '+(here===id?'aria-current="page" ':'')+'href="'+(id==='research'||id==='confidence'?centerLink(id+'.html'):centerLink('index.html','/'+id))+'">'+t(en,sp)+'</a>').join('');
+ $('header').firstElementChild.replaceWith(nav);
+}
+function people(x,y){
+ return '<div class="people69" aria-hidden="true">'+[x,y].map(n=>'<img alt="" src="media/conversations/portraits/'+n+'.webp">').join('')+'</div>';
+}
+function directory(rows,groups,hint){
+ return '<div class="find69"><label>'+icon('search')+'<input id="find69" type="search" autocomplete="off" placeholder="'+hint+'" aria-label="'+hint+'"></label><span role="status" id="count69"></span></div><div class="filters69">'+[t('All','Todo'),...groups].map((v,i)=>'<button data-group="'+i+'" aria-pressed="'+(!i)+'">'+v+'</button>').join('')+'</div><nav class="grid69">'+rows.map(([id,title,desc,ic,color])=>'<a href="#'+id+'" data-color="'+color+'"><span class="rv2-ic">'+icon(ic)+'</span><strong>'+title+'</strong>'+desc+'</a>').join('')+'</nav><button id="clear69" hidden>'+t('No matches · Clear filters','Sin resultados · Borrar filtros')+'</button>'
+}
+function wire69(rows){
+ let input=$('#find69'),group=0,normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ function filter(){
+ let count=0;
+ document.querySelectorAll('.grid69 a').forEach((el,i)=>{
+ let r=rows[i],words=normalize(r.slice(0,3).join(' ')+' '+r[6]);
+ el.hidden=!!(group&&group!==r[5])||!normalize(input.value).trim().split(/\s+/).every(x=>words.includes(x));if(!el.hidden)count++
+ });
+ $('#count69').textContent=count+' / '+rows.length;$('#clear69').hidden=count>0;
+ document.querySelectorAll('[data-group]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.group===group))
+ }
+ input.oninput=filter;
+ document.querySelectorAll('[data-group]').forEach(el=>el.onclick=()=>{group=+el.dataset.group;filter()});
+ $('#clear69').onclick=()=>{group=0;input.value='';filter();input.focus()};filter()
+}
+
+
 const q=new URLSearchParams(location.search),$=s=>document.querySelector(s), t=(a,b)=>es?b:a;
 let es=q.get('lang')==='es',lesson=q.has('lesson'),timer,step=0,level=0,checks=[],tried=false,own=false;
 try{document.body.classList.toggle('dark',localStorage.getItem('speakup-theme')==='dark'||q.get('dark')==='1');let old=JSON.parse(localStorage.getItem('wy.climb1'));if(old&&lesson){({step,level,checks,tried,own}=old)}}catch{}
@@ -67,13 +106,24 @@ if(step===2)return '<section>'+person('Mateo',t('“My second object is…”','
 if(step===3)return '<section>'+climb()+'<p><label><input id="own" type="checkbox" '+(own?'checked':'')+'> '+t('I tried my chosen step.','Probé el paso que elegí.')+'</label></p></section>';
 if(step===4)return quiz.map(([question,a,b,key,why],i)=>'<section><h2>'+question+'</h2>'+[a,b].map((v,j)=>'<button data-answer="'+i+j+'" aria-pressed="'+(checks[i]===j)+'">'+v+'</button>').join('')+'<p role="status">'+(checks[i]==null?'':(checks[i]===key?t('Yes. ','Sí. '):t('Think it over. ','Piénsalo. '))+why)+'</p></section>').join('');
 return '<section class="mint"><h2>'+t('You took a step up the mountain!','¡Subiste un paso en la montaña!')+'</h2>'+person('Imani',t('“I can feel nervous and still say my first line.”','«Puedo sentir nervios y aun así decir mi primera frase».'))+tips()[level]+'<p>'+t('Practice complete. No separate Canvas submission.','Práctica terminada. No hay entrega adicional en Canvas.')+'</p>'+locker()+'</section>'}
+function supports(){
+return [
+ ['toolkit',t('Speech toolkit','Herramientas'),t('Get ready the day before and on presentation day.','Prepárate el día anterior y el día de presentar.'),'check','amber',1,'checklist ready preparación pasos'],
+ ['climb',t('Confidence mountain','Montaña de confianza'),t('Choose one small rehearsal step.','Elige un paso para ensayar.'),'lab','mint',1,'ladder practice ensayo escalera'],
+ ['help',t('When I lose my place','Si pierdo el hilo'),t('Find a recovery phrase or help speaking English.','Busca una frase para continuar o apoyo en inglés.'),'quote','rose',1,'english inglés multilingual olvido forget judged'],
+ ['stories',t('Real stories','Historias reales'),t('Hear how performers and athletes handled nerves.','Conoce cómo afrontaron los nervios artistas y atletas.'),'book','blue',2,'lennon adele lizzi smith historias stories'],
+ ['watch',t('Watch and practice','Mira y practica'),t('Explore two short videos about stage fright.','Explora dos videos sobre el miedo escénico.'),'play','violet',2,'youtube kowan cho videos watch'],
+ ['reflect',t('Before and after','Antes y después'),t('Think privately about what you want to repeat.','Reflexiona en privado sobre lo que quieres repetir.'),'pen','rose',3,'reflection reflexion private feelings']
+]}
 function render(focus){
 clearInterval(timer);document.documentElement.lang=es?'es':'en';
 let title=t('Confidence Center','Centro de confianza');
 document.title='Speak Up · '+title;
 $('header').innerHTML='<a href="'+route('/m1beta')+'">← '+t('My Modules','Mis módulos')+'</a>'+btn('switchMode',lesson?title:t('Before Virtual Locker','Antes del casillero virtual'))+btn('lang',es?'English':'Español')+btn('theme',t('Light / dark','Claro / oscuro'));
-$('main').innerHTML='<section class="hero"><small>'+ (lesson?t('MODULE 1 · BEFORE VIRTUAL LOCKER','MÓDULO 1 · ANTES DEL CASILLERO VIRTUAL'):'SPEAK UP · WYANDOTTE')+'</small><h1 tabindex="-1">'+(lesson?t(['Speaking when you feel nervous','Find your footing','When the words disappear','Choose your next step','Quick check','Ready for your locker'][step],['Hablar con nervios','Busca tu equilibrio','Cuando faltan las palabras','Elige tu próximo paso','Repaso breve','Tu casillero te espera'][step]):title)+'</h1>'+(lesson? t('Step ','Paso ')+(step+1)+' / 6':btn('now',t('I’m about to present · 30 seconds','Voy a presentar · 30 segundos')))+'<svg viewBox="0 0 800 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#6966b4" d="M0 110V80L150 30 260 86 390 38 440 65 601 6 800 93V110Z"/><path fill="#b8f0e5" d="M540 30L601 6 670 36 614 26 597 32 582 23Z"/><path fill="#277b82" d="M0 110V68L230 102 350 60 500 99 708 42 800 78V110Z"/><path fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 7" d="M360 110Q570 67 513 62T601 6"/></svg></section>'+
-(lesson?page()+'<div class="row">'+(step?btn('back',t('← Back','← Atrás')):'')+(step<5?btn('next',t('Continue →','Continuar →'),'primary'):'')+btn('again',t('Start over','Reiniciar'))+'</div><p role="status" id="msg"></p>':'<nav class="row"><a href="#toolkit" class="cta">'+t('Speech toolkit','Herramientas')+'</a><a href="#stories">'+t('Real stories','Historias reales')+'</a><a href="#watch">'+t('Watch and practice','Mira y practica')+'</a></nav>'+resetBox()+readyKit()+stories()+watch()+'<section>'+person('Jordan',t('“Before I speak, I choose one thing I want people to remember.”','«Antes de hablar, elijo algo que quiero que recuerden».'))+toolkit()+'</section><section>'+climb()+'</section><section><h2>'+t('Before and after','Antes y después')+'</h2>'+t('Think privately. How do you feel now? After speaking, name one thing you did that you want to repeat. Nothing here is recorded.','Piensa en privado. ¿Cómo te sientes ahora? Después de hablar, identifica algo que quieras repetir. Aquí no se graba nada.')+'</section>');
+centerNav('confidence');let rows=supports();
+$('main').innerHTML='<section class="hero" style="padding-bottom:84px">'+(lesson?'':people('mateo','imani'))+'<small>'+ (lesson?t('MODULE 1 · BEFORE VIRTUAL LOCKER','MÓDULO 1 · ANTES DEL CASILLERO VIRTUAL'):'SPEAK UP · WYANDOTTE')+'</small><h1 tabindex="-1">'+(lesson?t(['Speaking when you feel nervous','Find your footing','When the words disappear','Choose your next step','Quick check','Ready for your locker'][step],['Hablar con nervios','Busca tu equilibrio','Cuando faltan las palabras','Elige tu próximo paso','Repaso breve','Tu casillero te espera'][step]):title)+'</h1>'+(lesson? t('Step ','Paso ')+(step+1)+' / 6':btn('now',t('I’m about to present · 30 seconds','Voy a presentar · 30 segundos')))+'<svg viewBox="0 0 800 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#6966b4" d="M0 110V80L150 30 260 86 390 38 440 65 601 6 800 93V110Z"/><path fill="#b8f0e5" d="M540 30L601 6 670 36 614 26 597 32 582 23Z"/><path fill="#277b82" d="M0 110V68L230 102 350 60 500 99 708 42 800 78V110Z"/><path fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 7" d="M360 110Q570 67 513 62T601 6"/></svg></section>'+
+(lesson?page()+'<div class="row">'+(step?btn('back',t('← Back','← Atrás')):'')+(step<5?btn('next',t('Continue →','Continuar →'),'primary'):'')+btn('again',t('Start over','Reiniciar'))+'</div><p role="status" id="msg"></p>':resetBox()+directory(rows,t(['Practice','Watch & read','Reflect'],['Practicar','Ver y leer','Reflexionar']),t('Search tools, stories, videos…','Busca herramientas, historias, videos…'))+'<div id="sections69">'+readyKit()+stories()+watch()+'<section id="help"><h2>'+t('When I lose my place','Si pierdo el hilo')+'</h2>'+person('Jordan',t('“Before I speak, I choose one thing I want people to remember.”','«Antes de hablar, elijo algo que quiero que recuerden».'))+toolkit()+'</section><section id="climb">'+climb()+'</section><section id="reflect"><h2>'+t('Before and after','Antes y después')+'</h2>'+t('Think privately. How do you feel now? After speaking, name one thing you did that you want to repeat. Nothing here is recorded.','Piensa en privado. ¿Cómo te sientes ahora? Después de hablar, identifica algo que quieras repetir. Aquí no se graba nada.')+'</section></div>');
+if(!lesson){wire69(rows);document.querySelectorAll('#sections69>section').forEach(s=>{let a=document.createElement('a');a.href='#find69';a.textContent=t('↑ All tools','↑ Todas las herramientas');s.appendChild(a)})}
 if(focus)$('h1').focus()
 }
 function run(){clearInterval(timer);let start=Date.now();$('#orb').classList.remove('pulse');void $('#orb').offsetWidth;$('#orb').classList.add('pulse');
@@ -86,7 +136,7 @@ if(b.dataset.level!=null){level=+b.dataset.level;own=false;if($('#own'))$('#own'
 if(b.dataset.answer){let [i,j]=b.dataset.answer;checks[i]=+j;save();render(false);document.querySelectorAll('[data-answer]')[2*i+(+j)].focus();return}
 switch(b.id){
 case 'switchMode':q.set('lang',es?'es':'en');if(lesson)q.delete('lesson');else q.set('lesson','1');location.search=q.toString();return;
-case 'theme':document.body.classList.toggle('dark');q.set('dark',document.body.classList.contains('dark')?'1':'0');return;
+case 'theme':document.body.classList.toggle('dark');try{localStorage.setItem('speakup-theme',document.body.classList.contains('dark')?'dark':'light')}catch{}q.set('dark',document.body.classList.contains('dark')?'1':'0');return;
 case 'lang':es=!es;break;
 case 'now':$('#start').focus();run();return;
 case 'start':run();return;
