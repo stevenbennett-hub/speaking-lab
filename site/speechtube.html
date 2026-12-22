@@ -299,14 +299,14 @@ function makeRun(){const r={skipped:false,anims:new Set(),wake:null,
  async play(el,k,o){const a=el.animate(k,{...o,duration:r.skipped?1:o.duration,fill:"forwards"});r.anims.add(a);try{await a.finished}catch{}r.anims.delete(a)},
  skip(){r.skipped=true;r.anims.forEach(a=>a.finish());r.wake&&r.wake()}};return r}
 async function load(i){
- if(cur===i&&!run){$("#now h2").focus();return}
+ if(cur===i&&!run){$("#now h2").focus({preventScroll:true});$("#set").scrollIntoView({block:"start"});return}
  if(run){run.skip();$("#slot").classList.remove("open")}
  eject(true);cur=i;const x=TAPES[i],btn=$(`.tape[data-i="${i}"]`);history.replaceState(null,"","#"+x.k);
  const r=run=makeRun(),stale=()=>run!==r||cur!==i,sk=$("#skip"),slot=$("#slot");
  if(reduce.matches||!btn){drawShelf();show(true);$("#set").scrollIntoView({block:"start"});if(x.id&&canEmbed)playVideo(x);run=null;return}
  const slow=!seen;sk.classList.add("show");
  let s=slot.getBoundingClientRect();
- if(s.top<0||s.bottom>innerHeight){$("#set").scrollIntoView({block:"start",behavior:"smooth"});await r.wait(550)}
+ if($("#screen").getBoundingClientRect().top<0||s.top<0||s.bottom>innerHeight){$("#set").scrollIntoView({block:"start",behavior:"smooth"});await r.wait(550)}
  if(stale())return;
  const a=btn.getBoundingClientRect();s=slot.getBoundingClientRect();
  const fly=btn.cloneNode(true),shade=document.createElement("span");fly.classList.add("flying");fly.removeAttribute("data-i");fly.setAttribute("aria-hidden","true");fly.tabIndex=-1;shade.className="shade";fly.append(shade);
