@@ -256,7 +256,7 @@
     if (p[0] === "about" && !p[1] && root.SLAbout) return true;                   // checkpoint 3: About Speaking Lab (js/about.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
     if (p[0] === "resources" && !p[1]) return true;                               // Phase 1: Resources (this file's approved-only view)
     // Dec 14 (preview-to-official plan, Checkpoint A): the official site's own Rubrics and Voices of Change sections, hosted
-    // unchanged; the three labs reconnected from their lessons and the original Impromptu wheel (Games).
+    // the eleven course labs are accessible from lesson practice.
     if (p[0] === "resources" && /^(rubrics|voices)$/.test(p[1] || "") && !p[2]) return true;
     // Dec 16 (Resources V2, private): the review's full resource list moves to #/resources/library (optionally at a section)
     if (p[0] === "resources" && p[1] === "library" && (!p[2] || /^(tb|cg|th|vid|ci|sa|hh|gl|rs|rf|vc|lt)$/.test(p[2])) && !p[3]) return true;
@@ -276,13 +276,58 @@
   function home() { return hasPath() ? "#/m1beta" : "#/"; }
   /** A module is open in this review when it is Module 1 or a review-draft module recorded in data/preview-scope.json. */
   function modOpen(n) { return n === 1 || !!(SCOPE && SCOPE.draftModules && SCOPE.draftModules.indexOf(n) >= 0); }
-  var OPENLABS = ["mlab", "audlab", "rlab", "implab"];   // Communication Model, Respectful Audience, Research & Source, Impromptu wheel
+  // Preview lab practice shares the host lesson's objectives, checks and Canvas record.
+  // Keys use stable card IDs because the studio combines and reorders visible steps.
+  var labPractice = {
+    "u1-transactional-communication/c09": ["mlab","Map one exchange. Label the message and the feedback. Say what changed on the next turn.","Traza un intercambio. Identifica el mensaje y la respuesta. Explica qué cambió en el siguiente turno.","When ___ responded by ___, the speaker ___.","Cuando ___ respondió con ___, quien hablaba ___."],
+    "u1-communication-barriers/c06": ["nvclab","Choose one cue involving space, movement or tone. Give two possible interpretations and ask a question to check one.","Elige una señal de distancia, movimiento o tono. Propón dos interpretaciones y haz una pregunta para comprobar una.","I noticed ___. Did you mean ___?","Noté ___. ¿Quisiste decir ___?"],
+    "u1-delivery-fundamentals/c07": ["nvlab","Try the same line twice. Change only one gesture or your posture. Ask which idea stood out.","Di la misma frase dos veces. Cambia solo un gesto o tu postura. Pregunta qué idea se destacó.","When I changed ___, my listener noticed ___.","Cuando cambié ___, mi oyente notó ___."],
+    "u2-audience-analysis/c07": ["audlab","Choose one audience expectation. Model it while a classmate speaks, then describe how it supports the speaker.","Elige una expectativa del público. Demuéstrala mientras habla un compañero y explica cómo le ayuda.","I can show respect by ___ because ___.","Puedo mostrar respeto al ___ porque ___."],
+    "u2-listening-peer-feedback/c09": ["listenlab","Try one listening scenario. Paraphrase the main idea before offering feedback. Ask the speaker to confirm it.","Prueba una situación de escucha. Expresa la idea principal con tus propias palabras antes de dar comentarios. Pide confirmación.","I heard ___. Did I get that right?","Entendí que ___. ¿Lo entendí bien?"],
+    "u2-speech-outlines/c10": ["obuild","Draft a main point with evidence. Turn it into three to five speaking cues and deliver it without reading the full sentence.","Redacta un punto con evidencia. Redúcelo a entre tres y cinco palabras clave y preséntalo sin leer la oración completa.","My cue ___ reminds me to explain ___.","La palabra ___ me recuerda que debo explicar ___."],
+    "u4-delivery-methods/c07": ["implab","Spin once. Give a short answer with a reason and an example. Repeat it with one keyword as a cue.","Gira la rueda. Da una respuesta breve con una razón y un ejemplo. Repítela con una palabra clave de apoyo.","The second time, ___ helped me ___.","La segunda vez, ___ me ayudó a ___."],
+    "u5-narrative-arc/c10": ["storylab","Map a true story you feel comfortable sharing. Rehearse the turning point with the timer. What changed?","Organiza una historia real que quieras compartir. Ensaya el momento decisivo con el cronómetro. ¿Qué cambió?","At first ___, but then ___, so ___.","Al principio ___, pero luego ___, así que ___."],
+    "u6-understanding-persuasion/c08": ["plab","Choose a persuasive appeal. Use it to invite classmates to volunteer for a school garden. Explain why it fits this audience.","Elige un recurso persuasivo. Úsalo para invitar a tu clase a colaborar en un huerto escolar. Explica por qué funciona para este público.","I used ___ because my audience ___.","Usé ___ porque mi público ___."],
+    "u6-evidence-map/c10": ["rlab","Check one source behind your claim. Find the author, date and evidence. State one limit before citing it aloud.","Verifica una fuente de tu argumento. Busca la autoría, la fecha y la evidencia. Menciona una limitación antes de citarla en voz alta.","This source supports ___, but it cannot show ___.","Esta fuente respalda ___, pero no demuestra ___."],
+    "u6-counterargument/c07": ["glab","Use a group dilemma from 12 Angry Men or imagine a rushed class vote. Identify pressure to agree. Invite a different view before responding.","Usa un dilema de 12 hombres en pugna o imagina una votación apresurada en clase. Identifica la presión para aceptar. Invita a expresar otra opinión antes de responder.","Before we vote, what evidence might we be missing?","Antes de votar, ¿qué evidencia podría faltarnos?"]
+  };
+  var OPENLABS = Object.keys(labPractice).map(function(k){return labPractice[k][0]});
+  var pendingLabCard = null;
+  function lessonLab() {
+    if (!location.hash.startsWith("#/concept/")) return;
+    var lesson = doc.querySelector("#lr-root [data-lr-lesson]");
+    var card = lesson && lesson.querySelector("[data-lr-card]");
+    if (!card || card.querySelector("[data-lab-practice]")) return;
+    var key = lesson.dataset.lrLesson + "/" + card.dataset.lrCard;
+    var task = labPractice[key], content = card.querySelector(".lr-content");
+    if (!task || !content) return;
+    var id = task[0], lang = es() ? 1 : 0;
+    var old = content.querySelector('a[href="#/labs/'+id+'"]');
+    var box = doc.createElement("section");
+    box.className = "sl2-card sl2-noprint";
+    box.style.padding = "1rem";
+    box.style.marginTop = "1rem";
+    box.dataset.labPractice = id;
+    box.style.overflowWrap = "anywhere";
+    var label = root.SL_DATA.units.labNames[id][lang];
+    box.innerHTML = '<h3 class="lr-h4">'+(lang?"Prueba y comparte":"Try it and share")+'</h3><p>'+esc(task[1+lang])+'</p>'+
+      '<a class="btn primary lr-linkbtn" style="max-width:100%;white-space:normal" href="#/labs/'+id+'">'+esc(label)+' →</a>'+
+      '<p><strong>'+(lang?"Al volver, di":"When you return, say")+'</strong></p><p>'+esc(task[3+lang])+'</p>';
+    box.querySelector("a").addEventListener("click",function(e){
+      if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey)
+        pendingLabCard = {lab:id,from:location.hash,to:location.hash.split("/card/")[0]+"/card/"+card.dataset.lrCard};
+    });
+    var row = old && old.closest("li");
+    if (row) row.replaceChildren(box);
+    else if (old) old.replaceWith(box);
+    else content.appendChild(box);
+  }
   var OLDLAB = { "lab-research": "rlab", "outline-builder": "obuild", "lab-persuasion": "plab", "lab-model": "mlab", "lab-body-language": "nvlab", "lab-nonverbal": "nvclab", "lab-group": "glab", "lab-impromptu": "implab", "lab-story": "storylab", "lab-audience": "audlab", "lab-listening": "listenlab" };   // the official site's old lab links
   var LABRET = null; try { LABRET = JSON.parse(root.sessionStorage.getItem("slpreview:labret") || "null"); } catch (er) {}
   var LASTU = 1, PREV = "", NEXT = "", RESGO = "";   // the module a student last opened, and the address before this one (for Today's hand-off)
   root.addEventListener("hashchange", function (e) { PREV = (e.oldURL || "").split("#")[1] ? "#" + e.oldURL.split("#")[1] : ""; NEXT = (e.newURL || "").split("#")[1] ? "#" + e.newURL.split("#")[1] : ""; var m = /^#\/(?:unit\/(\d)|concept\/u(\d)-|review\/u(\d))/.exec(location.hash); if (m) { var n = Number(m[1] || m[2] || m[3]); if (modOpen(n)) LASTU = n; }
     var lm = /^#\/labs\/([a-z]+)$/.exec(NEXT);   // a lab opened from a lesson, a class day or Games remembers where to go back to
-    if (lm && /^#\/(concept|unit|games|review|resources)\b/.test(PREV)) { LABRET = { lab: lm[1], to: PREV.replace(/\/card\/c\d+$/, "") }; try { root.sessionStorage.setItem("slpreview:labret", JSON.stringify(LABRET)); } catch (er) {} } }, true);
+    if (lm && /^#\/(concept|unit|games|review|resources)\b/.test(PREV)) { LABRET = { lab: lm[1], to: pendingLabCard && pendingLabCard.from === PREV && pendingLabCard.lab === lm[1] ? pendingLabCard.to : PREV }; try { root.sessionStorage.setItem("slpreview:labret", JSON.stringify(LABRET)); } catch (er) {} } pendingLabCard = null; }, true);
   /** Dec 17 (Scout's UI fix): a link inside the page to a lab this preview doesn't open (for example The Art of Listening in
       the Respectful Audience lab) used to land back on the same labs page. It now reads as plain text marked
       "not available in this preview". Opening the lab stays a separate decision. */
@@ -886,7 +931,7 @@ function open56(){
     });
   }
   var host = doc.getElementById("sl2");
-  if (host) new MutationObserver(function () { if (ready) { fixGames(); fixProgress(); fixToday(); fixPrefs(); fixTheory(); markGames(); markAbout(); markDraft(); fixRestored(); fixArt(); markObj(); markClosedLabs(); } }).observe(host, { childList: true, subtree: true });
+  if (host) new MutationObserver(function () { if (ready) { fixGames(); fixProgress(); fixToday(); fixPrefs(); fixTheory(); markGames(); markAbout(); markDraft(); fixRestored(); fixArt(); markObj(); markClosedLabs(); lessonLab(); } }).observe(host, { childList: true, subtree: true });
 
   /* ---------- Dec 14 (next preview): restored module pages ----------
      - The Heritage Month Research Hub (Module 3) as its own page, #/research-hub[/black|/hisp], drawn by the site's own hub
@@ -933,6 +978,19 @@ function open56(){
     if (bar) bar.parentNode.removeChild(bar);
     var a = doc.createElement("a"); a.className = "btn m1b-labback"; a.setAttribute("data-m1b-labback", ""); a.setAttribute("data-l", String(e)); a.setAttribute("href", LABRET.to); a.textContent = "← " + RTX.labBack[e];
     main.insertBefore(a, main.firstChild);
+    var cue = main.querySelector("[data-lab-cue]");
+    if (cue) cue.remove();
+    var match = /^#\/concept\/([a-z0-9-]+)(?:@[^/]+)?\/card\/(c[0-9]+)$/.exec(LABRET.to);
+    var task = match && labPractice[match[1]+"/"+match[2]];
+    if (task && task[0] === m[1]) {
+      var note = doc.createElement("aside");
+      note.className = "sl2-card sl2-noprint";
+      note.dataset.labCue = task[0];
+      note.setAttribute("data-notr","");
+      note.style.padding = "1rem";
+      note.innerHTML = "<strong>"+(e?"Tu práctica":"Your practice")+"</strong><p>"+esc(task[1+e])+"</p>";
+      a.after(note);
+    }
   }
   root.addEventListener("hashchange", function () { if (/^#\/(labs|games)\b/.test(location.hash)) [0, 300, 1200].forEach(function (ms) { setTimeout(function () { fixLabBack(); fixGames(); }, ms); }); });   // the Spanish page can redraw after the last pass
   function fixGames() {   // the original Impromptu Speaking Challenge (wheel, bilingual prompts, timer, reflection) on Games
@@ -973,7 +1031,7 @@ function open56(){
     // Choosing High school or College on the entrance re-draws without a hash change: check the address again afterwards.
     doc.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-sl2-path]")) setTimeout(guard, 0); });
     if (!allowed(location.hash)) location.replace(landing(location.hash)); else if (/^#\/(m1beta|progress|resources|calendar)/.test(location.hash)) root.SL2.refresh && root.SL2.refresh();
-    fixProgress(); fixToday(); fixPrefs(); fixTheory(); fixArt(); markObj();
+    fixProgress(); fixToday(); fixPrefs(); fixTheory(); fixArt(); markObj(); lessonLab();
     // Dec 12: Resources and My Modules are drawn in the reader's language, so a language switch draws them again.
     // Dec 13 fix: only an actual language change redraws. Re-setting the same lang value (the page dictionary does this while
     // drawing) used to start a redraw loop that froze the tab in Spanish (found on #/modules → #/m1beta).
