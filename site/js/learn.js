@@ -4501,7 +4501,10 @@
     var tl = function (o) { return isObj(o) ? o[lng()] || o.en || "" : o || ""; };
     // Nov 28: plain-string titles (units.json) are translated through the page's own reviewed dictionary, as student.js does.
     var tlx = function (o) { var s = tl(o); return typeof root.trText === "function" ? root.trText(s) : s; };
-    function glMode() { try { var P = loadP(); return P.pref && P.pref.view === "full" ? "full" : "guided"; } catch (e) { return "guided"; } }
+    var manualFullToday = false;
+    function glMode() {
+      if (root.SLToday && /^#\/today(?:$|[?\/])/.test(root.location.hash) && !manualFullToday) return "guided";
+      try { var P = loadP(); return P.pref && P.pref.view === "full" ? "full" : "guided"; } catch (e) { return "guided"; } }
     function dayNarrData() {
       var D = root.SL_DATA || {};
       return { lessons: (D.lessons && D.lessons.days) || {}, journals: (D.journals && D.journals.journals) || [], units: (D.units && D.units.units) || [], learn: LCACHE /* Dec 9: goal:<lesson>:… scripts */, objchecks: api.objchecks, narration: api.narration, expect: EXPECT };
@@ -4751,12 +4754,16 @@
         var pls = (api.manifest.placements || []).filter(function (p) { return p.kind === "initial" && p.lesson.indexOf("u" + u.id + "-") === 0 && !p.awaiting; })
           .sort(function (a, b) { return keyOrder(a.key) - keyOrder(b.key) || (a.order || 0) - (b.order || 0); });
         var seen = {}; pls = pls.filter(function (p) { if (seen[p.lesson]) return false; seen[p.lesson] = 1; return true; });
-        if (isCur) list = '<ul class="cm-maplist">' + pls.map(function (p) {
+        if (isCur) list = '<ul class="cm-maplist">' + pls.map(function (p, mapIndex) {
+          var item = root.SLToday && root.SLToday.roster[p.lesson];
+          var prefix = item ? '<span class="tdNum">'+item[0]+'</span>' : '';
           var pid = p.lesson + "@" + p.key, L = LCACHE_PUBLIC(p.lesson), name = L ? tl(L.title) : null, d = first[pid];
+          if (item && voiceTitles[p.lesson]) name = voiceTitles[p.lesson][lng()];
+          if (item && p.lesson==="u1-symbols-and-meaning") name=Lx("My Virtual Locker","Mi casillero virtual");
           if (here[pid]) { var later = firstMeeting() && p.lesson !== DAY1.lesson, j = -1; GL.screens.forEach(function (s, n) { if (j < 0 && (!later && s.key === p.key && s.screen === "goals" || s.placement === pid)) j = n; });
             var on = GL.screens[GL.i] && (GL.screens[GL.i].placement ? GL.screens[GL.i].placement === pid : !later && GL.screens[GL.i].key === p.key);
             if (j >= 0 && cmLock(GL.screens[j])) return '<li><span class="cm-maplink is-locked" data-cm-locked="' + view.esc(p.lesson) + '"><span aria-hidden="true">🔒</span> ' + view.esc(name || p.lesson) + ' <span class="cm-tag">' + cmx("unlock80") + "</span></span></li>";
-            return '<li><button type="button" class="cm-maplink' + (later ? "" : " is-today") + (on ? " is-current" : "") + '" data-cm-go="' + j + '"' + (on ? ' aria-current="step"' : "") + ">" + view.esc(name || p.lesson) + ' <span class="cm-tag">' + (later ? Lx("Up next", "Después") : cmx("today")) + "</span>" + (function () { try { var g0 = root.SLSkill && root.SLSkill.gate ? root.SLSkill.gate(p.lesson, GL.F.path) : null; return g0 && g0.required && g0.met ? ' <span class="cm-tag">' + cmx("completed") + "</span>" : ""; } catch (e0) { return ""; } })() + "</button></li>"; }   // TA6.1: today's lesson also shows Completed
+            return '<li><button type="button" class="cm-maplink' + (later ? "" : " is-today") + (on ? " is-current" : "") + '" data-cm-go="' + j + '"' + (on ? ' aria-current="step"' : "") + ">" + prefix + view.esc(name || p.lesson) + (later && mapIndex>1 ? "" : '<span class="cm-tag">' + (later ? Lx("Up next", "Después") : cmx("today")) + "</span>") + (function () { try { var g0 = root.SLSkill && root.SLSkill.gate ? root.SLSkill.gate(p.lesson, GL.F.path) : null; return g0 && g0.required && g0.met ? ' <span class="cm-tag">' + cmx("completed") + "</span>" : ""; } catch (e0) { return ""; } })() + "</button></li>"; }   // TA6.1: today's lesson also shows Completed
           if (!name) return '<li><span class="cm-maplink is-locked">' + cmx("soon") + "</span></li>";
           // TA6.1 (D3): every approved lesson of an open module is open for learning and review (no per-lesson date lock;
           // dated class pages keep their schedule). "Completed" = SkillScore 80 or a teacher's authorization (the gate).
@@ -4765,7 +4772,7 @@
           var recP = (loadP().placements || {})[pid] || {}, doneP = gg && gg.required !== false ? !!(gg && gg.required && gg.met && gg.by) : !!recP.finished;
           var qc = api.ccStatus(p.lesson).state;
           if (/^u1-/.test(p.lesson) && qc !== "none" && p.lesson!==DAY1.lesson) doneP = qc==="complete" || qc==="honored";
-          return '<li><a class="cm-maplink" href="#/concept/' + view.esc(p.lesson) + '">' + view.esc(name) + (doneP ? ' <span class="cm-tag">' + cmx("completed") + "</span>" : "") + "</a></li>";
+          return '<li><a class="cm-maplink" href="#/concept/' + view.esc(p.lesson) + '">' + prefix + view.esc(name) + (doneP ? ' <span class="cm-tag">' + cmx("completed") + "</span>" : "") + "</a></li>";
         }).join("") + "</ul>";
         // TA6.1 labels (D8, Spanish for fluent review): Current Module / Open for Learning and Review / Opens [date].
         var state = root.SLBeta && info.open && u.id > 1 ? Lx("Review draft", "Borrador para revisión") : isCur ? cmx("current") : info.open ? cmx("openLearn") : (info.at ? cmx("opens", { d: X.fmtAt ? X.fmtAt(info.at) : fmt(String(info.at).slice(0, 10)) }) : cmx("locked"));   // TA6.1 acceptance: one complete date format everywhere (weekday, date, release time)
@@ -4910,6 +4917,7 @@
     function phaseOf(s) { var k = s && s.screen; return k === "agenda" ? "ready" : k === "journal" || k === "share" ? "connect" : k === "apply" ? "practice" : k === "wrap" ? "show" : "learn"; }
     function cmPhases() { var have = {}; GL.screens.forEach(function (x) { have[phaseOf(x)] = 1; }); return PHASES.filter(function (p) { return have[p]; }); }
     function cmPhaseStrip(s) {
+      if (root.SLToday) return root.SLToday.pathway(GL.screens, s, phaseOf, cmx, view.esc);
       var ps = cmPhases(), cur = phaseOf(s);
       return '<ol class="cm-phases" aria-label="' + view.esc(cmx("phases")) + '">' + ps.map(function (p, j) {
         var here = p === cur, past = ps.indexOf(cur) > j;
@@ -5103,7 +5111,18 @@
         var ps = cmPhases(); left = cmx("meeting"); right = cmx("phaseOf", { n: ps.indexOf(phaseOf(s)) + 1, t: ps.length, p: cmx("ph_" + phaseOf(s)) }); pct = Math.round(100 * (i + 1) / GL.screens.length); if (mi < 0) mi = 0;
       }
       var ex = (s.screen === "concept" && !special) || cmLock(s) ? "" : narrDay("stage:" + expectId(s.screen === "agenda" && GL.pieces.speech ? "speech" : s.screen === "wrap" ? "reflect" : s.expectKey || s.kind || s.screen) + ":expect", "mini", { subject: gx("expect") });
-      if (s.screen === "agenda") return '<h1 class="cm-eyebrow" id="cm-h" tabindex="-1">' + view.esc(eyebrow) + '</h1>' + (ex ? '<span data-nr-seqonly>' + ex + '</span>' : '');
+      if (s.screen === "agenda") return (root.SLToday ? cmPhaseStrip(s) : "") + '<h1 class="cm-eyebrow" id="cm-h" tabindex="-1">' + view.esc(eyebrow) + '</h1>' + (ex ? '<span data-nr-seqonly>' + ex + '</span>' : '');
+      var ui = root.SLToday, id = s.lessonData && s.lessonData.id;
+      if (ui && lessonScr && ui.roster[id] && !special && !cmLock(s)) {
+        var language = lng(), name = voiceTitles[id] ? voiceTitles[id][language] : title;
+        if (id === "u1-symbols-and-meaning") name = Lx("My Virtual Locker","Mi casillero virtual");
+        var intro = s.screen === "concept" ? sub : tl(s.lessonData.summary);
+        var when = GL.day === todayIso() ? cmx("today") : date;
+        var hero = ui.banner(id,name,intro,path,language==="es",view.esc,when);
+        var reminder = GL.pieces.important ? '<div class="todayReminder">'+GL.pieces.important+'</div>' : "";
+        return cmPhaseStrip(s) + reminder + hero +
+          (ex ? '<span data-nr-seqonly>'+ex+'</span>' : '');
+      }
       return '<p class="cm-eyebrow">' + view.esc(eyebrow) + '</p>' + cmPhaseStrip(s) + '<h1 class="cm-title" id="cm-h" tabindex="-1">' + view.esc(title) + "</h1>" +
         (sub ? '<p class="cm-sub">' + view.esc(sub) + (ex ? " " + (s.screen !== "check" && s.screen !== "concept" ? '<span data-nr-seqonly>' + ex + "</span>" : ex) : "") + "</p>" : "") +
         '<div class="cm-meta" id="cm-meta"><span>' + view.esc(left) + '</span><span class="cm-pill">' + view.esc(path) + "</span>" + (s.optional ? '<span class="cm-pill is-opt">' + view.esc(gx("optReview")) + "</span>" : "") + '<span class="cm-right">' + view.esc(right) + "</span></div>" +
@@ -5140,6 +5159,11 @@
         }) || steps.find(function(x){return x.screen === "apply";}) || steps[steps.length-1];
         return target === s;
       });
+      if (root.SLToday && s.lessonData && root.SLToday.roster[s.lessonData.id] && (s.screen === "concept" || s.screen === "goals")) {
+        var items = lines.map(function(d){return "<li>"+view.esc(d.text)+"</li>";}).join("");
+        if (!items && s.screen === "concept" && s.expect) items = "<li>"+view.esc(tl(s.expect))+"</li>";
+        return items ? '<details class="todayPrep"><summary>'+Lx("Before You Begin","Antes de empezar")+'</summary><ul>'+items+'</ul></details>' : "";
+      }
       return lines.length ? '<div class="ag-directions"><b>' + Lx("Teacher directions","Instrucciones del profesor") + '</b><ul>' +
         lines.map(function(d){return "<li>" + view.esc(d.text) + "</li>";}).join("") + "</ul></div>" : "";
     }
@@ -5388,6 +5412,13 @@
           var keep = GLKEEP && GLKEEP.day === day ? GLKEEP : null; GLKEEP = null;
           if (keep && keep.agenda) { GL.agendaReturn = GL.i; GL.i = 0; }
           if (keep) { GL.tasksOpen = true; GL.resumed = false; }
+          // First arrival opens the scheduled lesson. Preserve all saved stages,
+          // speech days, agenda requests, optional reviews and the existing goal gate.
+          if (root.SLToday && !keep && !GL.i && !GL.pieces.speech && /^#\/today(?:$|[?\/])/.test(root.location.hash)) {
+            var begin = GL.screens.findIndex(function(x){return x.lessonData && !x.optional && !x.fallbackOf &&
+              (x.screen==="goals" || x.screen==="concept") && root.SLToday.roster[x.lessonData.id];});
+            if (begin>0) GL.i=cmTarget(begin,0);
+          }
           if (launch && !keep) {
             if (!GL.i) glGo(1, 1); else glRender(true);
             return;
@@ -5420,7 +5451,7 @@
       if (t.hasAttribute("data-cm-goend")) { var ge = Number(t.getAttribute("data-cm-goend")), gs = GL && GL.screens && GL.screens[ge]; if (gs) { POS[posKeyFor(gs.placement)] = cmCards(gs).length; glGo(ge, -1); } return; }
       if (t.hasAttribute("data-gl-mode")) {
         launchDay = t.getAttribute("data-ag-start");
-        var v = t.getAttribute("data-gl-mode"); saveP(onView(loadP(), v));
+        var v = t.getAttribute("data-gl-mode"); manualFullToday = v === "full"; saveP(onView(loadP(), v));
         if (root.SLNarration && root.SLNarration.stop) root.SLNarration.stop();
         if (X && X.refresh) X.refresh();
         var b = root.document.querySelector('[data-gl-mode="' + v + '"]'); if (b) b.focus();
