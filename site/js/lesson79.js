@@ -3036,6 +3036,75 @@ function mountCase(card,nav,lesson,id,s,cid,es,t){
 }
 
 // Each pair uses one transferable decision before the two independent investigations.
+// Optional term illustration registry. Keyed by stable lesson and term IDs, not language or order.
+const vocabArt={
+  "u6-fallacies-ads": {
+    "term-1": [
+      "pathos",
+      "Imani shares a personal story with a classmate.",
+      "Imani comparte una historia personal con un compañero."
+    ],
+    "term-2": [
+      "ethos",
+      "Maya listens to a mechanic demonstrate a bicycle repair.",
+      "Maya escucha a un mecánico que demuestra cómo reparar una bicicleta."
+    ],
+    "term-3": [
+      "logos",
+      "Mateo studies charts and compares information.",
+      "Mateo estudia gráficas y compara información."
+    ],
+    "term-5": [
+      "questionable-authority",
+      "Jordan considers a social media recommendation.",
+      "Jordan considera una recomendación en redes sociales."
+    ]
+  },
+  "u6-ad-social-pressure": {
+    "term-1": [
+      "bandwagon",
+      "Jordan watches students join a school club.",
+      "Jordan observa a estudiantes inscribirse en un club escolar."
+    ],
+    "term-2": [
+      "false-dilemma",
+      "Mateo considers options at a school club fair.",
+      "Mateo considera opciones en una feria de clubes escolares."
+    ],
+    "term-3": [
+      "misleading-claim",
+      "Imani compares notebooks beneath a sign that says 50% off, with select items in smaller print.",
+      "Imani compara cuadernos bajo un letrero de 50 % de descuento que dice artículos seleccionados en letra pequeña."
+    ],
+    "term-4": [
+      "fear-appeal",
+      "Maya reads a lock your bike poster depicting bicycle theft.",
+      "Maya lee un cartel que dice asegura tu bicicleta y muestra un robo de bicicleta."
+    ]
+  },
+  "u6-ad-ethical-persuasion": {
+    "term-1": [
+      "sample",
+      "Maya collects survey responses from a small group.",
+      "Maya recoge respuestas de una encuesta de un grupo pequeño."
+    ],
+    "term-2": [
+      "qualified-claim",
+      "Imani reviews survey responses in the library.",
+      "Imani revisa respuestas de una encuesta en la biblioteca."
+    ],
+    "term-3": [
+      "statistics-problem",
+      "Jordan compares two charts at a desk.",
+      "Jordan compara dos gráficas en un escritorio."
+    ],
+    "term-4": [
+      "honest-claim",
+      "Mateo checks a posted notice at the library.",
+      "Mateo consulta un aviso en la biblioteca."
+    ]
+  }
+};
 function teachingPair(first,t){
  if(first===1)return {
    examples:[t('A violin plays as donated books fill an empty shelf.','Suena un violín mientras los libros donados llenan un estante vacío.'),t('A librarian knows which books students borrow most.','Una bibliotecaria sabe qué libros piden más los estudiantes.')],
@@ -3153,7 +3222,16 @@ function render(root,L,o,i,cards,finish){
         flip.type='button';
         const term=v.term[o.lang],other=es?'en':'es';
         const front=add(flip,'span','','adFace adFront'),back=add(flip,'span','','adFace adBack');
-        add(front,'span',t('Term ','Término ')+(j+1)+' / '+terms.length,'adTag');
+        const art=vocabArt[id]?.[v.id];
+        if(art){
+          flip.classList.add('adIllustrated');
+          const picture=add(front,'span','','adPicture'),img=add(picture,'img');
+          img.alt=t(art[1],art[2]);img.width=640;img.height=427;img.decoding='async';
+          img.onerror=()=>{picture.hidden=true;flip.classList.remove('adIllustrated')};
+          img.src='media/vocabulary/'+art[0]+'.webp?v='+caseBuild;
+        }else{
+          add(front,'span',t('Term ','Término ')+(j+1)+' / '+terms.length,'adTag');
+        }
         const center=add(front,'span','','adCenter');
         add(center,'span',term,'adTerm');
         add(center,'span',v.term[other],'adOther').lang=other;
@@ -3441,4 +3519,14 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
 [data-theme=dark] #sl2 .adTools details>p{background:#30294f;color:#efeaff}
 [data-theme=dark] #sl2 .adTools details>p+p{background:#163b38;color:#cefff1}
 @media(max-width:650px){#sl2 .adTools .step79{flex-basis:100%}}
+
+/* Illustrated flash cards: real-world imagery, interface accents only. */
+#sl2 .lesson79 .adFlip.adIllustrated .adFront{padding:0 0 18px;overflow:hidden;background:var(--fcPaper);gap:12px}
+#sl2 .lesson79 .adIllustrated .adPicture{position:relative;display:block;width:100%;aspect-ratio:3/2;overflow:hidden;flex:none}
+#sl2 .lesson79 .adIllustrated .adPicture img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;margin:0;border-radius:0}
+#sl2 .lesson79 .adIllustrated .adPicture::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,transparent 68%,var(--fcPaper) 100%)}
+#sl2 .lesson79 .adIllustrated .adCenter{display:flex;flex-direction:column;justify-content:center;padding:0 16px;width:100%;box-sizing:border-box;flex:1;min-width:0}
+#sl2 .lesson79 .adIllustrated .adTerm{font-size:clamp(22px,2.3vw,29px);line-height:1.15}
+#sl2 .lesson79 .adIllustrated .adOther{font-size:16px;line-height:1.35;margin-top:6px}
+#sl2 .lesson79 .adIllustrated .adTurn{padding:2px 12px}
 `;document.head.append(sheet)}
