@@ -50,6 +50,15 @@ body .tdCover .tdSound{border:1px solid #86b9b4!important;background:white!impor
 body .tdCover .tdSound[aria-pressed=true]{background:#bbe7df!important}
 body.tdNight .tdCover.cover78 .pair78 :is(h2,h3,h4),[data-theme=dark] body .tdCover.cover78 .pair78 :is(h2,h3,h4){color:#99caff!important}
 body.tdNight .tdCover.cover78 .pair78>*+* :is(h2,h3,h4),[data-theme=dark] body .tdCover.cover78 .pair78>*+* :is(h2,h3,h4){color:#82e6ce!important}
+body.tdFrame:not(.tdNight) .tdCover.cover78,
+body.tdFrame:not(.tdNight) .tdCover.cover78>.sheet78{
+ color-scheme:light;background:#fff!important;color:#1b1933!important
+}
+body.tdFrame:not(.tdNight) .tdCover.cover78 .sheet78 .pair78 p,
+body.tdFrame:not(.tdNight) .tdCover.cover78 .sheet78>.ready78,
+body.tdFrame:not(.tdNight) .tdCover.cover78 .sheet78>details{
+ background:#fff!important;color:#1b1933!important
+}
 /* Paint both sides of the contrast pair. Transparent frames can otherwise
    get an opaque white canvas when the parent uses a different color-scheme. */
 html:has(>body.tdFrame.tdNight .tdCover:not([hidden])),
@@ -225,7 +234,15 @@ function refresh(){
    doc.body.classList.add('tdFrame');
    new MutationObserver(schedule).observe(doc.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
  }
- if(frame)doc.body.classList.toggle('tdNight',d.documentElement.dataset.theme==='dark');
+ if(frame){
+   // Voice and Locker read their own theme on load. Keep their native
+   // styles synchronized with Today even when the frame stays mounted.
+   const dark=d.documentElement.dataset.theme==='dark';
+   doc.body.classList.toggle('tdNight',dark);
+   doc.body.classList.toggle('night',dark);
+   if(doc.body.classList.contains('obsidian')&&!dark)doc.body.classList.remove('obsidian');
+   doc.documentElement.dataset.theme=dark?'dark':'light';
+ }
  const area=frame?doc:main;
  const cover=area.querySelector('.cover78:not([hidden])');
  if(cover)enhance(cover,es);
