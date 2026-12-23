@@ -12948,6 +12948,28 @@
         "scope": "Quote Vault hero in English and Spanish, public development preview only.",
         "statement": "Steven approved the Quote Vault banner mockup and requested it on the live preview."
       }
+    },
+    {
+      "file": "media/arcade/breakers.webp",
+      "use": "Vault Breakers game banner and Speaking Arcade tile",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "17145b9e894781deac687a95e2ef94f1a6000c5b421e186eb32ef7e0fdf7714e",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Vault Breakers game banner and Speaking Arcade tile, English and Spanish, public development preview only.",
+        "statement": "Approve the new banner for preview"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Vault Breakers game banner and Speaking Arcade tile, English and Spanish, public development preview only.",
+        "statement": "Approve the new banner for preview"
+      },
+      "provenance": "Original four-character game banner generated for Vault Breakers and exported as a 1236 × 412 WebP."
     }
   ]
 }

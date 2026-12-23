@@ -214,8 +214,7 @@ async function mount(){
        if(!missed){streak++;peak=Math.max(peak,streak);vault.update(c.slug,{missed:0,played:Date.now()})}
        score(idx+1);chime(false);hint.replaceChildren();
        const note=el(feedback,'div','','note');
-       const face=el(note,'img');face.alt='';face.src='media/vocabulary/'+cards[idx%4].slug+'.webp';face.style.cssText='border-radius:50%;width:42px;height:42px;object-fit:cover;vertical-align:middle;margin:0 10px 6px 0';
-       el(note,'strong',who+' · '+(missed?t('You got it!','¡Lo lograste!'):t('Lock opened!','¡Cerradura abierta!')));
+              el(note,'strong',who+' · '+(missed?t('You got it!','¡Lo lograste!'):t('Lock opened!','¡Cerradura abierta!')));
        el(note,'div',c.term[l]+' — '+c.def[l]);
        el(note,'div',c.model.example[l],'muted');
        el(note,'div',t('Say it aloud · ','Dilo en voz alta · ')+c.model.starter[l],'muted');
