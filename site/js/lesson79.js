@@ -3249,7 +3249,7 @@ function render(root,L,o,i,cards,finish){
           back.setAttribute('aria-hidden',String(!answer));
         }
         show(false);
-        if(art)w.SL79.bookmark?.(slot,art[0]);
+        if(art)w.SL79.bookmark?.(slot,art[0],null,v);
         flip.onclick=()=>show(flip.getAttribute('aria-expanded')!=='true');
         // Keep pronunciation and word coaching controls outside the flip button.
         if(extras[j]?.length){
@@ -3532,7 +3532,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
 #sl2 .lesson79 .adIllustrated .adTurn{padding:2px 12px}
 `;document.head.append(sheet)}
 
-// Ad Detective pilot. The lesson manifest, art and local bookmarks are shared.
+// Six-module illustrated Vocabulary Vault. The lesson manifest, art and local bookmarks are shared.
 (function(w){
  if(!w.SL79||!w.SL2)return;
  const {catalog,vocabArt}=w.SL79;
@@ -3555,7 +3555,8 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
  function btn(p,label,action,cls){
    const n=el(p,'button',label,cls);n.type='button';n.onclick=action;return n;
  }
- function bookmark(parent,id,changed){
+ function bookmark(parent,id,changed,v){
+   if(v&&bySlug.get(id)?.hint&&showHints())el(parent,"span",hintLabel({...v,hint:bySlug.get(id).hint}),"vvClue");
    const b=btn(parent,'',()=>{update(id,{saved:!get(id).saved});paint();changed?.()},'vvSave');
    function paint(){
      const saved=!!get(id).saved;
@@ -3565,6 +3566,1182 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
    paint();
  }
  w.SL79.bookmark=bookmark;
+ const openingExamples={"initiative":{"en":"I asked to rehearse before anyone assigned partners.","es":"Pedí ensayar antes de que formaran parejas."},"responsibility":{"en":"I brought the notes I promised.","es":"Traje los apuntes que prometí."},"respect":{"en":"I waited for Maya to finish her thought.","es":"Esperé a que Maya terminara su idea."},"accommodation":{"en":"A speaker uses a seated microphone.","es":"Una persona usa un micrófono mientras está sentada."},"academic-integrity":{"en":"I named the author of the idea I used.","es":"Mencioné al autor de la idea que usé."},"paraphrase":{"en":"The report says 12 bikes. I say the club fixed a dozen and credit the report.","es":"El informe dice 12 bicicletas. Digo que el club reparó una docena y cito el informe."},"oral-citation":{"en":"According to the Bike Club’s April report…","es":"Según el informe de abril del Club de Ciclismo…"},"deadline":{"en":"Submit the outline by Friday at noon.","es":"Entrega el esquema antes del mediodía del viernes."},"audience":{"en":"The students voting on the new lunch plan.","es":"Los estudiantes que votan sobre el plan del almuerzo."},"distraction":{"en":"A side conversation draws attention away from Jordan.","es":"Una conversación aparte desvía la atención de Jordan."},"symbol":{"en":"A ticket can stand for a first concert.","es":"Una entrada puede representar tu primer concierto."},"thought-reference":{"en":"When I hear “home,” I picture our kitchen.","es":"Cuando oigo «hogar», imagino nuestra cocina."},"referent":{"en":"The actual kitchen I mean when I say “our kitchen.”","es":"La cocina real a la que me refiero cuando digo «nuestra cocina»."},"convention":{"en":"Our team agreed that a raised hand means stop.","es":"El equipo acordó que levantar la mano significa parar."},"denotation":{"en":"A bulldog is a breed of dog.","es":"El bulldog es una raza de perro."},"connotation":{"en":"At Wyandotte, a bulldog can suggest school pride.","es":"En Wyandotte, un bulldog puede evocar orgullo escolar."},"context":{"en":"A whistle means something different at practice and at a concert.","es":"Un silbato significa algo distinto en un entrenamiento y en un concierto."},"signifier":{"en":"The letters D-O-G on a page.","es":"Las letras P-E-R-R-O en una página."},"signified":{"en":"The idea of a dog those letters bring to mind.","es":"La idea de un perro que evocan esas letras."},"symbolic-interactionism":{"en":"Through years of cheering together, the team makes a gesture mean unity.","es":"Tras años de animar juntos, el equipo da a un gesto el sentido de unión."},"sender":{"en":"Imani explains the plan.","es":"Imani explica el plan."},"receiver":{"en":"Jordan listens to the plan.","es":"Jordan escucha el plan."},"message":{"en":"“Let’s try a second lunch line.”","es":"«Probemos una segunda fila para el almuerzo»."},"channel":{"en":"Maya delivers her invitation in a voice message.","es":"Maya envía su invitación por mensaje de voz."},"encoding":{"en":"Mateo turns his idea into a sketch.","es":"Mateo convierte su idea en un dibujo."},"decoding":{"en":"Jordan reads the arrow as “turn left.”","es":"Jordan interpreta la flecha como «gira a la izquierda»."},"noise":{"en":"The bell covers the last word.","es":"El timbre tapa la última palabra."},"feedback":{"en":"A puzzled look makes Imani rephrase her point.","es":"Una mirada de confusión hace que Imani reformule su idea."},"worldview":{"en":"A student who bikes to school sees safe routes as a priority.","es":"Para quien va en bici a la escuela, las rutas seguras son una prioridad."},"clarification":{"en":"“By the door on our left or yours?”","es":"«¿Junto a la puerta a nuestra izquierda o a la tuya?»"},"semantic-noise":{"en":"“Pitch” makes me think of baseball during a lesson about voice.","es":"En una clase sobre la voz, «tono» me hace pensar en colores."},"physical-noise":{"en":"A fan drowns out the directions.","es":"Un ventilador impide oír las instrucciones."},"physiological-noise":{"en":"A headache makes it hard to focus.","es":"Un dolor de cabeza dificulta la concentración."},"psychological-noise":{"en":"I keep worrying about a test while my partner speaks.","es":"Sigo pensando en el examen mientras habla mi compañero."},"speech-anxiety":{"en":"My hands shake before I start.","es":"Me tiemblan las manos antes de empezar."},"rehearsal":{"en":"I say my opening twice to a friend.","es":"Practico el inicio dos veces con una amiga."},"strategy":{"en":"I take a slow breath before my first line.","es":"Respiro despacio antes de mi primera frase."},"vocal-delivery":{"en":"I stress “four” so the new meeting time is clear.","es":"Destaco «cuatro» para aclarar la nueva hora de la reunión."},"posture":{"en":"I sit upright with relaxed shoulders.","es":"Me siento con la espalda recta y los hombros relajados."},"eye-contact":{"en":"I look up from my notes to connect with listeners.","es":"Levanto la mirada de mis notas para conectar con el público."},"pace":{"en":"I slow down when I give the address.","es":"Hablo más despacio al dar la dirección."},"plagiarism":{"en":"I present someone else’s paragraph as my own.","es":"Presento el párrafo de otra persona como si fuera mío."},"attribution":{"en":"“The Bike Club reported that number in April.”","es":"«El Club de Ciclismo publicó esa cifra en abril»."},"disclosure":{"en":"“I used a spelling tool to check my outline.”","es":"«Usé un corrector ortográfico para revisar mi esquema»."},"keyword":{"en":"“Lunch” reminds me to tell the cafeteria story.","es":"«Almuerzo» me recuerda que debo contar la historia de la cafetería."},"speaking-outline":{"en":"My card says “wait → two lines → one week.”","es":"Mi tarjeta dice «espera → dos filas → una semana»."},"extemporaneous":{"en":"I rehearse the plan and explain it from brief notes.","es":"Ensayo el plan y lo explico con notas breves."},"topic":{"en":"Lunch lines at our school.","es":"Las filas del almuerzo en nuestra escuela."},"general-purpose":{"en":"I want to persuade.","es":"Quiero persuadir."},"specific-purpose":{"en":"I want the principal to try two lines for a week.","es":"Quiero que la dirección pruebe dos filas durante una semana."},"central-idea":{"en":"Two lunch lines could shorten the wait.","es":"Dos filas podrían reducir la espera."},"preview":{"en":"“First the wait, then our plan, then how we’ll test it.”","es":"«Primero la espera, luego el plan y después cómo lo probaremos»."},"main-point":{"en":"Students lose time to eat while they wait.","es":"Al esperar, los estudiantes pierden tiempo para comer."},"transition":{"en":"“Now that we know the problem, let’s look at a solution.”","es":"«Ahora que conocemos el problema, veamos una solución»."},"signpost":{"en":"“My second reason is…”","es":"«Mi segunda razón es…»"},"preparation-outline":{"en":"My planning document includes full claims, evidence and sources.","es":"Mi esquema de preparación incluye argumentos completos, pruebas y fuentes."}};
+ const index={
+ "u1-classroom-orientation": {
+  "num": "1.1",
+  "terms": {
+   "initiative": [
+    "m1-1-initiative-imani",
+    "c18",
+    true
+   ],
+   "responsibility": [
+    "m1-1-responsibility-maya",
+    "c18",
+    true
+   ],
+   "respect": [
+    "m1-1-respect-mateo",
+    "c18",
+    true
+   ],
+   "accommodation": [
+    "m1-1-accommodation-jordan",
+    "c18",
+    false
+   ],
+   "academic-integrity": [
+    "m1-1-academic-integrity-imani",
+    "c19",
+    true
+   ],
+   "paraphrase": [
+    "m1-1-paraphrase-maya",
+    "c19",
+    true
+   ],
+   "oral-citation": [
+    "m1-1-oral-citation-mateo",
+    "c19",
+    "oral|oral"
+   ],
+   "deadline": [
+    "m1-1-deadline-jordan",
+    "c19",
+    false
+   ]
+  }
+ },
+ "u1-respectful-audience": {
+  "num": "1.2",
+  "terms": {
+   "audience": [
+    "m1-2-audience-imani",
+    "c02",
+    false
+   ],
+   "respect": [
+    "m1-2-respect-maya",
+    "c02",
+    true
+   ],
+   "distraction": [
+    "m1-2-distraction-mateo",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u1-symbols-and-meaning": {
+  "num": "1.3",
+  "terms": {
+   "symbol": [
+    "m1-3-symbol-jordan",
+    "c11",
+    true
+   ],
+   "thought-reference": [
+    "m1-3-thought-reference-imani",
+    "c11",
+    "reference|referencia"
+   ],
+   "referent": [
+    "m1-3-referent-maya",
+    "c11",
+    true
+   ],
+   "convention": [
+    "m1-3-convention-mateo",
+    "c11",
+    true
+   ],
+   "denotation": [
+    "m1-3-denotation-jordan",
+    "c12",
+    true
+   ],
+   "connotation": [
+    "m1-3-connotation-imani",
+    "c12",
+    true
+   ],
+   "context": [
+    "m1-3-context-maya",
+    "c12",
+    true
+   ],
+   "signifier": [
+    "m1-3-signifier-mateo",
+    "c15",
+    false
+   ],
+   "signified": [
+    "m1-3-signified-jordan",
+    "c15",
+    false
+   ],
+   "symbolic-interactionism": [
+    "m1-3-symbolic-interactionism-imani",
+    "c15",
+    true
+   ]
+  }
+ },
+ "u1-transactional-communication": {
+  "num": "1.4",
+  "terms": {
+   "sender": [
+    "m1-4-sender-maya",
+    "c02",
+    false
+   ],
+   "receiver": [
+    "m1-4-receiver-mateo",
+    "c02",
+    false
+   ],
+   "message": [
+    "m1-4-message-jordan",
+    "c02",
+    false
+   ],
+   "channel": [
+    "m1-4-channel-imani",
+    "c02",
+    false
+   ],
+   "noise": [
+    "m1-4-noise-maya",
+    "c03",
+    false
+   ],
+   "feedback": [
+    "m1-4-feedback-mateo",
+    "c03",
+    false
+   ],
+   "context": [
+    "m1-4-context-jordan",
+    "c03",
+    true
+   ],
+   "encoding": [
+    "m1-4-encoding-imani",
+    "c16",
+    false
+   ],
+   "decoding": [
+    "m1-4-decoding-maya",
+    "c16",
+    false
+   ],
+   "worldview": [
+    "m1-4-worldview-mateo",
+    "c16",
+    false
+   ]
+  }
+ },
+ "u1-communication-barriers": {
+  "num": "1.5",
+  "terms": {
+   "clarification": [
+    "m1-5-clarification-jordan",
+    "c02",
+    false
+   ],
+   "physical-noise": [
+    "m1-5-physical-noise-imani",
+    "c11",
+    "physical|físico"
+   ],
+   "physiological-noise": [
+    "m1-5-physiological-noise-maya",
+    "c11",
+    "physiological|fisiológico"
+   ],
+   "psychological-noise": [
+    "m1-5-psychological-noise-mateo",
+    "c11",
+    "psychological|psicológico"
+   ],
+   "semantic-noise": [
+    "m1-5-semantic-noise-jordan",
+    "c11",
+    "semantic|semántico"
+   ]
+  }
+ },
+ "u1-speech-anxiety": {
+  "num": "1.6",
+  "terms": {
+   "speech-anxiety": [
+    "m1-6-speech-anxiety-imani",
+    "c02",
+    "anxiety|ansiedad"
+   ],
+   "rehearsal": [
+    "m1-6-rehearsal-maya",
+    "c02",
+    false
+   ],
+   "strategy": [
+    "m1-6-strategy-mateo",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u1-delivery-fundamentals": {
+  "num": "1.7",
+  "terms": {
+   "vocal-delivery": [
+    "m1-7-vocal-delivery-jordan",
+    "c02",
+    "vocal|vocal"
+   ],
+   "posture": [
+    "m1-7-posture-imani",
+    "c02",
+    true
+   ],
+   "eye-contact": [
+    "m1-7-eye-contact-maya",
+    "c02",
+    "contact|contacto"
+   ],
+   "pace": [
+    "m1-7-pace-mateo",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u1-ethical-communication": {
+  "num": "1.9",
+  "terms": {
+   "plagiarism": [
+    "m1-9-plagiarism-jordan",
+    "c02",
+    false
+   ],
+   "attribution": [
+    "m1-9-attribution-imani",
+    "c02",
+    true
+   ],
+   "paraphrase": [
+    "m1-9-paraphrase-maya",
+    "c02",
+    true
+   ],
+   "disclosure": [
+    "m1-9-disclosure-mateo",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u1-keyword-rehearsal": {
+  "num": "1.10",
+  "terms": {
+   "keyword": [
+    "m1-10-keyword-jordan",
+    "c02",
+    false
+   ],
+   "speaking-outline": [
+    "m1-10-speaking-outline-imani",
+    "c02",
+    false
+   ],
+   "extemporaneous": [
+    "m1-10-extemporaneous-maya",
+    "c02",
+    "extemporaneous|extemporánea"
+   ],
+   "central-idea": [
+    "m1-10-central-idea-mateo",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u2-audience-analysis": {
+  "num": "2.1",
+  "terms": {
+   "demographic": [
+    "m2-1-demographic-jordan",
+    "c02",
+    true
+   ],
+   "psychographic": [
+    "m2-1-psychographic-imani",
+    "c02",
+    true
+   ],
+   "adaptation": [
+    "m2-1-adaptation-maya",
+    "c02",
+    true
+   ],
+   "context": [
+    "m2-1-context-mateo",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u2-listening-peer-feedback": {
+  "num": "2.2",
+  "terms": {
+   "active-listening": [
+    "m2-2-active-listening-jordan",
+    "c02",
+    "active|activa"
+   ],
+   "feedback": [
+    "m2-2-feedback-imani",
+    "c02",
+    false
+   ],
+   "specific": [
+    "m2-2-specific-maya",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u2-topic-and-purpose": {
+  "num": "2.3",
+  "terms": {
+   "topic": [
+    "m2-3-topic-mateo",
+    "c02",
+    false
+   ],
+   "general-purpose": [
+    "m2-3-general-purpose-jordan",
+    "c02",
+    true
+   ],
+   "specific-purpose": [
+    "m2-3-specific-purpose-imani",
+    "c02",
+    true
+   ],
+   "research-question": [
+    "m2-3-research-question-maya",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u2-credible-sources": {
+  "num": "2.4",
+  "terms": {
+   "credibility": [
+    "m2-4-credibility-mateo",
+    "c02",
+    true
+   ],
+   "relevance": [
+    "m2-4-relevance-jordan",
+    "c02",
+    false
+   ],
+   "lateral-reading": [
+    "m2-4-lateral-reading-imani",
+    "c02",
+    "lateral|lateral"
+   ]
+  }
+ },
+ "u2-gale-search-strategies": {
+  "num": "2.5",
+  "terms": {
+   "database": [
+    "m2-5-database-maya",
+    "c02",
+    false
+   ],
+   "keyword": [
+    "m2-5-keyword-mateo",
+    "c02",
+    false
+   ],
+   "relevance": [
+    "m2-5-relevance-jordan",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u2-reading-research-notes": {
+  "num": "2.6",
+  "terms": {
+   "reference-entry": [
+    "m2-6-reference-entry-imani",
+    "c02",
+    "reference|referencia"
+   ],
+   "paraphrase": [
+    "m2-6-paraphrase-maya",
+    "c02",
+    true
+   ],
+   "peer-review": [
+    "m2-6-peer-review-mateo",
+    "c02",
+    false
+   ],
+   "annotation": [
+    "m2-6-annotation-jordan",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u2-apa-references": {
+  "num": "2.7",
+  "terms": {
+   "author": [
+    "m2-7-author-imani",
+    "c02",
+    true
+   ],
+   "reference": [
+    "m2-7-reference-maya",
+    "c02",
+    true
+   ],
+   "doi": [
+    "m2-7-doi-mateo",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u2-oral-citations": {
+  "num": "2.8",
+  "terms": {
+   "attribution": [
+    "m2-8-attribution-jordan",
+    "c02",
+    true
+   ],
+   "credentials": [
+    "m2-8-credentials-imani",
+    "c02",
+    true
+   ],
+   "oral-citation": [
+    "m2-8-oral-citation-maya",
+    "c02",
+    "oral|oral"
+   ]
+  }
+ },
+ "u2-thesis-organization": {
+  "num": "2.9",
+  "terms": {
+   "thesis": [
+    "m2-9-thesis-mateo",
+    "c02",
+    true
+   ],
+   "main-point": [
+    "m2-9-main-point-jordan",
+    "c02",
+    "point|punto"
+   ],
+   "chronological": [
+    "m2-9-chronological-imani",
+    "c02",
+    true
+   ],
+   "topical": [
+    "m2-9-topical-maya",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u2-speech-outlines": {
+  "num": "2.10",
+  "terms": {
+   "preparation-outline": [
+    "m2-10-preparation-outline-mateo",
+    "c02",
+    "preparation|preparación"
+   ],
+   "speaking-outline": [
+    "m2-10-speaking-outline-jordan",
+    "c02",
+    false
+   ],
+   "subpoint": [
+    "m2-10-subpoint-imani",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u2-supporting-evidence": {
+  "num": "2.11",
+  "terms": {
+   "evidence": [
+    "m2-11-evidence-maya",
+    "c02",
+    true
+   ],
+   "example": [
+    "m2-11-example-mateo",
+    "c02",
+    true
+   ],
+   "testimony": [
+    "m2-11-testimony-jordan",
+    "c02",
+    true
+   ],
+   "statistic": [
+    "m2-11-statistic-imani",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u3-informative-foundations": {
+  "num": "3.1",
+  "terms": {
+   "inform": [
+    "m3-1-inform-maya",
+    "c02",
+    true
+   ],
+   "persuade": [
+    "m3-1-persuade-mateo",
+    "c02",
+    true
+   ],
+   "explain": [
+    "m3-1-explain-jordan",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u3-speech-openings-closings": {
+  "num": "3.2",
+  "terms": {
+   "hook": [
+    "m3-2-hook-imani",
+    "c02",
+    false
+   ],
+   "preview": [
+    "m3-2-preview-maya",
+    "c02",
+    false
+   ],
+   "signpost": [
+    "m3-2-signpost-mateo",
+    "c02",
+    false
+   ],
+   "conclusion": [
+    "m3-2-conclusion-jordan",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u3-roots-achievements": {
+  "num": "3.3",
+  "terms": {
+   "context": [
+    "m3-3-context-imani",
+    "c02",
+    true
+   ],
+   "achievement": [
+    "m3-3-achievement-maya",
+    "c02",
+    false
+   ],
+   "chronology": [
+    "m3-3-chronology-mateo",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u3-challenges-legacy": {
+  "num": "3.4",
+  "terms": {
+   "legacy": [
+    "m3-4-legacy-jordan",
+    "c02",
+    false
+   ],
+   "contribution": [
+    "m3-4-contribution-imani",
+    "c02",
+    true
+   ],
+   "cause": [
+    "m3-4-cause-maya",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u3-true-stories": {
+  "num": "3.5",
+  "terms": {
+   "anecdote": [
+    "m3-5-anecdote-mateo",
+    "c02",
+    true
+   ],
+   "sequence": [
+    "m3-5-sequence-jordan",
+    "c02",
+    true
+   ],
+   "attribution": [
+    "m3-5-attribution-imani",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u3-presentation-aids": {
+  "num": "3.6",
+  "terms": {
+   "presentation-aid": [
+    "m3-6-presentation-aid-maya",
+    "c02",
+    false
+   ],
+   "contrast": [
+    "m3-6-contrast-mateo",
+    "c02",
+    true
+   ],
+   "credit": [
+    "m3-6-credit-jordan",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u3-rehearse-revise": {
+  "num": "3.7",
+  "terms": {
+   "rehearsal": [
+    "m3-7-rehearsal-imani",
+    "c02",
+    false
+   ],
+   "revision": [
+    "m3-7-revision-maya",
+    "c02",
+    true
+   ],
+   "feedback": [
+    "m3-7-feedback-mateo",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u4-delivery-methods": {
+  "num": "4.1",
+  "terms": {
+   "manuscript": [
+    "m4-1-manuscript-jordan",
+    "c02",
+    true
+   ],
+   "memorized": [
+    "m4-1-memorized-imani",
+    "c02",
+    true
+   ],
+   "impromptu": [
+    "m4-1-impromptu-maya",
+    "c02",
+    false
+   ],
+   "extemporaneous": [
+    "m4-1-extemporaneous-mateo",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u4-concrete-directions": {
+  "num": "4.2",
+  "terms": {
+   "concrete": [
+    "m4-2-concrete-jordan",
+    "c02",
+    true
+   ],
+   "sequence": [
+    "m4-2-sequence-imani",
+    "c02",
+    true
+   ],
+   "command": [
+    "m4-2-command-maya",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u4-plan-process": {
+  "num": "4.3",
+  "terms": {
+   "process": [
+    "m4-3-process-mateo",
+    "c02",
+    true
+   ],
+   "prop": [
+    "m4-3-prop-jordan",
+    "c02",
+    false
+   ],
+   "chronological": [
+    "m4-3-chronological-imani",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u4-step-visuals": {
+  "num": "4.4",
+  "terms": {
+   "close-up": [
+    "m4-4-close-up-maya",
+    "c02",
+    false
+   ],
+   "caption": [
+    "m4-4-caption-mateo",
+    "c02",
+    false
+   ],
+   "orientation": [
+    "m4-4-orientation-jordan",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u4-props-and-speaking": {
+  "num": "4.5",
+  "terms": {
+   "visibility": [
+    "m4-5-visibility-imani",
+    "c02",
+    true
+   ],
+   "gesture": [
+    "m4-5-gesture-maya",
+    "c02",
+    true
+   ],
+   "cue": [
+    "m4-5-cue-mateo",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u4-demo-rehearsal": {
+  "num": "4.6",
+  "terms": {
+   "backup-plan": [
+    "m4-6-backup-plan-jordan",
+    "c02",
+    "plan|plan"
+   ],
+   "troubleshooting": [
+    "m4-6-troubleshooting-imani",
+    "c02",
+    false
+   ],
+   "timing": [
+    "m4-6-timing-maya",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u5-stories-attention": {
+  "num": "5.1",
+  "terms": {
+   "term-1": [
+    "m5-1-term-1-mateo",
+    "c02",
+    false
+   ],
+   "term-2": [
+    "m5-1-term-2-jordan",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u5-choose-story": {
+  "num": "5.2",
+  "terms": {
+   "term-1": [
+    "m5-2-term-1-imani",
+    "c02",
+    "theme|tema"
+   ],
+   "term-2": [
+    "m5-2-term-2-maya",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u5-narrative-arc": {
+  "num": "5.3",
+  "terms": {
+   "term-1": [
+    "m5-3-term-1-mateo",
+    "c02",
+    false
+   ],
+   "term-2": [
+    "m5-3-term-2-jordan",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u5-vivid-details": {
+  "num": "5.4",
+  "terms": {
+   "term-1": [
+    "m5-4-term-1-imani",
+    "c02",
+    true
+   ],
+   "term-2": [
+    "m5-4-term-2-maya",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u5-narrative-rehearsal": {
+  "num": "5.5",
+  "terms": {
+   "term-1": [
+    "m5-5-term-1-mateo",
+    "c02",
+    false
+   ],
+   "term-2": [
+    "m5-5-term-2-jordan",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u6-understanding-persuasion": {
+  "num": "6.1",
+  "terms": {
+   "persuasion": [
+    "m6-1-persuasion-imani",
+    "c02",
+    true
+   ],
+   "persuasive-goal": [
+    "m6-1-persuasive-goal-maya",
+    "c02",
+    "persuasive|persuasiva"
+   ],
+   "attitude": [
+    "m6-1-attitude-mateo",
+    "c02",
+    true
+   ],
+   "audience-adaptation": [
+    "m6-1-audience-adaptation-jordan",
+    "c02",
+    "adaptation|adaptación"
+   ]
+  }
+ },
+ "u6-ethos-pathos-logos": {
+  "num": "6.2",
+  "terms": {
+   "ethos": [
+    "m6-2-ethos-imani",
+    "c02",
+    false
+   ],
+   "pathos": [
+    "m6-2-pathos-maya",
+    "c02",
+    false
+   ],
+   "logos": [
+    "m6-2-logos-mateo",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u6-debatable-question": {
+  "num": "6.3",
+  "terms": {
+   "term-1": [
+    "m6-3-term-1-jordan",
+    "c02",
+    true
+   ],
+   "term-2": [
+    "m6-3-term-2-imani",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u6-claim-arguments": {
+  "num": "6.4",
+  "terms": {
+   "term-1": [
+    "m6-4-term-1-maya",
+    "c02",
+    false
+   ],
+   "term-2": [
+    "m6-4-term-2-mateo",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u6-evidence-map": {
+  "num": "6.5",
+  "terms": {
+   "term-1": [
+    "m6-5-term-1-jordan",
+    "c02",
+    false
+   ],
+   "term-2": [
+    "m6-5-term-2-imani",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u6-sound-reasoning": {
+  "num": "6.6",
+  "terms": {
+   "term-1": [
+    "m6-6-term-1-maya",
+    "c02",
+    true
+   ],
+   "term-2": [
+    "m6-6-term-2-mateo",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u6-fallacies-ads": {
+  "num": "6.7",
+  "terms": {
+   "term-1": [
+    "pathos",
+    "c02",
+    "emotion|emoción"
+   ],
+   "term-2": [
+    "ethos",
+    "c02",
+    "credibility|credibilidad"
+   ],
+   "term-3": [
+    "logos",
+    "c02",
+    "logic|lógica"
+   ],
+   "term-5": [
+    "questionable-authority",
+    "c02",
+    "authority|autoridad"
+   ]
+  }
+ },
+ "u6-ad-social-pressure": {
+  "num": "6.8",
+  "terms": {
+   "term-1": [
+    "bandwagon",
+    "c02",
+    false
+   ],
+   "term-2": [
+    "false-dilemma",
+    "c02",
+    true
+   ],
+   "term-3": [
+    "misleading-claim",
+    "c02",
+    "implication|implicación"
+   ],
+   "term-4": [
+    "fear-appeal",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u6-ad-ethical-persuasion": {
+  "num": "6.9",
+  "terms": {
+   "term-1": [
+    "sample",
+    "c02",
+    false
+   ],
+   "term-2": [
+    "qualified-claim",
+    "c02",
+    false
+   ],
+   "term-3": [
+    "statistics-problem",
+    "c02",
+    "problem|problema"
+   ],
+   "term-4": [
+    "honest-claim",
+    "c02",
+    "honest|honesta"
+   ]
+  }
+ },
+ "u6-persuasive-slides": {
+  "num": "6.10",
+  "terms": {
+   "term-1": [
+    "m6-10-term-1-jordan",
+    "c02",
+    "visual|visual"
+   ],
+   "term-2": [
+    "m6-10-term-2-imani",
+    "c02",
+    true
+   ]
+  }
+ },
+ "u6-counterargument": {
+  "num": "6.11",
+  "terms": {
+   "term-1": [
+    "m6-11-term-1-maya",
+    "c02",
+    true
+   ],
+   "term-2": [
+    "m6-11-term-2-mateo",
+    "c02",
+    false
+   ]
+  }
+ },
+ "u6-persuasive-closing": {
+  "num": "6.12",
+  "terms": {
+   "term-1": [
+    "m6-12-term-1-jordan",
+    "c02",
+    false
+   ],
+   "term-2": [
+    "m6-12-term-2-imani",
+    "c02",
+    "action|acción"
+   ]
+  }
+ },
+ "u6-persuasive-rehearsal": {
+  "num": "6.13",
+  "terms": {
+   "term-1": [
+    "m6-13-term-1-maya",
+    "c02",
+    "oral|oral"
+   ],
+   "term-2": [
+    "m6-13-term-2-mateo",
+    "c02",
+    true
+   ]
+  }
+ }
+};
+ const bySlug=new Map();
+ for(const [lesson,data] of Object.entries(index)){
+   for(const [term,[slug,card,hint]] of Object.entries(data.terms)){
+     bySlug.set(slug,{lesson,term,slug,card,hint,num:data.num});
+   }
+ }
+ function showHints(){
+   const p=w.SL2.path?.()||'hs';
+   try{return (localStorage.getItem('vault-hints:'+p)??(p==='eld'?'on':'off'))==='on'}catch{return p==='eld'}
+ }
+ function hintLabel(c){
+   const pair=c.hint===true?[c.term.en,c.term.es]:c.hint.split('|');
+   return (c.hint===true?tr('Cognate','Cognado'):tr('Word clue','Pista de vocabulario'))+' · '+pair.join(' ↔ ');
+ }
+ function illustrateLessons(){
+   const host=document.querySelector('#sl2 [data-lr-lesson]');
+   if(!host)return;
+   const id=host.dataset.lrLesson;
+   const entry=index[id];
+   if(!entry)return;
+   for(const tile of host.querySelectorAll('[data-lr-flash]:not([data-vv]),[data-d1-fc]:not([data-vv])')){
+     const k=tile.dataset.lrFlash||tile.dataset.d1Fc;
+     const row=entry.terms[k],front=tile.querySelector('.lr-flashfront,.d1-fc-front');
+     if(!row||!front)continue;
+     tile.dataset.vv=row[0];
+     const pic=document.createElement('img');
+     pic.src='media/vocabulary/'+row[0]+'.webp';pic.alt='';pic.className='vvLessonPic';pic.loading='lazy';
+     pic.onerror=()=>pic.remove();front.prepend(pic);
+     const bar=document.createElement('div');bar.className='vvTools';
+     if(tile.tagName==='DETAILS'){const wrap=document.createElement('div');wrap.className='vvLesson';tile.before(wrap);wrap.append(tile,bar)}else tile.append(bar);
+     bookmark(bar,row[0]);
+     if(row[2]&&showHints())el(bar,'span',row[2]===true?tr('Cognate','Cognado'):hintLabel({hint:row[2]}),'vvClue');
+   }
+ }
+ if(w.MutationObserver&&document.getElementById('sl2')){
+   let queued=false;
+   new MutationObserver(()=>{
+     if(queued||!location.hash.startsWith('#/concept/'))return;
+     queued=true;requestAnimationFrame(()=>{queued=false;illustrateLessons()});
+   }).observe(document.getElementById('sl2'),{childList:true,subtree:true});
+   illustrateLessons();
+ }
+
  const css=el(document.head,'style');
  css.textContent=`
  #sl2 .vv{--vvline:color-mix(in srgb,currentColor 20%,transparent);--vvfill:color-mix(in srgb,currentColor 5%,transparent);padding-bottom:50px}
@@ -3582,10 +4759,18 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
  #sl2 .vv button:hover,#sl2 button.vvSave:hover{box-shadow:inset 0 0 0 1px currentColor}
  #sl2 .vv button[aria-pressed=true],#sl2 .vv button.vvMain,#sl2 button.vvSave[aria-pressed=true]{background:#6041bf;color:white;border-color:#6041bf}
  #sl2 .vv :focus-visible{outline:3px solid #d58724;outline-offset:3px}
+ #sl2 .vv [hidden]{display:none!important}
+ #sl2 .vvClue{display:block;background:#d4f4ed;color:#104c44;font-size:14px;font-weight:650;line-height:1.45;padding:6px 12px;border-radius:10px;align-self:center;max-width:94%;overflow-wrap:anywhere}
+ #sl2 .vvLessonPic{display:block;width:100%;max-width:348px;aspect-ratio:3/2;object-fit:cover;margin:0 auto 12px;border-radius:12px}
+ #sl2 .vvLesson{display:flex;flex-direction:column;min-width:0;gap:8px}
+ #sl2 .vvLesson>details{flex:1;width:100%;height:auto}
+ #sl2 .vvLesson summary{height:auto;display:flex;flex-direction:column;align-items:center}
+ #sl2 .vvTools{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0}
+ #sl2 .vv article{content-visibility:auto;contain-intrinsic-size:auto 490px}
  .vvGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(266px,100%),1fr));gap:18px;align-items:start}
  .vv article{border:1px solid var(--vvline);border-radius:20px;overflow:hidden;min-width:0;background:var(--vvfill);max-width:540px;width:100%;box-sizing:border-box}
  #sl2 .vv .vvFlip{display:flex;flex-direction:column;align-items:stretch;text-align:center;width:100%;border:0;padding:0;overflow:hidden;gap:10px;padding-bottom:16px;min-height:325px;justify-content:center}
- .vvFlip img{width:100%;aspect-ratio:3/2;object-fit:cover}
+ .vvFan img,.vvFlip img{height:auto}.vvFlip img{width:100%;aspect-ratio:3/2;object-fit:cover}
  .vvFlip strong{font-size:23px;line-height:1.18;letter-spacing:-.02em}
  .vvFlip span,.vvFlip strong{padding:0 16px}
  .vvFlip .vvDef{font-size:19px;text-align:left}
@@ -3620,15 +4805,15 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
 
    let cards;
    try{
-     cards=(await Promise.all(Object.keys(vocabArt).map(async id=>{
-       const res=await fetch('data/learn/'+id+'.json?v='+encodeURIComponent(w.SLBuild.build?.commit||'119'));
-       if(!res.ok)throw Error(id);
-       const lesson=await res.json();
-       return lesson.cards.find(c=>c.id==='c02').terms.map(k=>{
-         const v=lesson.vocabulary.find(t=>t.id===k), art=vocabArt[id][k];
-         return {...v,art,id,slug:art[0],num:catalog[id].num};
-       });
-     }))).flat();
+     const version=encodeURIComponent(w.SLBuild.build?.commit||'vault124');
+     const res=await fetch('data/vault-terms.json?v='+version);
+     if(!res.ok)throw Error('vault');
+     const data=await res.json();
+     cards=Array.from(bySlug.values()).flatMap(row=>{
+       const v=data[row.lesson][row.term];
+       if(v.college&&w.SL2.path?.()!=='col')return [];
+       return [{...v,example:v.example||(row.num.startsWith("1.")?openingExamples[row.term]:null),...row,id:row.lesson,art:vocabArt[row.lesson]?.[row.term]}];
+     });
    }catch{
      root.textContent=tr('Cards could not load. ','No se pudieron cargar las tarjetas. ');
      btn(root,tr('Try again','Reintentar'),mount);return;
@@ -3638,11 +4823,11 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
    root.dataset.vvLanguage=l;
    root.replaceChildren();
    const hero=el(root,'div','','vvHero'), copy=el(hero,'div');
-   el(copy,'small',tr('MODULE 6  /  AD DETECTIVE','MÓDULO 6  /  DETECTIVE DE ANUNCIOS'));
+   el(copy,'small',tr('SPEAK UP  /  MODULES 1–6','SPEAK UP  /  MÓDULOS 1–6'));
    el(copy,'h1',tr('Vocabulary Vault','Banco de vocabulario'));
    el(copy,'div',tr('Say the meaning aloud. Flip to check.','Di el significado en voz alta. Voltea la tarjeta para comprobarlo.'));
    const fan=el(hero,'div','','vvFan');
-   function image(p,c){const img=el(p,'img');img.alt=p===fan?'':c.art[l==='es'?2:1];img.src='media/vocabulary/'+c.slug+'.webp';img.onerror=()=>img.remove()}
+   function image(p,c){const img=el(p,'img');img.alt=p===fan?'':c.art?.[l==='es'?2:1]||'';img.loading=p===fan?'eager':'lazy';img.width=348;img.height=232;img.src='media/vocabulary/'+c.slug+'.webp';img.onerror=()=>img.remove()}
    cards.slice(0,4).forEach(c=>image(fan,c));
    const filters=el(root,'div','','vvBar'), search=el(filters,'input');
    search.type='search';search.placeholder=tr('Search in English or Spanish','Buscar en inglés o español');search.setAttribute('aria-label',search.placeholder);
@@ -3650,10 +4835,28 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
    function select(p,items,action){
      const s=el(p,'select');s.setAttribute('aria-label',items[0]);items.forEach(x=>el(s,'option',x));s.onchange=action;return s;
    }
+   const moduleBox=select(filters,[tr('All modules','Todos los módulos'),...[1,2,3,4,5,6].map(i=>tr('Module ','Módulo ')+i)],()=>{
+     lesson.selectedIndex=0;
+     for(const opt of [...lesson.options].slice(1))opt.hidden=!!moduleBox.selectedIndex&&!opt.value.startsWith(moduleBox.selectedIndex+'.');
+     draw();
+   });
    const lessons=[...new Set(cards.map(c=>c.num))];
    const lesson=select(filters,[tr('All lessons','Todas las lecciones'),...lessons],draw);
    const status=select(filters,[tr('All words','Todas las palabras'),tr('★ Saved','★ Guardadas'),...labels],draw);
    const sort=select(filters,[tr('Lesson order','Por lección'),'A–Z'],draw);
+   let hints=showHints(),only=false;
+   const help=el(root,'div','','vvBar');
+   const toggle=btn(help,tr('English–Spanish cognates','Cognados inglés–español'),()=>{
+     hints=!hints;if(!hints)only=false;
+     try{localStorage.setItem('vault-hints:'+(w.SL2.path?.()||'hs'),hints?'on':'off')}catch{}
+     updateHelp();draw();
+   });
+   const focus=btn(help,tr('Only cognates','Solo cognados'),()=>{only=!only;updateHelp();draw()});
+   const info=el(help,'span',tr('Cognates look or sound alike and share a meaning. A word clue matches just part of a phrase.','Los cognados se parecen y comparten un significado. Una pista solo relaciona parte de una frase.'),'vvNote');
+   function updateHelp(){
+     toggle.setAttribute('aria-pressed',String(hints));focus.setAttribute('aria-pressed',String(only));focus.hidden=info.hidden=!hints;
+   }
+   updateHelp();
    search.oninput=draw;
    const note=el(root,'div',tr('Saved in this browser only. Practice is ungraded.','Solo se guarda en este navegador. La práctica no tiene calificación.'),'vvNote');
    const actions=el(root,'div','','vvBar'),body=el(root,'div');
@@ -3667,7 +4870,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
    function draw(){
      studying=false;
      const s=status.selectedIndex;
-     deck=cards.filter(c=>(!lesson.selectedIndex||c.num===lesson.value)&&
+     deck=cards.filter(c=>(!only||c.hint===true)&&(!moduleBox.selectedIndex||c.num.startsWith(moduleBox.selectedIndex+"."))&&(!lesson.selectedIndex||c.num===lesson.value)&&
        (!s||(s===1?get(c.slug).saved:(get(c.slug).level||0)===s-2))&&
        fold(c.term.en+' '+c.term.es).includes(fold(search.value)));
      if(sort.selectedIndex)deck.sort((a,b)=>a.term[l].localeCompare(b.term[l],l));
@@ -3685,7 +4888,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
      }
      for(const c of studying?[deck[index]]:deck){
        const box=el(body,'article'),bar=el(box,'div','','vvBar');
-       el(bar,'a',tr('Lesson ','Lección ')+c.num+' ↗').href='#/concept/'+c.id+'/card/c02';
+       el(bar,'a',tr('Lesson ','Lección ')+c.num+' ↗').href='#/concept/'+c.id+'/card/'+(c.card==='c19'?'c16':c.card);
        bookmark(bar,c.slug,()=>{if(!studying&&status.selectedIndex===1)draw()});
        let back=false;
        const flip=btn(box,'',()=>{back=!back;paint()},'vvFlip');
@@ -3693,10 +4896,10 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
          flip.replaceChildren();flip.setAttribute('aria-expanded',String(back));
          if(!back)image(flip,c);
          el(flip,'strong',c.term[l]);
-         if(!back)el(flip,'span',c.term[other]).lang=other;
+         if(!back){el(flip,'span',c.term[other]).lang=other;if(hints&&c.hint)el(flip,'span',hintLabel(c),'vvClue')}
          else{
            el(flip,'span',c.def[l],'vvDef');
-           el(flip,'span',tr('Example · ','Ejemplo · ')+c.example[l],'vvEx');
+           if(c.example?.[l])el(flip,'span',tr('Example · ','Ejemplo · ')+c.example[l],'vvEx');
          }
          el(flip,'small',back?tr('↻ Flip back','↻ Volver al término'):tr('↻ Flip card','↻ Voltear tarjeta'),'vvFlipCue');
        }
