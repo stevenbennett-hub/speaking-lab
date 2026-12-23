@@ -112,6 +112,9 @@
   }
   function hub() {
     return frame(es() ? "Arcade de oratoria" : "Speaking Arcade", root.SLBanner.html("games", { es: es(), support: U("lead") }) + timerToggle() + '<ul class="gm-cards">' +
+      '<li class="app-card gm-card"><img class="story-art" alt="" width="1236" height="412" src="media/arcade/breakers.webp"><h2 class="sl2-h2">Vault Breakers</h2><p>' +
+      (es()?'Descifra las pistas de vocabulario. El golpe inteligente elige palabras para ti.':'Crack vocabulary clues to open the vault. Smart Heist picks words for you.') +
+      '</p><p><a class="btn primary" href="#/breakers">' + (es()?'Jugar':'Play') + '<span class="sr"> Vault Breakers</span> →</a></p></li>' +
       D.games.map(function (g) { return '<li class="app-card gm-card">' + (storyArt(g.id) || gameMark(g.id)) + '<h2 class="sl2-h2">' + esc(tx(g.title)) + "</h2>" + gameLabel(g) + "<p>" + esc(tx(g.blurb)) + '</p><p><a class="btn primary" href="#/games/' + g.id + '" data-gm-play="' + g.id + '">' + esc(U("play")) + '<span class="sr">: ' + esc(tx(g.title)) + "</span> →</a></p></li>"; }).join("") + "</ul>");
   }
 

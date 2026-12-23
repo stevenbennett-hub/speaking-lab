@@ -27,6 +27,8 @@ export function prepare(site, { tag, commit, date }) {
   writeFileSync(join(site, "data/preview.json"), JSON.stringify({ channel: "preview", build: { tag, commit, date } }, null, 1) + "\n");
   // Dec 9, 2026 (Module 1 preview beta): no Learning Insights prototype; an insights/ folder is refused here.
   if (existsSync(join(site, "insights"))) throw new Error("insights/ must not be in the public preview (internal review tool)");
+  const game=join(site,'js/vault-breakers.js'), vault=join(site,'js/lesson79.js');
+  if(existsSync(game)&&existsSync(vault))writeFileSync(vault,readFileSync(vault,'utf8')+'\n'+readFileSync(game,'utf8'));
   // Bundle a single bilingual practice source into both entry points.
   const practiceFile=join(site,'js/word-practice.js');
   if(existsSync(practiceFile)){
