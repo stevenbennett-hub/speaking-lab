@@ -4888,20 +4888,24 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
  @media(max-width:620px){.vvFan{width:212px}.vv .vvHero{justify-content:center}.vvBar select{flex:auto}}
  `;
  const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
- async function mount(){
-   const root=document.getElementById('vvRoot');if(!root)return;
+ async function loadCards(){
 
-   let cards;
-   try{
      const version=encodeURIComponent(w.SLBuild.build?.commit||'vault124');
      const res=await fetch('data/vault-terms.json?v='+version);
      if(!res.ok)throw Error('vault');
      const data=await res.json();
-     cards=Array.from(bySlug.values()).flatMap(row=>{
+     return Array.from(bySlug.values()).flatMap(row=>{
        const v=data[row.lesson][row.term];
        if(v.college&&w.SL2.path?.()!=='col')return [];
        return [{...v,example:v.example||(row.num.startsWith("1.")?openingExamples[row.term]:null),...row,termId:row.term,term:v.term,id:row.lesson,art:vocabArt[row.lesson]?.[row.term]}];
      });
+ }
+ w.SL79.vault={loadCards,primary,get,update};
+ async function mount(){
+   const root=document.getElementById('vvRoot');if(!root)return;
+
+   let cards;
+   try{cards=await loadCards();
    }catch{
      root.textContent=tr('Cards could not load. ','No se pudieron cargar las tarjetas. ');
      btn(root,tr('Try again','Reintentar'),mount);return;
@@ -4914,6 +4918,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
    el(copy,'small',tr('SPEAK UP  /  MODULES 1–6','SPEAK UP  /  MÓDULOS 1–6'));
    el(copy,'h1',tr('Vocabulary Vault','Banco de vocabulario'));
    el(copy,'div',tr('Say the meaning aloud. Flip to check.','Di el significado en voz alta. Voltea la tarjeta para comprobarlo.'));
+   const play=el(copy,'a',tr('Play Vault Breakers →','Jugar a Vault Breakers →'),'btn primary');play.href='#/breakers';play.style.cssText='display:inline-flex;margin-top:16px;background:#6045be;color:white';
    const fan=el(hero,'div','','vvFan');
    function image(p,c){const img=el(p,'img');img.alt=p===fan?'':c.art?.[l==='es'?2:1]||'';img.loading=p===fan?'eager':'lazy';img.width=348;img.height=232;img.src='media/vocabulary/'+c.slug+'.webp';img.onerror=()=>img.remove()}
    cards.slice(0,4).forEach(c=>image(fan,c));
@@ -4998,7 +5003,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
        setLink();
        bookmark(bar,c.slug,()=>{if(!studying&&status.selectedIndex===1)draw()});
        let back=false;
-       const flip=btn(box,'',()=>{back=!back;paint()},'vvFlip');
+       const flip=btn(box,'',()=>{back=!back;if(back)update(c.slug,{reviewed:Date.now()});paint()},'vvFlip');
        function paint(){
          flip.replaceChildren();flip.setAttribute('aria-expanded',String(back));
          if(!back)image(flip,c);

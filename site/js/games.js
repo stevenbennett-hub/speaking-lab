@@ -112,6 +112,9 @@
   }
   function hub() {
     return frame(es() ? "Arcade de oratoria" : "Speaking Arcade", root.SLBanner.html("games", { es: es(), support: U("lead") }) + timerToggle() + '<ul class="gm-cards">' +
+      '<li class="app-card gm-card"><div aria-hidden="true" style="display:grid;place-items:center;aspect-ratio:3;background:radial-gradient(circle,#7046a8,#15132b 70%);border-radius:12px;margin-bottom:14px"><div style="width:26%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:5px ridge #b3abc9;background:radial-gradient(circle,#211945 47%,transparent 48%),repeating-conic-gradient(#aba1d2 0 2deg,#231b31 2deg 10deg);color:#8cfcdc;font:700 18px monospace;box-shadow:0 0 20px #a977ff">00</div></div><h2 class="sl2-h2">Vault Breakers</h2><p>' +
+      (es()?'Descifra las pistas de vocabulario. El golpe inteligente elige palabras para ti.':'Crack vocabulary clues to open the vault. Smart Heist picks words for you.') +
+      '</p><p><a class="btn primary" href="#/breakers">' + (es()?'Jugar':'Play') + '<span class="sr"> Vault Breakers</span> →</a></p></li>' +
       D.games.map(function (g) { return '<li class="app-card gm-card">' + (storyArt(g.id) || gameMark(g.id)) + '<h2 class="sl2-h2">' + esc(tx(g.title)) + "</h2>" + gameLabel(g) + "<p>" + esc(tx(g.blurb)) + '</p><p><a class="btn primary" href="#/games/' + g.id + '" data-gm-play="' + g.id + '">' + esc(U("play")) + '<span class="sr">: ' + esc(tx(g.title)) + "</span> →</a></p></li>"; }).join("") + "</ul>");
   }
 
