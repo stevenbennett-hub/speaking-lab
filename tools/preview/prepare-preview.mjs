@@ -98,6 +98,7 @@ export function applyQuality(site){
   }
 }
 
+import {ready} from "./module1.mjs";
 import { check } from "./prepublish-check.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -192,7 +193,7 @@ export function prepare(site, { tag, commit, date }) {
       writeFileSync(path, html.replace(/<title[ >]/i, tag => script + tag));
     }
   }
-  if (existsSync(layout) && existsSync(guided)) applyQuality(site);
+  if (existsSync(layout) && existsSync(guided)) { applyQuality(site); if(existsSync(join(site,"js/lesson79.js"))) ready(site); }
   // noindex in every page.
   let pages = 0;
   for (const f of walk(site).filter(f => /\.html?$/i.test(f))) {
