@@ -3355,6 +3355,7 @@ function render(root,L,o,i,cards,finish){
    if(s.tried||s.code){b.setAttribute('aria-pressed','true');b.textContent=t('✓ Practice complete','✓ Práctica completa')}
    else if(next){next.disabled=true;next.classList.add("is-locked")}
   }
+  w.SLGuidedLab?.(card,id,cards,i,o.lang,s,()=>save(id,s),earned(id));
   return;
  }
  s.atEnd=true;save(id,s);
@@ -3367,6 +3368,7 @@ function render(root,L,o,i,cards,finish){
   add(card,'code',priorCode,'prior79');
   button(card,t('Copy earlier code','Copiar código anterior'),async()=>{try{await navigator.clipboard.writeText(priorCode)}catch{prompt(t('Copy this code','Copia este código'),priorCode)}});
  }
+ if(w.SLGuidedLab?.(card,id,cards,i,o.lang,s,()=>save(id,s),earned(id)))return;
  if(c.cases&&!s.code){
    const missing=c.cases.findIndex(n=>!s.cases?.[n]);
    if(missing>=0||!s.tried){
