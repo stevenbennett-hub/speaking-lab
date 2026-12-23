@@ -4881,6 +4881,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
  .vvFlip span,.vvFlip strong{padding:0 16px}
  .vvFlip .vvDef{font-size:19px;text-align:left}
  .vvFlip .vvEx{font-weight:400;font-size:16px;text-align:left;background:var(--vvfill);margin:4px 14px;padding:14px;border-radius:12px}
+ .vvFlip .vvFlipCue{align-self:center;padding:6px 14px;background:#613ccd;color:white;border-radius:22px;box-shadow:0 0 13px #916bff85}
  .vvFlip small,.vvNote{font-size:14px;font-weight:500}
 
  .vv article .vvBar{padding:0 14px;justify-content:space-between}
@@ -4906,6 +4907,19 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
 
    let cards;
    try{cards=await loadCards();
+     for(const card of cards){
+       if(card.termId==='accommodation')card.term={...card.term,es:'Adaptación educativa'};
+       if(card.termId==='adaptation')card.term={...card.term,es:'Adaptación del mensaje'};
+     }
+     // Keep case versions in the Vault but leave the game's lesson pool unchanged.
+     const mediaName=tr('Media Detective','Detective de medios');
+     try{
+       const response=await fetch('data/media-words.json?v=142');
+       if(!response.ok)throw Error('media words');
+       for(const entry of await response.json()){
+         cards.push({...entry,num:'6. '+mediaName+' '+entry.caseNo,id:'media-detective',termId:entry.slug});
+       }
+     }catch{cards.mediaMissing=true}
    }catch{
      root.textContent=tr('Cards could not load. ','No se pudieron cargar las tarjetas. ');
      btn(root,tr('Try again','Reintentar'),mount);return;
@@ -4919,6 +4933,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
    el(copy,'h1',tr('Vocabulary Vault','Banco de vocabulario'));
    el(copy,'div',tr('Say the meaning aloud. Flip to check.','Di el significado en voz alta. Voltea la tarjeta para comprobarlo.'));
    const play=el(copy,'a',tr('Play Vault Breakers →','Jugar a Vault Breakers →'),'btn primary');play.href='#/breakers';play.style.cssText='display:inline-flex;margin-top:16px;background:#6045be;color:white';
+   if(cards.mediaMissing)btn(root,tr('Reload Media Detective terms','Recargar términos de Detective de medios'),mount);
    const fan=el(hero,'div','','vvFan');
    function image(p,c){const img=el(p,'img');img.alt=p===fan?'':c.art?.[l==='es'?2:1]||'';img.loading=p===fan?'eager':'lazy';img.width=348;img.height=232;img.src='media/vocabulary/'+c.slug+'.webp';img.onerror=()=>img.remove()}
    cards.slice(0,4).forEach(c=>image(fan,c));
@@ -4934,7 +4949,8 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
      draw();
    });
    const lessons=[...new Set(cards.map(c=>c.num))];
-   const lesson=select(filters,[tr('All lessons','Todas las lecciones'),...lessons],draw);
+   const allMedia=tr('6. Media Detective','6. Detective de medios');
+   const lesson=select(filters,[tr('All lessons','Todas las lecciones'),...lessons.filter(x=>!x.startsWith(allMedia)),allMedia,...lessons.filter(x=>x.startsWith(allMedia))],draw);
    const status=select(filters,[tr('All words','Todas las palabras'),tr('★ Saved','★ Guardadas'),...labels],draw);
    const sort=select(filters,[tr('Lesson order','Por lección'),'A–Z'],draw);
    let hints=showHints(),only=false;
@@ -4966,7 +4982,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
      const groups=new Map(),q=fold(search.value).replace(/\bkey word\b/g,'keyword');
      for(const c of cards){
        if(moduleBox.selectedIndex&&!c.num.startsWith(moduleBox.selectedIndex+'.'))continue;
-       if(lesson.selectedIndex&&c.num!==lesson.value)continue;
+       if(lesson.selectedIndex&&(lesson.value===allMedia?!c.caseNo:c.num!==lesson.value))continue;
        if(only&&c.hint!==true)continue;
        const state=get(c.slug);
        if(s&&(s===1?!state.saved:(state.level||0)!==s-2))continue;
@@ -4976,7 +4992,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
      }
      deck=[];
      for(const versions of groups.values()){
-       const current=versions.find(c=>fold(c.term.en+' '+c.term.es).replace(/\bkey word\b/g,'keyword').includes(q));
+       const current=versions.find(c=>fold(c.term.en+' '+c.term.es+(c.caseNo?' Media Detective Detective de medios':'')).replace(/\bkey word\b/g,'keyword').includes(q));
        if(current)deck.push({...current,versions});
      }
      if(sort.selectedIndex)deck.sort((a,b)=>a.term[l].localeCompare(b.term[l],l));
@@ -4997,6 +5013,11 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
        const box=el(body,'article'),bar=el(box,'div','','vvBar');
        const link=el(bar,'a');
        function setLink(){
+         if(c.caseNo){
+           link.textContent=tr('Case ','Caso ')+c.caseNo+' ↗';
+           const params=new URLSearchParams(location.search);params.set('lang',l);
+           link.href='media-detective.html?'+params+'#'+c.caseNo;return;
+         }
          link.textContent=tr('Lesson ','Lección ')+c.num+' ↗';
          link.href='#/concept/'+c.id+'/card/'+(c.card==='c19'?'c16':c.card);
        }
@@ -5006,12 +5027,17 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
        const flip=btn(box,'',()=>{back=!back;if(back)update(c.slug,{reviewed:Date.now()});paint()},'vvFlip');
        function paint(){
          flip.replaceChildren();flip.setAttribute('aria-expanded',String(back));
-         if(!back)image(flip,c);
+         if(!back&&c.caseNo)el(flip,'small',tr('Media Detective · Case ','Detective de medios · Caso ')+c.caseNo,'vvClue');
+         else if(!back)image(flip,c);
          el(flip,'strong',c.term[l]);
          if(!back){el(flip,'span',c.term[other]).lang=other;if(hints&&c.hint)el(flip,'span',hintLabel(c),'vvClue')}
          else{
            el(flip,'span',c.def[l],'vvDef');
-           const model=w.SLWordPractice?.get(c.id,c.termId);
+           const model=!c.caseNo&&w.SLWordPractice?.get(c.id,c.termId);
+           if(c.caseNo){
+             el(flip,'span',tr('Example · ','Ejemplo · ')+c.example[l],'vvEx');
+             el(flip,'span',tr('Try saying · ','Intenta decir · ')+c.starter[l],'vvEx');
+           }else
            if(model)w.SLWordPractice.append(flip,model,l);
            else if(c.example?.[l])el(flip,'span',tr('Example · ','Ejemplo · ')+c.example[l],'vvEx');
          }
@@ -5030,7 +5056,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
        }
        const foot=el(box,'div','','vvBar');
        if(w.speechSynthesis&&w.SpeechSynthesisUtterance)btn(foot,tr('Listen','Escuchar'),()=>{
-         const u=new SpeechSynthesisUtterance(c.term[l]);u.lang=l==='es'?'es-US':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u);
+         const u=new SpeechSynthesisUtterance(c.caseNo?[c.term[l],c.def[l],c.example[l]].join(". "):c.term[l]);u.lang=l==='es'?'es-US':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u);
        });
        const level=select(foot,labels,()=>{update(c.slug,{level:level.selectedIndex});if(!studying&&status.selectedIndex>=2)draw()});
        level.setAttribute('aria-label',tr('Confidence · ','Dominio · ')+c.term[l]);level.selectedIndex=get(c.slug).level||0;

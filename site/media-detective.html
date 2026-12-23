@@ -5,6 +5,26 @@
 nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 a{color:var(--accent);font-weight:650}button,textarea,.card{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:11px 15px}button,.card{cursor:pointer;font-weight:650;text-decoration:none}button:hover,.card:hover{border-color:var(--accent);box-shadow:0 3px 14px #674de525}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 header{margin:20px 0;padding:clamp(20px,4vw,40px);border-radius:24px;background:radial-gradient(circle at 95% 110%,#227f81,transparent 50%),linear-gradient(115deg,#171838,#453679);color:white;position:relative;overflow:hidden}svg{position:absolute;width:24%;right:3%;top:10%;height:80%}header div{max-width:72%}h1,h2,h3,p{margin:0 0 12px}h1,h2{line-height:1.13;letter-spacing:-.035em}h1{font-size:clamp(32px,5vw,56px)}h2{font-size:clamp(24px,4vw,35px)}small,b{font-weight:750}small{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}header small{color:#86f2d2}section,.card{background:var(--paper);border-radius:20px;border:1px solid var(--line);padding:clamp(16px,3vw,28px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}.card{display:flex;flex-direction:column;gap:12px;border-top:5px solid var(--tone)}.card strong{font-size:1.32rem;line-height:1.2}.card span{margin-top:auto;color:var(--accent);font-size:15px}.card p{font-weight:400;font-size:16px}fieldset{border:0;border-top:1px solid var(--line);margin:20px 0;padding:12px 0;min-width:0}legend{font-weight:650;padding:0 8px}label{display:inline-flex;align-items:center;border-radius:12px;padding:10px;margin:4px;cursor:pointer;border:1px solid var(--line)}label:has(:checked),aside{background:var(--wash);border-color:var(--accent)}input{accent-color:#6642d7;margin-right:8px;width:18px;height:18px}aside{padding:16px;border-radius:14px;margin:14px 0}.go{background:#5e3cc9;color:white;border-color:transparent}textarea{width:100%;min-height:110px;resize:vertical}footer{padding:20px 0;font-size:15px}progress{accent-color:#674acc;width:135px}#msg{color:var(--green);font-weight:bold}summary{cursor:pointer;color:var(--accent);font-weight:650}details{margin:18px 0}@media(max-width:580px){svg{display:none}header div{max-width:none}label{display:flex;margin:6px 0}}
+
+#mdWords{margin-bottom:22px}
+#mdWords h2{margin:6px 0}
+#mdWords p{font-size:16px}
+.mdDeck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px;align-items:start}
+.mdWord{min-width:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.mdFlip{width:100%;display:flex;flex-direction:column;gap:9px;align-items:center;padding:0 0 16px;border:0;overflow-wrap:anywhere}
+.mdFlip>*:not(img){padding-inline:12px}
+.mdFlip .wordIndex{display:block;width:100%;background:linear-gradient(120deg,var(--wash),var(--paper));padding:16px 0;border-top:4px solid #6c58cc}.mdWord:nth-child(even) .wordIndex{border-color:#2eaa92}.mdFlip[aria-expanded=false]{min-height:202px;justify-content:space-between}
+.mdFlip strong{font-size:21px;line-height:1.15}
+.mdFlip span{font-size:15px;font-weight:450}
+.mdFlip[aria-expanded=true]{padding-top:18px;text-align:left;align-items:stretch}
+.mdFlip[aria-expanded=true] strong{text-align:center}
+.mdFlip .example{background:var(--wash);padding:10px;margin-inline:8px;border-radius:10px}
+.mdFlip .cue{align-self:center;padding:6px 14px;font:bold 14px system-ui;background:#613ccd;color:white;border-radius:22px;box-shadow:0 0 13px #916bff85}
+.mdFlip .hint{color:var(--green);font-weight:bold;font-size:14px}
+.mdTools{padding:6px;display:flex;justify-content:space-evenly;border-top:1px solid var(--line);flex-wrap:wrap}
+.mdTools button{padding:7px;font-size:14px;min-height:44px;border:0;color:var(--accent)}
+.mdWord:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:540px){.mdDeck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:5px}.mdWord{flex:0 0 88%;scroll-snap-align:center}}
 </style></head><body>
 <nav id="nav"></nav><main id="main" tabindex="-1"></main><footer id="footer"></footer><p role="status" id="status"></p>
 <script>
@@ -15,6 +35,46 @@ try{book=JSON.parse(localStorage.getItem(key))||{}}catch{persistent=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(book))}catch{persistent=false}notice()}
 function notice(){$('status').textContent=persistent?t('Practice only · Notes stay in this browser.','Solo práctica · Las notas se guardan en este navegador.'):t('Storage unavailable. Copy your notes before leaving.','No se puede guardar. Copia tus notas antes de salir.')}
 const art='<svg aria-hidden="true" viewBox="0 0 220 180" fill="none"><g transform="rotate(-9 90 90)"><rect x="28" y="23" width="133" height="136" rx="9" fill="#efeaff"/><path d="M45 44h97M45 60h60M45 120h98M45 136h60" stroke="#554493" stroke-width="7"/><path d="M45 89h90" stroke="#ffa875" stroke-width="27"/></g><path d="M157 111l42 45" stroke="#7bf4ce" stroke-width="19" stroke-linecap="round"/><circle cx="125" cy="80" r="47" fill="#fff" fill-opacity=".32" stroke="#151e40" stroke-width="14"/><circle cx="125" cy="80" r="47" stroke="#87ffdd" stroke-width="6"/></svg>';
+let mdCards;
+const mdURL='data/media-words.json?v=142';
+function prepareWords(n){
+ const host=$('mdWords'),lang=es?'es':'en',other=es?'en':'es';
+ if(!mdCards){
+   host.textContent=t('Loading key terms…','Cargando términos clave…');
+   fetch(mdURL).then(r=>{if(!r.ok)throw Error();return r.json()}).then(words=>{
+     mdCards=words;if(host.isConnected)prepareWords(n)
+   }).catch(()=>{host.innerHTML='<button>'+t('Reload key terms','Volver a cargar los términos')+'</button>';host.firstChild.onclick=()=>prepareWords(n)});
+   return
+ }
+ const words=mdCards.filter(w=>w.caseNo===n);
+ host.innerHTML='<div class="row"><small>'+t('Key terms','Términos clave')+' · '+words.length+'</small><a href="index.html?'+q+'#/vault">'+t('Vocabulary Vault','Banco de vocabulario')+' ↗</a></div><h2>'+t('Before You Investigate','Antes de investigar')+'</h2><p>'+t('Flip each card for a definition, an example and a sentence starter.','Voltea cada tarjeta para ver una definición, un ejemplo y una frase para empezar.')+'</p><div class="mdDeck"></div>';
+ const deck=host.lastChild;
+ const memory=prepareWords.memory??={};
+ for(const c of words){
+  const box=document.createElement('article');box.className='mdWord';deck.append(box);
+  box.innerHTML='<button class="mdFlip" type="button"></button><div class="mdTools"></div>';
+  const flip=box.firstChild,bar=box.lastChild;
+  let back=false;
+  function paint(){
+    flip.setAttribute('aria-expanded',String(back));
+    const title='<strong>'+c.term[lang]+'</strong>';
+    const clue=c.hint===true?t('Cognate','Cognado'):c.hint?t('Word clue · ','Pista · ')+c.hint.replace('|',' ↔ '):'';
+    flip.innerHTML=(back?title+'<span>'+c.def[lang]+'</span><span class="example"><b>'+t('Example','Ejemplo')+'</b><br>'+c.example[lang]+'</span><span><b>'+t('Try saying','Intenta decir')+'</b><br>'+c.starter[lang]+'</span>':'<small class="wordIndex">'+t('Term ','Término ')+(words.indexOf(c)+1)+' / '+words.length+'</small>'+title+'<span lang="'+other+'">'+c.term[other]+'</span>'+(clue?'<span class="hint">'+clue+'</span>':''))+'<span class="cue">↻ '+(back?t('Flip back','Volver al término'):t('Flip card','Voltear tarjeta'))+'</span>';
+  }
+  flip.onclick=()=>{back=!back;paint()};paint();
+  if(window.speechSynthesis&&window.SpeechSynthesisUtterance){
+    const listen=document.createElement('button');bar.append(listen);listen.textContent=t('Listen','Escuchar');
+    listen.onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance([c.term[lang],c.def[lang],c.example[lang]].join('. '));u.lang=es?'es-US':'en-US';speechSynthesis.speak(u)}
+  }
+  const id='slpreview:vault119:'+(c.term.en==='Context'?'shared:':'')+c.slug;
+  const read=k=>{try{return JSON.parse(localStorage.getItem(k))||memory[k]||{}}catch{return memory[k]||{}}};
+  const saveWord=document.createElement('button');bar.append(saveWord);
+  function saved(){return read(id).saved??(c.term.en==='Context'&&['m1-3-context-maya','m1-4-context-jordan','m2-1-context-mateo','m3-3-context-imani'].some(x=>read('slpreview:vault119:'+x).saved))}
+  function mark(){const yes=!!saved();saveWord.setAttribute('aria-pressed',String(yes));saveWord.textContent=yes?t('★ Saved','★ Guardada'):t('☆ Save','☆ Guardar');saveWord.setAttribute('aria-label',saveWord.textContent+' · '+c.term[lang])}
+  saveWord.onclick=()=>{memory[id]={...read(id),saved:!saved()};try{localStorage.setItem(id,JSON.stringify(memory[id]))}catch{persistent=false;notice()}mark()};mark()
+ }
+}
+
 function render(){
 document.documentElement.lang=es?'es':'en';q.set('lang',document.documentElement.lang);
 const n=Number(location.hash.slice(1)), i=n-1, active=Number.isInteger(i)&&i>=0&&i<6, title=t('Media Detective','Detective de medios'), data=j=>cases[2*j+Number(es)], count=Object.values(book).filter(x=>x.done).length;
@@ -28,7 +88,8 @@ if(!active){
 $('main').innerHTML=html+'<div class="row"><h2>'+t('Case files','Expedientes')+'</h2><b>'+count+' / 6 <progress aria-label="'+t('Cases completed','Casos completados')+'" value="'+count+'" max="6"></progress></b></div><div class="grid">'+Array.from({length:6},(_,j)=>{
 const [name,h,k,line]=data(j);return '<a href="#'+(j+1)+'" class="card" style="--tone:'+['#8970ed','#ef995d','#38b495','#579de0','#e47796','#ad87e8'][j]+'"><small>0'+(j+1)+' · '+k+'</small><strong>'+h+'</strong><p>'+name+' · '+line+'</p><span>'+(book[j]?.done?t('✓ Review','✓ Repasar'):book[j]?t('Continue','Continuar'):t('Open case','Abrir caso'))+' →</span></a>'}).join('')+'</div>';return}
 const [name,h,k,line,story,labels,items,answer,why,prompt,starter]=data(i), opts=labels.split(';'), rows=items.split(';'), s=book[i]??={p:[],note:''}, pair=Math.floor(i/2);
-$('main').innerHTML=html+'<section><small>'+k+' · '+t('Fictional case','Caso ficticio')+'</small><h2>'+t('Examine the evidence','Examina las pruebas')+'</h2><p>'+story+'</p><form>'+rows.map((r,j)=>'<fieldset><legend>'+String.fromCharCode(65+j)+' · '+r+'</legend>'+opts.map((o,m)=>'<label><input type="radio" required name="q'+j+'" value="'+m+'" '+(s.p[j]==m?'checked':'')+'>'+o+'</label>').join('')+'<div id="hint'+j+'"></div></fieldset>').join('')+'<button class="go">'+t('Check my reasoning','Comprobar mis respuestas')+'</button></form><p id="msg" role="status"></p><div id="analysis" hidden><aside><b>'+name+' · '+t('Case notes','Notas del caso')+'</b><br>'+why+'</aside><h2>'+t('Say it aloud','Dilo en voz alta')+'</h2><p>'+prompt+'</p><details><summary>'+t('Need a sentence starter?','¿Necesitas una frase para empezar?')+'</summary>'+starter+'</details><textarea maxlength="1800" id="notes" aria-label="'+t('Speaking notes','Notas para hablar')+'" placeholder="'+t('Jot down your speaking notes…','Anota tus ideas…')+'"></textarea><div class="row"><button class="go" id="finish">'+t('I practiced aloud','Practiqué en voz alta')+' ✓</button><button id="copy">'+t('Copy notes','Copiar notas')+'</button></div><p role="status" id="copied"></p><p id="next"></p></div><details><summary>'+t('Practice again','Volver a practicar')+'</summary><button id="redo">'+t('Reset choices and keep notes','Borrar respuestas y conservar notas')+'</button></details><a href="index.html?'+q+'#/concept/'+['u6-fallacies-ads','u6-ad-social-pressure','u6-ad-ethical-persuasion'][pair]+'">Ad Detective · 6.'+(7+pair)+' →</a></section>';
+$('main').innerHTML=html+'<section id="mdWords" aria-live="polite"></section><section><small>'+k+' · '+t('Fictional case','Caso ficticio')+'</small><h2>'+t('Examine the evidence','Examina las pruebas')+'</h2><p>'+story+'</p><form>'+rows.map((r,j)=>'<fieldset><legend>'+String.fromCharCode(65+j)+' · '+r+'</legend>'+opts.map((o,m)=>'<label><input type="radio" required name="q'+j+'" value="'+m+'" '+(s.p[j]==m?'checked':'')+'>'+o+'</label>').join('')+'<div id="hint'+j+'"></div></fieldset>').join('')+'<button class="go">'+t('Check my reasoning','Comprobar mis respuestas')+'</button></form><p id="msg" role="status"></p><div id="analysis" hidden><aside><b>'+name+' · '+t('Case notes','Notas del caso')+'</b><br>'+why+'</aside><h2>'+t('Say it aloud','Dilo en voz alta')+'</h2><p>'+prompt+'</p><details><summary>'+t('Need a sentence starter?','¿Necesitas una frase para empezar?')+'</summary>'+starter+'</details><textarea maxlength="1800" id="notes" aria-label="'+t('Speaking notes','Notas para hablar')+'" placeholder="'+t('Jot down your speaking notes…','Anota tus ideas…')+'"></textarea><div class="row"><button class="go" id="finish">'+t('I practiced aloud','Practiqué en voz alta')+' ✓</button><button id="copy">'+t('Copy notes','Copiar notas')+'</button></div><p role="status" id="copied"></p><p id="next"></p></div><details><summary>'+t('Practice again','Volver a practicar')+'</summary><button id="redo">'+t('Reset choices and keep notes','Borrar respuestas y conservar notas')+'</button></details><a href="index.html?'+q+'#/concept/'+['u6-fallacies-ads','u6-ad-social-pressure','u6-ad-ethical-persuasion'][pair]+'">Ad Detective · 6.'+(7+pair)+' →</a></section>';
+prepareWords(n);
 function next(){$('next').innerHTML=s.done?'✓ '+t('Complete','Completado')+' · <a href="#'+(n<6?n+1:'')+'">'+(n<6?t('Next case','Siguiente caso'):t('All cases','Todos los casos'))+' →</a>':''}
 function check(){
 let hits=0;rows.forEach((r,j)=>{let ok=s.p[j]===answer[j];hits+=Number(ok);$('hint'+j).textContent=ok?t('✓ Evidence supports this.','✓ Las pruebas lo respaldan.'):t(['Look for a promised benefit or a loss of freedom.','Which word praises or criticizes the spending?','Does this change who the survey can represent?','Who has firsthand access to that information?','Can the log show a cause or measure “best”?','Can you trace the number to the original measurement?'][i],['Busca un beneficio prometido o una pérdida de libertad.','¿Qué palabra elogia o critica el gasto?','¿Cambia a quién representa la encuesta?','¿Quién conoce ese dato de primera mano?','¿Puede el registro indicar una causa o medir lo “mejor”?','¿Puedes rastrear la cifra hasta la medición original?'][i])});

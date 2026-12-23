@@ -1,0 +1,527 @@
+[
+  {
+    "caseNo": 1,
+    "term": {
+      "en": "Framing",
+      "es": "Encuadre"
+    },
+    "def": {
+      "en": "Choosing which details to emphasize so readers see a story a certain way.",
+      "es": "Elegir qué detalles destacar para que el público vea una noticia de cierta manera."
+    },
+    "example": {
+      "en": "“Half the seats filled” and “Half the seats empty” describe the same crowd.",
+      "es": "«La mitad de las butacas ocupadas» y «La mitad de las butacas vacías» describen al mismo público."
+    },
+    "starter": {
+      "en": "The headline emphasizes ___ and leaves ___ in the background.",
+      "es": "El titular destaca ___ y deja ___ en segundo plano."
+    },
+    "slug": "md-framing",
+    "hint": false
+  },
+  {
+    "caseNo": 1,
+    "term": {
+      "en": "Critical",
+      "es": "Crítico"
+    },
+    "def": {
+      "en": "Expressing concern or pointing out a problem with a decision.",
+      "es": "Expresar preocupación o señalar un problema con una decisión."
+    },
+    "example": {
+      "en": "The new lunch schedule leaves too little time to eat.",
+      "es": "El nuevo horario de almuerzo deja muy poco tiempo para comer."
+    },
+    "starter": {
+      "en": "The writer questions ___ by saying ___.",
+      "es": "El autor cuestiona ___ al decir ___."
+    },
+    "slug": "md-critical",
+    "hint": true
+  },
+  {
+    "caseNo": 1,
+    "term": {
+      "en": "Descriptive",
+      "es": "Descriptivo"
+    },
+    "def": {
+      "en": "Reporting what happened without showing approval or disapproval.",
+      "es": "Contar lo ocurrido sin expresar aprobación ni rechazo."
+    },
+    "example": {
+      "en": "The school moved lunch to noon.",
+      "es": "La escuela cambió la hora del almuerzo al mediodía."
+    },
+    "starter": {
+      "en": "The headline reports ___ without judging ___.",
+      "es": "El titular informa sobre ___ sin juzgar ___."
+    },
+    "slug": "md-descriptive",
+    "hint": true
+  },
+  {
+    "caseNo": 1,
+    "term": {
+      "en": "Supportive",
+      "es": "A favor"
+    },
+    "def": {
+      "en": "Showing approval or drawing attention to a benefit.",
+      "es": "Mostrar aprobación o destacar un beneficio."
+    },
+    "example": {
+      "en": "The new lunch schedule finally gives us time to relax.",
+      "es": "Por fin el nuevo horario de almuerzo nos da tiempo para descansar."
+    },
+    "starter": {
+      "en": "The phrase ___ shows support for ___.",
+      "es": "La frase ___ muestra apoyo a ___."
+    },
+    "slug": "md-supportive",
+    "hint": false
+  },
+  {
+    "caseNo": 2,
+    "term": {
+      "en": "Loaded language",
+      "es": "Lenguaje emotivo"
+    },
+    "def": {
+      "en": "Words chosen to trigger strong feelings and steer a reaction.",
+      "es": "Palabras elegidas para provocar emociones intensas e influir en la reacción."
+    },
+    "example": {
+      "en": "“A swarm of visitors” sounds more threatening than “a group of visitors.”",
+      "es": "«Una invasión de visitantes» suena más amenazante que «un grupo de visitantes»."
+    },
+    "starter": {
+      "en": "Replacing ___ with ___ changes the feeling to ___.",
+      "es": "Cambiar ___ por ___ provoca una sensación de ___."
+    },
+    "slug": "md-loaded-language",
+    "hint": false
+  },
+  {
+    "caseNo": 2,
+    "term": {
+      "en": "Connotation",
+      "es": "Connotación"
+    },
+    "def": {
+      "en": "A feeling or idea a word suggests beyond its literal meaning.",
+      "es": "Una emoción o idea que una palabra sugiere más allá de su significado literal."
+    },
+    "example": {
+      "en": "“Cozy” and “cramped” can both describe a small room.",
+      "es": "«Acogedor» y «agobiante» pueden describir un cuarto pequeño."
+    },
+    "starter": {
+      "en": "The word ___ makes me think of ___.",
+      "es": "La palabra ___ me hace pensar en ___."
+    },
+    "slug": "m1-3-connotation-imani",
+    "hint": true
+  },
+  {
+    "caseNo": 2,
+    "term": {
+      "en": "Praise",
+      "es": "Elogio"
+    },
+    "def": {
+      "en": "Words that give someone credit for doing something well.",
+      "es": "Palabras que reconocen lo que alguien hizo bien."
+    },
+    "example": {
+      "en": "“The crew saved opening night” celebrates their work.",
+      "es": "«El equipo salvó el estreno» celebra su trabajo."
+    },
+    "starter": {
+      "en": "The speaker praises ___ for ___.",
+      "es": "La persona que habla elogia a ___ por ___."
+    },
+    "slug": "md-praise",
+    "hint": false
+  },
+  {
+    "caseNo": 2,
+    "term": {
+      "en": "Blame",
+      "es": "Culpa"
+    },
+    "def": {
+      "en": "Saying who or what is responsible for a problem.",
+      "es": "Señalar a quién o a qué se atribuye un problema."
+    },
+    "example": {
+      "en": "“The crew ruined the show” assigns responsibility for the failure.",
+      "es": "«El equipo arruinó la función» le atribuye la responsabilidad del fracaso."
+    },
+    "starter": {
+      "en": "The speaker blames ___ for ___.",
+      "es": "La persona que habla culpa a ___ de ___."
+    },
+    "slug": "md-blame",
+    "hint": false
+  },
+  {
+    "caseNo": 3,
+    "term": {
+      "en": "Bias by omission",
+      "es": "Sesgo por omisión"
+    },
+    "def": {
+      "en": "Leaving out information in a way that gives a misleading impression.",
+      "es": "Omitir información de modo que se cree una impresión engañosa."
+    },
+    "example": {
+      "en": "An ad promises free tickets but leaves out the required fee.",
+      "es": "Un anuncio promete entradas gratis pero omite el cargo obligatorio."
+    },
+    "starter": {
+      "en": "Leaving out ___ makes it seem like ___.",
+      "es": "Omitir ___ da la impresión de que ___."
+    },
+    "slug": "md-bias-by-omission",
+    "hint": "omission|omisión"
+  },
+  {
+    "caseNo": 3,
+    "term": {
+      "en": "Context",
+      "es": "Contexto"
+    },
+    "def": {
+      "en": "Background details that help you interpret a statement or number.",
+      "es": "Datos de fondo que ayudan a interpretar una afirmación o una cifra."
+    },
+    "example": {
+      "en": "Five minutes feels different in a race and during a movie.",
+      "es": "Cinco minutos se sienten distintos en una carrera y durante una película."
+    },
+    "starter": {
+      "en": "Knowing ___ changes how I understand ___.",
+      "es": "Saber ___ cambia mi forma de entender ___."
+    },
+    "slug": "m1-3-context-maya",
+    "hint": true
+  },
+  {
+    "caseNo": 3,
+    "term": {
+      "en": "Sample size",
+      "es": "Tamaño de la muestra"
+    },
+    "def": {
+      "en": "The number of people or items actually studied.",
+      "es": "La cantidad de personas o elementos que se estudiaron."
+    },
+    "example": {
+      "en": "A café invites 100 customers to rate a drink. If 32 reply, the sample size is 32.",
+      "es": "Un café invita a 100 clientes a evaluar una bebida. Si responden 32, el tamaño de la muestra es 32."
+    },
+    "starter": {
+      "en": "The sample size is ___ because ___ responded.",
+      "es": "El tamaño de la muestra es ___ porque respondieron ___."
+    },
+    "slug": "md-sample-size",
+    "hint": false
+  },
+  {
+    "caseNo": 3,
+    "term": {
+      "en": "Representation",
+      "es": "Representatividad"
+    },
+    "def": {
+      "en": "How well the people included reflect the larger group being discussed.",
+      "es": "Qué tan bien reflejan las personas incluidas al grupo del que se habla."
+    },
+    "example": {
+      "en": "A poll about all riders misses weekend riders if it runs only on weekdays.",
+      "es": "Una encuesta sobre todos los pasajeros excluye a quienes solo viajan los fines de semana si se hace de lunes a viernes."
+    },
+    "starter": {
+      "en": "The group may underrepresent ___ because ___.",
+      "es": "El grupo podría incluir a muy pocas personas de ___ porque ___."
+    },
+    "slug": "md-representation",
+    "hint": false
+  },
+  {
+    "caseNo": 4,
+    "term": {
+      "en": "Source selection",
+      "es": "Selección de fuentes"
+    },
+    "def": {
+      "en": "Choosing whose voices or records to include in a story.",
+      "es": "Elegir qué voces o documentos incluir en una noticia."
+    },
+    "example": {
+      "en": "A reporter covering a concert interviews a musician and a neighbor.",
+      "es": "Una periodista que cubre un concierto entrevista a un músico y a una vecina."
+    },
+    "starter": {
+      "en": "I chose ___ as a source because ___.",
+      "es": "Elegí a ___ como fuente porque ___."
+    },
+    "slug": "md-source-selection",
+    "hint": "selection|selección"
+  },
+  {
+    "caseNo": 4,
+    "term": {
+      "en": "Perspective",
+      "es": "Perspectiva"
+    },
+    "def": {
+      "en": "A way of seeing an issue shaped by experience or position.",
+      "es": "Una forma de ver un tema según la experiencia o la posición de cada persona."
+    },
+    "example": {
+      "en": "A drummer hears a great beat. A neighbor hears noise at bedtime.",
+      "es": "Un baterista oye un ritmo genial. Una vecina oye ruido a la hora de dormir."
+    },
+    "starter": {
+      "en": "From ___’s perspective, ___ matters because ___.",
+      "es": "Desde la perspectiva de ___, importa ___ porque ___."
+    },
+    "slug": "md-perspective",
+    "hint": true
+  },
+  {
+    "caseNo": 4,
+    "term": {
+      "en": "Firsthand knowledge",
+      "es": "Conocimiento directo"
+    },
+    "def": {
+      "en": "Information you gained by seeing, doing or experiencing something yourself.",
+      "es": "Información que obtuviste al ver, hacer o vivir algo en persona."
+    },
+    "example": {
+      "en": "The stage manager saw the lights go out during rehearsal.",
+      "es": "La encargada del escenario vio que se apagaron las luces durante el ensayo."
+    },
+    "starter": {
+      "en": "I can describe ___ firsthand because ___.",
+      "es": "Puedo describir ___ de primera mano porque ___."
+    },
+    "slug": "md-firsthand-knowledge",
+    "hint": false
+  },
+  {
+    "caseNo": 5,
+    "term": {
+      "en": "Fact",
+      "es": "Hecho"
+    },
+    "def": {
+      "en": "A statement that can be verified and is true.",
+      "es": "Una afirmación verdadera que se puede comprobar."
+    },
+    "example": {
+      "en": "A signed score sheet confirms the final score was 3–2.",
+      "es": "El acta firmada confirma que el marcador final fue 3 a 2."
+    },
+    "starter": {
+      "en": "I verified ___ by checking ___.",
+      "es": "Comprobé ___ al consultar ___."
+    },
+    "slug": "md-fact",
+    "hint": false
+  },
+  {
+    "caseNo": 5,
+    "term": {
+      "en": "Opinion",
+      "es": "Opinión"
+    },
+    "def": {
+      "en": "A personal belief, preference or judgment.",
+      "es": "Una creencia, preferencia o valoración personal."
+    },
+    "example": {
+      "en": "“The second half was thrilling” tells how a fan felt.",
+      "es": "«El segundo tiempo fue emocionante» expresa lo que sintió una aficionada."
+    },
+    "starter": {
+      "en": "I think ___ because ___.",
+      "es": "Opino que ___ porque ___."
+    },
+    "slug": "md-opinion",
+    "hint": true
+  },
+  {
+    "caseNo": 5,
+    "term": {
+      "en": "Evidence",
+      "es": "Evidencia"
+    },
+    "def": {
+      "en": "Information you can use to support or challenge a claim.",
+      "es": "Información que puedes usar para respaldar o cuestionar una afirmación."
+    },
+    "example": {
+      "en": "A replay shows whether the ball crossed the line.",
+      "es": "La repetición muestra si la pelota cruzó la línea."
+    },
+    "starter": {
+      "en": "The evidence ___ supports the claim that ___.",
+      "es": "La evidencia ___ respalda la afirmación de que ___."
+    },
+    "slug": "m2-11-evidence-maya",
+    "hint": true
+  },
+  {
+    "caseNo": 5,
+    "term": {
+      "en": "Causation",
+      "es": "Causalidad"
+    },
+    "def": {
+      "en": "A relationship in which one thing causes a change in another.",
+      "es": "Relación en la que una cosa provoca un cambio en otra."
+    },
+    "example": {
+      "en": "Turning off a working fan stops its motor.",
+      "es": "Apagar un ventilador que funciona detiene su motor."
+    },
+    "starter": {
+      "en": "To show that ___ caused ___, I would test ___.",
+      "es": "Para demostrar que ___ causó ___, pondría a prueba ___."
+    },
+    "slug": "md-causation",
+    "hint": false
+  },
+  {
+    "caseNo": 5,
+    "term": {
+      "en": "Correlation",
+      "es": "Correlación"
+    },
+    "def": {
+      "en": "A pattern in how two things change together. It does not prove that one caused the other.",
+      "es": "Patrón que muestra cómo varían dos cosas juntas. No demuestra que una haya causado la otra."
+    },
+    "example": {
+      "en": "On hotter days, both ice cream sales and pool visits rise.",
+      "es": "En días más calurosos aumentan las ventas de helado y las visitas a la piscina."
+    },
+    "starter": {
+      "en": "Both ___ and ___ changed. A possible third factor is ___.",
+      "es": "Cambiaron tanto ___ como ___. Otro posible factor es ___."
+    },
+    "slug": "md-correlation",
+    "hint": true
+  },
+  {
+    "caseNo": 6,
+    "term": {
+      "en": "Credibility",
+      "es": "Credibilidad"
+    },
+    "def": {
+      "en": "How much reason you have to trust a source on a specific topic.",
+      "es": "Qué razones tienes para confiar en una fuente sobre un tema específico."
+    },
+    "example": {
+      "en": "A gardener who kept planting records can explain when the seeds sprouted.",
+      "es": "Una jardinera que registró las siembras puede explicar cuándo brotaron las semillas."
+    },
+    "starter": {
+      "en": "I trust ___ on this topic because ___.",
+      "es": "Confío en ___ sobre este tema porque ___."
+    },
+    "slug": "m2-4-credibility-mateo",
+    "hint": true
+  },
+  {
+    "caseNo": 6,
+    "term": {
+      "en": "Primary source",
+      "es": "Fuente primaria"
+    },
+    "def": {
+      "en": "An original record or direct account relevant to your question.",
+      "es": "Un documento original o testimonio directo relacionado con tu pregunta."
+    },
+    "example": {
+      "en": "A gardener’s dated log records the first sprouts.",
+      "es": "El diario de la jardinera registra la fecha de los primeros brotes."
+    },
+    "starter": {
+      "en": "This is a primary source for ___ because ___.",
+      "es": "Esta es una fuente primaria para ___ porque ___."
+    },
+    "slug": "md-primary-source",
+    "hint": "primary|primaria"
+  },
+  {
+    "caseNo": 6,
+    "term": {
+      "en": "Secondary source",
+      "es": "Fuente secundaria"
+    },
+    "def": {
+      "en": "A source that explains or analyzes information from original sources.",
+      "es": "Una fuente que explica o analiza información de fuentes originales."
+    },
+    "example": {
+      "en": "A magazine compares the planting logs of three gardens.",
+      "es": "Una revista compara los registros de siembra de tres huertos."
+    },
+    "starter": {
+      "en": "This source interprets ___ to explain ___.",
+      "es": "Esta fuente interpreta ___ para explicar ___."
+    },
+    "slug": "md-secondary-source",
+    "hint": "secondary|secundaria"
+  },
+  {
+    "caseNo": 6,
+    "term": {
+      "en": "Verification",
+      "es": "Verificación"
+    },
+    "def": {
+      "en": "Checking whether a claim is accurate by tracing it to reliable evidence.",
+      "es": "Comprobar si una afirmación es correcta mediante pruebas confiables."
+    },
+    "example": {
+      "en": "I checked the concert date against the venue’s schedule.",
+      "es": "Comprobé la fecha del concierto en el calendario del teatro."
+    },
+    "starter": {
+      "en": "I checked ___ against ___ and found ___.",
+      "es": "Comparé ___ con ___ y descubrí ___."
+    },
+    "slug": "md-verification",
+    "hint": true
+  },
+  {
+    "caseNo": 6,
+    "term": {
+      "en": "Citation",
+      "es": "Cita de fuente"
+    },
+    "def": {
+      "en": "Credit that tells your audience where information came from so they can find it.",
+      "es": "Indicación de dónde viene la información para que el público pueda localizarla."
+    },
+    "example": {
+      "en": "A photo caption credits the city archive and lists the collection and year.",
+      "es": "El pie de foto menciona el archivo municipal, la colección y el año."
+    },
+    "starter": {
+      "en": "My source for ___ is ___, published in ___.",
+      "es": "Mi fuente para ___ es ___, publicada en ___."
+    },
+    "slug": "md-citation",
+    "hint": false
+  }
+]
