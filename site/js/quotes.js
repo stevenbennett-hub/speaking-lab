@@ -1568,12 +1568,12 @@ const related={
   "person": "Langston Hughes",
   "group": "black",
   "pic": {
-   "src": "media/heritage/b-28.webp",
+   "src": "media/quotes/portrait-35.jpg",
    "credit": "Carl Van Vechten",
-   "license": "No known copyright restrictions",
+   "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Langston_Hughes_by_Carl_Van_Vechten_Trim.jpg",
    "licenseUrl": "",
-   "resized": true
+   "title": "Langston Hughes by Carl Van Vechten Trim.jpg"
   }
  },
  "Steve Jobs": {
@@ -1581,18 +1581,26 @@ const related={
    "jobs",
    "Stanford commencement address",
    "Discurso de graduación en Stanford"
-  ]
+  ],
+  "pic": {
+   "src": "media/quotes/portrait-58.jpg",
+   "credit": "Matthew Yohe",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010_(cropped_6).jpg",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "title": "Steve Jobs Headshot 2010 (cropped 6).jpg"
+  }
  },
  "Barack Obama": {
   "person": "Barack Obama",
   "group": "black",
   "pic": {
-   "src": "media/heritage/b-16.webp",
+   "src": "media/quotes/portrait-05.jpg",
    "credit": "Official White House Photo by Pete Souza",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg",
    "licenseUrl": "",
-   "resized": true
+   "title": "President Barack Obama.jpg"
   },
   "tape": [
    "obama-2004",
@@ -1604,12 +1612,12 @@ const related={
   "person": "Maya Angelou",
   "group": "black",
   "pic": {
-   "src": "media/heritage/b-30.webp",
+   "src": "media/quotes/portrait-45.jpg",
    "credit": "Clinton Library",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Angelou_at_Clinton_inauguration_(cropped_2).jpg",
    "licenseUrl": "",
-   "resized": true
+   "title": "Angelou at Clinton inauguration (cropped 2).jpg"
   }
  },
  "Franklin D. Roosevelt": {
@@ -1617,25 +1625,41 @@ const related={
    "infamy",
    "“A Date Which Will Live in Infamy”",
    "“Una fecha que vivirá en la infamia”"
-  ]
+  ],
+  "pic": {
+   "src": "media/quotes/portrait-21.jpg",
+   "credit": "Leon Perskie",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:FDR-1944-Campaign-Portrait_(3x4_retouched,_cropped).jpg",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "title": "FDR-1944-Campaign-Portrait (3x4 retouched, cropped).jpg"
+  }
  },
  "Malala Yousafzai": {
   "tape": [
    "malala-un",
    "Speech to the UN Youth Assembly",
    "Discurso ante la Asamblea Juvenil de la ONU"
-  ]
+  ],
+  "pic": {
+   "src": "media/quotes/portrait-40.jpg",
+   "credit": "Jonathan Mazin",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Malala_at_the_2026_Nobel_Peace_Prize_Ceremony_(cropped).jpg",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "title": "Malala at the 2026 Nobel Peace Prize Ceremony (cropped).jpg"
+  }
  },
  "Martin Luther King Jr.": {
   "person": "Martin Luther King Jr.",
   "group": "black",
   "pic": {
-   "src": "media/heritage/b-3.webp",
-   "credit": "Yoichi Okamoto (1915–1985)",
+   "src": "media/quotes/portrait-43.jpg",
+   "credit": "Yoichi Okamoto",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Martin_Luther_King,_Jr._and_Lyndon_Johnson_(cropped).jpg",
    "licenseUrl": "",
-   "resized": true
+   "title": "Martin Luther King, Jr. and Lyndon Johnson (cropped).jpg"
   },
   "tape": [
    "mountaintop",
@@ -1647,12 +1671,12 @@ const related={
   "person": "Frederick Douglass",
   "group": "black",
   "pic": {
-   "src": "media/heritage/b-0.webp",
-   "credit": "George Kendall Warren (1834–1884)",
+   "src": "media/quotes/portrait-22.jpg",
+   "credit": "George Kendall Warren",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879)_(cropped).jpg",
    "licenseUrl": "",
-   "resized": true
+   "title": "Frederick Douglass (circa 1879) (cropped).jpg"
   },
   "tape": [
    "douglass",
@@ -1665,26 +1689,569 @@ const related={
    "moon",
    "“We Choose to Go to the Moon”",
    "“Elegimos ir a la Luna”"
-  ]
+  ],
+  "pic": {
+   "src": "media/quotes/portrait-33.jpg",
+   "credit": "Cecil W. Stoughton",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait.jpg",
+   "licenseUrl": "",
+   "title": "John F. Kennedy, White House color photo portrait.jpg"
+  }
  },
  "Abraham Lincoln": {
   "tape": [
    "gettysburg",
    "The Gettysburg Address",
    "El Discurso de Gettysburg"
-  ]
+  ],
+  "pic": {
+   "src": "media/quotes/portrait-00.jpg",
+   "credit": "Alexander Gardner",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg",
+   "licenseUrl": "",
+   "title": "Abraham Lincoln O-77 matte collodion print.jpg"
+  }
  },
  "Phillis Wheatley": {
   "person": "Phillis Wheatley",
   "group": "black",
   "pic": {
-   "src": "media/heritage/b-34.webp",
-   "credit": "Attributed to Scipio Moorhead",
+   "src": "media/quotes/portrait-51.jpg",
+   "credit": "Scipio Moorhead",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Phillis_Wheatley_frontispiece.jpg",
    "licenseUrl": "",
-   "resized": true,
-   "historic": true
+   "title": "Phillis Wheatley frontispiece.jpg"
+  }
+ },
+ "Alfred, Lord Tennyson": {
+  "pic": {
+   "src": "media/quotes/portrait-01.jpg",
+   "credit": "Elliott & Fry",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Alfred,_Lord_Tennyson_by_Elliott_%26_Fry_-_Original.jpg",
+   "licenseUrl": "",
+   "title": "Alfred, Lord Tennyson by Elliott & Fry - Original.jpg"
+  }
+ },
+ "Anne Bradstreet": {
+  "pic": {
+   "src": "media/quotes/portrait-02.jpg",
+   "credit": "Edmund H. Garrett",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Frontispiece_for_An_Account_of_Anne_Bradstreet_The_Puritan_Poetess,_and_Kindred_Topics,_edited_by_Colonel_Luther_Caldwell_(Boston,_1898)_(cropped).jpg",
+   "licenseUrl": "",
+   "title": "Frontispiece for An Account of Anne Bradstreet The Puritan Poetess, and Kindred Topics, edited by Colonel Luther Caldwell (Boston, 1898) (cropped).jpg"
+  }
+ },
+ "Arthur Conan Doyle": {
+  "pic": {
+   "src": "media/quotes/portrait-03.png",
+   "credit": "Walter Benington",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Arthur_Conan_Doyle_by_Walter_Benington,_1914.png",
+   "licenseUrl": "",
+   "title": "Arthur Conan Doyle by Walter Benington, 1914.png"
+  }
+ },
+ "Audre Lorde": {
+  "pic": {
+   "src": "media/quotes/portrait-04.jpg",
+   "credit": "Eric Stephen Jacobs",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Audre_Lorde,_1970%E2%80%931978.jpg",
+   "licenseUrl": "",
+   "title": "Audre Lorde, 1970–1978.jpg"
+  }
+ },
+ "Benjamin Franklin": {
+  "pic": {
+   "src": "media/quotes/portrait-06.jpg",
+   "credit": "Joseph-Siffred Duplessis",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Joseph_Siffrein_Duplessis_-_Benjamin_Franklin_-_Google_Art_Project.jpg",
+   "licenseUrl": "",
+   "title": "Joseph Siffrein Duplessis - Benjamin Franklin - Google Art Project.jpg"
+  }
+ },
+ "Bill Clinton": {
+  "pic": {
+   "src": "media/quotes/portrait-07.jpg",
+   "credit": "Bob McNeely, The White House",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Bill_Clinton.jpg",
+   "licenseUrl": "",
+   "title": "Bill Clinton.jpg"
+  }
+ },
+ "Carl Sandburg": {
+  "pic": {
+   "src": "media/quotes/portrait-08.jpg",
+   "credit": "Al Ravenna, World Telegram staff photographer",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Carl_Sandburg_NYWTS.jpg",
+   "licenseUrl": "",
+   "title": "Carl Sandburg NYWTS.jpg"
+  }
+ },
+ "Charles Dickens": {
+  "pic": {
+   "src": "media/quotes/portrait-09.jpg",
+   "credit": "Jeremiah Gurney",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Dickens_Gurney_head.jpg",
+   "licenseUrl": "",
+   "title": "Dickens Gurney head.jpg"
+  }
+ },
+ "Christina Rossetti": {
+  "pic": {
+   "src": "media/quotes/portrait-10.jpg",
+   "credit": "Dante Gabriel Rossetti",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Christina_Rossetti_4.jpg",
+   "licenseUrl": "",
+   "title": "Christina Rossetti 4.jpg"
+  }
+ },
+ "Claude McKay": {
+  "pic": {
+   "src": "media/quotes/portrait-11.jpg",
+   "credit": "James L. Allen",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Claude_McKay_James_L._Allen_Portrait_Edit.jpg",
+   "licenseUrl": "",
+   "title": "Claude McKay James L. Allen Portrait Edit.jpg"
+  }
+ },
+ "Derek Walcott": {
+  "pic": {
+   "src": "media/quotes/portrait-12.jpg",
+   "credit": "Bert Nienhuis",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Derek_Walcott.jpg",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "title": "Derek Walcott.jpg"
+  }
+ },
+ "Dwight D. Eisenhower": {
+  "pic": {
+   "src": "media/quotes/portrait-13.jpg",
+   "credit": "White House",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Dwight_D._Eisenhower,_official_photo_portrait,_May_29,_1959.jpg",
+   "licenseUrl": "",
+   "title": "Dwight D. Eisenhower, official photo portrait, May 29, 1959.jpg"
+  }
+ },
+ "Earl Warren": {
+  "pic": {
+   "src": "media/quotes/portrait-14.jpg",
+   "credit": "Harris & Ewing photography firm",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Earl_Warren.jpg",
+   "licenseUrl": "",
+   "title": "Earl Warren.jpg"
+  }
+ },
+ "Edna St. Vincent Millay": {
+  "pic": {
+   "src": "media/quotes/portrait-15.jpg",
+   "credit": "Carl Van Vechten",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Edna_St._Vincent_Millay_1933_by_Carl_van_Vechten_Retouched.jpg",
+   "licenseUrl": "",
+   "title": "Edna St. Vincent Millay 1933 by Carl van Vechten Retouched.jpg"
+  }
+ },
+ "Ellen Johnson Sirleaf": {
+  "pic": {
+   "src": "media/quotes/portrait-16.jpg",
+   "credit": "PMO Barbados",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Ellen_Johnson-Sirleaf_(2022)_(cropped).jpg",
+   "licenseUrl": "",
+   "title": "Ellen Johnson-Sirleaf (2022) (cropped).jpg"
+  }
+ },
+ "Emily Dickinson": {
+  "pic": {
+   "src": "media/quotes/portrait-17.png",
+   "credit": "Unknown",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Black-white_photograph_of_Emily_Dickinson2.png",
+   "licenseUrl": "",
+   "title": "Black-white photograph of Emily Dickinson2.png"
+  }
+ },
+ "Emma Lazarus": {
+  "pic": {
+   "src": "media/quotes/portrait-18.jpg",
+   "credit": "T. Johnson and W. Kurtz",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Emmalazarusengraving.jpg",
+   "licenseUrl": "",
+   "title": "Emmalazarusengraving.jpg"
+  }
+ },
+ "Frances Ellen Watkins Harper": {
+  "pic": {
+   "src": "media/quotes/portrait-19.jpg",
+   "credit": "Internet Archive Book Images",
+   "license": "No known copyright restrictions",
+   "page": "https://commons.wikimedia.org/wiki/File:Women_of_distinction_-_remarkable_in_works_and_invincible_in_character_(1893)_(14598047448).jpg",
+   "licenseUrl": "https://www.flickr.com/commons/usage/",
+   "title": "Women of distinction - remarkable in works and invincible in character (1893) (14598047448).jpg"
+  }
+ },
+ "Francis Bacon": {
+  "pic": {
+   "src": "media/quotes/portrait-20.jpg",
+   "credit": "Paul van Somer I / Formerly attributed to Frans Pourbus the Younger",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Somer_Francis_Bacon.jpg",
+   "licenseUrl": "",
+   "title": "Somer Francis Bacon.jpg"
+  }
+ },
+ "George H. W. Bush": {
+  "pic": {
+   "src": "media/quotes/portrait-23.jpg",
+   "credit": "David Valdez",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:George_H._W._Bush_presidential_portrait_(cropped_5).jpg",
+   "licenseUrl": "",
+   "title": "George H. W. Bush presidential portrait (cropped 5).jpg"
+  }
+ },
+ "Georgia Douglas Johnson": {
+  "pic": {
+   "src": "media/quotes/portrait-24.jpg",
+   "credit": "Cornelius Marion Battey",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Georgia_Douglas_Johnson_on_Crisis-cover-Mar-1920-B_(cropped).jpg",
+   "licenseUrl": "",
+   "title": "Georgia Douglas Johnson on Crisis-cover-Mar-1920-B (cropped).jpg"
+  }
+ },
+ "H. G. Wells": {
+  "pic": {
+   "src": "media/quotes/portrait-25.jpg",
+   "credit": "George Charles Beresford",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:H.G._Wells_by_Beresford.jpg",
+   "licenseUrl": "",
+   "title": "H.G. Wells by Beresford.jpg"
+  }
+ },
+ "H.D. (Hilda Doolittle)": {
+  "pic": {
+   "src": "media/quotes/portrait-26.jpg",
+   "credit": "Man Ray",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:H.D._in_Tendencies_in_Modern_American_Poetry,_1917_-_cropped.jpg",
+   "licenseUrl": "",
+   "title": "H.D. in Tendencies in Modern American Poetry, 1917 - cropped.jpg"
+  }
+ },
+ "Harry S. Truman": {
+  "pic": {
+   "src": "media/quotes/portrait-27.jpg",
+   "credit": "National Archives and Records Administration. Office of Presidential Libraries. Harry S. Truman Library.",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:TRUMAN_58-766-06_(cropped).jpg",
+   "licenseUrl": "",
+   "title": "TRUMAN 58-766-06 (cropped).jpg"
+  }
+ },
+ "Henry David Thoreau": {
+  "pic": {
+   "src": "media/quotes/portrait-28.jpg",
+   "credit": "Benjamin D. Maxham active 1848 - 1858",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Benjamin_D._Maxham_-_Henry_David_Thoreau_-_Restored.jpg",
+   "licenseUrl": "",
+   "title": "Benjamin D. Maxham - Henry David Thoreau - Restored.jpg"
+  }
+ },
+ "Henry Wadsworth Longfellow": {
+  "pic": {
+   "src": "media/quotes/portrait-29.jpg",
+   "credit": "Julia Margaret Cameron",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Henry_Wadsworth_Longfellow,_photographed_by_Julia_Margaret_Cameron_in_1868.jpg",
+   "licenseUrl": "",
+   "title": "Henry Wadsworth Longfellow, photographed by Julia Margaret Cameron in 1868.jpg"
+  }
+ },
+ "J. K. Rowling": {
+  "pic": {
+   "src": "media/quotes/portrait-30.jpg",
+   "credit": "Daniel Ogren",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:J._K._Rowling_2010.jpg",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "title": "J. K. Rowling 2010.jpg"
+  }
+ },
+ "Jane Austen": {
+  "pic": {
+   "src": "media/quotes/portrait-31.jpg",
+   "credit": "Cassandra Austen",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:CassandraAusten-JaneAusten(c.1810)_hires.jpg",
+   "licenseUrl": "",
+   "title": "CassandraAusten-JaneAusten(c.1810) hires.jpg"
+  }
+ },
+ "John Clare": {
+  "pic": {
+   "src": "media/quotes/portrait-32.jpg",
+   "credit": "William Hilton",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:John_Clare.jpg",
+   "licenseUrl": "",
+   "title": "John Clare.jpg"
+  }
+ },
+ "Jules Verne": {
+  "pic": {
+   "src": "media/quotes/portrait-34.jpg",
+   "credit": "Étienne Carjat / Adam Cuerden",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Jules_Verne_by_%C3%89tienne_Carjat.jpg",
+   "licenseUrl": "",
+   "title": "Jules Verne by Étienne Carjat.jpg"
+  }
+ },
+ "Lewis Carroll": {
+  "pic": {
+   "src": "media/quotes/portrait-36.jpg",
+   "credit": "Lewis Carroll",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:LewisCarrollSelfPhoto.jpg",
+   "licenseUrl": "",
+   "title": "LewisCarrollSelfPhoto.jpg"
+  }
+ },
+ "Li-Young Lee": {
+  "pic": {
+   "src": "media/quotes/portrait-37.jpg",
+   "credit": "Slowking4",
+   "license": "GFDL 1.2",
+   "page": "https://commons.wikimedia.org/wiki/File:Li-Young_Lee_7271417.jpg",
+   "licenseUrl": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+   "title": "Li-Young Lee 7271417.jpg",
+   "fdl": "                GNU Free Documentation License\n                  Version 1.2, November 2002\n\n\n Copyright (C) 2000,2001,2002  Free Software Foundation, Inc.\n     <https://fsf.org/>\n Everyone is permitted to copy and distribute verbatim copies\n of this license document, but changing it is not allowed.\n\n\n0. PREAMBLE\n\nThe purpose of this License is to make a manual, textbook, or other\nfunctional and useful document \"free\" in the sense of freedom: to\nassure everyone the effective freedom to copy and redistribute it,\nwith or without modifying it, either commercially or noncommercially.\nSecondarily, this License preserves for the author and publisher a way\nto get credit for their work, while not being considered responsible\nfor modifications made by others.\n\nThis License is a kind of \"copyleft\", which means that derivative\nworks of the document must themselves be free in the same sense.  It\ncomplements the GNU General Public License, which is a copyleft\nlicense designed for free software.\n\nWe have designed this License in order to use it for manuals for free\nsoftware, because free software needs free documentation: a free\nprogram should come with manuals providing the same freedoms that the\nsoftware does.  But this License is not limited to software manuals;\nit can be used for any textual work, regardless of subject matter or\nwhether it is published as a printed book.  We recommend this License\nprincipally for works whose purpose is instruction or reference.\n\n\n1. APPLICABILITY AND DEFINITIONS\n\nThis License applies to any manual or other work, in any medium, that\ncontains a notice placed by the copyright holder saying it can be\ndistributed under the terms of this License.  Such a notice grants a\nworld-wide, royalty-free license, unlimited in duration, to use that\nwork under the conditions stated herein.  The \"Document\", below,\nrefers to any such manual or work.  Any member of the public is a\nlicensee, and is addressed as \"you\".  You accept the license if you\ncopy, modify or distribute the work in a way requiring permission\nunder copyright law.\n\nA \"Modified Version\" of the Document means any work containing the\nDocument or a portion of it, either copied verbatim, or with\nmodifications and/or translated into another language.\n\nA \"Secondary Section\" is a named appendix or a front-matter section of\nthe Document that deals exclusively with the relationship of the\npublishers or authors of the Document to the Document's overall subject\n(or to related matters) and contains nothing that could fall directly\nwithin that overall subject.  (Thus, if the Document is in part a\ntextbook of mathematics, a Secondary Section may not explain any\nmathematics.)  The relationship could be a matter of historical\nconnection with the subject or with related matters, or of legal,\ncommercial, philosophical, ethical or political position regarding\nthem.\n\nThe \"Invariant Sections\" are certain Secondary Sections whose titles\nare designated, as being those of Invariant Sections, in the notice\nthat says that the Document is released under this License.  If a\nsection does not fit the above definition of Secondary then it is not\nallowed to be designated as Invariant.  The Document may contain zero\nInvariant Sections.  If the Document does not identify any Invariant\nSections then there are none.\n\nThe \"Cover Texts\" are certain short passages of text that are listed,\nas Front-Cover Texts or Back-Cover Texts, in the notice that says that\nthe Document is released under this License.  A Front-Cover Text may\nbe at most 5 words, and a Back-Cover Text may be at most 25 words.\n\nA \"Transparent\" copy of the Document means a machine-readable copy,\nrepresented in a format whose specification is available to the\ngeneral public, that is suitable for revising the document\nstraightforwardly with generic text editors or (for images composed of\npixels) generic paint programs or (for drawings) some widely available\ndrawing editor, and that is suitable for input to text formatters or\nfor automatic translation to a variety of formats suitable for input\nto text formatters.  A copy made in an otherwise Transparent file\nformat whose markup, or absence of markup, has been arranged to thwart\nor discourage subsequent modification by readers is not Transparent.\nAn image format is not Transparent if used for any substantial amount\nof text.  A copy that is not \"Transparent\" is called \"Opaque\".\n\nExamples of suitable formats for Transparent copies include plain\nASCII without markup, Texinfo input format, LaTeX input format, SGML\nor XML using a publicly available DTD, and standard-conforming simple\nHTML, PostScript or PDF designed for human modification.  Examples of\ntransparent image formats include PNG, XCF and JPG.  Opaque formats\ninclude proprietary formats that can be read and edited only by\nproprietary word processors, SGML or XML for which the DTD and/or\nprocessing tools are not generally available, and the\nmachine-generated HTML, PostScript or PDF produced by some word\nprocessors for output purposes only.\n\nThe \"Title Page\" means, for a printed book, the title page itself,\nplus such following pages as are needed to hold, legibly, the material\nthis License requires to appear in the title page.  For works in\nformats which do not have any title page as such, \"Title Page\" means\nthe text near the most prominent appearance of the work's title,\npreceding the beginning of the body of the text.\n\nA section \"Entitled XYZ\" means a named subunit of the Document whose\ntitle either is precisely XYZ or contains XYZ in parentheses following\ntext that translates XYZ in another language.  (Here XYZ stands for a\nspecific section name mentioned below, such as \"Acknowledgements\",\n\"Dedications\", \"Endorsements\", or \"History\".)  To \"Preserve the Title\"\nof such a section when you modify the Document means that it remains a\nsection \"Entitled XYZ\" according to this definition.\n\nThe Document may include Warranty Disclaimers next to the notice which\nstates that this License applies to the Document.  These Warranty\nDisclaimers are considered to be included by reference in this\nLicense, but only as regards disclaiming warranties: any other\nimplication that these Warranty Disclaimers may have is void and has\nno effect on the meaning of this License.\n\n\n2. VERBATIM COPYING\n\nYou may copy and distribute the Document in any medium, either\ncommercially or noncommercially, provided that this License, the\ncopyright notices, and the license notice saying this License applies\nto the Document are reproduced in all copies, and that you add no other\nconditions whatsoever to those of this License.  You may not use\ntechnical measures to obstruct or control the reading or further\ncopying of the copies you make or distribute.  However, you may accept\ncompensation in exchange for copies.  If you distribute a large enough\nnumber of copies you must also follow the conditions in section 3.\n\nYou may also lend copies, under the same conditions stated above, and\nyou may publicly display copies.\n\n\n3. COPYING IN QUANTITY\n\nIf you publish printed copies (or copies in media that commonly have\nprinted covers) of the Document, numbering more than 100, and the\nDocument's license notice requires Cover Texts, you must enclose the\ncopies in covers that carry, clearly and legibly, all these Cover\nTexts: Front-Cover Texts on the front cover, and Back-Cover Texts on\nthe back cover.  Both covers must also clearly and legibly identify\nyou as the publisher of these copies.  The front cover must present\nthe full title with all words of the title equally prominent and\nvisible.  You may add other material on the covers in addition.\nCopying with changes limited to the covers, as long as they preserve\nthe title of the Document and satisfy these conditions, can be treated\nas verbatim copying in other respects.\n\nIf the required texts for either cover are too voluminous to fit\nlegibly, you should put the first ones listed (as many as fit\nreasonably) on the actual cover, and continue the rest onto adjacent\npages.\n\nIf you publish or distribute Opaque copies of the Document numbering\nmore than 100, you must either include a machine-readable Transparent\ncopy along with each Opaque copy, or state in or with each Opaque copy\na computer-network location from which the general network-using\npublic has access to download using public-standard network protocols\na complete Transparent copy of the Document, free of added material.\nIf you use the latter option, you must take reasonably prudent steps,\nwhen you begin distribution of Opaque copies in quantity, to ensure\nthat this Transparent copy will remain thus accessible at the stated\nlocation until at least one year after the last time you distribute an\nOpaque copy (directly or through your agents or retailers) of that\nedition to the public.\n\nIt is requested, but not required, that you contact the authors of the\nDocument well before redistributing any large number of copies, to give\nthem a chance to provide you with an updated version of the Document.\n\n\n4. MODIFICATIONS\n\nYou may copy and distribute a Modified Version of the Document under\nthe conditions of sections 2 and 3 above, provided that you release\nthe Modified Version under precisely this License, with the Modified\nVersion filling the role of the Document, thus licensing distribution\nand modification of the Modified Version to whoever possesses a copy\nof it.  In addition, you must do these things in the Modified Version:\n\nA. Use in the Title Page (and on the covers, if any) a title distinct\n   from that of the Document, and from those of previous versions\n   (which should, if there were any, be listed in the History section\n   of the Document).  You may use the same title as a previous version\n   if the original publisher of that version gives permission.\nB. List on the Title Page, as authors, one or more persons or entities\n   responsible for authorship of the modifications in the Modified\n   Version, together with at least five of the principal authors of the\n   Document (all of its principal authors, if it has fewer than five),\n   unless they release you from this requirement.\nC. State on the Title page the name of the publisher of the\n   Modified Version, as the publisher.\nD. Preserve all the copyright notices of the Document.\nE. Add an appropriate copyright notice for your modifications\n   adjacent to the other copyright notices.\nF. Include, immediately after the copyright notices, a license notice\n   giving the public permission to use the Modified Version under the\n   terms of this License, in the form shown in the Addendum below.\nG. Preserve in that license notice the full lists of Invariant Sections\n   and required Cover Texts given in the Document's license notice.\nH. Include an unaltered copy of this License.\nI. Preserve the section Entitled \"History\", Preserve its Title, and add\n   to it an item stating at least the title, year, new authors, and\n   publisher of the Modified Version as given on the Title Page.  If\n   there is no section Entitled \"History\" in the Document, create one\n   stating the title, year, authors, and publisher of the Document as\n   given on its Title Page, then add an item describing the Modified\n   Version as stated in the previous sentence.\nJ. Preserve the network location, if any, given in the Document for\n   public access to a Transparent copy of the Document, and likewise\n   the network locations given in the Document for previous versions\n   it was based on.  These may be placed in the \"History\" section.\n   You may omit a network location for a work that was published at\n   least four years before the Document itself, or if the original\n   publisher of the version it refers to gives permission.\nK. For any section Entitled \"Acknowledgements\" or \"Dedications\",\n   Preserve the Title of the section, and preserve in the section all\n   the substance and tone of each of the contributor acknowledgements\n   and/or dedications given therein.\nL. Preserve all the Invariant Sections of the Document,\n   unaltered in their text and in their titles.  Section numbers\n   or the equivalent are not considered part of the section titles.\nM. Delete any section Entitled \"Endorsements\".  Such a section\n   may not be included in the Modified Version.\nN. Do not retitle any existing section to be Entitled \"Endorsements\"\n   or to conflict in title with any Invariant Section.\nO. Preserve any Warranty Disclaimers.\n\nIf the Modified Version includes new front-matter sections or\nappendices that qualify as Secondary Sections and contain no material\ncopied from the Document, you may at your option designate some or all\nof these sections as invariant.  To do this, add their titles to the\nlist of Invariant Sections in the Modified Version's license notice.\nThese titles must be distinct from any other section titles.\n\nYou may add a section Entitled \"Endorsements\", provided it contains\nnothing but endorsements of your Modified Version by various\nparties--for example, statements of peer review or that the text has\nbeen approved by an organization as the authoritative definition of a\nstandard.\n\nYou may add a passage of up to five words as a Front-Cover Text, and a\npassage of up to 25 words as a Back-Cover Text, to the end of the list\nof Cover Texts in the Modified Version.  Only one passage of\nFront-Cover Text and one of Back-Cover Text may be added by (or\nthrough arrangements made by) any one entity.  If the Document already\nincludes a cover text for the same cover, previously added by you or\nby arrangement made by the same entity you are acting on behalf of,\nyou may not add another; but you may replace the old one, on explicit\npermission from the previous publisher that added the old one.\n\nThe author(s) and publisher(s) of the Document do not by this License\ngive permission to use their names for publicity for or to assert or\nimply endorsement of any Modified Version.\n\n\n5. COMBINING DOCUMENTS\n\nYou may combine the Document with other documents released under this\nLicense, under the terms defined in section 4 above for modified\nversions, provided that you include in the combination all of the\nInvariant Sections of all of the original documents, unmodified, and\nlist them all as Invariant Sections of your combined work in its\nlicense notice, and that you preserve all their Warranty Disclaimers.\n\nThe combined work need only contain one copy of this License, and\nmultiple identical Invariant Sections may be replaced with a single\ncopy.  If there are multiple Invariant Sections with the same name but\ndifferent contents, make the title of each such section unique by\nadding at the end of it, in parentheses, the name of the original\nauthor or publisher of that section if known, or else a unique number.\nMake the same adjustment to the section titles in the list of\nInvariant Sections in the license notice of the combined work.\n\nIn the combination, you must combine any sections Entitled \"History\"\nin the various original documents, forming one section Entitled\n\"History\"; likewise combine any sections Entitled \"Acknowledgements\",\nand any sections Entitled \"Dedications\".  You must delete all sections\nEntitled \"Endorsements\".\n\n\n6. COLLECTIONS OF DOCUMENTS\n\nYou may make a collection consisting of the Document and other documents\nreleased under this License, and replace the individual copies of this\nLicense in the various documents with a single copy that is included in\nthe collection, provided that you follow the rules of this License for\nverbatim copying of each of the documents in all other respects.\n\nYou may extract a single document from such a collection, and distribute\nit individually under this License, provided you insert a copy of this\nLicense into the extracted document, and follow this License in all\nother respects regarding verbatim copying of that document.\n\n\n7. AGGREGATION WITH INDEPENDENT WORKS\n\nA compilation of the Document or its derivatives with other separate\nand independent documents or works, in or on a volume of a storage or\ndistribution medium, is called an \"aggregate\" if the copyright\nresulting from the compilation is not used to limit the legal rights\nof the compilation's users beyond what the individual works permit.\nWhen the Document is included in an aggregate, this License does not\napply to the other works in the aggregate which are not themselves\nderivative works of the Document.\n\nIf the Cover Text requirement of section 3 is applicable to these\ncopies of the Document, then if the Document is less than one half of\nthe entire aggregate, the Document's Cover Texts may be placed on\ncovers that bracket the Document within the aggregate, or the\nelectronic equivalent of covers if the Document is in electronic form.\nOtherwise they must appear on printed covers that bracket the whole\naggregate.\n\n\n8. TRANSLATION\n\nTranslation is considered a kind of modification, so you may\ndistribute translations of the Document under the terms of section 4.\nReplacing Invariant Sections with translations requires special\npermission from their copyright holders, but you may include\ntranslations of some or all Invariant Sections in addition to the\noriginal versions of these Invariant Sections.  You may include a\ntranslation of this License, and all the license notices in the\nDocument, and any Warranty Disclaimers, provided that you also include\nthe original English version of this License and the original versions\nof those notices and disclaimers.  In case of a disagreement between\nthe translation and the original version of this License or a notice\nor disclaimer, the original version will prevail.\n\nIf a section in the Document is Entitled \"Acknowledgements\",\n\"Dedications\", or \"History\", the requirement (section 4) to Preserve\nits Title (section 1) will typically require changing the actual\ntitle.\n\n\n9. TERMINATION\n\nYou may not copy, modify, sublicense, or distribute the Document except\nas expressly provided for under this License.  Any other attempt to\ncopy, modify, sublicense or distribute the Document is void, and will\nautomatically terminate your rights under this License.  However,\nparties who have received copies, or rights, from you under this\nLicense will not have their licenses terminated so long as such\nparties remain in full compliance.\n\n\n10. FUTURE REVISIONS OF THIS LICENSE\n\nThe Free Software Foundation may publish new, revised versions\nof the GNU Free Documentation License from time to time.  Such new\nversions will be similar in spirit to the present version, but may\ndiffer in detail to address new problems or concerns.  See\nhttps://www.gnu.org/licenses/.\n\nEach version of the License is given a distinguishing version number.\nIf the Document specifies that a particular numbered version of this\nLicense \"or any later version\" applies to it, you have the option of\nfollowing the terms and conditions either of that specified version or\nof any later version that has been published (not as a draft) by the\nFree Software Foundation.  If the Document does not specify a version\nnumber of this License, you may choose any version ever published (not\nas a draft) by the Free Software Foundation.\n\n\nADDENDUM: How to use this License for your documents\n\nTo use this License in a document you have written, include a copy of\nthe License in the document and put the following copyright and\nlicense notices just after the title page:\n\n    Copyright (c)  YEAR  YOUR NAME.\n    Permission is granted to copy, distribute and/or modify this document\n    under the terms of the GNU Free Documentation License, Version 1.2\n    or any later version published by the Free Software Foundation;\n    with no Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.\n    A copy of the license is included in the section entitled \"GNU\n    Free Documentation License\".\n\nIf you have Invariant Sections, Front-Cover Texts and Back-Cover Texts,\nreplace the \"with...Texts.\" line with this:\n\n    with the Invariant Sections being LIST THEIR TITLES, with the\n    Front-Cover Texts being LIST, and with the Back-Cover Texts being LIST.\n\nIf you have Invariant Sections without Cover Texts, or some other\ncombination of the three, merge those two alternatives to suit the\nsituation.\n\nIf your document contains nontrivial examples of program code, we\nrecommend releasing these examples in parallel under your choice of\nfree software license, such as the GNU General Public License,\nto permit their use in free software.\n"
+  }
+ },
+ "Louisa May Alcott": {
+  "pic": {
+   "src": "media/quotes/portrait-38.jpg",
+   "credit": "Warren’s Portraits, Boston · restoration by Adam Cuerden",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Louisa_May_Alcott,_c._1870_-_Warren%27s_Portraits,_Boston.jpg",
+   "licenseUrl": "",
+   "title": "Louisa May Alcott, c. 1870 - Warren's Portraits, Boston.jpg"
+  }
+ },
+ "Lucille Clifton": {
+  "pic": {
+   "src": "media/quotes/portrait-39.png",
+   "credit": "Ria",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lucille_Clifton_reading_her_poem_%27Homage_to_Hips%27.png",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "title": "Lucille Clifton reading her poem 'Homage to Hips'.png"
+  }
+ },
+ "Margaret Walker": {
+  "pic": {
+   "src": "media/quotes/portrait-41.jpg",
+   "credit": "Schlesinger Library, RIAS, Harvard University",
+   "license": "No known copyright restrictions",
+   "page": "https://commons.wikimedia.org/wiki/File:Margaret_Alexander_(13270304753).jpg",
+   "licenseUrl": "https://www.flickr.com/commons/usage/",
+   "title": "Margaret Alexander (13270304753).jpg"
+  }
+ },
+ "Mark Twain": {
+  "pic": {
+   "src": "media/quotes/portrait-42.jpg",
+   "credit": "A.F. Bradley, New York",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Mark_Twain_by_AF_Bradley_(cropped_2).jpg",
+   "licenseUrl": "",
+   "title": "Mark Twain by AF Bradley (cropped 2).jpg"
+  }
+ },
+ "Mary Shelley": {
+  "pic": {
+   "src": "media/quotes/portrait-44.jpg",
+   "credit": "Richard Rothwell",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Mary_Wollstonecraft_Shelley_Rothwell.tif",
+   "licenseUrl": "",
+   "title": "Mary Wollstonecraft Shelley Rothwell.tif"
+  }
+ },
+ "Michelle Obama": {
+  "pic": {
+   "src": "media/quotes/portrait-46.jpg",
+   "credit": "Official White House Photo by Chuck Kennedy",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Michelle_Obama_2013_official_portrait.jpg",
+   "licenseUrl": "",
+   "title": "Michelle Obama 2013 official portrait.jpg"
+  }
+ },
+ "Naomi Shihab Nye": {
+  "pic": {
+   "src": "media/quotes/portrait-47.jpg",
+   "credit": "Larry D. Moore",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Naomi_Shihab_Nye_2024_Texas_Book_Festival.jpg",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "title": "Naomi Shihab Nye 2024 Texas Book Festival.jpg"
+  }
+ },
+ "Oscar Wilde": {
+  "pic": {
+   "src": "media/quotes/portrait-48.jpg",
+   "credit": "Napoleon Sarony / Adam Cuerden",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Oscar_Wilde_by_Napoleon_Sarony._Three-quarter-length_photograph,_seated_(cropped).jpg",
+   "licenseUrl": "",
+   "title": "Oscar Wilde by Napoleon Sarony. Three-quarter-length photograph, seated (cropped).jpg"
+  }
+ },
+ "Paul Laurence Dunbar": {
+  "pic": {
+   "src": "media/quotes/portrait-49.jpg",
+   "credit": "The African-American Experience in Ohio, 1850-1920",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Paul_Laurence_Dunbar_circa_1890.jpg",
+   "licenseUrl": "",
+   "title": "Paul Laurence Dunbar circa 1890.jpg"
+  }
+ },
+ "Percy Bysshe Shelley": {
+  "pic": {
+   "src": "media/quotes/portrait-50.jpg",
+   "credit": "After Amelia Curran",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Percy_Bysshe_Shelley_by_Alfred_Clint.jpg",
+   "licenseUrl": "",
+   "title": "Percy Bysshe Shelley by Alfred Clint.jpg"
+  }
+ },
+ "Ralph Waldo Emerson": {
+  "pic": {
+   "src": "media/quotes/portrait-52.jpg",
+   "credit": "Josiah Johnson Hawes",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Ralph_Waldo_Emerson_by_Josiah_Johnson_Hawes_1857.jpg",
+   "licenseUrl": "",
+   "title": "Ralph Waldo Emerson by Josiah Johnson Hawes 1857.jpg"
+  }
+ },
+ "Robert Frost": {
+  "pic": {
+   "src": "media/quotes/portrait-53.jpg",
+   "credit": "Walter Albertin, World Telegram staff photographer",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Robert_Frost_NYWTS_4.jpg",
+   "licenseUrl": "",
+   "title": "Robert Frost NYWTS 4.jpg"
+  }
+ },
+ "Robert Hayden": {
+  "pic": {
+   "src": "media/quotes/portrait-54.jpg",
+   "ai": true,
+   "credit": "Speaking Lab · OpenAI ImageGen"
+  }
+ },
+ "Robert Herrick": {
+  "pic": {
+   "src": "media/quotes/portrait-55.jpg",
+   "credit": "Edward Everett Hale (April 3, 1822 – June 10, 1909)",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Robert_Herrick_(poet)_(cropped).jpg",
+   "licenseUrl": "",
+   "title": "Robert Herrick (poet) (cropped).jpg"
+  }
+ },
+ "Rudyard Kipling": {
+  "pic": {
+   "src": "media/quotes/portrait-56.jpg",
+   "credit": "Elliott & Fry",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Rudyard_Kipling_(portrait).jpg",
+   "licenseUrl": "",
+   "title": "Rudyard Kipling (portrait).jpg"
+  }
+ },
+ "Sara Teasdale": {
+  "pic": {
+   "src": "media/quotes/portrait-57.jpg",
+   "credit": "Creator: Gerhard Sisters",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Sara_Teasdale._Photograph_by_Gerhard_Sisters,_ca._1910_Missouri_History_Museum_Photograph_and_Print_Collection._Portraits_n21492.jpg",
+   "licenseUrl": "",
+   "title": "Sara Teasdale. Photograph by Gerhard Sisters, ca. 1910 Missouri History Museum Photograph and Print Collection. Portraits n21492.jpg"
+  }
+ },
+ "Walt Whitman": {
+  "pic": {
+   "src": "media/quotes/portrait-59.jpg",
+   "credit": "George Collins Cox / Adam Cuerden",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Walt_Whitman_-_George_Collins_Cox.jpg",
+   "licenseUrl": "",
+   "title": "Walt Whitman - George Collins Cox.jpg"
+  }
+ },
+ "William Blake": {
+  "pic": {
+   "src": "media/quotes/portrait-60.jpg",
+   "credit": "Thomas Phillips",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:William_Blake_by_Thomas_Phillips.jpg",
+   "licenseUrl": "",
+   "title": "William Blake by Thomas Phillips.jpg"
+  }
+ },
+ "William Ernest Henley": {
+  "pic": {
+   "src": "media/quotes/portrait-61.jpg",
+   "credit": "not stated",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:William_Ernest_Henley%60s_Portrait.jpg",
+   "licenseUrl": "",
+   "title": "William Ernest Henley`s Portrait.jpg"
+  }
+ },
+ "William Shakespeare": {
+  "pic": {
+   "src": "media/quotes/portrait-62.jpg",
+   "credit": "Attributed to John Taylor",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:William_Shakespeare_by_John_Taylor,_edited.jpg",
+   "licenseUrl": "",
+   "title": "William Shakespeare by John Taylor, edited.jpg"
+  }
+ },
+ "William Wordsworth": {
+  "pic": {
+   "src": "media/quotes/portrait-63.jpg",
+   "credit": "Benjamin Haydon",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Wordsworth_on_Helvellyn_by_Benjamin_Robert_Haydon.jpg",
+   "licenseUrl": "",
+   "title": "Wordsworth on Helvellyn by Benjamin Robert Haydon.jpg"
   }
  }
 };
@@ -1693,6 +2260,18 @@ const topics=[
 const purposes=[['Attention-getter','Para captar la atención'],['Supporting evidence','Evidencia de apoyo'],['Transition','Transición'],['Memorable conclusion','Conclusión memorable'],['Call to action','Llamado a la acción']];
 const css=document.createElement('style');
 css.textContent=`
+#qv .by .portrait{padding:0;border:0;background:none;position:relative;flex:none;display:block;width:70px;height:70px;border-radius:50%}
+#qv .by .portrait img,#qv .by .mon{width:70px;height:70px;object-position:50% 26%;box-shadow:0 0 0 3px var(--swatch)}
+#qv .portrait:hover img{box-shadow:0 0 0 3px var(--accent)}
+#qv .portrait small{position:absolute;bottom:-2px;right:-2px;border-radius:6px;background:#143f40;color:white;font-weight:bold;padding:2px 6px;font-size:12px}
+#qv .by{gap:16px}
+#qv .by>div{min-width:0}
+#qv dialog{width:min(420px,92vw);max-height:90vh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center}
+#qv dialog::backdrop{background:rgba(15,18,36,.72)}
+#qv dialog img{display:block;max-width:100%;max-height:44vh;margin:12px auto;border-radius:10px}
+#qv dialog strong{font-size:21px}
+#qv dialog pre{font:13px/1.5 monospace;white-space:pre-wrap;text-align:left}
+
 #qv{--ink:#202139;--muted:#53566f;--paper:#fff;--line:#dddfea;--accent:#5736bd;--soft:#f2efff;color:var(--ink);padding:12px 0 64px;line-height:1.52;font-size:16px;overflow-wrap:anywhere}
 [data-theme=dark] #qv{--ink:#f6f4ff;--paper:#221f32;--muted:#c7c4dd;--line:#4f4a62;--accent:#c8b9ff;--soft:#383051;color-scheme:dark}
 #qv *{box-sizing:border-box}
@@ -1788,9 +2367,33 @@ function mount(){
  const phrase=add(a,'div','“'+en+'”','phrase');phrase.lang='en';
  if(l)add(a,'div','Traducción de estudio · «'+es+'»');
  const by=add(a,'div','','by'),rel=related[name]||{};
- const initials=()=>{let parts=name.split(' ');return add(by,'span',parts[0][0]+(parts.length>1?parts.at(-1)[0]:''),'mon')};
- const mon=initials();mon.setAttribute('aria-hidden','true');
- if(rel.pic){const img=add(by,'img');img.alt='';img.loading='lazy';img.onload=()=>mon.remove();img.onerror=()=>img.remove();img.src=rel.pic.src}
+ if(rel.pic){
+  const p=rel.pic;
+  const portrait=button(by,'',()=>{
+   const box=add(root,'dialog');
+   box.setAttribute('aria-label',name);
+   add(box,'strong',name);
+   const img=add(box,'img');img.src=p.src;img.alt=name;
+   if(p.ai)add(box,'p',t('AI illustration · Artist’s interpretation, not a historical photo.','Ilustración con IA · Interpretación artística, no es una foto histórica.'));
+   if(name==='Anne Bradstreet')add(box,'p',t('Illustration from 1898, long after Bradstreet’s lifetime.','Ilustración de 1898, mucho después de la época de Bradstreet.'));
+   add(box,'p',p.credit);
+   function ref(label,url){
+    const a=add(add(box,'p'),'a',label+' ↗');a.href=url;a.rel='noopener noreferrer';a.target='_blank';
+   }
+   if(p.page)ref(t('Original on Wikimedia Commons','Original en Wikimedia Commons'),p.page);
+   if(p.licenseUrl)ref(p.license,p.licenseUrl);else if(p.license)add(box,'p',p.license);
+   if(p.fdl){const det=add(box,'details');add(det,'summary','GNU FDL 1.2');add(det,'pre',p.fdl)}
+   button(box,t('Close','Cerrar'),()=>box.close());
+   box.onclose=()=>{box.remove();portrait.focus({preventScroll:true})};
+   box.onclick=e=>{if(e.target===box&&e.target.getBoundingClientRect().top>e.clientY)box.close()};
+   box.showModal();
+  },'portrait');
+  portrait.setAttribute('aria-label',t('View portrait and credit · ','Ver retrato y crédito · ')+name+(p.ai?t(' · AI illustration',' · Ilustración con IA'):''));
+  const img=add(portrait,'img');img.alt='';img.loading='lazy';img.src=p.src;
+  if(p.ai)add(portrait,'small',t('AI','IA'));
+ }else{
+  add(by,'span',name.startsWith('United Nations')?'🌐':name.includes('Constitution')?'📜':'🏛️','mon').setAttribute('aria-hidden','true');
+ }
  const bio=add(by,'div');add(bio,'strong',name);add(bio,'div',source,'meta');
  const d=add(a,'details');add(d,'summary',t('Meaning & example','Significado y ejemplo'));
  if(!l){const p=add(d,'p','Traducción de estudio · «'+es+'»');p.lang='es'}
@@ -1820,3 +2423,4 @@ function mount(){
 new MutationObserver(()=>{const root=document.getElementById('qv');if(root&&root.lang!==(language()?'es':'en'))mount()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 window.SL2.addRoute('quotes',{view:()=>'<div id="sl2-main" class="wrap sl2 app-view" data-notr><div id="qv"></div></div>',after:mount});
 })();
+
