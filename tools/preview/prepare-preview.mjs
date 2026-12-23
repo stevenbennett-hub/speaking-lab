@@ -38,6 +38,19 @@ export function prepare(site, { tag, commit, date }) {
       if(existsSync(dest))writeFileSync(dest,shared+'\n'+readFileSync(dest,'utf8'));
     }
   }
+  // One navigation component for the 10 shell routes and 4 standalone sections.
+  if (existsSync(join(site, "js/course-navigation.js"))) {
+    for (const name of ["index", "confidence", "research", "speechtube", "heritage"]) {
+      const path = join(site, name + ".html");
+      if (!existsSync(path)) continue;
+      let html = readFileSync(path, "utf8");
+      if (name === "confidence" || name === "research") {
+        html = html.replaceAll("'speakup-theme'", "'slpreview:speakup-theme'");
+      }
+      const bar = '<script defer src="js/course-navigation.js?v=' + commit.slice(0,12) + '"></script>';
+      writeFileSync(path, html.replace(/<title[ >]/i, match => bar + match));
+    }
+  }
   // Load the same deck in the course shell and standalone lesson frames.
   // Keep this separate from noindex because some documents omit the head tag.
   if (existsSync(join(site, "js/lesson-tv.js"))) {
