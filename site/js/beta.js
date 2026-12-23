@@ -250,6 +250,7 @@
     if (p[0] === "finish" && root.SLFinish && root.SLFinish.allowed(p)) return true;  // Dec 18 PRIVATE pilot: module finish line and certificates (js/finish.js)
     if (h === "#/quotes") return true;
     if (h === "#/vault") return true;
+    if (h === "#/breakers") return true;
     if (h === "#/calendar") return true;
     if (p[0] === "preferences" && !p[1]) return true;
     if (p[0] === "games" && (!p[1] || /^(impromptu|switch-sides|back-to-back|tongue-twisters|connect-dots|news-today|end-lines)$/.test(p[1]) || (p[1] === "debate-me" && SCOPE && SCOPE.draftGames && SCOPE.draftGames.games.indexOf("debate-me") >= 0)) && !p[2]) return true;   // checkpoint 2: Games (js/games.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
