@@ -12970,6 +12970,160 @@
         "statement": "Approve the new banner for preview"
       },
       "provenance": "Original four-character game banner generated for Vault Breakers and exported as a 1236 × 412 WebP."
+    },
+    {
+      "file": "media/banners/media-detective-0.webp",
+      "use": "Media Detective landing page hero banner",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "73d21c083df2e7b96d1798a07074d4c9b5d7930b63dd344f90ad316063dfe830",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Media Detective landing page hero banner in English and Spanish on the development preview only. Approval covers the seven-banner design and rollout proposed with the Case 03 mockup.",
+        "statement": "Looks great lets move forward with it"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Media Detective landing page hero banner in English and Spanish on the development preview only. Approval covers the seven-banner design and rollout proposed with the Case 03 mockup.",
+        "statement": "Looks great lets move forward with it"
+      },
+      "provenance": "Original generated Speaking Lab scene exported as WebP for the approved banner series."
+    },
+    {
+      "file": "media/banners/media-detective-1.webp",
+      "use": "Media Detective case 01 hero banner",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "453edd7510b3553e6f9a1eb71bc6afc4abcaad03efe3b25b9264112c4b2194c6",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Media Detective case 01 hero banner in English and Spanish on the development preview only. Approval covers the seven-banner design and rollout proposed with the Case 03 mockup.",
+        "statement": "Looks great lets move forward with it"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Media Detective case 01 hero banner in English and Spanish on the development preview only. Approval covers the seven-banner design and rollout proposed with the Case 03 mockup.",
+        "statement": "Looks great lets move forward with it"
+      },
+      "provenance": "Original generated Speaking Lab scene exported as WebP for the approved banner series."
+    },
+    {
+      "file": "media/banners/media-detective-2.webp",
+      "use": "Media Detective case 02 hero banner",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "305241c1e9a572453c150127720da94e1ab013a67b914590a4e09a5eed8bcf89",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Media Detective case 02 hero banner in English and Spanish on the development preview only. Approval covers the seven-banner design and rollout proposed with the Case 03 mockup.",
+        "statement": "Looks great lets move forward with it"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Media Detective case 02 hero banner in English and Spanish on the development preview only. Approval covers the seven-banner design and rollout proposed with the Case 03 mockup.",
+        "statement": "Looks great lets move forward with it"
+      },
+      "provenance": "Original generated Speaking Lab scene exported as WebP for the approved banner series."
+    },
+    {
+      "file": "media/banners/media-detective-3.webp",
+      "use": "Media Detective case 03 hero banner",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "5a144f11c48522953d1dce8a2815138226a820c18a9d033fce2e46dbc653ac0a",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Media Detective case 03 hero banner in English and Spanish on the development preview only. Approval covers the seven-banner design and rollout proposed with the Case 03 mockup.",
+        "statement": "Looks great lets move forward with it"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Media Detective case 03 hero banner in English and Spanish on the development preview only. Approval covers the seven-banner design and rollout proposed with the Case 03 mockup.",
+        "statement": "Looks great lets move forward with it"
+      },
+      "provenance": "Original generated Speaking Lab scene exported as WebP for the approved banner series."
+    },
+    {
+      "file": "media/banners/media-detective-4.webp",
+      "use": "Media Detective case 04 hero banner",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "481831ad7bbb2a8ab95362b5ba628ab54a39b54b32b41b615ebdb74b8ed3c81d",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Media Detective case 04 hero banner in English and Spanish on the development preview only. Approval covers the seven-banner design and rollout proposed with the Case 03 mockup.",
+        "statement": "Looks great lets move forward with it"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Media Detective case 04 hero banner in English and Spanish on the development preview only. Approval covers the seven-banner design and rollout proposed with the Case 03 mockup.",
+        "statement": "Looks great lets move forward with it"
+      },
+      "provenance": "Original generated Speaking Lab scene exported as WebP for the approved banner series."
+    },
+    {
+      "file": "media/banners/media-detective-5.webp",
+      "use": "Media Detective case 05 hero banner",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "6d8cfb3ea8461c2bb545858bfa6b72d85a9d7e02615a1339fa3070b0b83c8399",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Media Detective case 05 hero banner in English and Spanish on the development preview only. Approval covers the seven-banner design and rollout proposed with the Case 03 mockup.",
+        "statement": "Looks great lets move forward with it"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Media Detective case 05 hero banner in English and Spanish on the development preview only. Approval covers the seven-banner design and rollout proposed with the Case 03 mockup.",
+        "statement": "Looks great lets move forward with it"
+      },
+      "provenance": "Original generated Speaking Lab scene exported as WebP for the approved banner series."
+    },
+    {
+      "file": "media/banners/media-detective-6.webp",
+      "use": "Media Detective case 06 hero banner",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "3e4020c5162143995b5902bde000576704250631bef0642258278281b958acdf",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Media Detective case 06 hero banner in English and Spanish on the development preview only. Approval covers the seven-banner design and rollout proposed with the Case 03 mockup.",
+        "statement": "Looks great lets move forward with it"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Media Detective case 06 hero banner in English and Spanish on the development preview only. Approval covers the seven-banner design and rollout proposed with the Case 03 mockup.",
+        "statement": "Looks great lets move forward with it"
+      },
+      "provenance": "Original generated Speaking Lab scene exported as WebP for the approved banner series."
     }
   ]
 }
