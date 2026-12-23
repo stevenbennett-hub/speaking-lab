@@ -196,6 +196,15 @@ function enhance(cover,es){
  if(pic){
   const scene=doc.createElement('details'),label=doc.createElement('summary');
   scene.className='tdScene';label.textContent=es?'Ver la escena de la lección':'View the lesson scene';
+  // Keep the opening tied to its dialogue, independently of the rotating header.
+  if(exchange.dataset.opening==='1.1'){
+   pic.removeAttribute('srcset');
+   pic.src='media/art/m1/mateo-later-bus.webp';
+   pic.alt=es?'Mateo propone al micrófono que haya un autobús más tarde. Maya le hace una pregunta mientras Jordan e Imani escuchan.':'Mateo asks for a later bus at the microphone. Maya asks a question while Jordan and Imani listen.';
+   pic.style.setProperty('aspect-ratio','auto','important');
+   pic.style.setProperty('height','auto','important');
+   pic.style.setProperty('object-fit','contain','important');
+  }
   scene.append(label,pic);exchange.after(scene);
  }
  if(!w.speechSynthesis||!w.SpeechSynthesisUtterance)return;
