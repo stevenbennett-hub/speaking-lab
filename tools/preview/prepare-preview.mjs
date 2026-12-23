@@ -51,6 +51,15 @@ export function prepare(site, { tag, commit, date }) {
       writeFileSync(path, html.replace(/<title[ >]/i, match => bar + match));
     }
   }
+  // Use one responsive opening style in the shell and in direct and embedded lessons.
+  if (existsSync(join(site, "lesson-banners.css"))) {
+    const link = '<link rel="stylesheet" href="lesson-banners.css?v=' + commit.slice(0,12) + '">';
+    for (const name of readdirSync(site).filter(n => /^(index|lesson[\w-]+|finding-your-voice|locker55|speech-v43)\.html$/i.test(n))) {
+      const path = join(site, name);
+      const html = readFileSync(path, "utf8");
+      writeFileSync(path, html.replace(/<title[ >]/i, tag => link + tag));
+    }
+  }
   // Load the same deck in the course shell and standalone lesson frames.
   // Keep this separate from noindex because some documents omit the head tag.
   if (existsSync(join(site, "js/lesson-tv.js"))) {
