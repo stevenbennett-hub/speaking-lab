@@ -13191,6 +13191,26 @@
         "statement": "Scout's relay, Dec 23, 2026: \"Steven approved My Speeches on development preview only.\" Scout then asked that this file be registered \"as requested by Steven for this development preview\"."
       },
       "provenance": "Supplied by Scout in commit 5dc9a70 (Dec 22, 2026). A student presents about Dr. Martin Luther King Jr. How the image was made was not stated in the handoff."
+    },
+    {
+      "file": "media/my-speeches/virtual-locker.webp",
+      "use": "My Speeches, first project tile (Virtual Locker), full-width framing",
+      "sha256": "f772bc75beb8ece8a7c0443a07456fe5bbeffb94d81d9139ae65b37f9218f24e",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "My Speeches Virtual Locker introductory project tile in English and Spanish; public development preview only.",
+        "statement": "Steven replied “Sure” on Dec 23, 2026 to Scout’s recommendation to use Maya beside her open virtual locker with meaningful objects, replacing the generic presentation picture."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "My Speeches Virtual Locker introductory project tile in English and Spanish; public development preview only.",
+        "statement": "Steven replied “Sure” on Dec 23, 2026 to Scout’s recommendation to use Maya beside her open virtual locker with meaningful objects, replacing the generic presentation picture."
+      },
+      "provenance": "Exact existing opening illustration decoded from the approved preview Lesson 1.3 locker55.html embedded WebP; no generation or transformation."
     }
   ]
 }
