@@ -421,8 +421,45 @@ function readOriginal(id){`);
  for(const q of a.quiz.pool)if(['p01','p02','p03','p04','p05','p11','p41','p42','p43','p46','p49'].includes(q.id))q.status=pair('preview','draft');
  });
  edit('js/unitreview.js',s=>s.replace('arr(R.lessons).concat(arr(R.quizLessons)).forEach(function (l) {','var rotation160=Number(attempt)||0; arr(R.lessons).concat(arr(R.quizLessons)).forEach(function (l,position) {').replace('R.previewTitles && arr(R.quizLessons).includes(l) ? 1 : Z.perLesson || 3','R.previewTitles ? (position>=8 || (position+rotation160)%8<2 ? 2 : 3) : Z.perLesson || 3'));
-}
 
+ // Keep exact deadlines in Canvas. Jan 11 is the rehearsal, Jan 14 has a presentation segment.
+ edit('js/student.js',s=>swap(s,'M.agenda.filter(x => !canvasSpeech || !x.speech)','M.agenda.filter(x => !canvasSpeech || day==="2027-01-14" || !x.speech).map(x=>canvasSpeech&&x.speech?{...x,t:L("Present and listen · check Canvas for your assigned day","Presenta y escucha · consulta el día asignado en Canvas")}:x)'));
+ edit('js/checklist.js',s=>swap(s,'/^2027-01-/.test(m.date)) p.items','/^2027-01-/.test(m.date) && m.date!=="2027-01-14") p.items'));
+ edit('js/learn.js',s=>s
+ .replace('speech: M.agenda.some','speech: !(group==="odd" && day==="2027-01-11") && M.agenda.some')
+ .replace('if (P.speech) {','if(first&&Number(P.unit)===1&&GL.F.path!=="col"){const checkpoint=item(Lx("Teacher check after 1.3","Revisión docente después de 1.3"),"",Lx("Show your locker plan and three stories. Wait for feedback before 1.4.","Muestra el plan de tu casillero y tres historias. Espera comentarios antes de 1.4."));now.push(checkpoint);detail.push(checkpoint)} if (P.speech) {')
+ .replace('future = first && GL.F.path==="col" && step.placement.split("@")[0] !== DAY1.lesson;', 'future = first && (GL.F.path==="col"?step.placement.split("@")[0]!==DAY1.lesson:["u1-transactional-communication","u1-communication-barriers"].includes(step.placement.split("@")[0]));')
+ .replace("const groups=[[0,5],[5,8],[8,10]];","const groups=[[0,3],[3,5],[5,8],[8,10]];")
+ .replace("Lx('Class ','Clase ')+(i+1)","[Lx('Class 1 · Stop after 1.3','Clase 1 · Para después de 1.3'),Lx('After teacher feedback','Después de la revisión'),Lx('Delivery practice','Práctica de expresión'),Lx('Speech preparation','Preparación del discurso')][i]")
+ .replace("Start with the first unfinished lesson. Stop at your teacher’s checkpoint and resume here next time.","Class 1 ends after 1.3. Show your teacher your locker plan and three stories before 1.4.")
+ .replace("Empieza con la primera lección pendiente. Para en el punto indicado por tu docente y continúa aquí después.","La clase 1 termina después de 1.3. Muestra tu plan y tres historias antes de pasar a 1.4.")
+ .replace('}else{old160?.remove();if(next160', '}else{if(old160&&next160){for(const el of [$(\"lr-live\"),$(\"d1-gatehint\")])if(el&&/finish the practice|termina la práctica/i.test(el.textContent))el.textContent=Lx(\"Practice complete. Continue is available.\",\"Práctica terminada. Ya puedes continuar.\")}old160?.remove();if(next160')
+ .replace('Finish the practice below and confirm it to continue.','Finish the practice and confirm it to continue.').replace('Termina la práctica de abajo y confírmala para continuar.','Termina la práctica y confírmala para continuar.'));
+ edit('js/unitreview.js',s=>{
+ s=swap(s,'function viewRead() {','function reviewList162(){return R.previewTitles&&path()!=="col"?R.journey.lessons.slice(1):arr(R.lessons)} function viewRead() {');
+ s=swap(s,'arr(R.lessons).map(function (l) {\n        var L = LESSONS[l];','reviewList162().map(function (l) {\n        var L = LESSONS[l];');
+ s=swap(s,'Promise.all(arr(R.lessons).map(function (l) { return LESSONS[l]','Promise.all(reviewList162().map(function (l) { return LESSONS[l]');
+ s=swap(s,'esc(tx(L.title)) + "</summary>"','esc(lessonTitle(l)) + "</summary>"');
+ s=swap(s,'var diag = cards.filter','if(R.previewTitles&&path()!=="col"&&["u1-classroom-orientation","u1-respectful-audience","u1-symbols-and-meaning"].includes(l)){terms="";tfold="";take="<li>"+esc(tx(R.journey.paragraphs[R.journey.lessons.indexOf(l)]))+"</li>";cards=[]} var diag = cards.filter');
+ s=swap(s,'return head + demo + rows + acts + ach + completionHtml(mp)',String.raw`if(R.previewTitles&&path()!=="col"){
+ const list=reviewList162(),items=mp&&mp.lessons||[],summary=items.filter(x=>x.complete&&list.includes(x.lesson)).length;
+ const heading=items.length?summary+" / "+list.length:L2("Progress unavailable","Progreso no disponible");
+ const progress='<section class="si ur-plancard"><h3>'+L2("Lesson practice completed","Prácticas completadas")+' · '+heading+'</h3><p>'+L2("Open any lesson to review it. Completion records participation. Your speech shows how you use the skills.","Abre cualquier lección para repasarla. La práctica registra participación. El discurso muestra cómo aplicas las destrezas.")+'</p><ol>'+list.map(id=>'<li><a href="#/concept/'+esc(id)+'">'+esc(lessonTitle(id))+'</a> '+(items.some(x=>x.lesson===id&&x.complete)?L2("✓ Complete","✓ Terminado"):"")+'</li>').join("")+'</ol></section>';
+ return progress+acts+completionHtml(mp)+'<details><summary>'+L2("Optional SkillScore and badge details","Detalles opcionales de SkillScore e insignias")+'</summary>'+demo+rows+ach+'</details>';
+ }
+ return head + demo + rows + acts + ach + completionHtml(mp)`);
+ return s;
+ });
+ edit('locker55.html',s=>s.replace('</style>', 'html[data-theme=dark],html[data-theme=dark] body,body.tdNight{background:#17192b!important;color:#f6f5ff!important;color-scheme:dark}body.tdNight :is(article,aside,section,details,.goals>div,.card,.tile,.pick,.answers button,.box){background:#25273e!important;color:#f6f5ff!important;border-color:#666782!important}body.tdNight :is(h1,h2,h3,summary,b,strong,small){color:#d5ceff!important}body.tdNight button:not(.on,.good,.bad){background:#323652!important;color:#f6f5ff!important}body.tdNight button.pick,body.tdNight .answers button[aria-pressed=true]{outline:3px solid #8ce9cd!important}body.tdNight :is(p,li,label){color:inherit!important}</style>')
+ .replace('if(!mode&&n===6)body+=','if(!mode&&n===7)body+=box(t("Class 1 · Stop here after you finish. Show your teacher your locker plan and tell which three stories you will share. Ask for one suggestion before 1.4.","Clase 1 · Al terminar, para aquí. Muestra el plan de tu casillero y explica qué tres historias vas a contar. Pide una sugerencia antes de 1.4."));if(!mode&&n===6)body+='));
+ edit('js/studio-kit.js',s=>s.replace("esc(pick(y.name)) + \"</button>\"","'<span style=\"display:inline-block;white-space:nowrap;word-break:normal;hyphens:none\">'+esc(pick(y.name).replace(/\\u00ad/g,\"\"))+\"</span></button>\""));
+ edit('js/reflect.js',s=>s.replaceAll('Self-Introduction Speech','My Virtual Locker').replaceAll('Self-Introduction speeches','My Virtual Locker presentations').replaceAll('discurso de presentación personal','discurso Mi casillero virtual'));
+ edit('index.html',s=>s.replace('[1, "Self-Introduction Speech", "Self_Introduction_Slides_HS.pptx"', '[1, "My Virtual Locker", "Self_Introduction_Slides_HS.pptx"').replaceAll('Ethics and the self-introduction speech','Ethics and My Virtual Locker').replaceAll('La ética y el discurso de presentación personal','La ética y Mi casillero virtual'));
+ edit('data/units.json',s=>s.replace('Ethics and the self-introduction speech','Ethics and My Virtual Locker'));
+ edit('data/learn/u1-speaking-way.json',s=>s.replace('your Self-Introduction Speech','your My Virtual Locker speech'));
+ edit('data/lessons.json',s=>s.replace('I rehearsed once with a partner and timed it.','I rehearsed twice and revised a cue.').replace('Ensayé una vez con un compañero y medí el tiempo.','Ensayé dos veces y revisé una pista.').replace('I can deliver a 1–2 minute self-introduction with a hook, three clear parts and a memorable ending.','I can present My Virtual Locker in 1–2 minutes with a hook, three stories and a memorable ending.').replace('Puedo presentar un discurso de presentación personal de 1 a 2 minutos con un gancho, tres partes claras y un final memorable.','Puedo presentar Mi casillero virtual en 1 a 2 minutos con un inicio atractivo, tres historias y un final memorable.'));
+ edit('finding-your-voice.html',s=>s.replace("if(p===6&&!S[u].spoke)","if(p===6&&S[u].p===5&&!S[u].done&&!S[u].spoke)").replace("Write your reflection. Use","Write your reflection in any language. Use").replace("Escribe tu reflexión. Usa","Escribe tu reflexión en cualquier idioma. Usa"));
+}
 function dayPlan(){
  if(Number(GL.pieces.unit)!==1||GL.F.path==='col'||!root.SLToday)return '';
  const list=Object.entries(root.SLToday.roster).filter(([,v])=>v[0].startsWith('1.')).sort((a,b)=>Number(a[1][0].slice(2))-Number(b[1][0].slice(2)));
