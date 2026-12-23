@@ -47,6 +47,22 @@ export function prepare(site, { tag, commit, date }) {
   // PRIVATE Phase 1 checkpoint (Dec 10, 2026): the page's own script tags (js/schedule.js, js/build.js, js/boot.js) are
   // requested with the build commit, so a browser never pairs this release's page with an earlier release's cached scripts
   // (js/boot.js versions the scripts it loads).
+  // Compile the lesson data into one small, same-origin request for the Vault.
+  const learnDir=join(site,'data/learn');
+  if(existsSync(join(learnDir,'index.json')) && existsSync(join(site,'js/lesson79.js'))){
+    const terms={};
+    for(const {lesson:id} of JSON.parse(readFileSync(join(learnDir,'index.json'),'utf8')).placements){
+      const path=join(learnDir,id+'.json');
+      if(!existsSync(path))continue;
+      const lesson=JSON.parse(readFileSync(path,'utf8'));
+      const voc=terms[id]={};
+      for(const {id:key,term,def,example} of lesson.vocabulary||[]){
+        const block=lesson.cards.find(c=>c.terms?.includes(key));
+        if(block)voc[key]={term,def,example,college:block.path==='col'};
+      }
+    }
+    writeFileSync(join(site,'data/vault-terms.json'),JSON.stringify(terms));
+  }
   const idx = join(site, "index.html");
   if (existsSync(idx)) {
     const t = readFileSync(idx, "utf8"), v = commit.slice(0, 12);
@@ -59,7 +75,7 @@ export function prepare(site, { tag, commit, date }) {
     let html = out;
     if (existsSync(boot)) {
       let source = readFileSync(boot, "utf8");
-      for (const name of ["student", "calendar", "beta"]) {
+      for (const name of ["student", "calendar", "beta", "lesson79", "resources-v2"]) {
         const src = "js/" + name + ".js", dest = "js/" + name + "-" + v + ".js";
         if (!existsSync(join(site, src))) continue;
         writeFileSync(join(site, dest), readFileSync(join(site, src)));
