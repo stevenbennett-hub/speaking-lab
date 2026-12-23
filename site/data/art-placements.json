@@ -12,7 +12,8 @@
     "media/speechtube/",
     "media/heritage/",
     "media/banners/",
-    "media/ad-detective/"
+    "media/ad-detective/",
+    "media/vocabulary/"
   ],
   "placements": [
     {
@@ -7595,6 +7596,270 @@
         "date": "2026-12-22",
         "scope": "This exact file as the Rhetoric in Action page banner and as the Rhetoric in Action feature tile in the Theory Library. English and Spanish, public development preview only.",
         "statement": "Relayed by Scout: “Steven explicitly approved this banner art and design in chat Dec 22, 2026.”"
+      }
+    },
+    {
+      "file": "media/vocabulary/bandwagon.webp",
+      "use": "Vocabulary flash card front, 6.8 Bandwagon (Jordan)",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "f909893940dae46ba7302b8113a060862ad718d03220e4ca52b520e9c7f2a0d4",
+      "status": "instructor-approved",
+      "provenance": "Original image generated for the requested concept and character; cropped and optimized for web delivery on Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.8 Bandwagon (Jordan). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.8 Bandwagon (Jordan). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      }
+    },
+    {
+      "file": "media/vocabulary/ethos.webp",
+      "use": "Vocabulary flash card front, 6.7 Ethos (Maya)",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "8ff507e2d226602bcaad01536ea8aee3a3b63916cfcb017ccf9201cc0e3150a7",
+      "status": "instructor-approved",
+      "provenance": "Original image generated for the requested concept and character; cropped and optimized for web delivery on Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.7 Ethos (Maya). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.7 Ethos (Maya). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      }
+    },
+    {
+      "file": "media/vocabulary/false-dilemma.webp",
+      "use": "Vocabulary flash card front, 6.8 False dilemma (Mateo)",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "304404411147b38285c2397a635c65cabe73df3e3661b1ff6e867e50ef5a1ef9",
+      "status": "instructor-approved",
+      "provenance": "Original image generated for the requested concept and character; cropped and optimized for web delivery on Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.8 False dilemma (Mateo). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.8 False dilemma (Mateo). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      }
+    },
+    {
+      "file": "media/vocabulary/fear-appeal.webp",
+      "use": "Vocabulary flash card front, 6.8 Fear appeal (Maya)",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "7accef9dd58a3010afcfd959e4819091e6c21123563752876ebe6ef974c14cf1",
+      "status": "instructor-approved",
+      "provenance": "Original image generated for the requested concept and character; cropped and optimized for web delivery on Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.8 Fear appeal (Maya). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.8 Fear appeal (Maya). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      }
+    },
+    {
+      "file": "media/vocabulary/honest-claim.webp",
+      "use": "Vocabulary flash card front, 6.9 Honest, checkable claim (Mateo)",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "f9e0f1294f50ee29c37c32738272ec7bd55fece8fe487f47151cfcbe93fb896b",
+      "status": "instructor-approved",
+      "provenance": "Original image generated for the requested concept and character; cropped and optimized for web delivery on Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.9 Honest, checkable claim (Mateo). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.9 Honest, checkable claim (Mateo). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      }
+    },
+    {
+      "file": "media/vocabulary/logos.webp",
+      "use": "Vocabulary flash card front, 6.7 Logos (Mateo)",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "bb2cce41bd9091d181b9ab7e78a6a6c35947069e4161004f6707d498fe01fd85",
+      "status": "instructor-approved",
+      "provenance": "Original image generated for the requested concept and character; cropped and optimized for web delivery on Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.7 Logos (Mateo). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.7 Logos (Mateo). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      }
+    },
+    {
+      "file": "media/vocabulary/misleading-claim.webp",
+      "use": "Vocabulary flash card front, 6.8 Misleading claim (Imani)",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "4d80848f51b3e3499de8b0e43c54adaa1543581fc6b8539007249ede36571806",
+      "status": "instructor-approved",
+      "provenance": "Original image generated for the requested concept and character; cropped and optimized for web delivery on Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.8 Misleading claim (Imani). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.8 Misleading claim (Imani). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      }
+    },
+    {
+      "file": "media/vocabulary/pathos.webp",
+      "use": "Vocabulary flash card front, 6.7 Pathos (Imani)",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "d65729d5d77aac7109a24961091ee6348c619344f889b8ecd195c2aabce08d7b",
+      "status": "instructor-approved",
+      "provenance": "Original image generated for the requested concept and character; cropped and optimized for web delivery on Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.7 Pathos (Imani). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.7 Pathos (Imani). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      }
+    },
+    {
+      "file": "media/vocabulary/qualified-claim.webp",
+      "use": "Vocabulary flash card front, 6.9 Qualified claim (Imani)",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "4fa9c71b9a14ae6f964b2778b17a30edd294a416d23c46d79b13b941186b05f9",
+      "status": "instructor-approved",
+      "provenance": "Original image generated for the requested concept and character; cropped and optimized for web delivery on Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.9 Qualified claim (Imani). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.9 Qualified claim (Imani). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      }
+    },
+    {
+      "file": "media/vocabulary/questionable-authority.webp",
+      "use": "Vocabulary flash card front, 6.7 Questionable authority (Jordan)",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "41323b9170c30ba007ca10d9684fc737a67eda4d09392608537157d6d77377b8",
+      "status": "instructor-approved",
+      "provenance": "Original image generated for the requested concept and character; cropped and optimized for web delivery on Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.7 Questionable authority (Jordan). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.7 Questionable authority (Jordan). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      }
+    },
+    {
+      "file": "media/vocabulary/sample.webp",
+      "use": "Vocabulary flash card front, 6.9 Sample (Maya)",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "e1a64cf76d894e542f8b05f3db9c9cb9040e5ae2c46e92697eb6f216d289d714",
+      "status": "instructor-approved",
+      "provenance": "Original image generated for the requested concept and character; cropped and optimized for web delivery on Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.9 Sample (Maya). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.9 Sample (Maya). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      }
+    },
+    {
+      "file": "media/vocabulary/statistics-problem.webp",
+      "use": "Vocabulary flash card front, 6.9 Statistics problem (Jordan)",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "4f30dc52b799110d48b77405c95ee0ce4b270f846e0f43f9894368b553515938",
+      "status": "instructor-approved",
+      "provenance": "Original image generated for the requested concept and character; cropped and optimized for web delivery on Dec 22, 2026.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.9 Statistics problem (Jordan). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Illustrated vocabulary flash card front: 6.9 Statistics problem (Jordan). English and Spanish, public development preview only, for instructor review.",
+        "statement": "Steven approved the illustrated flash-card design with natural colors and explicitly authorized creation and preview publication: “Sounds good, let's go ahead and create the artwork for all the vocabulary cards in 6.7, 6.8 and 6.9, making sure we rotate through all four characters, and get them on the live preview for me to review.” Individual final artwork remains for review on preview."
       }
     }
   ]

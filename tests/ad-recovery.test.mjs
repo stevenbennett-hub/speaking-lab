@@ -176,3 +176,25 @@ for(const lang of ['en','es'])test('Embedded case handoff, notebook and revision
  for(let i=1;i<=6;i++)assert.ok(nb.includes('Evaluation '+i));
  for(const str of ['Case 4 alternative','Case 5 sample size','Case 6 pitch'])assert.ok(nb.includes(str));
 });
+
+test('All twelve illustrated terms have distinct artwork and bilingual descriptions',()=>{
+ const source=read('js/lesson79.js'),match=source.match(/const vocabArt=(\{[\s\S]*?\});\nfunction teachingPair/);
+ assert.ok(match,'term illustration registry');
+ const art=JSON.parse(match[1]),used=new Set();
+ for(const id of ['u6-fallacies-ads','u6-ad-social-pressure','u6-ad-ethical-persuasion']){
+   const lesson=JSON.parse(read('data/learn/'+id+'.json'));
+   const terms=lesson.cards.find(c=>c.id==='c02').terms;
+   assert.equal(terms.length,4);
+   assert.deepEqual(Object.keys(art[id]).sort(),[...terms].sort());
+   for(const term of terms){
+     const [slug,en,es]=art[id][term];
+     assert.ok(en.length>10 && es.length>10 && en!==es);
+     assert.ok(!used.has(slug));used.add(slug);
+     const b=readFileSync(new URL('../site/media/vocabulary/'+slug+'.webp',import.meta.url));
+     assert.equal(b.toString('ascii',0,4),'RIFF');
+     assert.equal(b.toString('ascii',8,12),'WEBP');
+     assert.ok(b.length<100000,'optimized for student devices');
+   }
+ }
+ assert.equal(used.size,12);
+});
