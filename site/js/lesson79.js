@@ -3598,7 +3598,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
  const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  async function mount(){
    const root=document.getElementById('vvRoot');if(!root)return;
-   const l=lang(), other=l==='es'?'en':'es';
+
    let cards;
    try{
      cards=(await Promise.all(Object.keys(vocabArt).map(async id=>{
@@ -3615,6 +3615,8 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
      btn(root,tr('Try again','Reintentar'),mount);return;
    }
    if(!root.isConnected)return;
+   const l=lang(), other=l==='es'?'en':'es';
+   root.dataset.vvLanguage=l;
    root.replaceChildren();
    const hero=el(root,'div','','vvHero'), copy=el(hero,'div');
    el(copy,'small',tr('MODULE 6  /  AD DETECTIVE','MÓDULO 6  /  DETECTIVE DE ANUNCIOS'));
@@ -3654,7 +3656,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
    }
    function render(){
      body.replaceChildren();body.className=studying?'vvStudy':'vvGrid';
-     count.textContent=studying?(index+1)+' / '+deck.length:deck.length+tr(' cards',' tarjetas');
+     count.textContent=studying?(index+1)+' / '+deck.length:deck.length+(deck.length===1?tr(' card',' tarjeta'):tr(' cards',' tarjetas'));
      study.textContent=studying?tr('All results','Ver resultados'):tr('Study cards','Estudiar tarjetas');
      study.hidden=!deck.length;shuffle.hidden=deck.length<2;
      if(!deck.length){el(body,'p',tr('No cards match. Try another word or filter.','No hay coincidencias. Prueba otra palabra u otro filtro.'));return}
@@ -3690,5 +3692,10 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
    }
    draw();
  }
+ // The app can change the document language after dispatching the route.
+ if(w.MutationObserver)new MutationObserver(()=>{
+   const root=document.getElementById('vvRoot');
+   if(root?.dataset.vvLanguage && root.dataset.vvLanguage!==lang())mount();
+ }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  w.SL2.addRoute('vault',{view:()=>'<div id="sl2-main" class="wrap sl2 app-view vv" data-notr><div id="vvRoot">'+tr('Loading cards…','Cargando tarjetas…')+'</div></div>',after:mount});
 })(window);
