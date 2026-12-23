@@ -110,7 +110,7 @@
       it=Object.assign({},it,{pick:null,extras:[],go:url+({research:'',textbook:'#books',policy:'#ai'})[it.id]});
       if(it.id==='research'){
        it.t=['Research Center','Centro de investigación'];it.d=['Find sources, check bias and cite evidence.','Busca fuentes, analiza sesgos y cita evidencia.'];
-       it.k+=' procon npr keywords palabras clave bias sesgo wikipedia';it.extras=[{t:'Gale',href:url+'#library'},{t:'APA 7',href:url+'#apa'},{t:L('Heritage Month','Mes de la Herencia'),href:'#/research-hub'}];
+       it.k+=' allsides all sides procon npr keywords palabras clave bias sesgo wikipedia';it.extras=[{t:'Gale',href:url+'#library'},{t:'AllSides',href:'https://www.allsides.com/media-bias',ext:true},{t:'APA 7',href:url+'#apa'},{t:L('Heritage Month','Mes de la Herencia'),href:'#/research-hub'}];
       }
       if(it.id==='policy'){it.d=['Review AI expectations and practice giving credit.','Revisa las reglas de IA y practica cómo citar.'];it.extras=[{t:L('Avoid plagiarism','Evita el plagio'),href:url+'#credit'}]}
     }
