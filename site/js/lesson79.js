@@ -4794,7 +4794,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
      cards=Array.from(bySlug.values()).flatMap(row=>{
        const v=data[row.lesson][row.term];
        if(v.college&&w.SL2.path?.()!=='col')return [];
-       return [{...v,example:v.example||(row.num.startsWith("1.")?openingExamples[row.term]:null),...row,id:row.lesson,art:vocabArt[row.lesson]?.[row.term]}];
+       return [{...v,example:v.example||(row.num.startsWith("1.")?openingExamples[row.term]:null),...row,term:v.term,id:row.lesson,art:vocabArt[row.lesson]?.[row.term]}];
      });
    }catch{
      root.textContent=tr('Cards could not load. ','No se pudieron cargar las tarjetas. ');
