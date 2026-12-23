@@ -7596,6 +7596,50 @@
         "scope": "This exact file as the Rhetoric in Action page banner and as the Rhetoric in Action feature tile in the Theory Library. English and Spanish, public development preview only.",
         "statement": "Relayed by Scout: “Steven explicitly approved this banner art and design in chat Dec 22, 2026.”"
       }
+    },
+    {
+      "file": "media/expedition/duke-day.webp",
+      "use": "My Progress integrated expedition background, day",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "9c6915398fb8610aba52855cbd65cb41d1908db769d459401bad3297f5d5fd96",
+      "status": "instructor-approved",
+      "provenance": "AI-generated landscape based on the approved Duke expedition mockup. Labels and checkpoints rendered separately.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "My Progress expedition in English and Spanish, development preview only.",
+        "statement": "Steven requested the combined Duke and expedition mockup on the live preview, including light and dark themes."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "My Progress expedition in English and Spanish, development preview only.",
+        "statement": "Steven requested the combined Duke and expedition mockup on the live preview, including light and dark themes."
+      }
+    },
+    {
+      "file": "media/expedition/duke-night.webp",
+      "use": "My Progress integrated expedition background, night",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "1a50c0817647b6e44c839f8daf7a61b0fda4c3c7d07b3ddd9e7f748265d1ff5a",
+      "status": "instructor-approved",
+      "provenance": "AI-generated landscape based on the approved Duke expedition mockup. Labels and checkpoints rendered separately.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "My Progress expedition in English and Spanish, development preview only.",
+        "statement": "Steven requested the combined Duke and expedition mockup on the live preview, including light and dark themes."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "My Progress expedition in English and Spanish, development preview only.",
+        "statement": "Steven requested the combined Duke and expedition mockup on the live preview, including light and dark themes."
+      }
     }
   ]
 }
