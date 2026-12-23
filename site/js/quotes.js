@@ -2307,6 +2307,15 @@ css.textContent=`
 #qv .notice:empty{display:none}
 @media(max-width:1000px){#qv .qt{grid-template-columns:repeat(3,minmax(0,1fr))}#qv .ql{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){#qv .qt{grid-template-columns:repeat(2,minmax(0,1fr))}#qv .ql{grid-template-columns:1fr}#qv .qh svg{display:none}#qv .qt button{font-size:14px;gap:6px;padding:8px}#qv .qt span{width:29px;height:32px;font-size:17px}}
+#qv .qh{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#102f35 0%,#155454 54%,#227f78);padding:clamp(25px,3.4vw,44px);min-height:250px}
+#qv .qh>div:first-child{width:43%;z-index:1;font-size:clamp(16px,1.45vw,19px);line-height:1.45;text-wrap:pretty}
+#qv .qh h1{margin:10px 0 12px;font-weight:800}
+#qv .qh small{font-size:13px;letter-spacing:.13em;color:#ffdd92}
+#qv .qh .scene{position:absolute;inset:0 0 0 44%;clip-path:ellipse(99% 146% at 100% 50%);background:linear-gradient(165deg,#ffd281,#eea045 48%,#ffdf93 70%,#ffc566)}
+#qv .qh .scene:before,#qv .qh .scene:after{content:'';position:absolute;inset:0 0 0 7px;background:#278580;clip-path:ellipse(99% 146% at 100% 50%)}
+#qv .qh .scene:after{left:14px;background:url("media/banners/quote-vault.webp") 55% 48% / cover no-repeat}
+@media(max-width:860px){#qv .qh{min-height:215px}#qv .qh h1{font-size:35px}#qv .qh>div:first-child{width:46%}#qv .qh .scene{left:47%}}
+@media(max-width:700px){#qv .qh{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0}#qv .qh>div:first-child{width:100%;padding:22px 22px 18px}#qv .qh small{font-size:12px}#qv .qh h1{margin:6px 0}#qv .qh .scene{position:relative;inset:auto;aspect-ratio:2.35;clip-path:ellipse(90% 100% at 56% 100%)}#qv .qh .scene:before,#qv .qh .scene:after{inset:4px 0 0;clip-path:inherit}#qv .qh .scene:after{top:8px}}
 `;
 document.head.append(css);
 const palette=[['#ffedd3','#dd8b31'],['#daf4ec','#288878'],['#eae4ff','#8062d6'],['#deedff','#4586c2'],['#ffe4e5','#c86273'],['#f9efbf','#ac8932']];
@@ -2328,7 +2337,8 @@ function mount(){
  add(intro,'small',t('120 QUOTES  /  12 TOPICS','120 CITAS  /  12 TEMAS'));
  add(intro,'h1',t('Quote Vault','Banco de citas'));
  add(intro,'div',t('Find a line that fits your speech. Then make the connection in your own words.','Elige una cita para tu discurso. Luego explica la conexión con tus propias palabras.'));
- hero.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 300 160"><circle cx="160" cy="80" r="78" fill="#30817a"/><g transform="rotate(10 180 80)"><rect x="115" y="17" width="149" height="109" rx="13" fill="#f6ad68"/></g><g transform="rotate(-9 130 80)"><path fill="#ffedcf" d="M62 24h148q15 0 15 15v73q0 15-15 15h-84l-38 22v-22H62q-15 0-15-15V39q0-15 15-15"/><path fill="#214b50" d="M87 90q0-40 30-45v12q-13 4-13 17h14v29H87zm48 0q0-40 30-45v12q-13 4-13 17h14v29h-31z"/></g><path fill="#ffdd87" d="M36 4l5 14 14 5-14 5-5 14-5-14-14-5 14-5zm226 98 6 17 17 6-17 6-6 17-6-17-17-6 17-6z"/></svg>');
+
+ add(hero,'div','','scene').setAttribute('aria-hidden','true');
  const guide=add(root,'details','','guide');
  add(guide,'summary',t('How to use a quote in a speech','Cómo usar una cita en tu discurso'));
  const ol=add(guide,'ol');
