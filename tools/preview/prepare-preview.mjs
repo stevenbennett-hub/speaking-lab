@@ -37,6 +37,16 @@ export function prepare(site, { tag, commit, date }) {
       writeFileSync(path, html.replace(/<title[ >]/i, tag => deck + tag));
     }
   }
+  // Gold-standard vocabulary styling for self-contained lessons (including direct preview URLs and iframe routes).
+  if (existsSync(join(site, "js/vocab-standalone.js"))) {
+    for (const name of ["finding-your-voice.html", "lesson12.html", "locker55.html"]) {
+      const path = join(site, name);
+      if (!existsSync(path)) continue;
+      const html = readFileSync(path, "utf8");
+      const script = '<script defer src="js/vocab-standalone.js?v=' + commit.slice(0,12) + '"></script>';
+      writeFileSync(path, html.replace(/<title[ >]/i, tag => script + tag));
+    }
+  }
   // noindex in every page.
   let pages = 0;
   for (const f of walk(site).filter(f => /\.html?$/i.test(f))) {
