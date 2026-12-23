@@ -840,6 +840,32 @@
       }
     },
     {
+      "file": "media/instructor/bennett-library.webp",
+      "use": "About Me (#/about), full candid photo",
+      "sourceOriginal": {
+        "name": "Vintage microphone, books, and plant shelf.png",
+        "sha256": "183b3e3cacdf6b165d211bf1a0a6f996b34347550fad83e4aaac7109afba5fc1",
+        "provenance": "Instructor-provided portrait with AI-edited background"
+      },
+      "derivation": "Full frame encoded as WebP quality 87",
+      "sha256": "e30038007a4782e16b1e8d01399f3a4810ec13d50187038705f05c84a67c523a",
+      "content": "Mr. Bennett seated beside a vintage microphone, books and plant.",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Speaking Lab live preview only, About Me candid photo",
+        "statement": "Steven approved the edited portrait with the vintage microphone, books and plant for the About Me preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Speaking Lab live preview only, About Me candid photo",
+        "statement": "Steven approved the edited portrait with the vintage microphone, books and plant for the About Me preview."
+      }
+    },
+    {
       "file": "media/instructor/bennett-portrait-dec17.webp",
       "use": "Instructor portrait and full photo on Meet Your Instructor",
       "sourceOriginal": {
