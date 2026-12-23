@@ -3215,7 +3215,7 @@ function render(root,L,o,i,cards,finish){
     if(deck){
       const terms=cards[i].terms.map(key=>L.vocabulary.find(v=>v.id===key));
       const extras=[...deck.querySelectorAll('.lr-flashback')].map(body=>
-        [...body.children].filter(child=>!child.matches('.lr-def,.lr-ex')));
+        [...body.children].filter(child=>!child.matches('.lr-def,.lr-ex,.lr-flashbacktitle')));
       deck.replaceChildren();deck.className='adDeck';
       terms.forEach((v,j)=>{
         const slot=add(deck,'div','','adSlot'),flip=add(slot,'button','','adFlip');
@@ -3455,7 +3455,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
 #sl2 .lesson79 .adFlip .adTag{color:var(--fcAccent);font-size:13px;font-weight:750;letter-spacing:.065em;text-transform:uppercase}
 #sl2 .lesson79 .adFlip .adTerm{display:block;font-size:clamp(25px,2.3vw,32px);font-weight:750;letter-spacing:-.035em;line-height:1.15}
 #sl2 .lesson79 .adFlip .adOther{display:block;font-size:17px;margin-top:8px;color:var(--fcSoft)}
-#sl2 .lesson79 .adFlip .adTurn{align-self:center;color:var(--fcAccent);font-size:15px;font-weight:700}
+#sl2 .lesson79 .adFlip .adTurn{align-self:center;font-size:15px;font-weight:700}
 #sl2 .lesson79 .adFlip .adMeaning{font-size:18px;font-weight:600}
 #sl2 .lesson79 .adFlip .adUsage{border-radius:12px;background:var(--fcTint);padding:12px 14px;font-size:16px;font-weight:400}
 #sl2 .lesson79 .adUsage strong{display:block;margin-bottom:3px;color:var(--fcAccent)}
@@ -3485,7 +3485,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
 #sl2 .lesson79 .adFlip .adTag{color:var(--fcAccent);font-size:13px;font-weight:750;letter-spacing:.065em;text-transform:uppercase}
 #sl2 .lesson79 .adFlip .adTerm{display:block;font-size:clamp(25px,2.3vw,32px);font-weight:750;letter-spacing:-.035em;line-height:1.15}
 #sl2 .lesson79 .adFlip .adOther{display:block;font-size:17px;margin-top:8px;color:var(--fcSoft)}
-#sl2 .lesson79 .adFlip .adTurn{align-self:center;color:var(--fcAccent);font-size:15px;font-weight:700}
+#sl2 .lesson79 .adFlip .adTurn{align-self:center;font-size:15px;font-weight:700}
 #sl2 .lesson79 .adFlip .adMeaning{font-size:18px;font-weight:600}
 #sl2 .lesson79 .adFlip .adUsage{border-radius:12px;background:var(--fcTint);padding:12px 14px;font-size:16px;font-weight:400}
 #sl2 .lesson79 .adUsage strong{display:block;margin-bottom:3px;color:var(--fcAccent)}
@@ -3529,7 +3529,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
 #sl2 .lesson79 .adIllustrated .adCenter{display:flex;flex-direction:column;justify-content:center;padding:0 16px;width:100%;box-sizing:border-box;flex:1;min-width:0}
 #sl2 .lesson79 .adIllustrated .adTerm{font-size:clamp(22px,2.3vw,29px);line-height:1.15}
 #sl2 .lesson79 .adIllustrated .adOther{font-size:16px;line-height:1.35;margin-top:6px}
-#sl2 .lesson79 .adIllustrated .adTurn{padding:2px 12px}
+#sl2 .lesson79 .adIllustrated .adTurn{padding:6px 15px}
 `;document.head.append(sheet)}
 
 // Six-module illustrated Vocabulary Vault. The lesson manifest, art and local bookmarks are shared.
@@ -4776,24 +4776,6 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
  .vvFlip .vvDef{font-size:19px;text-align:left}
  .vvFlip .vvEx{font-weight:400;font-size:16px;text-align:left;background:var(--vvfill);margin:4px 14px;padding:14px;border-radius:12px}
  .vvFlip small,.vvNote{font-size:14px;font-weight:500}
- /* Preview pilot: one static, accessible flip cue on both card faces. */
- #sl2 .lesson79 .adFlip .adTurn,#sl2 .vv .vvFlip .vvFlipCue{
-   display:inline-block;align-self:center;max-width:calc(100% - 28px);box-sizing:border-box;
-   padding:6px 15px;margin:1px 0 3px;border:1px solid #a38ce8;border-radius:999px;
-   background:#f0eaff;color:#4e2d9d;font-size:15px;font-weight:700;line-height:1.4;
-   box-shadow:0 0 0 2px #8d71ed28,0 0 12px #7652df42;
- }
- #sl2 .lesson79 .adFlip.adIllustrated .adTurn{padding:6px 15px}
- #sl2 .lesson79 .adFlip:is(:hover,:focus-visible) .adTurn,#sl2 .vv .vvFlip:is(:hover,:focus-visible) .vvFlipCue{
-   border-color:#7954d6;box-shadow:0 0 0 2px #8d71ed44,0 0 15px #7652df65;
- }
- [data-theme=dark] #sl2 .lesson79 .adFlip .adTurn,[data-theme=dark] #sl2 .vv .vvFlip .vvFlipCue{
-   background:#392b5a;color:#f0e9ff;border-color:#9b82ec;
-   box-shadow:0 0 0 2px #b39aff2c,0 0 13px #b39aff4a;
- }
- [data-theme=dark] #sl2 .lesson79 .adFlip:is(:hover,:focus-visible) .adTurn,[data-theme=dark] #sl2 .vv .vvFlip:is(:hover,:focus-visible) .vvFlipCue{
-   border-color:#c4b0ff;box-shadow:0 0 0 2px #b39aff55,0 0 15px #b39aff75;
- }
 
  .vv article .vvBar{padding:0 14px;justify-content:space-between}
  .vvStudy{max-width:540px;margin:auto}

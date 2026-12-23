@@ -207,7 +207,7 @@
       aiLink: ["Our AI expectations, in the Classroom Guide", "Nuestras expectativas sobre la IA, en la Guía de la clase"],
       safetyLink: ["The full safety card, in the Classroom Guide", "La tarjeta completa de seguridad, en la Guía de la clase"],
       flipH: ["Say what each word means. Then tap its card to check. Try at least one.", "Di qué significa cada palabra. Luego toca su tarjeta para comprobar. Prueba al menos una."],
-      flipShow: ["Show the meaning", "Ver el significado"], flipBack: ["Show the word", "Ver la palabra"],
+      flipShow: ["↻ Flip card", "↻ Voltear tarjeta"], flipBack: ["↻ Flip back", "↻ Volver al término"],
       hearWord: ["Hear the word", "Escuchar la palabra"], hearDef: ["Hear the definition", "Escuchar la definición"],
       heldAudio: ["Listen isn't available for this shortened card yet. The full card, with audio, is in the Classroom Guide.", "Escuchar aún no está disponible para esta tarjeta abreviada. La tarjeta completa, con audio, está en la Guía de la clase."],
       placeholderTag: ["Placeholder", "Marcador de posición"],
@@ -3247,7 +3247,7 @@
     if (c.type === "vocabulary") {
       var anyCognate = false;
       var flash = !forPrint;   // Dec 21 standards (private): each term is a flashcard: recall first, then open to check
-      if (flash) out.push('<p class="lr-flashcue">' + (o.lang === "es" ? "Di qué significa cada palabra. Luego ábrela para comprobar." : "Say what each word means. Then open it to check.") + "</p>");
+      if (flash) out.push('<p class="lr-flashcue">' + (o.lang === "es" ? "Di qué significa cada término. Voltea la tarjeta para comprobarlo y vuelve a voltearla para practicar." : "Say what each term means. Flip the card to check, then flip it back to try again.") + "</p>");
       out.push((flash ? '<div class="lr-vocab lr-flashes">' : '<dl class="lr-vocab">') + (c.terms || []).map(function (id) { var v = vocab[id]; if (!v) return "";
         var say = v.pronounce && (v.pronounce[o.lang === "es" ? "es" : "en"] || ""), cog = v.cognate === true; anyCognate = anyCognate || cog;
         var term = plain(v.term, o), nm = forPrint ? "" : narr(o, "pron:" + L.id + ":" + v.id, "mini", { verb: "say", subject: term, label: ui("nrSay", o) + " " + term }) +
@@ -3258,9 +3258,9 @@
         var back = T("p", v.def, o, "lr-def") + ((v.example||v.displayExample) ? '<p class="lr-ex"><b>' + ui("exampleOf", o) + "</b> " + esc(plain(v.example||v.displayExample, o)) + "</p>" : "") +
           // TA1-16 (prototype): Word Coach folded under the term (js/wordcoach.js), using this card's narration hook.
           (!forPrint && root.SLWordCoach ? root.SLWordCoach.forTerm(L.id, v.id, o, function (nid, kind, extra) { return narr(o, nid, kind, extra); }) : "");
-        if (flash) return '<details class="lr-term lr-flash" data-lr-flash="' + esc(v.id) + '"><summary class="lr-flashfront">' + T("span", v.term, o, "lr-flashterm") + (gl2 || "") +
-          '<span class="lr-flashhint" aria-hidden="true">' + (o.lang === "es" ? "Toca para ver" : "Tap to check") + "</span></summary>" +
-          '<div class="lr-flashback">' + (extra ? '<div class="lr-termmeta">' + extra + "</div>" : "") + back + "</div></details>";
+        if (flash) return '<details class="lr-term lr-flash" data-lr-flash="' + esc(v.id) + '"><summary class="lr-flashfront"><span class="lr-flashprompt">' + T("span", v.term, o, "lr-flashterm") + (gl2 || "") + '</span>' +
+          '<span class="lr-flashhint lr-flip-show">' + (o.lang === "es" ? "↻ Voltear tarjeta" : "↻ Flip card") + '</span><span class="lr-flashhint lr-flip-back">' + (o.lang === "es" ? "↻ Volver al término" : "↻ Flip back") + '</span></summary>' +
+          '<div class="lr-flashback">' + T("p", v.term, o, "lr-flashbacktitle", true) + (extra ? '<div class="lr-termmeta">' + extra + "</div>" : "") + back + "</div></details>";
         return '<div class="lr-term">' + (gl2 ? T("dt", v.term, o).replace(/<\/dt>$/, gl2 + "</dt>") : T("dt", v.term, o)) + (extra ? '<dd class="lr-termmeta">' + extra + "</dd>" : "") + "<dd>" + back + "</dd></div>"; }).join("") + (flash ? "</div>" : "</dl>"));
       // TA1-28: Levels 3–4: the translations stay one tap away (folded), never shown automatically.
       if (!forPrint && root.SLTermHelp) out.push(root.SLTermHelp.fold((c.terms || []).map(function (id) { return vocab[id] && vocab[id].term; }).filter(Boolean), o.lang === "es" ? "es" : "en", o.support));
@@ -4324,6 +4324,12 @@
     /* Dec 13 (Day 1 walkthrough): the quick activities. A tap, one checked answer (right or not) or one flipped card opens
        Continue. Page memory only: nothing is stored, sent or graded, and the page never claims to know a partner talk happened. */
     root.document.addEventListener("click", function (e) {
+      // The whole quiet card surface flips; keep audio, Word Coach, links, and text selection independent.
+      var target = e.target, flashCard = target && target.closest && target.closest(".lr-flash[open], .d1-fc");
+      if (flashCard && !target.closest("button,a,input,select,textarea,summary,label,[role=button],[contenteditable],.lr-termmeta,.lr-flashback details") && !(root.getSelection && String(root.getSelection()))) {
+        if (flashCard.matches(".lr-flash[open]")) { flashCard.open = false; return; }
+        var flipBtn = flashCard.querySelector("[data-d1-flip]"); if (flipBtn) { flipBtn.click(); return; }
+      }
       var t = e.target && e.target.closest ? e.target.closest("[data-d1-tap],[data-d1-check],[data-d1-flip]") : null; if (!t || !CUR || !CUR.L || (CUR.L.id !== DAY1.lesson && !lwOn(CUR.L))) return;
       var cfg = function (id) { return CUR.L.id === DAY1.lesson ? DAY1W.cards[id] || {} : lwOf(CUR.L, { id: id }) || {}; };
       var key = posKey(), M = d1mem(key), o1 = { lang: lng() }, cid;

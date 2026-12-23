@@ -2257,3 +2257,57 @@ button.rc { cursor: pointer; } button.rc:focus-visible { outline: 3px solid var(
 /* Integration adjustment (Claude, Dec 14): inside the real app shell, "#sl2 > .wrap.sl2 { max-width: 1240px }" outranks the
    handoff's ".wrap.spv" (an ID beats classes), so the pilot rendered 1240px wide. Same value as the handoff, matched specificity. */
 #sl2 > .wrap.spv { max-width: 1040px; }
+
+/* Vocabulary flashcards — instructor-approved gold standard (Dec 22, 2026).
+   One static glow, on the flip affordance only; both faces and both themes.
+   Shared by lesson vocabulary, Day 1/Locker, Ad Detective and Vocabulary Vault.
+   No animation, full-card recall interaction; native/real controls remain accessible. */
+#sl2 .lr-flashes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px;align-items:stretch}
+#sl2 .lr-flashes .lr-flash{position:relative;box-sizing:border-box;min-width:0;min-height:272px;padding:0;
+  border:1px solid #a79bcf;border-radius:20px;background:var(--app-surface,#fff);color:var(--app-ink);overflow:visible}
+#sl2 .lr-flash .lr-flashfront{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;box-sizing:border-box;
+  cursor:pointer;list-style:none;min-height:270px;padding:20px 16px 16px;gap:12px;border:0;border-radius:19px;text-align:center;background:var(--app-surface,#fff);color:inherit}
+#sl2 .lr-flash:not([open]) .lr-flashfront{height:100%}
+#sl2 .lr-flashfront::-webkit-details-marker{display:none}
+#sl2 .lr-flashfront::marker{content:""}
+#sl2 .lr-flashprompt{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:6px;min-width:0;width:100%;overflow-wrap:anywhere}
+#sl2 .lr-flashterm{font-size:clamp(23px,2.5vw,30px);font-weight:750;letter-spacing:-.035em;line-height:1.2;color:var(--app-ink)}
+#sl2 .lr-flashterm .lr-alt{font-size:16px;font-weight:500;letter-spacing:normal;line-height:1.4}
+#sl2 .lr-flash:not([open]) .lr-flip-back,#sl2 .lr-flash[open] .lr-flip-show,#sl2 .lr-flash[open] .lr-flashprompt,#sl2 .lr-flash[open] .vvLessonPic{display:none}
+#sl2 .lr-flash[data-vv]:not([open]) .lr-flashfront{padding-top:0;overflow:hidden}
+#sl2 .lr-flash[data-vv] .vvLessonPic{max-width:none;width:calc(100% + 32px);margin:0 -16px;flex:none;border-radius:19px 19px 0 0;mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}
+#sl2 .d1-fc .vvLessonPic{max-width:none;width:100%;mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}
+#sl2 .lr-flash[open] .lr-flashfront{position:absolute;bottom:0;left:0;right:0;min-height:0;padding:10px 16px 16px;background:none}
+#sl2 .lr-flashback{box-sizing:border-box;min-height:270px;padding:20px 20px 82px;overflow-wrap:anywhere;cursor:pointer}
+#sl2 .lr-flashbacktitle{font-weight:750;font-size:22px;line-height:1.25;margin:0 0 12px;color:var(--app-ink)}
+#sl2 .lr-flashback .lr-termmeta{cursor:auto}
+#sl2 .lr-flashback .lr-def{font-size:18px;line-height:1.45;margin-bottom:12px!important}
+#sl2 .lr-flashback .lr-ex{background:var(--app-surface-2,#f4f2f9);border-radius:12px;padding:12px;line-height:1.45}
+#sl2 .lr-flash:hover,#sl2 .d1-fc:hover{border-color:#7954d6}
+#sl2 .lr-flashfront:focus-visible,#sl2 .d1-fc-btn:focus-visible,#sl2 .fc-turn [data-fc=flip]:focus-visible{outline:3px solid #dd8400;outline-offset:4px}
+#sl2 .d1-fc{cursor:pointer;border:1px solid #a79bcf;border-radius:20px;min-height:272px;background:var(--app-surface,#fff);padding:20px 16px 16px}
+#sl2 .d1-fc-front:not([hidden]){display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+#sl2 .d1-fc-term{font-size:clamp(23px,2.5vw,30px);font-weight:750;letter-spacing:-.035em;line-height:1.2}
+#sl2 .lesson79 .adFlip .adTurn,#sl2 .vv .vvFlip .vvFlipCue,#sl2 .lr-flash .lr-flashhint,#sl2 .d1-fc .d1-fc-btn,#sl2 .fc-turn [data-fc=flip]{
+  display:inline-block;align-self:center;max-width:calc(100% - 28px);box-sizing:border-box;
+  padding:6px 15px;margin:1px 0 3px;border:1px solid #a38ce8;border-radius:999px;
+  background:#f0eaff;color:#4e2d9d;font-size:15px;font-weight:700;line-height:1.4;
+  box-shadow:0 0 0 2px #8d71ed28,0 0 12px #7652df42;text-align:center
+}
+#sl2 .d1-fc .d1-fc-btn,#sl2 .fc-turn [data-fc=flip]{min-height:44px}
+#sl2 .lesson79 .adFlip:is(:hover,:focus-visible) .adTurn,#sl2 .vv .vvFlip:is(:hover,:focus-visible) .vvFlipCue,
+#sl2 .lr-flash:is(:hover,:focus-within) .lr-flashhint,#sl2 .d1-fc:is(:hover,:focus-within) .d1-fc-btn,#sl2 .fc-turn [data-fc=flip]:is(:hover,:focus-visible){
+  border-color:#7954d6;box-shadow:0 0 0 2px #8d71ed44,0 0 15px #7652df65
+}
+[data-theme=dark] #sl2 .lesson79 .adFlip .adTurn,[data-theme=dark] #sl2 .vv .vvFlip .vvFlipCue,
+[data-theme=dark] #sl2 .lr-flash .lr-flashhint,[data-theme=dark] #sl2 .d1-fc .d1-fc-btn,[data-theme=dark] #sl2 .fc-turn [data-fc=flip]{
+  background:#392b5a;color:#f0e9ff;border-color:#9b82ec;box-shadow:0 0 0 2px #b39aff2c,0 0 13px #b39aff4a
+}
+[data-theme=dark] #sl2 .lesson79 .adFlip:is(:hover,:focus-visible) .adTurn,[data-theme=dark] #sl2 .vv .vvFlip:is(:hover,:focus-visible) .vvFlipCue,
+[data-theme=dark] #sl2 .lr-flash:is(:hover,:focus-within) .lr-flashhint,[data-theme=dark] #sl2 .d1-fc:is(:hover,:focus-within) .d1-fc-btn,[data-theme=dark] #sl2 .fc-turn [data-fc=flip]:is(:hover,:focus-visible){
+  border-color:#c4b0ff;box-shadow:0 0 0 2px #b39aff55,0 0 15px #b39aff75
+}
+/* The shared cue style must never expose the other face. */
+#sl2 .lr-flash:not([open]) .lr-flip-back,#sl2 .lr-flash[open] .lr-flip-show{display:none}
+@media(max-width:640px){#sl2 .lr-flashes,#sl2 .d1-flips{grid-template-columns:minmax(0,1fr)}}
+@media print{#sl2 .d1-fc .d1-fc-btn,#sl2 .fc-turn [data-fc=flip]{display:none}}
