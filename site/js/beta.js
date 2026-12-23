@@ -496,6 +496,7 @@
   }
   function guard() { if(studio43()) return; if (ready && !allowed(location.hash)) location.replace(landing(location.hash)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function speechesHref(){return climbHref(false).replace("confidence.html","my-speeches.html")+"&dark="+(doc.body.classList.contains("dark")?"1":"0");}
   function climbHref(lesson){
     var q=new URLSearchParams(location.search);q.delete("essentials");q.set("lang",es()?"es":"en");
     if(lesson)q.set("lesson","1");
@@ -728,7 +729,7 @@ function open56(){
       }
       if (!LESSONS.some(function(l){return l.id === resume && modOpen(l.mod);})) resume = "";
       var featured = active && modOpen(active) ? active : (modOpen(LASTU) ? LASTU : 1);
-      return '<section class="m1b-home ds-home" data-notr aria-labelledby="m1b-h"><h1 id="m1b-h">' + esc(NAVL[e]) + '</h1><section class="ds-home-hero"><div class="ds-hero-copy"><h2>' + esc(e ? "Cada voz importa." : "Every voice matters.") + '</h2><p>' + esc(e ? "Gana confianza. Encuentra tu voz. Comunícate con propósito." : "Build confidence. Find your voice. Communicate with purpose.") + '</p><div class="ds-hero-actions"><a class="btn primary" href="' + (resume ? "#/concept/"+encodeURIComponent(resume) : "#/today") + '" data-m1b-start>' + esc(resume ? (e ? "Continúa donde te quedaste" : "Continue where you left off") : e ? "Empezar el aprendizaje de hoy" : "Start Today’s Learning") + ' →</a>' + (root.SLGames ? ' <a class="btn" href="#/games" data-m1b-games-home>' + esc(e ? "Juegos" : "Games") + " →</a>" : "") + '</div></div><img class="ds-home-art" src="media/home-polish/hero-1600.webp" srcset="media/home-polish/hero-960.webp 960w, media/home-polish/hero-1600.webp 1600w" sizes="(max-width:700px) 100vw, 68vw" alt="" decoding="async"></section>' +
+      return '<section class="m1b-home ds-home" data-notr aria-labelledby="m1b-h"><h1 id="m1b-h">' + esc(NAVL[e]) + '</h1><section class="ds-home-hero"><div class="ds-hero-copy"><h2>' + esc(e ? "Cada voz importa." : "Every voice matters.") + '</h2><p>' + esc(e ? "Gana confianza. Encuentra tu voz. Comunícate con propósito." : "Build confidence. Find your voice. Communicate with purpose.") + '</p><div class="ds-hero-actions"><a class="btn primary" href="' + (resume ? "#/concept/"+encodeURIComponent(resume) : "#/today") + '" data-m1b-start>' + esc(resume ? (e ? "Continúa donde te quedaste" : "Continue where you left off") : e ? "Empezar el aprendizaje de hoy" : "Start Today’s Learning") + ' →</a>' + ' <a class="btn" href="'+esc(speechesHref())+'">'+(e?'Mis discursos':'My Speeches')+'</a>' + (root.SLGames ? ' <a class="btn" href="#/games" data-m1b-games-home>' + esc(e ? "Juegos" : "Games") + " →</a>" : "") + '</div></div><img class="ds-home-art" src="media/home-polish/hero-1600.webp" srcset="media/home-polish/hero-960.webp 960w, media/home-polish/hero-1600.webp 1600w" sizes="(max-width:700px) 100vw, 68vw" alt="" decoding="async"></section>' +
         '<ol class="m1b-mods">' +
         [1, 2, 3, 4, 5, 6].map(function (n) {
           var L = LESSONS.filter(function (l) { return l.mod === n; }), dr = L.some(function (l) { return l.draft; });

@@ -4749,6 +4749,9 @@
       // Finding 010: the class wrap-up (and Apply) stay one click away, so a student still working toward 80 can follow the class.
       var topItems = [["agenda", cmx("agendaLink")], ["journal", tl(TITLES.journal)], ["apply", cmx("applyLink")], ["wrap", cmx("wrapLink")]].filter(function (x) { return idx(x[0]) >= 0; }).map(function (x) {
         var j = idx(x[0]); return '<li><button type="button" class="cm-maplink' + (GL.i === j ? " is-current" : "") + '" data-cm-go="' + j + '"' + (GL.i === j ? ' aria-current="step"' : "") + ">" + view.esc(x[1]) + "</button></li>"; }).join("");
+      var msParams = new URLSearchParams(location.search);
+      msParams.set('lang',lng()); msParams.set('from','today'); msParams.set('dark',document.body.classList.contains('dark')?'1':'0');
+      topItems += '<li><a class="cm-maplink" href="my-speeches.html?'+view.esc(msParams.toString())+'">'+(lng()==='es'?'Mis discursos':'My Speeches')+'</a></li>';
       var unitHtml = units.map(function (u) {
         var info = X.unitInfo ? X.unitInfo(u) : { open: true }, isCur = u.id === cur, title = tlx(u.title), list = "";
         var pls = (api.manifest.placements || []).filter(function (p) { return p.kind === "initial" && p.lesson.indexOf("u" + u.id + "-") === 0 && !p.awaiting; })
