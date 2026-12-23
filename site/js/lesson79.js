@@ -3591,6 +3591,25 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
  .vvFlip .vvDef{font-size:19px;text-align:left}
  .vvFlip .vvEx{font-weight:400;font-size:16px;text-align:left;background:var(--vvfill);margin:4px 14px;padding:14px;border-radius:12px}
  .vvFlip small,.vvNote{font-size:14px;font-weight:500}
+ /* Preview pilot: one static, accessible flip cue on both card faces. */
+ #sl2 .lesson79 .adFlip .adTurn,#sl2 .vv .vvFlip .vvFlipCue{
+   display:inline-block;align-self:center;max-width:calc(100% - 28px);box-sizing:border-box;
+   padding:6px 15px;margin:1px 0 3px;border:1px solid #a38ce8;border-radius:999px;
+   background:#f0eaff;color:#4e2d9d;font-size:15px;font-weight:700;line-height:1.4;
+   box-shadow:0 0 0 2px #8d71ed28,0 0 12px #7652df42;
+ }
+ #sl2 .lesson79 .adFlip.adIllustrated .adTurn{padding:6px 15px}
+ #sl2 .lesson79 .adFlip:is(:hover,:focus-visible) .adTurn,#sl2 .vv .vvFlip:is(:hover,:focus-visible) .vvFlipCue{
+   border-color:#7954d6;box-shadow:0 0 0 2px #8d71ed44,0 0 15px #7652df65;
+ }
+ [data-theme=dark] #sl2 .lesson79 .adFlip .adTurn,[data-theme=dark] #sl2 .vv .vvFlip .vvFlipCue{
+   background:#392b5a;color:#f0e9ff;border-color:#9b82ec;
+   box-shadow:0 0 0 2px #b39aff2c,0 0 13px #b39aff4a;
+ }
+ [data-theme=dark] #sl2 .lesson79 .adFlip:is(:hover,:focus-visible) .adTurn,[data-theme=dark] #sl2 .vv .vvFlip:is(:hover,:focus-visible) .vvFlipCue{
+   border-color:#c4b0ff;box-shadow:0 0 0 2px #b39aff55,0 0 15px #b39aff75;
+ }
+
  .vv article .vvBar{padding:0 14px;justify-content:space-between}
  .vvStudy{max-width:540px;margin:auto}
  @media(max-width:620px){.vvFan{width:212px}.vv .vvHero{justify-content:center}.vvBar select{flex:auto}}
@@ -3679,7 +3698,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
            el(flip,'span',c.def[l],'vvDef');
            el(flip,'span',tr('Example · ','Ejemplo · ')+c.example[l],'vvEx');
          }
-         el(flip,'small',back?tr('↻ Flip back','↻ Volver al término'):tr('↻ Flip card','↻ Voltear tarjeta'));
+         el(flip,'small',back?tr('↻ Flip back','↻ Volver al término'):tr('↻ Flip card','↻ Voltear tarjeta'),'vvFlipCue');
        }
        paint();
        const foot=el(box,'div','','vvBar');
