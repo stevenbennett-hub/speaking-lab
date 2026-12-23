@@ -13,7 +13,8 @@
     "media/heritage/",
     "media/banners/",
     "media/ad-detective/",
-    "media/vocabulary/"
+    "media/vocabulary/",
+    "media/quotes/"
   ],
   "placements": [
     {
@@ -7904,6 +7905,1414 @@
         "date": "2026-12-22",
         "scope": "My Progress expedition in English and Spanish, development preview only.",
         "statement": "Steven requested the combined Duke and expedition mockup on the live preview, including light and dark themes."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-35.jpg",
+      "use": "Quote Vault · Langston Hughes",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "32fd58923940bc00ab02b32bf1fe073800ae24cd262d1fd18b1721f5c9d4c578",
+      "status": "instructor-approved",
+      "provenance": "Carl Van Vechten · Public domain · https://commons.wikimedia.org/wiki/File:Langston_Hughes_by_Carl_Van_Vechten_Trim.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-58.jpg",
+      "use": "Quote Vault · Steve Jobs",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "d51b4d230c45e499a3db6f85ce9e20f2057fd7942a7df269840f5cc3f82aa587",
+      "status": "instructor-approved",
+      "provenance": "Matthew Yohe · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010_(cropped_6).jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-05.jpg",
+      "use": "Quote Vault · Barack Obama",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "2b81ca07612e5feab125b8c8b0fe5bae6a063cfb46f20d8690a617c0e126e74c",
+      "status": "instructor-approved",
+      "provenance": "Official White House Photo by Pete Souza · Public domain · https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-45.jpg",
+      "use": "Quote Vault · Maya Angelou",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "f7d7bd74d66d80526ff855941eadc3d9c9ecc48f0d1c423f8f0184848cc1aebb",
+      "status": "instructor-approved",
+      "provenance": "Clinton Library · Public domain · https://commons.wikimedia.org/wiki/File:Angelou_at_Clinton_inauguration_(cropped_2).jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-21.jpg",
+      "use": "Quote Vault · Franklin D. Roosevelt",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "d60c0620a8df3e47d6213b831f0e143322199d8443bbb10bf5ad2515c9fd69ea",
+      "status": "instructor-approved",
+      "provenance": "Leon Perskie · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:FDR-1944-Campaign-Portrait_(3x4_retouched,_cropped).jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-40.jpg",
+      "use": "Quote Vault · Malala Yousafzai",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "26dd5b4215443270fcc1f4444a0b8285678d38329312d877144328a4f3808bfd",
+      "status": "instructor-approved",
+      "provenance": "Jonathan Mazin · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Malala_at_the_2026_Nobel_Peace_Prize_Ceremony_(cropped).jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-43.jpg",
+      "use": "Quote Vault · Martin Luther King Jr.",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "938aca0650a4e96d3e0e8a68aa0495e2c4781ca40d556820ca1374a577bbb77f",
+      "status": "instructor-approved",
+      "provenance": "Yoichi Okamoto · Public domain · https://commons.wikimedia.org/wiki/File:Martin_Luther_King,_Jr._and_Lyndon_Johnson_(cropped).jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-22.jpg",
+      "use": "Quote Vault · Frederick Douglass",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "bf27e2aa3d8eb7364e5354d231c57ff0baace5ff203a416d5d62fc0804f4f62a",
+      "status": "instructor-approved",
+      "provenance": "George Kendall Warren · Public domain · https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879)_(cropped).jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-33.jpg",
+      "use": "Quote Vault · John F. Kennedy",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "d97abc9861c4e1485c7546c76d39839996224651ff4cabe7334b0396eb6a3ad3",
+      "status": "instructor-approved",
+      "provenance": "Cecil W. Stoughton · Public domain · https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-00.jpg",
+      "use": "Quote Vault · Abraham Lincoln",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "8e481fb8637c96174bec77d1dca0a7a8eac3700cf8d05e3419d0803f43420af4",
+      "status": "instructor-approved",
+      "provenance": "Alexander Gardner · Public domain · https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-51.jpg",
+      "use": "Quote Vault · Phillis Wheatley",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "e1bdf38d5a0242882103f8142d395ddca011638cfc9559aa705392aba33ee58a",
+      "status": "instructor-approved",
+      "provenance": "Scipio Moorhead · Public domain · https://commons.wikimedia.org/wiki/File:Phillis_Wheatley_frontispiece.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-01.jpg",
+      "use": "Quote Vault · Alfred, Lord Tennyson",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "6413f48a067f8e7e495051965f66fd5d16b8b5afd5ed7304cfae4d9ae1ceec2e",
+      "status": "instructor-approved",
+      "provenance": "Elliott & Fry · Public domain · https://commons.wikimedia.org/wiki/File:Alfred,_Lord_Tennyson_by_Elliott_%26_Fry_-_Original.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-02.jpg",
+      "use": "Quote Vault · Anne Bradstreet",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "43004f5d8b106c8549ae69b2d475657750bf541d5163f853a79cfa10e151fe61",
+      "status": "instructor-approved",
+      "provenance": "Edmund H. Garrett · Public domain · https://commons.wikimedia.org/wiki/File:Frontispiece_for_An_Account_of_Anne_Bradstreet_The_Puritan_Poetess,_and_Kindred_Topics,_edited_by_Colonel_Luther_Caldwell_(Boston,_1898)_(cropped).jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-03.png",
+      "use": "Quote Vault · Arthur Conan Doyle",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "9fc22fb0f285a5211fae38343efc12d84d455150c4688e99de0428eb8a759b53",
+      "status": "instructor-approved",
+      "provenance": "Walter Benington · Public domain · https://commons.wikimedia.org/wiki/File:Arthur_Conan_Doyle_by_Walter_Benington,_1914.png",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-04.jpg",
+      "use": "Quote Vault · Audre Lorde",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "e140a30d5147d607a2f10f53a3f767b9d9143dcdf1ff30332c063ef95eec2439",
+      "status": "instructor-approved",
+      "provenance": "Eric Stephen Jacobs · Public domain · https://commons.wikimedia.org/wiki/File:Audre_Lorde,_1970%E2%80%931978.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-06.jpg",
+      "use": "Quote Vault · Benjamin Franklin",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "9f116e9226e2612efb230f9f2ce453f8676af1e68b14b144787caba12ff87757",
+      "status": "instructor-approved",
+      "provenance": "Joseph-Siffred Duplessis · Public domain · https://commons.wikimedia.org/wiki/File:Joseph_Siffrein_Duplessis_-_Benjamin_Franklin_-_Google_Art_Project.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-07.jpg",
+      "use": "Quote Vault · Bill Clinton",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "5f6871f5186e0aa44ec781e6c68d02d3706f511d08c6a95598d8869c8ac34f16",
+      "status": "instructor-approved",
+      "provenance": "Bob McNeely, The White House · Public domain · https://commons.wikimedia.org/wiki/File:Bill_Clinton.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-08.jpg",
+      "use": "Quote Vault · Carl Sandburg",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "b302efede7a643b4c6099227705e4e3982970c4c44c229931c980cc85ad2e4d9",
+      "status": "instructor-approved",
+      "provenance": "Al Ravenna, World Telegram staff photographer · Public domain · https://commons.wikimedia.org/wiki/File:Carl_Sandburg_NYWTS.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-09.jpg",
+      "use": "Quote Vault · Charles Dickens",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "eb74f7ce120584fa02bc15085c676e3834b1de08372f52408ab248cfe67c26d3",
+      "status": "instructor-approved",
+      "provenance": "Jeremiah Gurney · Public domain · https://commons.wikimedia.org/wiki/File:Dickens_Gurney_head.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-10.jpg",
+      "use": "Quote Vault · Christina Rossetti",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "08464d952080f99e5fa88d2a78d0ea2ddc88cb255289100baad3b95ea0ee2a8d",
+      "status": "instructor-approved",
+      "provenance": "Dante Gabriel Rossetti · Public domain · https://commons.wikimedia.org/wiki/File:Christina_Rossetti_4.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-11.jpg",
+      "use": "Quote Vault · Claude McKay",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "3c3d2f24279729440dd0c7adbfe985cd4fbce86ceff8fe133675b7612a603535",
+      "status": "instructor-approved",
+      "provenance": "James L. Allen · Public domain · https://commons.wikimedia.org/wiki/File:Claude_McKay_James_L._Allen_Portrait_Edit.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-12.jpg",
+      "use": "Quote Vault · Derek Walcott",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "f904a66eaa1c69939e8874e77d9de892520c07b7a94582c1b337d7b182494bdd",
+      "status": "instructor-approved",
+      "provenance": "Bert Nienhuis · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Derek_Walcott.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-13.jpg",
+      "use": "Quote Vault · Dwight D. Eisenhower",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "da67188303cad08dba23c809c706c0f52526f95cfb9b771e3fc6464b0c74bfd9",
+      "status": "instructor-approved",
+      "provenance": "White House · Public domain · https://commons.wikimedia.org/wiki/File:Dwight_D._Eisenhower,_official_photo_portrait,_May_29,_1959.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-14.jpg",
+      "use": "Quote Vault · Earl Warren",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "270fb15f94f009219de93db77d3ef5fe9e7c4ebab05f381063837864161c02ca",
+      "status": "instructor-approved",
+      "provenance": "Harris & Ewing photography firm · Public domain · https://commons.wikimedia.org/wiki/File:Earl_Warren.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-15.jpg",
+      "use": "Quote Vault · Edna St. Vincent Millay",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "cf0b9891970b0deb6e19d553b4624f7ae52de56195d1665709c47c45ddd75ab6",
+      "status": "instructor-approved",
+      "provenance": "Carl Van Vechten · Public domain · https://commons.wikimedia.org/wiki/File:Edna_St._Vincent_Millay_1933_by_Carl_van_Vechten_Retouched.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-16.jpg",
+      "use": "Quote Vault · Ellen Johnson Sirleaf",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "8243a49532f5da7bc4d30103b60181ce723d65f5c1e21ed4e56e673a255a8810",
+      "status": "instructor-approved",
+      "provenance": "PMO Barbados · Public domain · https://commons.wikimedia.org/wiki/File:Ellen_Johnson-Sirleaf_(2022)_(cropped).jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-17.png",
+      "use": "Quote Vault · Emily Dickinson",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "eb7a17c99709815e7cdab7bd5ba7b46d8f384ef9c169bb00344c573604329fae",
+      "status": "instructor-approved",
+      "provenance": "Unknown · Public domain · https://commons.wikimedia.org/wiki/File:Black-white_photograph_of_Emily_Dickinson2.png",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-18.jpg",
+      "use": "Quote Vault · Emma Lazarus",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "4c198e02a421a1760d07b9ffe509692d456521745ad0977062aef3b213b228fc",
+      "status": "instructor-approved",
+      "provenance": "T. Johnson and W. Kurtz · Public domain · https://commons.wikimedia.org/wiki/File:Emmalazarusengraving.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-19.jpg",
+      "use": "Quote Vault · Frances Ellen Watkins Harper",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "8cf07698d884699aa23c4e41faff04fec1d94dea7858e1f779ee6107a77a862a",
+      "status": "instructor-approved",
+      "provenance": "Internet Archive Book Images · No known copyright restrictions · https://commons.wikimedia.org/wiki/File:Women_of_distinction_-_remarkable_in_works_and_invincible_in_character_(1893)_(14598047448).jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-20.jpg",
+      "use": "Quote Vault · Francis Bacon",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "644c765ecd6bda439079b0ffe2ddfaf1a49606cd523b31c904bf73e095109922",
+      "status": "instructor-approved",
+      "provenance": "Paul van Somer I / Formerly attributed to Frans Pourbus the Younger · Public domain · https://commons.wikimedia.org/wiki/File:Somer_Francis_Bacon.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-23.jpg",
+      "use": "Quote Vault · George H. W. Bush",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "2c70dd3481eff48c7e134b5acff30fa944a2bc1cb78753cb13b7a40d01dafcc3",
+      "status": "instructor-approved",
+      "provenance": "David Valdez · Public domain · https://commons.wikimedia.org/wiki/File:George_H._W._Bush_presidential_portrait_(cropped_5).jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-24.jpg",
+      "use": "Quote Vault · Georgia Douglas Johnson",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "deff1d5fc9c64439eb31aa4cbf8d5847ba0fb30ee5516800ff689e98ac13525d",
+      "status": "instructor-approved",
+      "provenance": "Cornelius Marion Battey · Public domain · https://commons.wikimedia.org/wiki/File:Georgia_Douglas_Johnson_on_Crisis-cover-Mar-1920-B_(cropped).jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-25.jpg",
+      "use": "Quote Vault · H. G. Wells",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "7d637c062c49d6d32db7b4f38e9875f0d19dc1554730f85669bf7f62f48fad51",
+      "status": "instructor-approved",
+      "provenance": "George Charles Beresford · Public domain · https://commons.wikimedia.org/wiki/File:H.G._Wells_by_Beresford.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-26.jpg",
+      "use": "Quote Vault · H.D. (Hilda Doolittle)",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "6c901a28de959f13f914db34920d6d652c7def8f179a312c93fd5600662ab2c2",
+      "status": "instructor-approved",
+      "provenance": "Man Ray · Public domain · https://commons.wikimedia.org/wiki/File:H.D._in_Tendencies_in_Modern_American_Poetry,_1917_-_cropped.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-27.jpg",
+      "use": "Quote Vault · Harry S. Truman",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "478c608d56ed8cfb709475d2c545e52c07366fa1480f7d1a7f4c02c14107bbaf",
+      "status": "instructor-approved",
+      "provenance": "National Archives and Records Administration. Office of Presidential Libraries. Harry S. Truman Library. · Public domain · https://commons.wikimedia.org/wiki/File:TRUMAN_58-766-06_(cropped).jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-28.jpg",
+      "use": "Quote Vault · Henry David Thoreau",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "a7e81d5a50e2da18d49044f26c6e21bab0bb78d8dda721b28e4828158d59781e",
+      "status": "instructor-approved",
+      "provenance": "Benjamin D. Maxham active 1848 - 1858 · Public domain · https://commons.wikimedia.org/wiki/File:Benjamin_D._Maxham_-_Henry_David_Thoreau_-_Restored.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-29.jpg",
+      "use": "Quote Vault · Henry Wadsworth Longfellow",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "1729ed044d5388d96d4203afd65e0eb5596a6c2f323d18f206e315e5d57071c0",
+      "status": "instructor-approved",
+      "provenance": "Julia Margaret Cameron · Public domain · https://commons.wikimedia.org/wiki/File:Henry_Wadsworth_Longfellow,_photographed_by_Julia_Margaret_Cameron_in_1868.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-30.jpg",
+      "use": "Quote Vault · J. K. Rowling",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "513d2a4339c85cc419aaf86fe9ad82674f2b1a80d14639b4531687af821dad02",
+      "status": "instructor-approved",
+      "provenance": "Daniel Ogren · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:J._K._Rowling_2010.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-31.jpg",
+      "use": "Quote Vault · Jane Austen",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "c7ecfdf41f74ffd9fb7eaa86cb970fba0a5234c3b64e1c6007dcd476a890c7f6",
+      "status": "instructor-approved",
+      "provenance": "Cassandra Austen · Public domain · https://commons.wikimedia.org/wiki/File:CassandraAusten-JaneAusten(c.1810)_hires.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-32.jpg",
+      "use": "Quote Vault · John Clare",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "987d5e9a446cfb41fcefd6ec7bffab311ea2fced3dd2681483d5957c34b2af5e",
+      "status": "instructor-approved",
+      "provenance": "William Hilton · Public domain · https://commons.wikimedia.org/wiki/File:John_Clare.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-34.jpg",
+      "use": "Quote Vault · Jules Verne",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "059ea568ddc579bdbe64e644c24c292d6d395bba31406462810f9f233f45a13e",
+      "status": "instructor-approved",
+      "provenance": "Étienne Carjat / Adam Cuerden · Public domain · https://commons.wikimedia.org/wiki/File:Jules_Verne_by_%C3%89tienne_Carjat.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-36.jpg",
+      "use": "Quote Vault · Lewis Carroll",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "f82d0edaf3afeddc57a96f1f4d4697db0522af92c0227edf94628adcb4f66026",
+      "status": "instructor-approved",
+      "provenance": "Lewis Carroll · Public domain · https://commons.wikimedia.org/wiki/File:LewisCarrollSelfPhoto.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-37.jpg",
+      "use": "Quote Vault · Li-Young Lee",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "eabf518f3cf2a1034f035896d6db49e88f766774776fc72b54759c3f94046cf0",
+      "status": "instructor-approved",
+      "provenance": "Slowking4 · GFDL 1.2 · https://commons.wikimedia.org/wiki/File:Li-Young_Lee_7271417.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-38.jpg",
+      "use": "Quote Vault · Louisa May Alcott",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "59ff5ec4e35de50ffa88adffe26a8ad91ff2fcb3734cf16f69d64e7d7b44cc77",
+      "status": "instructor-approved",
+      "provenance": "Warren’s Portraits, Boston · restoration by Adam Cuerden · Public domain · https://commons.wikimedia.org/wiki/File:Louisa_May_Alcott,_c._1870_-_Warren%27s_Portraits,_Boston.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-39.png",
+      "use": "Quote Vault · Lucille Clifton",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "a9256d015bab05f196ecdcc848d63cb3602f743eb2209ce28ecee5d0175f0cd3",
+      "status": "instructor-approved",
+      "provenance": "Ria · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Lucille_Clifton_reading_her_poem_%27Homage_to_Hips%27.png",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-41.jpg",
+      "use": "Quote Vault · Margaret Walker",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "9aa33b3eea313451f0109e254a260c09c50bfd9927a64d40e1f61bfe84ec891d",
+      "status": "instructor-approved",
+      "provenance": "Schlesinger Library, RIAS, Harvard University · No known copyright restrictions · https://commons.wikimedia.org/wiki/File:Margaret_Alexander_(13270304753).jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-42.jpg",
+      "use": "Quote Vault · Mark Twain",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "ce92e03fb3642d3c701ac8a7a28a63cf19b7ec3016e37f850ea09536329f57a0",
+      "status": "instructor-approved",
+      "provenance": "A.F. Bradley, New York · Public domain · https://commons.wikimedia.org/wiki/File:Mark_Twain_by_AF_Bradley_(cropped_2).jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-44.jpg",
+      "use": "Quote Vault · Mary Shelley",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "418c07fe7954fca31cd37201a6a38c9738594a23a32fc99f92c3351d0af3cb65",
+      "status": "instructor-approved",
+      "provenance": "Richard Rothwell · Public domain · https://commons.wikimedia.org/wiki/File:Mary_Wollstonecraft_Shelley_Rothwell.tif",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-46.jpg",
+      "use": "Quote Vault · Michelle Obama",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "d68aa956ca7bc7558a722ff6cec2371dda6e6ccbfadc66cba2899b3d429b31c7",
+      "status": "instructor-approved",
+      "provenance": "Official White House Photo by Chuck Kennedy · Public domain · https://commons.wikimedia.org/wiki/File:Michelle_Obama_2013_official_portrait.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-47.jpg",
+      "use": "Quote Vault · Naomi Shihab Nye",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "93800188016f3a096e027e59c892494f86bde4f860bc8e39e256e6ada754592a",
+      "status": "instructor-approved",
+      "provenance": "Larry D. Moore · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Naomi_Shihab_Nye_2024_Texas_Book_Festival.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-48.jpg",
+      "use": "Quote Vault · Oscar Wilde",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "b0620dd191b708e5c29ece8b49c945fc6ab963a0a709689927cfe12dbdcee00f",
+      "status": "instructor-approved",
+      "provenance": "Napoleon Sarony / Adam Cuerden · Public domain · https://commons.wikimedia.org/wiki/File:Oscar_Wilde_by_Napoleon_Sarony._Three-quarter-length_photograph,_seated_(cropped).jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-49.jpg",
+      "use": "Quote Vault · Paul Laurence Dunbar",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "93badef92ed3891f66483b697ddfbd15984f86a0c177b98bbbd78ce0bdd9e2a8",
+      "status": "instructor-approved",
+      "provenance": "The African-American Experience in Ohio, 1850-1920 · Public domain · https://commons.wikimedia.org/wiki/File:Paul_Laurence_Dunbar_circa_1890.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-50.jpg",
+      "use": "Quote Vault · Percy Bysshe Shelley",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "3aed17a2c9d111e2cba7718c2fbb7573b3ba29da5d5a853f1683abb3b8531305",
+      "status": "instructor-approved",
+      "provenance": "After Amelia Curran · Public domain · https://commons.wikimedia.org/wiki/File:Percy_Bysshe_Shelley_by_Alfred_Clint.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-52.jpg",
+      "use": "Quote Vault · Ralph Waldo Emerson",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "78b204e0d1c58d7e562704ce225451b667205d9f0e661866105b7a6fbbab4418",
+      "status": "instructor-approved",
+      "provenance": "Josiah Johnson Hawes · Public domain · https://commons.wikimedia.org/wiki/File:Ralph_Waldo_Emerson_by_Josiah_Johnson_Hawes_1857.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-53.jpg",
+      "use": "Quote Vault · Robert Frost",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "079f00215f47e6896c793df6ec3d5414d3db422438b9f651e10604b6f79298e0",
+      "status": "instructor-approved",
+      "provenance": "Walter Albertin, World Telegram staff photographer · Public domain · https://commons.wikimedia.org/wiki/File:Robert_Frost_NYWTS_4.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-54.jpg",
+      "use": "Quote Vault · Robert Hayden",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "0874136bb6d79aca9e75613857878dbe1b13ba9f46757f533e64a64a6a00e0cb",
+      "status": "instructor-approved",
+      "provenance": "Labeled AI illustration by Speaking Lab · OpenAI ImageGen",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-55.jpg",
+      "use": "Quote Vault · Robert Herrick",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "37539031f1daab3119d6ee44b56e5ac8c3a7732172e964c376397298bf34017b",
+      "status": "instructor-approved",
+      "provenance": "Edward Everett Hale (April 3, 1822 – June 10, 1909) · Public domain · https://commons.wikimedia.org/wiki/File:Robert_Herrick_(poet)_(cropped).jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-56.jpg",
+      "use": "Quote Vault · Rudyard Kipling",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "e10315ed8a861e414bd23b5eaf67910dc588b3326a902665f825312897ae6b3d",
+      "status": "instructor-approved",
+      "provenance": "Elliott & Fry · Public domain · https://commons.wikimedia.org/wiki/File:Rudyard_Kipling_(portrait).jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-57.jpg",
+      "use": "Quote Vault · Sara Teasdale",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "f0c7daa57219b853dab7e2e4b189be63c18e781e063b1cf552bcbc82757cb101",
+      "status": "instructor-approved",
+      "provenance": "Creator: Gerhard Sisters · Public domain · https://commons.wikimedia.org/wiki/File:Sara_Teasdale._Photograph_by_Gerhard_Sisters,_ca._1910_Missouri_History_Museum_Photograph_and_Print_Collection._Portraits_n21492.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-59.jpg",
+      "use": "Quote Vault · Walt Whitman",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "a0fee958a0005b4c01c9a8030c8f35409a1b57006a516e8cc5c3a9b83b92e17c",
+      "status": "instructor-approved",
+      "provenance": "George Collins Cox / Adam Cuerden · Public domain · https://commons.wikimedia.org/wiki/File:Walt_Whitman_-_George_Collins_Cox.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-60.jpg",
+      "use": "Quote Vault · William Blake",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "dc00b6d360b2d29863d94e948cd0faae8de1b9d73903adccd53a5f116e9a2dda",
+      "status": "instructor-approved",
+      "provenance": "Thomas Phillips · Public domain · https://commons.wikimedia.org/wiki/File:William_Blake_by_Thomas_Phillips.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-61.jpg",
+      "use": "Quote Vault · William Ernest Henley",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "63166c200021d9f87e64f616d48ccdba188b1235237aae34b89fa8c132f47dbc",
+      "status": "instructor-approved",
+      "provenance": "not stated · Public domain · https://commons.wikimedia.org/wiki/File:William_Ernest_Henley%60s_Portrait.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-62.jpg",
+      "use": "Quote Vault · William Shakespeare",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "f031e89c16d336578776f2e9e72eda167788f1417253ec036822ea4ee9c40c52",
+      "status": "instructor-approved",
+      "provenance": "Attributed to John Taylor · Public domain · https://commons.wikimedia.org/wiki/File:William_Shakespeare_by_John_Taylor,_edited.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      }
+    },
+    {
+      "file": "media/quotes/portrait-63.jpg",
+      "use": "Quote Vault · William Wordsworth",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "a4a2cdd23323fb74a421d82487e3070d52e7d63f334e74ed9078de4d7e6b8ef7",
+      "status": "instructor-approved",
+      "provenance": "Benjamin Haydon · Public domain · https://commons.wikimedia.org/wiki/File:Wordsworth_on_Helvellyn_by_Benjamin_Robert_Haydon.jpg",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault cards and expanded portrait views in English and Spanish, development preview only.",
+        "statement": "Steven reviewed Quote-Vault-Portraits.html and requested publication of this version on the preview."
       }
     }
   ]
