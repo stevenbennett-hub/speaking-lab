@@ -13211,6 +13211,25 @@
         "statement": "Steven replied “Sure” on Dec 23, 2026 to Scout’s recommendation to use Maya beside her open virtual locker with meaningful objects, replacing the generic presentation picture."
       },
       "provenance": "Exact existing opening illustration decoded from the approved preview Lesson 1.3 locker55.html embedded WebP; no generation or transformation."
+    },
+    {
+      "file": "media/learn-studio/mateo-later-bus.webp",
+      "sha256": "6e479af4f2e06b48e4a641002356eb307b202e4faf8cf18b860edd7cecf43c55",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.1 expanded English and Spanish scene, public development preview only for instructor review.",
+        "statement": "Steven approved the proposed composition and requested “create the new scene with Mateo” and “get it on the live preview for me to review.” Final art review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.1 expanded English and Spanish scene, public development preview only for instructor review.",
+        "statement": "Steven approved the proposed composition and requested “create the new scene with Mateo” and “get it on the live preview for me to review.” Final art review pending."
+      },
+      "provenance": "Generated from the instructor’s screenshot using the approved Mateo, Maya and school bus concept. Encoded as WebP."
     }
   ]
 }
