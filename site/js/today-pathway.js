@@ -219,7 +219,25 @@ function enhance(cover,es){
   row.append(sound);
  }
 }
+// The course header is authoritative for embedded lesson appearance.
+function syncEmbeddedTheme(frame){
+ const doc=frame.contentDocument;
+ if(!doc?.body||!doc.head)return;
+ const dark=d.documentElement.dataset.theme==='dark';
+ if(!doc.getElementById('slEmbeddedThemeControl')){
+   const style=doc.createElement('style');
+   style.id='slEmbeddedThemeControl';
+   style.textContent='header button[aria-label="Theme / Tema"]{display:none!important}';
+   doc.head.appendChild(style);
+ }
+ doc.body.classList.toggle('tdNight',dark);
+ doc.body.classList.toggle('night',dark);
+ if(doc.body.classList.contains('obsidian')&&!dark)doc.body.classList.remove('obsidian');
+ doc.documentElement.dataset.theme=dark?'dark':'light';
+}
 function refresh(){
+ // Run for direct guided lesson routes as well as Today's Learning.
+ d.querySelectorAll('iframe#voiceLesson,iframe#locker55').forEach(syncEmbeddedTheme);
  const hero=d.querySelector('#gl-root .todayHero');
  if(reading&&(!reading.isConnected||!hero||reading.ownerDocument!==d&&!reading.ownerDocument.defaultView?.frameElement?.isConnected)){
   reading=null;w.speechSynthesis.cancel();
@@ -233,15 +251,6 @@ function refresh(){
    subdocs.add(doc);addStyle(doc,coverCSS);
    doc.body.classList.add('tdFrame');
    new MutationObserver(schedule).observe(doc.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
- }
- if(frame){
-   // Voice and Locker read their own theme on load. Keep their native
-   // styles synchronized with Today even when the frame stays mounted.
-   const dark=d.documentElement.dataset.theme==='dark';
-   doc.body.classList.toggle('tdNight',dark);
-   doc.body.classList.toggle('night',dark);
-   if(doc.body.classList.contains('obsidian')&&!dark)doc.body.classList.remove('obsidian');
-   doc.documentElement.dataset.theme=dark?'dark':'light';
  }
  const area=frame?doc:main;
  const cover=area.querySelector('.cover78:not([hidden])');
