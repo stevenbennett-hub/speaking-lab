@@ -1,0 +1,39 @@
+/* Lesson opening standard. Reserve the top of each scene for faces.
+   Size with the sheet, including embedded and split-screen lessons. */
+@media screen {
+  body .cover78 .sheet78 > img.pic78 {
+    height:auto!important;
+    aspect-ratio: 2.25 / 1!important;
+    object-fit:cover!important;
+    object-position:50% 4%!important;
+  }
+  body .cover78 .sheet78 > img.pic78[src*="media/ad-detective/"] {
+    aspect-ratio:3 / 1!important;
+    object-position:50% 45%!important;
+  }
+  body .cover78 .sheet78 > img.pic78:has(~ [data-opening="1.3"]) {
+    aspect-ratio:3 / 1!important;
+  }
+  /* The first panel of the lunch-line storyboard ends at one third. */
+  body .cover78 .sheet78 > div.pic78.scene {
+    height:auto!important;
+    aspect-ratio:3.12 / 1!important;
+    background-position:center top!important;
+    background-size:100% auto!important;
+  }
+  @media (max-width:610px) {
+    body .cover78 .sheet78 > img.pic78 {
+      aspect-ratio:16 / 9!important;
+    }
+  }
+}
+@media screen and (min-width:611px) {
+  /* Retain props, the lower audience row and explanatory gestures. */
+  body .cover78 .sheet78 > img.pic78:has(~ :is(
+    [data-opening="1.6"], [data-opening="3.6"], [data-opening="4.2"],
+    [data-opening="4.3"], [data-opening="4.4"], [data-opening="6.3"]
+  )) { aspect-ratio:2 / 1!important; }
+  body .cover78 .sheet78 > img.pic78:has(~ [data-opening="2.9"]) {
+    object-position:50% 55%!important;
+  }
+}
