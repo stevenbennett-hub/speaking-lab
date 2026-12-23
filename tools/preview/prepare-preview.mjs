@@ -12,6 +12,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { applyQuality } from "./lesson-quality.mjs";
 import { check } from "./prepublish-check.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -106,6 +107,7 @@ export function prepare(site, { tag, commit, date }) {
       writeFileSync(path, html.replace(/<title[ >]/i, tag => script + tag));
     }
   }
+  if (existsSync(layout) && existsSync(guided)) applyQuality(site);
   // noindex in every page.
   let pages = 0;
   for (const f of walk(site).filter(f => /\.html?$/i.test(f))) {
