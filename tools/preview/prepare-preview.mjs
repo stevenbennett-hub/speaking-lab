@@ -43,9 +43,9 @@ export function prepare(site, { tag, commit, date }) {
       if(existsSync(dest))writeFileSync(dest,shared+'\n'+readFileSync(dest,'utf8'));
     }
   }
-  // One navigation component for the 10 shell routes and 4 standalone sections.
+  // One navigation component for the 10 shell routes and 5 standalone sections.
   if (existsSync(join(site, "js/course-navigation.js"))) {
-    for (const name of ["index", "confidence", "research", "speechtube", "heritage"]) {
+    for (const name of ["index", "my-speeches", "confidence", "research", "speechtube", "heritage"]) {
       const path = join(site, name + ".html");
       if (!existsSync(path)) continue;
       let html = readFileSync(path, "utf8");

@@ -5,7 +5,7 @@
   const page = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
   const shell = page === 'index';
   const sections = [
-    ['m1beta','My Modules','Mis módulos'],['today','Today’s Learning','El aprendizaje de hoy'],
+    ['m1beta','My Modules','Mis módulos'],['my-speeches','My Speeches','Mis discursos'],['today','Today’s Learning','El aprendizaje de hoy'],
     ['calendar','Calendar','Calendario'],['progress','My Progress','Mi progreso'],
     ['arena','SkillScore Arena','Arena SkillScore'],['vault','Vocabulary Vault','Banco de vocabulario'],
     ['quotes','Quote Vault','Banco de citas'],['resources','Resources','Recursos'],
@@ -13,7 +13,7 @@
     ['speechtube','SpeechTube','SpeechTube'],['heritage','Heritage Speeches','Discursos de herencia'],
     ['games','Games','Juegos'],['about','About','Acerca de']
   ];
-  const separate = new Set(['confidence','research','speechtube','heritage']);
+  const separate = new Set(['my-speeches','confidence','research','speechtube','heritage']);
   const el = (tag, text) => {
     const node = document.createElement(tag);
     if (text) node.textContent = text;
@@ -58,7 +58,8 @@
   svg{height:20px;width:20px;flex:none}
   a:hover,button:hover{background:var(--hover)}
   button[aria-pressed=true]{background:#5a40ce;color:white}
-  nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}
+  nav{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin-top:8px}
+  @media(min-width:900px){nav a{grid-column:span 2}nav a:nth-child(9){grid-column:2/span 2}}
   nav a{text-align:center;padding:5px 3px;overflow-wrap:anywhere}
   nav a[aria-current]{background:var(--soft);color:var(--accent);font-weight:750;position:relative}
   nav a[aria-current]:after{content:"";height:3px;background:currentColor;width:26px;position:absolute;bottom:0;border-radius:4px}
@@ -66,7 +67,7 @@
   .menu{display:none}
   @media(max-width:1099px){nav a{font-size:13px;min-height:44px}}
   @media(max-width:899px){.menu{display:flex;width:100%;margin-top:6px;background:var(--soft);color:var(--accent);min-height:44px}
-    nav{grid-template-columns:repeat(2,minmax(0,1fr))}.menu[aria-expanded=false]+nav{display:none}
+    nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav a:last-child:nth-child(odd){grid-column:1/-1}.menu[aria-expanded=false]+nav{display:none}
     .box{padding:7px 0}.prefs span{display:none}.prefs{width:46px}}
   @media(max-width:570px){.top{justify-content:center}.brand{width:100%;min-height:30px;font-size:20px}.actions{gap:5px}.actions button{padding:0 9px}}
   </style><div class="box"><div class="top"><a class="brand">Speak <b>Up</b><small>Speaking Lab</small></a>
@@ -98,16 +99,16 @@
   let previous, pending = false;
   function sync(){
     pending=false;
-    const header=document.querySelector(shell?'header:has(nav.links)':'header:has(.center-nav)');
+    const header=document.querySelector(shell?'header:has(nav.links)':'header:has(.center-nav),header[data-speeches]');
     if (!header || !nativeLang() || !nativeTheme() || (shell && !header.querySelector('[data-heritage]'))) return;
-    if (!header.contains(host)) {header.append(host);header.setAttribute('data-course-bar','')}
+    if (!header.contains(host)) {header.append(host);header.setAttribute('data-course-bar','');previous=undefined}
     const es=language(), dark=night(), key=[es,dark,location.href].join('|');
     if(key===previous)return;
     previous=key;
     const lang=es?'es':'en', t=(en,sp)=>es?sp:en;
     host.lang=lang;host.toggleAttribute('night',dark);header.toggleAttribute('data-night',dark);
     const query=new URLSearchParams(location.search);
-    for(const k of ['lesson','essentials'])query.delete(k);
+    for(const k of ['lesson','essentials','from'])query.delete(k);
     query.set('lang',lang);query.set('dark',dark?'1':'0');
     if (!shell) {
       const state = new URL(location.href);state.searchParams.set("lang",lang);state.searchParams.set("dark",dark?"1":"0");
