@@ -30,7 +30,27 @@ export function prepare(site, { tag, commit, date }) {
   // Load the shared lesson layout in the preview before Guided Learning starts.
   const layout = join(site,'js/today-pathway.js'), guided = join(site,'js/learn.js');
   if (existsSync(layout) && existsSync(guided)) {
-    writeFileSync(guided, readFileSync(layout,'utf8')+'\n'+readFileSync(guided,'utf8'));
+    const pathway=readFileSync(layout,'utf8');
+    // Keep the scene available on direct lesson pages as well as in Today's Learning.
+    const sceneBlock=pathway.match(/const openingScenes=(\{[\s\S]*?\n\});/);
+    if(sceneBlock){
+      const scenes=JSON.parse(sceneBlock[1]);
+      const applyOpening=(source,standalone)=>{
+        // Studio can render success criteria immediately after the objectives.
+        // The optional Kansas link must not be a prerequisite for the conversation.
+        const output=source.replace("||!ks||!ks.matches('details[data-ks65],details.ksConnect')","")
+          .replace("sheet.append(ex,pair,ks);","sheet.append(ex,pair);if(ks?.matches('details[data-ks65],details.ksConnect'))sheet.append(ks);");
+        if(!standalone)return output;
+        const subset=Object.fromEntries(Object.entries(scenes).filter(([key])=>source.includes('"'+key+'":')));
+        return output.replace("pic.classList.add('pic78');",
+          "const art=("+JSON.stringify(subset)+")[n];if(art){pic=make('img','');pic.src=art[0];pic.alt=art[lang+1];pic.style.setProperty('aspect-ratio','auto','important');pic.style.setProperty('height','auto','important');}pic.classList.add('pic78');");
+      };
+      for(const file of ['finding-your-voice.html','lesson12.html','locker55.html','speech-v43.html','lesson25.html','lesson26.html']){
+        const page=join(site,file);
+        if(existsSync(page))writeFileSync(page,applyOpening(readFileSync(page,'utf8'),true));
+      }
+      writeFileSync(guided,pathway+'\n'+applyOpening(readFileSync(guided,'utf8'),false));
+    }else writeFileSync(guided,pathway+'\n'+readFileSync(guided,'utf8'));
   }
   const game=join(site,'js/vault-breakers.js'), vault=join(site,'js/lesson79.js');
   if(existsSync(game)&&existsSync(vault))writeFileSync(vault,readFileSync(vault,'utf8')+'\n'+readFileSync(game,'utf8'));
