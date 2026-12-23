@@ -62,7 +62,8 @@ export function prepare(site, { tag, commit, date }) {
     for (const name of readdirSync(site).filter(n => /^(index|lesson[\w-]+|finding-your-voice|locker55|speech-v43)\.html$/i.test(n))) {
       const path = join(site, name);
       const html = readFileSync(path, "utf8");
-      writeFileSync(path, html.replace(/<title[ >]/i, tag => link + tag));
+      const essentials=existsSync(join(site,"js/lesson-essentials.js"))?'<script defer src="js/lesson-essentials.js?v='+commit.slice(0,12)+'"></script>':'';
+      writeFileSync(path, html.replace(/<title[ >]/i, tag => link + essentials + tag));
     }
   }
   // Load the same deck in the course shell and standalone lesson frames.

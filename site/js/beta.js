@@ -520,7 +520,7 @@
     var item=ksMap[id];if(!item)return;
     var goals=d.querySelector('.m1-gatepair,.stu-goalpair,.goals,.goalpair');
     if(!goals&&id==='u1-symbols-and-meaning')goals=d.querySelector('h1');
-    if(!goals||goals.nextElementSibling&&goals.nextElementSibling.hasAttribute('data-ks65'))return;
+    if(!goals||goals.nextElementSibling&&goals.nextElementSibling.hasAttribute('data-ks65')||goals.closest('.sheet78')?.querySelector('details[data-ks65],details.ksConnect'))return;
     var a=d.createElement('details');a.setAttribute('data-ks65','');a.setAttribute('data-notr','');
     a.innerHTML='<summary>'+(spanish?'Conexión con los estándares de Kansas':'How this connects to Kansas standards')+'</summary><p>'+(spanish?'Practicas una parte del estándar. ':'You practice one part of the standard. ')+item[spanish?2:1]+'</p><a style="color:inherit;text-decoration:underline" target="_blank" rel="noopener" href="https://www.ksde.gov/docs/default-source/csas/ela-standards-horizontal-document.pdf">KSDE · SL.9-10.'+item[0]+' · SL.11-12.'+item[0]+' ↗</a>';
     goals.after(a)
