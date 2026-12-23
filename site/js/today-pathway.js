@@ -50,7 +50,52 @@ body .tdCover .tdSound{border:1px solid #86b9b4!important;background:white!impor
 body .tdCover .tdSound[aria-pressed=true]{background:#bbe7df!important}
 body.tdNight .tdCover.cover78 .pair78 :is(h2,h3,h4),[data-theme=dark] body .tdCover.cover78 .pair78 :is(h2,h3,h4){color:#99caff!important}
 body.tdNight .tdCover.cover78 .pair78>*+* :is(h2,h3,h4),[data-theme=dark] body .tdCover.cover78 .pair78>*+* :is(h2,h3,h4){color:#82e6ce!important}
-body.tdNight .tdCover.cover78 .pair78 p{color:#f0f1fa!important}
+/* Paint both sides of the contrast pair. Transparent frames can otherwise
+   get an opaque white canvas when the parent uses a different color-scheme. */
+html:has(>body.tdFrame.tdNight .tdCover:not([hidden])),
+body.tdFrame.tdNight:has(.tdCover:not([hidden])),
+body.tdFrame.tdNight :is(main,#root,#app,article):has(.tdCover:not([hidden])){
+ color-scheme:dark;background:#1d1e32!important;color:#f0f1fa!important
+}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78{
+ --line78:#494b66;--accent78:#b8a8ff;--ink78:#f0f1fa;
+ color-scheme:dark;color:#f0f1fa!important;background:#1d1e32!important
+}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78>.sheet78{
+ background:#1d1e32!important;color:#f0f1fa!important
+}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78>.sheet78>.pair78,
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78 .pair78 :is(p,p span),
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78 .sheet78>.ready78 :is(h2,ul,li){
+ color:#f0f1fa!important;background:transparent!important
+}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78 .pair78 .tdIcon{background:#233e60!important;color:#a5d3ff!important}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78 .pair78>*+* .tdIcon{background:#173e40!important;color:#88ebd7!important}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78>.sheet78>.exchange77{
+ background:#172f38!important;color:#e8f6f5!important;box-shadow:inset 0 0 0 1px #31505b!important
+}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78 .exchange77 :is(div,p){color:#e8f6f5!important}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78 .exchange77 strong{color:#88ebd7!important}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78 .exchange77 button.tdSound{
+ background:#1c4149!important;color:#99eedb!important;border-color:#598a8c!important
+}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78 .exchange77 button.tdSound:is(:hover,[aria-pressed=true]){
+ background:#88ebd7!important;color:#11363a!important
+}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78 .sheet78>details{
+ color:#f0f1fa!important;background:#27283f!important;border:1px solid #464864!important;
+ border-radius:13px!important;padding:13px 16px!important
+}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78 .sheet78>details :is(summary,p,li,strong,span){
+ color:inherit!important;background:transparent!important
+}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78 .sheet78>details summary::marker,
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78 .ready78 li::marker{color:#bdb1ff!important}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78 .sheet78>details a{color:#b6d7ff!important}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78 .sheet78>:is(.ready78,.foot78){background:#1d1e32!important;color:#f0f1fa!important;border-color:#494b66!important}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78 .foot78 button.start78{background:#b9acff!important;color:#1c1739!important}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78 .foot78 button.start78:hover{background:#d7ceff!important}
+:is(html[data-theme=dark] body,body.tdNight) .tdCover.cover78 :focus-visible{outline:3px solid #e2c5ff!important;outline-offset:3px}
 @media(max-width:650px){
 body .tdCover.cover78>.sheet78>.pair78{grid-template-columns:1fr!important;gap:14px!important}
 body .tdCover.cover78>.sheet78>.pair78>*+*{padding-left:49px!important;border:0!important}
