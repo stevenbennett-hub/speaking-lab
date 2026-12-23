@@ -50,7 +50,10 @@ body.center69 .ccBack{color:var(--accent);font-weight:720;text-decoration:none}
 .focusTool #orb{font-size:40px;width:135px;height:135px;margin:58px auto;box-shadow:0 0 0 10px var(--paper),0 0 0 13px #6fbcb4,0 0 0 28px var(--lav);font-weight:720;font-variant-numeric:tabular-nums}
 #cue{font-size:21px;font-weight:700}
 .firstLine{margin-top:24px;color:var(--quiet)}
-.focusTool #climb button{width:86%;text-align:left;border-radius:15px}
+.focusTool:has(#climb){max-width:none}
+body.center69 .mapHeading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+body.center69 section:has(#mountain){padding:0;border:none;background:transparent;box-shadow:none}
+body.center69 #mountain{width:100%;min-width:0}
 @media(max-width:1020px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.heroText{width:50%}.ccHero .photo{left:49%}}
 @media(max-width:730px){.ccTop{gap:10px;margin:5px 0 14px}.ccHero{border-radius:20px}.heroText{padding:22px 22px 14px;width:100%}.ccHero .photo{position:relative;inset:auto;aspect-ratio:3.25;clip-path:ellipse(88% 100% at 54% 100%)}.ccHero .photo:after{inset:5px 0 0}.choices{grid-template-columns:1fr;gap:10px}body.center69 .choices a{min-height:90px;padding:15px}body.center69 .ccHero p{margin:10px 0 15px;font-size:16px}body.center69 .ccGo{padding:12px 16px;font-size:15px}body.center69 h2.question{margin-top:20px}.lessonEntry{padding:18px}.focusTool{margin:10px auto}.ccTop .controls{gap:6px}body.center69 .controls button{padding:7px 10px}.focusTool #climb button{font-size:15px}}
 @media(min-width:1000px){
@@ -133,9 +136,74 @@ const list=[
 return '<section id="stories"><h2 tabindex="-1">'+t('They felt it, too','También sintieron nervios')+'</h2>'+t('Choose a story. The practice ideas are for our class.','Elige una historia. Las ideas para practicar son de nuestra clase.')+list.map(([name,label,story,action,source,url])=>'<details><summary>'+name+' · '+label+'</summary><p>'+story+'</p><div class="tile"><b>'+t('Try this','Prueba esto')+'</b><br>'+action+'</div><a href="'+url+'" target="_blank" rel="noopener">'+t('Source','Fuente')+' · '+source+' ↗</a></details>').join('')+'</section>'}
 
 function toolkit(){return fold(t('I might forget','Se me puede olvidar'),t('Put one keyword next to each picture. Pause, glance at the next word and say “Let me start that part again.”','Pon una palabra clave junto a cada imagen. Haz una pausa, mira la siguiente palabra y di «Voy a empezar esa parte de nuevo».'))+fold(t('I feel watched','Siento que me miran'),t('Choose a friendly face or a spot nearby. Tell that person one idea. Try “This energy means I care.”','Elige una cara amable o un punto cercano. Cuéntale una idea a esa persona. Prueba decir «Siento esta energía porque me importa».'))+fold(t('I want help speaking English','Quiero apoyo para hablar en inglés'),policy()+t('Draw your object. Write its name in two languages. Try “I chose ___ because ___.” You can ask for time with “Give me a moment.”','Dibuja tu objeto. Escribe su nombre en dos idiomas. Prueba «I chose ___ because ___» (Elegí ___ porque ___). Puedes pedir tiempo con «Give me a moment» (Dame un momento).'))}
-function climb(){let levels=t(['Picture the first line','Say it privately','Try a partner','Try a small group','Share with the class'],['Imagina la primera frase','Dila en privado','Practica en pareja','Prueba con un grupo pequeño','Comparte con la clase']);
-return '<h2>'+t('My mountain of confidence','Mi montaña de confianza')+'</h2><p>'+t('Choose one step for today. Repeat it as often as you want. You can move back down, too.','Elige un paso para hoy. Repítelo las veces que quieras. También puedes volver a bajar.')+'</p>'+levels.map((v,i)=>'<button style="display:block;margin:6px 0 6px '+i*3+'%" data-level="'+i+'" aria-pressed="'+(level===i)+'">'+(i+1)+' · '+v+'</button>').join('')+'<p class="tile" id="tip">'+tips()[level]+'</p>'}
-function tips(){return t(['Look at one object. Imagine saying its name.','Say your first sentence three times, slowly.','Ask a partner which detail they remember.','Show one picture. Explain why it matters.','Pause before you start. Share one idea at a time.'],['Mira un objeto. Imagina decir su nombre.','Di tu primera frase tres veces, despacio.','Pregunta a tu pareja qué detalle recuerda.','Muestra una foto. Explica por qué te importa.','Haz una pausa antes de empezar. Comparte una idea a la vez.'])}
+const practiced=new Set();
+if(lesson&&own)practiced.add(level);
+function climb(){return '<div id="mountain"></div>'}
+function mountTrail(){
+ const root=document.querySelector('#mountain').attachShadow({mode:'open'});
+ root.innerHTML=`<style>
+*{box-sizing:border-box}:host{display:block;margin:0;background:radial-gradient(ellipse at 20% 0,#212241,transparent 62%),#101121;color:#fbfaff;font:17px/1.48 Inter,system-ui,sans-serif}main{max-width:1210px;margin:auto;padding:0}header,footer,.row,button,.tag{display:flex;align-items:center;gap:10px}header,footer,.row{justify-content:space-between}button{font:inherit;font-weight:650;color:inherit;background:transparent;border:0;cursor:pointer;justify-content:center}button:focus-visible{outline:3px solid #95fce1;outline-offset:4px}header span,.tag,small{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;font-weight:750;color:#c8bdff}header span{display:flex;align-items:center;gap:10px}header button,footer button{border:1px solid #525575;border-radius:12px;padding:8px 14px;font-size:15px}header button:hover,footer button:hover{background:#333654}svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mountTitle,h3,p{margin:0}.mountTitle{font-size:clamp(30px,4vw,47px);letter-spacing:-.045em;line-height:1.12;margin:15px 0 10px}p{color:#d0d1e5}.grid{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin:26px 0 19px}article,aside{background:#20223a;border:1px solid #404361;border-radius:24px;overflow:hidden}article{display:flex;flex-direction:column}.scene{background:url("media/expedition/expedition-moonlit.webp") center/100% 100%;aspect-ratio:750/422;position:relative;isolation:isolate}.trail{position:absolute;width:100%;height:100%;stroke:#ffe294;stroke-dasharray:3 8;stroke-width:3.4;filter:drop-shadow(0 1px 3px #261502)}.pin{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;padding:0;border-radius:50%;color:#fff;font-size:16px}.pin b{background:#161d36;border:2px solid #ffdb83;border-radius:50%;display:grid;place-items:center;width:35px;height:35px;box-shadow:0 2px 8px #00102e}.pin span{position:absolute;left:calc(50% + 24px);white-space:nowrap;background:#0c142beF;border:1px solid #ffffff41;font-size:14px;padding:4px 10px;border-radius:9px;box-shadow:0 2px 7px #0004}.pin:nth-of-type(3) span{left:auto;right:calc(50% + 24px)}.pin:hover b,.pin[aria-pressed=true] b,.pin[aria-pressed=true] span{background:#ffdf90;color:#221b30}.pin[aria-pressed=true] b{box-shadow:0 0 0 4px #211839,0 0 0 6px #ffdf90,0 0 24px 8px #ffa42099}.pin[aria-pressed=true] span{margin-left:5px}.tip{display:flex;gap:16px;align-items:center;flex:1;padding:18px 24px;background:linear-gradient(110deg,#2e2d50,#21243e)}.tip svg{width:44px;height:44px;background:#494268;color:#ffdc88;border-radius:50%;padding:10px}.tip strong{color:#ffdc88}.tip p{font-size:16px;color:#f5f4ff;margin-top:2px}aside{padding:26px;display:flex;flex-direction:column;background:linear-gradient(150deg,#2b294d,#1e2038 60%)}.tag{color:#ffdf90}h3{font-size:30px;letter-spacing:-.04em;line-height:1.13;margin:19px 0 12px}.sample{margin:22px 0;background:#353157;border-left:4px solid #ad9cff;border-radius:4px 15px 15px 4px;padding:16px 18px}.sample p{color:white;font-size:19px;font-weight:600;margin-top:6px}.done{margin-top:auto;background:#7050de;border:1px solid #9377f3;width:100%;border-radius:13px;padding:13px 4px}.done:hover{background:#6240cb}.done.yes{color:#113331;background:#9ae8d5;border-color:#9ae8d5}.note{font-size:14px;text-align:center;margin-top:10px;color:#c0c1de}footer{flex-wrap:wrap}footer p{font-size:15px}footer div{display:flex;gap:8px}
+@container(max-width:1000px){.grid{grid-template-columns:1fr}main{max-width:800px}aside{padding:22px}.tip{padding:14px 18px}.sample{margin:16px 0}h3{margin-top:10px}}
+@container(max-width:600px){:host{display:block;font-size:16px}main{padding:20px 12px}header span,.tag,small{font-size:11px;letter-spacing:1px}.pin b{width:26px;height:26px;font-size:13px}.pin span{font-size:11px;padding:2px 5px;left:calc(50% + 17px)}.pin:nth-of-type(3) span{right:calc(50% + 17px)}.tip{gap:10px}.tip p{font-size:14px}.tip svg{width:34px;height:34px;padding:7px}.grid{gap:12px;margin-top:18px}article,aside{border-radius:17px}h3{font-size:25px}footer{justify-content:center}.pin[aria-pressed=true] b{box-shadow:0 0 0 2px #211839,0 0 0 4px #ffdf90,0 0 14px #ffaa20}}
+@media(prefers-reduced-motion:no-preference){.yes svg{animation:pop .45s}@keyframes pop{50%{transform:scale(1.5) rotate(-12deg)}}}
+
+:host{container-type:inline-size;background:none;color:inherit}
+@container(max-width:360px){.pin span{font-size:10px;padding:2px 3px}}
+@container(max-width:600px){main{padding:0}.mountTitle{font-size:29px}}
+@container(min-width:1001px){aside{padding:22px}.grid{grid-template-columns:1.9fr 1fr}}
+article,aside{color:#fbfaff}
+main>p,footer p{color:inherit}
+footer button{border-color:var(--line)}
+footer button:hover{background:var(--lav)}
+button:focus-visible{outline-color:#ffca59}
+footer button:focus-visible{outline-color:var(--accent)}
+.pin{min-height:0}
+</style><main><h2 class="mountTitle"></h2><p id=intro></p><div class=grid>
+<article><div class=scene role=group><svg class=trail viewBox="0 0 750 422" aria-hidden=true><path d="M282 322C347 352 372 270 442 248S253 240 288 192S478 184 423 128Q390 105 372 61"/></svg></div>
+<div class=tip><svg viewBox="0 0 24 24" fill="currentColor" style="fill:currentColor;stroke:none"><ellipse cx="4" cy="10" rx="2.4" ry="3.2"/><ellipse cx="9" cy="5.5" rx="2.4" ry="3.3"/><ellipse cx="15" cy="5.5" rx="2.4" ry="3.3"/><ellipse cx="20" cy="10" rx="2.4" ry="3.2"/><path d="M5 17Q12 4 19 17Q22 24 12 21Q2 24 5 17"/></svg><div><strong id=guide></strong><p id=advice></p></div></div></article>
+<aside><div aria-live=polite><div class=tag><svg viewBox="0 0 24 24"><path d="M5 22V3q4-2 8 0t8 0v11q-4 2-8 0t-8 0"/></svg><span id=camp></span></div><h3></h3><p id=task></p><div class=sample><small></small><p id=words></p></div></div>
+<button class=done><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg><span id=doneText></span></button><div class=note role=status></div></aside></div>
+<footer><p id=free></p><div><button id=prev></button><button id=next></button></div></footer></main>
+`;
+ const $=s=>root.querySelector(s), put=(s,v)=>$(s).textContent=v;
+ let i=lesson?level:trailIndex;
+ const en=[
+['Base Camp','Picture your first line','Choose an object that matters to you. Picture it in your hands and imagine saying your first sentence.','“I chose ___ because ___.”','You can practice in your head. One sentence is enough.'],
+['Camp 1','Say it privately','Find a quiet spot. Say your opening once, then try it again with a pause after the object’s name.','“This is my ___. It reminds me of ___.”','Take your time. A pause gives you room to breathe.'],
+['Camp 2','Try it with a partner','Tell one person why you chose your object. Ask what they remember about it.','“The story behind my ___ starts with ___.”','Pick someone you feel comfortable with. You can use your notes.'],
+['Camp 3','Try a small group','Share your opening with two or three people. Look at one friendly face as you start.','“When I see ___, I think of ___.”','If you lose your place, look at your object and name one detail.'],
+['Summit','Share with the class','Take a breath. Say your first line, pause, then tell the class why this object matters to you.','“This ___ tells you something about me. It shows ___.”','You’ve practiced this idea. Let the class hear it in your own words.']];
+const sp=[
+['Campamento base','Imagina tu primera frase','Elige un objeto importante para ti. Imagínalo en tus manos y piensa en cómo dirías tu primera frase.','«Elegí ___ porque ___.»','Puedes ensayar en silencio. Una frase es suficiente.'],
+['Campamento 1','Ensaya a solas','Busca un lugar tranquilo. Di tu primera frase. Repítela y haz una pausa después de nombrar el objeto.','«Este objeto es ___. Me recuerda a ___.»','Tómate tu tiempo. Una pausa te da espacio para respirar.'],
+['Campamento 2','Practica en pareja','Cuéntale a alguien por qué elegiste tu objeto. Pregúntale qué recuerda.','«La historia de mi ___ empieza con ___.»','Elige a alguien de confianza. Puedes usar tus notas.'],
+['Campamento 3','Prueba en grupo','Comparte tu primera frase con dos o tres personas. Mira a alguien que te inspire confianza al empezar.','«Cuando veo ___, pienso en ___.»','Si pierdes el hilo, mira el objeto y menciona un detalle.'],
+['Cima','Habla ante la clase','Respira. Di tu primera frase, haz una pausa y explica por qué te importa el objeto.','«Este objeto dice algo sobre mí. Muestra que ___.»','Ya practicaste esta idea. Cuéntala con tus propias palabras.']];
+const pins=[[282,322],[442,248],[288,192],[423,128],[372,61]].map(([x,y],n)=>{let b=document.createElement('button');b.className='pin';b.style.left=x/7.5+'%';b.style.top=y/4.22+'%';b.innerHTML='<b></b><span></span>';b.onclick=()=>{i=n;render()};$('.scene').append(b);return b});
+function render(){trailIndex=i;
+ if(lesson){
+  const changed=level!==i||own!==practiced.has(i);level=i;own=practiced.has(i);
+  $('#next').title=t('Next checkpoint','Siguiente punto');
+  document.querySelector('#own').checked=own;
+  if(own)document.querySelector('#msg').textContent='';
+  if(changed)save()
+ }
+
+let data=es?sp:en,[name,title,action,line,tip]=data[i];
+put('.mountTitle',t('My Mountain of Confidence','Mi montaña de confianza'));if(!lesson)$('.mountTitle').setAttribute('aria-hidden','true');put('#intro',t('Choose a checkpoint that feels right today. You can start anywhere and repeat any step.','Elige el lugar donde te sientas a gusto hoy. Puedes empezar en cualquier punto y repetir cada paso.'));
+$('.scene').setAttribute('aria-label',t('Choose a checkpoint on the mountain','Elige un punto en la montaña'));pins.forEach((b,n)=>{b.querySelector('b').textContent=practiced.has(n)?'✓':n+1;b.querySelector('span').textContent=data[n][0];b.setAttribute('aria-pressed',i===n);b.setAttribute('aria-label',data[n][0]+', '+data[n][1]+(practiced.has(n)?t(', practiced',', practicado'):''));});
+put('#camp',name);put('h3',title);put('#task',action);put('small',t('Sentence starter','Inicio de frase'));put('#words',line);put('#guide',t('Duke’s trail tip','Consejo de Duke'));put('#advice',tip);
+let ok=practiced.has(i);$('.done').classList.toggle('yes',ok);put('#doneText',ok?t('Practice again','Volver a practicar'):t('I practiced this','Ya practiqué'));put('.note',ok?t('Nice work! Choose any step when you’re ready.','¡Bien hecho! Elige otro paso cuando quieras.'):t('Go at your own pace.','Avanza a tu ritmo.'));
+put('#free',lesson?t('Choose one step to practice.','Elige un paso para practicar.'):t('Ungraded practice · Checkmarks last until you refresh.','Práctica sin nota · Las marcas se borran al recargar.'));put('#prev',t('← Previous','← Anterior'));put('#next',t('Next step →','Siguiente →'));$('#prev').style.display=i?'':'none';$('#next').style.display=i===4?'none':''}
+$('.done').onclick=()=>{if(practiced.has(i))practiced.delete(i);else practiced.add(i);render()};$('#prev').onclick=()=>{i--;render();pins[i].focus({preventScroll:true})};$('#next').onclick=()=>{i++;render();pins[i].focus({preventScroll:true})};render()
+
+ if(lesson)document.querySelector('#own').onchange=e=>{
+  if(e.target.checked)practiced.add(i);else practiced.delete(i);
+  render()
+ };
+}
+let trailIndex=0;
 function page(){
 const quiz=t([['Mateo forgets his second object. What can help him continue?','Restart his whole presentation to get the rhythm back.','Pause and use the next keyword.',1,'A cue helps him pick up where he stopped.'],['Maya knows her opening but feels nervous in a group. What small step could she try now?','Say it to one partner and ask what they remember.','Keep editing her slides until she feels ready.',0,'A small speaking rehearsal gives her a chance to practice the actual task.']], [['Mateo olvida su segundo objeto. ¿Qué le ayuda a continuar?','Repetir toda la presentación para recuperar el ritmo.','Hacer una pausa y mirar la siguiente palabra clave.',1,'Una pista le ayuda a retomar la idea.'],['Maya sabe cómo empezar pero siente nervios en grupo. ¿Qué paso pequeño puede dar ahora?','Practicar con una persona y preguntarle qué recuerda.','Seguir editando las diapositivas hasta sentirse lista.',0,'Un ensayo breve le permite practicar la tarea oral.']]);
 if(step===0)return '<section>'+person('Mateo',t('“I know the story behind these cleats. But what if I freeze when everyone looks up?”','«Sé la historia de estos zapatos de fútbol. ¿Y si me quedo en blanco cuando todos me miren?»'))+'<div class="pair"><div class="tile"><h2>'+t('Learning objective','Objetivo de aprendizaje')+'</h2>'+t('I can choose a strategy for a moment when speaking feels hard.','Puedo elegir una estrategia para un momento difícil al hablar.')+'</div><div class="tile"><h2>'+t('Speaking objective','Objetivo de expresión oral')+'</h2>'+t('I can introduce one object, pause and explain why it matters.','Puedo presentar un objeto, hacer una pausa y explicar por qué me importa.')+'</div></div>'+fold(t('How this connects to Kansas standards','Conexión con los estándares de Kansas'),t('You practice organizing a clear idea and supporting it with a reason. Feeling nervous is never scored.','Practicas organizar una idea clara y apoyarla con una razón. Los nervios nunca se califican.')+' <a href="https://www.ksde.gov/docs/default-source/csas/ela-standards-horizontal-document.pdf" target="_blank" rel="noopener">KSDE · SL.9-10.4 · SL.11-12.4 ↗</a>')+t('What do these terms mean? Tap to check.','¿Qué significan estos términos? Toca para comprobar.')+fold(t('Speaking anxiety','Ansiedad al hablar'),t('Worry before or during a talk. Your hands might shake even when you know your story.','Preocupación antes de hablar o mientras hablas. Te pueden temblar las manos aunque conozcas tu historia.'))+fold(t('Recovery phrase','Frase para retomar el hilo'),t('A short line that lets you continue. Try “Let me say that another way.”','Una frase breve para continuar. Prueba «Voy a decirlo de otra manera».'))+'</section>';
@@ -168,7 +236,7 @@ function confidenceHome(focus){
  }else{
   const sections={
    clock:resetBox,toolkit:readyKit,stories,watch,
-   climb:()=>'<section id="climb">'+climb()+'</section>',
+   climb:()=>'<div id="climb"><h2 class="mapHeading">'+t('My Mountain of Confidence','Mi montaña de confianza')+'</h2>'+climb()+'</div>',
    help:()=>'<section id="help"><h2>'+t('When I lose my place','Si pierdo el hilo')+'</h2><div class="phrase"><small>'+t('TRY SAYING','PRUEBA DECIR')+'</small><blockquote>'+t('“The part I want you to remember is…”','«Lo que quiero que recuerden es…»')+'</blockquote>'+t('Pause. Look at one keyword. Say the next idea in your own words.','Haz una pausa. Mira una palabra clave. Expresa la siguiente idea con tus propias palabras.')+'</div>'+person('Jordan',t('“Before I speak, I choose one thing I want people to remember.”','«Antes de hablar, elijo algo que quiero que recuerden».'))+toolkit()+'</section>',
    reflect:()=>'<section id="reflect"><h2>'+t('Before and after','Antes y después')+'</h2><p>'+t('Think privately. Nothing here is recorded.','Reflexiona en privado. Aquí no se guarda nada.')+'</p><div class="pair"><div class="tile"><b>'+t('Before I speak','Antes de hablar')+'</b><p>'+t('How do I feel right now?','¿Cómo me siento ahora?')+'</p>'+t('“Right now I feel ___.”','«Ahora me siento ___.»')+'</div><div class="tile"><b>'+t('After I speak','Después de hablar')+'</b><p>'+t('What went well that I want to repeat?','¿Qué salió bien y quiero repetir?')+'</p>'+t('“Next time I’ll ___ again because ___.”','«La próxima vez volveré a ___ porque ___.»')+'</div></div></section>'
   };
@@ -185,7 +253,7 @@ function confidenceHome(focus){
    $('#clock').insertAdjacentHTML('beforeend','<p class="firstLine">'+t('My first line is…','Mi primera frase es…')+'</p>');
    run()
   }
-  if(id==='climb')$('#tip').setAttribute('role','status');
+  if(id==='climb')mountTrail();
  }
  if(focus){(open?$('main h2'):$('main h1')).focus({preventScroll:true});scrollTo(0,0)}
 }
@@ -200,6 +268,7 @@ $('header').innerHTML='<a href="'+route('/m1beta')+'">← '+t('My Modules','Mis 
 centerNav('confidence');if(!lesson){confidenceHome(focus);return}
 $('main').innerHTML='<section class="hero" style="padding-bottom:84px">'+'<small>'+ (lesson?t('MODULE 1 · BEFORE VIRTUAL LOCKER','MÓDULO 1 · ANTES DEL CASILLERO VIRTUAL'):'SPEAK UP · WYANDOTTE')+'</small><h1 tabindex="-1">'+(lesson?t(['Speaking when you feel nervous','Find your footing','When the words disappear','Choose your next step','Quick check','Ready for your locker'][step],['Hablar con nervios','Busca tu equilibrio','Cuando faltan las palabras','Elige tu próximo paso','Repaso breve','Tu casillero te espera'][step]):title)+'</h1>'+(lesson? t('Step ','Paso ')+(step+1)+' / 6<progress aria-label="'+t('Practice progress','Progreso de práctica')+'" max="6" value="'+(step+1)+'"></progress>':btn('now',t('I’m about to present · 30 seconds','Voy a presentar · 30 segundos')))+'<svg viewBox="0 0 800 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#6966b4" d="M0 110V80L150 30 260 86 390 38 440 65 601 6 800 93V110Z"/><path fill="#b8f0e5" d="M540 30L601 6 670 36 614 26 597 32 582 23Z"/><path fill="#277b82" d="M0 110V68L230 102 350 60 500 99 708 42 800 78V110Z"/><path fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 7" d="M360 110Q570 67 513 62T601 6"/></svg></section>'+
 page()+'<div class="row">'+(step?btn('back',t('← Back','← Atrás')):'')+(step<5?btn('next',t('Continue →','Continuar →'),'primary'):'')+btn('again',t('Start over','Reiniciar'))+'</div><p role="status" id="msg"></p>';
+if(step===3)mountTrail();
 if(focus)$('h1').focus()
 }
 function run(){clearInterval(timer);let start=Date.now();$('#orb').classList.remove('pulse');void $('#orb').offsetWidth;$('#orb').classList.add('pulse');
@@ -208,7 +277,6 @@ tick();timer=setInterval(tick,200)}
 document.addEventListener('click',e=>{
 let b=e.target.closest('button,input');if(!b)return;
 if(b.dataset.prep){let key=b.dataset.prep.split('').join(':');if(b.checked)ticks.add(key);else ticks.delete(key);return}
-if(b.dataset.level!=null){level=+b.dataset.level;own=false;if($('#own'))$('#own').checked=false;document.querySelectorAll('[data-level]').forEach(a=>a.setAttribute('aria-pressed',a===b));$('#tip').textContent=tips()[level];save();return}
 if(b.dataset.answer){let [i,j]=b.dataset.answer;checks[i]=+j;save();render(false);document.querySelectorAll('[data-answer]')[2*i+(+j)].focus();return}
 switch(b.id){
 case 'switchMode':q.set('lang',es?'es':'en');if(lesson)q.delete('lesson');else q.set('lesson','1');location.search=q.toString();return;
@@ -219,7 +287,7 @@ case 'start':run();return;
 case 'stop':clearInterval(timer);$('#orb').classList.remove('pulse');$('#orb').textContent='30';$('#cue').textContent=t('Stopped. Take your time.','En pausa. Tómate tu tiempo.');return;
 case 'tried':tried=b.checked;save();return;
 case 'own':own=b.checked;save();return;
-case 'again':if(!confirm(t('Clear only this practice?','¿Borrar solo esta práctica?')))return;step=level=0;checks=[];tried=own=false;break;
+case 'again':if(!confirm(t('Clear only this practice?','¿Borrar solo esta práctica?')))return;practiced.clear();step=level=0;checks=[];tried=own=false;break;
 case 'back':step--;break;
 case 'next':if(step===2&&!tried||step===3&&!own||step===4&&(checks[0]==null||checks[1]==null)){$('#msg').textContent=step===4?t('Answer both questions first.','Responde las dos preguntas.'):t('Try the activity and check the box.','Haz la actividad y marca la casilla.');return}step++;break;
 default:return}save();render(true)});
