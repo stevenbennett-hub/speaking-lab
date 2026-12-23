@@ -3140,7 +3140,7 @@
       return '<li class="d1-fc' + (up ? " is-back" : "") + '" data-d1-fc="' + esc(id) + '"><div class="d1-fc-face d1-fc-front"' + (up ? " hidden" : "") + '><p class="d1-fc-term" lang="' + d1lang(o) + '">' + esc(term) + "</p>" +
         narr(o, "pron:" + L.id + ":" + v.id, "mini", { verb: "say", subject: term, label: d1s("hearWord", o) + " · " + term, idle: d1s("hearWord", o) }) + "</div>" +
         '<div class="d1-fc-face d1-fc-back"' + (up ? "" : " hidden") + '><p class="d1-fc-term-s" aria-hidden="true">' + esc(term) + '</p><p class="d1-fc-def" lang="' + d1lang(o) + '">' + esc(plain(v.def, o)) + "</p>" +
-        ((v.example||v.displayExample) ? '<p class="d1-fc-ex" lang="' + d1lang(o) + '"><b>' + esc(ui("exampleOf", o)) + "</b> " + esc(plain(v.example||v.displayExample, o)) + "</p>" : "") +   // Dec 21 standards (private): the lesson's own example
+        ((typeof window!=="undefined" && window.SLWordPractice?.html(L.id,v.id,o.lang)) || ((v.example||v.displayExample) ? '<p class="d1-fc-ex" lang="' + d1lang(o) + '"><b>' + esc(ui("exampleOf", o)) + "</b> " + esc(plain(v.example||v.displayExample, o)) + "</p>" : "")) +   // Dec 21 standards (private): the lesson's own example
         narr(o, "vocab:" + L.id + ":" + v.id, "mini", { subject: ui("nrDefOf", o) + " " + term, label: d1s("hearDef", o) + " · " + term, idle: d1s("hearDef", o) }) + "</div>" +
         '<button type="button" class="btn d1-fc-btn" data-d1-flip="' + c.id + ":" + esc(id) + '" aria-pressed="' + !!up + '">' + esc(d1s(up ? "flipBack" : "flipShow", o)) + '<span class="sr"> · ' + esc(term) + "</span></button></li>"; }).join("") + "</ul>";
   }
@@ -3255,7 +3255,7 @@
         var extra = (say ? '<span class="lr-say"><span class="lr-small">' + ui("say", o) + "</span> " + esc(say) + "</span>" : "") + (cog ? cogTag(L, v, o) : "") + nm;
         // TA1-28: Level 2 shows the other language's term beside the term (Level 1 already shows it underneath, via T).
         var gl2 = !forPrint && o.support === "supported" && root.SLTermHelp ? root.SLTermHelp.gloss(v.term, o.lang === "es" ? "es" : "en", o.support) : "";
-        var back = T("p", v.def, o, "lr-def") + ((v.example||v.displayExample) ? '<p class="lr-ex"><b>' + ui("exampleOf", o) + "</b> " + esc(plain(v.example||v.displayExample, o)) + "</p>" : "") +
+        var back = T("p", v.def, o, "lr-def") + ((typeof window!=="undefined" && window.SLWordPractice?.html(L.id,v.id,o.lang)) || ((v.example||v.displayExample) ? '<p class="lr-ex"><b>' + ui("exampleOf", o) + "</b> " + esc(plain(v.example||v.displayExample, o)) + "</p>" : "")) +
           // TA1-16 (prototype): Word Coach folded under the term (js/wordcoach.js), using this card's narration hook.
           (!forPrint && root.SLWordCoach ? root.SLWordCoach.forTerm(L.id, v.id, o, function (nid, kind, extra) { return narr(o, nid, kind, extra); }) : "");
         if (flash) return '<details class="lr-term lr-flash" data-lr-flash="' + esc(v.id) + '"><summary class="lr-flashfront"><span class="lr-flashprompt">' + T("span", v.term, o, "lr-flashterm") + (gl2 || "") + '</span>' +

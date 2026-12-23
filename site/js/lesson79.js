@@ -3208,6 +3208,7 @@ function render(root,L,o,i,cards,finish){
   delete s.atEnd;save(id,s);
   const next=nav.querySelector('.lr-next');
   if(next)next.textContent=t('Continue →','Continuar →');
+  if(id==='u1-keyword-rehearsal'&&cards[i].id==='c11')w.SLWordPractice?.extraDeck(card,id,o.lang);
   if(c.cases&&cards[i].id==='c02'){
     card.querySelector('#lr-h').textContent=t('Words you’ll use','Palabras que usarás');
     const cue=card.querySelector('.lr-flashcue'),deck=card.querySelector('.lr-flashes');
@@ -3215,7 +3216,7 @@ function render(root,L,o,i,cards,finish){
     if(deck){
       const terms=cards[i].terms.map(key=>L.vocabulary.find(v=>v.id===key));
       const extras=[...deck.querySelectorAll('.lr-flashback')].map(body=>
-        [...body.children].filter(child=>!child.matches('.lr-def,.lr-ex,.lr-flashbacktitle')));
+        [...body.children].filter(child=>!child.matches('.lr-def,.lr-ex,.lr-flashbacktitle,.slWp')));
       deck.replaceChildren();deck.className='adDeck';
       terms.forEach((v,j)=>{
         const slot=add(deck,'div','','adSlot'),flip=add(slot,'button','','adFlip');
@@ -3238,9 +3239,13 @@ function render(root,L,o,i,cards,finish){
         add(front,'span',t('↻  Flip card','↻  Voltear tarjeta'),'adTurn');
         add(back,'span',term,'adTag');
         add(back,'span',v.def[o.lang],'adMeaning');
+        const model=w.SLWordPractice?.get(id,v.id);
+        if(model)w.SLWordPractice.append(back,model,o.lang);
+        else{
         const example=add(back,'span','','adUsage');
         add(example,'strong',t('Example','Ejemplo'));
         add(example,'span',v.example?.[o.lang]||pair.examples[j]);
+        }
         add(back,'span',t('↻  Flip back','↻  Volver al término'),'adTurn');
         // Keep both faces in the grid for stable height, but expose only one to readers.
         function show(answer){
@@ -4893,7 +4898,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
      cards=Array.from(bySlug.values()).flatMap(row=>{
        const v=data[row.lesson][row.term];
        if(v.college&&w.SL2.path?.()!=='col')return [];
-       return [{...v,example:v.example||(row.num.startsWith("1.")?openingExamples[row.term]:null),...row,term:v.term,id:row.lesson,art:vocabArt[row.lesson]?.[row.term]}];
+       return [{...v,example:v.example||(row.num.startsWith("1.")?openingExamples[row.term]:null),...row,termId:row.term,term:v.term,id:row.lesson,art:vocabArt[row.lesson]?.[row.term]}];
      });
    }catch{
      root.textContent=tr('Cards could not load. ','No se pudieron cargar las tarjetas. ');
@@ -4999,7 +5004,9 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
          if(!back){el(flip,'span',c.term[other]).lang=other;if(hints&&c.hint)el(flip,'span',hintLabel(c),'vvClue')}
          else{
            el(flip,'span',c.def[l],'vvDef');
-           if(c.example?.[l])el(flip,'span',tr('Example · ','Ejemplo · ')+c.example[l],'vvEx');
+           const model=w.SLWordPractice?.get(c.id,c.termId);
+           if(model)w.SLWordPractice.append(flip,model,l);
+           else if(c.example?.[l])el(flip,'span',tr('Example · ','Ejemplo · ')+c.example[l],'vvEx');
          }
          el(flip,'small',back?tr('↻ Flip back','↻ Volver al término'):tr('↻ Flip card','↻ Voltear tarjeta'),'vvFlipCue');
        }

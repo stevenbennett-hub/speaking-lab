@@ -27,6 +27,15 @@ export function prepare(site, { tag, commit, date }) {
   writeFileSync(join(site, "data/preview.json"), JSON.stringify({ channel: "preview", build: { tag, commit, date } }, null, 1) + "\n");
   // Dec 9, 2026 (Module 1 preview beta): no Learning Insights prototype; an insights/ folder is refused here.
   if (existsSync(join(site, "insights"))) throw new Error("insights/ must not be in the public preview (internal review tool)");
+  // Bundle a single bilingual practice source into both entry points.
+  const practiceFile=join(site,'js/word-practice.js');
+  if(existsSync(practiceFile)){
+    const shared=readFileSync(practiceFile,'utf8');
+    for(const file of ['lesson79.js','vocab-standalone.js']){
+      const dest=join(site,'js',file);
+      if(existsSync(dest))writeFileSync(dest,shared+'\n'+readFileSync(dest,'utf8'));
+    }
+  }
   // Load the same deck in the course shell and standalone lesson frames.
   // Keep this separate from noindex because some documents omit the head tag.
   if (existsSync(join(site, "js/lesson-tv.js"))) {

@@ -65,11 +65,20 @@ function paint(){
    add(sum,'span','sl-standalone-cue sl-standalone-frontcue',es?'↻ Voltear tarjeta':'↻ Flip card');
    add(sum,'span','sl-standalone-cue sl-standalone-backcue',es?'↻ Volver al término':'↻ Flip back');
    const back=doc.createElement('p');back.className='sl-standalone-backtitle';back.textContent=title;sum.after(back);
+   const practice=window.SLWordPractice;
+   const row=practice?.byName(fold(title));
+   if(row)practice.append(d,row,es?'es':'en');
  }
  // Group only adjacent vocabulary cards, leaving the optional theory and other activities alone.
  for(const d of fresh){if(!d.isConnected||d.parentElement.classList.contains('sl-vocab-deck'))continue;
    const run=[d];for(let n=d.nextElementSibling;n&&n.matches('details.sl-standalone-flip');n=n.nextElementSibling)run.push(n);
    const grid=doc.createElement('div');grid.className='sl-vocab-deck';d.before(grid);grid.append(...run);
+   const parent=grid.parentElement;
+   if(parent&&!parent.querySelector('.slWpMore')){
+     const chapter=locker?'u1-symbols-and-meaning':file==='lesson12.html'?'u1-respectful-audience':'u1-classroom-orientation';
+     window.SLWordPractice?.extraDeck(parent,chapter,lang(),locker?['symbol','denotation','connotation']:[]);
+     const more=parent.querySelector('.slWpMore');if(more)grid.after(more);
+   }
  }
  for(const d of doc.querySelectorAll('.sl-standalone-flip')){
    const front=d.querySelector('.sl-standalone-frontcue'),back=d.querySelector('.sl-standalone-backcue');
