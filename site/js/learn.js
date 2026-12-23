@@ -2262,12 +2262,12 @@
     ],
     "lines": [
       [
-        "My question is “Is bullying bad?” Nobody disagrees. Is that a problem?",
-        "What happens if you ask how schools should respond?"
+        "We know bullying is wrong. What can we do about it at our school?",
+        "What should we try first? More adults in the hallways or a way to report bullying without giving your name?"
       ],
       [
-        "Mi pregunta es «¿Es malo el acoso escolar?». Todos dicen que sí. ¿Es un problema?",
-        "¿Qué pasa si preguntas cómo deberían responder las escuelas?"
+        "Sabemos que el acoso escolar está mal. ¿Qué podemos hacer al respecto en nuestra escuela?",
+        "¿Qué deberíamos probar primero? ¿Que haya más adultos en los pasillos o que podamos denunciar el acoso sin dar nuestro nombre?"
       ]
     ],
     "speak": [

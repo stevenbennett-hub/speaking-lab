@@ -226,7 +226,7 @@ const openingScenes={
  "5.5":["media/learn-studio/scene-5-5.webp","Maya tries to recall her story as Mateo reads from his script.","Maya intenta recordar su historia mientras Mateo lee su guion."],
  "6.1":["media/learn-studio/scene-6-1.webp","Jordan points at the lunch menu as Maya shows him a petition.","Jordan señala el menú del comedor mientras Maya le muestra una petición."],
  "6.2":["media/learn-studio/scene-6-2.webp","Mateo shares a story with a photo while Imani holds a bar chart.","Mateo cuenta una historia con una foto mientras Imani sostiene una gráfica de barras."],
- "6.3":["media/learn-studio/scene-6-3.webp","Imani and Jordan discuss school responses to bullying beside a poster.","Imani y Jordan conversan junto a un cartel sobre cómo debería responder la escuela al acoso escolar."],
+ "6.3":["media/learn-studio/scene-6-3.webp?v=157","Imani talks with Jordan beside a poster that reads “Stand Up Against Bullying.”","Imani conversa con Jordan junto a un cartel que dice «Actúa contra el acoso escolar»."],
  "6.4":["media/learn-studio/scene-6-4.webp","Maya and Mateo organize five notes about a longer lunch break.","Maya y Mateo organizan cinco notas sobre ampliar el tiempo del almuerzo."],
  "6.5":["media/learn-studio/scene-6-5.webp","Jordan and Imani check a stopwatch and a graph beside the lunch line.","Jordan e Imani revisan un cronómetro y una gráfica junto a la fila del comedor."],
  "6.6":["media/learn-studio/scene-6-6.webp","Mateo points to rising grades on a graph as Maya questions the link to school start times.","Mateo señala el aumento de las calificaciones en una gráfica y Maya cuestiona su relación con la hora de entrada."],
