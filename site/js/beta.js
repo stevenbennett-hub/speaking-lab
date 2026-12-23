@@ -256,7 +256,7 @@
     if (p[0] === "about" && !p[1] && root.SLAbout) return true;                   // checkpoint 3: About Speaking Lab (js/about.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
     if (p[0] === "resources" && !p[1]) return true;                               // Phase 1: Resources (this file's approved-only view)
     // Dec 14 (preview-to-official plan, Checkpoint A): the official site's own Rubrics and Voices of Change sections, hosted
-    // unchanged; the three labs reconnected from their lessons and the original Impromptu wheel (Games).
+    // the eleven course labs are accessible from lesson practice.
     if (p[0] === "resources" && /^(rubrics|voices)$/.test(p[1] || "") && !p[2]) return true;
     // Dec 16 (Resources V2, private): the review's full resource list moves to #/resources/library (optionally at a section)
     if (p[0] === "resources" && p[1] === "library" && (!p[2] || /^(tb|cg|th|vid|ci|sa|hh|gl|rs|rf|vc|lt)$/.test(p[2])) && !p[3]) return true;
@@ -276,13 +276,168 @@
   function home() { return hasPath() ? "#/m1beta" : "#/"; }
   /** A module is open in this review when it is Module 1 or a review-draft module recorded in data/preview-scope.json. */
   function modOpen(n) { return n === 1 || !!(SCOPE && SCOPE.draftModules && SCOPE.draftModules.indexOf(n) >= 0); }
-  var OPENLABS = ["mlab", "audlab", "rlab", "implab"];   // Communication Model, Respectful Audience, Research & Source, Impromptu wheel
+  // Preview lab practice shares the host lesson's objectives, checks and Canvas record.
+  // Keys use stable card IDs because the studio combines and reorders visible steps.
+  var labPractice = {
+    "u1-transactional-communication/c09": ["mlab","Map one exchange. Label the message and the feedback. Say what changed on the next turn.","Traza un intercambio. Identifica el mensaje y la respuesta. Explica qué cambió en el siguiente turno.","When ___ responded by ___, the speaker ___.","Cuando ___ respondió con ___, quien hablaba ___."],
+    "u1-communication-barriers/c06": ["nvclab","Choose one cue involving space, movement or tone. Give two possible interpretations and ask a question to check one.","Elige una señal de distancia, movimiento o tono. Propón dos interpretaciones y haz una pregunta para comprobar una.","I noticed ___. Did you mean ___?","Noté ___. ¿Quisiste decir ___?"],
+    "u1-delivery-fundamentals/c07": ["nvlab","Try the same line twice. Change only one gesture or your posture. Ask which idea stood out.","Di la misma frase dos veces. Cambia solo un gesto o tu postura. Pregunta qué idea se destacó.","When I changed ___, my listener noticed ___.","Cuando cambié ___, mi oyente notó ___."],
+    "u2-audience-analysis/c07": ["audlab","Choose one audience expectation. Model it while a classmate speaks, then describe how it supports the speaker.","Elige una expectativa del público. Demuéstrala mientras habla un compañero y explica cómo le ayuda.","I can show respect by ___ because ___.","Puedo mostrar respeto al ___ porque ___."],
+    "u2-listening-peer-feedback/c09": ["listenlab","Try one listening scenario. Paraphrase the main idea before offering feedback. Ask the speaker to confirm it.","Prueba una situación de escucha. Expresa la idea principal con tus propias palabras antes de dar comentarios. Pide confirmación.","I heard ___. Did I get that right?","Entendí que ___. ¿Lo entendí bien?"],
+    "u2-speech-outlines/c10": ["obuild","Draft a main point with evidence. Turn it into three to five speaking cues and deliver it without reading the full sentence.","Redacta un punto con evidencia. Redúcelo a entre tres y cinco palabras clave y preséntalo sin leer la oración completa.","My cue ___ reminds me to explain ___.","La palabra ___ me recuerda que debo explicar ___."],
+    "u4-delivery-methods/c07": ["implab","Spin once. Give a short answer with a reason and an example. Repeat it with one keyword as a cue.","Gira la rueda. Da una respuesta breve con una razón y un ejemplo. Repítela con una palabra clave de apoyo.","The second time, ___ helped me ___.","La segunda vez, ___ me ayudó a ___."],
+    "u5-narrative-arc/c10": ["storylab","Map a true story you feel comfortable sharing. Rehearse the turning point with the timer. What changed?","Organiza una historia real que quieras compartir. Ensaya el momento decisivo con el cronómetro. ¿Qué cambió?","At first ___, but then ___, so ___.","Al principio ___, pero luego ___, así que ___."],
+    "u6-understanding-persuasion/c08": ["plab","Choose a persuasive appeal. Use it to invite classmates to volunteer for a school garden. Explain why it fits this audience.","Elige un recurso persuasivo. Úsalo para invitar a tu clase a colaborar en un huerto escolar. Explica por qué funciona para este público.","I used ___ because my audience ___.","Usé ___ porque mi público ___."],
+    "u6-evidence-map/c10": ["rlab","Check one source behind your claim. Find the author, date and evidence. State one limit before citing it aloud.","Verifica una fuente de tu argumento. Busca la autoría, la fecha y la evidencia. Menciona una limitación antes de citarla en voz alta.","This source supports ___, but it cannot show ___.","Esta fuente respalda ___, pero no demuestra ___."],
+    "u6-counterargument/c07": ["glab","Use a group dilemma from 12 Angry Men or imagine a rushed class vote. Identify pressure to agree. Invite a different view before responding.","Usa un dilema de 12 hombres en pugna o imagina una votación apresurada en clase. Identifica la presión para aceptar. Invita a expresar otra opinión antes de responder.","Before we vote, what evidence might we be missing?","Antes de votar, ¿qué evidencia podría faltarnos?"]
+  };
+  var OPENLABS = Object.keys(labPractice).map(function(k){return labPractice[k][0]});
+  var pendingLabCard = null;
+  // [speaker, best option, English and Spanish sets of prompt, choices, explanation and transfer]
+  const labScenes = {
+    mlab:["Maya",1,
+      ["I said “Fold it over.” My partner asked “Which edge?” What should I change?","Repeat the same words more slowly.","Name the edge and point to it.","The question tells you which detail is missing. Slowing down alone leaves the edge unclear.","Give a direction, imagine a question and revise the direction aloud."],
+      ["Dije «Dóblalo». Me preguntaron «¿Qué borde?». ¿Qué cambio?","Repetir lo mismo más despacio.","Nombrar el borde y señalarlo.","La pregunta revela qué dato falta. Hablar más despacio no aclara cuál es el borde.","Da una instrucción, imagina una pregunta y mejora la instrucción en voz alta."]],
+    nvclab:["Mateo",0,
+      ["My partner said “okay” very quietly. How can I check what they meant?","Ask which step we should review, if any.","Explain everything again because they sound confused.","Volume is a clue. A question lets the listener explain what they need.","Say “okay” two ways. Ask a neutral question, then clarify one step."],
+      ["Mi compañero dijo «está bien» en voz muy baja. ¿Cómo averiguo qué quiso decir?","Preguntar si quiere repasar algún paso.","Repetir todo porque parece confundido.","El volumen es una pista. Una pregunta deja que la otra persona explique lo que necesita.","Di «está bien» de dos maneras. Haz una pregunta neutral y aclara un paso."]],
+    nvlab:["Imani",1,
+      ["I want the audience to remember two steps. Which gesture signals the number?","Sweep my hand from left to right.","Show two fingers as I say “two steps.”","A sweep can show movement. Two fingers reinforce the number at the moment listeners hear it.","Try one line twice. Change the gesture, posture or pause. Which version makes the idea clearer?"],
+      ["Quiero que recuerden dos pasos. ¿Qué gesto indica la cantidad?","Mover la mano de izquierda a derecha.","Mostrar dos dedos al decir «dos pasos».","Mover la mano puede indicar movimiento. Dos dedos refuerzan la cantidad justo al escucharla.","Di una frase dos veces. Cambia el gesto, la postura o la pausa. ¿Qué versión es más clara?"]],
+    audlab:["Jordan",0,
+      ["A classmate pauses mid-sentence. How can I give them time to think?","Wait quietly and let them finish.","Suggest the next word to help them.","Offering a word can interrupt the speaker’s thinking. A quiet pause leaves the choice with them.","Model respectful listening. Then adapt one example for a listener who is new to the topic."],
+      ["Alguien se detiene a media frase. ¿Cómo le doy tiempo para pensar?","Esperar en silencio hasta que termine.","Sugerir la siguiente palabra para ayudar.","Sugerir una palabra puede interrumpir su razonamiento. Una pausa le permite decidir.","Demuestra cómo escuchar con respeto. Adapta un ejemplo para alguien que no conoce el tema."]],
+    listenlab:["Maya",1,
+      ["“I know my opening, but I lose my place after it.” What would show you understood?","“You need more time to memorize it.”","“The opening feels clear. Is the transition tricky?”","The second response checks the speaker’s meaning before offering advice.","Paraphrase the concern. Name one strength and suggest a specific next step."],
+      ["«Sé cómo empezar, pero luego pierdo el hilo». ¿Qué respuesta demuestra comprensión?","«Necesitas más tiempo para memorizar».","«El inicio está claro. ¿Te cuesta la transición?».","La segunda respuesta comprueba lo que quiso decir antes de ofrecer consejos.","Expresa la preocupación con tus palabras. Menciona una fortaleza y sugiere un paso concreto."]],
+    obuild:["Mateo",0,
+      ["My point is “Shade keeps our playground cooler.” Which cues will help me explain it?","Playground · shade · cooler · source","Introduction · body · conclusion","The first set preserves the idea and reminds you to cite your evidence. The other describes the whole speech.","Turn one point into three to five keywords. Speak from the cues and name your source."],
+      ["Mi idea es «La sombra refresca el patio». ¿Qué pistas me ayudan a explicarla?","Patio · sombra · fresco · fuente","Introducción · desarrollo · conclusión","El primer grupo conserva la idea y recuerda citar la fuente. El otro describe el discurso entero.","Resume un punto en tres a cinco palabras clave. Habla con esas pistas y cita tu fuente."]],
+    implab:["Imani",1,
+      ["I have ten seconds to prepare a response about school lunches. What should I plan?","A polished opening sentence only.","A position, one reason and an example.","Three short cues give the whole response a direction, even if the wording changes.","Use school lunches or spin for a topic. Speak once, then repeat with one keyword. Compare the two tries."],
+      ["Tengo diez segundos para hablar del almuerzo escolar. ¿Qué preparo?","Solo una primera frase bien elaborada.","Una postura, una razón y un ejemplo.","Tres pistas breves orientan toda la respuesta aunque cambien las palabras.","Habla del almuerzo o gira la rueda para elegir un tema. Repite con una palabra clave y compara los intentos."]],
+    storylab:["Jordan",0,
+      ["I was about to quit the team. Which line shows the turning point?","“I asked for help and decided to stay.”","“The gym was almost empty that afternoon.”","A decision changes the action. The empty gym sets the scene.","Tell a true story you feel safe sharing, or use this team example. Explain what changed and what happened next."],
+      ["Estaba por dejar el equipo. ¿Qué frase muestra el momento decisivo?","«Pedí ayuda y decidí quedarme».","«Esa tarde el gimnasio estaba casi vacío».","Una decisión cambia la acción. El gimnasio vacío describe el ambiente.","Cuenta una historia real que quieras compartir o usa el ejemplo del equipo. Explica qué cambió y qué pasó después."]],
+    plab:["Maya",1,
+      ["My classmates already support the garden. Which closing turns support into action?","“Imagine a greener school.”","“Sign up today for one watering shift.”","The first builds interest. The second names an action and a time.","Invite classmates to volunteer. Include a reason that matters to them and explain your choice."],
+      ["Mi clase ya apoya el huerto. ¿Qué cierre convierte ese apoyo en acción?","«Imaginen una escuela más verde».","«Apúntense hoy para un turno de riego».","La primera frase despierta interés. La segunda indica una acción y un momento.","Invita a la clase a participar. Añade una razón que le importe y explica tu elección."]],
+    rlab:["Mateo",0,
+      ["Eight of ten garden club members want more trees. Which claim fits the evidence?","Most members surveyed want more trees.","Most students at school want more trees.","The survey describes the people asked. The club may have different priorities from the school.","Check who supplied one piece of evidence. Cite it aloud and explain a limit on what it supports."],
+      ["Ocho de diez integrantes del club de jardinería quieren más árboles. ¿Qué afirmación tiene respaldo?","La mayoría de los integrantes encuestados quiere más árboles.","La mayoría del alumnado quiere más árboles.","La encuesta describe a quienes respondieron. Las prioridades del club pueden ser distintas de las de la escuela.","Verifica de quién procede una evidencia. Cita la fuente en voz alta y explica una limitación."]],
+    glab:["Imani",1,
+      ["Everyone wants to vote now. One person worries about cost. How can we test the idea?","Ask who else agrees with the majority.","Ask what cost we may have overlooked.","Counting votes measures agreement. Asking about cost uncovers a reason that could change the decision.","Restate the objection fairly and respond with a reason. Use this vote or a jury discussion from 12 Angry Men."],
+      ["Todos quieren votar ya. A una persona le preocupa el costo. ¿Cómo evaluamos la idea?","Preguntar quién más apoya a la mayoría.","Preguntar qué gasto pudimos pasar por alto.","Contar votos mide el acuerdo. Preguntar por el costo revela una razón que podría cambiar la decisión.","Expresa la objeción con respeto y responde con una razón. Usa esta votación o un debate del jurado de 12 hombres en pugna."]]
+  };
+  const labStyle = doc.createElement("style");
+  labStyle.textContent = `
+  .guidedLab{padding:clamp(12px,2vw,24px);border:1px solid var(--app-line);border-radius:18px;background:var(--app-surface);overflow-wrap:anywhere}
+  .guidedLab .scene{display:flex;align-items:center;gap:14px;margin:10px 0 18px}
+  .guidedLab .scene img{width:60px;height:60px;border-radius:50%;object-fit:cover}
+  .guidedLab .scene p{margin:0}
+  .guidedLab button.btn,.guidedLab a.btn{white-space:normal;max-width:100%;min-height:44px;text-align:start}
+  .guidedLab .options{display:grid;gap:10px}
+  .guidedLab .options button{justify-content:flex-start;line-height:1.45}
+  .guidedLab .options [aria-pressed=true]{outline:2px solid var(--app-teal);outline-offset:1px}
+  .guidedLab [role=status]:not(:empty){margin:16px 0;padding-inline-start:14px;border-inline-start:4px solid var(--app-teal)}
+  .guidedLab details{margin:14px 0}
+  .guidedLab summary{cursor:pointer;font-weight:650}
+  .app-labhost.focusLab .app-crumbs,.app-labhost.focusLab .app-eyebrow,.focusLab #labs .pl-top>h3,.focusLab #labs [data-aupres="1"],.focusLab #labs [data-llpres="refresh"],.focusLab #listenlab>.al-lead,.focusLab #listenlab>.ll-expect{display:none}
+  .app-labhost.focusLab .sl2-h1{font-size:clamp(1.4rem,3vw,2rem);margin:14px 0}
+  .focusLab [data-lab-cue]{border-inline-start:4px solid var(--app-teal);margin-bottom:16px}
+  .focusLab [data-lab-cue] p{margin:6px 0}
+  `;
+  doc.head.append(labStyle);
+  root.SLGuidedLab = function(card,lesson,cards,i,lang,s,save,earned) {
+    const at=cards.findIndex(c=>labPractice[lesson+"/"+c.id]);
+    if(at<0)return false;
+    const task=labPractice[lesson+"/"+cards[at].id],id=task[0],es=+(lang==="es");
+    const t=(en,sp)=>es?sp:en, label=root.SL_DATA.units.labNames[id][es];
+    const attempted=!!s.labAttempt||!!s.code||earned;
+    const done=!!s.labSpoken||!!s.code||earned;
+    const add=(parent,tag,text,cls)=>{
+      const e=doc.createElement(tag);if(cls)e.className=cls;
+      if(text)e.textContent=text;parent.append(e);return e;
+    };
+    if(i===cards.length&&!done){
+      add(card,"p",t("Try the practice question and finish the speaking task first. Either answer counts.","Responde la pregunta y completa la práctica oral. Cualquier respuesta cuenta."));
+      const go=add(card,"button",label+" →","btn primary");go.type="button";go.dataset.lrGo=at;
+      return true;
+    }
+    if(i!==at)return false;
+    const content=card.querySelector(".lr-content");
+    if(!content)return false;
+    const old=content.querySelector('a[href="#/labs/'+id+'"]');
+    if(old){
+      const row=old.closest("li"),list=row?.parentElement;
+      (row||old).remove();if(list&&!list.children.length)list.remove();
+    }
+    const heading=card.querySelector("#lr-h");
+    if(cards[i].type==="lab"&&heading)heading.textContent=label;
+    const box=add(content,"section","","guidedLab");box.dataset.labPractice=id;
+    const [name,best,...versions]=labScenes[id], [q,a,b,why,say]=versions[es];
+    const scene=add(box,"div","","scene");
+    const img=add(scene,"img");img.alt="";img.onerror=()=>img.hidden=true;
+    img.src="media/conversations/portraits/"+name.toLowerCase()+".webp";
+    const p=add(scene,"p");add(p,"strong",name);add(p,"br");p.append(q);p.id="guided-question-"+id;
+    const choices=add(box,"div","","options");choices.setAttribute("role","group");choices.setAttribute("aria-labelledby",p.id);
+    const feedback=add(box,"div");feedback.setAttribute("role","status");
+    const speak=add(box,"div");speak.hidden=!attempted;
+    const next=card.closest(".lr-lesson").querySelector(".lr-next");
+    const confirmation=card.querySelector(".practice79 button");
+    if(!done&&next){next.disabled=true;next.classList.add("is-locked");}
+    if(confirmation)confirmation.disabled=!attempted;
+    function record(){
+      s.labSpoken=true;save();
+      if(next){next.disabled=false;next.classList.remove("is-locked");}
+      root.SLLearn.cmGateSync?.();
+    }
+    [a,b].forEach((text,j)=>{
+      const btn=add(choices,"button",text,"btn");btn.type="button";btn.setAttribute("aria-pressed","false");
+      btn.onclick=()=>{
+        for(const el of choices.children)el.setAttribute("aria-pressed",String(el===btn));
+        feedback.textContent=(j===best?t("That fits. ","Así es. "):t("Try another approach. ","Prueba otra opción. "))+why;
+        s.labAttempt=true;save();speak.hidden=false;
+        if(confirmation)confirmation.disabled=false;
+
+        root.SLLearn.cmGateSync?.();
+      };
+    });
+    if(attempted)feedback.textContent=t("Question attempted. You can try again.","Ya respondiste. Puedes volver a intentarlo.");
+    add(speak,"h3",t("Try it aloud","Pruébalo en voz alta"),"lr-h4");
+    add(speak,"p",say);
+    const help=add(speak,"details");add(help,"summary",t("Need a sentence starter?","¿Necesitas ayuda para empezar?"));
+    add(help,"p",task[3+es]);
+    const link=add(speak,"a",t("More practice · ","Más práctica · ")+label+" →","btn lr-linkbtn");
+    link.href="#/labs/"+id;
+    link.onclick=e=>{
+      if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)
+        pendingLabCard={lab:id,from:location.hash,to:"#/concept/"+lesson+"/card/"+cards[at].id};
+    };
+    if(confirmation){
+      const prompt=confirmation.parentElement;
+      prompt.querySelector("strong")?.remove();
+      const line=prompt.querySelector("p");
+      if(line)line.textContent=t("Practice on your own, with a partner or using your speaking alternative.","Practica a solas, con alguien o con tu alternativa de expresión oral.");
+      if(!done){confirmation.textContent=t("I practiced or used my alternative","Practiqué o usé mi alternativa");confirmation.setAttribute("aria-pressed","false");}
+      confirmation.addEventListener("click",record);
+      speak.append(prompt);
+    }else{
+      const prompt=add(speak,"section","","practice79");
+      add(prompt,"p",t("Practice on your own, with a partner or using your speaking alternative.","Practica a solas, con alguien o con tu alternativa de expresión oral."));
+      const complete=t("✓ Practice complete","✓ Práctica completa");
+      const check=add(prompt,"button",done?complete:t("I practiced or used my alternative","Practiqué o usé mi alternativa"),"btn");
+      check.type="button";check.setAttribute("aria-pressed",String(done));
+      check.onclick=()=>{record();check.setAttribute("aria-pressed","true");check.textContent=complete};
+    }
+    return false;
+  };
   var OLDLAB = { "lab-research": "rlab", "outline-builder": "obuild", "lab-persuasion": "plab", "lab-model": "mlab", "lab-body-language": "nvlab", "lab-nonverbal": "nvclab", "lab-group": "glab", "lab-impromptu": "implab", "lab-story": "storylab", "lab-audience": "audlab", "lab-listening": "listenlab" };   // the official site's old lab links
   var LABRET = null; try { LABRET = JSON.parse(root.sessionStorage.getItem("slpreview:labret") || "null"); } catch (er) {}
   var LASTU = 1, PREV = "", NEXT = "", RESGO = "";   // the module a student last opened, and the address before this one (for Today's hand-off)
   root.addEventListener("hashchange", function (e) { PREV = (e.oldURL || "").split("#")[1] ? "#" + e.oldURL.split("#")[1] : ""; NEXT = (e.newURL || "").split("#")[1] ? "#" + e.newURL.split("#")[1] : ""; var m = /^#\/(?:unit\/(\d)|concept\/u(\d)-|review\/u(\d))/.exec(location.hash); if (m) { var n = Number(m[1] || m[2] || m[3]); if (modOpen(n)) LASTU = n; }
     var lm = /^#\/labs\/([a-z]+)$/.exec(NEXT);   // a lab opened from a lesson, a class day or Games remembers where to go back to
-    if (lm && /^#\/(concept|unit|games|review|resources)\b/.test(PREV)) { LABRET = { lab: lm[1], to: PREV.replace(/\/card\/c\d+$/, "") }; try { root.sessionStorage.setItem("slpreview:labret", JSON.stringify(LABRET)); } catch (er) {} } }, true);
+    if (lm && /^#\/(concept|unit|games|review|resources)\b/.test(PREV)) { LABRET = { lab: lm[1], to: pendingLabCard && pendingLabCard.from === PREV && pendingLabCard.lab === lm[1] ? pendingLabCard.to : PREV }; try { root.sessionStorage.setItem("slpreview:labret", JSON.stringify(LABRET)); } catch (er) {} } pendingLabCard = null; }, true);
   /** Dec 17 (Scout's UI fix): a link inside the page to a lab this preview doesn't open (for example The Art of Listening in
       the Respectful Audience lab) used to land back on the same labs page. It now reads as plain text marked
       "not available in this preview". Opening the lab stays a separate decision. */
@@ -933,6 +1088,28 @@ function open56(){
     if (bar) bar.parentNode.removeChild(bar);
     var a = doc.createElement("a"); a.className = "btn m1b-labback"; a.setAttribute("data-m1b-labback", ""); a.setAttribute("data-l", String(e)); a.setAttribute("href", LABRET.to); a.textContent = "← " + RTX.labBack[e];
     main.insertBefore(a, main.firstChild);
+    var cue = main.querySelector("[data-lab-cue]");
+    if (cue) cue.remove();
+    var match = /^#\/concept\/([a-z0-9-]+)(?:@[^/]+)?\/card\/(c[0-9]+)$/.exec(LABRET.to);
+    var task = match && labPractice[match[1]+"/"+match[2]];
+    if (task && task[0] === m[1]) {
+      var note = doc.createElement("aside");
+      note.className = "sl2-card sl2-noprint";
+      note.dataset.labCue = task[0];
+      note.setAttribute("data-notr","");
+      note.style.padding = "1rem";
+      note.innerHTML = "<strong>"+(e?"Tu práctica":"Your practice")+"</strong><p>"+esc(task[1+e])+"</p>";
+      main.classList.add("focusLab");
+      const title=main.querySelector(".sl2-h1");
+      if(title)title.after(note);else a.after(note);
+      const selector={nvclab:'[data-al-act="voice"]',nvlab:'[data-al-act="gestures"]',listenlab:'[data-lltab="main"]',obuild:'[data-ob-go="body"]',storylab:'[data-sbgo="map"]',rlab:'[data-al-act="evidence"]',glab:'[data-al-act="groupthink"]'}[task[0]];
+      const target=selector&&main.querySelector("#"+task[0]+" "+selector);
+      if(target&&target.getAttribute("aria-selected")!=="true"&&!target.disabled)target.click();
+      const end=a.cloneNode(true);end.removeAttribute("data-m1b-labback");
+      end.textContent=a.textContent;
+      main.querySelector("[data-return-lab]")?.remove();
+      end.dataset.returnLab="";main.append(end);
+    }
   }
   root.addEventListener("hashchange", function () { if (/^#\/(labs|games)\b/.test(location.hash)) [0, 300, 1200].forEach(function (ms) { setTimeout(function () { fixLabBack(); fixGames(); }, ms); }); });   // the Spanish page can redraw after the last pass
   function fixGames() {   // the original Impromptu Speaking Challenge (wheel, bilingual prompts, timer, reflection) on Games
