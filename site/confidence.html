@@ -12,7 +12,51 @@ h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.
 img{width:90px;border-radius:50%;aspect-ratio:1;object-fit:cover}.row>div{flex:1;min-width:min(210px,100%)}#clock{text-align:center}#orb{width:86px;height:86px;display:grid;place-items:center;border-radius:100%;background:var(--mint);font-size:1.4rem;margin:26px auto;box-shadow:0 0 0 9px var(--lav)}
 @media(prefers-reduced-motion:no-preference){.pulse{animation:air 10s 3}}@keyframes air{40%{transform:scale(1.24)}}
 @media(max-width:680px){.pair{grid-template-columns:1fr}header{font-size:.94rem}}main{padding-bottom:50px}textarea{background:var(--card);color:inherit;width:100%;border-radius:12px;border:1px solid var(--line);padding:12px;font:inherit}progress{width:100%;accent-color:#7752da}
-</style><link rel="stylesheet" href="css/resources-v2.css?v=88"><link rel="stylesheet" href="css/page-banner.css?v=1"><link rel="stylesheet" href="css/module-one.css?v=76"><body class="center69"><header></header><main></main>
+</style><link rel="stylesheet" href="css/resources-v2.css?v=88"><link rel="stylesheet" href="css/page-banner.css?v=1"><link rel="stylesheet" href="css/module-one.css?v=76"><style>body.center69:not(.m1-warm){--text:#1e1e39;--quiet:#53576b;--edge:#e1e1ef;--paper:#fff;background:#f6f7fc;color:var(--text)}
+body.center69.dark:not(.m1-warm){--text:#faf9ff;--quiet:#cbcadd;--edge:#3a3c56;--paper:#202138;background:#121322}
+body.center69:not(.m1-warm) header{padding:12px 0 6px}
+.ccTop,.controls,.lessonEntry,.ccGo,.ccBack{display:flex;align-items:center;gap:10px}
+.ccTop,.lessonEntry{justify-content:space-between}
+.ccTop{margin:10px 0 18px;flex-wrap:wrap}
+body.center69 .ccTop h1{font-size:clamp(28px,3vw,40px);margin:0;line-height:1.17;letter-spacing:-.045em}
+body.center69 .controls button{font-size:14px;padding:7px 14px;min-height:40px}
+.ccHero{isolation:isolate;overflow:hidden;border-radius:26px;background:linear-gradient(120deg,#20214b,#36335e 42%,#154e56);position:relative;color:#fff}
+.heroText{width:49%;padding:clamp(24px,3vw,38px);position:relative;z-index:1}
+body.center69 .ccHero h2{color:white;font-size:clamp(34px,3.55vw,48px);letter-spacing:-.046em;line-height:1.03;margin:0}
+body.center69 .ccHero p{color:#f2ebff;margin:14px 0 21px;font-size:17px;max-width:38ch;line-height:1.4}
+.ccHero .photo{position:absolute;inset:0 0 0 46%;background:linear-gradient(135deg,#ffe2a1,#dfb46e 36%,#7cd9cd 82%);clip-path:ellipse(99% 145% at 100% 49%)}
+.ccHero .photo:after{content:"";position:absolute;inset:0 0 0 7px;clip-path:inherit;background:url("media/banners/confidence.webp") 53% 45%/cover no-repeat}
+body.center69 .ccGo{background:#b6f5e3;color:#143c40;padding:13px 20px;width:fit-content;border-radius:15px;text-decoration:none;font-weight:780;line-height:1.3;font-size:16px}
+body.center69 .ccGo:hover{background:white}
+body.center69 .ccGo svg,body.center69 .choices svg{position:static;display:block;flex:none;width:25px;height:25px}
+body.center69 h2.question{font-size:clamp(22px,2.2vw,29px);letter-spacing:-.035em;margin:28px 0 15px;color:var(--text)}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+body.center69 .choices a{display:grid;grid-template-columns:48px 1fr 13px;align-items:center;gap:13px;padding:21px 16px 21px 18px;min-height:125px;background:var(--paper);border:1px solid var(--edge);border-radius:20px;text-decoration:none;color:var(--text);box-shadow:0 4px 11px #2b225206}
+body.center69 .choices a:hover,body.center69 .choices a:focus-visible{border-color:var(--accent);box-shadow:0 6px 20px #41388719}
+.choices strong{display:block;line-height:1.24;font-size:18px;letter-spacing:-.02em}
+.explain{display:block;font-size:15px;line-height:1.4;margin-top:6px;color:var(--quiet)}
+.badge{display:grid;place-items:center;background:var(--soft);color:var(--deep);height:48px;border-radius:15px}
+.ccArrow{font-size:29px;color:var(--accent)}
+.lessonEntry{margin:22px 0 0;border-radius:18px;background:var(--lav);padding:18px 23px;flex-wrap:wrap;font-size:15px}
+.lessonEntry strong{font-size:17px}
+body.center69 .lessonEntry button{font-size:15px;color:white;background:#5739bb}
+body.center69 .ccBack{color:var(--accent);font-weight:720;text-decoration:none}
+.focusTool{max-width:850px;margin:24px auto}
+.focusTool section{padding:clamp(20px,4vw,44px);background:var(--paper);border:1px solid var(--edge);border-radius:24px}
+.focusTool h2{font-size:clamp(26px,3.7vw,38px);letter-spacing:-.04em;outline:none}
+.focusTool .phrase{background:var(--mint);padding:22px;border-radius:17px;margin:22px 0}
+.focusTool blockquote{font-size:clamp(21px,3vw,30px);font-weight:bold;line-height:1.22;margin:7px 0 15px}
+.focusTool details summary{font-weight:700}
+.focusTool #orb{font-size:40px;width:135px;height:135px;margin:58px auto;box-shadow:0 0 0 10px var(--paper),0 0 0 13px #6fbcb4,0 0 0 28px var(--lav);font-weight:720;font-variant-numeric:tabular-nums}
+#cue{font-size:21px;font-weight:700}
+.firstLine{margin-top:24px;color:var(--quiet)}
+.focusTool #climb button{width:86%;text-align:left;border-radius:15px}
+@media(max-width:1020px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.heroText{width:50%}.ccHero .photo{left:49%}}
+@media(max-width:730px){.ccTop{gap:10px;margin:5px 0 14px}.ccHero{border-radius:20px}.heroText{padding:22px 22px 14px;width:100%}.ccHero .photo{position:relative;inset:auto;aspect-ratio:3.25;clip-path:ellipse(88% 100% at 54% 100%)}.ccHero .photo:after{inset:5px 0 0}.choices{grid-template-columns:1fr;gap:10px}body.center69 .choices a{min-height:90px;padding:15px}body.center69 .ccHero p{margin:10px 0 15px;font-size:16px}body.center69 .ccGo{padding:12px 16px;font-size:15px}body.center69 h2.question{margin-top:20px}.lessonEntry{padding:18px}.focusTool{margin:10px auto}.ccTop .controls{gap:6px}body.center69 .controls button{padding:7px 10px}.focusTool #climb button{font-size:15px}}
+@media(min-width:1000px){
+body.center69 header .center-nav{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;align-items:stretch}
+body.center69 header .center-nav a{display:flex;align-items:center;justify-content:center;max-width:none!important;text-align:center;white-space:normal!important;line-height:1.2}}
+</style><body class="center69"><header></header><main></main>
 <script src="js/page-banner.js?v=1"></script>
 <script>
   var ICON = { book: "M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 6v15", lib: "M4 3h16v18H4zM8 8h8M8 12h8M8 16h5", play: "M3 6h18v13H3zM10 9l5 3-5 3z", cal: "M3 4h18v16H3zM8 2v5M16 2v5M3 10h18M7 15h3",
@@ -40,33 +84,13 @@ function mobileMenu74(nav,spanish){
 }
 function centerNav(here){
  let nav=document.createElement('nav');nav.className='center-nav';
- let items=[['m1beta','My Modules','Mis módulos'],['today','Today’s Learning','El aprendizaje de hoy'],['progress','My Progress','Mi progreso'],['arena','SkillScore Arena','Arena SkillScore'],['resources','Resources','Recursos'],['confidence','Confidence Center','Centro de confianza'],['research','Research Center','Centro de investigación'],['speechtube','SpeechTube','SpeechTube'],['heritage','Heritage Speeches','Discursos de herencia'],['games','Games','Juegos'],['about','About','Acerca de']];
+ let items=[['m1beta','My Modules','Mis módulos'],['today','Today’s Learning','El aprendizaje de hoy'],['calendar','Calendar','Calendario'],['progress','My Progress','Mi progreso'],['arena','SkillScore Arena','Arena SkillScore'],['vault','Vocabulary Vault','Banco de vocabulario'],['quotes','Quote Vault','Banco de citas'],['resources','Resources','Recursos'],['confidence','Confidence Center','Centro de confianza'],['research','Research Center','Centro de investigación'],['speechtube','SpeechTube','SpeechTube'],['heritage','Heritage Speeches','Discursos de herencia'],['games','Games','Juegos'],['about','About','Acerca de']];
  nav.innerHTML=items.map(([id,en,sp])=>'<a '+(here===id?'aria-current="page" ':'')+'href="'+(id==='research'||id==='confidence'||id==='speechtube'||id==='heritage'?centerLink(id+'.html'):centerLink('index.html','/'+id))+'">'+t(en,sp)+'</a>').join('');
  mobileMenu74(nav,es);$('header').firstElementChild.replaceWith(nav);
 }
 function people(x,y){
  return '<div class="people69" aria-hidden="true">'+[x,y].map(n=>'<img alt="" src="media/conversations/portraits/'+n+'.webp">').join('')+'</div>';
 }
-function directory(rows,groups,hint){
- return '<div class="find69"><label>'+icon('search')+'<input id="find69" type="search" autocomplete="off" placeholder="'+hint+'" aria-label="'+hint+'"></label><span role="status" id="count69"></span></div><div class="filters69">'+[t('All','Todo'),...groups].map((v,i)=>'<button data-group="'+i+'" aria-pressed="'+(!i)+'">'+v+'</button>').join('')+'</div><nav class="grid69">'+rows.map(([id,title,desc,ic,color])=>'<a href="#'+id+'" data-color="'+color+'"><span class="rv2-ic">'+icon(ic)+'</span><strong>'+title+'</strong>'+desc+'</a>').join('')+'</nav><button id="clear69" hidden>'+t('No matches · Clear filters','Sin resultados · Borrar filtros')+'</button>'
-}
-function wire69(rows){
- let input=$('#find69'),group=0,normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
- function filter(){
- let count=0;
- document.querySelectorAll('.grid69 a').forEach((el,i)=>{
- let r=rows[i],words=normalize(r.slice(0,3).join(' ')+' '+r[6]);
- el.hidden=!!(group&&group!==r[5])||!normalize(input.value).trim().split(/\s+/).every(x=>words.includes(x));if(!el.hidden)count++
- });
- $('#count69').textContent=count+' / '+rows.length;$('#clear69').hidden=count>0;
- document.querySelectorAll('[data-group]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.group===group))
- }
- input.oninput=filter;
- document.querySelectorAll('[data-group]').forEach(el=>el.onclick=()=>{group=+el.dataset.group;filter()});
- $('#clear69').onclick=()=>{group=0;input.value='';filter();input.focus()};filter()
-}
-
-
 const q=new URLSearchParams(location.search),$=s=>document.querySelector(s), t=(a,b)=>es?b:a;
 let es=q.get('lang')==='es',lesson=q.has('lesson'),timer,step=0,level=0,checks=[],tried=false,own=false;
 try{document.body.classList.toggle('dark',localStorage.getItem('speakup-theme')==='dark'||q.get('dark')==='1');let old=JSON.parse(localStorage.getItem('wy.climb1'));if(old&&lesson){({step,level,checks,tried,own}=old)}}catch{}
@@ -97,7 +121,7 @@ let videos=[
 ['lq_BVyou38s','Joe Kowan',t('How I beat stage fright','Cómo superé el miedo escénico'),t('Listen for a moment when Joe changes how he handles his nerves. What could you borrow for your own opening?','Escucha cuándo cambia Joe su manera de afrontar los nervios. ¿Qué podrías probar en tu introducción?'),t('Say your first line twice. On the second try, give yourself permission to pause. What changed?','Di tu primera frase dos veces. La segunda vez, date permiso para hacer una pausa. ¿Qué cambió?')],
 ['K93fMnFKwfI','Mikael Cho',t('The science of stage fright (and how to overcome it)','La ciencia del miedo escénico y cómo superarlo'),t('What physical sign of stage fright does the video explain? What could a speaker do next?','¿Qué señal física del miedo escénico explica el video? ¿Qué podría hacer después la persona que habla?'),t('Relax your shoulders. Feel your feet or the chair beneath you. Say one sentence about your locker object.','Relaja los hombros. Siente el apoyo de los pies o la silla. Di una frase sobre tu objeto del casillero.')]
 ];
-return '<section id="watch"><h2 tabindex="-1">'+t('Watch and practice','Mira y practica')+'</h2><p>'+t('Choose either video or go straight to the practice. YouTube opens in a new tab. Follow your teacher’s directions for sound.','Elige un video o pasa directamente a la práctica. YouTube se abre en otra pestaña. Sigue las indicaciones del profesor para usar el audio.')+'</p><div class="pair">'+videos.map(([id,name,title,prompt,action])=>'<div class="tile"><small>'+name+'</small><h3>'+title+'</h3><p>'+prompt+'</p><a class="cta" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener noreferrer">▶ '+name+' · YouTube ↗</a><p style="margin-top:16px"><b>'+t('Try it now','Pruébalo ahora')+'</b><br>'+action+'</p></div>').join('')+'</div></section>'
+return '<section id="watch"><h2 tabindex="-1">'+t('Watch and practice','Mira y practica')+'</h2><p>'+t('Choose either video or go straight to the practice. Follow your teacher’s directions for sound.','Elige un video o pasa directamente a la práctica. Sigue las indicaciones del profesor para usar el audio.')+'</p><div class="pair">'+videos.map(([id,name,title,prompt,action])=>'<div class="tile"><small>'+name+'</small><h3>'+title+'</h3><p>'+prompt+'</p><a class="cta" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener noreferrer">▶ '+name+' · YouTube ↗</a><p style="margin-top:16px"><b>'+t('Try it now','Pruébalo ahora')+'</b><br>'+action+'</p></div>').join('')+'</div></section>'
 }
 
 function stories(){
@@ -120,25 +144,62 @@ if(step===2)return '<section>'+person('Mateo',t('“My second object is…”','
 if(step===3)return '<section>'+climb()+'<p><label><input id="own" type="checkbox" '+(own?'checked':'')+'> '+t('I tried my chosen step.','Probé el paso que elegí.')+'</label></p></section>';
 if(step===4)return quiz.map(([question,a,b,key,why],i)=>'<section><h2>'+question+'</h2>'+[a,b].map((v,j)=>'<button data-answer="'+i+j+'" aria-pressed="'+(checks[i]===j)+'">'+v+'</button>').join('')+'<p role="status">'+(checks[i]==null?'':(checks[i]===key?t('Yes. ','Sí. '):t('Think it over. ','Piénsalo. '))+why)+'</p></section>').join('');
 return '<section class="mint"><h2>'+t('You took a step up the mountain!','¡Subiste un paso en la montaña!')+'</h2>'+person('Imani',t('“I can feel nervous and still say my first line.”','«Puedo sentir nervios y aun así decir mi primera frase».'))+tips()[level]+'<p>'+t('Practice complete. No separate Canvas submission.','Práctica terminada. No hay entrega adicional en Canvas.')+'</p>'+locker()+'</section>'}
-function supports(){
-return [
- ['toolkit',t('Speech toolkit','Herramientas'),t('Get ready the day before and on presentation day.','Prepárate el día anterior y el día de presentar.'),'check','amber',1,'checklist ready preparación pasos'],
- ['climb',t('Confidence mountain','Montaña de confianza'),t('Choose one small rehearsal step.','Elige un paso para ensayar.'),'lab','mint',1,'ladder practice ensayo escalera'],
- ['help',t('When I lose my place','Si pierdo el hilo'),t('Find a recovery phrase or help speaking English.','Busca una frase para continuar o apoyo en inglés.'),'quote','rose',1,'english inglés multilingual olvido forget judged'],
- ['stories',t('Real stories','Historias reales'),t('Hear how performers and athletes handled nerves.','Conoce cómo afrontaron los nervios artistas y atletas.'),'book','blue',2,'lennon adele lizzi smith historias stories'],
- ['watch',t('Watch and practice','Mira y practica'),t('Explore two short videos about stage fright.','Explora dos videos sobre el miedo escénico.'),'play','violet',2,'youtube kowan cho videos watch'],
- ['reflect',t('Before and after','Antes y después'),t('Think privately about what you want to repeat.','Reflexiona en privado sobre lo que quieres repetir.'),'pen','rose',3,'reflection reflexion private feelings']
-]}
+function confidenceHome(focus){
+ const cards=[
+ ['help','quote','I lost my place','Perdí el hilo','Find a phrase to start again.','Busca una frase para continuar.','#ffdfcd','#933a22'],
+ ['climb','mountain','I want to rehearse','Quiero ensayar','Try one line alone or with a partner.','Prueba una frase a solas o en pareja.','#c9f1e8','#115c55'],
+ ['toolkit','check','Am I ready?','¿Ya estoy listo?','Check your slides, notes and opening.','Revisa tus diapositivas, notas e inicio.','#ffe9ad','#815309'],
+ ['stories','book','Do others get nervous?','¿A otros les pasa?','See how two singers and an athlete handled nerves.','Descubre cómo tres personas enfrentaron los nervios.','#e5dfff','#52369c'],
+ ['watch','play','Show me how','Quiero ver un ejemplo','Watch a short clip and try a technique.','Mira un video breve y prueba una técnica.','#d7e9ff','#225893'],
+ ['reflect','pen','I just presented','Acabo de presentar','Choose one thing to do again next time.','Elige algo que quieras repetir la próxima vez.','#ffdfeb','#903554']
+ ];
+ ICON.mountain='M2 20L10 5l5 9 3-5 5 11zM7 11l3 2 3-2M10 5V1h6l-2 2 2 2h-6';
+ ICON.breath='M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h10a3 3 0 1 1-3 3';
+ const id=location.hash.slice(1), active=cards.find(c=>c[0]===id);
+ const open=id==='clock'||!!active;
+ const before=btn('switchMode',t('Before Virtual Locker','Antes del casillero virtual')+' →');
+ const back='<a class="ccBack" href="#home">'+t('← All tools','← Todas las herramientas')+'</a>';
+ const h='<div class="ccTop">'+(open?back:'<h1 tabindex="-1">'+t('Confidence Center','Centro de confianza')+'</h1>')+'<div class="controls"></div></div>';
+ let content='';
+ if(!open){
+  content='<div class="ccHero"><div class="heroText"><h2>'+t('Courage begins<br>with one word.','El valor empieza<br>con una palabra.')+'</h2><p>'+t('About to present? Take a moment before your first line.','¿Vas a presentar? Tómate un momento antes de empezar.')+'</p><a class="ccGo" href="#clock">'+icon('breath')+t('Start a 30-second reset','Empieza una pausa de 30 segundos')+'</a></div><div class="photo" aria-hidden="true"></div></div>'+
+  '<h2 class="question">'+t('What would help right now?','¿Qué te ayudaría ahora?')+'</h2><div class="choices">'+cards.map(([dest,ic,en,sp,d,ds,bg,fg])=>'<a href="#'+dest+'" style="--soft:'+bg+';--deep:'+fg+'"><span class="badge">'+icon(ic)+'</span><span><strong>'+t(en,sp)+'</strong><span class="explain">'+t(d,ds)+'</span></span><span class="ccArrow" aria-hidden="true">›</span></a>').join('')+'</div>'+
+  '<div class="lessonEntry"><div><strong>'+t('Guided practice','Práctica guiada')+'</strong><div>'+t('Join Mateo for six steps before your Virtual Locker speech.','Sigue seis pasos con Mateo antes de tu discurso del casillero virtual.')+'</div></div>'+before+'</div>';
+ }else{
+  const sections={
+   clock:resetBox,toolkit:readyKit,stories,watch,
+   climb:()=>'<section id="climb">'+climb()+'</section>',
+   help:()=>'<section id="help"><h2>'+t('When I lose my place','Si pierdo el hilo')+'</h2><div class="phrase"><small>'+t('TRY SAYING','PRUEBA DECIR')+'</small><blockquote>'+t('“The part I want you to remember is…”','«Lo que quiero que recuerden es…»')+'</blockquote>'+t('Pause. Look at one keyword. Say the next idea in your own words.','Haz una pausa. Mira una palabra clave. Expresa la siguiente idea con tus propias palabras.')+'</div>'+person('Jordan',t('“Before I speak, I choose one thing I want people to remember.”','«Antes de hablar, elijo algo que quiero que recuerden».'))+toolkit()+'</section>',
+   reflect:()=>'<section id="reflect"><h2>'+t('Before and after','Antes y después')+'</h2><p>'+t('Think privately. Nothing here is recorded.','Reflexiona en privado. Aquí no se guarda nada.')+'</p><div class="pair"><div class="tile"><b>'+t('Before I speak','Antes de hablar')+'</b><p>'+t('How do I feel right now?','¿Cómo me siento ahora?')+'</p>'+t('“Right now I feel ___.”','«Ahora me siento ___.»')+'</div><div class="tile"><b>'+t('After I speak','Después de hablar')+'</b><p>'+t('What went well that I want to repeat?','¿Qué salió bien y quiero repetir?')+'</p>'+t('“Next time I’ll ___ again because ___.”','«La próxima vez volveré a ___ porque ___.»')+'</div></div></section>'
+  };
+  content='<div class="focusTool">'+sections[id]()+'</div>';
+ }
+ const language=$('#lang'),theme=$('#theme');
+ $('#switchMode').remove();
+ $('main').innerHTML=h+content;
+ $('.controls').append(language,theme);
+ if(open){
+  const title=$('main h2');title.tabIndex=-1;title.setAttribute('role','heading');title.setAttribute('aria-level','1');
+  if(id==='clock'){
+   $('#start').textContent=t('Restart','Reiniciar');
+   $('#clock').insertAdjacentHTML('beforeend','<p class="firstLine">'+t('My first line is…','Mi primera frase es…')+'</p>');
+   run()
+  }
+  if(id==='climb')$('#tip').setAttribute('role','status');
+ }
+ if(focus){(open?$('main h2'):$('main h1')).focus({preventScroll:true});scrollTo(0,0)}
+}
+window.addEventListener('hashchange',()=>{if(!lesson)render(true)});
+
 function render(focus){
 document.body.classList.toggle('m1-warm',!!lesson);
 clearInterval(timer);document.documentElement.lang=es?'es':'en';
 let title=t('Confidence Center','Centro de confianza');
 document.title='Speak Up · '+title;
 $('header').innerHTML='<a href="'+route('/m1beta')+'">← '+t('My Modules','Mis módulos')+'</a>'+btn('switchMode',lesson?title:t('Before Virtual Locker','Antes del casillero virtual'))+btn('lang',es?'English':'Español')+btn('theme',t('Light / dark','Claro / oscuro'));
-centerNav('confidence');let rows=supports();
-$('main').innerHTML=(!lesson?'<h1 tabindex="-1">'+title+'</h1>'+SLBanner.html('confidence',{es:es,extra:btn('now',t('I’m about to present · 30 seconds','Voy a presentar · 30 segundos'),'primary')}):'<section class="hero" style="padding-bottom:84px">'+'<small>'+ (lesson?t('MODULE 1 · BEFORE VIRTUAL LOCKER','MÓDULO 1 · ANTES DEL CASILLERO VIRTUAL'):'SPEAK UP · WYANDOTTE')+'</small><h1 tabindex="-1">'+(lesson?t(['Speaking when you feel nervous','Find your footing','When the words disappear','Choose your next step','Quick check','Ready for your locker'][step],['Hablar con nervios','Busca tu equilibrio','Cuando faltan las palabras','Elige tu próximo paso','Repaso breve','Tu casillero te espera'][step]):title)+'</h1>'+(lesson? t('Step ','Paso ')+(step+1)+' / 6<progress aria-label="'+t('Practice progress','Progreso de práctica')+'" max="6" value="'+(step+1)+'"></progress>':btn('now',t('I’m about to present · 30 seconds','Voy a presentar · 30 segundos')))+'<svg viewBox="0 0 800 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#6966b4" d="M0 110V80L150 30 260 86 390 38 440 65 601 6 800 93V110Z"/><path fill="#b8f0e5" d="M540 30L601 6 670 36 614 26 597 32 582 23Z"/><path fill="#277b82" d="M0 110V68L230 102 350 60 500 99 708 42 800 78V110Z"/><path fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 7" d="M360 110Q570 67 513 62T601 6"/></svg></section>')+
-(lesson?page()+'<div class="row">'+(step?btn('back',t('← Back','← Atrás')):'')+(step<5?btn('next',t('Continue →','Continuar →'),'primary'):'')+btn('again',t('Start over','Reiniciar'))+'</div><p role="status" id="msg"></p>':resetBox()+directory(rows,t(['Practice','Watch & read','Reflect'],['Practicar','Ver y leer','Reflexionar']),t('Search tools, stories, videos…','Busca herramientas, historias, videos…'))+'<div id="sections69">'+readyKit()+stories()+watch()+'<section id="help"><h2>'+t('When I lose my place','Si pierdo el hilo')+'</h2>'+person('Jordan',t('“Before I speak, I choose one thing I want people to remember.”','«Antes de hablar, elijo algo que quiero que recuerden».'))+toolkit()+'</section><section id="climb">'+climb()+'</section><section id="reflect"><h2>'+t('Before and after','Antes y después')+'</h2>'+t('Think privately. How do you feel now? After speaking, name one thing you did that you want to repeat. Nothing here is recorded.','Piensa en privado. ¿Cómo te sientes ahora? Después de hablar, identifica algo que quieras repetir. Aquí no se graba nada.')+'</section></div>');
-if(!lesson){wire69(rows);document.querySelectorAll('#sections69>section').forEach(s=>{let a=document.createElement('a');a.href='#find69';a.textContent=t('↑ All tools','↑ Todas las herramientas');s.appendChild(a)})}
+centerNav('confidence');if(!lesson){confidenceHome(focus);return}
+$('main').innerHTML='<section class="hero" style="padding-bottom:84px">'+'<small>'+ (lesson?t('MODULE 1 · BEFORE VIRTUAL LOCKER','MÓDULO 1 · ANTES DEL CASILLERO VIRTUAL'):'SPEAK UP · WYANDOTTE')+'</small><h1 tabindex="-1">'+(lesson?t(['Speaking when you feel nervous','Find your footing','When the words disappear','Choose your next step','Quick check','Ready for your locker'][step],['Hablar con nervios','Busca tu equilibrio','Cuando faltan las palabras','Elige tu próximo paso','Repaso breve','Tu casillero te espera'][step]):title)+'</h1>'+(lesson? t('Step ','Paso ')+(step+1)+' / 6<progress aria-label="'+t('Practice progress','Progreso de práctica')+'" max="6" value="'+(step+1)+'"></progress>':btn('now',t('I’m about to present · 30 seconds','Voy a presentar · 30 segundos')))+'<svg viewBox="0 0 800 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#6966b4" d="M0 110V80L150 30 260 86 390 38 440 65 601 6 800 93V110Z"/><path fill="#b8f0e5" d="M540 30L601 6 670 36 614 26 597 32 582 23Z"/><path fill="#277b82" d="M0 110V68L230 102 350 60 500 99 708 42 800 78V110Z"/><path fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 7" d="M360 110Q570 67 513 62T601 6"/></svg></section>'+
+page()+'<div class="row">'+(step?btn('back',t('← Back','← Atrás')):'')+(step<5?btn('next',t('Continue →','Continuar →'),'primary'):'')+btn('again',t('Start over','Reiniciar'))+'</div><p role="status" id="msg"></p>';
 if(focus)$('h1').focus()
 }
 function run(){clearInterval(timer);let start=Date.now();$('#orb').classList.remove('pulse');void $('#orb').offsetWidth;$('#orb').classList.add('pulse');
@@ -152,7 +213,7 @@ if(b.dataset.answer){let [i,j]=b.dataset.answer;checks[i]=+j;save();render(false
 switch(b.id){
 case 'switchMode':q.set('lang',es?'es':'en');if(lesson)q.delete('lesson');else q.set('lesson','1');location.search=q.toString();return;
 case 'theme':document.body.classList.toggle('dark');try{localStorage.setItem('speakup-theme',document.body.classList.contains('dark')?'dark':'light')}catch{}q.set('dark',document.body.classList.contains('dark')?'1':'0');return;
-case 'lang':es=!es;break;
+case 'lang':es=!es;q.set('lang',es?'es':'en');break;
 case 'now':$('#clock').scrollIntoView({block:'start'});$('#stop').focus({preventScroll:true});run();return;
 case 'start':run();return;
 case 'stop':clearInterval(timer);$('#orb').classList.remove('pulse');$('#orb').textContent='30';$('#cue').textContent=t('Stopped. Take your time.','En pausa. Tómate tu tiempo.');return;
@@ -163,5 +224,5 @@ case 'back':step--;break;
 case 'next':if(step===2&&!tried||step===3&&!own||step===4&&(checks[0]==null||checks[1]==null)){$('#msg').textContent=step===4?t('Answer both questions first.','Responde las dos preguntas.'):t('Try the activity and check the box.','Haz la actividad y marca la casilla.');return}step++;break;
 default:return}save();render(true)});
 render(false);
-if(!lesson&&['#toolkit','#stories','#watch','#help','#reflect','#climb'].includes(location.hash))$(location.hash).scrollIntoView()
+
 </script></html>
