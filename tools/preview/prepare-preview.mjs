@@ -27,6 +27,16 @@ export function prepare(site, { tag, commit, date }) {
   writeFileSync(join(site, "data/preview.json"), JSON.stringify({ channel: "preview", build: { tag, commit, date } }, null, 1) + "\n");
   // Dec 9, 2026 (Module 1 preview beta): no Learning Insights prototype; an insights/ folder is refused here.
   if (existsSync(join(site, "insights"))) throw new Error("insights/ must not be in the public preview (internal review tool)");
+  // Load the same deck in the course shell and standalone lesson frames.
+  // Keep this separate from noindex because some documents omit the head tag.
+  if (existsSync(join(site, "js/lesson-tv.js"))) {
+    for (const name of readdirSync(site).filter(n => /^(index|confidence|ad-detective|lesson[\w-]+|finding-your-voice|locker55|speech-v43|research)\.html$/i.test(n))) {
+      const path = join(site, name);
+      const html = readFileSync(path, "utf8");
+      const deck = '<script defer src="js/lesson-tv.js?v=' + commit.slice(0,12) + '"></script>';
+      writeFileSync(path, html.replace(/<title[ >]/i, tag => deck + tag));
+    }
+  }
   // noindex in every page.
   let pages = 0;
   for (const f of walk(site).filter(f => /\.html?$/i.test(f))) {
