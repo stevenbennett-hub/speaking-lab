@@ -64,8 +64,8 @@
   var OVR = ["Teacher-authorized", "Autorizado por el profesor"], OVR2 = ["Complete; badge still to earn.", "Completada; insignia por ganar."];
   function t(k, vars) { var v = T[k]; var s = Array.isArray(v[0]) ? v[es() ? 1 : 0] : v[es() ? 1 : 0]; if (vars) Object.keys(vars).forEach(function (q) { s = s.split("{" + q + "}").join(vars[q]); }); return s; }
 
-  var POINTS = [[36, 87], [44, 74], [39, 61], [46, 48], [42, 35], [50, 20]];   // the V2 route (percent of the artwork)
-  var PATH = "M36 94 L36 87 C36 81 44 80 44 74 S39 67 39 61 S46 54 46 48 S42 41 42 35 S50 26 50 20 L50 13";
+  var POINTS = [[39,85],[46,71],[55,59],[47,46],[52,33],[56,20]];
+  var PATH = "M33 94 Q40 92 39 85 C38 76 47 78 46 71 S56 66 55 59 S46 54 47 46 S53 40 52 33 S57 26 56 20";
   var ICONS = ["M4 4h24v17H14l-7 6v-6H4z M10 11h12m-12 5h7", "M4 26L15 5h3l10 21m-18-9h13", "M4 8h17l-5-5m5 5-5 5m12 11H11l5-5m-5 5 5 5", "M3 16h6l4-10 6 20 4-10h6", "M16 28S-2 15 6 7q5-4 10 2 5-6 10-2 8 8-10 21z", "M10 6a6 6 0 0 1 12 0v9a6 6 0 0 1-12 0zM5 14a11 11 0 0 0 22 0M16 25v5M10 30h12", "M16 3l11 4v9q0 8-11 13Q5 24 5 16V7zM10 15l4 4 8-8", "M4 6q5-2 12 3 7-5 12-3v21q-5-2-12 2-7-4-12-2zM16 9v20"];
 
   var BADGES = null;
@@ -135,9 +135,9 @@
     return '<div class="xpd-card xpd-stats"><div><strong>' + M.done + " / " + M.total + "</strong><small>" + esc(t("lessons")) + "</small></div><div><strong>" + M.earned + " / " + M.badges.length + "</strong><small>" + esc(t("badges")) + "</small></div></div>";
   }
   function mapHtml(M) {
-    return '<div class="xpd-map" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="' + PATH + '" class="xpd-trail-under" vector-effect="non-scaling-stroke" fill="none"/><path d="' + PATH + '" class="xpd-trail" vector-effect="non-scaling-stroke" fill="none"/></svg>' + POINTS.map(function (p, i) {
+    return '<div class="xpd-map"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="' + PATH + '" class="xpd-trail-under" vector-effect="non-scaling-stroke" fill="none"/><path d="' + PATH + '" class="xpd-trail" vector-effect="non-scaling-stroke" fill="none"/></svg>' + POINTS.map(function (p, i) {
       var state = M.g47?(M.i47===i?'current':M.count47[i]?'reached':'preview'):i ? 'preview' : (M.allDone ? 'reached' : 'current');
-      return '<button type="button" tabindex="-1" data-xpd-camp="'+(i+1)+'" class="xpd-pin is-' + state + '" style="left:' + p[0] + '%;top:' + p[1] + '%">' + (i+1) + (M.g47&&M.count47[i]?'<i class="flag47 '+(M.count47[i]===M.g47[i].length?'full47':'')+'"></i>':'')+'</button>';
+      return '<button type="button" aria-label="'+esc(t("module")+" "+(i+1)+" · "+T.camps[es()?1:0][i]+(M.g47?" · "+M.count47[i]+tx47(" of "," de ")+M.g47[i].length:""))+'" '+(state==="current"?'aria-current="step" ':'')+'data-xpd-camp="'+(i+1)+'" class="xpd-pin is-' + state + '" style="left:' + p[0] + '%;top:' + p[1] + '%">' + (i+1) + (i===5?'<i class="flag47"></i>':'')+'</button>';
     }).join('') + '</div>';
   }
   function campsHtml(M) {
@@ -199,7 +199,7 @@
     var title=esc(T.camps[es()?1:0][i]),name=esc(t("module"))+" "+(i+1)
     var count=d+" / "+a.length
     function link(l){return "#/concept/"+encodeURIComponent(l.id)}
-    var summary='<div class="xpd-card xpd-next" data-xpd-next><span class="xpd-micro">'+name+' · '+title+'</span><h3 class="xpd-nh">'+(next?next.number+" · "+esc(next.title):tx47("No lessons yet","Aún no hay lecciones"))+'</h3>'+
+    var summary='<div class="xpd-card xpd-next" data-xpd-next><span class="xpd-micro">'+name+' · '+title+'</span><h3 class="xpd-nh">'+(next?next.number+" · "+esc(next.title):tx47("No lessons yet","Aún no hay lecciones"))+'</h3><p>'+count+' '+tx47('lessons complete','lecciones completadas')+'</p>'+
       (next?'<a class="btn primary xpd-primary" data-xpd-primary href="'+link(next)+'">'+(next.done?tx47("Review lesson","Repasar lección"):next.started?tx47("Continue learning","Continuar"):tx47("Start lesson","Empezar"))+' →</a>':'')+
       '<button class="xpd-quiet" type="button" data-xpd-details>'+tx47("See lessons","Ver lecciones")+' ↓</button></div>'
     var stats='<div class="xpd-card xpd-stats"><div><strong>'+count+'</strong><small>'+name+'</small></div><div><strong>'+M.earned+' / '+M.badges.length+'</strong><small>'+esc(t("badges"))+'</small></div></div>'
@@ -207,7 +207,7 @@
       '<progress value="'+d+'" max="'+(a.length||1)+'" aria-label="'+name+'"></progress><div class="list47" tabindex="0" role="region" aria-labelledby="heading47">'+a.map(function(l){
         return '<a '+(l===next?'data-focus47 ':'')+'href="'+link(l)+'"><span>'+l.number+' · '+esc(l.title)+'</span><small class="'+(l.done?'done47':'')+'">'+(l.badge?'🏅 '+esc(l.badge)+' · ':'')+(l.done?tx47("✓ Completed","✓ Completada"):l.started?tx47("Continue →","Continuar →"):tx47("Not started","Sin empezar"))+'</small></a>'
       }).join("")+'</div><div class="bottom47"><b>'+tx47("Course lessons completed","Lecciones completadas del curso")+' · '+M.course47+'</b><span>'+tx47("Badges earned","Insignias obtenidas")+' · '+M.earned+' / '+M.badges.length+'</span></div></section>'
-    return {summary:summary+stats,panel:panel}
+    return {summary:summary,panel:panel}
   }
   function align47(){
     var item=doc.querySelector("#xpd-exp [data-focus47]")
@@ -221,15 +221,32 @@
     h.focus({preventScroll:true})
     if(!move)doc.querySelector(".track47").scrollIntoView({block:"start"})
   }
+  function totals118(M){
+    var of=tx47(" of "," de "), wins=projectWins(), groups=M.g47||[M.lessons];
+    var completed=groups.filter(function(g,i){return g.length && g.length===(M.g47?M.count47[i]:M.done)}).length;
+    var rows=[
+      [tx47("Modules","Módulos"),completed+of+groups.length,"M2 19L10 4l5 9 2-4 5 10H2M7 10l3 2 3-2"],
+      [tx47("Lessons","Lecciones"),(M.course47||M.done+" / "+M.total).replace(" / ",of),"M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"],
+      [tx47("Badges","Insignias"),M.earned+of+M.badges.length,"M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0M8 15l-2 7 6-3 6 3-2-7M10 9l2 2 3-4"],
+      [tx47("Speech prep","Preparación"),wins.filter(Boolean).length+of+wins.length,"M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"]
+    ];
+    return '<div class="xpTotals">'+rows.map(function(r){return '<div class="xpd-card"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="'+r[2]+'"/></svg><div>'+r[0]+'<strong>'+r[1]+'</strong></div></div>'}).join("")+'</div>';
+  }
+  function tip118(M){
+    var i=M.i47||0, n=M.g47?M.count47[i]:M.done, total=M.g47?M.g47[i].length:M.total;
+    if(n===total&&total)return tx47("Module complete! Tell a friend one skill you can use in your next speech.","¡Módulo terminado! Cuéntale a alguien qué habilidad usarás en tu próximo discurso.");
+    if(i===5)return tx47("You’ve reached the final module! Take it one lesson at a time.","¡Llegaste al último módulo! Avanza una lección a la vez.");
+    if(n===0)return tx47("Pick one skill to practice today. Try it out loud.","Elige una habilidad para practicar hoy. Pruébala en voz alta.");
+    return tx47("Before your next lesson, explain one idea from the last one in your own words.","Antes de continuar, explica con tus propias palabras una idea de la lección anterior.");
+  }
   function html(M) {
     var panel=M.g47?progress47(M):null;
-    var label = t("scene") + (dark() ? t("sceneDark") : "");
-    return root.SLBanner.html("progress", { es: es(), dark: dark() }) +
-      '<div class="xpd-hero"><div class="xpd-intro"><h2 class="xpd-h" id="xpd-h">' + esc(t("h")) + '</h2></div>' +
-      (panel?panel.summary:primaryHtml(M) + statsHtml(M)) +
-      '<div class="xpd-scene" role="img" aria-label="' + esc(label) + '">' + mapHtml(M) + '</div>' +
-      '<div class="xpd-route">' + campsHtml(M) + "</div>" +
-      journalHtml() + "</div>" + (panel?panel.panel:"") + shelfHtml(M) +
+    return '<div class="xpBoard" data-notr>'+totals118(M)+'<div class="xpStage">'+
+      (panel?panel.summary:primaryHtml(M))+
+      '<div class="xpPeak"><div class="xpTitle"><h2 class="xpd-h" id="xpd-h">'+esc(t("h"))+'</h2><b>'+tx47("Every step counts.","Cada paso cuenta.")+'</b></div>'+
+      '<div role="group" aria-label="'+esc(t("route"))+'">'+mapHtml(M)+'</div></div></div>'+
+      '<div class="xpd-card xpTip"><b><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><ellipse cx="6" cy="12" rx="3" ry="4"/><ellipse cx="13" cy="7" rx="3" ry="4"/><ellipse cx="21" cy="7" rx="3" ry="4"/><ellipse cx="27" cy="13" rx="3" ry="4"/><path d="M6 24Q16 4 26 24Q28 32 16 27Q4 32 6 24"/></svg>'+tx47("Duke’s Trail Tip","Consejo de Duke")+'</b> '+tip118(M)+'</div></div>'+
+      (panel?panel.panel:"")+journalHtml()+shelfHtml(M)+
       '<dialog class="xpd-dlg" id="xpd-dlg" aria-labelledby="xpd-dlg-h"><div class="xpd-dlgrow"><h3 id="xpd-dlg-h"></h3><button type="button" class="btn xpd-close" data-xpd-close></button></div><div id="xpd-dlg-b"></div></dialog>';
   }
 
@@ -281,7 +298,38 @@
 
   /* ---------- placement on My Progress ---------- */
   var BUSY = false;
+  function expeditionNav(){
+    var nav=doc.querySelector("header nav.links");
+    if(!nav||!nav.querySelector("[data-heritage]"))return;
+    var previous=nav.querySelector(".xpMenus");
+    if(!/^#\/progress(\/|$)/.test(location.hash)){if(previous)previous.remove();return}
+    var menus=doc.createElement("div");
+    menus.className="xpMenus";menus.setAttribute("data-notr","");
+    [[tx47("Resources","Recursos"),"a[href='#/resources'],[data-climb],[data-research68],[data-speechtube],[data-heritage]"],
+     [tx47("More","Más"),"a[href='#/calendar'],[data-arena55],[data-m1b-games],[data-m1b-about]"]].forEach(function(pair){
+      var d=doc.createElement("details"),s=doc.createElement("summary"),list=doc.createElement("div");
+      s.textContent=pair[0];d.appendChild(s);d.appendChild(list);menus.appendChild(d);
+      Array.from(nav.children).filter(function(el){return el.matches(pair[1])}).forEach(function(el){
+        var a=doc.createElement("a");a.href=el.getAttribute("href");a.textContent=el.textContent;
+        list.appendChild(a)
+      });
+      d.addEventListener("toggle",function(){if(d.open)menus.querySelectorAll("details").forEach(function(x){if(x!==d)x.open=false})});
+    });
+    if(previous&&previous.textContent===menus.textContent&&previous.lang===doc.documentElement.lang)return;
+    menus.lang=doc.documentElement.lang;
+    if(previous)previous.replaceWith(menus);else nav.appendChild(menus);
+  }
+  function closeMenus(e){
+    doc.querySelectorAll(".xpMenus details[open]").forEach(function(d){
+      if(e.key==="Escape"||!d.contains(e.target)||e.target.closest("a")){
+        d.open=false;if(e.key==="Escape")d.querySelector("summary").focus()
+      }
+    })
+  }
+  doc.addEventListener("click",closeMenus);
+  doc.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenus(e)});
   function place() {
+    if(doc.documentElement.classList.contains("sl-m1beta"))expeditionNav();
     if (!doc.documentElement.classList.contains("sl-m1beta")) return;            // beta/preview builds only
     if (!/^#\/progress(\/|$)/.test(location.hash || "")) return;
     var main = doc.querySelector("#sl2 .app-ach"); if (!main || BUSY) return;
