@@ -307,7 +307,7 @@ css.textContent=`
 #sl2 .vb .sceneText{margin-top:8px;line-height:1.42;color:#e0ddfb;font-size:clamp(17px,2vw,21px)}
 #sl2 .vb .brief canvas{width:46px;height:46px;border-radius:50%;flex:none}
 #sl2 .vb .brief .speaker{flex:1;min-width:120px}
-#sl2 .vb .tools{margin:15px 0 0}
+#sl2 .vb .brief .tools{margin:15px 0 0}
 #sl2 .vb .tools button{padding:7px 15px;background:#373353;border-color:#625981}
 #sl2 .vb .tools button:hover{background:#504675}
 #sl2 .vb .options button{display:flex;align-items:center;gap:12px;border-color:#514b72;background:linear-gradient(120deg,#282645,#26233a);line-height:1.36;min-width:0}
@@ -413,7 +413,7 @@ async function mount(){
    try{ctx=ctx||new AudioContext();ctx.resume();
      // A short mechanical ratchet followed by the musical unlock.
      for(let j=0;j<(win?9:4);j++){
-       const o=ctx.createOscillator(),g=ctx.createGain(),at=ctx.currentTime+j*(win?.095:.043);
+       const o=ctx.createOscillator(),g=ctx.createGain(),at=ctx.currentTime+j*(win ? .095 : .043);
        o.type='triangle';o.frequency.setValueAtTime(850+j*60,at);o.frequency.exponentialRampToValueAtTime(90,at+.04);
        g.gain.setValueAtTime(.07,at);g.gain.exponentialRampToValueAtTime(.0001,at+.058);
        o.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+.06)
@@ -423,6 +423,13 @@ async function mount(){
      o.frequency.value=hz;g.gain.setValueAtTime(.05,at);g.gain.exponentialRampToValueAtTime(.0001,at+.28);
      o.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+.3)
    })}catch{}
+ }
+ function alignGame(){
+   // Account for the course's sticky navigation and the document scroll padding.
+   if(!body.getBoundingClientRect)return;
+   const header=document.querySelector('header');
+   const inset=header?header.getBoundingClientRect().height:0;
+   w.scrollBy({top:body.getBoundingClientRect().top-inset-10,behavior:'instant'});
  }
  function page(cover){stopFilm();
    w.speechSynthesis?.cancel();root.replaceChildren();
@@ -447,7 +454,7 @@ async function mount(){
    awards();collection();
    el(body,'div',t('Untimed and ungraded. Retry as often as you like. ','Sin límite de tiempo ni calificación. Inténtalo cuantas veces quieras. ')+(ephemeral?t('Progress lasts until reload.','El progreso dura hasta recargar.'):t('Progress stays in this browser.','El progreso se guarda en este navegador.')),'muted');
    const nav=el(body,'div','','row');link(nav,t('Vocabulary Vault','Banco de vocabulario'),'vault');link(nav,t('Speaking Arcade','Arcade de oratoria'),'games');
-   if(deck)focus(h)
+   if(deck){focus(h);alignGame()}
  }
  function modules(){
    page(false);const title=el(body,'h1',labels[4]);const grid=el(body,'div','','grid');
@@ -529,7 +536,7 @@ async function mount(){
      });
      b.dataset.letter='ABCD'[letter];
    }
-   main.setAttribute('role','heading');main.setAttribute('aria-level','3');main.tabIndex=-1;main.style.outline='none';main.focus({preventScroll:true});body.scrollIntoView({block:'start'})
+   main.setAttribute('role','heading');main.setAttribute('aria-level','3');main.tabIndex=-1;main.style.outline='none';main.focus({preventScroll:true});alignGame()
  }
  function finish(){
    page(false);chime(true);
@@ -548,7 +555,7 @@ async function mount(){
      for(const c of errors)el(body,'div',c.term[l]+' — '+c.def[l],'note');
    }
    const nav=el(body,'div','','row');
-   btn(nav,t('Play again','Jugar de nuevo'),()=>start(mode),'choice');btn(nav,t('Choose a mission','Elegir misión'),home);link(nav,t('Vocabulary Vault','Banco de vocabulario'),'vault');focus(title);body.scrollIntoView({block:'start'})
+   btn(nav,t('Play again','Jugar de nuevo'),()=>start(mode),'choice');btn(nav,t('Choose a mission','Elegir misión'),home);link(nav,t('Vocabulary Vault','Banco de vocabulario'),'vault');focus(title);alignGame()
  }
  if(new URLSearchParams(w.location.search).get('vbReview')==='1')reviewRoom();else home()
 }
