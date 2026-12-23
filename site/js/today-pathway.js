@@ -183,6 +183,61 @@ addStyle(d,coverCSS+`
 `);
 const subdocs=new WeakSet();
 let reading=null;
+// The dialogue selects the illustration. Rotating lesson headers are independent.
+const openingScenes={
+ "1.1":["media/learn-studio/mateo-later-bus.webp","Mateo asks for a later bus at the microphone. Maya asks a question while Jordan and Imani listen.","Mateo propone al micrófono que haya un autobús más tarde. Maya le hace una pregunta mientras Jordan e Imani escuchan."],
+ "1.2":["media/learn-studio/scene-1-2.webp","Imani looks unsure as she answers Jordan near the lunch line.","Imani parece dudar al responderle a Jordan junto a la fila del comedor."],
+ "1.3":["media/learn-studio/scene-1-3.webp","Maya points to a basketball in her locker as Imani shows a photo of two sisters.","Maya señala un balón de baloncesto en su casillero mientras Imani muestra una foto de dos hermanas."],
+ "1.4":["media/learn-studio/scene-1-4.webp","Jordan pauses when Mateo points to the other page.","Jordan hace una pausa cuando Mateo señala la otra página."],
+ "1.5":["media/learn-studio/scene-1-5.webp","Mateo and Jordan compare where they drew a line across a circle.","Mateo y Jordan comparan dónde trazaron una línea en un círculo."],
+ "1.6":["media/learn-studio/scene-1-6.webp","Imani grips a note card with trembling hands as Mateo offers to rehearse with her.","Imani sostiene una ficha con las manos temblorosas y Mateo se ofrece a ensayar con ella."],
+ "1.7":["media/learn-studio/scene-1-7.webp","Maya holds up four fingers and Jordan holds up five as they check the meeting time.","Maya levanta cuatro dedos y Jordan levanta cinco para confirmar la hora de la reunión."],
+ "1.8":["media/learn-studio/scene-1-8.webp","Maya gestures toward an empty bench as Jordan studies the chessboard.","Maya señala un banco vacío mientras Jordan observa el tablero de ajedrez."],
+ "1.9":["media/learn-studio/scene-1-9.webp","Mateo and Imani check a repair tally beside a bicycle.","Mateo e Imani revisan un registro de reparaciones junto a una bicicleta."],
+ "1.10":["media/learn-studio/scene-1-10.webp","Imani squints at a crowded note card as Maya points to the tiny writing.","Imani entrecierra los ojos para leer una ficha llena de apuntes y Maya señala la letra pequeña."],
+ "2.1":["media/learn-studio/scene-2-1.webp","Maya explains the garden to Mateo and other volunteers.","Maya les explica el huerto a Mateo y a otros voluntarios."],
+ "2.2":["media/learn-studio/scene-2-2.webp","Imani points out a passage in Jordan’s draft as he listens.","Imani señala un pasaje del borrador de Jordan mientras él escucha."],
+ "2.3":["media/learn-studio/scene-2-3.webp","Mateo asks about Maya’s topic beside a baseball history exhibit.","Mateo pregunta por el tema de Maya junto a una exposición sobre la historia del béisbol."],
+ "2.4":["media/learn-studio/scene-2-4.webp","Imani holds note cards while Maya chooses the order for her baseball speech.","Imani sostiene unas fichas mientras Maya decide el orden de su discurso sobre béisbol."],
+ "2.5":["media/learn-studio/scene-2-5.webp","Maya and Jordan check a newspaper article about baseball on a laptop.","Maya y Jordan consultan un artículo de periódico sobre béisbol en una computadora."],
+ "2.6":["media/learn-studio/scene-2-6.webp","Jordan explains a fact to Maya with the book closed.","Jordan le explica un dato a Maya con el libro cerrado."],
+ "2.7":["media/learn-studio/scene-2-7.webp","Mateo and Imani check a citation against the original article.","Mateo e Imani comparan una referencia con el artículo original."],
+ "2.8":["media/learn-studio/scene-2-8.webp","Jordan listens as Imani discusses the source on her slide.","Jordan escucha mientras Imani comenta la fuente de su diapositiva."],
+ "2.9":["media/learn-studio/scene-2-9.webp","Maya and Mateo sort three groups of story cards.","Maya y Mateo organizan tres grupos de fichas con historias."],
+ "2.10":["media/learn-studio/scene-2-10.webp","Jordan and Imani compare a full outline with highlighted keywords.","Jordan e Imani comparan un esquema completo con palabras clave resaltadas."],
+ "2.11":["media/learn-studio/scene-2-11.webp","Mateo and Jordan examine photos for evidence of neighborhood changes.","Mateo y Jordan buscan en las fotos pruebas de cambios en el vecindario."],
+ "3.1":["media/learn-studio/scene-3-1.webp","Imani discusses her Black History Month speech with Jordan.","Imani habla con Jordan sobre su discurso para el Mes de la Historia Afroamericana."],
+ "3.2":["media/learn-studio/scene-3-2.webp","Maya and Mateo revise how their speeches begin and end.","Maya y Mateo revisan el inicio y el cierre de sus discursos."],
+ "3.3":["media/learn-studio/scene-3-3.webp","Jordan and Maya sort childhood photos for a biographical speech.","Jordan y Maya organizan fotos de la infancia para un discurso biográfico."],
+ "3.4":["media/learn-studio/scene-3-4.webp","Mateo and Imani consider an athlete’s struggles and accomplishments.","Mateo e Imani analizan las dificultades y los logros de un deportista."],
+ "3.5":["media/learn-studio/scene-3-5.webp","Imani shares an anecdote while Mateo checks another book.","Imani cuenta una anécdota mientras Mateo consulta otro libro."],
+ "3.6":["media/learn-studio/scene-3-6.webp","Maya shows a slide while Jordan finds the same photo in a book.","Maya muestra una diapositiva mientras Jordan encuentra la misma foto en un libro."],
+ "3.7":["media/learn-studio/scene-3-7.webp","Jordan rehearses while Imani times him and marks the draft.","Jordan ensaya mientras Imani mide el tiempo y anota comentarios en el borrador."],
+ "4.1":["media/learn-studio/scene-4-1.webp","Mateo tries to remember the next step as Maya offers a note card beside folded paper models.","Mateo intenta recordar el siguiente paso y Maya le ofrece una ficha junto a las figuras de papel."],
+ "4.2":["media/learn-studio/scene-4-2.webp","Imani pours water into a bowl as Jordan holds up a measuring cup.","Imani vierte agua en un recipiente y Jordan levanta una taza medidora."],
+ "4.3":["media/learn-studio/scene-4-3.webp","Maya and Mateo fold paper beside an unused glue gun.","Maya y Mateo doblan papel junto a una pistola de pegamento que no están usando."],
+ "4.4":["media/learn-studio/scene-4-4.webp","From Imani’s seat, Jordan holds up a small model bridge.","Desde el asiento de Imani se ve a Jordan mostrando un pequeño puente a escala."],
+ "4.5":["media/learn-studio/scene-4-5.webp","Mateo’s hands are full of props as Jordan points to his note card.","Mateo tiene las manos ocupadas con materiales y Jordan señala su ficha."],
+ "4.6":["media/learn-studio/scene-4-6.webp","Imani holds a broken bracelet while Maya checks a stopwatch.","Imani sostiene una pulsera rota mientras Maya consulta un cronómetro."],
+ "5.1":["media/learn-studio/scene-5-1.webp","Maya speaks to Jordan while classmates behind them look distracted.","Maya habla con Jordan mientras sus compañeros parecen distraídos."],
+ "5.2":["media/learn-studio/scene-5-2.webp","Jordan and Mateo consider a family photo and other story ideas in private.","Jordan y Mateo hablan en privado sobre una foto familiar y otras ideas para un relato."],
+ "5.3":["media/learn-studio/scene-5-3.webp","Mateo points out a turning point to Imani in a sequence of drawings.","Mateo le señala a Imani un giro de la historia en una secuencia de dibujos."],
+ "5.4":["media/learn-studio/scene-5-4.webp","Imani shows a beach photo and Maya shows tacos as they discuss vivid details.","Imani muestra una foto de la playa y Maya una de tacos mientras hablan de detalles sensoriales."],
+ "5.5":["media/learn-studio/scene-5-5.webp","Maya tries to recall her story as Mateo reads from his script.","Maya intenta recordar su historia mientras Mateo lee su guion."],
+ "6.1":["media/learn-studio/scene-6-1.webp","Jordan points at the lunch menu as Maya shows him a petition.","Jordan señala el menú del comedor mientras Maya le muestra una petición."],
+ "6.2":["media/learn-studio/scene-6-2.webp","Mateo shares a story with a photo while Imani holds a bar chart.","Mateo cuenta una historia con una foto mientras Imani sostiene una gráfica de barras."],
+ "6.3":["media/learn-studio/scene-6-3.webp","Imani and Jordan discuss school responses to bullying beside a poster.","Imani y Jordan conversan junto a un cartel sobre cómo debería responder la escuela al acoso escolar."],
+ "6.4":["media/learn-studio/scene-6-4.webp","Maya and Mateo organize five notes about a longer lunch break.","Maya y Mateo organizan cinco notas sobre ampliar el tiempo del almuerzo."],
+ "6.5":["media/learn-studio/scene-6-5.webp","Jordan and Imani check a stopwatch and a graph beside the lunch line.","Jordan e Imani revisan un cronómetro y una gráfica junto a la fila del comedor."],
+ "6.6":["media/learn-studio/scene-6-6.webp","Mateo points to rising grades on a graph as Maya questions the link to school start times.","Mateo señala el aumento de las calificaciones en una gráfica y Maya cuestiona su relación con la hora de entrada."],
+ "6.7":["media/learn-studio/scene-6-7.webp","Imani and Mateo watch a race finish with the volume control on screen.","Imani y Mateo ven el final de una carrera con el control de volumen en pantalla."],
+ "6.8":["media/learn-studio/scene-6-8.webp","Mateo shows Imani a running shoe beside a line outside the store.","Mateo le muestra a Imani un tenis junto a una fila frente a la tienda."],
+ "6.9":["media/learn-studio/scene-6-9.webp","Imani and Maya question a survey result of nine out of ten.","Imani y Maya cuestionan el resultado de una encuesta de nueve de cada diez."],
+ "6.10":["media/learn-studio/scene-6-10.webp","Maya and Jordan compare a slide packed with text and a single mountain photo.","Maya y Jordan comparan una diapositiva llena de texto con una sola foto de una montaña."],
+ "6.11":["media/learn-studio/scene-6-11.webp","Jordan and Mateo discuss opposing arguments at two lecterns.","Jordan y Mateo debaten argumentos opuestos desde dos atriles."],
+ "6.12":["media/learn-studio/scene-6-12.webp","Mateo finishes speaking as Imani gestures toward a sign-up sheet.","Mateo termina de hablar mientras Imani señala una hoja de inscripción."],
+ "6.13":["media/learn-studio/scene-6-13.webp","Imani rehearses at the microphone while Maya takes notes for feedback.","Imani ensaya con el micrófono mientras Maya toma notas para darle comentarios."]
+};
 function enhance(cover,es){
  if(cover.classList.contains('tdCover'))return;
  const doc=cover.ownerDocument;
@@ -192,19 +247,25 @@ function enhance(cover,es){
  [...pair.children].slice(0,2).forEach((item,i)=>{
    const icon=doc.createElement('span');icon.className='tdIcon';icon.innerHTML=svg(icons[i?5:3]);item.prepend(icon);
  });
- const pic=cover.querySelector('.pic78');
+ let pic=cover.querySelector('.pic78');
+ const entry=openingScenes[exchange.dataset.opening];
+ if(entry){
+  // A custom lesson can supply a sprite or inline background instead of an image.
+  const img=doc.createElement('img');
+  img.className='pic78';
+  img.alt=entry[es?2:1];
+  img.style.setProperty('aspect-ratio','auto','important');
+  img.style.setProperty('height','auto','important');
+  img.style.setProperty('object-fit','contain','important');
+  if(pic)pic.remove();
+  pic=img;
+ }
  if(pic){
   const scene=doc.createElement('details'),label=doc.createElement('summary');
   scene.className='tdScene';label.textContent=es?'Ver la escena de la lección':'View the lesson scene';
-  // Keep the opening tied to its dialogue, independently of the rotating header.
-  if(exchange.dataset.opening==='1.1'){
-   pic.removeAttribute('srcset');
-   pic.src='media/learn-studio/mateo-later-bus.webp';
-   pic.alt=es?'Mateo propone al micrófono que haya un autobús más tarde. Maya le hace una pregunta mientras Jordan e Imani escuchan.':'Mateo asks for a later bus at the microphone. Maya asks a question while Jordan and Imani listen.';
-   pic.style.setProperty('aspect-ratio','auto','important');
-   pic.style.setProperty('height','auto','important');
-   pic.style.setProperty('object-fit','contain','important');
-  }
+  if(entry)scene.addEventListener('toggle',()=>{
+   if(scene.open&&!pic.hasAttribute('src'))pic.src=entry[0];
+  });
   scene.append(label,pic);exchange.after(scene);
  }
  if(!w.speechSynthesis||!w.SpeechSynthesisUtterance)return;

@@ -13230,6 +13230,975 @@
         "statement": "Steven approved the proposed composition and requested “create the new scene with Mateo” and “get it on the live preview for me to review.” Final art review pending."
       },
       "provenance": "Generated from the instructor’s screenshot using the approved Mateo, Maya and school bus concept. Encoded as WebP."
+    },
+    {
+      "file": "media/learn-studio/scene-1-2.webp",
+      "sha256": "24ee8884754f65dc53bd7741455c257aae5b8ddf626ffd1a9840802b77b93a2d",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.2 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.2 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-1-3.webp",
+      "sha256": "66482443202e2a1627446ca32f29f50f8fa3aea1163d674f543841a81fe87327",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.3 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.3 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-1-4.webp",
+      "sha256": "04cd02d3dc831a8bc1da13cdc496db1254700ca720609ae4aca0118021c6eb84",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.4 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.4 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-1-5.webp",
+      "sha256": "89c3bbbd7fad80db9f61370bd6c6c665fc46a1e8b8c89b1827952057a1b16d72",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.5 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.5 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-1-6.webp",
+      "sha256": "a95ce6e94263d8ffa86804c3d843b5deb5188db557a49da33558c0c67aae4f85",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.6 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.6 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-1-7.webp",
+      "sha256": "7c92f3e8b996db462e103fad9dd839b78eaa4aabb2f8f7b5109d2da5bdd73029",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.7 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.7 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-1-8.webp",
+      "sha256": "d155afe1868ad8ee769f72effaa7849af5ef2b88dd061f0b1a2bc0cebabe8a73",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.8 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.8 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-1-9.webp",
+      "sha256": "7d814dd1c571942d96411d85856c1f89788eb9cdff8cec2bded9c9e0c10cd4ed",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.9 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.9 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-1-10.webp",
+      "sha256": "35dedd5c35d3cded343835e2b433baae93521a5118e286147bca6b4fe4719dd4",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.10 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.10 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-2-1.webp",
+      "sha256": "5e514c456f1880d3b0738b41309b9a71ec69886273d6dc943a18981be133808a",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.1 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.1 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-2-2.webp",
+      "sha256": "644a922d79c48588ee05d709b138424b1cf2537d4a0e4d20963e3d73dabde9c8",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.2 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.2 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-2-3.webp",
+      "sha256": "f179b0c1d6c57701cf331b3506cd0800fcb8c4051813e516b3a4bab039d32bbc",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.3 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.3 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-2-4.webp",
+      "sha256": "b9c553f8c2f95ee5709d34e1d21b525cc2e3241e11f9f59773a4fc23edc8b083",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.4 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.4 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-2-5.webp",
+      "sha256": "ece3bc30f112029c8c806d85a50d5c69deeaa5fbbf0cc28041bf3ef00c4564b3",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.5 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.5 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-2-6.webp",
+      "sha256": "cf81b6024d298dea4ce00e4b34191f91764b907b9715b168d0f177dd4e504c79",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.6 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.6 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-2-7.webp",
+      "sha256": "781482de28d0a6574136bd157f9b406355ba16bf5ee0bf196f2a2e9ecc75cbe9",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.7 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.7 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-2-8.webp",
+      "sha256": "a89a081977ddb86426a676da35859db9501594cd159aa992a1cdb6510921a2df",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.8 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.8 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-2-9.webp",
+      "sha256": "45e7cb50c75f28e29c375bc02a16b983d3446a70b6a686a121703dd4597b0a78",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.9 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.9 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-2-10.webp",
+      "sha256": "015e373e562935c5f67977bfadd51dab46455921402f084926ef53c4471013fc",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.10 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.10 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-2-11.webp",
+      "sha256": "47e1ba463150eee2c629de0f86880ecdf24332b77d71b7974a9f0c004c5d00f1",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.11 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 2.11 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-3-1.webp",
+      "sha256": "b7ce20a83aaa792a1a99795cea5254f9700cc7050e02df953dd4c0cabbe1eebb",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 3.1 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 3.1 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-3-2.webp",
+      "sha256": "807f439fa9749c19a358f2fc1b23de64379de5c8623bed0ae818a500b17b4ff0",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 3.2 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 3.2 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-3-3.webp",
+      "sha256": "ba77bfb9a294c7ce3af67923f8289a0b15bda96f581992fb51792629813d611f",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 3.3 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 3.3 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-3-4.webp",
+      "sha256": "2b3c816bfaf5030ff9117bf34b8c2c8fd49a094785caceb0dcbd020c5c304da3",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 3.4 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 3.4 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-3-5.webp",
+      "sha256": "64e8dbe2739031797ba13741d4aa48cfdfa95188c1dbe249001625667c02f1ea",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 3.5 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 3.5 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-3-6.webp",
+      "sha256": "d1a9f9fd74fd509f5287ea15aa690752b15d2ff480a534a8f8e58596f3b1559f",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 3.6 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 3.6 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-3-7.webp",
+      "sha256": "d89927a901a90d7ff10f8710fb50e52992007082ff55cec9ede3b646bb69e311",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 3.7 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 3.7 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-4-1.webp",
+      "sha256": "32d52e0f3e94347754cd11d17f471effde2e53b117bbfb13b26b7ad25189031d",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 4.1 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 4.1 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-4-2.webp",
+      "sha256": "e61ed6ab747dd005c497fa7d49c2934baec84897ce36e4881f101e8c71098c3f",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 4.2 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 4.2 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-4-3.webp",
+      "sha256": "02f8238cf02ec16c7ee1e58126c2c944a25e6157b3713ed3c95d8ad81563323c",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 4.3 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 4.3 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-4-4.webp",
+      "sha256": "bcad9633ddda1d3b1167dc3c5b29af117e02408e380b8f9be8da300baf63ce8e",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 4.4 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 4.4 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-4-5.webp",
+      "sha256": "75fbb36be43feb4a6d318cbadfdcac5b52796a0f507bb96d2c9d7fb9f249e288",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 4.5 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 4.5 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-4-6.webp",
+      "sha256": "951ed80315b37dc9a0ca8b36dd40803a088f16a0acb2850777cb78fc90407bfd",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 4.6 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 4.6 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-5-1.webp",
+      "sha256": "6f8bb4c38a43e12a569309d46f99d991000cdf3cded63fb0e4c95ac379d1183f",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 5.1 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 5.1 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-5-2.webp",
+      "sha256": "3a517b25e73ff23cf1a4f5259c68957c966edac01bceb74ddb163fd5302fb903",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 5.2 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 5.2 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-5-3.webp",
+      "sha256": "41a86c2f03ba49fb272501348a6091cdbd28af0806dc92984252fe7de34948f2",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 5.3 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 5.3 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-5-4.webp",
+      "sha256": "c30b578b1c4c775ce618a1a39bf8be417a59ad7121440fdbf2ca5458fdd9cd63",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 5.4 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 5.4 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-5-5.webp",
+      "sha256": "221da303abccc2a4446e2fa9381ab0e3b73e721811216644b5c38a52a579ea83",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 5.5 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 5.5 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-6-1.webp",
+      "sha256": "ecb40f410a8eb47636ab3022e5dfb4702a9d03b2ef3b7272acbc8b7b57cdc31c",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.1 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.1 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-6-2.webp",
+      "sha256": "6f570aa8c72565ca4885ce5679e5a3026b45654473eab84860ad8377e9378e97",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.2 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.2 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-6-3.webp",
+      "sha256": "14bc2af836bb6c4a5c944da4aa8761ca8eada7f3a442f065378504f1462f3e2e",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.3 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.3 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-6-4.webp",
+      "sha256": "409f5e473f48008ec6f71655b886928ff3f08b5b9b89ce58f63f12c9ae833fa6",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.4 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.4 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-6-5.webp",
+      "sha256": "362e94ea59f7a255623e7656fa6bfa8df8ffb86375d3adc3e6e7cc1ff7c87712",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.5 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.5 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-6-6.webp",
+      "sha256": "e1ebcdb2044f4d3affb05ad31f2eb19ea58a3587777c83b08d229edb5df6a545",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.6 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.6 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-6-7.webp",
+      "sha256": "bc315413fba13fca244002fe2b2681be08c570b34fea3ad5a07e03d86166fe94",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.7 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.7 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-6-8.webp",
+      "sha256": "edf389be3b7ab0f2123059ae0ce1c53e2ee1927afd259a5114551c34288e3fc1",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.8 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.8 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-6-9.webp",
+      "sha256": "7648c082b2b66d75b6ff37fa96fc994c8a3063c28f6fa729f71cf80eee1f6440",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.9 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.9 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-6-10.webp",
+      "sha256": "1b52d1798896a4b3ed33e9cf33880f78283ce872ae0a16125f5a449355cae35f",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.10 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.10 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-6-11.webp",
+      "sha256": "b8a9d30506842a05c10ee51d5b63427ab04be8c94f4ea12ae2bac3330345a436",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.11 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.11 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-6-12.webp",
+      "sha256": "60848a5981cea9c13f90d3c519b1147349f3b1d1084bf56077707eb37574b8ea",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.12 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.12 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/scene-6-13.webp",
+      "sha256": "0f7bd404e15cc94fb582d46486b2b44027156ae70347f6213765835f157a25a3",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.13 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 6.13 expanded conversation illustration in English and Spanish. Development preview only.",
+        "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
+      },
+      "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
     }
   ]
 }
