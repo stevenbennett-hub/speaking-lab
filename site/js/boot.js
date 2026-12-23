@@ -63,7 +63,7 @@
      1. On a preview build every script is requested with its build commit (?v=<commit>), so a browser never runs one
         release's page with another release's cached scripts (a mixed cache is the likeliest cause of the desktop run
         where js/beta.js did not take effect and the full site's header showed).
-     2. js/beta.js is retried once if it fails to load; if the Module 1 beta still has not taken effect when the scripts
+     2. Failed preview downloads retry in order, with extra attempts for critical scripts; if the Module 1 beta still has not taken effect when the scripts
         finish (no <html data-m1beta="on">), the preview stops with the bilingual message (code "beta-script") instead of
         opening the full site's navigation. Nothing is stored, read from storage or cleared. */
   function ver() { var b = B && B.preview && B.build; return b && /^[0-9a-f]{7,40}$/.test(b.commit || "") ? b.commit : null; }
@@ -74,10 +74,25 @@
     }
     var s = document.createElement("script"), v = ver();
     s.src = AFTER[i] + (v ? "?v=" + v + (retry ? "-r" + Date.now() : "") : retry ? "?r=" + Date.now() : "");
-    s.onload = function () { loadNext(i + 1); };
+    var file = AFTER[i], attempt = retry || 0;
+    var critical = file === "js/student.js" || file === "js/beta.js" ||
+                   file === "js/progress.js" || file === "js/quotes.js";
+    s.onload = function () {
+      // Never re-execute a partially initialized script in this document.
+      if (v && file === "js/student.js" && !window.SL2) { halt("student-init"); return; }
+      if (v && file === "js/beta.js" && document.documentElement.getAttribute("data-m1beta") !== "on") {
+        halt("beta-init"); return;
+      }
+      loadNext(i + 1);
+    };
     s.onerror = function () {
-      console.error("Speak Up could not load " + AFTER[i]);
-      if (AFTER[i] === "js/beta.js" && !retry) { loadNext(i, true); return; }
+      console.error("Speak Up could not load " + file);
+      if (v && attempt < (critical ? 3 : 1)) {
+        setTimeout(function () { loadNext(i, attempt + 1); }, [350, 1200, 3000][attempt]);
+        return;
+      }
+      if (v && critical) { halt(file.slice(3, -3) + "-script"); return; }
+      if (!v && file === "js/beta.js" && !retry) { loadNext(i, 1); return; }
       loadNext(i + 1);
     };
     document.body.appendChild(s);
@@ -176,7 +191,7 @@
       if (document.getElementById("slHalt")) return;
       var css = document.createElement("style");
       css.textContent = "body>:not(#slHalt){display:none!important}#slHalt{max-width:40rem;margin:12vh 16px;padding:24px;font:17px/1.5 system-ui,sans-serif;color:#172238;background:#fff;border:2px solid #7A2E0E;border-radius:12px}" +
-        "#slHalt h1{font-size:22px;margin:0 0 8px}#slHalt h2{font-size:19px;margin:20px 0 8px}#slHalt p{margin:0 0 8px}#slHalt button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;margin-top:12px;border-radius:8px;border:0;background:#14666C;color:#fff;cursor:pointer}#slHalt button:focus-visible{outline:3px solid #172238;outline-offset:2px}#slHalt .code{font-size:14px;color:#4a5468}@media (min-width:44rem){#slHalt{margin:12vh auto}}";
+        "#slHalt h1,#slHalt h2,#slHalt p{color:#172238!important;-webkit-text-fill-color:#172238!important;opacity:1!important;text-shadow:none!important}#slHalt h1{font-size:22px;margin:0 0 8px}#slHalt h2{font-size:19px;margin:20px 0 8px}#slHalt p{margin:0 0 8px}#slHalt button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;margin-top:12px;border-radius:8px;border:0;background:#14666C;color:#fff;cursor:pointer}#slHalt button:focus-visible{outline:3px solid #172238;outline-offset:2px}#slHalt .code{font-size:14px;color:#4a5468}@media (min-width:44rem){#slHalt{margin:12vh auto}}";
       document.head.appendChild(css);
       var box = document.createElement("main"); box.id = "slHalt"; box.setAttribute("role", "alert"); box.setAttribute("aria-labelledby", "slHaltH"); box.setAttribute("data-notr", "");
       box.innerHTML =
@@ -190,7 +205,7 @@
         '<p class="code">Code / Código: <span id="slHaltCode"></span></p>';
       document.body.insertBefore(box, document.body.firstChild);
       document.getElementById("slHaltCode").textContent = code;
-      document.getElementById("slHaltRetry").addEventListener("click", function () { location.reload(); });
+      document.getElementById("slHaltRetry").addEventListener("click", function () { var fresh = new URL(location.href); fresh.searchParams.set("v", String(Date.now())); location.replace(fresh.href); });
       document.title = "Preview stopped · Vista previa detenida";
       document.getElementById("slHaltH").focus();
     };
