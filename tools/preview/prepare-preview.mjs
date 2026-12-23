@@ -116,7 +116,7 @@ function listen(){
  let synth=window.speechSynthesis;if(!synth||!window.SpeechSynthesisUtterance)return;
  const nav=document.createElement('div');nav.style.cssText='display:flex;gap:.6rem;justify-content:center;margin:12px;flex-wrap:wrap';
  const read=document.createElement('button'),stop=document.createElement('button');
- nav.append(read,stop);document.body.append(nav);
+ nav.append(read,stop);document.body.prepend(nav);
  function labels(){let es=document.documentElement.lang==='es';read.textContent=es?'Escuchar este paso':'Listen to this step';stop.textContent=es?'Detener':'Stop';}
  labels();new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  read.onclick=()=>{synth.cancel();const text=(document.querySelector('.cover78:not([hidden])')||document.querySelector('#root, #app, main')||document.body).innerText;
@@ -128,13 +128,13 @@ function rehearse(card,s,t,save){
  const panel=document.createElement('section');panel.className='practice79';card.append(panel);
  function line(v){let p=document.createElement('p');p.textContent=v;panel.append(p)}
  line(t('One card · Hook → three objects with a story each → closing. Choose one PVLEGS skill. Check your time on your MacBook.','Una tarjeta · Inicio → tres objetos con una historia cada uno → cierre. Elige una destreza de PVLEGS. Mide el tiempo en tu computadora.'));
- for(const [k,label] of [['round1',t('I tried my introduction or approved alternative.','Ensayé mi presentación o mi alternativa aprobada.')],['change',t('Which cue did you change?','¿Qué pista cambiaste?')],['round2',t('I tried again with my revised card.','Volví a ensayar con la tarjeta revisada.')]]){
+ for(const [k,label] of [['round1',t('I tried my introduction or approved alternative.','Ensayé mi presentación o mi alternativa aprobada.')],['change',t('Which cue did you change? Use at least three different letters.','¿Qué pista cambiaste? Usa al menos tres letras distintas.')],['round2',t('I tried again with my revised card.','Volví a ensayar con la tarjeta revisada.')]]){
  const l=document.createElement('label'),input=document.createElement('input');l.style.display='block';l.style.margin='12px';panel.append(l);l.append(label,' ',input);
  if(k==='change'){input.maxLength=160;input.value=s[k]||''}else{input.type='checkbox';input.checked=!!s[k]}
  input.oninput=()=>{s[k]=k==='change'?input.value:input.checked;save();sync()};
  }
- const confirm=card.querySelector('.practice79 button');panel.before(document.createElement('hr'));panel.after(confirm.parentNode);
- function sync(){confirm.disabled=!s.code&&!s.tried&&!(s.round1&&s.round2&&/\p{L}/u.test(s.change||''))}
+ const confirm=card.querySelector('.practice79:not(.timer160) button');panel.before(document.createElement('hr'));panel.after(confirm.parentNode);
+ function sync(){confirm.disabled=!s.code&&!s.tried&&!(s.round1&&s.round2&&new Set((s.change||'').trim().toLowerCase().match(/\p{L}/gu)||[]).size>=3)}
  sync();
 }
 export function ready(site){
@@ -156,348 +156,10 @@ export function ready(site){
         if(hint)hint.textContent=Lx('Finish the practice below and confirm it to continue.','Termina la práctica de abajo y confírmala para continuar.');
         return;
       }`);
- s=s.replace('I can give a short pitch from keywords and ask a listener to repeat my main idea.',speak.en).replace(/Puedo presentar una propuesta [^"]+/,speak.es).replace('I fit my whole pitch on one card.','I fit my whole introduction on one card.');
+ s=s.replace('I can give a short pitch from keywords and ask a listener to repeat my main idea.',speak.en).replace('Puedo presentar una propuesta con palabras clave y pedir a quien me escucha que repita mi idea principal.',speak.es).replace('I fit my whole pitch on one card.','I fit my whole introduction on one card.');
  return s;
  });
- const bank=[
- [
-  [
-   [
-    "A classmate squints at your map as you point. What feedback can you use immediately?",
-    "Un compañero entrecierra los ojos al ver tu mapa. ¿Qué respuesta puedes usar de inmediato?"
-   ],
-   [
-    [
-     "The route you marked",
-     "The change in their expression",
-     "The angle of the projector"
-    ],
-    [
-     "La ruta que marcaste",
-     "El cambio de expresión",
-     "El ángulo del proyector"
-    ]
-   ],
-   1,
-   [
-    "A listener can signal confusion while you speak.",
-    "Una persona puede indicar confusión mientras hablas."
-   ]
-  ],
-  [
-   [
-    "Both partners say “meet at the gym” but wait at different doors. What should they compare?",
-    "Ambos dicen «en el gimnasio» y esperan en puertas distintas. ¿Qué deben comparar?"
-   ],
-   [
-    [
-     "Which entrance each pictured",
-     "Which partner spoke first",
-     "Which message arrived last"
-    ],
-    [
-     "La entrada que imaginó cada uno",
-     "Quién habló primero",
-     "Qué mensaje llegó al final"
-    ]
-   ],
-   0,
-   [
-    "The same words led to different mental images.",
-    "Las mismas palabras crearon imágenes distintas."
-   ]
-  ]
- ],
- [
-  [
-   [
-    "Two drawings disagree after “put the star on the left.” What should you ask first?",
-    "Dos dibujos difieren después de «pon la estrella a la izquierda». ¿Qué preguntas primero?"
-   ],
-   [
-    [
-     "Did you draw the star first?",
-     "How large is your star?",
-     "Whose left did you use?"
-    ],
-    [
-     "¿Dibujaste la estrella primero?",
-     "¿De qué tamaño es la estrella?",
-     "¿La izquierda de quién usaste?"
-    ]
-   ],
-   2,
-   [
-    "Check the reference point before changing the directions.",
-    "Aclara el punto de referencia antes de cambiar las instrucciones."
-   ]
-  ],
-  [
-   [
-    "Your partner correctly repeats the words but draws the wrong shape. What gives useful feedback?",
-    "Tu compañero repite bien las palabras pero dibuja otra figura. ¿Qué te ayuda a entender el problema?"
-   ],
-   [
-    [
-     "Have them describe their drawing",
-     "Have them repeat the words slowly",
-     "Have them rate your volume"
-    ],
-    [
-     "Pídele que describa su dibujo",
-     "Pídele que repita las palabras despacio",
-     "Pídele que evalúe tu volumen"
-    ]
-   ],
-   0,
-   [
-    "The drawing reveals how the words were interpreted.",
-    "El dibujo revela cómo interpretó las palabras."
-   ]
-  ]
- ],
- [
-  [
-   [
-    "You know the content but rush your opening. What should you rehearse next?",
-    "Dominas el tema pero aceleras al empezar. ¿Qué ensayas ahora?"
-   ],
-   [
-    [
-     "The closing with a timer",
-     "The first line with a planned pause",
-     "The middle with shorter notes"
-    ],
-    [
-     "El cierre con cronómetro",
-     "La primera frase con una pausa",
-     "El desarrollo con notas breves"
-    ]
-   ],
-   1,
-   [
-    "Practice the moment where the pace changes.",
-    "Practica el momento en que cambia el ritmo."
-   ]
-  ],
-  [
-   [
-    "You can speak alone but freeze in front of a group. What is the smallest step toward an audience?",
-    "Puedes hablar a solas pero te bloqueas en grupo. ¿Cuál es el paso más pequeño hacia un público?"
-   ],
-   [
-    [
-     "Read the entire script silently",
-     "Record another solo practice",
-     "Try one line with a trusted listener"
-    ],
-    [
-     "Leer todo en silencio",
-     "Grabar otro ensayo a solas",
-     "Decir una frase a alguien de confianza"
-    ]
-   ],
-   2,
-   [
-    "Add one listener while keeping the task short.",
-    "Agrega un oyente y mantén breve la tarea."
-   ]
-  ]
- ],
- [
-  [
-   [
-    "Listeners remember the room but miss the new start time. Which change targets that detail?",
-    "Recuerdan el salón pero olvidan la nueva hora. ¿Qué cambio destaca ese dato?"
-   ],
-   [
-    [
-     "Pause before the time",
-     "Gesture toward the room",
-     "Raise your volume throughout"
-    ],
-    [
-     "Haz una pausa antes de la hora",
-     "Señala el salón",
-     "Sube el volumen durante todo el anuncio"
-    ]
-   ],
-   0,
-   [
-    "A pause draws attention to the next words.",
-    "Una pausa destaca las palabras siguientes."
-   ]
-  ],
-  [
-   [
-    "You want to know whether a gesture helped. What should stay the same in both tries?",
-    "Quieres saber si ayudó un gesto. ¿Qué debes mantener igual en ambos intentos?"
-   ],
-   [
-    [
-     "The size of the gesture",
-     "The words and emphasis",
-     "The direction of your hands"
-    ],
-    [
-     "El tamaño del gesto",
-     "Las palabras y el énfasis",
-     "La dirección de las manos"
-    ]
-   ],
-   1,
-   [
-    "Keep vocal delivery steady to compare gestures.",
-    "Mantén la misma voz para comparar gestos."
-   ]
-  ]
- ],
- [
-  [
-   [
-    "The back row hears each word but cannot tell when the story gets exciting. Which skill should you target?",
-    "La última fila oye todo pero no percibe la emoción. ¿Qué destreza conviene practicar?"
-   ],
-   [
-    [
-     "Voice",
-     "Eye contact",
-     "Life"
-    ],
-    [
-     "Voz",
-     "Contacto visual",
-     "Expresividad"
-    ]
-   ],
-   2,
-   [
-    "Life adds expression when volume is already sufficient.",
-    "La expresividad transmite emoción cuando ya te oyen."
-   ]
-  ],
-  [
-   [
-    "You look up often but lose listeners between points. Which change tests speed?",
-    "Miras al público pero se pierde entre ideas. ¿Qué cambio pone a prueba el ritmo?"
-   ],
-   [
-    [
-     "Leave a beat between ideas",
-     "Look at a different section",
-     "Use one gesture per idea"
-    ],
-    [
-     "Deja una pausa entre ideas",
-     "Mira otra sección",
-     "Usa un gesto por idea"
-    ]
-   ],
-   0,
-   [
-    "The beat gives listeners processing time.",
-    "La pausa da tiempo para procesar."
-   ]
-  ]
- ],
- [
-  [
-   [
-    "You paraphrase the bike club’s survey. What should the audience hear?",
-    "Parafraseas una encuesta del club de ciclismo. ¿Qué debe oír el público?"
-   ],
-   [
-    [
-     "Who ran the survey and when",
-     "How long you edited the slide",
-     "Which app drew the chart"
-    ],
-    [
-     "Quién hizo la encuesta y cuándo",
-     "Cuánto tardaste en editar",
-     "Qué aplicación dibujó la gráfica"
-    ]
-   ],
-   0,
-   [
-    "A paraphrase still depends on the source.",
-    "Una paráfrasis también depende de la fuente."
-   ]
-  ],
-  [
-   [
-    "A writing tool offers a new personal story. What preserves authorship under class rules?",
-    "Una herramienta propone una anécdota. ¿Qué respeta la autoría según las reglas de clase?"
-   ],
-   [
-    [
-     "Adapt its story and mention the tool",
-     "Use your own memory and check spelling",
-     "Translate its story and change the names"
-    ],
-    [
-     "Adaptarla y mencionar la herramienta",
-     "Usar tu recuerdo y revisar la ortografía",
-     "Traducirla y cambiar los nombres"
-    ]
-   ],
-   1,
-   [
-    "Proofreading your own story keeps the thinking yours.",
-    "Revisar tu propio texto conserva tus ideas."
-   ]
-  ]
- ],
- [
-  [
-   [
-    "A guitar, whisk and ball each remind you of a failed first attempt. Which opening connects the stories?",
-    "Una guitarra, un batidor y un balón te recuerdan intentos fallidos. ¿Qué inicio conecta las historias?"
-   ],
-   [
-    [
-     "Here are three hobbies I enjoy.",
-     "Which of these objects costs the most?",
-     "Each of these taught me to try again."
-    ],
-    [
-     "Estos son tres pasatiempos que disfruto.",
-     "¿Cuál cuesta más?",
-     "Cada uno me enseñó a volver a intentar."
-    ]
-   ],
-   2,
-   [
-    "A central idea tells us why the examples belong together.",
-    "La idea central explica qué une los ejemplos."
-   ]
-  ],
-  [
-   [
-    "You forgot why the whisk mattered. Which cue helps you recover the story without reading a script?",
-    "Olvidaste por qué importaba el batidor. ¿Qué pista te ayuda a recordar la historia sin leer un guion?"
-   ],
-   [
-    [
-     "Whisk · pancakes · mix less",
-     "Kitchen · ball · music",
-     "Opening · details · closing"
-    ],
-    [
-     "Batidor · panqueques · batir menos",
-     "Cocina · balón · música",
-     "Inicio · detalles · cierre"
-    ]
-   ],
-   0,
-   [
-    "The cue connects the item to an event and lesson.",
-    "La pista une el objeto con un evento y una lección."
-   ]
-  ]
- ]
-];
-
+ const bank=[[[["Ana’s video call freezes halfway through a sentence. What role does the freeze play?","La videollamada de Ana se congela a mitad de una frase. ¿Qué función tiene el fallo?"],[["Channel","Feedback","Noise"],["Canal","Retroalimentación","Ruido"]],2,["Video is the channel. The freeze interferes with the message.","El video es el canal. El fallo interfiere con el mensaje."]],[["Lena frowns as Marco explains. He slows down mid-sentence. What happened while Marco was speaking?","Lena frunce el ceño mientras Marco explica. Él baja el ritmo a media frase. ¿Qué ocurrió mientras hablaba?"],[["Marco sent information and received feedback.","Marco switched from speech to a new channel.","Lena became the speaker when he slowed down."],["Marco envió información y recibió una reacción.","Marco cambió del habla a otro canal.","Lena pasó a hablar cuando él bajó el ritmo."]],0,["Facial feedback can shape a message while it is being delivered.","La expresión de la cara puede cambiar un mensaje mientras se comunica."]]],[[["Two drawings disagree after “put the star on the left.” What should you ask first?","Dos dibujos difieren después de «pon la estrella a la izquierda». ¿Qué preguntas primero?"],[["Did you draw the star first?","How large is your star?","Whose left did you use?"],["¿Dibujaste la estrella primero?","¿De qué tamaño es la estrella?","¿La izquierda de quién usaste?"]],2,["Check the reference point before changing the directions.","Aclara el punto de referencia antes de cambiar las instrucciones."]],[["Your partner repeats the directions correctly but the star lands on the opposite side. What would best locate the misunderstanding?","Tu pareja repite bien las instrucciones, pero la estrella queda al otro lado. ¿Qué ayuda a ubicar el problema?"],[["Compare the size of your stars.","Compare where each of you started measuring.","Compare the order you drew the shapes."],["Comparar el tamaño de las estrellas.","Comparar desde dónde midió cada persona.","Comparar el orden de las figuras."]],1,["A shared starting point clarifies left and right.","Un punto de partida común aclara la izquierda y la derecha."]]],[[["After several strong rehearsals, Jo still feels her heart race before speaking. Which explanation best fits?","Tras varios ensayos exitosos, a Jo aún le late rápido el corazón antes de hablar. ¿Qué lo explica mejor?"],[["She needs to memorize more of her talk.","Her body is preparing for a challenge.","Her topic is too demanding for this audience."],["Necesita memorizar más del discurso.","Su cuerpo se prepara para un reto.","Su tema es demasiado difícil para el público."]],1,["The body can prepare for a challenge even when you know your material.","El cuerpo puede prepararse para un reto aunque domines el tema."]],[["Jo can give her opening alone. Which next rehearsal adds the smallest audience challenge?","Jo ya puede empezar a solas. ¿Qué ensayo añade el menor reto con público?"],[["Try it with a small group.","Try it alone using a timer.","Try it with one trusted listener."],["Probar con un grupo pequeño.","Probar a solas con cronómetro.","Probar con una persona de confianza."]],2,["One listener is the first audience step after practicing alone.","Después de practicar a solas, el primer paso es una persona."]]],[[["Kai looks down at a low card. Each time he reads, the back row loses his voice. What should he test first?","Kai mira su tarjeta muy abajo. Cuando lee, la última fila deja de oírlo. ¿Qué debería probar primero?"],[["Raise the card and direct his voice forward.","Pause longer between the phrases he reads.","Mark the most important words in color."],["Subir la tarjeta y proyectar la voz al frente.","Hacer pausas más largas entre las frases.","Marcar las palabras importantes en color."]],0,["Test the direction of the sound by asking the back row what they heard.","Comprueba la dirección del sonido preguntando a la última fila qué oyó."]],[["You want to know whether a gesture helped. What should stay the same in both tries?","Quieres saber si ayudó un gesto. ¿Qué debes mantener igual en ambos intentos?"],[["The size of the gesture","The words and emphasis","The direction of your hands"],["El tamaño del gesto","Las palabras y el énfasis","La dirección de las manos"]],1,["Keep vocal delivery steady to compare gestures.","Mantén la misma voz para comparar gestos."]]],[[["The back row hears each word but cannot tell when the story gets exciting. Which skill should you target?","La última fila oye todo pero no percibe la emoción. ¿Qué destreza conviene practicar?"],[["Voice","Eye contact","Life"],["Voz","Contacto visual","Expresividad"]],2,["Life adds expression when volume is already sufficient.","La expresividad transmite emoción cuando ya te oyen."]],[["Ari announces three reasons. Which coaching note targets the G in PVLEGS?","Ari anuncia tres razones. ¿Qué consejo trabaja la G de PVLEGS?"],[["Scan a new section for each reason.","Pause before naming each reason.","Count off the reasons on one hand."],["Mirar a otra sección con cada razón.","Hacer una pausa antes de cada razón.","Contar las razones con los dedos."]],2,["A hand signal is a gesture. The other choices use eye contact or timing.","La señal de la mano es un gesto. Las otras opciones usan la mirada o el ritmo."]]],[[["Maya paraphrases a library survey. How should listeners learn where the number came from during the talk?","Maya explica con sus palabras una encuesta de la biblioteca. ¿Cómo sabrá el público de dónde sale la cifra al oírla?"],[["Say it is an estimate in her own words.","Name the library survey as she gives the number.","Put the source in her planning notes."],["Decir que es un cálculo en sus propias palabras.","Nombrar la encuesta al dar la cifra.","Anotar la fuente en su plan escrito."]],1,["Changing the words leaves the source of the evidence unchanged. Say it aloud.","La fuente de los datos sigue siendo la misma. Menciónala en voz alta."]],[["A writing tool offers a new personal story. What preserves authorship under class rules?","Una herramienta propone una anécdota. ¿Qué respeta la autoría según las reglas de clase?"],[["Adapt its story and mention the tool","Use your own memory and check spelling","Translate its story and change the names"],["Adaptarla y mencionar la herramienta","Usar tu recuerdo y revisar la ortografía","Traducirla y cambiar los nombres"]],1,["Proofreading your own story keeps the thinking yours.","Revisar tu propio texto conserva tus ideas."]]],[[["Lina missed a goal, redrew a torn sketch and tried a recipe twice. Which central idea fits all three stories?","Lina falló un gol, repitió un dibujo roto e intentó una receta dos veces. ¿Qué idea une las historias?"],[["My family taught me to love cooking.","My favorite hobbies take place after school.","My mistakes taught me to try again."],["Mi familia me enseñó a amar la cocina.","Mis pasatiempos favoritos son después de clase.","Mis errores me enseñaron a volver a intentar."]],2,["Each story shows another attempt. The others add information the stories do not establish.","Cada historia muestra otro intento. Las demás ideas agregan datos sin apoyo."]],[["Lina tells how she redrew a sketch after tearing the page. Which short card cue preserves the turning point?","Lina cuenta cómo repitió un dibujo tras romper la hoja. ¿Qué pista breve conserva el momento clave?"],[["Sketchbook · torn page · redraw","Sketchbook · pencils · art class","Sketchbook · practice · creativity"],["Cuaderno · hoja rota · repetir dibujo","Cuaderno · lápices · clase de arte","Cuaderno · práctica · creatividad"]],0,["The torn page triggers the action. A list of materials or themes misses that moment.","La hoja rota provoca la acción. Una lista de materiales o temas pierde ese momento."]]]];
  edit('js/lesson79.js',s=>{
  const data=JSON.parse(s.slice(s.indexOf('const catalog=')+14,s.indexOf('\n};',s.indexOf('const catalog='))+2));
  for(const c of Object.values(data))if(c.num.startsWith('1.'))c.qs=bank[Number(c.num.slice(2))-4];
@@ -532,7 +194,7 @@ export function ready(site){
  edit('lesson12.html',s=>swap(s,'/[a-záéíóúüñ]/i.test(v)','/\\p{L}/u.test(v)').replace('No worries, I’ll tell everyone you can’t stay.','Would you prefer that we finish tomorrow instead?').replace('No te preocupes, les diré que no puedes quedarte.','¿Prefieres que terminemos mañana?'));
  edit('finding-your-voice.html',s=>{
  s=swap(s,'function go(p){S[u].p=p;', "function go(p){if(p===6&&!S[u].spoke){if(!confirm(t('Did you try your 60-second talk or approved alternative? Choose Cancel to practice first.','¿Ensayaste tu discurso de 60 segundos o tu alternativa aprobada? Elige Cancelar para practicar primero.')))return;S[u].spoke=true}S[u].p=p;");
- s=swap(s,"case 6:let i=95;", "case 6:x=quiz('a',t('Your team needs a later bus every week. Who can approve a schedule change?','Tu equipo necesita un autobús más tarde cada semana. ¿Quién puede aprobar el cambio?'),[t('The team captain','El capitán'),t('The transportation coordinator','La persona que coordina el transporte'),t('The student council president','Quien preside el consejo estudiantil')],1,t('Choose the person who manages routes.','Elige a quien gestiona las rutas.'))+quiz('b',t('What would help that listener decide?','¿Qué ayudaría a esa persona a decidir?'),[t('How many riders need which days','Cuántas personas necesitan cada día'),t('How long the team has practiced','Cuánto tiempo lleva entrenando el equipo'),t('Which players are team leaders','Quiénes lideran el equipo')],0,t('Numbers and days help plan a route.','Las cifras y los días ayudan a planificar.'));break;case -1:let i=95;");
+ s=swap(s,"case 6:let i=95;", "case 6:x=quiz('a',t('Your team needs a later bus every week. Who can approve a schedule change?','Tu equipo necesita un autobús más tarde cada semana. ¿Quién puede aprobar el cambio?'),[t('The team captain','El capitán'),t('The transportation coordinator','La persona que coordina el transporte'),t('The student council president','Quien preside el consejo estudiantil')],1,t('Choose the person who manages routes.','Elige a quien gestiona las rutas.'))+quiz('b',t('Which numbers help set a weekly bus schedule?','¿Qué cifras ayudan a fijar el horario semanal del autobús?'),[t('How many riders need which days','Cuántas personas necesitan cada día'),t('How many students joined the team this year','Cuántos se unieron al equipo este año'),t('How many parents attend each game','Cuántos padres asisten a cada partido')],0,t('Numbers and days help plan a route.','Las cifras y los días ayudan a planificar.'));break;case -1:let i=95;");
  return s+support;
  });
  edit('locker55.html',s=>{
@@ -542,6 +204,106 @@ export function ready(site){
  return s.replace('Tu elección puede afectar la nota. Revisa la rúbrica con el Sr. Bennett.','Puedes participar en tu idioma. La rúbrica evalúa el uso del inglés.').replace('Debes exponer para recibir los puntos de la presentación.','Puedes usar tu alternativa aprobada.')+support;
  });
 }
+function lockerWorkshop(card,s,t,save,review){
+ const section=document.createElement('section');section.className='practice79 timer160';card.append(section);
+ function el(type,txt,parent=section){const x=document.createElement(type);x.textContent=txt;parent.append(x);return x}
+ const cues=['hook','first','second','third','end'];
+ if(!review){
+ el('h3',t('Which cue brings the moment back?','¿Qué pista te recuerda el momento?'));
+ el('p',t('Imani missed a free throw, practiced with Jay before school and scored in the next game. Pick a cue that preserves the turning point.','Imani falló un tiro libre, practicó con Jay antes de clase y anotó en el siguiente partido. Elige la pista que conserva el momento clave.'));
+ const feedback=document.createElement('p');feedback.setAttribute('role','status');
+ const buttons=[t('Basketball · teamwork · confidence','Baloncesto · equipo · confianza'),t('Miss · dawn drills with Jay · basket','Fallo · práctica al amanecer con Jay · canasta'),t('Last quarter · tied score · whistle','Último cuarto · empate · silbato')].map((label,i)=>{const b=el('button',label);b.type='button';b.className='btn';b.onclick=()=>{s.cueChoice=i;save();show()};return b});
+ section.append(feedback);
+ function show(){buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===s.cueChoice)));feedback.textContent=[t('These are themes. Which cue tells what changed?','Son temas. ¿Qué pista dice qué cambió?'),t('Yes. The practice connects the miss to the basket.','Sí. La práctica conecta el fallo con la canasta.'),t('This sets the scene. Find the action that led to a new result.','Esto presenta la escena. Busca la acción que cambió el resultado.')][s.cueChoice]||''}
+ show();
+ el('h3',t('Build one keyword card','Prepara una tarjeta de palabras clave'));
+ el('p',t('Optional planning space. Use a few words per line or make a paper card. Choose safe details. Saved on this device.','Espacio opcional. Escribe pocas palabras por línea o usa papel. Elige detalles que quieras compartir. Se guarda en este dispositivo.'));
+ s.cues=s.cues||{};
+ cues.forEach((k,i)=>{const label=el('label',[t('Hook','Inicio'),t('Item 1 · moment','Objeto 1 · momento'),t('Item 2 · moment','Objeto 2 · momento'),t('Item 3 · moment','Objeto 3 · momento'),t('Last line','Cierre')][i]);label.style.display='grid';let input=el('input','',label);input.type='text';input.maxLength=64;input.value=s.cues[k]||'';input.oninput=()=>{s.cues[k]=input.value;save()}});
+ }else{
+ const outline=cues.map(k=>s.cues?.[k]).filter(Boolean);
+ el('h3',t('Your rehearsal card','Tu tarjeta de ensayo'));
+ el('p',outline.join('  →  ')||t('Use your paper card or go back one step to build one.','Usa tu tarjeta de papel o vuelve al paso anterior para crear una.'));
+ const display=el('strong','0:00');display.style.display='block';display.setAttribute('role','timer');
+ let start,handle;
+ const btn=el('button','');btn.type='button';btn.className='btn';
+ const label=t('Start a timed try','Iniciar ensayo con cronómetro');
+ btn.textContent=label;
+ function draw(){let sec=Math.floor((Date.now()-start)/1000);display.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');if(!btn.isConnected)clearInterval(handle)}
+ btn.onclick=()=>{if(handle){clearInterval(handle);handle=null;draw();btn.textContent=t('Time another try','Cronometrar otro ensayo')}else{start=Date.now();draw();handle=setInterval(draw,500);btn.textContent=t('Stop','Detener')}};
+ el('p',t('Aim for 1–2 minutes. Under a minute? Add one detail. Over two? Cut a repeated idea. No recording.','Meta de 1 a 2 minutos. Si falta tiempo, agrega un detalle. Si te pasas, quita una idea repetida. No se graba.'));
+ }
+}
+export function v160(site){
+ const edit=(p,f)=>{const path=join(site,p);if(existsSync(path))writeFileSync(path,f(readFileSync(path,'utf8')))};
+ const json=(p,f)=>edit('data/'+p+'.json',s=>{let a=JSON.parse(s);f(a);return JSON.stringify(a,null,2)});
+ edit('js/lesson79.js',s=>{
+ s=swap(s,'function read(id){',String.raw`function read(id){
+ const old=readOriginal(id);
+ const current=catalog[id];
+ if(!current?.num.startsWith('1.'))return old;
+ const version=JSON.stringify(current.qs);
+ if(old.itemVersion!==version){
+ if(old.code)return {...old,archived160:true};
+ old.a=[];old.fast=[];delete old.right;old.itemVersion=version;
+ if(current.num==='1.10'){delete old.tried;delete old.round1;delete old.round2}
+ save(id,old);
+ }
+ return old
+}
+function readOriginal(id){`);
+ s=swap(s,"if(!s.code&&earned(id)){","if(s.archived160){add(card,'p',t('Your earlier completion is saved. Copy your original code and reflection below.','Conservas tu crédito anterior. Copia tu código y reflexión.'));add(card,'code',s.code);add(card,'p',s.text||'');button(card,t('Copy code and reflection','Copiar código y reflexión'),async()=>{const value=s.code+'\\n\\n'+(s.text||'');try{await navigator.clipboard.writeText(value)}catch{const field=add(card,'textarea');field.value=value;field.select()}},true);return}if(!s.code&&earned(id)){");
+ s=swap(s,"if(c.num==='1.10'&&cards[i].id==='c01')","if(c.num==='1.10'&&(cards[i].id==='c05'||cards[i].type==='practice'))("+lockerWorkshop.toString()+")(card,s,t,()=>save(id,s),cards[i].type==='practice');if(c.num==='1.10'&&cards[i].id==='c01')");
+ s=s.replace('at least two different words','at least three distinct words or characters').replace('al menos dos palabras distintas','al menos tres palabras o caracteres distintos');
+ s=swap(s,'else if(next){next.disabled=true;next.classList.add("is-locked")}','else if(next){next.disabled=true;next.classList.add("is-locked");const reason=add(prompt,"p",t("Continue unlocks when you confirm your practice above.","Confirma tu práctica arriba para activar Continuar."));reason.setAttribute("role","status");b.addEventListener("click",()=>reason.remove())}');
+ s=swap(s,'if(c.num===\'1.10\')(function rehearse',"if(c.num==='1.5')add(prompt,'p',t('Working solo? Write directions, hide the original, draw from your words, then compare.','¿Trabajas a solas? Escribe las instrucciones, oculta el original, dibuja y compara.'));if(c.num==='1.10')(function rehearse");
+ return s;
+ });
+ edit('finding-your-voice.html',s=>s.replace('v.done&&!need(v)','v.done').replace('s.done&&!need(s)?doneHtml','s.done?doneHtml').replace('function need(s){','function need(s){if(s.done)return "";').replace("s.r=el.value;s.done=false;","s.r=el.value;").replace('const save=()=>{queueMicrotask(reportVoice);',"for(const rec of S)if(!rec.done&&!rec.revision160){delete rec.a;delete rec.b;rec.revision160=true;if(rec.p===7)rec.p=6}const save=()=>{queueMicrotask(reportVoice);"));
+ edit('data/finish.json',s=>s.replaceAll('delivering a school improvement pitch from keywords','introducing yourself through three virtual locker stories with one keyword card').replaceAll('presentar una propuesta de mejora escolar a partir de palabras clave','presentarse con tres historias del casillero virtual y una tarjeta de palabras clave'));
+ edit('data/reflections/u1-self-introduction.json',s=>s.replace('Self-Introduction Speech','My Virtual Locker').replace('Discurso de presentación personal','Mi casillero virtual').replace('Self-Introduction rubric','My Virtual Locker rubric').replace("A hook, clear parts (where you're from, an interest, a goal) and a memorable ending.","A hook, three connected locker stories and a memorable ending.").replace(/"es": "[^"\n]*(?:de dónde|interés)[^"\n]*"/g,'"es": "Un inicio atractivo, tres historias conectadas del casillero y un cierre memorable."').replace('A key-word card, an object that connects to you, and rehearsal out loud.','One keyword card, one slide with 10 or more items and a 1–2 minute rehearsal.').replace('Una tarjeta con palabras clave, un objeto que te represente y ensayo en voz alta.','Una tarjeta de palabras clave, una diapositiva con 10 objetos o más y un ensayo de 1 a 2 minutos.').replace('Object Connection','Locker Stories'));
+ edit('index.html',s=>s.replaceAll('I show my object and explain what it says about me.','I share three stories from my virtual locker slide.').replaceAll('Muestro mi objeto y explico lo que dice de mí.','Comparto tres historias de mi casillero virtual.'));
+
+ edit('locker55.html',s=>{
+ const quick=[{"prompt":["What association gives Dev’s sneakers a connotation?","¿Qué asociación les da una connotación a los tenis de Dev?"],"options":[["a","They are white high-tops.","Son tenis blancos de caña alta."],["b","They stand for earning a team spot.","Representan ganarse un puesto en el equipo."],["c","They are his shoes for practice.","Son sus tenis para entrenar."]],"best":"b","feedback":["Making the team gives the shoes personal meaning.","Entrar al equipo les da un sentido personal."]},{"prompt":["Two students put the same bus pass on their slides. Which claim can you support before hearing their stories?","Dos estudiantes muestran el mismo pase de autobús. ¿Qué puedes afirmar antes de oír sus historias?"],"options":[["a","The same symbol could carry different meanings.","El mismo símbolo puede tener sentidos distintos."],["b","Both chose it to represent independence.","Ambos lo eligieron por la independencia."],["c","Both chose it to honor their neighborhood.","Ambos lo eligieron por su barrio."]],"best":"a","feedback":["A symbol alone cannot tell us which connection each student made.","El símbolo por sí solo no revela la conexión de cada persona."]}];
+ return s.replace(/let quick=\[[\s\S]*?\];\nfunction question/,'let quick='+JSON.stringify(quick)+';\nfunction question').replace("let {lang}=st,mode=false;", "if(!st.finished&&!st.bank160){st.answers=[];st.fast=[];st.bank160=true}let {lang}=st,mode=false;");});
+ const labels=[['Finding Your Voice','Encuentra tu voz'],['Nonverbal Communication','Comunicación no verbal'],['My Virtual Locker','Mi casillero virtual'],['Transactional Communication','Comunicación transaccional'],['Communication Barriers','Barreras de comunicación'],['Speaking Anxiety','Ansiedad al hablar'],['Delivery Fundamentals','Fundamentos de la presentación'],['PVLEGS','PVLEGS'],['Ethical Communication','Comunicación ética'],['Keyword Rehearsal','Ensayo con palabras clave']];
+ json('learn/review/u1',a=>{
+ const J=a.journey,L=J.lessons,P=J.paragraphs;
+ J.lessons=[null,a.quizLessons[0],...L.slice(1,7),a.quizLessons[1],...L.slice(7)];
+ J.paragraphs=[P[0],pair('Choose someone who can act on your idea and give them a reason to care.','Elige a alguien que pueda actuar y dale una razón para escuchar.'),pair('Describe the gesture first. Check its meaning with a respectful question.','Describe el gesto y pregunta con respeto qué significa.'),pair('A symbol can carry a personal memory. Choose three stories from a slide with at least ten items.','Un símbolo puede evocar un recuerdo. Elige tres historias de una diapositiva con al menos diez objetos.'),...P.slice(3,7),pair('Use PVLEGS to choose one delivery change and compare two tries.','Usa PVLEGS para elegir un cambio y comparar dos intentos.'),P[7],pair('Use a single keyword card to rehearse three locker stories in 1–2 minutes.','Usa una tarjeta de palabras clave para ensayar tres historias del casillero en 1 a 2 minutos.')];
+ a.previewTitles=Object.fromEntries(J.lessons.slice(1).map((id,i)=>[id,pair(...labels[i])]));
+ a.status='preview';a.version='0.4.0-preview';a.review={en:'draft',es:'draft'};a.previousApproval=a.approval;delete a.approval;
+ for(const line of ["1|A speaker pauses, grips a card and looks down. Which note records only what you observed?|Una persona hace una pausa, aprieta su tarjeta y mira abajo. ¿Qué nota incluye solo lo observado?|They lost their next idea.|Olvidó su siguiente idea.|Their grip tightened during a pause.|Apretó la tarjeta durante una pausa.|They were looking for help.|Buscaba ayuda.|They felt nervous about the room.|Sentía nervios por el público.|1|Grip and pause are visible. Motives need checking.|Se ven la mano y la pausa. Hay que comprobar el motivo.","2|A partner nods but opens the wrong page. What would best check understanding?|Tu pareja asiente, pero abre otra página. ¿Cómo compruebas qué entendió?|Which page did you hear me say?|¿Qué página me oíste decir?|Did I speak loudly enough?|¿Hablé lo bastante fuerte?|Should I move closer to you?|¿Me acerco más?|Would a larger book help?|¿Te ayudaría un libro más grande?|0|Check the specific message before guessing the cause.|Comprueba el mensaje antes de suponer la causa.","3|Someone using an approved listening aid faces sideways. What is the best evidence they followed your point?|Alguien con un apoyo auditivo mira de lado. ¿Qué indica mejor que siguió tu idea?|Their shoulders stay still.|Mantiene los hombros quietos.|They turn toward the screen.|Se gira hacia la pantalla.|They explain your example accurately.|Explica tu ejemplo con precisión.|They nod at each pause.|Asiente en cada pausa.|2|A restatement shows understanding more directly than posture.|Explicar la idea demuestra comprensión mejor que la postura.","4|A listener folds their arms. Which interpretation leaves room for another explanation?|Una persona cruza los brazos. ¿Qué interpretación permite otra explicación?|They are waiting for a new topic.|Espera otro tema.|They disagree with my evidence.|No acepta mis pruebas.|They are ready to ask a question.|Quiere preguntar.|They may be cold or thinking.|Quizá tiene frío o está pensando.|3|One movement can have several meanings.|Un movimiento puede tener varios sentidos.","5|Your partner says “I’m ready” quietly while rereading notes. What question checks your interpretation?|Tu pareja dice «Ya estoy» en voz baja mientras repasa. ¿Qué pregunta comprueba tu interpretación?|Which part makes you nervous?|¿Qué parte te da nervios?|Start now or take another minute?|¿Empezamos o prefieres un minuto más?|Should I tell them you need help?|¿Les digo que necesitas ayuda?|Would a shorter speech feel safer?|¿Te sentirías mejor con menos tiempo?|1|Offer a choice without assigning a feeling.|Ofrece una opción sin atribuir una emoción.","43|Two students use a key on their locker slides. One remembers a first home, the other a first job. What differs?|Dos estudiantes muestran una llave. Una recuerda su primera casa y otro su primer empleo. ¿Qué cambia?|The literal object named|El objeto nombrado|The channel used|El canal usado|The personal association|La asociación personal|The format of the slide|El formato de la diapositiva|2|The object stays the same while its associations vary.|El objeto es el mismo y las asociaciones cambian.","46|A 75-second locker rehearsal lists ten objects. What revision best helps classmates understand the speaker?|Un ensayo de 75 segundos enumera diez objetos. ¿Qué cambio ayuda a conocer a la persona?|Describe each object’s color and size.|Describir el color y tamaño de cada uno.|Add a date beside each image.|Agregar una fecha a cada imagen.|Explain how the slide was designed.|Explicar el diseño de la diapositiva.|Keep the slide and tell three brief stories.|Conservar la diapositiva y contar tres historias.|3|The slide shows the collection. Three stories reveal the person.|La diapositiva muestra la colección. Tres historias revelan a la persona.","49|You want the library to stay open later. The librarian manages staffing and the principal approves hours. Who should receive the final request and what should it include?|Quieres ampliar el horario de la biblioteca. La bibliotecaria organiza el personal y la dirección aprueba horarios. ¿A quién diriges la petición final y con qué datos?|Principal with attendance and staffing estimates|Dirección con cifras de asistencia y personal|Librarian with a proposed budget|Bibliotecaria con un presupuesto|Teachers with a list of busy evenings|Docentes con noches de mucha demanda|Student council with a staff schedule|Consejo estudiantil con horarios del personal|0|The principal can decide and needs evidence of demand and feasibility.|La dirección decide y necesita datos sobre la demanda y la viabilidad."]){
+ const [id,en,es,...x]=line.split('|'),q=a.quiz.pool.find(q=>q.id==='p'+id.padStart(2,'0'));
+ q.prompt=pair(en,es);q.explain=pair(x[9],x[10]);q.options='abcd'.split('').map((id,i)=>({id,text:pair(x[2*i],x[2*i+1]),correct:i===Number(x[8])}));
+ }
+ a.quiz.pool.find(q=>q.id==='p11').prompt=pair('A whistle drowns out the coach saying “Run it again.” What role does the whistle play?','Un silbato impide oír al entrenador decir «Otra vez». ¿Qué función tiene el silbato?');
+ });
+ edit('js/unitreview.js',s=>s.replace('function lessonTitle(l) {','function lessonTitle(l) { if(R?.previewTitles?.[l])return tx(R.previewTitles[l]);').replace('var first = tk ?', 'var first = R.previewTitles?.[l] ? "" : tk ?').replace('after your Self-Introduction Speech','after My Virtual Locker').replace('después de tu discurso de presentación','después de Mi casillero virtual'));
+
+ json('learn/objective-checks',a=>{
+ for(const row of ["w01d2|Your explanation changes as you watch a listener. Which detail best shows that exchange?|Cambias tu explicación al observar a alguien. ¿Qué detalle muestra mejor ese intercambio?|You open a diagram before speaking.|Abres un diagrama antes de hablar.|You switch slides at the planned time.|Cambias de imagen a la hora prevista.|You restate a rule when two listeners look puzzled.|Repites una regla al ver dos caras de duda.|You repeat a term at the end of each section.|Repites un término al final de cada sección.|2|The listeners’ response changes what you do next.|La reacción del público cambia tu siguiente acción.","w01d3|A listener repeats “move it over” correctly but moves the wrong box. What would you test first?|Alguien repite «muévela» pero mueve otra caja. ¿Qué probarías primero?|Identify the box by its color.|Identificar la caja por su color.|Repeat the direction more slowly.|Repetir más despacio.|Move closer before giving directions.|Acercarte antes de hablar.|Pause longer after each direction.|Esperar más después de cada indicación.|0|The listener heard you. The reference was unclear.|La persona te oyó. Faltó indicar cuál caja.","w01d4|Jo wants to see if rehearsal with a listener helps her nerves. Which comparison gives useful evidence?|Jo quiere saber si ensayar con alguien reduce sus nervios. ¿Qué comparación le sirve?|Different speech, different partner|Otro discurso y otra pareja|Same opening alone and with a friend|Mismo inicio a solas y con una amiga|New topic with a shorter time limit|Nuevo tema y menos tiempo|Full talk today and conclusion tomorrow|Discurso hoy y conclusión mañana|1|Hold the words steady and change who is listening.|Mantén las palabras y cambia quién escucha.","w01d5|You test whether a pause helps people catch a new room number. What should stay the same?|Pruebas si una pausa ayuda a captar el número del salón. ¿Qué debe mantenerse igual?|Length of the pause|La duración de la pausa|Location of the pause|El lugar de la pausa|Number of pauses|La cantidad de pausas|Wording and volume of the announcement|Las palabras y el volumen del aviso|3|Change one delivery choice so you can compare what listeners hear.|Cambia un elemento para comparar lo que oyen.","w01d5s|Which coaching note can a speaker test and a listener verify on the next try?|¿Qué consejo se puede probar y comprobar en el siguiente intento?|Make the ending more powerful.|Dale más fuerza al cierre.|Look confident during the story.|Muestra confianza en la historia.|Pause before the date and ask what date was heard.|Haz una pausa antes de la fecha y pregunta qué fecha oyeron.|Bring more energy to the announcement.|Dale más energía al anuncio.|2|A specific action and listener check make the change observable.|Una acción y una comprobación permiten observar el cambio.","w02d1|You read a city report after a blog linked to it. The figure comes from the report. Which spoken credit lets the audience trace it?|Llegas a un informe municipal por un blog. La cifra viene del informe. ¿Qué mención permite comprobarla?|A local blogger shared this number.|Un blog local compartió la cifra.|The city’s 2026 transit report found…|El informe municipal de transporte de 2026 indica…|I checked a report linked online.|Consulté un informe enlazado en internet.|This is from a public website.|Esto viene de un sitio público.|1|Name the original source you actually checked.|Nombra la fuente original que consultaste.","w02d2|You lose your place between two locker stories. Which card edit specifically helps with the transition?|Pierdes el hilo entre dos historias. ¿Qué cambio en la tarjeta mejora la transición?|Underline the opening question.|Subrayar la pregunta inicial.|Write the exact last sentence.|Escribir la última frase completa.|Add a time goal at the top.|Anotar una meta de tiempo arriba.|Link the items with a cue like “same lesson, new team.”|Unir los objetos con «misma lección, otro equipo».|3|A link reminds you how one story leads to the next.|Una conexión recuerda cómo pasar de una historia a otra."]){
+ const [key,en,es,...x]=row.split('|');
+ const c=a.days[key.slice(0,5)].checks.find(c=>c.id===(key.endsWith('s')?'sw':'goal'));
+ c.prompt=pair(en,es);c.explanation=pair(x[9],x[10]);
+ c.options.forEach((o,i)=>{o.text=pair(x[2*i],x[2*i+1]);o.correct=i===Number(x[8]);o.feedback=c.explanation});
+ }
+ });
+ edit('lesson12.html',s=>s.replace('v.done&&complete(v)','v.done').replace('s[field.id]=field.value;s.done=false;','s[field.id]=field.value;'));
+ edit('js/beta.js',s=>s.replace('Explain everything again because they sound confused.','Ask whether the room is too noisy to hear.').replace('Repetir todo porque parece confundido.','Preguntar si hay demasiado ruido para oír.').replace('Which gesture signals the number?','When will my gesture reinforce the order?').replace('¿Qué gesto indica la cantidad?','¿Cuándo ayuda el gesto a seguir el orden?').replace('Sweep my hand from left to right.','Hold up two fingers during the closing thank-you.').replace('Mover la mano de izquierda a derecha.','Mostrar dos dedos al dar las gracias al final.').replace('A sweep can show movement. Two fingers reinforce the number at the moment listeners hear it.','Match the gesture to the words so listeners connect what they see and hear.').replace('Mover la mano puede indicar movimiento. Dos dedos refuerzan la cantidad justo al escucharla.','Haz el gesto al decir las palabras para conectar la imagen y el sonido.'));
+ edit('js/lesson79.js',s=>s.replace("if(c.num==='1.10'&&(cards[i].id==='c05'", "if(c.num==='1.6'&&cards[i].id==='c01')add(card,'p',t('A racing heart can be a normal response to a challenge, even when you are prepared. Take a slow breath and rehearse one line with a trusted listener.','El corazón puede acelerarse ante un reto aunque estés preparado. Respira despacio y ensaya una frase con alguien de confianza.'));if(c.num==='1.10'&&(cards[i].id==='c05'"));
+
+ edit('js/beta.js',s=>s.replace('function landing(h) {',String.raw`function landing(h) {
+    if(!hasPath() && /^#\/(?:concept\/u1-[a-z0-9-]+(?:\/card\/c\d+)?|review\/u1)$/.test(h))try{root.sessionStorage.setItem('slpreview:return160',h)}catch{}`));
+ edit('js/student.js',s=>s.replace('const next = afterStart || "#/";',String.raw`let back160;try{back160=sessionStorage.getItem('slpreview:return160');sessionStorage.removeItem('slpreview:return160')}catch{}
+    const next = /^#\/(?:concept\/u1-[a-z0-9-]+(?:\/card\/c\d+)?|review\/u1)$/.test(back160||'') ? back160 : afterStart || "#/";`));
+ edit('js/learn.js',s=>s.replace('speech: !(group === "odd" && M.meeting && M.meeting.unit === 1 && /^2027-01-/.test(day)) && M.agenda.some','speech: M.agenda.some').replace('Continue at the first unfinished lesson. Check Canvas for test and speech dates.','Start with the first unfinished lesson. Stop at your teacher’s checkpoint and resume here next time. Check Canvas for speech and test dates.').replace('Sigue con la primera lección pendiente. Consulta Canvas para las fechas','Empieza con la primera lección pendiente. Para en el punto indicado por tu docente y continúa aquí después. Consulta Canvas para las fechas'));
+ edit('css/app.css',s=>s+'\n#sl2 .lesson79 .timer160{display:grid;gap:.7rem;min-width:0}#sl2 .lesson79 .timer160 input{width:100%;min-width:0;padding:.65rem;border-radius:.45rem}#sl2 .lesson79 .timer160 button{white-space:normal;text-align:left;overflow-wrap:anywhere}#sl2 .lesson79 .timer160 [aria-pressed=true]{outline:3px solid currentColor;outline-offset:2px}#sl2 .lesson79 .timer160 [role=timer]{font-size:1.65rem;font-variant-numeric:tabular-nums}#sl2 .stk-skilltabs{display:flex!important;flex-wrap:wrap!important}#sl2 .stk-skilltabs .stk-case{flex:1 1 11rem;word-break:normal!important;hyphens:none!important}\n');
+
+ edit('js/lesson79.js',s=>s.replace("if(c.num==='1.6'&&cards[i].id==='c01')", "if(c.num==='1.7'&&cards[i].id==='c01'){add(card,'p',t('Compare two deliveries. Say “Meet in the library at three” once smoothly, then pause before “at three.” Which detail stands out? Try both silently by tapping the pause, or use your approved alternative.','Compara dos versiones. Di «Nos vemos en la biblioteca a las tres» de corrido y luego haz una pausa antes de «a las tres». ¿Qué dato destaca? Puedes marcar la pausa en silencio o usar tu alternativa aprobada.'));}if(c.num==='1.6'&&cards[i].id==='c01')"));
+}
+
 function dayPlan(){
  if(Number(GL.pieces.unit)!==1||GL.F.path==='col'||!root.SLToday)return '';
  const list=Object.entries(root.SLToday.roster).filter(([,v])=>v[0].startsWith('1.')).sort((a,b)=>Number(a[1][0].slice(2))-Number(b[1][0].slice(2)));
@@ -647,7 +409,7 @@ export function prepare(site, { tag, commit, date }) {
       writeFileSync(path, html.replace(/<title[ >]/i, tag => script + tag));
     }
   }
-  if (existsSync(layout) && existsSync(guided)) { applyQuality(site); if(existsSync(join(site,"js/lesson79.js"))) ready(site); }
+  if (existsSync(layout) && existsSync(guided)) { applyQuality(site); if(existsSync(join(site,"js/lesson79.js"))){ready(site);v160(site);} }
   // noindex in every page.
   let pages = 0;
   for (const f of walk(site).filter(f => /\.html?$/i.test(f))) {
