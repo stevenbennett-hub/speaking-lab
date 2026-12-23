@@ -12926,6 +12926,28 @@
         "scope": "Development preview only. Requested placement on the vocabulary flashcard for Revision in 6.13. Individual artwork pending visual review. No production release.",
         "statement": "“expand the Vocabulary Vault across all six modules, making sure we create artwork for each flashcard and rotate through all four characters. Let’s get it on the live preview for me to review.”"
       }
+    },
+    {
+      "file": "media/banners/quote-vault.webp",
+      "use": "Quote Vault banner · students reading a quotation together",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "284f4091c7ee42c771e6c0f772e59a67f1138737de0cb567071de1dd8f81b8a9",
+      "status": "instructor-approved",
+      "provenance": "Speaking Lab · OpenAI ImageGen, based on Heritage and Research Center student artwork.",
+      "approval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault hero in English and Spanish, public development preview only.",
+        "statement": "Steven approved the Quote Vault banner mockup and requested it on the live preview."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor)",
+        "date": "2026-12-22",
+        "scope": "Quote Vault hero in English and Spanish, public development preview only.",
+        "statement": "Steven approved the Quote Vault banner mockup and requested it on the live preview."
+      }
     }
   ]
 }

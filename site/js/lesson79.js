@@ -3539,12 +3539,108 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
  const lang=()=>document.documentElement.lang.startsWith('es')?'es':'en';
  const tr=(a,b)=>lang()==='es'?b:a;
  const memory={}, key='vault119:';
+ // Explicit equivalences keep distinct meanings with a shared translation separate.
+ const sharedTerms={
+  "respect": [
+    "m1-1-respect-mateo",
+    "m1-2-respect-maya"
+  ],
+  "paraphrase": [
+    "m1-1-paraphrase-maya",
+    "m1-9-paraphrase-maya",
+    "m2-6-paraphrase-maya"
+  ],
+  "oralcitation": [
+    "m1-1-oral-citation-mateo",
+    "m2-8-oral-citation-maya",
+    "m6-13-term-1-maya"
+  ],
+  "context": [
+    "m1-3-context-maya",
+    "m1-4-context-jordan",
+    "m2-1-context-mateo",
+    "m3-3-context-imani"
+  ],
+  "feedback": [
+    "m1-4-feedback-mateo",
+    "m2-2-feedback-imani",
+    "m3-7-feedback-mateo"
+  ],
+  "rehearsal": [
+    "m1-6-rehearsal-maya",
+    "m3-7-rehearsal-imani"
+  ],
+  "attribution": [
+    "m1-9-attribution-imani",
+    "m2-8-attribution-jordan",
+    "m3-5-attribution-imani",
+    "m6-10-term-2-imani"
+  ],
+  "keyword": [
+    "m1-10-keyword-jordan",
+    "m2-5-keyword-mateo",
+    "m5-5-term-1-mateo"
+  ],
+  "speakingoutline": [
+    "m1-10-speaking-outline-imani",
+    "m2-10-speaking-outline-jordan"
+  ],
+  "relevance": [
+    "m2-4-relevance-jordan",
+    "m2-5-relevance-jordan"
+  ],
+  "chronological": [
+    "m2-9-chronological-imani",
+    "m4-3-chronological-imani"
+  ],
+  "anecdote": [
+    "m3-5-anecdote-mateo",
+    "m5-1-term-2-jordan"
+  ],
+  "sequence": [
+    "m3-5-sequence-jordan",
+    "m4-2-sequence-imani"
+  ],
+  "revision": [
+    "m3-7-revision-maya",
+    "m6-13-term-2-mateo"
+  ],
+  "extemporaneous": [
+    "m4-1-extemporaneous-mateo",
+    "m5-5-term-2-jordan"
+  ],
+  "ethos": [
+    "m6-2-ethos-imani",
+    "ethos"
+  ],
+  "pathos": [
+    "m6-2-pathos-maya",
+    "pathos"
+  ],
+  "logos": [
+    "m6-2-logos-mateo",
+    "logos"
+  ]
+};
+ const aliases=new Map();
+ for(const group of Object.values(sharedTerms))for(const slug of group)aliases.set(slug,group);
+ const primary=id=>aliases.get(id)?.[0]||id;
  function get(id){
+   const group=aliases.get(id);
+   if(!group)return readOne(id);
+   // Keep every old lesson record intact. A new selection overrides the legacy values.
+   const current=readOne('shared:'+group[0]);
+   const prior=group.map(readOne);
+   const levels=prior.map(x=>x.level).filter(Number.isInteger);
+   return {saved:prior.some(x=>x.saved),level:levels.length?Math.min(...levels):0,...current};
+ }
+ function readOne(id){
    if(memory[id])return memory[id];
    try{return JSON.parse(localStorage.getItem(key+id))||{}}catch{return {}}
  }
  function update(id,fields){
-   memory[id]={...get(id),...fields};
+   if(aliases.has(id))id='shared:'+primary(id);
+   memory[id]={...readOne(id),...fields};
    try{localStorage.setItem(key+id,JSON.stringify(memory[id]))}
    catch{document.querySelectorAll('.vvNote').forEach(n=>n.textContent=tr('Changes last until reload.','Los cambios duran hasta que recargues la página.'))}
  }
@@ -4767,6 +4863,9 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
  #sl2 .vvLesson summary{height:auto;display:flex;flex-direction:column;align-items:center}
  #sl2 .vvTools{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0}
  #sl2 .vv article{content-visibility:auto;contain-intrinsic-size:auto 490px}
+ #sl2 .vvVersions{padding:0 14px 10px;font-size:14px}
+ #sl2 .vvVersions label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ #sl2 .vv .vvVersions select{padding:5px 12px;min-height:36px}
  .vvGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(266px,100%),1fr));gap:18px;align-items:start}
  .vv article{border:1px solid var(--vvline);border-radius:20px;overflow:hidden;min-width:0;background:var(--vvfill);max-width:540px;width:100%;box-sizing:border-box}
  #sl2 .vv .vvFlip{display:flex;flex-direction:column;align-items:stretch;text-align:center;width:100%;border:0;padding:0;overflow:hidden;gap:10px;padding-bottom:16px;min-height:325px;justify-content:center}
@@ -4852,9 +4951,22 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
    function draw(){
      studying=false;
      const s=status.selectedIndex;
-     deck=cards.filter(c=>(!only||c.hint===true)&&(!moduleBox.selectedIndex||c.num.startsWith(moduleBox.selectedIndex+"."))&&(!lesson.selectedIndex||c.num===lesson.value)&&
-       (!s||(s===1?get(c.slug).saved:(get(c.slug).level||0)===s-2))&&
-       fold(c.term.en+' '+c.term.es).includes(fold(search.value)));
+     const groups=new Map(),q=fold(search.value).replace(/\bkey word\b/g,'keyword');
+     for(const c of cards){
+       if(moduleBox.selectedIndex&&!c.num.startsWith(moduleBox.selectedIndex+'.'))continue;
+       if(lesson.selectedIndex&&c.num!==lesson.value)continue;
+       if(only&&c.hint!==true)continue;
+       const state=get(c.slug);
+       if(s&&(s===1?!state.saved:(state.level||0)!==s-2))continue;
+       const id=primary(c.slug);
+       if(!groups.has(id))groups.set(id,[]);
+       groups.get(id).push(c);
+     }
+     deck=[];
+     for(const versions of groups.values()){
+       const current=versions.find(c=>fold(c.term.en+' '+c.term.es).replace(/\bkey word\b/g,'keyword').includes(q));
+       if(current)deck.push({...current,versions});
+     }
      if(sort.selectedIndex)deck.sort((a,b)=>a.term[l].localeCompare(b.term[l],l));
      render();
    }
@@ -4868,9 +4980,15 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
        const nav=el(body,'div','','vvBar');
        for(const dir of [-1,1])btn(nav,dir<0?tr('← Previous','← Anterior'):tr('Next →','Siguiente →'),()=>{index=(index+dir+deck.length)%deck.length;render();body.querySelector('.vvFlip').focus()});
      }
-     for(const c of studying?[deck[index]]:deck){
+     for(const item of studying?[deck[index]]:deck){
+       let c=item;
        const box=el(body,'article'),bar=el(box,'div','','vvBar');
-       el(bar,'a',tr('Lesson ','Lección ')+c.num+' ↗').href='#/concept/'+c.id+'/card/'+(c.card==='c19'?'c16':c.card);
+       const link=el(bar,'a');
+       function setLink(){
+         link.textContent=tr('Lesson ','Lección ')+c.num+' ↗';
+         link.href='#/concept/'+c.id+'/card/'+(c.card==='c19'?'c16':c.card);
+       }
+       setLink();
        bookmark(bar,c.slug,()=>{if(!studying&&status.selectedIndex===1)draw()});
        let back=false;
        const flip=btn(box,'',()=>{back=!back;paint()},'vvFlip');
@@ -4886,6 +5004,16 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
          el(flip,'small',back?tr('↻ Flip back','↻ Volver al término'):tr('↻ Flip card','↻ Voltear tarjeta'),'vvFlipCue');
        }
        paint();
+       if(item.versions.length>1){
+         const line=el(box,'div','','vvVersions');
+         const label=el(line,'label',tr('View in lesson ','Ver en la lección '));
+         const picker=select(label,item.versions.map(v=>v.num),()=>{
+           c=item.versions[picker.selectedIndex];setLink();paint();
+           level.setAttribute('aria-label',tr('Confidence · ','Dominio · ')+c.term[l]);
+         });
+         picker.selectedIndex=item.versions.findIndex(v=>v.slug===c.slug);
+         picker.setAttribute('aria-label',tr('Lesson version for ','Versión de la lección para ')+c.term[l]);
+       }
        const foot=el(box,'div','','vvBar');
        if(w.speechSynthesis&&w.SpeechSynthesisUtterance)btn(foot,tr('Listen','Escuchar'),()=>{
          const u=new SpeechSynthesisUtterance(c.term[l]);u.lang=l==='es'?'es-US':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u);
