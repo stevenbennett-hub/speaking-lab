@@ -14,7 +14,8 @@
     "media/banners/",
     "media/ad-detective/",
     "media/vocabulary/",
-    "media/quotes/"
+    "media/quotes/",
+    "media/my-speeches/"
   ],
   "placements": [
     {
@@ -13124,6 +13125,72 @@
         "statement": "Looks great lets move forward with it"
       },
       "provenance": "Original generated Speaking Lab scene exported as WebP for the approved banner series."
+    },
+    {
+      "file": "media/my-speeches/imani-hero.webp",
+      "use": "My Speeches hero, project list",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "5a16c4d556d1b56f3380c67597a4569fb622d1da82994fbfbd92cd9935b0ab75",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "My Speeches hero, project list. English and Spanish, development preview only.",
+        "statement": "Scout's relay, Dec 23, 2026: \"Steven approved My Speeches on development preview only.\" Scout then asked that this file be registered \"as requested by Steven for this development preview\"."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "My Speeches hero, project list. English and Spanish, development preview only.",
+        "statement": "Scout's relay, Dec 23, 2026: \"Steven approved My Speeches on development preview only.\" Scout then asked that this file be registered \"as requested by Steven for this development preview\"."
+      },
+      "provenance": "Supplied by Scout in commit 5dc9a70 (Dec 22, 2026). Imani writes in a notebook at a kitchen table. How the image was made was not stated in the handoff."
+    },
+    {
+      "file": "media/my-speeches/persuasive.webp",
+      "use": "My Speeches, Persuasive project card and banner",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "5c1b28f7cc7910083d2a642d310dda0fd5542070f08acd8b2369adb79460a770",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "My Speeches, Persuasive project card and banner. English and Spanish, development preview only.",
+        "statement": "Scout's relay, Dec 23, 2026: \"Steven approved My Speeches on development preview only.\" Scout then asked that this file be registered \"as requested by Steven for this development preview\"."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "My Speeches, Persuasive project card and banner. English and Spanish, development preview only.",
+        "statement": "Scout's relay, Dec 23, 2026: \"Steven approved My Speeches on development preview only.\" Scout then asked that this file be registered \"as requested by Steven for this development preview\"."
+      },
+      "provenance": "Supplied by Scout in commit 5dc9a70 (Dec 22, 2026). A student presents a slide titled Start School Later. How the image was made was not stated in the handoff."
+    },
+    {
+      "file": "media/my-speeches/a10.webp",
+      "use": "My Speeches, Black History Month project card and banner (spring semester)",
+      "source": null,
+      "sourceStatus": null,
+      "sha256": "ea63752c7762553ef22a7bdff17a8a038b1f39d15c245c29dfc28ed1bd0e1bf7",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "My Speeches, Black History Month project card and banner (spring semester). English and Spanish, development preview only.",
+        "statement": "Scout's relay, Dec 23, 2026: \"Steven approved My Speeches on development preview only.\" Scout then asked that this file be registered \"as requested by Steven for this development preview\"."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "My Speeches, Black History Month project card and banner (spring semester). English and Spanish, development preview only.",
+        "statement": "Scout's relay, Dec 23, 2026: \"Steven approved My Speeches on development preview only.\" Scout then asked that this file be registered \"as requested by Steven for this development preview\"."
+      },
+      "provenance": "Supplied by Scout in commit 5dc9a70 (Dec 22, 2026). A student presents about Dr. Martin Luther King Jr. How the image was made was not stated in the handoff."
     }
   ]
 }

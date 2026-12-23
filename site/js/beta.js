@@ -496,7 +496,7 @@
   }
   function guard() { if(studio43()) return; if (ready && !allowed(location.hash)) location.replace(landing(location.hash)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function speechesHref(){return climbHref(false).replace("confidence.html","my-speeches.html")+"&dark="+(doc.body.classList.contains("dark")?"1":"0");}
+  function speechesHref(){return climbHref(false).replace("confidence.html","my-speeches.html")+"&dark="+(doc.documentElement.getAttribute("data-theme")==="dark"?"1":"0");}
   function climbHref(lesson){
     var q=new URLSearchParams(location.search);q.delete("essentials");q.set("lang",es()?"es":"en");
     if(lesson)q.set("lesson","1");
