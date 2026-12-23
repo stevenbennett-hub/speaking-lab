@@ -121,7 +121,18 @@ export function prepare(site, { tag, commit, date }) {
     // Use permanent paths with the commit query above. Previously cached boot scripts
     // may still request filenames from older deployments. Serve the current checked
     // bundle at those paths as well, so they use the same code as the live manifest.
-    const html = out;
+    let html = out;
+    // Keep the original entry points for open tabs. New loads use a distinct
+    // bundle path so caches that ignore the version query cannot mix the
+    // older frame styles with the synchronized theme controller.
+    const loader = join(site, 'js/boot.js');
+    if (existsSync(layout) && existsSync(guided) && existsSync(loader)) {
+      const boot = readFileSync(loader, 'utf8');
+      if (!boot.includes('"js/learn.js"')) throw new Error('Missing guided lesson entry point');
+      writeFileSync(join(site, 'js/learn-guided.js'), readFileSync(guided));
+      writeFileSync(join(site, 'js/boot-guided.js'), boot.replace('"js/learn.js"', '"js/learn-guided.js"'));
+      html = out.replace('src="js/boot.js?v=', 'src="js/boot-guided.js?v=');
+    }
     const previous = ["322ce5d1a4bb","09fdd3c64143","a3bb3665508f","98a4c5d16912","89f855d99442","0a615fa3668b"];
     for (const name of ["boot", "student", "calendar", "beta", "lesson79", "resources-v2"]) {
       const src = join(site, "js/" + name + ".js");
