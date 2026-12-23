@@ -259,7 +259,10 @@ function route(){
  const m=/^#(hispanic|black)(?:\/([12])\/([1-8]))?$/.exec(location.hash),was=C&&C.k;
  if(!m){view="home";C=s=null}
  else{
-  C=COLL[m[1]];s=WORK[m[1]];if(was!==C.k){search="";cat="star";limit=24;open.clear()}
+  C=COLL[m[1]];s=WORK[m[1]];if(was!==C.k){search="";cat="star";limit=24;open.clear();
+    const person=C.people.find(x=>x.n===q.get("person"));
+    if(person){cat="all";search=person.n;open.add(person.id)}
+  }
   if(m[2]){
    view="step";part=+m[2]-1;step=+m[3]-1;
    if(part&&!canPlan()){part=0;step=7}

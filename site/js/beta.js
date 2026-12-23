@@ -194,7 +194,7 @@
   doc.documentElement.classList.add("sl-m1beta");
   doc.documentElement.setAttribute("data-m1beta", "on");
   var css = doc.createElement("style");
-  css.textContent = "html.sl-m1beta header nav.links > a:not([href='#/m1beta']):not([data-m1b-today]):not([href='#/calendar']):not([href='#/progress']):not([href='#/resources']):not([href='#/vault']):not([data-arena55]):not([data-m1b-games]):not([data-m1b-about]):not([data-climb]):not([data-research68]):not([data-speechtube]):not([data-heritage]),html.sl-m1beta .app-today .sl2-meta,html.sl-m1beta header nav.links .navmore,html.sl-m1beta header .navmore{display:none!important}" +
+  css.textContent = "html.sl-m1beta header nav.links > a:not([href='#/m1beta']):not([data-m1b-today]):not([href='#/calendar']):not([href='#/progress']):not([href='#/resources']):not([href='#/vault']):not([href='#/quotes']):not([data-arena55]):not([data-m1b-games]):not([data-m1b-about]):not([data-climb]):not([data-research68]):not([data-speechtube]):not([data-heritage]),html.sl-m1beta .app-today .sl2-meta,html.sl-m1beta header nav.links .navmore,html.sl-m1beta header .navmore{display:none!important}" +
     "html.sl-m1beta .mw-more-h,html.sl-m1beta .mw-more{display:none!important}" +
     // Dec 14 (next preview): restored module pages keep teacher-only parts and the held AI Coaching Studio out
     "html.sl-m1beta #audience-refresher,html.sl-m1beta #listening-refresher,html.sl-m1beta a[href='#audience-refresher'],html.sl-m1beta a[href='#listening-refresher'],html.sl-m1beta .rf-teacher,html.sl-m1beta #sl2 a[href='#/ai'],html.sl-m1beta #sl2 li:has(> a[href='#/ai']){display:none!important}" +   // the module sidebar's links to omitted surfaces
@@ -248,6 +248,7 @@
     if(p[0]==="arena")return true;
     if (p[0] === "progress") return true;                                         // Phase 1: My Progress
     if (p[0] === "finish" && root.SLFinish && root.SLFinish.allowed(p)) return true;  // Dec 18 PRIVATE pilot: module finish line and certificates (js/finish.js)
+    if (h === "#/quotes") return true;
     if (h === "#/vault") return true;
     if (h === "#/calendar") return true;
     if (p[0] === "preferences" && !p[1]) return true;
@@ -451,7 +452,12 @@ function mobileMenu74(nav,spanish){
       vault.innerHTML='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle"><rect x="7" y="6" width="15" height="15" rx="3"/><path d="M3 17V5q0-3 3-3h12M11 11h7m-7 4h4"/></svg> '+(es()?'Banco de vocabulario':'Vocabulary Vault');
       if(location.hash==='#/vault')vault.setAttribute('aria-current','page');else vault.removeAttribute('aria-current');
       if(ar.nextSibling!==vault)nav.insertBefore(vault,ar.nextSibling);
-      if(rs&&vault.nextSibling!==rs)nav.insertBefore(rs,vault.nextSibling);
+      var quotes=nav.querySelector("a[href='#/quotes']");
+      if(!quotes){quotes=doc.createElement("a");quotes.href="#/quotes";quotes.setAttribute("data-notr","");}
+      quotes.textContent=es()?'Banco de citas':'Quote Vault';
+      if(location.hash==='#/quotes')quotes.setAttribute('aria-current','page');else quotes.removeAttribute('aria-current');
+      if(vault.nextSibling!==quotes)nav.insertBefore(quotes,vault.nextSibling);
+      if(rs&&quotes.nextSibling!==rs)nav.insertBefore(rs,quotes.nextSibling);
       if (pr) pr.textContent = t("progress"); if(rs){rs.setAttribute("data-notr","");rs.textContent=es()?'Recursos':'Resources'}
       if(rs&&rs.nextSibling!==climb)nav.insertBefore(climb,rs.nextSibling);
       if(climb.nextSibling!==research)nav.insertBefore(research,climb.nextSibling);
