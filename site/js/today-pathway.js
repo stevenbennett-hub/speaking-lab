@@ -219,7 +219,7 @@ const openingScenes={
  "4.4":["media/learn-studio/scene-4-4.webp","From Imani’s seat, Jordan holds up a small model bridge.","Desde el asiento de Imani se ve a Jordan mostrando un pequeño puente a escala."],
  "4.5":["media/learn-studio/scene-4-5.webp","Mateo’s hands are full of props as Jordan points to his note card.","Mateo tiene las manos ocupadas con materiales y Jordan señala su ficha."],
  "4.6":["media/learn-studio/scene-4-6.webp","Imani holds a broken bracelet while Maya checks a stopwatch.","Imani sostiene una pulsera rota mientras Maya consulta un cronómetro."],
- "5.1":["media/learn-studio/scene-5-1.webp","Maya speaks to Jordan while classmates behind them look distracted.","Maya habla con Jordan mientras sus compañeros parecen distraídos."],
+ "5.1":["media/learn-studio/scene-5-1.webp?v=157","Maya speaks to Jordan while classmates behind them look distracted.","Maya habla con Jordan mientras sus compañeros parecen distraídos."],
  "5.2":["media/learn-studio/scene-5-2.webp","Jordan and Mateo consider a family photo and other story ideas in private.","Jordan y Mateo hablan en privado sobre una foto familiar y otras ideas para un relato."],
  "5.3":["media/learn-studio/scene-5-3.webp","Mateo points out a turning point to Imani in a sequence of drawings.","Mateo le señala a Imani un giro de la historia en una secuencia de dibujos."],
  "5.4":["media/learn-studio/scene-5-4.webp","Imani shows a beach photo and Maya shows tacos as they discuss vivid details.","Imani muestra una foto de la playa y Maya una de tacos mientras hablan de detalles sensoriales."],
