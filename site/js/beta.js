@@ -194,7 +194,7 @@
   doc.documentElement.classList.add("sl-m1beta");
   doc.documentElement.setAttribute("data-m1beta", "on");
   var css = doc.createElement("style");
-  css.textContent = "html.sl-m1beta header nav.links > a:not([href='#/m1beta']):not([data-m1b-today]):not([href='#/calendar']):not([href='#/progress']):not([href='#/resources']):not([data-arena55]):not([data-m1b-games]):not([data-m1b-about]):not([data-climb]):not([data-research68]):not([data-speechtube]):not([data-heritage]),html.sl-m1beta .app-today .sl2-meta,html.sl-m1beta header nav.links .navmore,html.sl-m1beta header .navmore{display:none!important}" +
+  css.textContent = "html.sl-m1beta header nav.links > a:not([href='#/m1beta']):not([data-m1b-today]):not([href='#/calendar']):not([href='#/progress']):not([href='#/resources']):not([href='#/vault']):not([data-arena55]):not([data-m1b-games]):not([data-m1b-about]):not([data-climb]):not([data-research68]):not([data-speechtube]):not([data-heritage]),html.sl-m1beta .app-today .sl2-meta,html.sl-m1beta header nav.links .navmore,html.sl-m1beta header .navmore{display:none!important}" +
     "html.sl-m1beta .mw-more-h,html.sl-m1beta .mw-more{display:none!important}" +
     // Dec 14 (next preview): restored module pages keep teacher-only parts and the held AI Coaching Studio out
     "html.sl-m1beta #audience-refresher,html.sl-m1beta #listening-refresher,html.sl-m1beta a[href='#audience-refresher'],html.sl-m1beta a[href='#listening-refresher'],html.sl-m1beta .rf-teacher,html.sl-m1beta #sl2 a[href='#/ai'],html.sl-m1beta #sl2 li:has(> a[href='#/ai']){display:none!important}" +   // the module sidebar's links to omitted surfaces
@@ -248,6 +248,7 @@
     if(p[0]==="arena")return true;
     if (p[0] === "progress") return true;                                         // Phase 1: My Progress
     if (p[0] === "finish" && root.SLFinish && root.SLFinish.allowed(p)) return true;  // Dec 18 PRIVATE pilot: module finish line and certificates (js/finish.js)
+    if (h === "#/vault") return true;
     if (h === "#/calendar") return true;
     if (p[0] === "preferences" && !p[1]) return true;
     if (p[0] === "games" && (!p[1] || /^(impromptu|switch-sides|back-to-back|tongue-twisters|connect-dots|news-today|end-lines)$/.test(p[1]) || (p[1] === "debate-me" && SCOPE && SCOPE.draftGames && SCOPE.draftGames.games.indexOf("debate-me") >= 0)) && !p[2]) return true;   // checkpoint 2: Games (js/games.js)                             // Dec 11: Preferences (student settings only; see fixPrefs)
@@ -445,7 +446,12 @@ function mobileMenu74(nav,spanish){
       ar.textContent=es()?"Arena SkillScore":"SkillScore Arena";
       if(location.hash.indexOf("#/arena")===0)ar.setAttribute("aria-current","page");else ar.removeAttribute("aria-current");
       if(pr&&pr.nextSibling!==ar)nav.insertBefore(ar,pr.nextSibling);
-      if(rs&&ar.nextSibling!==rs)nav.insertBefore(rs,ar.nextSibling);
+      var vault=nav.querySelector("a[href='#/vault']");
+      if(!vault){vault=doc.createElement("a");vault.href="#/vault";vault.setAttribute("data-notr","");}
+      vault.innerHTML='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle"><rect x="7" y="6" width="15" height="15" rx="3"/><path d="M3 17V5q0-3 3-3h12M11 11h7m-7 4h4"/></svg> '+(es()?'Banco de vocabulario':'Vocabulary Vault');
+      if(location.hash==='#/vault')vault.setAttribute('aria-current','page');else vault.removeAttribute('aria-current');
+      if(ar.nextSibling!==vault)nav.insertBefore(vault,ar.nextSibling);
+      if(rs&&vault.nextSibling!==rs)nav.insertBefore(rs,vault.nextSibling);
       if (pr) pr.textContent = t("progress"); if(rs){rs.setAttribute("data-notr","");rs.textContent=es()?'Recursos':'Resources'}
       if(rs&&rs.nextSibling!==climb)nav.insertBefore(climb,rs.nextSibling);
       if(climb.nextSibling!==research)nav.insertBefore(research,climb.nextSibling);

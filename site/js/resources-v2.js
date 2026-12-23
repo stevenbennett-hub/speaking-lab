@@ -64,6 +64,7 @@
           { t: L("Research & Academic Integrity Studio", "Estudio de investigación e integridad académica"), href: "#/research" },
           { t: L("Heritage Month Research Hub", "Centro de investigación del Mes de la Herencia"), href: "#/research-hub" },
           { t: L("Free research databases", "Bases de datos gratuitas"), href: B ? lib("rs") : null }] },
+      ...(B ? [{ id: "vault", g: 1, ic: "lib", t: ["Vocabulary Vault","Banco de vocabulario"], d: ["Review illustrated cards from lessons 6.7–6.9.","Repasa las tarjetas ilustradas de las lecciones 6.7 a 6.9."], k:"vocabulary vocabulario flashcards tarjetas", go:"#/vault" }] : []),
       { id: "theory", g: 1, ic: "lib", t: ["Communication Theory Library", "Biblioteca de teorías de la comunicación"], d: ["The theories and models behind the skills. Optional; nothing is scored.", "Las teorías y modelos detrás de las habilidades. Opcional; nada se califica."],
         k: "theory teoria models modelos frameworks rhetoric retorica devices recursos anaphora anafora metaphor metafora", go: B ? lib("th") : (T ? "#/theory" : null),
         extras: B && root.SLRhetoric ? [{ t: L("Rhetoric in Action", "Retórica en acción"), href: root.SLRhetoric.base }] : [] },
