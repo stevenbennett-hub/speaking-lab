@@ -630,6 +630,1220 @@ function readOriginal(id){`);
  for(const file of readdirSync(join(site,'data/learn')).filter(f=>/^u1-.*\.json$/.test(f)))edit('data/learn/'+file,s=>{
  const l=JSON.parse(revise169(s));l.previewLanguageCheck={es:'AI cross-check · fluent review pending',scope:'revised preview text',date:'2026-12-23'};return JSON.stringify(l,null,2)});
  edit('js/learn.js',s=>s.replace('ui("spanish", o) + " " + r(rv.es)','ui("spanish", o) + " " + (L.previewLanguageCheck?(o.lang==="es"?"Revisión con IA · falta revisión humana":"AI cross-check · fluent review pending"):r(rv.es))').replace('L.review.en + " / ES " + L.review.es','L.review.en + " / ES " + (L.previewLanguageCheck?"AI cross-check · fluent review pending":L.review.es)'));
+ // v173. Apply the 98 meaning corrections after the v169 edits and before
+ // validation. Target the audit's specific files, including word-practice copies.
+ // Leave the SRP 2020 v3.2 labels intact. Changes are preview-only.
+ const fixes173 = {
+ "data/learn/review/u1.json": [
+  [
+   "MN01",
+   "¿Cuál es la diferencia entre citar una fuente, explicar el uso de una herramienta y pedir permiso?",
+   "¿Qué afirmación distingue correctamente entre citar una fuente, explicar el uso de una herramienta y pedir permiso?"
+  ],
+  [
+   "MN02",
+   "Indicar de dónde viene la idea, explicar qué ayuda recibiste y confirmar qué se permite.",
+   "Cada acción cumple una función distinta: dar crédito, indicar la ayuda recibida y saber qué se permite."
+  ],
+  [
+   "MN03",
+   "¿En qué se diferencia un discurso extemporáneo (preparado con anticipación) de la lectura de un manuscrito?",
+   "¿En qué se diferencia la expresión extemporánea (extemporaneous delivery) de la lectura de un manuscrito?"
+  ],
+  [
+   "MN04",
+   "En un discurso extemporáneo preparas las ideas y las expresas con tus propias palabras, a menudo con la ayuda de notas breves.",
+   "En la expresión extemporánea preparas las ideas y eliges las palabras al hablar, a menudo con la ayuda de notas breves."
+  ],
+  [
+   "MN05",
+   "Decir la idea con tus propias palabras muestra mejor lo que entendiste que tu postura.",
+   "Explicar la idea con sus propias palabras muestra mejor lo que una persona entendió que su postura."
+  ],
+  [
+   "M01031",
+   "Elige a alguien que pueda actuar y dale una razón para escuchar.",
+   "Elige a alguien que pueda hacer algo con tu idea y dale una razón para que le importe."
+  ],
+  [
+   "M01113",
+   "Divulgarlo no hace aceptable redactar sin autorización.",
+   "Declarar que usaste IA no hace aceptable que la IA redacte sin autorización."
+  ],
+  [
+   "M01162",
+   "¿Te sentirías mejor con menos tiempo?",
+   "¿Te sentirías mejor con un discurso más corto?"
+  ],
+  [
+   "M01278",
+   "Hace que todo el discurso sea más fuerte",
+   "Sube el volumen de todo el discurso"
+  ],
+  [
+   "M01369",
+   "La redacción estudiantil",
+   "Quien edita el periódico estudiantil"
+  ],
+  [
+   "M01380",
+   "Un ensayo de 75 segundos enumera diez objetos. ¿Qué cambio ayuda a conocer a la persona?",
+   "Al ensayar 75 segundos sobre su casillero, alguien enumera diez objetos. ¿Qué cambio ayuda más a que la clase conozca a esa persona?"
+  ],
+  [
+   "M01384",
+   "Conservar la diapositiva y contar tres historias.",
+   "Conservar la diapositiva y contar tres historias breves."
+  ],
+  [
+   "M01443",
+   "Voz · proyectar hacia atrás",
+   "Voz · proyectar hacia el fondo del salón"
+  ]
+ ],
+ "data/learn/u1-ethical-communication.json": [
+  [
+   "M02806",
+   "Escribes tu propio párrafo, pides retroalimentación gramatical, decides cómo revisarlo y declaras el uso.",
+   "Escribes tu propio párrafo, pides retroalimentación gramatical, luego decides cómo corregirlo y declaras que usaste la herramienta."
+  ]
+ ],
+ "data/learn/u1-speaking-way.json": [
+  [
+   "MN10",
+   "Pide a tu compañero que elija una destreza de PVLEGS que usaste bien y otra que puedes mejorar. Ensaya de nuevo y cambien de turno.",
+   "Pide a tu compañero que elija una habilidad de PVLEGS que usaste bien y otra que puedes mejorar. Ensaya de nuevo concentrándote en esa última y luego cambien de turno."
+  ]
+ ],
+ "data/learn/u1-transactional-communication.json": [
+  [
+   "M03148",
+   "personas inclinan la cabeza al",
+   "personas ladean la cabeza al"
+  ],
+  [
+   "M03130",
+   "Esa respuesta falta en el modelo lineal.",
+   "Esa retroalimentación del público falta en el modelo lineal."
+  ],
+  [
+   "M03156",
+   "Retroalimentación que envía un mensaje nuevo",
+   "Retroalimentación que también envía un mensaje nuevo"
+  ],
+  [
+   "M03181",
+   "texto o con un radio portátil. En",
+   "texto o con un walkie-talkie. En"
+  ]
+ ],
+ "js/checklist.js": [
+  [
+   "M05144",
+   "L(\"Due\", \"Fecha\")",
+   "L(\"Due\", \"Fecha límite\")"
+  ],
+  [
+   "M05155",
+   "Fecha:",
+   "Fecha límite:"
+  ]
+ ],
+ "data/studio.json": [
+  [
+   "M03562",
+   "Otro dibujo (cambien de papel)",
+   "Otro dibujo (cambien de rol)"
+  ],
+  [
+   "M03634",
+   "«Este objeto representa ___ porque ___».",
+   "«Este/Esta ___ representa ___ porque ___»."
+  ],
+  [
+   "M00496",
+   "Jordan dice: «Después de la tormenta, el arroyo se hizo más ancho». ¿Qué movimiento ayudaría al público a imaginar el cambio?",
+   "Jordan dice: «Después de la tormenta, el arroyo angosto se hizo más ancho». ¿Qué movimiento ayudaría al público a imaginar el cambio?"
+  ],
+  [
+   "M00515",
+   "El resultado y la fuente solo si alguien pregunta.",
+   "Primero el resultado, y la fuente solo si alguien pregunta."
+  ],
+  [
+   "M03438",
+   "Di o escribe en inglés un detalle que Jordan compartió, sin hacer suposiciones sobre él.",
+   "Di o escribe un detalle que Jordan compartió, sin hacer suposiciones sobre él. Puedes responder en tu idioma."
+  ],
+  [
+   "M03438 EN",
+   "Say or write one detail Jordan shared, without adding a guess about him.",
+   "Say or write one detail Jordan shared, without adding a guess about him. You may respond in your primary language."
+  ],
+  [
+   "M03439",
+   "Practica en inglés tu propia presentación de una oración, en voz alta o por escrito.",
+   "Practica tu propia presentación de una oración, en voz alta o por escrito. Puedes responder en tu idioma."
+  ],
+  [
+   "M03439 EN",
+   "Practice your own one-sentence introduction, aloud or in writing.",
+   "Practice your own one-sentence introduction, aloud or in writing. You may respond in your primary language."
+  ],
+  [
+   "M03453",
+   "Di o escribe en inglés qué significa con tus propias palabras y luego da un ejemplo ficticio.",
+   "Di o escribe qué significa con tus propias palabras y luego da un ejemplo ficticio. Puedes responder en tu idioma."
+  ],
+  [
+   "M03453 EN",
+   "Say or write what it means in your own words, then give a fictional example.",
+   "Say or write what it means in your own words, then give a fictional example. You may respond in your primary language."
+  ]
+ ],
+ "finding-your-voice.html": [
+  [
+   "M04052",
+   "Elige a quienes se parezcan a ti o comparte tu propia razón.",
+   "Elige a las personas con quienes te identifiques o comparte tu propia razón."
+  ],
+  [
+   "M04154",
+   "Se aprobó un autobús más tarde. Solo saldrá si diez estudiantes se comprometen a usarlo. ¿Quién debe decidir ahora?",
+   "Se aprobó un autobús que saldrá más tarde. Solo saldrá si diez estudiantes se comprometen a usarlo. ¿Quién debe decidir ahora?"
+  ],
+  [
+   "M04159",
+   "¿Qué encuesta ayuda a prever la demanda de un autobús más tarde?",
+   "¿Qué encuesta predice mejor la demanda de un autobús que salga más tarde?"
+  ]
+ ],
+ "index.html": [
+  [
+   "M04207",
+   "Tres objetos con conexiones personales",
+   "Tres objetos con algunas conexiones personales"
+  ],
+  [
+   "M04245",
+   "Gancho, tres partes claras (de dónde eres, un interés, una meta), final memorable",
+   "Gancho, tres historias conectadas de tu casillero, final memorable"
+  ],
+  [
+   "M04251",
+   "Muestra el objeto y lo explica con claridad; revela algo real sobre ti",
+   "Diapositiva con 10 objetos o más. Tres historias explican qué significan para ti."
+  ],
+  [
+   "English introduction",
+   "A grabs attention with a quotation and a surprise.",
+   "B grabs attention with a quotation and a surprise."
+  ],
+  [
+   "R05903",
+   "Día de Family Advocacy y día libre",
+   "Día de Apoyo y Orientación a las Familias y día libre"
+  ]
+ ],
+ "js/app.js": [
+  [
+   "M04570",
+   "Duke nunca da respuestas, nunca habla sobre una grabación o un temporizador y nunca tapa tu trabajo.",
+   "Duke nunca da respuestas, nunca habla mientras suena una grabación o corre un temporizador y nunca tapa tu trabajo."
+  ]
+ ],
+ "js/learn.js": [
+  [
+   "M05923",
+   "Usa la palabra retroalimentación para explicar cómo una ceja levantada cambió lo que dijo el hablante.",
+   "Usa la palabra retroalimentación para explicar cómo una ceja levantada cambió lo que el orador dijo después."
+  ],
+  [
+   "M00023",
+   "Analizas el razonamiento de quien habla y explicas cómo las pruebas respaldan su mensaje.",
+   "Analizas el razonamiento de quien habla y explicas qué tan bien la evidencia respalda su mensaje."
+  ],
+  [
+   "M05790",
+   "Busca la letra que trata del ritmo con el que hablas.",
+   "Busca la letra que indica qué tan rápido o despacio hablas."
+  ],
+  [
+   "M05815",
+   "Escribes tu propio párrafo, pides retroalimentación de gramática y luego decides cómo revisarlo.",
+   "Escribes tu propio párrafo, pides retroalimentación de gramática y luego decides qué cambios hacerle."
+  ],
+  [
+   "M06538",
+   "· Para después de 1.3",
+   "· Detente después de 1.3"
+  ],
+  [
+   "M06545",
+   "Muestra tu plan y tres historias antes de pasar a 1.4.",
+   "Muéstrale a tu profesor el plan de tu casillero y tres historias antes de pasar a 1.4."
+  ],
+  [
+   "M06615",
+   "Digo cada paso en voz alta para que un compañero lo siga.",
+   "Digo cada paso con claridad para que un compañero pueda seguirlo."
+  ]
+ ],
+ "js/lesson79.js": [
+  [
+   "M05923",
+   "Usa la palabra retroalimentación para explicar cómo una ceja levantada cambió lo que dijo el hablante.",
+   "Usa la palabra retroalimentación para explicar cómo una ceja levantada cambió lo que el orador dijo después."
+  ],
+  [
+   "M06776",
+   "Jordan cree que el gesto es un saludo y lo confirma.",
+   "Jordan cree que el gesto es un saludo y luego pregunta para comprobarlo."
+  ],
+  [
+   "M06778",
+   "Completa la frase",
+   "Intenta decirlo"
+  ],
+  [
+   "M06786",
+   "¿Qué ayuda a ubicar el problema?",
+   "¿Qué ayuda más a encontrar el malentendido?"
+  ],
+  [
+   "M06797",
+   "Jo ya puede empezar a solas. ¿Qué ensayo añade el menor reto con público?",
+   "Jo ya puede decir su inicio a solas. ¿Qué ensayo le añade el reto más pequeño con público?"
+  ],
+  [
+   "M06812",
+   "Citar la encuesta al dar la cifra.",
+   "Nombrar la encuesta de la biblioteca al dar la cifra."
+  ],
+  [
+   "M06832",
+   "Una herramienta de traducción propone «Reparamos doce bicicletas y transformamos el barrio».",
+   "Una herramienta de traducción propone «We repaired twelve bicycles and transformed our neighborhood» (Reparamos doce bicicletas y transformamos nuestro barrio)."
+  ],
+  [
+   "M06881",
+   "Elige detalles que quieras compartir.",
+   "Elige detalles que sea seguro compartir."
+  ],
+  [
+   "M06903",
+   "Revísalo mencionando la fuente.",
+   "Dilo otra vez, ahora mencionando la fuente en voz alta."
+  ],
+  [
+   "M06906",
+   "¿Trabajas a solas? Escribe las instrucciones, oculta el original, dibuja y compara.",
+   "¿Trabajas a solas? Escribe las instrucciones, oculta el original, dibuja según tus palabras y compara."
+  ],
+  [
+   "MN15",
+   "Practica con un compañero, por tu cuenta o con la forma de comunicación que hayas acordado con tu docente, sin necesidad de hablar en voz alta.",
+   "Practica con un compañero o por tu cuenta. Si acordaste con tu profesor otra forma de comunicarte, úsala."
+  ]
+ ],
+ "js/vocab-standalone.js": [
+  [
+   "M06776",
+   "Jordan cree que el gesto es un saludo y lo confirma.",
+   "Jordan cree que el gesto es un saludo y luego pregunta para comprobarlo."
+  ],
+  [
+   "M06778",
+   "Completa la frase",
+   "Intenta decirlo"
+  ]
+ ],
+ "js/word-practice.js": [
+  [
+   "M06776",
+   "Jordan cree que el gesto es un saludo y lo confirma.",
+   "Jordan cree que el gesto es un saludo y luego pregunta para comprobarlo."
+  ],
+  [
+   "M06778",
+   "Completa la frase",
+   "Intenta decirlo"
+  ]
+ ],
+ "js/unitreview.js": [
+  [
+   "M07707",
+   "Empezar el grupo de práctica",
+   "Empezar la serie de práctica"
+  ],
+  [
+   "M07705",
+   "Cambió tu nivel, así que ese grupo sin terminar se dejó de lado. Empieza un grupo nuevo para este nivel.",
+   "Cambió tu ruta, así que esa serie sin terminar se dejó de lado. Empieza una serie nueva para esta ruta."
+  ]
+ ],
+ "locker55.html": [
+  [
+   "M07964",
+   "El borrador se guarda en este navegador y dispositivo. Si lo compartes, borra tu texto después de entregarlo.",
+   "El borrador se guarda en este navegador y dispositivo. Si compartes el dispositivo, borra tu texto después de entregarlo."
+  ],
+  [
+   "M08012",
+   "Ambos lo eligieron por la independencia.",
+   "Ambos lo eligieron para representar su independencia."
+  ],
+  [
+   "M08013",
+   "Ambos lo eligieron por su barrio.",
+   "Ambos lo eligieron para honrar a su barrio."
+  ],
+  [
+   "M08082",
+   "Al terminar, para aquí. Muestra el plan de tu casillero y explica",
+   "Detente aquí al terminar. Muéstrale a tu profesor el plan de tu casillero y explícale"
+  ]
+ ],
+ "my-speeches.html": [
+  [
+   "M08115",
+   "Oratoria　·　Secundaria",
+   "Oratoria · Preparatoria"
+  ],
+  [
+   "M08120",
+   "Secundaria",
+   "Preparatoria"
+  ],
+  [
+   "Rubric dictionary",
+   "const data=",
+   "const rubricES173={\"Introduction\":\"Introducción\",\"Hook; says what we will learn and why it is useful; previews steps\":\"Gancho; dice qué aprenderemos y por qué es útil; anticipa los pasos\",\"All parts present; hook or reason could be stronger\":\"Todas las partes presentes; el gancho o la razón podrían ser más fuertes\",\"One part missing\":\"Falta una parte\",\"Two or more parts missing\":\"Faltan dos o más partes\",\"No introduction\":\"Sin introducción\",\"Steps\":\"Pasos\",\"4–6 steps in order, explained so clearly the audience could repeat them\":\"De 4 a 6 pasos en orden, explicados con tanta claridad que la audiencia podría repetirlos\",\"Steps in order; one or two unclear\":\"Pasos en orden; uno o dos no son claros\",\"Steps out of order or several unclear\":\"Pasos fuera de orden o varios no son claros\",\"Hard to follow\":\"Difícil de seguir\",\"No steps\":\"Sin pasos\",\"Props & Demonstration\":\"Materiales y demostración\",\"Real props shown at every step; easy for everyone to see\":\"Materiales reales mostrados en cada paso; fáciles de ver para todos\",\"Props used well; visibility issues at times\":\"Buen uso de los materiales; a veces difíciles de ver\",\"Props used for only part of it\":\"Materiales usados solo en una parte\",\"Props barely used\":\"Casi no usa materiales\",\"No props\":\"Sin materiales\",\"Audience Can Follow\":\"El público puede seguir los pasos\",\"Checks in with the audience and repeats key steps\":\"Se comunica con la audiencia y repite los pasos clave\",\"Mostly easy to follow\":\"Mayormente fácil de seguir\",\"Rushed in places\":\"Apresurado en algunas partes\",\"Not followable\":\"Imposible de seguir\",\"Source\":\"Fuente\",\"1 credible source named aloud\":\"1 fuente confiable nombrada en voz alta\",\"Source named, credibility unclear\":\"Fuente nombrada, credibilidad poco clara\",\"Source listed but not said aloud\":\"Fuente en la lista, pero no dicha en voz alta\",\"Source not credible\":\"Fuente no confiable\",\"No source\":\"Sin fuente\",\"Conclusion\":\"Conclusión\",\"Reviews the steps; shows the finished result; strong close\":\"Repasa los pasos; muestra el resultado final; cierre fuerte\",\"All parts present; close could be stronger\":\"Todas las partes presentes; el cierre podría ser más fuerte\",\"Ends abruptly\":\"Termina de golpe\",\"No conclusion\":\"Sin conclusión\",\"Audience Connection & Preparation\":\"Conexión con el público y preparación\",\"Connects with the whole room; notes and slides used only as reminders; clearly rehearsed\":\"Conecta con todo el salón; notas y diapositivas usadas solo como recordatorio; claramente ensayado\",\"Connects with the audience; reads from slides or notes at times\":\"Conecta con la audiencia; a veces lee de las diapositivas o notas\",\"Reads from slides or notes for much of the speech\":\"Lee de las diapositivas o notas durante gran parte del discurso\",\"Reads almost entirely; little eye contact\":\"Lee casi todo; poco contacto visual\",\"Did not present\":\"No presentó\",\"Voice\":\"Voz\",\"Easy to hear and well paced; varied tone; few fillers\":\"Se escucha bien y con buen ritmo; tono variado; pocas muletillas\",\"Audible; pace or fillers slightly distracting\":\"Se escucha; el ritmo o las muletillas distraen un poco\",\"Hard to hear at times, rushed, or many fillers\":\"A veces difícil de escuchar, apresurado o con muchas muletillas\",\"Too quiet or too fast for much of the speech\":\"Demasiado bajo o rápido durante gran parte del discurso\",\"Confidence & Engagement\":\"Confianza y conexión\",\"Confident posture and gestures; connects with the audience\":\"Postura y gestos seguros; conecta con la audiencia\",\"Mostly confident; some fidgeting or flat moments\":\"Mayormente seguro; algunos movimientos nerviosos o momentos sin energía\",\"Nervous habits distract; low energy\":\"Los hábitos nerviosos distraen; poca energía\",\"Little confidence or connection with the audience\":\"Poca confianza o conexión con la audiencia\",\"Time (3–5 min)\":\"Tiempo (3–5 min)\",\"3:00–5:00\":\"3:00–5:00\",\"2:45–2:59 or 5:01–5:15\":\"2:45–2:59 o 5:01–5:15\",\"2:30–2:44 or 5:16–5:30\":\"2:30–2:44 o 5:16–5:30\",\"2:00–2:29 or 5:31–6:00\":\"2:00–2:29 o 5:31–6:00\",\"Under 2:00 or over 6:00\":\"Menos de 2:00 o más de 6:00\",\"Clarity in English\":\"Claridad en inglés\",\"In English and easy to follow throughout. Accents are never scored; home-language names, quotes, or cultural terms are welcome\":\"En inglés y fácil de seguir todo el tiempo. El acento nunca se califica; se aceptan nombres, citas o términos culturales en el idioma materno\",\"In English; a few unclear words or informal phrases cause brief confusion\":\"En inglés; algunas palabras poco claras o frases informales causan breve confusión\",\"Some sections not in English, or parts are hard to follow even with context\":\"Algunas partes no están en inglés, o son difíciles de seguir aun con contexto\",\"Much of the speech not in English or hard to follow\":\"Gran parte del discurso no está en inglés o es difícil de seguir\",\"Given entirely in another language\":\"Presentado completamente en otro idioma\",\"Clear Structure\":\"Estructura clara\",\"Hook, setting, build-up, turning point, resolution, and lesson are all clear and in order\":\"El gancho, el ambiente, lo que va creciendo, el momento decisivo, el desenlace y la lección son claros y están en orden\",\"All parts present; one is thin or a little out of order\":\"Están todas las partes; una es débil o está un poco fuera de orden\",\"Some parts missing; the story is hard to follow at times\":\"Faltan algunas partes; a veces cuesta seguir la historia\",\"Little structure; events feel random\":\"Poca estructura; los sucesos parecen al azar\",\"No story\":\"Sin historia\",\"Engaging Storytelling\":\"Narración atractiva\",\"Vivid details (sights, sounds, feelings) and some dialogue pull us into the moment\":\"Detalles vívidos (lo que se ve, se oye y se siente) y algo de diálogo nos meten en el momento\",\"Good details; a few parts are told instead of shown\":\"Buenos detalles; algunas partes se cuentan en vez de mostrarse\",\"Mostly summary; few details\":\"Casi todo es resumen; pocos detalles\",\"Very general; hard to picture\":\"Muy general; difícil de imaginar\",\"No storytelling\":\"Sin narración\",\"Focus & Purpose\":\"Enfoque y propósito\",\"Every part builds to one clear point or lesson\":\"Cada parte lleva a una idea o lección clara\",\"Clear point; a few side details wander\":\"Idea clara; algunos detalles se desvían\",\"The point is unclear or comes out of nowhere\":\"La idea no es clara o aparece de la nada\",\"No clear point\":\"Sin una idea clara\",\"No content\":\"Sin contenido\",\"Up to 30 seconds short or long\":\"Hasta 30 segundos de menos o de más\",\"31–60 seconds short or long\":\"31 a 60 segundos de menos o de más\",\"More than a minute short or long, or unfinished\":\"Más de un minuto de menos o de más, o sin terminar\",\"Poise\":\"Aplomo\",\"Calm and in control; recovers smoothly from slips\":\"Tranquilo y en control; se recupera con facilidad de los errores\",\"Mostly calm; a few nervous habits\":\"Casi siempre tranquilo; algunos hábitos nerviosos\",\"Nervous habits distract at times\":\"Los hábitos nerviosos distraen a veces\",\"Nervous habits distract most of the time\":\"Los hábitos nerviosos distraen casi todo el tiempo\",\"Easy to hear; pace, pauses, and tone match the story’s mood\":\"Fácil de oír; el ritmo, las pausas y el tono van con el ánimo de la historia\",\"Audible; tone or pace could vary more\":\"Se oye; el tono o el ritmo podrían variar más\",\"Hard to hear at times, or rushed\":\"A veces difícil de oír, o apresurado\",\"Life\":\"Expresividad\",\"Real feeling and energy; we feel what you felt\":\"Sentimiento y energía reales; sentimos lo que sentiste\",\"Some expression; a few flat moments\":\"Algo de expresión; algunos momentos sin vida\",\"Mostly flat\":\"Casi todo sin expresión\",\"Little expression\":\"Poca expresión\",\"Eye Contact & Gestures\":\"Contacto visual y gestos\",\"Looks at the whole room; natural gestures help tell the story; card used only as a reminder\":\"Mira a todo el salón; los gestos naturales ayudan a contar la historia; usa la tarjeta solo como recordatorio\",\"Good eye contact; looks at the card at times\":\"Buen contacto visual; a veces mira la tarjeta\",\"Reads the card for much of the speech; few gestures\":\"Lee la tarjeta en gran parte del discurso; pocos gestos\",\"Reads almost entirely\":\"Lee casi todo\",\"Personal Insight\":\"Reflexión personal\",\"Shares a thoughtful lesson about how the experience changed you\":\"Comparte una lección profunda sobre cómo te cambió la experiencia\",\"Shares a lesson; it could go deeper\":\"Comparte una lección; podría ser más profunda\",\"The lesson is very general (“I learned a lot”)\":\"La lección es muy general (“Aprendí mucho”)\",\"Lesson missing or unclear\":\"Falta la lección o no es clara\",\"No reflection\":\"Sin reflexión\",\"Preparation & Effort\":\"Preparación y esfuerzo\",\"Clearly rehearsed; Story Builder plan complete and turned in\":\"Se nota el ensayo; plan del Constructor de historias completo y entregado\",\"Rehearsed; plan mostly complete\":\"Ensayado; plan casi completo\",\"Some rehearsal; plan partly done\":\"Algo de ensayo; plan a medias\",\"Little rehearsal; no plan\":\"Poco ensayo; sin plan\",\"Not prepared\":\"Sin preparación\",\"Hooks the audience; clear thesis and side; previews all 3 arguments\":\"Capta a la audiencia; tesis y postura claras; anticipa los 3 argumentos\",\"All three parts present; hook or preview could be stronger\":\"Las tres partes presentes; el gancho o el adelanto podrían ser más fuertes\",\"One part missing or unclear\":\"Falta una parte o no es clara\",\"Two or more parts missing or unclear\":\"Faltan dos o más partes o no son claras\",\"Arguments & Evidence\":\"Argumentos y evidencia\",\"All 3 have a claim, cited evidence, explanation, and why it matters; logos, ethos, pathos used well\":\"Los 3 tienen afirmación, evidencia citada, explicación y por qué importa; buen uso de logos, ethos y pathos\",\"All 3 present with all three appeals; a few parts or one appeal thin\":\"Los 3 presentes con los tres recursos; algunas partes o un recurso son débiles\",\"Only 2 developed, evidence weak for one, or only two appeals used\":\"Solo 2 desarrollados, evidencia débil en uno, o solo se usan dos recursos\",\"Mostly opinion with little evidence; appeals unclear\":\"Mayormente opinión con poca evidencia; recursos poco claros\",\"No arguments\":\"Sin argumentos\",\"Counterargument & Rebuttal\":\"Contraargumento y refutación\",\"Strongest opposing view stated fairly; rebuttal backed by evidence\":\"La postura contraria más fuerte se presenta de forma justa; refutación apoyada con evidencia\",\"View and rebuttal present; evidence thin\":\"Postura y refutación presentes; evidencia débil\",\"View stated; rebuttal weak or unsupported\":\"Postura presentada; refutación débil o sin apoyo\",\"Mentioned only in passing\":\"Solo se menciona de pasada\",\"Not included\":\"No se incluye\",\"Signals ending, restates thesis, summarizes all 3, strong clincher\":\"Indica el final, reafirma la tesis, resume los 3, cierre contundente\",\"All parts present; clincher could be stronger\":\"Todas las partes presentes; el cierre podría ser más contundente\",\"Ends abruptly or two or more parts missing\":\"Termina de golpe o faltan dos o más partes\",\"Visuals & Slide Design\":\"Imágenes y diseño de diapositivas\",\"3 sourced visuals that prove points; key-word slides; no errors or [brackets]\":\"3 imágenes con fuente que prueban los puntos; diapositivas con palabras clave; sin errores ni [corchetes]\",\"Visuals support arguments; minor wordiness or errors\":\"Las imágenes apoyan los argumentos; algo de exceso de texto o errores menores\",\"Visuals loosely connected or unsourced; text-heavy slides\":\"Imágenes poco relacionadas o sin fuente; diapositivas con mucho texto\",\"Visuals missing or slides hard to read\":\"Faltan imágenes o las diapositivas son difíciles de leer\",\"No slides\":\"Sin diapositivas\",\"References\":\"Referencias\",\"3+ credible sources in correct APA; every idea and quote credited\":\"3+ fuentes confiables en APA correcto; cada idea y cita tiene crédito\",\"3 credible sources; minor APA errors or one missed credit\":\"3 fuentes confiables; errores menores de APA o falta un crédito\",\"2 sources, several APA errors, or several missed credits\":\"2 fuentes, varios errores de APA o faltan varios créditos\",\"1 source, or sources not credible\":\"1 fuente, o fuentes no confiables\",\"No references\":\"Sin referencias\",\"Confidence & Persuasiveness\":\"Confianza y poder de persuasión\",\"Confident posture and gestures; sounds convinced and convincing\":\"Postura y gestos seguros; suena convencido y convincente\",\"Nervous habits distract; low persuasive energy\":\"Los hábitos nerviosos distraen; poca energía persuasiva\",\"Hooks the audience; clear thesis; previews all 3 main points\":\"Capta a la audiencia; tesis clara; anticipa los 3 puntos principales\",\"Main Points & Information\":\"Puntos principales e información\",\"3 clear main points with accurate facts, examples, or stories that teach something new\":\"3 puntos principales claros con datos, ejemplos o historias precisos que enseñan algo nuevo\",\"3 main points; some support thin\":\"3 puntos principales; algo de apoyo es débil\",\"Only 2 developed, or facts vague\":\"Solo 2 desarrollados, o datos vagos\",\"Mostly general statements\":\"Mayormente afirmaciones generales\",\"No main points\":\"Sin puntos principales\",\"Sources & Oral Citations\":\"Fuentes y citas orales\",\"3 credible sources in APA; every source named aloud\":\"3 fuentes confiables en formato APA y todas se nombran en voz alta\",\"3 sources; minor APA errors or one missed oral citation\":\"3 fuentes; errores menores de APA o falta una cita oral\",\"2 sources, or several missed citations\":\"2 fuentes, o faltan varias citas\",\"1 source, or not credible\":\"1 fuente, o no confiable\",\"No sources\":\"Sin fuentes\",\"Signals the end, restates thesis, summarizes, strong closing line\":\"Indica el final, reafirma la tesis, resume, frase final fuerte\",\"All parts present; closing could be stronger\":\"Todas las partes presentes; el cierre podría ser más fuerte\",\"3+ visuals that teach; key-word slides; no errors\":\"3+ imágenes que enseñan; diapositivas con palabras clave; sin errores\",\"Visuals support points; minor wordiness or errors\":\"Las imágenes apoyan los puntos; algo de exceso de texto o errores menores\",\"Visuals loosely connected or text-heavy slides\":\"Imágenes poco relacionadas o diapositivas con mucho texto\"};\nconst data="
+  ],
+  [
+   "Rubric name",
+   "es&&n===3&&r.name==='Sources & Oral Citations'?'Fuentes y citas orales':r.name",
+   "es?(rubricES173[r.name]||r.name):r.name"
+  ],
+  [
+   "Rubric levels",
+   "es&&n===3&&r.name==='Sources & Oral Citations'?({10:'3 fuentes confiables en APA; todas se nombran en voz alta',8:'3 fuentes; errores menores de APA o una cita oral omitida',6:'2 fuentes o varias citas omitidas',4:'1 fuente o fuente no confiable',0:'Sin fuentes'})[p]:x",
+   "es?(rubricES173[x]||x):x"
+  ],
+  [
+   "Rubric instructions",
+   "Elige un nivel para revisar tu trabajo. Los criterios originales están en inglés. No se envía una nota.",
+   "Elige un nivel para revisar tu trabajo. No se envía ninguna calificación."
+  ]
+ ],
+ "ad-detective.html": [
+  [
+   "M00023",
+   "Analizas el razonamiento de quien habla y explicas cómo las pruebas respaldan su mensaje.",
+   "Analizas el razonamiento de quien habla y explicas qué tan bien la evidencia respalda su mensaje."
+  ]
+ ],
+ "confidence.html": [
+  [
+   "M00196",
+   "Abre la presentación. Revisa imágenes, enlaces y permisos. Guarda una copia.",
+   "Abre las diapositivas en modo de presentación. Revisa imágenes, enlaces y permisos. Guarda una copia."
+  ]
+ ],
+ "data/learn/card-checks/u1.json": [
+  [
+   "M00390",
+   "Explicarle cómo funciona normalmente la clase y hacerlo a tu manera.",
+   "Explicarle cómo funciona normalmente la clase y hacerlo de esa manera."
+  ],
+  [
+   "M00496",
+   "Jordan dice: «Después de la tormenta, el arroyo se hizo más ancho». ¿Qué movimiento ayudaría al público a imaginar el cambio?",
+   "Jordan dice: «Después de la tormenta, el arroyo angosto se hizo más ancho». ¿Qué movimiento ayudaría al público a imaginar el cambio?"
+  ],
+  [
+   "M00515",
+   "El resultado y la fuente solo si alguien pregunta.",
+   "Primero el resultado, y la fuente solo si alguien pregunta."
+  ]
+ ],
+ "data/learn/objective-checks.json": [
+  [
+   "M00999",
+   "Navegar por el Speaking Lab, explicar las expectativas de la clase e identificar cómo el respeto ayuda.",
+   "Navegar por el Speaking Lab, explicar las expectativas de la clase e identificar cómo el respeto favorece el aprendizaje."
+  ],
+  [
+   "M01011",
+   "Explicar cómo los símbolos representan ideas, distinguir denotación y connotación, y cómo el contexto influye.",
+   "Explicar cómo los símbolos representan ideas, distinguir la denotación de la connotación y explicar cómo el contexto influye en el significado."
+  ],
+  [
+   "M01020",
+   "Explicar nuestras expectativas y tomar decisiones que protejan el aprendizaje de todos.",
+   "Explicar nuestras expectativas y tomar decisiones que protejan el derecho de todos a aprender."
+  ],
+  [
+   "M01023",
+   "Llegas a un informe municipal por un blog. La cifra viene del informe. ¿Qué mención permite comprobarla?",
+   "Lees un informe municipal que encontraste por un enlace en un blog. La cifra viene del informe. ¿Qué crédito en voz alta le permite al público encontrar la fuente?"
+  ]
+ ],
+ "data/learn/scenarios/u1-meeting1.json": [
+  [
+   "M01533",
+   "Cerrar una computadora que no se usa y escuchar en silencio.",
+   "Cerrar una computadora que no tiene que ver con el discurso y escuchar en silencio."
+  ]
+ ],
+ "data/learn/skills/u1-communication-barriers.json": [
+  [
+   "M01611",
+   "«…a la izquierda del cuadrado, a la misma altura».",
+   "«…a la izquierda del cuadrado, de la misma altura que el cuadrado»."
+  ]
+ ],
+ "data/learn/skills/u1-ethical-communication.json": [
+  [
+   "M01773",
+   "Un texto todavía demasiado parecido al original.",
+   "Un texto todavía demasiado parecido al original para considerarlo propio"
+  ],
+  [
+   "M01814",
+   "Citar en voz alta al científico o el estudio.",
+   "Citar en voz alta a la científica o el estudio."
+  ],
+  [
+   "M01842",
+   "No sabes si la IA también puede hacer el esquema de tu discurso.",
+   "No sabes si también se permite que la IA haga el esquema de tu discurso."
+  ]
+ ],
+ "data/learn/skills/u1-keyword-rehearsal.json": [
+  [
+   "M01875",
+   "Usar un esquema breve para ensayar de forma improvisada pero preparada.",
+   "Usar un esquema breve para ensayar de forma extemporánea."
+  ],
+  [
+   "M01883",
+   "¿Qué es la presentación improvisada pero preparada?",
+   "¿Qué es la expresión extemporánea?"
+  ],
+  [
+   "M01888",
+   "La presentación improvisada pero preparada consiste en hablar con preparación, notas breves y palabras flexibles: ni leer ni improvisar.",
+   "La expresión extemporánea consiste en hablar con preparación, con notas breves y sin un texto fijo: no es leer ni improvisar."
+  ],
+  [
+   "M01898",
+   "Nada, porque las fuentes solo deben aparecer en tus diapositivas",
+   "Nada, porque basta con que las fuentes aparezcan en tus diapositivas"
+  ],
+  [
+   "M01979",
+   "Al ensayar, un estudiante acorta tanto una pista que la estadística cambia de 42 % a «casi la mitad». ¿Qué aconseja la lección?",
+   "Al ensayar, un estudiante acorta tanto una pista que la estadística cambia de 42 % a «más o menos la mitad». ¿Qué aconseja la lección?"
+  ],
+  [
+   "M01984",
+   "Las pistas pueden cambiar, pero la evidencia debe seguir siendo exacta: 42 % no es «casi la mitad».",
+   "Las pistas pueden cambiar, pero la evidencia debe seguir siendo exacta: 42 % no es «más o menos la mitad»."
+  ]
+ ],
+ "data/learn/skills/u1-respectful-audience.json": [
+  [
+   "M02067",
+   "Dejar de escuchar, porque ya no estás de acuerdo.",
+   "Dejar de escuchar, ya que de todos modos no estás de acuerdo."
+  ]
+ ],
+ "data/learn/skills/u1-symbols-and-meaning.json": [
+  [
+   "M02330",
+   "Evitar usar su nombre por completo",
+   "No usar nunca su nombre"
+  ],
+  [
+   "M02339",
+   "No se usó ningún símbolo, solo un lugar",
+   "No se usó ningún símbolo, solo el nombre de un lugar"
+  ],
+  [
+   "M02350",
+   "«callado» después de una discusión.",
+   "«callado» después de una sola conversación en clase."
+  ],
+  [
+   "M02382",
+   "Sus connotaciones cambian por la experiencia",
+   "Sus connotaciones son distintas por la experiencia"
+  ]
+ ],
+ "data/learn/skills/u1-transactional-communication.json": [
+  [
+   "M02497",
+   "En desacuerdo: el público sí envía retroalimentación que el orador puede usar.",
+   "En desacuerdo, porque el público envía retroalimentación que el orador puede usar."
+  ],
+  [
+   "M02499",
+   "No estar de acuerdo, porque los discursos no tienen contexto.",
+   "En desacuerdo, porque los discursos no tienen contexto."
+  ],
+  [
+   "M02526",
+   "Solo quien envía crea el significado, no quien escucha, en ningún caso.",
+   "Solo quien envía crea el significado, no quien escucha."
+  ]
+ ],
+ "data/learn/u1-classroom-orientation.json": [
+  [
+   "M02576",
+   "groserías, insultos racistas ni",
+   "groserías, insultos discriminatorios ni"
+  ],
+  [
+   "M02584",
+   "Si alguien te agrede verbalmente a ti o a otro estudiante:",
+   "Si alguien te ataca a ti o a otro estudiante:"
+  ],
+  [
+   "M02610",
+   "evita conversaciones y expresiones que distraigan",
+   "evita conversaciones aparte y gestos que distraigan"
+  ],
+  [
+   "M02616",
+   "Para ir al baño de forma habitual, espera un momento adecuado, levanta la mano o pregunta al profesor, recibe permiso",
+   "Para ir al baño cuando no es urgente, espera un momento adecuado, levanta la mano o pide permiso al profesor, espera a que te lo dé"
+  ],
+  [
+   "M02617",
+   "No se dan pases habituales durante",
+   "No se dan pases para salidas no urgentes durante"
+  ],
+  [
+   "M02629",
+   "los plazos del trimestre y semestre",
+   "los plazos de cada periodo de calificaciones (quarter) y de cada semestre"
+  ],
+  [
+   "M02668",
+   "prepárate para los controles de asistencia",
+   "prepárate para cuando pasen lista"
+  ],
+  [
+   "M02668",
+   "plan individual de asistencia",
+   "plan individual de apoyo"
+  ]
+ ],
+ "data/learn/u1-communication-barriers.json": [
+  [
+   "M02714",
+   "un triángulo vertical de tamaño parecido",
+   "un triángulo con la punta hacia arriba, de tamaño parecido"
+  ]
+ ],
+ "data/learn/u1-delivery-fundamentals.json": [
+  [
+   "M02763",
+   "Decir todas las oraciones con prisa y sin pausas.",
+   "Di todas las oraciones con prisa, al mismo ritmo y sin pausas."
+  ]
+ ],
+ "data/learn/u1-speech-anxiety.json": [
+  [
+   "M03020",
+   "Practicar solo en silencio leyendo las diapositivas.",
+   "Practicar únicamente en silencio, leyendo las diapositivas."
+  ]
+ ],
+ "js/beta.js": [
+  [
+   "M04714",
+   "Tengo diez segundos para hablar del almuerzo escolar. ¿Qué preparo?",
+   "Tengo diez segundos para preparar una respuesta sobre el almuerzo escolar. ¿Qué debo planear?"
+  ]
+ ],
+ "js/certificates.js": [
+  [
+   "M05084",
+   "Imprimir en la escuela: usa Imprimir. Usa el estilo para imprimir con poca tinta.",
+   "Imprimir en la escuela: usa Imprimir. Ese botón ya usa el estilo de poca tinta."
+  ]
+ ],
+ "js/skillscore.js": [
+  [
+   "M07205",
+   "lección. Lección completa. Seguir",
+   "lección. Dominio demostrado. Seguir"
+  ],
+  [
+   "M07252",
+   "\"Mastery demonstrated.\", \"Lección completa.\"",
+   "\"Mastery demonstrated.\", \"Dominio demostrado.\""
+  ]
+ ],
+ "js/student.js": [
+  [
+   "M07480",
+   "Este sitio no puede comprobar si se hizo un diario, a mano o escrito. El Sr. Bennett lo revisa.",
+   "Este sitio no puede comprobar si se hizo un diario, a mano o en la computadora. El Sr. Bennett lo revisa."
+  ]
+ ],
+ "js/studio.js": [
+  [
+   "M07609",
+   "Dije «por encima de la línea». Mi compañero dibujó el círculo sobre ella. ¿Qué le pregunto?",
+   "Dije «por encima de la línea». Mi compañero dibujó el círculo justo en la línea. ¿Qué le pregunto?"
+  ]
+ ],
+ "js/research.js": [
+  [
+   "English backup",
+   "use “Back up or move my progress”",
+   "use “Back up my progress”"
+  ],
+  [
+   "Spanish backup",
+   "usa “Copiar o mover mi progreso”",
+   "usa “Copiar mi progreso”"
+  ]
+ ],
+ "js/course.js": [
+  [
+   "R11627",
+   "Se les devuelven al finalizar la jornada escolar.",
+   "Se les devuelven al finalizar la jornada escolar. Los teléfonos celulares no forman parte de la clase."
+  ],
+  [
+   "R11628",
+   "Computadoras: deben permanecer cerradas",
+   "Debe permanecer cerrada"
+  ]
+ ],
+ "js/calendar.js": [
+  [
+   "District calendar",
+   "      const pd = PD.test(r), closure =",
+   "      // District 2026–27 calendar. Preserve the no-school range in scheduling and\n      // distinguish the evening, conference day and following day in the calendar.\n      if (r === \"Family Advocacy Day and non-duty day\" && [\"2026-10-22\",\"2027-02-11\"].includes(a) && b === addDays(a,1)) {\n        const eve = addDays(a,-1);\n        if(eve>=first) add({id:\"family-\"+eve,date:eve,cat:\"class\",type:\"family\",title:{en:\"Family Advocacy Night (after school)\",es:\"Noche de Apoyo y Orientación a las Familias (después de clases)\"}});\n        const note={en:\"No school for students.\",es:\"No hay clases para estudiantes.\"};\n        add({id:\"off-\"+a,date:a,cat:\"noschool\",type:\"family\",title:{en:\"Family Advocacy Day (morning and afternoon)\",es:\"Día de Apoyo y Orientación a las Familias (mañana y tarde)\"},note});\n        add({id:\"off-\"+b,date:b,cat:\"noschool\",type:\"holiday\",title:note});\n        continue;\n      }\n      const pd = PD.test(r), closure ="
+  ],
+  [
+   "Family event label",
+   "holiday: [\"Holiday or break\"",
+   "family: [\"Family Advocacy\", \"Apoyo y Orientación a las Familias\"], holiday: [\"Holiday or break\""
+  ]
+ ]
+};
+ for(const [file,rows] of Object.entries(fixes173))edit(file,s=>{
+   for(const [id,from,to] of rows){
+     if(!s.includes(from)){
+       if(s.includes(to))continue;
+       throw Error('Spanish review: missing '+id+' in '+file);
+     }
+     s=s.replaceAll(from,()=>to);
+   }
+   if(file.endsWith('.json'))JSON.parse(s);
+   return s;
+ });
+ const journals173={
+ "j06": {
+  "focus": "Análisis del público y normas para escuchar y dar comentarios",
+  "prompt": "Vas a dar la misma charla de dos minutos sobre tu juego favorito a un grupo de tercer grado y luego a quien dirige tu escuela. Menciona dos cosas que cambiarías para cada público y explica por qué.",
+  "share": "Tu compañero propone un tercer público. Di qué cambiarías para ese grupo.",
+  "frames": [
+   "Para ___, cambiaría ___ porque ___."
+  ],
+  "vocab": [
+   "análisis del público",
+   "datos demográficos",
+   "características psicográficas"
+  ]
+ },
+ "j07": {
+  "focus": "Elección del tema, inscripción para el Mes de la Herencia y evaluación de fuentes",
+  "prompt": "Menciona a dos personas que consideras para tu discurso del Mes de la Herencia. Para cada una, escribe lo que ya sabes y una pregunta que quieras investigar. ¿Dónde evitarías buscar respuestas y por qué?",
+  "share": "Comparte tu primera opción y tu pregunta. Tu compañero te hará otra pregunta para saber más.",
+  "frames": [
+   "Quiero aprender ___ sobre ___.",
+   "No confiaría en ___ porque ___."
+  ],
+  "vocab": [
+   "tema",
+   "fuente confiable",
+   "fuente poco confiable"
+  ]
+ },
+ "j08": {
+  "focus": "Introducción a Gale y búsqueda avanzada",
+  "prompt": "Un sitio web sobre la persona que elegiste no indica autor ni fecha. Una entrada de referencia de Gale incluye ambos datos. ¿En cuál confiarías más para tu discurso? Escribe dos preguntas que deberías hacerte sobre cualquier fuente. (Universidad: ¿qué aporta el filtro «Peer-Reviewed»?)",
+  "share": "Comparen sus preguntas. Anota una que no tenías antes.",
+  "frames": [
+   "Confiaría más en ___ porque ___."
+  ],
+  "vocab": [
+   "credibilidad",
+   "autor",
+   "fecha de publicación",
+   "revisado por especialistas"
+  ]
+ },
+ "j09": {
+  "focus": "Referencias en formato APA y citas orales",
+  "prompt": "Practica con esta fuente ficticia: la historiadora Dra. Elena Ruiz, Journal of Community History, 2021. Escribe cómo la citarías en voz alta durante un discurso. Explica por qué le importa al público conocer la preparación o experiencia de quien aporta la información.",
+  "share": "Di tu cita en voz alta. Tu compañero verifica si mencionas quién es la persona, qué experiencia tiene, dónde publicó la información y cuándo.",
+  "frames": [
+   "Según ___, especialista en ___, en ___ (___), …"
+  ],
+  "vocab": [
+   "cita oral",
+   "formación y experiencia",
+   "APA 7",
+   "referencia"
+  ]
+ },
+ "j10": {
+  "focus": "Investigación y verificación de fuentes",
+  "prompt": "¿Qué dato sobre la persona que elegiste te ha sorprendido más hasta ahora? Nombra la fuente y explica cómo podrías confirmar el dato con otra fuente.",
+  "share": "Explica el dato a tu compañero en 30 segundos. Incluye una cita oral.",
+  "frames": [
+   "Me sorprendió que ___. Puedo confirmarlo si ___."
+  ],
+  "vocab": [
+   "verificar",
+   "lectura lateral",
+   "evidencia"
+  ]
+ },
+ "j11": {
+  "focus": "Tesis, ideas principales y formas de organización",
+  "prompt": "Escribe una tesis para tu discurso del Mes de la Herencia que anticipe tres ideas principales. ¿Te conviene más organizarlas en orden cronológico o por temas? ¿Por qué?",
+  "share": "Lee tu tesis una vez. Tu compañero repite las tres ideas sin mirar. Si no puede, aclara la tesis.",
+  "frames": [
+   "Mi tesis es ___. Elegí organizar las ideas por ___ porque ___."
+  ],
+  "vocab": [
+   "tesis",
+   "ideas principales",
+   "cronológico",
+   "por temas"
+  ]
+ },
+ "j12": {
+  "focus": "Esquemas para preparar y presentar un discurso y uso de evidencia",
+  "prompt": "Elige una idea principal. Anota un dato, un ejemplo o un testimonio que la respalde. ¿Qué tipo de evidencia tiene más fuerza para este público y por qué?",
+  "share": "Lee tu evidencia. Tu compañero identifica de qué tipo es.",
+  "frames": [
+   "Mi evidencia más sólida es ___ porque ___."
+  ],
+  "vocab": [
+   "datos",
+   "ejemplos",
+   "testimonio",
+   "esquema de preparación",
+   "esquema para hablar"
+  ]
+ },
+ "j-u2-flex": {
+  "focus": "Entrega del trabajo de investigación",
+  "prompt": "Compara tu trabajo de investigación y esquema con los requisitos. En la universidad, revisa la bibliografía anotada y el esquema de preparación. ¿Qué parte está mejor lograda y cuál necesita un ajuste más antes de entregarla?",
+  "share": "Intercambien un consejo para mejorar el trabajo de cada uno.",
+  "frames": [
+   "Mi parte más sólida es ___. Todavía tengo que ___."
+  ],
+  "vocab": [
+   "requisito",
+   "revisión"
+  ]
+ },
+ "j13": {
+  "focus": "Introducción al discurso informativo y ejemplo",
+  "prompt": "¿En qué se diferencia un discurso informativo de uno persuasivo? Menciona algo que hizo quien habló en el ejemplo de hoy para enseñar al público en vez de convencerlo.",
+  "share": "Comparen sus respuestas. Acuerden una regla para mantener el propósito informativo.",
+  "frames": [
+   "Quien informa ___, mientras que quien persuade ___."
+  ],
+  "vocab": [
+   "informativo",
+   "persuasivo",
+   "propósito"
+  ]
+ },
+ "j14": {
+  "focus": "Introducción, conclusión, transiciones y primer borrador del gancho",
+  "prompt": "Escribe dos ganchos para tu discurso del Mes de la Herencia. El primero debe ser una pregunta y el segundo, un dato sorprendente o una historia breve. ¿Cuál funciona mejor y por qué?",
+  "share": "Lee ambos ganchos. Tu compañero elige uno y explica por qué.",
+  "frames": [
+   "Mi mejor gancho es ___ porque ___."
+  ],
+  "vocab": [
+   "gancho",
+   "transición",
+   "expresión que guía al público",
+   "conclusión"
+  ]
+ },
+ "j15": {
+  "focus": "Diapositivas sobre los primeros años, raíces, logros, desafíos y legado",
+  "prompt": "De los desafíos que superó la persona que elegiste, ¿cuál recordará más tu público? Explica cómo se relaciona con su legado.",
+  "share": "Describe el desafío en dos oraciones. Tu compañero te dice qué recordaría.",
+  "frames": [
+   "___ superó ___ y eso influyó en su legado porque ___."
+  ],
+  "vocab": [
+   "legado",
+   "logro",
+   "idea principal"
+  ]
+ },
+ "j16": {
+  "focus": "Cómo contar historias en un discurso informativo",
+  "prompt": "Elige una idea principal. Planea cómo ilustrarla en tres oraciones con un momento de la vida de la persona que elegiste. Cuenta qué pasó, por qué importó y qué demuestra.",
+  "share": "Cuenta la historia en 30 segundos.",
+  "frames": [
+   "Un momento que demuestra ___ es cuando ___."
+  ],
+  "vocab": [
+   "anécdota",
+   "narración",
+   "detalle vívido"
+  ]
+ },
+ "j17": {
+  "focus": "Apoyos visuales y diapositiva de referencias",
+  "prompt": "Describe el apoyo visual que usarás para una idea principal. ¿Cómo ayudará al público a entenderla? ¿Cómo citarás su fuente en la diapositiva y en voz alta?",
+  "share": "Tu compañero plantea una pregunta que el apoyo visual debería responder.",
+  "frames": [
+   "Este apoyo visual ayuda porque ___. Voy a citar la fuente así: ___."
+  ],
+  "vocab": [
+   "apoyo para la presentación",
+   "cita",
+   "diapositiva de referencias"
+  ]
+ },
+ "j18": {
+  "focus": "Ensayo con compañeros y revisión",
+  "prompt": "Anota el comentario más útil que recibiste en el ensayo y el cambio que harás. Si diste comentarios, ¿qué los hizo útiles?",
+  "share": "Agradece a un compañero un comentario específico que te dio en el ensayo o dale un comentario concreto a alguien con quien aún no hayas trabajado.",
+  "frames": [
+   "El comentario más útil fue ___. Cambiaré ___."
+  ],
+  "vocab": [
+   "retroalimentación",
+   "revisión",
+   "control del tiempo"
+  ],
+  "alt": "Escribe sobre los comentarios que diste en vez de los que recibiste."
+ },
+ "j19": {
+  "focus": "Discursos, reflexión y celebración",
+  "prompt": "Nombra a una persona sobre la que aprendiste gracias al discurso de un compañero y un dato que recordarás. ¿Qué hizo que fuera fácil aprender de ese discurso?",
+  "share": "Compartan sus datos. Busquen una conexión entre las dos personas de las que aprendieron.",
+  "frames": [
+   "Aprendí que ___ porque quien habló ___."
+  ],
+  "vocab": [
+   "impacto",
+   "organización",
+   "forma de presentar"
+  ]
+ },
+ "j-u3-flex": {
+  "focus": "Ensayo final",
+  "prompt": "¿En qué parte de tu discurso es más probable que te pases del tiempo o que algo salga mal? Escribe qué quitarás o qué harás si eso ocurre.",
+  "share": "Intercambien sus planes alternativos.",
+  "frames": [
+   "Si pasa ___, haré ___."
+  ],
+  "vocab": [
+   "límite de tiempo",
+   "imprevisto"
+  ]
+ },
+ "j20": {
+  "focus": "Formas de presentar un discurso y ejemplo de expresión extemporánea",
+  "prompt": "Compara leer un discurso palabra por palabra con hablar de forma extemporánea, es decir, con preparación y notas breves. ¿Qué resulta más fácil para quien habla? ¿Qué es mejor para el público? Explica.",
+  "share": "Tu compañero defiende la otra postura durante 30 segundos. Respóndele.",
+  "frames": [
+   "La expresión extemporánea es mejor para el público porque ___."
+  ],
+  "vocab": [
+   "extemporáneo",
+   "manuscrito",
+   "memorizado",
+   "improvisado"
+  ]
+ },
+ "j21": {
+  "focus": "Lenguaje claro y concreto y expresiones que guían al público",
+  "prompt": "Reescribe esta instrucción para que cualquiera pueda seguirla: «Pon algo de eso y mézclalo un rato». Usa cantidades exactas, acciones precisas y al menos una palabra que indique el orden de los pasos.",
+  "share": "Lee tu versión. Tu compañero representa las acciones. Aclara las instrucciones que no se entendieron.",
+  "frames": [
+   "Primero, ___. Después, ___. Por último, ___."
+  ],
+  "vocab": [
+   "lenguaje concreto",
+   "indicador de orden",
+   "secuencia"
+  ]
+ },
+ "j22": {
+  "focus": "Elección de un proceso, reglas para los materiales y planificación de los pasos",
+  "prompt": "Enumera los pasos del proceso que vas a demostrar. ¿Cuál podría confundir más al público y cómo lo mostrarás con claridad?",
+  "share": "Guía a tu compañero por el paso más difícil. Tu compañero te hará una pregunta.",
+  "frames": [
+   "El paso más difícil es ___, así que voy a ___."
+  ],
+  "vocab": [
+   "proceso",
+   "material de apoyo",
+   "demostración"
+  ],
+  "alt": "Elige cualquier proceso de la vida diaria."
+ },
+ "j23": {
+  "focus": "Preparación de diapositivas y ensayo con materiales",
+  "prompt": "¿Qué podría fallar con los materiales durante tu discurso? Escribe un plan alternativo para cada problema.",
+  "share": "Intercambien sus planes alternativos. Elige una idea de tu compañero para probarla.",
+  "frames": [
+   "Si ___ se rompe o falla, voy a ___."
+  ],
+  "vocab": [
+   "imprevisto",
+   "ensayo"
+  ]
+ },
+ "j24": {
+  "focus": "Discursos y reflexión",
+  "prompt": "Describe la demostración más fácil de seguir sin nombrar a quien la presentó. ¿Qué hizo que los pasos fueran claros? Menciona un hábito que usarás en tu discurso narrativo.",
+  "share": "Comparte el hábito. Tu compañero añade uno propio.",
+  "frames": [
+   "Los pasos quedaron claros porque ___. Seguiré ___."
+  ],
+  "vocab": [
+   "claridad",
+   "ritmo",
+   "contacto visual"
+  ]
+ },
+ "j25": {
+  "focus": "Por qué funcionan las historias, narraciones y anécdotas (7.2, 8.2)",
+  "prompt": "¿Por qué recordamos mejor las historias que una lista de datos? Usa una idea de «The Magical Science of Storytelling».",
+  "share": "Cada uno comparte una razón. Pónganse de acuerdo sobre cuál es la más convincente.",
+  "frames": [
+   "Recordamos las historias porque ___."
+  ],
+  "vocab": [
+   "narración",
+   "anécdota",
+   "memoria"
+  ]
+ },
+ "j26": {
+  "focus": "Elección de una historia y planificación del arco narrativo",
+  "prompt": "Anota tres momentos que te hayan enseñado algo y que te sientas a gusto compartiendo. ¿Cuál tiene el punto de cambio más claro?",
+  "share": "Comparte solo la enseñanza de la historia. Reserva los detalles para ti.",
+  "frames": [
+   "El punto de cambio ocurre cuando ___. La enseñanza es ___."
+  ],
+  "vocab": [
+   "arco narrativo",
+   "punto de cambio",
+   "enseñanza"
+  ],
+  "alt": "Inventa un personaje y tres momentos de su vida."
+ },
+ "j27": {
+  "focus": "Detalles vívidos para mostrar lo que pasó al contar una historia",
+  "prompt": "Reescribe «Sentía nervios» para que el público pueda ver y oír lo que pasó. Usa al menos dos sentidos.",
+  "share": "Lee tu nueva versión. Tu compañero identifica los sentidos que usaste.",
+  "frames": [
+   "Para mostrar ___, describí ___."
+  ],
+  "vocab": [
+   "mostrar en vez de decir",
+   "detalle sensorial",
+   "lenguaje vívido"
+  ]
+ },
+ "j28": {
+  "focus": "Discursos narrativos",
+  "prompt": "¿Qué puede hacer quien escucha para que otra persona se sienta segura al contar una historia real? Menciona dos acciones y algo que nunca debería hacer.",
+  "share": "Elijan una acción que ambos realizarán hoy.",
+  "frames": [
+   "Quien escucha con respeto ___ y nunca ___."
+  ],
+  "vocab": [
+   "público respetuoso",
+   "empatía",
+   "confidencialidad"
+  ]
+ },
+ "j29": {
+  "focus": "Cierre de discursos, reflexión y comentarios entre compañeros",
+  "prompt": "¿Qué técnica narrativa te llamó la atención esta semana y por qué funcionó? Describe la técnica sin compartir detalles privados de la persona.",
+  "share": "Comparte la técnica. Tu compañero dice dónde podría usarla.",
+  "frames": [
+   "La técnica de ___ funcionó porque ___."
+  ],
+  "vocab": [
+   "técnica",
+   "ritmo",
+   "pausa"
+  ],
+  "alt": "Usa una historia de una película, un libro o una serie."
+ },
+ "j30": {
+  "focus": "Ethos, pathos y logos en un anuncio",
+  "prompt": "Piensa en un anuncio que hayas visto hace poco. ¿Qué recurso persuasivo usó más? ¿Fue justo usarlo así con el público?",
+  "share": "Describe el anuncio. Tu compañero intenta identificar el recurso antes de que lo nombres.",
+  "frames": [
+   "El anuncio usó ___ cuando ___. Me pareció justo o injusto porque ___."
+  ],
+  "vocab": [
+   "ethos",
+   "pathos",
+   "logos"
+  ],
+  "alt": "Usa un caso de Ad Detective."
+ },
+ "j31": {
+  "focus": "Pregunta de ProCon o, en la universidad, problema local y secuencia de Monroe",
+  "prompt": "Escribe dos preguntas debatibles que podrías defender. En la universidad, identifica un problema local y a la persona con poder para resolverlo. Para cada propuesta, escribe la razón más convincente para estar en desacuerdo contigo.",
+  "share": "Tu compañero elige la pregunta que más le gustaría escuchar en un debate.",
+  "frames": [
+   "Alguien podría estar en desacuerdo porque ___."
+  ],
+  "vocab": [
+   "afirmación",
+   "debatible",
+   "persona que toma la decisión"
+  ]
+ },
+ "j32": {
+  "focus": "Tesis y tres argumentos o, en la universidad, problema y persona que decide",
+  "prompt": "Escribe tu postura en una oración y enumera tres razones. ¿Cuál necesita más evidencia y de qué tipo?",
+  "share": "Lee tu postura. Tu compañero dice qué razón le convenció más.",
+  "frames": [
+   "Creo que ___ porque ___, ___ y ___."
+  ],
+  "vocab": [
+   "tesis",
+   "razón",
+   "evidencia"
+  ]
+ },
+ "j33": {
+  "focus": "Investigación en Gale",
+  "prompt": "¿Qué convencería más a alguien que no está de acuerdo contigo: estadísticas, testimonios de especialistas o ejemplos? ¿Por qué?",
+  "share": "Explica tu elección. Tu compañero pone en duda tu argumento y pide pruebas.",
+  "frames": [
+   "Una persona escéptica confiaría en ___ porque ___."
+  ],
+  "vocab": [
+   "estadística",
+   "testimonio de especialistas",
+   "persona escéptica"
+  ]
+ },
+ "j34": {
+  "focus": "Razonamiento lógico y falacias",
+  "prompt": "Identifica la falacia: «Todos en la escuela tienen estos zapatos, así que tú también los necesitas». Explica por qué falla el razonamiento y reescribe la frase como un argumento justo.",
+  "share": "Lee tu nueva versión. Tu compañero comprueba que incluya una razón válida.",
+  "frames": [
+   "Esta falacia es ___ porque ___. Una versión justa sería ___."
+  ],
+  "vocab": [
+   "falacia",
+   "apelación a la mayoría",
+   "razonamiento"
+  ]
+ },
+ "j35": {
+  "focus": "Detección de falacias y preparación de diapositivas para los argumentos",
+  "prompt": "¿Cuál de tus tres argumentos es el más sólido en este momento? Identifica la evidencia que lo respalda y revisa qué falacia podrías cometer.",
+  "share": "Presenta tu mejor argumento en 30 segundos. Tu compañero señala cualquier punto débil.",
+  "frames": [
+   "Mi argumento más sólido es ___ y lo respalda ___."
+  ],
+  "vocab": [
+   "argumento",
+   "respaldo",
+   "falacia lógica"
+  ]
+ },
+ "j36": {
+  "focus": "Contraargumento y respuesta",
+  "prompt": "Escribe el argumento más sólido en contra de tu postura. Luego escribe una respuesta respetuosa que lo refute.",
+  "share": "Tu compañero lee el contraargumento y tú respondes en voz alta.",
+  "frames": [
+   "Algunas personas sostienen que ___. Sin embargo, ___."
+  ],
+  "vocab": [
+   "contraargumento",
+   "respuesta",
+   "refutación"
+  ]
+ },
+ "j37": {
+  "focus": "Apoyos visuales, diapositiva de referencias, conclusión y petición concreta para la universidad",
+  "prompt": "Escribe dos cierres memorables. Uno debe invitar a actuar y el otro debe dejar una imagen clara en la mente. ¿Cuál se adapta mejor a tu público? En la universidad, indica a quién le pides que haga qué y para cuándo.",
+  "share": "Presenta tu mejor cierre. Tu compañero lo califica del 1 al 5 y explica por qué.",
+  "frames": [
+   "Mi cierre es ___ porque mi público ___."
+  ],
+  "vocab": [
+   "cierre memorable",
+   "llamado a la acción",
+   "visualización"
+  ]
+ },
+ "j38": {
+  "focus": "Ensayo con compañeros, revisión e integridad académica",
+  "prompt": "¿Qué comentario produjo el mayor cambio en tu discurso? ¿Cómo seguiste las reglas de la clase sobre fuentes e inteligencia artificial al preparar este discurso?",
+  "share": "Comparte tu cambio más importante. Tu compañero comparte el suyo.",
+  "frames": [
+   "El cambio más importante fue ___ porque ___."
+  ],
+  "vocab": [
+   "revisión",
+   "integridad académica",
+   "atribución"
+  ],
+  "alt": "Escribe sobre los comentarios que diste."
+ },
+ "j39": {
+  "focus": "Discursos y reflexión sobre el semestre",
+  "prompt": "Vuelve a leer el diario 1. ¿Cómo cambió tu idea de lo que significa hablar bien en público? Menciona una habilidad que has mejorado y otra que seguirás practicando.",
+  "share": "Comparte tu avance. Tu compañero menciona un momento del semestre en que lo notó.",
+  "frames": [
+   "Al principio pensaba ___. Ahora sé ___."
+  ],
+  "vocab": [
+   "crecimiento",
+   "reflexión",
+   "meta"
+  ],
+  "alt": "Reflexiona sobre cómo suele progresar un estudiante a lo largo del curso."
+ }
+};
+ edit('data/journals.json',s=>{
+   const data=JSON.parse(s);
+   data.$comment='Spanish journal prompts for Modules 2–6 included on preview. Fluent review pending.';
+   for(const [id,translations] of Object.entries(journals173)){
+     const j=data.journals.find(x=>x.id===id);
+     for(const [field,value] of Object.entries(translations)){
+       if(!j?.[field]?.en || (Array.isArray(value)&&value.length!==j[field].en.length))throw Error('Journal mismatch '+id+' '+field);
+       j[field].es=value;
+     }
+     j.status.es='draft';
+   }
+   return JSON.stringify(data,null,2);
+ });
  // Run the same validation used when opening the generated lessons. A file check alone missed a timing regression.
  const guide167=readFileSync(join(site,'js/learn.js'),'utf8'),end167=guide167.indexOf('  var api = { core: core'),start167=guide167.lastIndexOf('(function (root) {',guide167.indexOf('var SCHEMA = 1;'));
  if(start167<0||end167<=start167)throw Error('Preview lesson validator could not be loaded');
