@@ -4213,8 +4213,9 @@
           var complete = skill ? !!(g.met && g.by) : !!rec.finished;
           return { lesson: x.lesson, L: x.L, pid: x.pid, requirement: skill ? "skill" : "cards", complete: complete, by: skill ? (complete ? g.by : null) : (complete ? "cards" : null), gate: g, rec: rec };
         });
-        var extra=Number(n)===6&&pth==="hs"?1:0, finished=0;
+        var extra=Number(n)===6&&pth==="hs"?2:0, finished=0;
         if(extra)try{finished=JSON.parse(root.localStorage.getItem("speaking-lab.bitzer.lesson.1")||"{}").done?1:0}catch(_){}
+        if(extra)try{if(JSON.parse(root.localStorage.getItem("speaking-lab.two-voices.62")||"{}").earned)finished++}catch(_){}
         return { total: lessons.length+extra, done: lessons.filter(function (r) { return r.complete; }).length+finished, lessons: lessons };
       });
     }
@@ -4229,7 +4230,8 @@
   var state={};try{state=JSON.parse(localStorage.getItem("speaking-lab.bitzer.lesson.1")||"{}")||{}}catch(_){}
   var label=es?"¿Por qué hablar ahora?":"Why Speak Now?";
   var mark=state.done?(es?" · Completada":" · Complete"):state.i?(es?" · Continuar":" · Resume"):"";
-  return '<li data-notr><a class="cm-maplink mw-link" href="why-speak-now.html?'+q.toString().replace(/&/g,"&amp;")+'">6.1 · '+label+mark+'</a></li><li data-notr><span class="cm-maplink" style="display:block;padding:10px 14px" aria-disabled="true">6.2 · '+(es?'El Dr. King y Malcolm X · Próximamente':'Dr. King and Malcolm X · Coming soon')+'</span></li>';
+  var two={};try{two=JSON.parse(localStorage.getItem("speaking-lab.two-voices.62")||"{}")||{}}catch(_){}
+  return '<li data-notr><a class="cm-maplink mw-link" href="why-speak-now.html?'+q.toString().replace(/&/g,"&amp;")+'">6.1 · '+label+mark+'</a></li><li data-notr><a class="cm-maplink mw-link" href="two-voices.html?'+q.toString().replace(/&/g,"&amp;")+'">6.2 · '+(es?'Dos voces, un movimiento · King y Malcolm X':'Two Voices, One Movement · King and Malcolm X')+(two.earned?(es?' · Completada':' · Complete'):two.i?(es?' · Continuar':' · Resume'):'')+'</a></li>';
 }
     function moduleSide(n, curId) {
       var side = $("mw-side"); if (!side) return;
