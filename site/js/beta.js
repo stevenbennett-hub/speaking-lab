@@ -476,7 +476,7 @@
     return home();   // #/modules and everything omitted: the beta home
   }
   root.SLBeta = { catalog47:function(){return LESSONS.slice()}, projectEarned: earned44, allowed: function (h) { return allowed(h); } };   // Dec 16: Resources V2 asks which addresses this review carries
-  var voiceTitles={"u1-transactional-communication":{en:"Are You Listening?",es:"¿Me estás escuchando?"},"u1-classroom-orientation": {"en": "Finding Your Voice", "es": "Encuentra tu voz"}, "u1-respectful-audience": {"en": "Same Words, Different Meanings", "es": "Mismas palabras, distintos significados"}};
+  var voiceTitles={"u1-communication-barriers":{en:"Did My Message Get Through?",es:"¿Se entendió mi mensaje?"},"u1-transactional-communication":{en:"Are You Listening?",es:"¿Me estás escuchando?"},"u1-classroom-orientation": {"en": "Finding Your Voice", "es": "Encuentra tu voz"}, "u1-respectful-audience": {"en": "Same Words, Different Meanings", "es": "Mismas palabras, distintos significados"}};
   var research60={"u2-gale-search-strategies":{num:"2.5",en:"Can I Trust This Source?",es:"¿Puedo confiar en esta fuente?"},"u2-reading-research-notes":{num:"2.6",en:"Find It, Cite It, Say It",es:"Busca, cita y comparte"}};
   function studio43() {
     var next=research60[location.hash.replace(/^#\/concept\//,"").replace(/\/$/,"")];
@@ -518,7 +518,7 @@
     "u1-respectful-audience":[1,"Ask a question to check what a partner means.","Haz una pregunta para aclarar lo que quiere decir tu pareja."],
     "u1-symbols-and-meaning":[5,"Use a digital image to help listeners understand your story.","Usa una imagen digital para ayudar al público a entender tu historia."],
     "u1-transactional-communication":[8,"Use communication terms to explain an exchange.","Usa términos de comunicación para explicar un intercambio."],
-    "u1-communication-barriers":[1,"Clarify directions and respond to a partner’s feedback.","Aclara instrucciones y responde a los comentarios de tu pareja."],
+    "u1-communication-barriers":[1,"Use feedback to clarify your story and check the outcome.","Usa la retroalimentación para aclarar tu historia y comprobar el resultado."],
     "u1-delivery-fundamentals":[4,"Use emphasis to make the key detail clear.","Destaca el detalle clave para que quede claro."],
     "u1-speech-anxiety":[4,"Practice a clear opening for your audience. Nerves are never graded.","Practica una introducción clara para tu público. Los nervios no se califican."],
     "u1-speaking-way":[8,"Use precise delivery terms to give a classmate feedback.","Usa términos precisos de expresión oral para dar comentarios a un compañero."],
@@ -917,7 +917,7 @@ function open56(){
   function fixTheory() {
     Array.prototype.forEach.call(doc.querySelectorAll("#sl2 a[href='#/theory']"), function (a) { a.setAttribute("href", "#/resources"); a.setAttribute("data-m1b-lib", ""); });
   }
-  function earned44(id){if(id==='u1-transactional-communication'&&root.SL79?.earned(id))return true;
+  function earned44(id){if((id==='u1-transactional-communication'||id==='u1-communication-barriers')&&root.SL79?.earned(id))return true;
     if(voiceTitles[id])try{return JSON.parse(root.localStorage.getItem('voice-v2:'+id)||'{}').done===true}catch(e){return false}
     if(research60[id]){
       try{var r60=JSON.parse(localStorage.getItem("sl:"+research60[id].num+":split:v1")||sessionStorage.getItem("slpreview:sl:"+research60[id].num+":split:v1")||"null");

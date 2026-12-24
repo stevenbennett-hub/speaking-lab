@@ -14351,6 +14351,25 @@
       },
       "sha256": "77e387f10f57421083168c7d1b9e4252086855feddf3e44639a6c4b7c38fd187",
       "provenance": "Original generated illustration of Maya and Jordan discussing a camera."
+    },
+    {
+      "file": "media/banners/shoes15.webp",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "scope": "Bilingual lesson 1.5 opening banner on the public development preview only",
+        "date": "2026-12-24",
+        "statement": "Approve the 1.5 preview banner"
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "scope": "Bilingual lesson 1.5 opening banner on the public development preview only",
+        "date": "2026-12-24",
+        "statement": "Approve the 1.5 preview banner"
+      },
+      "sha256": "3cf38fea4bd94ba0465939c300c883531b24f4c1ebe8c357fc2bf00ab85108d7",
+      "provenance": "Original generated illustration of Mateo showing Imani his worn running shoes."
     }
   ]
 }

@@ -181,7 +181,7 @@
         return receipt?'<li class="cc-wraprow">'+esc(it.title)+' <code>'+esc(receipt)+'</code></li>':'';
       }
       var S = summary(it.lid, it.ids);
-      if(it.num===1||it.num===2||it.num===4){
+      if(it.num===1||it.num===2||it.num===4||it.num===5){
         var a=it.voice&&it.voice.score;
         if(!it.voice||!it.voice.done||!Array.isArray(a)||a.length!==2)return '';
         var count=(+a[0][1])+(+a[1][1]);
@@ -191,7 +191,7 @@
         return '<li class="cc-wraprow cc-hon" data-cc-codebox data-cc-lesson="' + esc(it.lid) + '"><span>' + esc(s("wrapHon", lang).replace("{t}", it.title)) + '</span><span class="cc-coderow"><code class="cc-code" data-cc-code data-cc-legacy lang="en">' + esc(c0) + '</code> <button type="button" class="btn cc-copy" data-cc-copy>' + esc(s("copy", lang)) + '</button></span><span class="lr-small cc-to">' + esc(s("wrapTo", lang).replace("{where}", assignment(it.lid, lang))) + '</span><span class="sr" role="status" aria-live="polite" data-cc-live></span></li>'; }
       if (!S.answered) return "";
       if (S.answered < S.n) return '<li class="cc-wraprow cc-inc" data-cc-lesson="' + esc(it.lid) + '"><span>' + esc(s("wrapInc", lang).replace("{t}", it.title).replace("{a}", S.answered).replace("{n}", S.n)) + "</span></li>";   // Dec 16: one full code per lesson
-      var c = code((it.num===1||it.num===2||it.num===4)?"M1L0"+it.num+"V2":it.lid, S);
+      var c = code((it.num===1||it.num===2||it.num===4||it.num===5)?"M1L0"+it.num+"V2":it.lid, S);
       return '<li class="cc-wraprow" data-cc-codebox data-cc-lesson="' + esc(it.lid) + '"><span>' + esc(s("wrapRow", lang).replace("{t}", it.title).replace("{r}", S.right).replace("{n}", S.answered)) + (S.fast ? " · " + esc(s("endFast", lang).replace("{f}", S.fast)) : "") + '</span><span class="cc-coderow"><code class="cc-code" data-cc-code lang="en">' + esc(c) + '</code> <button type="button" class="btn cc-copy" data-cc-copy>' + esc(s("copy", lang)) + '</button></span><span class="lr-small cc-to">' + esc(s("wrapTo", lang).replace("{where}", assignment(it.lid, lang))) + '</span><span class="sr" role="status" aria-live="polite" data-cc-live></span></li>'; }).join("");
     return '<section class="cc-end cc-wrap" aria-labelledby="cc-wrap-h"><h3 class="lr-h4" id="cc-wrap-h">' + esc(s("wrapH", lang)) + "</h3>" +
       (rows ? '<ul class="cc-wraplist">' + rows + '</ul><p class="lr-small">' + esc(s("wrapHow", lang)) + '</p><p class="lr-small cc-manual">' + esc(s("manual", lang)) + "</p>" : '<p class="lr-small">' + esc(s("wrapNone", lang)) + "</p>") + howHtml(lang) + '<p class="lr-small cc-priv">' + esc(s("priv", lang)) + "</p></section>";
