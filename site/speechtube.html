@@ -154,7 +154,7 @@ body>header .center-nav a{min-height:44px;display:flex;align-items:center;justif
  <div class="top"><h1 tabindex="-1">Speech<span>Tube</span></h1><div id="banner"></div><p class="rhback" id="rhback" hidden></p><section class="week" id="week" aria-labelledby="weekH"></section></div>
  <div class="floor">
   <section class="set" id="set" data-l="tv">
-   <div class="tv"><div class="bezel"><div class="screen" id="screen">
+   <div id="viewing" style="width:100%;min-width:0" aria-live="polite" tabindex="-1"></div><div class="tv"><div class="bezel"><div class="screen" id="screen">
      <div class="idle"><div><span data-t="insert"></span><small data-t="insert2"></small></div></div>
      <div class="card" id="card"></div><div class="static"></div>
    </div></div><div class="panel" aria-hidden="true"><div class="knob"></div><div class="knob"></div><div class="grill"></div></div></div>
@@ -187,7 +187,7 @@ body>header .center-nav a{min-height:44px;display:flex;align-items:center;justif
  <section class="notes"><div class="in"><details><summary data-t="notesH"></summary><div id="notes"></div></details></div></section>
 </main>
 <button type="button" class="skip" id="skip" data-t="skip"></button><div class="sr" aria-live="polite" id="live"></div>
-<script src="js/page-banner.js?v=1"></script><script src="js/schedule.js?v=99"></script><script src="js/rhetoric.js?v=99"></script><script src="js/speech-week.js?v=99"></script><script>
+<script src="js/lesson-tv.js?v=187" data-notices-only></script><script src="js/page-banner.js?v=1"></script><script src="js/schedule.js?v=99"></script><script src="js/rhetoric.js?v=99"></script><script src="js/speech-week.js?v=99"></script><script>
 /* SpeechTube (preview tab). Pick a tape and it plays on the TV through YouTube's privacy-enhanced player.
    Nothing is requested from YouTube until a student picks a tape. n = caveat, tag = shelf sticker, sec = length in seconds,
    small = the video is on a small channel, read = the text the course already links to. */
@@ -289,14 +289,14 @@ function art(x){
  return `<svg viewBox="0 0 90 120" aria-hidden="true"><rect width="90" height="120" fill="${x.c}"/><path d="${rays}" stroke="#fff" stroke-opacity=".16" stroke-width="5"/><circle cx="45" cy="46" r="15" fill="#14203c"/><path d="M14 120C14 84 30 68 45 68S76 84 76 120Z" fill="#14203c"/><circle cx="68" cy="94" r="19" fill="#fff" stroke="#14203c" stroke-width="2.5"/><g transform="translate(55 81) scale(.65)" fill="#14203c" color="#14203c">${SYM[SYMK[x.k]]||SYM.mic}</g></svg>`;
 }
 const T={
- en:{tv:"TV",shelves:"Shelves",sub:"Where you come to watch speeches. Pick a tape, slide it into the player, and the speech plays on the TV.",insert:"INSERT A TAPE",insert2:"Choose a speech from the shelf",eject:"Eject",skip:"Skip",find:"Search speeches",ph:"Search a speaker, title or year",filter:"Filter",
+ en:{tv:"TV",shelves:"Shelves",sub:"Where you come to watch speeches. Pick a tape, slide it into the player, then press Play on the VCR.",insert:"INSERT A TAPE",insert2:"Choose a speech from the shelf",eject:"Eject",skip:"Skip",find:"Search speeches",ph:"Search a speaker, title or year",filter:"Filter",
   l_en:"English",l_es:"Spanish",from:"Video: {ch} on YouTube",fromRead:"Text: {ch}",watch:"Watch on YouTube ↗",read:"Read the speech ↗",now:"Now playing: {who}",shown:"Tape loaded: {who}",ejected:"Tape ejected",photo:"Photo",photoEdit:"cropped",illus:"Illustrated cover, not a photo of the speaker.",novid:"NO VIDEO YET",
   help:"If playback hasn’t started, press Play. If access is restricted, ask your teacher for an alternative. Your notes stay here.",local:"The TV can’t play videos in this copy of the page. Use the YouTube link.",
   all:"All",course:"In the course",nw:"New picks",esF:"In Spanish",count:"{n} tapes",one:"1 tape",none:"No tapes match. Try another word or choose All.",
   r1:"In the course: Voices of Change",r1d:"Class speeches, oldest to newest.",r2:"New picks in English",r2d:"Oldest to newest by speech date.",r3:"New picks in Spanish",r3d:"Spanish speeches, oldest to newest.",
   notesH:"Sources, video lengths and photo credits",srcH:"Videos",photoH:"Speaker photos",th:["Speech","Channel","Length","Notes"],ph3:["Speaker","Photo by","License","Source"],small:"Small channel, not an official upload.",
   srcP:"Videos stay on YouTube and can change or disappear, so preview a tape before class.",photoP:"All photos come from Wikimedia Commons. Each was cropped and resized; cropped CC BY-SA photos stay under the same license."},
- es:{tv:"Televisor",shelves:"Estantes",sub:"Aquí vienes a ver discursos. Elige una cinta, métela en el reproductor y el discurso se ve en la tele.",insert:"INSERTA UNA CINTA",insert2:"Elige un discurso del estante",eject:"Expulsar",skip:"Saltar",find:"Buscar discursos",ph:"Busca por persona, título o año",filter:"Filtrar",
+ es:{tv:"Televisor",shelves:"Estantes",sub:"Aquí vienes a ver discursos. Elige una cinta, métela en el reproductor y pulsa Reproducir.",insert:"INSERTA UNA CINTA",insert2:"Elige un discurso del estante",eject:"Expulsar",skip:"Saltar",find:"Buscar discursos",ph:"Busca por persona, título o año",filter:"Filtrar",
   l_en:"Inglés",l_es:"Español",from:"Video: {ch} en YouTube",fromRead:"Texto: {ch}",watch:"Ver en YouTube ↗",read:"Leer el discurso ↗",now:"Ahora se reproduce: {who}",shown:"Cinta cargada: {who}",ejected:"Cinta expulsada",photo:"Foto",photoEdit:"recortada",illus:"Portada ilustrada, no es una foto de la persona.",novid:"AÚN SIN VIDEO",
   help:"Si el video no empieza, pulsa Reproducir. Si el acceso está restringido, pide otra opción a tu docente. Tus notas se conservan aquí.",local:"La tele no puede reproducir videos en esta copia de la página. Usa el enlace de YouTube.",
   all:"Todas",course:"En el curso",nw:"Nuevas",esF:"En español",count:"{n} cintas",one:"1 cinta",none:"Ninguna cinta coincide. Prueba otra palabra o elige Todas.",
@@ -480,7 +480,7 @@ function notebook(active){
 }
 function drawNow(){
  notebook(!!TAPES[cur]);
- const x=TAPES[cur],box=$("#now");box.hidden=!x;if(!x){box.innerHTML="";return}
+ const x=TAPES[cur],box=$("#now");$("#viewing").innerHTML=x?window.SLViewing(x.id||x.k,es):"";box.hidden=!x;if(!x){box.innerHTML="";return}
  const p=PHOTOS[x.who],blocked=!$("#now .help")||$("#now .help").hidden;
  $("#card").innerHTML=`<div class="face">${face(x)}</div><div><b>${esc(x.who)}</b><span>${esc(title(x))}</span><span>${esc(meta(x))}</span>${x.id?"":`<span>${esc(L("novid"))}</span>`}</div>`;
  box.innerHTML=`<div class="face">${face(x)}</div><div><h2 tabindex="-1">${esc(x.who)}</h2><p class="t">${esc(title(x))}</p><p>${esc(meta(x))}</p>${x.n?`<p>${esc(two(x.n))}</p>`:""}<p>${esc(L(x.id?"from":"fromRead").replace("{ch}",x.ch))}</p>
@@ -497,7 +497,7 @@ function deck(){
  next.setAttribute("aria-label",next.title=t("Fast forward 10 seconds","Avanzar 10 segundos"));
  const label=rolling()?t("Pause","Pausar"):t("Play","Reproducir");
  b.textContent=(rolling()?"Ⅱ ":"▶︎ ")+label;b.setAttribute("aria-label",label);
- b.disabled=!player?.ready;
+ b.disabled=player?!player.ready:!(canEmbed&&TAPES[cur]?.id&&$("#screen").classList.contains("on"));
  back.disabled=next.disabled=b.disabled||!Number.isFinite(player.time);
 }
 function sendVideo(func,args=[]){
@@ -511,7 +511,7 @@ function jump(seconds){
 }
 $("#rew").onclick=()=>jump(-10);
 $("#ff").onclick=()=>jump(10);
-$("#togglePlay").onclick=()=>sendVideo(rolling()?"pauseVideo":"playVideo");
+$("#togglePlay").onclick=()=>!player&&TAPES[cur]?.id&&canEmbed?playVideo(TAPES[cur]):sendVideo(rolling()?"pauseVideo":"playVideo");
 function stopVideo(){if(!player)return;clearInterval(player.ping);clearTimeout(player.late);player.frame.remove();player=null;deck();$("#screen").classList.remove("video")}
 function playVideo(x){
  stopVideo();
@@ -519,7 +519,7 @@ function playVideo(x){
  f.title=x.who+": "+title(x)+" (YouTube)";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;
  f.referrerPolicy="strict-origin-when-cross-origin";   // YouTube needs the site's address or it answers "Error 153"
  f.src=HOST+"/embed/"+x.id+"?"+new URLSearchParams({autoplay:1,rel:0,playsinline:1,cc_load_policy:1,cc_lang_pref:lg,hl:lg,enablejsapi:1,origin:location.origin});
- player=p;$("#screen").append(f);$("#screen").classList.add("video");
+ player=p;deck();$("#screen").append(f);$("#screen").classList.add("video");
  // Ask the player to report back (its own message format, no extra script): the clock on the VCR, and a help line if it never answers.
  p.ping=setInterval(()=>f.contentWindow&&f.contentWindow.postMessage(JSON.stringify({event:"listening",id:"tv",channel:"widget"}),HOST),500);
  p.late=setTimeout(()=>{if(player===p){clearInterval(p.ping);help(true)}},12000);
@@ -551,12 +551,12 @@ addEventListener("message",e=>{
 function show(focus){
  const x=TAPES[cur],s=$("#screen");s.classList.remove("noise");s.classList.add("on");
  $("#vcr").classList.add("loaded");$("#eject").disabled=false;$("#lcd").textContent=x.id&&canEmbed?"0:00":"TEXT";if(x.id&&!canEmbed)$("#lcd").textContent="LINK";
- drawNow();$("#live").textContent=L(x.id&&canEmbed?"now":"shown").replace("{who}",x.who);
- if(focus)$("#now h2").focus({preventScroll:true});
+ drawNow();deck();$("#live").textContent=L("shown").replace("{who}",x.who);
+ if(focus)$("#viewing").focus({preventScroll:true});
 }
 function eject(quiet){
  if(cur<0)return;stopVideo();cur=-1;$("#screen").classList.remove("on","noise");$("#card").classList.remove("pop");
- $("#vcr").classList.remove("loaded");$("#eject").disabled=true;$("#lcd").textContent="--:--";drawShelf();drawNow();
+ $("#vcr").classList.remove("loaded");$("#eject").disabled=true;$("#lcd").textContent="--:--";drawShelf();drawNow();deck();
  if(!quiet){$("#live").textContent=L("ejected");history.replaceState(null,"",location.pathname+location.search)}
 }
 
@@ -570,7 +570,7 @@ async function load(i){
  if(run){run.skip();$("#slot").classList.remove("open")}
  eject(true);cur=i;const x=TAPES[i],btn=$(`.tape[data-i="${i}"]`);history.replaceState(null,"","#"+x.k);
  const r=run=makeRun(),stale=()=>run!==r||cur!==i,sk=$("#skip"),slot=$("#slot");
- if(reduce.matches||!btn){drawShelf();show(true);$("#set").scrollIntoView({block:"start"});if(x.id&&canEmbed)playVideo(x);run=null;return}
+ if(reduce.matches||!btn){drawShelf();show(true);$("#set").scrollIntoView({block:"start"});run=null;return}
  const slow=!seen;sk.classList.add("show");
  let s=slot.getBoundingClientRect();
  if($("#screen").getBoundingClientRect().top<0||s.top<0||s.bottom>innerHeight){$("#set").scrollIntoView({block:"start",behavior:"smooth"});await r.wait(550)}
@@ -591,7 +591,7 @@ async function load(i){
  $("#screen").classList.add("noise");await r.wait(slow?520:260);if(stale())return;
  show(true);$("#card").classList.toggle("pop",!r.skipped);
  if(!seen){seen=true;try{localStorage.setItem(SEEN,"1")}catch{}}
- if(x.id&&canEmbed){await r.wait(1600);if(stale())return;playVideo(x)}
+ $("#set").scrollIntoView({block:"start"});
  sk.classList.remove("show");run=null;
 }
 

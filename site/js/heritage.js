@@ -148,6 +148,7 @@ const still=x=>btn('<span aria-hidden="true">▶</span>',"play","",`data-id="${x
 function tv(x){
  const v=clip(x);if(!v)return "";
  return `<div class="tv" role="group" aria-labelledby="tv-${x.id}"><p class="tvh"><b>SpeechTube</b> <span id="tv-${x.id}">${clipTitle(x,v)}</span></p>
+ ${window.SLViewing(v.id,es)}
  ${v.linkOnly?p(t("This one plays only on YouTube.","Este video solo se ve en YouTube.")):`<div class="glass" data-tv="${x.id}">${still(x)}</div>`}
  ${v.context?`<p class="tvl"><b>${t("Historical context","Contexto histórico")}</b></p>`:""}<p class="tvl">${v.ch?esc(v.ch)+" · ":""}${clipSec(v)?clock(clipSec(v))+" · ":""}${link("https://www.youtube.com/watch?v="+v.id+(v.start?"&t="+v.start+"s":""),t("Watch on YouTube","Ver en YouTube"))}</p>${v.note?p(two(v.note)):""}${v.long||clipSec(v)>=600?p(t("Long video. Pick a short part to study.","Video largo. Elige una parte breve para estudiar.")):""}
  ${p(`<b>${t("While you watch","Mientras miras")}</b> `+esc(t(`Find one moment that would help classmates understand this person. Could you build a speech around it?`,`Busca un momento que ayude a la clase a entender a esta persona. ¿Podrías basar un discurso en él?`)))}
