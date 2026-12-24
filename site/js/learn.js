@@ -4213,7 +4213,9 @@
           var complete = skill ? !!(g.met && g.by) : !!rec.finished;
           return { lesson: x.lesson, L: x.L, pid: x.pid, requirement: skill ? "skill" : "cards", complete: complete, by: skill ? (complete ? g.by : null) : (complete ? "cards" : null), gate: g, rec: rec };
         });
-        return { total: lessons.length, done: lessons.filter(function (r) { return r.complete; }).length, lessons: lessons };
+        var extra=Number(n)===6&&pth==="hs"?1:0, finished=0;
+        if(extra)try{finished=JSON.parse(root.localStorage.getItem("speaking-lab.bitzer.lesson.1")||"{}").done?1:0}catch(_){}
+        return { total: lessons.length+extra, done: lessons.filter(function (r) { return r.complete; }).length+finished, lessons: lessons };
       });
     }
     api.moduleLessons = moduleLessons; api.moduleEntry = moduleEntry; api.moduleProgress = moduleProgress;
