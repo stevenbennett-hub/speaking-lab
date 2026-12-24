@@ -14218,6 +14218,101 @@
         "statement": "Steven approved the after-school bus scene concept and asked to update the dialogue and picture for 1.1 and get it on the live preview for review. No production approval."
       },
       "provenance": "Generated using the established portraits of Mateo and Maya and the instructor-approved scene outside school. Encoded as WebP."
+    },
+    {
+      "file": "media/learn-studio/voice177-first-day.webp",
+      "sha256": "ec74483767af80fdb302cc55f2e75905c417e84bf2b530ecdb21fa1235744d3c",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.1, card(s) 1 and 3 of the bilingual nine-card redesign on the public development preview only.",
+        "statement": "Steven reviewed the lesson, approved the Card 6 changes and requested publication of this redesign on preview for Duet review. No production release."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.1, card(s) 1 and 3 of the bilingual nine-card redesign on the public development preview only.",
+        "statement": "Steven reviewed the lesson, approved the Card 6 changes and requested publication of this redesign on preview for Duet review. No production release."
+      },
+      "provenance": "Classroom scene generated with the four character references for Finding Your Voice. WebP from the reviewed HTML."
+    },
+    {
+      "file": "media/learn-studio/voice177-camera.webp",
+      "sha256": "f205bea7f740bb844d06ac218088a2cc752de8ec5b9c0d76056f43a405a23a67",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.1, card(s) 3 and 7 of the bilingual nine-card redesign on the public development preview only.",
+        "statement": "Steven reviewed the lesson, approved the Card 6 changes and requested publication of this redesign on preview for Duet review. No production release."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.1, card(s) 3 and 7 of the bilingual nine-card redesign on the public development preview only.",
+        "statement": "Steven reviewed the lesson, approved the Card 6 changes and requested publication of this redesign on preview for Duet review. No production release."
+      },
+      "provenance": "Classroom scene generated with the four character references for Finding Your Voice. WebP from the reviewed HTML."
+    },
+    {
+      "file": "media/learn-studio/voice177-guitar.webp",
+      "sha256": "fdec508746f28e386db5f78bdf6911155a9b0f2f2f154343a6c7fb178afc704c",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.1, card(s) 7 of the bilingual nine-card redesign on the public development preview only.",
+        "statement": "Steven reviewed the lesson, approved the Card 6 changes and requested publication of this redesign on preview for Duet review. No production release."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.1, card(s) 7 of the bilingual nine-card redesign on the public development preview only.",
+        "statement": "Steven reviewed the lesson, approved the Card 6 changes and requested publication of this redesign on preview for Duet review. No production release."
+      },
+      "provenance": "Classroom scene generated with the four character references for Finding Your Voice. WebP from the reviewed HTML."
+    },
+    {
+      "file": "media/learn-studio/voice177-partners.webp",
+      "sha256": "58c8cde667148c90264460d58701758033382e19ede5689c47781d30249bf8a7",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.1, card(s) 9 of the bilingual nine-card redesign on the public development preview only.",
+        "statement": "Steven reviewed the lesson, approved the Card 6 changes and requested publication of this redesign on preview for Duet review. No production release."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.1, card(s) 9 of the bilingual nine-card redesign on the public development preview only.",
+        "statement": "Steven reviewed the lesson, approved the Card 6 changes and requested publication of this redesign on preview for Duet review. No production release."
+      },
+      "provenance": "Classroom scene generated with the four character references for Finding Your Voice. WebP from the reviewed HTML."
+    },
+    {
+      "file": "media/learn-studio/voice177-interview.webp",
+      "sha256": "d183f7527dc9d7c5e131e6bfc7a7f911db84834109ece31c5ad911a5136d946d",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.1, card(s) 4 of the bilingual nine-card redesign on the public development preview only.",
+        "statement": "Steven reviewed the lesson, approved the Card 6 changes and requested publication of this redesign on preview for Duet review. No production release."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.1, card(s) 4 of the bilingual nine-card redesign on the public development preview only.",
+        "statement": "Steven reviewed the lesson, approved the Card 6 changes and requested publication of this redesign on preview for Duet review. No production release."
+      },
+      "provenance": "Mateo café interview image reused from the previous preview."
     }
   ]
 }
