@@ -84,7 +84,7 @@ test('All three entry points target the preview copy',()=>{
 test('Course handoff, saved case and shared theme',()=>{
  const store=new Map([['slpreview:speakup-theme','dark']]);
  const {go,click,ctx}=boot('en',store,'lesson');
- assert.match(go('case/3'),/Back to Lesson 6.7/);
+ assert.match(go('case/3'),/Back to Lesson 6\.9/);
  assert.equal(ctx.document.documentElement.dataset.theme,'dark');
  click({step:'1'});
  assert.match(go(''),/href="#\/case\/3">Continue where you left off/);
@@ -113,7 +113,7 @@ test('Three paired investigations keep native navigation, lesson numbers and cre
  assert.equal(ids.length,13);
  for(let i=6;i<13;i++){
    const id=ids[i],cfg=flow.catalog[id];
-   assert.equal(cfg.num,'6.'+(i+1));
+   assert.equal(cfg.num,'6.'+(i+3));
    if(i<12)assert.equal(cfg.next,ids[i+1]);
    if(i>8)continue;
    const L=JSON.parse(read('data/learn/'+id+'.json'));
@@ -125,7 +125,7 @@ test('Three paired investigations keep native navigation, lesson numbers and cre
    assert.equal(a,2*(i-6)+1);assert.equal(b,a+1);
    s.cases[a]=true;assert.equal(flow.generate(cfg,s),false);
    s.cases[b]=true;assert.equal(flow.generate(cfg,s),true);
-   assert.equal(s.code,'M6L0'+(i+1));
+   assert.equal(s.code,['M6L09','M6L10','M6L11'][i-6]);
  }
 });
 
