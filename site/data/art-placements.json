@@ -14199,6 +14199,25 @@
         "statement": "Steven requested “create the replacement artwork for all the lesson scenes that don’t match their conversations and get them on the live preview for me to review.” Final visual review pending."
       },
       "provenance": "Generated for the lesson conversation using the 1.1 cast reference. WebP for preview."
+    },
+    {
+      "file": "media/learn-studio/after-practice-176.webp",
+      "sha256": "06d750e77a39338d24e66fd4012195d789de746ff4cd925978666022bc2818e2",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.1 introduction in English and Spanish, direct and embedded, public development preview only for instructor review.",
+        "statement": "Steven approved the after-school bus scene concept and asked to update the dialogue and picture for 1.1 and get it on the live preview for review. No production approval."
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-23",
+        "scope": "Lesson 1.1 introduction in English and Spanish, direct and embedded, public development preview only for instructor review.",
+        "statement": "Steven approved the after-school bus scene concept and asked to update the dialogue and picture for 1.1 and get it on the live preview for review. No production approval."
+      },
+      "provenance": "Generated using the established portraits of Mateo and Maya and the instructor-approved scene outside school. Encoded as WebP."
     }
   ]
 }
