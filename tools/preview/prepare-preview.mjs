@@ -182,8 +182,8 @@ export function ready(site){
  .replace(/var present=t\('Introduce yourself to the class and explain your items\..*?;/,'var present=t('+JSON.stringify(task.en)+','+JSON.stringify(task.es)+');'));
  edit('css/app.css',s=>s+'\n#sl2 .sw-line:not(.sw-symgrid .sw-line){grid-column:1/-1!important;min-width:0;overflow-wrap:normal} #sl2 .stk-skilltabs .stk-case{min-width:min(12rem,100%);white-space:normal;overflow-wrap:normal} #sl2 .lesson79 .practice79 input[type=text]{color:inherit;background:transparent;border:1px solid currentColor;max-width:100%}\n');
  const changes=[
- ['Hook, three clear parts (where from, interest, goal), memorable ending','Hook, three connected locker stories, memorable ending','Inicio atractivo, tres historias conectadas y un cierre memorable'],
- ['Object shown and clearly explained; it reveals something real about you','Slide with 10+ items. Three stories explain what the items mean to you.','Diapositiva con 10 objetos o más. Tres historias explican su significado.'],
+ ['Hook, three clear parts (where from, interest, goal), memorable ending','Hook, three connected locker stories, memorable ending','Gancho, tres historias conectadas de tu casillero, final memorable'],
+ ['Object shown and clearly explained; it reveals something real about you','Slide with 10+ items. Three stories explain what the items mean to you.','Diapositiva con 10 objetos o más. Tres historias explican qué significan para ti.'],
  ['Object shown and connected','Three items shown with some personal connections','Tres objetos con conexiones personales'],
  ['Object shown but connection unclear','Some connections need explanation','Falta explicar algunas conexiones'],
  ['Object mentioned, not shown','Objects named with little explanation','Objetos nombrados con poca explicación'],
@@ -902,8 +902,8 @@ function readOriginal(id){`);
   ],
   [
    "M06778",
-   "Completa la frase",
-   "Intenta decirlo"
+   "'Completa la frase':'Try saying it'",
+   "'Intenta decirlo':'Try saying it'"
   ],
   [
    "M06786",
@@ -954,8 +954,8 @@ function readOriginal(id){`);
   ],
   [
    "M06778",
-   "Completa la frase",
-   "Intenta decirlo"
+   "'Completa la frase':'Try saying it'",
+   "'Intenta decirlo':'Try saying it'"
   ]
  ],
  "js/word-practice.js": [
@@ -966,8 +966,8 @@ function readOriginal(id){`);
   ],
   [
    "M06778",
-   "Completa la frase",
-   "Intenta decirlo"
+   "'Completa la frase':'Try saying it'",
+   "'Intenta decirlo':'Try saying it'"
   ]
  ],
  "js/unitreview.js": [
@@ -1245,6 +1245,11 @@ function readOriginal(id){`);
    "M02714",
    "un triángulo vertical de tamaño parecido",
    "un triángulo con la punta hacia arriba, de tamaño parecido"
+  ],
+  [
+   "P017 alt",
+   "Tres dibujos colocan un triángulo vertical",
+   "Tres dibujos colocan un triángulo con la punta hacia arriba"
   ]
  ],
  "data/learn/u1-delivery-fundamentals.json": [
@@ -1335,6 +1340,42 @@ function readOriginal(id){`);
    "Family event label",
    "holiday: [\"Holiday or break\"",
    "family: [\"Family Advocacy\", \"Apoyo y Orientación a las Familias\"], holiday: [\"Holiday or break\""
+  ]
+ ],
+ "data/art-slots.json": [
+  [
+   "R00913",
+   "groserías, insultos racistas ni",
+   "groserías, insultos discriminatorios ni"
+  ]
+ ],
+ "media/learn/u1-communication-barriers/precise-directions.es.svg": [
+  [
+   "P017",
+   "font-size=\"23\" font-weight=\"400\" fill=\"#172E49\">Dibuja un cuadrado y, a su derecha, un triángulo vertical de tamaño parecido.",
+   "font-size=\"21\" font-weight=\"400\" fill=\"#172E49\">Dibuja un cuadrado y, a su derecha, un triángulo con la punta hacia arriba, de tamaño parecido."
+  ]
+ ],
+ "media/learn/u1-classroom-orientation/words-matter.es.svg": [
+  [
+   "P015 desc",
+   "insultos racistas ni",
+   "insultos discriminatorios ni"
+  ],
+  [
+   "P015 line 1",
+   "Sin groserías, insultos racistas</text>",
+   "Sin groserías, insultos</text>"
+  ],
+  [
+   "P015 line 2",
+   "ni expresiones denigrantes en</text>",
+   "discriminatorios ni expresiones</text>"
+  ],
+  [
+   "P015 line 3",
+   ">clase.</text>",
+   ">denigrantes en clase.</text>"
   ]
  ]
 };
