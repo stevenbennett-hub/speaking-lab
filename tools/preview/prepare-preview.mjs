@@ -496,6 +496,98 @@ function readOriginal(id){`);
  edit('index.html',s=>s.replace('</head>','<style>.sw-word,.sw-word *{word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important;white-space:nowrap!important}.sw-word{font-size:clamp(14px,2vw,20px)!important;max-width:100%}</style></head>').replaceAll('Example: Self-Introduction Speech','Example: Introducing yourself'));
  edit('js/beta.js',s=>s.replaceAll('Example: Self-Introduction Speech','Example: Introducing yourself'));
  edit('data/lessons.json',s=>{let r=JSON.parse(s);r.days.w01d1.learn={en:'I can explain an idea to a group and choose three locker stories that show who I am.',es:'Puedo explicar una idea a un grupo y elegir tres historias de mi casillero que muestren quién soy.'};return JSON.stringify(r)});
+ const activities165=function activities165(card,c,step,s,t,save,add,button){
+ const num=c.num,practice=step.type==='practice';
+ function panel(title){let node=add(card,'section','','practice79 lessonTask165');add(node,'h3',title);return node}
+ function status(p){let x=add(p,'p');x.setAttribute('role','status');return x}
+ function choose(p,items,key){
+   const actions=add(p,'div'),out=status(p);
+   const buttons=items.map(([label,reason],i)=>button(actions,label,()=>{s[key]=i;save();sync()}));
+   function sync(){buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(s[key]===i)));out.textContent=items[s[key]]?.[1]||''}
+   sync()
+ }
+ if(num==='1.5'&&practice){
+   let p=panel(t('Draw what you heard','Dibuja lo que escuchaste'));
+   add(p,'p',t('The square stays in the center. Your partner describes a triangle. Pick its position, ask one question, then draw again. Switch roles. Paper works too.','El cuadrado queda en el centro. Tu pareja describe un triángulo. Elige su posición, haz una pregunta y dibuja de nuevo. Cambien de turno. También puedes usar papel.'));
+   const key=add(p,'details');add(key,'summary',t('Speaker only · see the target','Solo para quien habla · ver el modelo'));add(key,'p',t('Place the triangle above and to the right of the square. Start with one clue. Add the other after a question.','Coloca el triángulo arriba y a la derecha del cuadrado. Da una pista. Agrega la otra después de una pregunta.'));
+   const pair=add(p,'div');pair.style.cssText='display:flex;flex-wrap:wrap;gap:1rem';
+   const names=t(['top left','above','top right','left','center','right','bottom left','below','bottom right'],['arriba a la izquierda','arriba','arriba a la derecha','izquierda','centro','derecha','abajo a la izquierda','abajo','abajo a la derecha']);
+   const outputs=[],update=[];
+   for(let r=0;r<2;r++){
+     const box=add(pair,'div');box.style.cssText='flex:1 1 148px;min-width:0;max-width:228px';
+     const title=t('Try ','Intento ')+(r+1),k='sketch'+r;
+     add(box,'strong',title);const grid=add(box,'div');grid.style.cssText='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px 0';
+     let cells=names.map((name,i)=>{if(i===4){let m=add(grid,'span','■');m.style.cssText='display:grid;place-items:center;font-size:26px';m.setAttribute('aria-label',t('Center square','Cuadrado central'));return m}
+       const b=button(grid,'·',()=>{s[k]=i;save();redraw()});b.setAttribute('aria-label',title+' · '+name);b.style.cssText='min-width:0;min-height:44px;padding:0;font-size:21px;border-radius:8px;width:100%';return b});
+     outputs.push(status(box));update.push(()=>{cells.forEach((b,i)=>{if(i!==4){b.setAttribute('aria-pressed',String(i===s[k]));b.textContent=i===s[k]?'▲':'·'}});outputs[r].textContent=names[s[k]]||t('Choose a space','Elige una casilla')})
+   }
+   const result=status(p);function redraw(){update.forEach(fn=>fn());result.textContent=s.sketch0==null||s.sketch1==null?'':(s.sketch1===2?t('The second drawing matches. Which words helped?','El segundo dibujo coincide. ¿Qué palabras ayudaron?'):t('Compare with the target. Clarify one direction, then move the triangle.','Compara con el modelo. Aclara una indicación y mueve el triángulo.'))}
+   button(p,t('Clear both drawings','Borrar ambos dibujos'),()=>{delete s.sketch0;delete s.sketch1;save();redraw()});redraw()
+ }
+ if(num==='1.9'&&step.id==='c01'){
+   let p=panel(t('Whose words are these?','¿De quién son estas palabras?'));
+   add(p,'p',t('You wrote “Arreglamos doce bicicletas.” A translation tool suggests “We repaired twelve bicycles and transformed our neighborhood.” What should you do?','Escribiste «Arreglamos doce bicicletas». Una herramienta de traducción propone «Reparamos doce bicicletas y transformamos el barrio». ¿Qué haces?'));
+   choose(p,[
+    [t('Credit the tool and keep both claims.','Mencionar la herramienta y conservar ambas afirmaciones.'),t('Credit tells us who helped. What evidence supports the neighborhood claim?','El crédito indica quién ayudó. ¿Qué prueba hay sobre el cambio en el barrio?')],
+    [t('Keep the repair count and check its source.','Conservar la cifra y verificar la fuente.'),t('Yes. The second claim adds a new idea. Say where the number came from and explain it yourself.','Sí. La segunda afirmación añade una idea. Di de dónde salió la cifra y explícala con tus palabras.')],
+    [t('Remove the count and describe the impact.','Quitar la cifra y describir el impacto.'),t('That leaves only the idea the tool added. Return to your original meaning.','Solo queda la idea que agregó la herramienta. Recupera el sentido original.')]
+   ],'translation165');
+   add(p,'p',t('Ask before using a translator. Keep your ideas, check each change and explain any help. Grammar or spelling help is different from having AI write your speech.','Pregunta antes de usar un traductor. Conserva tus ideas, revisa cada cambio y explica qué ayuda recibiste. Corregir la ortografía no equivale a pedirle a la IA que escriba el discurso.'))
+ }
+ if(num==='1.7'&&step.id==='c01'){
+   let p=panel(t('Listen to a person first','Escucha primero a una persona'));
+   add(p,'p',t('Close your screen. Your teacher or a partner says the reminder twice. Tell them which words you remember each time.','Cierra la pantalla. Tu docente o tu pareja dice el aviso dos veces. Dile qué palabras recuerdas de cada intento.'));
+   const model=add(p,'details');add(model,'summary',t('Speaker’s script · two readings','Guion para quien habla · dos lecturas'));
+   add(model,'p',t('A · Meet in the library at three.','A · Nos vemos en la biblioteca a las tres.'));
+   add(model,'p',t('B · Meet in the library … at THREE. Pause one beat. Keep the same volume.','B · Nos vemos en la biblioteca… a las TRES. Haz una pausa breve. Mantén el volumen.'));
+   add(p,'p',t('Working silently? Tap the rhythm and stop one beat before the time. The buttons below use a device voice.','¿Trabajas en silencio? Marca el ritmo y haz una pausa antes de la hora. Los botones usan la voz del dispositivo.'))
+ }
+ if(num==='1.10'&&['c09','c10','c11','c12'].includes(step.id)){
+   const fields={c09:['One idea that ties your stories together','Una idea que une tus historias'],c10:['Opening question or image','Pregunta o imagen inicial'],c11:['Three objects in speaking order','Tres objetos en el orden en que hablarás'],c12:['A short bridge to the next story','Una frase para enlazar dos historias']};
+   const p=panel(t('Build your outline','Prepara tu esquema')),k='plan'+step.id;
+   const l=add(p,'label',t(...fields[step.id])),input=add(l,'input');input.style.cssText='display:block;width:100%;box-sizing:border-box;padding:.65rem;font:inherit;border:1px solid currentColor;background:transparent;color:inherit;border-radius:8px';input.maxLength=120;input.value=s[k]||'';input.oninput=()=>{s[k]=input.value;save()};
+   add(p,'small',t('Optional · Your notes return at rehearsal.','Opcional · Verás tus notas al ensayar.'))
+ }
+ if(num==='1.10'&&practice){
+   const plan=['c09','c10','c11','c12'].map(k=>s['plan'+k]).filter(Boolean);
+   if(plan.length){const p=add(card,'details');add(p,'summary',t('My outline notes','Mis notas del esquema'));for(const x of plan)add(p,'p',x)}
+ }
+ if(practice&&['1.5','1.7','1.10'].includes(num)){
+   const p=panel(t('Listener check','Revisión con un oyente'));
+   add(p,'p',num==='1.5'?t('Show both drawings. Say which direction changed the result.','Muestra ambos dibujos. Di qué indicación cambió el resultado.'):num==='1.7'?t('Have a listener repeat the detail they heard. Try a different pause and compare.','Pide a alguien que repita el detalle que oyó. Cambia la pausa y compara.'):t('Give your teacher a 15-second sample from your card or use your approved alternative. Ask which detail they remember.','Comparte con tu docente 15 segundos de tu ensayo con la tarjeta o usa tu alternativa aprobada. Pregunta qué detalle recuerda.'));
+   add(p,'small',t('Your teacher records observations separately. No names or recordings here.','Tu docente registra sus observaciones por separado. Aquí no se guardan nombres ni grabaciones.'))
+ }
+}
+;
+ edit('js/lesson79.js',s=>{
+ const anchor="if(c.num==='1.7'&&cards[i].id==='c01'){";
+ s=swap(s,anchor,"if(c.num.startsWith('1.'))("+activities165.toString()+")(card,c,cards[i],s,t,()=>save(id,s),add,button);"+anchor);
+ s=s.replace("if(traceText)add(result,'p',traceText);", "if(traceText)add(result,'p',traceText);const drawing165=c.num==='1.5'&&Number.isInteger(s.sketch0)&&Number.isInteger(s.sketch1)?'\\n'+t('Triangle relative to square · ','Triángulo respecto al cuadrado · ')+[s.sketch0,s.sketch1].map(n=>['↖','↑','↗','←','■','→','↙','↓','↘'][n]).join(' / '):'';if(drawing165)add(result,'p',drawing165);").replace('s.text.trim()+traceText)','s.text.trim()+traceText+drawing165)');
+ s=s.replace('Speak, use your approved alternative or work with a listener. Note what you observed, then change one thing. Use your own words in any language. These notes go with your reflection.','Try twice. Change one thing. Short notes in any language are fine. Use your approved alternative if needed.').replace('Habla, usa tu alternativa aprobada o trabaja con alguien. Anota lo observado y cambia una cosa. Escribe en cualquier idioma. Estas notas acompañan tu reflexión.','Haz dos intentos. Cambia una cosa. Puedes escribir notas breves en cualquier idioma y usar tu alternativa aprobada.');
+ return s;
+ });
+ edit('data/studio.json',s=>s.replace('Mateo stands up. His heart is racing. He looks at the faces in front of him and forgets his first sentence.','Imani tries her first line with Mateo. Now they switch. Mateo stands up, his heart races and he forgets his opening.').replace('Mateo se pone de pie. El corazón le late rápido. Mira a sus compañeros y se le olvida la primera frase.','Imani practica la primera frase con Mateo. Ahora cambian de turno. Mateo se levanta, el corazón le late rápido y se le olvida cómo empezar.'));
+ const times165={'transactional-communication':20,'communication-barriers':20,'speech-anxiety':15,'delivery-fundamentals':15,'speaking-way':16,'ethical-communication':16,'keyword-rehearsal':32};
+ const short165={
+ 'transactional-communication':{c12:['A recording keeps playing when someone looks confused. A live speaker can notice that look and explain again. That feedback is missing from the linear model.','Una grabación sigue aunque alguien parezca confundido. En persona puedes notarlo y volver a explicar. Esa respuesta falta en el modelo lineal.'],c13:['Your worldview shapes how you interpret a message. Two people may read the same silence as respect or disagreement. Ask before deciding.','Tu visión del mundo influye en cómo interpretas un mensaje. El silencio puede indicar respeto o desacuerdo. Pregunta antes de decidir.']},
+ 'speech-anxiety':{c03:['Imani notices her hands shaking. Mateo feels his heart race. Both can start with one familiar sentence. What would you put on a cue card?','A Imani le tiemblan las manos. A Mateo le late rápido el corazón. Ambos pueden empezar con una frase conocida. ¿Qué anotarías en una tarjeta?']},
+ 'ethical-communication':{c05:['Write your own ideas. Ask before using translation help. Check the meaning and explain any help you used. A tool cannot write the speech for you.','Escribe tus propias ideas. Pregunta antes de usar un traductor. Comprueba el sentido y explica qué ayuda recibiste. Una herramienta no puede escribir el discurso por ti.']},
+ 'keyword-rehearsal':{c09:['Topic · my guitar. Purpose · introduce myself. Central idea · music taught me patience. What connects your three stories?','Tema · mi guitarra. Propósito · presentarme. Idea central · la música me enseñó a tener paciencia. ¿Qué une tus tres historias?'],c10:['Open with a question or a moment. Tell three stories that support one idea. Close by returning to your opening.','Empieza con una pregunta o un momento. Cuenta tres historias que apoyen una idea. Cierra volviendo al inicio.'],c11:['Choose an order. Chronological follows time. Topical groups ideas. Spatial follows places. Cause and effect shows what changed and why.','Elige un orden. El cronológico sigue el tiempo. El temático agrupa ideas. El espacial recorre lugares. Causa y efecto explica qué cambió y por qué.'],c12:['A signpost shows where you are, like “My last object.” A transition connects ideas, like “That patience helped me on the court too.”','Una señal como «Mi último objeto» indica dónde estás. Una transición conecta ideas, como «Esa paciencia también me ayudó en la cancha».']}
+ };
+ for(const [slug,min] of Object.entries(times165))json('learn/u1-'+slug,l=>{
+  l.minutes.hs=min;
+  for(const c of l.cards){const short=short165[slug]?.[c.id];if(short&&c.body?.en){c.body.en=[short[0]];c.body.es=[short[1]]}}
+ });
+ edit('js/learn.js',s=>s.replace('var first = firstMeeting();\n      screens.forEach',`var first = firstMeeting();
+      const slot165=GL.F.path!=="col"&&root.SL2.moduleOneMeeting?.(GL.day,GL.group);
+      if(slot165?.short){const catchUp=item(Lx("Schedule change · keep your place","Cambio de horario · conserva tu progreso"),"",Lx("After 1.3, do 1.4 and 1.5 with a partner. Save the rest for a teacher-led catch-up block. Ask your teacher about a new rehearsal time before presenting. Check Canvas.","Después de 1.3, haz 1.4 y 1.5 en pareja. Deja el resto para una sesión de recuperación en clase. Consulta con tu docente cuándo ensayar antes de presentar. Revisa Canvas."));now.push(catchUp);detail.push(catchUp)}
+      screens.forEach`)
+ .replace("if (!future) { now.push(item(title, time));","if(slot165?.short&&step.screen==='concept'&&Number(root.SLToday?.roster?.[step.placement.split('@')[0]]?.[0]?.split('.')[1])>5)future=true;if (!future) { now.push(item(title, time));")
+ .replace("if(GL.group===\"odd\"&&GL.F.path!==\"col\"&&root.SL2.moduleOneMeeting(GL.day,GL.group)?.range?.[1]===10)","if(GL.group===\"odd\"&&GL.F.path!==\"col\"&&!slot165?.short&&root.SL2.moduleOneMeeting(GL.day,GL.group)?.range?.[1]===10)")
+ .replace("+'<p><strong>'+Lx('Presentation day'","+'<p><a target=\"_blank\" rel=\"noopener\" href=\"observation165.html\">'+Lx('Teacher · print the speaking checklist','Docente · imprimir la lista de observación')+'</a></p><p><strong>'+Lx('Presentation day'"));
+ writeFileSync(join(site,'observation165.html'),"<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Module 1 \u00b7 Speaking observations</title><style>*{box-sizing:border-box}body{font:15px/1.35 system-ui;color:#182539;max-width:920px;margin:2rem auto;padding:0 18px}h1{letter-spacing:-.04em;margin:4px 0}strong{color:#5045a5}table{border-collapse:collapse;width:100%;font-size:.9em}th,td{border:1px solid #95a0af;padding:3px;text-align:center}td:last-child{width:31%}thead{background:#e5ecff}tr:nth-child(even){background:#f4f7fc}button{float:right;background:#43369a;color:white;border:none;padding:12px;border-radius:10px}p{margin:7px 0}@page{size:letter portrait;margin:.4in}@media print{body{font-size:10pt;padding:0;margin:0}h1{font-size:17pt}button{display:none}td{height:.227in;padding:0}tr{break-inside:avoid}}</style></head><body><button onclick=\"window.print()\">Print sheet</button><strong>SPEAKING LAB &nbsp; / &nbsp; MODULE 1</strong><h1>Listen for a change</h1>Period ______ &nbsp; Date ____________ &nbsp; Observer __________________\n<p>Use a paper copy. Match numbers to your seating chart. Only mark what you observe. A completion code alone does not verify speaking. Keep the completed sheet private.</p>\n<p><b>1.3</b> Check the plan and three stories. Hear one object\u2019s meaning. <b>1.5</b> Listen for a clearer direction after feedback. <b>1.7</b> Listen for a change in pace or emphasis. <b>1.10</b> Hear a 15-second excerpt from keywords. Ask what changed on the second try.</p>\n<p>Rotate through 10 students per practice block. Prioritize blank rows on the next pass. Allow approved alternatives. Record one specific detail and give one next step.</p>\n<p><b>\u2713</b> Observed &nbsp; <b>A</b> Approved alternative observed &nbsp; <b>R</b> Revisit &nbsp; <b>Blank</b> Not yet observed</p>\n<table><thead><tr><th>Seat</th><th>1.3 \u00b7 Plan</th><th>1.5 \u00b7 Clarify</th><th>1.7 \u00b7 Voice</th><th>1.10 \u00b7 Cues</th><th>Heard / next step</th></tr></thead><tbody><tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>5</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>6</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>7</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>8</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>9</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>11</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>12</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>13</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>14</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>15</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>16</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>17</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>18</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>19</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>20</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>21</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>22</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>23</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>24</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>25</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>26</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>27</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>28</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>29</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>30</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></body></html>");
+
+
 }
 function dayPlan(){
  if(Number(GL.pieces.unit)!==1||GL.F.path==='col'||!root.SLToday)return '';
