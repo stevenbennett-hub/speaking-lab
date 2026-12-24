@@ -492,6 +492,10 @@ function readOriginal(id){`);
  .replace(/\+\(odd\?Lx\('<p>Odd periods[^\n]+?\+list\.slice\(a,b\)/,"+Lx('<p>Follow the meeting order if dates change. Check Canvas for updates.</p>','<p>Si cambian las fechas, sigue el orden de las clases. Consulta Canvas para ver los cambios.</p>')+groups.map(([a,b],i)=>'<p><strong>'+Lx('Class ','Clase ')+(i+1)+(i===0?Lx(' · Stop after 1.3',' · Para después de 1.3'):b===10?Lx(' · Rehearse twice',' · Ensaya dos veces'):Lx(' · Partner practice',' · Práctica en parejas'))+'</strong> · '+list.slice(a,b)")
  .replace("(odd?Lx('Jan 14','14 de enero'):Lx('Jan 15','15 de enero'))","Lx('Presentation day','Día de presentaciones')"));
  edit('locker55.html',s=>s.replace('background:#323652!important','background-color:#323652!important').replace('background:#25273e!important','background-color:#25273e!important'));
+ edit('locker55.html',s=>s.replace('body.tdNight button:not(.on,.good,.bad)','body.tdNight button:not(.on,.good,.bad,.cabinet button)').replace('</style>','body.tdNight #story53,body.tdNight #story53 aside{background:#25273e!important;color:#f6f5ff!important}body.tdNight #story53 small{color:#acecfa!important}</style>').replace('height:root.offsetHeight+22','height:root.offsetHeight+78'));
+ edit('index.html',s=>s.replace('</head>','<style>.sw-word,.sw-word *{word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important;white-space:nowrap!important}.sw-word{font-size:clamp(14px,2vw,20px)!important;max-width:100%}</style></head>').replaceAll('Example: Self-Introduction Speech','Example: Introducing yourself'));
+ edit('js/beta.js',s=>s.replaceAll('Example: Self-Introduction Speech','Example: Introducing yourself'));
+ edit('data/lessons.json',s=>{let r=JSON.parse(s);r.days.w01d1.learn={en:'I can explain an idea to a group and choose three locker stories that show who I am.',es:'Puedo explicar una idea a un grupo y elegir tres historias de mi casillero que muestren quién soy.'};return JSON.stringify(r)});
 }
 function dayPlan(){
  if(Number(GL.pieces.unit)!==1||GL.F.path==='col'||!root.SLToday)return '';
