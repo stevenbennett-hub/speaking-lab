@@ -9,6 +9,7 @@
 //      longer added to the public preview; its files are not in this release);
 //   4. then runs the pre-publication check (tools/preview/prepublish-check.mjs --preview) and fails on any problem.
 // The Canvas safeguard (D4) and name badges until likeness approval (D2) are already in the site code and data.
+import { runInNewContext } from "node:vm";
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -596,6 +597,23 @@ function readOriginal(id){`);
  edit('js/learn.js',s=>s.replace('if(slot165?.short&&step.screen===\'concept\'&&Number(root.SLToday?.roster?.[step.placement.split(\'@\')[0]]?.[0]?.split(\'.\')[1])>5)future=true;','')
  .replace('After 1.3, do 1.4 and 1.5 with a partner. Use the next meeting for 1.6–1.9 and two rehearsals in 1.10. Confirm a new presentation day with your teacher in Canvas.','Follow the revised plan below. Protect the two rehearsals in 1.10. Ask your teacher about extra class time and check Canvas for your new presentation date.')
  .replace('Después de 1.3, haz 1.4 y 1.5 en pareja. Dedica la próxima clase a 1.6–1.9 y a dos ensayos en 1.10. Confirma con tu docente la nueva fecha de presentación en Canvas.','Sigue el plan actualizado. Reserva tiempo para dos ensayos en 1.10. Pide tiempo adicional en clase y consulta la nueva fecha de presentación en Canvas.'));
+ // Only the explicit confirmation belongs to the guided lab. Interactive tools keep their own buttons.
+ edit("js/lesson79.js",s=>swap(s,"const prompt=add(card,'section','','practice79');","const prompt=add(card,'section','','practice79');prompt.dataset.confirmPractice='yes';"));
+ edit('js/beta.js',s=>swap(s,'const confirmation=card.querySelector(".practice79 button");','const confirmation=card.querySelector("[data-confirm-practice] > button") || card.querySelector(".practice79:not(.lessonTask165,.timer160) > button");'));
+ edit('js/student.js',s=>swap(s,'<a class="btn primary" href="#/teacher" data-sl2-close>', '<a class="btn" href="observation165.html" target="_blank" rel="noopener">${L("Print speaking observations · Module 1", "Imprimir observaciones orales · Módulo 1")}</a> <a class="btn primary" href="#/teacher" data-sl2-close>'));
+ edit('js/studio-kit.js',s=>s.replace('function deck(key, D) {\n    return (D.intro', 'function deck(key, D) {\n    return \'<details><summary>\'+(es()?"PVLEGS · Consulta las seis destrezas":"PVLEGS · Open the six-skill reference")+"</summary>"+(D.intro').replace('}).join("") + "</ul>" + qa(D);','}).join("") + "</ul></details>" + qa(D);'));
+ edit('lesson12.html',s=>s.replace("r.opening?3:5","r.opening?2:5").replace("return opening&&(i===1||i===2)?spot","if(opening&&i===3)return '<details><summary>'+t('After listening · compare your clues','Después de escuchar · compara tus pistas')+'</summary>'+content+'</details>';return opening&&(i===1||i===2)?spot").replace("case 1:x=officeScene(true);","case 1:x='<p>'+t('What do you notice before Imani answers? Make a prediction, then compare.','¿Qué notas antes de que Imani responda? Haz una predicción y luego compara.')+'</p>'+officeScene(true);").replace("t('▶ Play full scene','▶ Escuchar escena completa')","(opening?t('▶ Play the exchange','▶ Escuchar el diálogo'):t('▶ Play full scene','▶ Escuchar escena completa'))"));
+ edit('finding-your-voice.html',s=>s
+ .replace(/case 4:x=terms\(67,3\)\+quiz\('opening161',[^\n]+?;break;/,"case 4:x=terms(67,3)+quiz('opening161',t('You want a quiet study space. Which opening shows a problem a room change could solve?','Quieres un espacio tranquilo para estudiar. ¿Qué inicio muestra un problema que se resolvería al cambiar de sala?'),[t('Our group meets beside the gym after school.','Nos reunimos junto al gimnasio al salir de clase.'),t('We missed three instructions during band practice next door.','No oímos tres instrucciones durante el ensayo de la banda de al lado.'),t('Twelve students signed up to study together on Thursdays.','Doce estudiantes se apuntaron para estudiar juntos los jueves.')],1,t('Missing instructions shows how the noise affects learning. A location or a count alone leaves the effect unclear.','Perder instrucciones muestra cómo afecta el ruido al aprendizaje. El lugar o la cantidad no explican el efecto.'));break;")
+ .replace(/case 6:x=quiz\('a',[^\n]+?\+quiz\('b',/,"case 6:x=quiz('a',t('A late bus is approved. It will run only if ten students commit to riding. Whose decision matters next?','Se aprobó un autobús más tarde. Solo saldrá si diez estudiantes se comprometen a usarlo. ¿Quién debe decidir ahora?'),[t('The staff assigning drivers','El personal que asigna conductores'),t('Students who stay after school','Estudiantes que se quedan después de clase'),t('Coaches scheduling practices','Entrenadores que fijan los horarios')],1,t('The route has approval. Only potential riders can commit to using it.','La ruta ya está aprobada. Solo quienes viajan pueden comprometerse a usarla.'))+quiz('b',"));
+
+ // Run the same validation used when opening the generated lessons. A file check alone missed a timing regression.
+ const guide167=readFileSync(join(site,'js/learn.js'),'utf8'),end167=guide167.indexOf('  var api = { core: core'),start167=guide167.lastIndexOf('(function (root) {',guide167.indexOf('var SCHEMA = 1;'));
+ if(start167<0||end167<=start167)throw Error('Preview lesson validator could not be loaded');
+ const core167=runInNewContext(guide167.slice(start167,end167)+'return core;})({})',{}, {timeout:4000});
+ const files167=readdirSync(join(site,'data/learn')).filter(f=>/^u1-.*\.json$/.test(f));
+ if(files167.length<10)throw Error('Module 1 lessons missing from preview');
+ for(const file of files167){const l=JSON.parse(readFileSync(join(site,'data/learn',file),'utf8'));const result=core167.validateLesson(l,{file:l.id});if(result.errors.length)throw Error(file+' '+result.errors.join(', '))}
 
 }
 function dayPlan(){
