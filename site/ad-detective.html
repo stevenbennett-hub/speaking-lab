@@ -1377,9 +1377,9 @@ window.AD_ES = {
     const pair=Number(new URLSearchParams(location.search).get("pair"));
     if(origin==="lesson"&&[1,3,5].includes(pair)){
       const i=(pair-1)/2;
-      return '<a href="./index.html#/concept/'+['u6-fallacies-ads','u6-ad-social-pressure','u6-ad-ethical-persuasion'][i]+'">← '+choose("Back to Lesson ","Volver a la lección ")+'6.'+(7+i)+'</a>';
+      return '<a href="./index.html#/concept/'+['u6-fallacies-ads','u6-ad-social-pressure','u6-ad-ethical-persuasion'][i]+'">← '+choose("Back to Lesson ","Volver a la lección ")+'6.'+(9+i)+'</a>';
     }
-    const [url,label] = origin==="lesson" ? ["#/concept/u6-fallacies-ads",choose("Back to Lesson 6.7","Volver a la lección 6.7")] :
+    const [url,label] = origin==="lesson" ? ["#/concept/u6-fallacies-ads",choose("Back to Lesson 6.9","Volver a la lección 6.9")] :
       origin==="resources" ? ["#/resources",choose("Back to Resources","Volver a Recursos")] :
       ["#/unit/6/labs",choose("Back to Module 6 labs","Volver a los laboratorios del módulo 6")];
     return `<a href="./index.html${url}">← ${label}</a>`;
@@ -1444,7 +1444,7 @@ window.AD_ES = {
         <h3>${u("keyWords")}</h3><div class="vocab">${D.TAGS.map(t => vocabCard(D.VOCAB.find(x => x.id === t.id))).join("")}</div>
         <h3>${u("worked")}</h3><p class="example">${E(choose("Practice example: A library fundraiser plays a violin while showing donated books. The music may make viewers feel hopeful. The price of a book would need separate evidence.","Ejemplo de práctica: Un video para recaudar fondos para una biblioteca usa música de violín mientras muestra libros donados. La música puede dar esperanza. El precio de un libro necesita pruebas aparte."))}</p>
       </details>
-      <details class="lr-sources"><summary>${choose("Sources and credits","Fuentes y créditos")}</summary><p>${E(T(c.ad))} · ${u("fictional")}</p><p>Speak Up · Ad Detective · ${choose("Lesson","Lección")} 6.${7+Math.floor((c.id-1)/2)}</p></details>
+      <details class="lr-sources"><summary>${choose("Sources and credits","Fuentes y créditos")}</summary><p>${E(T(c.ad))} · ${u("fictional")}</p><p>Speak Up · Ad Detective · ${choose("Lesson","Lección")} 6.${9+Math.floor((c.id-1)/2)}</p></details>
       </article></div>`;
 
 }
@@ -1511,7 +1511,7 @@ window.AD_ES = {
   function home() {
     return `<section class="hero"><div class="wrap herogrid">
       <div class="herotext"><h1>Ad Detective</h1><p class="sub">${u("tagline")}</p><p class="lede">${u("heroP")}</p>
-        <div class="row">${resumeCase()}</div><p class="muted">${choose("For lesson credit, complete the pairs in Module 6. Cases 1–2 go with 6.7, 3–4 with 6.8 and 5–6 with 6.9.","Para recibir crédito, completa los pares en el módulo 6. Los casos 1–2 corresponden a 6.7, 3–4 a 6.8 y 5–6 a 6.9.")}</p></div>
+        <div class="row">${resumeCase()}</div><p class="muted">${choose("For lesson credit, complete the pairs in Module 6. Cases 1–2 go with 6.9, 3–4 with 6.10 and 5–6 with 6.11.","Para recibir crédito, completa los pares en el módulo 6. Los casos 1–2 corresponden a 6.9, 3–4 a 6.10 y 5–6 a 6.11.")}</p></div>
       <figure class="practice-specimen"><h2>${choose("Practice example","Ejemplo de práctica")}</h2><p>${choose("A library flyer says it opens at 9 a.m. and asks neighbors to volunteer.","Un folleto de la biblioteca dice que abre a las 9 y pide voluntarios.")}</p><p>${choose("The posted hours are a claim you can check. The invitation is a call to action.","El horario publicado es una afirmación que puedes comprobar. La invitación es un llamado a la acción.")}</p></figure></div></section>
     <section class="wrap block"><h2>${u("cases")}</h2><ol class="caselist">${D.CASES.map(c => `<li><a href="#/case/${c.id}" class="caserow">${ring(c, 56)}<span><span class="cname">${E(T(c.title))}</span><span class="cfocus">${E(T(c.ad))}</span></span></a></li>`).join("")}
       <li><a href="#/report" class="caserow final"><span class="ringph" aria-hidden="true">7</span><span><span class="cname">${u("rpTitle")}</span><span class="cfocus">${es() ? "Evaluación final" : "Final assessment"}</span></span></a></li></ol></section>
@@ -1674,7 +1674,7 @@ window.AD_ES = {
   function notebook() {
     const any = selectedCases().some(c => Object.keys(C(c.id).tags).length || Object.keys(C(c.id).a).length);
     return `<div class="wrap block"><h1>${u("nbTitle")}</h1><p class="lead">${u("nbP")}</p>${starter("In case ___, my evidence was ___. I think ___ because ___.","En el caso ___, mi prueba fue ___. Pienso ___ porque ___.")}
-      ${paired?`<h2>${allCases?choose("All investigations","Todas las investigaciones"):choose("Lesson ","Lección ")+("6."+(7+(pairStart-1)/2))}</h2><button type="button" class="btn" data-showpairs>${allCases?choose("Show this lesson only","Ver solo esta lección"):choose("View all investigations","Ver todas las investigaciones")}</button><p>${choose("Your notes stay in this browser. Return to the lesson to submit your code and reflection in Canvas.","Tus apuntes se guardan en este navegador. Vuelve a la lección para entregar tu código y tu reflexión en Canvas.")}</p>`:''}
+      ${paired?`<h2>${allCases?choose("All investigations","Todas las investigaciones"):choose("Lesson ","Lección ")+("6."+(9+(pairStart-1)/2))}</h2><button type="button" class="btn" data-showpairs>${allCases?choose("Show this lesson only","Ver solo esta lección"):choose("View all investigations","Ver todas las investigaciones")}</button><p>${choose("Your notes stay in this browser. Return to the lesson to submit your code and reflection in Canvas.","Tus apuntes se guardan en este navegador. Vuelve a la lección para entregar tu código y tu reflexión en Canvas.")}</p>`:''}
       ${any ? selectedCases().map(c => { const st = C(c.id), cards = c.moments.map((m, j) => ({ m, j, t: st.tags[j] || [] })).filter(x => x.t.length || st.why[x.j]);
         return `<section class="nbcase"><h2>${ring(c, 40)} ${E(T(c.title))}</h2>${cards.length || (S.custom[c.id] || []).length ? `<ul class="nbcards">${cards.map(x => `<li class="ecard"><span class="ts">${mmss(x.m.t)}</span><span class="mq">${E(X(x.m.q))}</span><p class="etags">${x.t.map(id => `<span class="etag t-${D.TAGS.find(t => t.id === id).tone}">${E(T(D.TAGS.find(t => t.id === id).n))}</span>`).join("")}</p>${st.why[x.j] ? `<p>${E(st.why[x.j])}</p>` : ""}</li>`).join("")}${(S.custom[c.id] || []).map(o => `<li class="ecard own"><q>${E(o.q)}</q><p>${E(o.why)}</p></li>`).join("")}</ul>` : `<p class="muted">${es() ? "Sin tarjetas de evidencia todavía." : "No evidence cards yet."}</p>`}
         ${writtenAnalysis(c).map(([label,value])=>'<p class="nbw" style="white-space:pre-wrap"><b>'+E(label)+": </b>"+E(value)+"</p>").join("")}

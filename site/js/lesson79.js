@@ -2100,7 +2100,7 @@ const catalog={
     "next": "u6-understanding-persuasion"
   },
   "u6-understanding-persuasion": {
-    "num": "6.1",
+    "num": "6.3",
     "qs": [
       [
         [
@@ -2164,7 +2164,7 @@ const catalog={
     "next": "u6-ethos-pathos-logos"
   },
   "u6-ethos-pathos-logos": {
-    "num": "6.2",
+    "num": "6.4",
     "qs": [
       [
         [
@@ -2228,7 +2228,7 @@ const catalog={
     "next": "u6-debatable-question"
   },
   "u6-debatable-question": {
-    "num": "6.3",
+    "num": "6.5",
     "qs": [
       [
         [
@@ -2292,7 +2292,7 @@ const catalog={
     "next": "u6-claim-arguments"
   },
   "u6-claim-arguments": {
-    "num": "6.4",
+    "num": "6.6",
     "qs": [
       [
         [
@@ -2356,7 +2356,7 @@ const catalog={
     "next": "u6-evidence-map"
   },
   "u6-evidence-map": {
-    "num": "6.5",
+    "num": "6.7",
     "qs": [
       [
         [
@@ -2420,7 +2420,7 @@ const catalog={
     "next": "u6-sound-reasoning"
   },
   "u6-sound-reasoning": {
-    "num": "6.6",
+    "num": "6.8",
     "qs": [
       [
         [
@@ -2484,7 +2484,7 @@ const catalog={
     "next": "u6-fallacies-ads"
   },
   "u6-fallacies-ads": {
-    "num": "6.7",
+    "num": "6.9",
     "qs": [
       [
         [
@@ -2554,7 +2554,7 @@ const catalog={
     ]
   },
   "u6-persuasive-slides": {
-    "num": "6.10",
+    "num": "6.12",
     "qs": [
       [
         [
@@ -2618,7 +2618,7 @@ const catalog={
     "next": "u6-counterargument"
   },
   "u6-counterargument": {
-    "num": "6.11",
+    "num": "6.13",
     "qs": [
       [
         [
@@ -2682,7 +2682,7 @@ const catalog={
     "next": "u6-persuasive-closing"
   },
   "u6-persuasive-closing": {
-    "num": "6.12",
+    "num": "6.14",
     "qs": [
       [
         [
@@ -2746,7 +2746,7 @@ const catalog={
     "next": "u6-persuasive-rehearsal"
   },
   "u6-persuasive-rehearsal": {
-    "num": "6.13",
+    "num": "6.15",
     "qs": [
       [
         [
@@ -2810,7 +2810,7 @@ const catalog={
     "next": ""
   },
   "u6-ad-social-pressure": {
-    "num": "6.8",
+    "num": "6.10",
     "qs": [
       [
         [
@@ -2880,7 +2880,7 @@ const catalog={
     ]
   },
   "u6-ad-ethical-persuasion": {
-    "num": "6.9",
+    "num": "6.11",
     "qs": [
       [
         [
@@ -3340,7 +3340,7 @@ function render(root,L,o,i,cards,finish){
      const h=card.querySelector('#lr-h');card.replaceChildren(h);
      h.textContent=t('Try it aloud','Pruébalo en voz alta');
      add(card,'p',pair.speak);
-     if(c.num==='6.9')showNotes(card,6,o.lang,t('My revised bottle pitch','Mi anuncio revisado'),true);
+     if(c.num==='6.11')showNotes(card,6,o.lang,t('My revised bottle pitch','Mi anuncio revisado'),true);
      const starter=add(card,'details','','adHelp');
      add(starter,'summary',t('Need a starter?','¿Cómo empiezo?'));add(starter,'p',pair.start);
      add(card,'p',t('Ask a partner or check for yourself. ','Pregúntale a un compañero o evalúa tu presentación. ')+pair.ask);
@@ -3440,7 +3440,7 @@ function render(root,L,o,i,cards,finish){
   const review=button(result,t('Review this lesson','Repasar esta lección'),()=>{});review.dataset.lrGo='0';
   const link=add(result,'a',c.next?t('Continue to next lesson →','Continuar a la siguiente lección →'):t('My Modules →','Mis módulos →'),'btn primary');
   if(c.cases&&catalog[c.next])link.textContent=t('Continue to ','Continuar a ')+catalog[c.next].num+' →';
-  link.href=c.next?'#/concept/'+c.next:'#/m1beta';
+  link.href=c.next==='u6-understanding-persuasion'?'why-speak-now.html?lang='+(es?'es':'en'):c.next?'#/concept/'+c.next:'#/m1beta';
   if(focus==='done')result.focus();
  }
  paint();
@@ -4562,7 +4562,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
   }
  },
  "u6-understanding-persuasion": {
-  "num": "6.1",
+  "num": "6.3",
   "terms": {
    "persuasion": [
     "m6-1-persuasion-imani",
@@ -4587,7 +4587,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
   }
  },
  "u6-ethos-pathos-logos": {
-  "num": "6.2",
+  "num": "6.4",
   "terms": {
    "ethos": [
     "m6-2-ethos-imani",
@@ -4607,7 +4607,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
   }
  },
  "u6-debatable-question": {
-  "num": "6.3",
+  "num": "6.5",
   "terms": {
    "term-1": [
     "m6-3-term-1-jordan",
@@ -4622,7 +4622,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
   }
  },
  "u6-claim-arguments": {
-  "num": "6.4",
+  "num": "6.6",
   "terms": {
    "term-1": [
     "m6-4-term-1-maya",
@@ -4637,7 +4637,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
   }
  },
  "u6-evidence-map": {
-  "num": "6.5",
+  "num": "6.7",
   "terms": {
    "term-1": [
     "m6-5-term-1-jordan",
@@ -4652,7 +4652,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
   }
  },
  "u6-sound-reasoning": {
-  "num": "6.6",
+  "num": "6.8",
   "terms": {
    "term-1": [
     "m6-6-term-1-maya",
@@ -4667,7 +4667,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
   }
  },
  "u6-fallacies-ads": {
-  "num": "6.7",
+  "num": "6.9",
   "terms": {
    "term-1": [
     "pathos",
@@ -4692,7 +4692,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
   }
  },
  "u6-ad-social-pressure": {
-  "num": "6.8",
+  "num": "6.10",
   "terms": {
    "term-1": [
     "bandwagon",
@@ -4717,7 +4717,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
   }
  },
  "u6-ad-ethical-persuasion": {
-  "num": "6.9",
+  "num": "6.11",
   "terms": {
    "term-1": [
     "sample",
@@ -4742,7 +4742,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
   }
  },
  "u6-persuasive-slides": {
-  "num": "6.10",
+  "num": "6.12",
   "terms": {
    "term-1": [
     "m6-10-term-1-jordan",
@@ -4757,7 +4757,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
   }
  },
  "u6-counterargument": {
-  "num": "6.11",
+  "num": "6.13",
   "terms": {
    "term-1": [
     "m6-11-term-1-maya",
@@ -4772,7 +4772,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
   }
  },
  "u6-persuasive-closing": {
-  "num": "6.12",
+  "num": "6.14",
   "terms": {
    "term-1": [
     "m6-12-term-1-jordan",
@@ -4787,7 +4787,7 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
   }
  },
  "u6-persuasive-rehearsal": {
-  "num": "6.13",
+  "num": "6.15",
   "terms": {
    "term-1": [
     "m6-13-term-1-maya",
