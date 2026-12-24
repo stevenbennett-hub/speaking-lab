@@ -1,6 +1,67 @@
 // Preview lesson deck. TV cabinet and transport styles from speechtube.html.
 (() => {
 'use strict';
+// SpeechTube editorial registry. Review the exact cut again when replacing any ID.
+// Levels 0, 1, 2 = general, context, guided. Provisional desktop review, see docs/SpeechTube.md.
+(() => {
+ const records=new Map();
+ const groups=[
+  [0,"","",["fhTGZBJ5cB0","XPAOVf2WUjU","_Tc4e1KH0UU","CVSb8y8l5zs","HUW4G_N8nns","I84cCvWv1rE","A8yJV8AK9h4","UCZfNoYEJKg","LRrL5gSkfzY","xNTQs4znLWM","gWVrThmVfH0","73KU15FU9SM","FFMz8JRg8Y8","swFo0J6L314","WqDTZDLjpZI","EgimID6nsNI","9ZZTYhMNy3E","PT7zmTdQ04A","vYsfXkXUNsM","Sp73-t-74oM","o_Rnz2PI5Bc","xJpbemMjqQo","3BI6P5t5VOE","FlwK184i5dY","0Pyf89VsNmg","CYnt8Fag1Ac","Gc9g6VeVJcM","sogJXiaBM8Q","GuiombHG2eI","6BR6Sfl_-9Y","SWSqT8kd7XA","pheFazCxk00","QweBLfuNppo","NeRwyDWMxAo","RTLiagZo5Aw","pigfAFg6Y4M","CEtvq1vjwHM","wJC-p8mp0UE","S-zA1AiFn-E","TuDxSLO_EZk","7vfl40UVQxI","SoYeuW3TVpM","sxr9Py_OZ3M","Bv2riS8rMUg","6Oqpl00wmBE","oJDvnaLgev0","2e0tXi8ctWo","iBCEz4Y5soY","e3RXTWnk6qM","kxsDz2e7Z8Q","wAWwpjvY-JQ","H_Sf8AMfAkQ","JEWCK4Uatyc","XEdkXabqLM0","zn9yguZ6OyI","ms7RJ6rsZ3c","RKuszWdhjks","KTCUIT-ZrRk","sNTRdkbqrcE","UK-NGy-TDs8","8DezU-CX1iM","0mqA0H7QV1w","mm4KkTOt9mk","vZEB4TY-YZg","1B7h-yTETUM","Vsk31wtIp34","pBd7AJk1drY","bPDIk5-hkII","1gzYIXOnX58","XjPovQpqRzM","esY1WNrwtlI","NQ1Rg9xLz2E","D3dup5NA9Y0","J0fnvQklI-4","fSEj-I1S7Hs","QfLu8dPfo0s","ePiZc5yP7KA","PwPqu4xTuu0","DpfY66ccoFU","CDcYiyF5eLc","LtE2I6jsung","eWynt87PaJ0","KfHHu9lhMPI","UT57461TmXc","B0vGDfuWhfI","6BHQWGw8QNY","inP76rkYUso","noEF6Vlyuuk","B8HftK28Y5I","sIILBeUrYLk","gnI0RhtE9jY","FPflRNJAW8k","sdz8XTNttdc","H01lM0iB5JQ","7aLzIx66IlY","sFCrU8j_1u4","FUeATU_84Xk","vFddM7p2zH4","iIp0SDrlYQc","R-XjloOKl60","RwWCovEPkdI","32GNoW5Ey9g","O3hqXO3pIrk","DcEVMs1UFp8","4rT8-gbkqCE","dZap_QlwlKw","xxVUB4g2IUI","BYQXYVwa4YE","crsf6cBksdU","e3qIkXm2e1g","NjO9osHbkPo","6gsK9C6y9kM","fEcmAEpVZSA","c5gBnjVUYC8","UGhk7H0n_Cc","_McpxHQvp_s","xgfytJNcHN4","3KQAWZZcEzM","IWQhUedHyKk","cIdUmy4CyK8","dYFV9dDgbLE","Z7T8yxGVsK0","GS6WufTavxI","k5y85b7lYIc","cj1rYOsc8Gc","Ig2t8upjtn0","Idk-ZU4ciE8","cytEeIChQrg","z6RHQC3WfYM","rOlfH4MgiLM","3T-ijQKbmms","iQV9CAJWlVY","g6zBmBUOMhY","VAb2ZO4tKoc","-E6d_kZ-QPY","dtnRtZWkc08","VHhtB7y6Hk0","XiYpD4wDfN8","JfMG06nOJ_4","rWxGAogqr4M","Jg_mtJ95Olc","zaZBgqfEa1E","2LM9i7Klwt4","GfDMu7d3UaQ","hgkyvuteji0","GTyfQkxAcUg","ECQhj3j2fm8","SlBe85RHTPk","ScNMlHzlBrM","ARFM7PhPhrg","Btj94IHVc6I","7F2C5Z49zCo","RgmwgG2B9G8","Hc3CzrBuF8g","HGV81MfeMpI","h0VesrxpscE","80UVjkcxGmA","eIho2S0ZahI","-FOCpMAww28","XX6AFtF4dYg","VoniHhIIiGs","9zZH0XKOM3s","Nj-hdQMa3uA","4qxl8AdW8GQ","NZseFG4p__4","NdrJX5b4R-0","oCTk6xzO0Ks","Juv_T-rtZ4Y","Sob09Kt7YL8","wVX9ztwjY4U","ad1","ad2","ad3","ad4","ad5","ad6"]],
+  [1,"Lincoln honors soldiers killed in the Civil War.","Lincoln rinde homenaje a los soldados que murieron en la Guerra Civil de EE. UU.",["Mn4pUQmimOc","avVwQXIUpYM"]],
+  [1,"Roosevelt describes the attack on Pearl Harbor and loss of life.","Roosevelt describe el ataque a Pearl Harbor y la pérdida de vidas.",["cnCkUY7jJ6k"]],
+  [1,"The historical context includes civil war in Guatemala and violence against Indigenous communities.","El contexto histórico incluye la guerra civil en Guatemala y la violencia contra los pueblos indígenas.",["menchu","0Ua4KrxODr0"]],
+  [1,"The historical context includes slavery, violence and the separation of families.","El contexto histórico incluye la esclavitud, la violencia y la separación de familias.",["NBe5qbnkqoM","4vr_vKsk_h8","c1xIWIFslGc","XmsNGrkbHm4","07cispyOhWQ","c-Hi5atFHEg","SMCkdSU2kXc","Dv7YhVKFqbQ","q-HfiryNoXY"]],
+  [1,"This address mourns the seven crew members who died in the space shuttle disaster.","Este discurso recuerda a los siete tripulantes que murieron en el accidente del transbordador espacial.",["OkJZDxX4w6k"]],
+  [1,"The historical context includes discrimination and threats against LGBTQ+ people.","El contexto histórico incluye la discriminación y las amenazas contra las personas LGBTQ+.",["P7wpvL9q4fc","NJcUnXTaCgU","HiEjGdnWiZU"]],
+  [1,"The historical context includes racism, segregation or unequal treatment under the law.","El contexto histórico incluye el racismo, la segregación o el trato desigual ante la ley.",["MZpIZUsyHZg","lUzlBmlMw3E","QKXhX73tFaM","OPBOVemLhO8","Ns5NMHTk-yY","cPG6rBlMPPo","VMACKNh5MuY","McneFCdHUn0","kAZdZFa3OkI","dKku0AfTs0c","TGOEED_MexI","V3NvXzFOb6w","Xh2IU9EWwFw","OI3zsRTgYHE","ZRzPx86MTsw","-VE0-ynbg4A","JcQ2yOCQwoA","BOLmUyBFBqs","q-qlS_J4Mho","NE-QbDQ_ro4","9VINtKSpbXw","rkZxfhEQT3w","K2T-lrPSVso","VQTMNGo3_Cw","76kS_7qanH8"]],
+  [1,"Malala survived a shooting for defending girls’ right to education. Her speeches address violence against children.","Malala sobrevivió a un ataque a tiros por defender el derecho de las niñas a estudiar. Sus discursos abordan la violencia contra la niñez.",["3rNhZu3ttIU","c2DHzlkUI6s"]],
+  [1,"Civil rights protesters faced racist threats and police violence as they demanded equal rights.","Quienes exigían la igualdad de derechos enfrentaron amenazas racistas y violencia policial.",["5NvPhiuGZ6I","Rd5MoUk-VXM","vW8IsNGEDmQ","F-ZkDiOxdhg","k6QJAGacJyU"]],
+  [2,"Hamer’s testimony describes a beating in jail, racist insults and threats over voting rights.","El testimonio de Hamer describe una golpiza en la cárcel, insultos racistas y amenazas por defender el derecho al voto.",["07PwNVCZCcY","1EcrotlsH_8","abULMt8wtPU"]],
+  [1,"King speaks about mortality. On YouTube, stop at 2:33 before the report on his assassination.","King habla de la muerte. En YouTube, detén el video en el minuto 2:33 antes del informe sobre su asesinato.",["zgVrlx68v-0"]],
+  [1,"The historical context includes racist violence and the assassination of a civil rights leader.","El contexto histórico incluye la violencia racista y el asesinato de un líder de los derechos civiles.",["v5YWS_fYREw","3ank52Zi_S0","tFh4OloaJMo","nRWX204yeyg"]],
+  [1,"This 1964 clip focuses on voting power. The full speech uses charged racial language and discusses firearms and armed self-defense. How does Malcolm X create urgency?","Este fragmento de 1964 se centra en el poder del voto. El discurso completo usa expresiones raciales fuertes y aborda las armas de fuego y la defensa propia armada. ¿Cómo transmite Malcolm X un sentido de urgencia?",["LIy1310vNJ8"]],
+  [2,"The 1964 speech uses charged racial language and discusses political violence, firearms and armed self-defense. Listen for how Malcolm X urges his audience to act.","El discurso de 1964 usa expresiones raciales fuertes y aborda la violencia política, las armas de fuego y la defensa propia armada. Fíjate en cómo Malcolm X anima al público a actuar.",["F36JI0fhiE4"]],
+  [1,"The speaker reflects on serious illness or facing death.","El orador reflexiona sobre una enfermedad grave o la posibilidad de morir.",["UF8uR6Z6KLc","nNLKPaThYkE","SHKzH6zR8xE"]],
+  [1,"Adichie discusses stereotypes, poverty and the harm caused by reducing people to one story.","Adichie habla de los estereotipos, la pobreza y el daño que causa reducir la vida de alguien a una sola historia.",["D9Ihs241zeg"]],
+  [1,"Watson discusses gender inequality and mentions suicide.","Watson habla de la desigualdad de género y menciona el suicidio.",["gkjW9PZBRfk"]],
+  [1,"The Cold War context includes military conflict and the threat of nuclear war.","El contexto de la Guerra Fría incluye conflictos militares y la amenaza de una guerra nuclear.",["tnEbFJY4MZk","5MDFX-dNtsM"]],
+  [1,"This address describes the September 11 attacks, deaths and grief.","Este discurso describe los atentados del 11 de septiembre, las muertes y el duelo.",["WA8-KEnfWbQ"]],
+  [1,"Apartheid in South Africa involved enforced racial segregation, imprisonment and violence.","El apartheid en Sudáfrica implicó segregación racial impuesta por ley, encarcelamiento y violencia.",["vU_JEw14MlQ","5cDZEU6hlQk","8_gyL3o6dIs","PyfOrbO0xf4"]],
+  [2,"Wiesel recalls the Holocaust, concentration camps and the deaths of civilians and children.","Wiesel recuerda el Holocausto, los campos de concentración y la muerte de civiles y menores.",["ldylvNscW54"]],
+  [1,"Kennedy announces Dr. King’s assassination and discusses racial violence and grief.","Kennedy anuncia el asesinato del Dr. King y habla de la violencia racial y el duelo.",["_bDlET_gK68"]],
+  [2,"Clinton describes violence against women and girls, including sexual violence.","Clinton describe la violencia contra las mujeres y las niñas, incluida la violencia sexual.",["L7evFMipVZE"]],
+  [1,"Thunberg speaks about death, suffering and the climate crisis.","Thunberg habla de muertes, sufrimiento y la crisis climática.",["TMrtLsQbaok"]],
+  [1,"The historical context includes political violence and people forced to leave their homes.","El contexto histórico incluye la violencia política y el desplazamiento forzado.",["3uRbIC27YCM","pqrpAue1TQc","vonv5J_Jix4","dVcnOe0k4t4","c56CMXhQakU","OH48JOLfSlA"]],
+  [1,"The historical context includes armed conflict or military intervention.","El contexto histórico incluye conflictos armados o intervenciones militares.",["N0Wmh4DEfaM","wxuxFg_8nkI","rjcHx_zUzSw","TLr2ybbfoHE","b6yUyVcuCEk","UgXjLFNDQPQ"]],
+  [1,"The full address contains strong language and a reference to suicide. This recording is edited.","El discurso completo contiene lenguaje fuerte y una referencia al suicidio. Esta grabación es una versión editada.",["eC7xzavzEKY"]],
+  [1,"This person’s life ended suddenly. The biography may touch on death and grief.","Esta persona murió de forma repentina. La biografía puede abordar la muerte y el duelo.",["IPMJ9UgkBgQ","DvdAfRMgtUw","p2TUiyj3VC0","lAnJmeSODSQ","wckEiKzCBqc","4Ix41L7iWjc"]],
+  [1,"This work involves hunger and the effects of war or disasters on families.","Esta labor aborda el hambre y los efectos de las guerras o los desastres en las familias.",["XDnryKd85Nk"]],
+  [1,"The historical context includes reproductive health and sterilization without consent.","El contexto histórico incluye la salud reproductiva y la esterilización sin consentimiento.",["R773iAXXIt0"]],
+  [1,"The biography may address serious injury and recovery.","La biografía puede abordar lesiones graves y la recuperación.",["B9XYtPqWLB4","GqYGIWWTURk"]],
+  [1,"This artist’s or athlete’s life story includes substance use or addiction.","La historia de esta figura del arte o del deporte incluye el consumo de sustancias o la adicción.",["JX02QQXfb_o","eKsOSwbaOLY","M9ZxmcIrYe8","rwzjAnrlKS0","yh4X6p_8nyI","Sbmz3slZgxI"]],
+  [2,"This account of combat may describe injuries and deaths during war.","Este relato de combate puede describir heridas y muertes durante la guerra.",["1ECkB2k93pU","z6gwLy04e28"]],
+  [1,"The artwork may include disturbing images of violence or death.","Las obras pueden incluir imágenes perturbadoras de violencia o muerte.",["URH5ionrwM4","fKMYvKAaoxQ","57lrZZt4Cc0"]],
+  [2,"Angelou’s life story includes childhood sexual abuse. Check which excerpt to use.","La historia de Angelou incluye abuso sexual en la infancia. Consulta qué fragmento debes usar.",["LyHqafC740Q"]],
+  [1,"Students faced racist insults and threats when schools began to integrate.","Estudiantes sufrieron insultos y amenazas racistas cuando empezó la integración escolar.",["FU0luYWpsvg","ym8rdtq-KBE"]],
+  [1,"The historical context includes racist violence and protests against police brutality.","El contexto histórico incluye la violencia racista y las protestas contra la brutalidad policial.",["6yHasRRpgMw","9tVFDCe2eHw","5x8hjkn0cR4"]],
+  [2,"Wells investigated lynchings, the racist murders of Black people by mobs.","Wells investigó linchamientos, asesinatos racistas de personas negras cometidos por multitudes.",["fygjGXnaV9w"]],
+  [2,"The history of this uprising includes slavery, killings and executions.","La historia de esta rebelión incluye esclavitud, asesinatos y ejecuciones.",["dtOiAE_g6R8"]],
+  [2,"This external recording needs a teacher’s review before independent use.","El docente debe revisar esta grabación externa antes de que la veas por tu cuenta.",["49Y4cEXPtUE"]]
+ ];
+ for(const [level,en,es,ids] of groups)for(const id of ids)records.set(id,[level,en,es]);
+ const labels=[['General Audience','Para todo público'],['Historical Context & Content Advisory','Contexto histórico y aviso de contenido'],['Teacher-Guided Viewing','Con la guía de tu docente']];
+ const colors=[['#116044','#e2f7ee','#25906c'],['#694300','#fff5d9','#c18a1b'],['#822e0a','#fff0e6','#d75b1c']];
+ window.SLViewing=(id,es)=>{
+   const lang=es?1:0;
+   const [level,en,spanish]=records.get(id)||[2,'This selection is pending review.','Esta selección está pendiente de revisión.'];
+   const [ink,bg,line]=colors[level];
+   const action=level===2?['Wait for your teacher before watching.','Espera las indicaciones de tu docente antes de ver el video.'][lang]:'';
+   const message=[action,es?spanish:en].filter(Boolean).join(' ');
+   return '<div data-notr data-viewing="'+level+'" role="note" lang="'+(es?'es':'en')+'" style="box-sizing:border-box;width:100%;min-width:0;margin:4px 0 12px;border-radius:10px;border-inline-start:4px solid '+line+';background:'+bg+';color:'+ink+';padding:9px 13px;text-align:start;overflow-wrap:anywhere;font:500 15px/1.45 system-ui,sans-serif"><strong style="display:block;color:inherit;font-size:14px">'+labels[level][lang]+'</strong>'+message+'</div>';
+ };
+})();
+
+if(document.currentScript?.hasAttribute('data-notices-only'))return;
 const host='https://www.youtube-nocookie.com';
 const css=`
 .tv{width:100%;background:repeating-linear-gradient(100deg,#6b3f22 0 7px,#7c4a2a 7px 15px,#71432450 15px 17px),#6b3f22;border-radius:22px;padding:clamp(12px,3vw,20px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(10px,2vw,16px);box-shadow:inset 0 2px 0 #ffffff30,inset 0 -6px 0 #00000040,0 18px 0 -6px #00000040}
@@ -59,7 +120,7 @@ function makeDeck(items,video){
  const el=document.createElement('lesson-tv'),root=el.attachShadow({mode:'open'}),q=s=>root.querySelector(s);
  root.innerHTML=`<style>${css}.set{display:grid;justify-items:center}.loaded .rec{background:#fc5134}</style>
  <div class="tapes"></div><p aria-live="polite"></p>
- <div class="set">
+ <div class="set"><div class="notice" style="width:100%;min-width:0"></div>
  <div class="tv"><div class="bezel"><div class="screen">
  <button type="button" class="start"><b>SPEECHTUBE · ${t('LEARNING COLLECTION','COLECCIÓN EDUCATIVA')}</b><strong></strong><span>▶ ${t('Play','Reproducir')}</span></button><slot></slot></div></div>
  <div class="panel" aria-hidden="true"><div class="knob"></div><div class="knob"></div><div class="grill"></div></div></div>
@@ -130,6 +191,7 @@ function makeDeck(items,video){
  q('.eject').onclick=()=>{if(video){video.pause();video.currentTime=0}else{stop();start.focus()}};
  el.dispose=stop;
  if(video){
+   q('.notice').innerHTML=window.SLViewing('ad'+video.dataset.case,es);
    for(const sel of ['.tapes','p','.under','.try','.start'])q(sel).hidden=true;
    screen.classList.add('video');q('.eject').textContent=t('↺ Reset','↺ Reiniciar');
    const update=()=>{el.hidden=video.hidden;time=video.currentTime;duration=video.duration||Infinity;playing=!video.paused;ready=video.readyState>0;sync()};
@@ -139,7 +201,8 @@ function makeDeck(items,video){
  }
  function select(item){
    stop();current=item;
-   q('strong').textContent=item.title;
+   q('.notice').innerHTML=window.SLViewing(item.id,es);
+   q('.start strong').textContent=item.title;
    q('a').href=item.url;
    q('p').textContent=t('Before you watch','Antes de ver el video')+' · '+item.prompt;
    q('.try div').textContent=item.action;
