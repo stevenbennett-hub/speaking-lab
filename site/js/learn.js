@@ -3526,21 +3526,22 @@
       if(voiceNumber(L.id))L.title=voiceTitles[L.id];
       if(root.SL79&&L.id==='u1-keyword-rehearsal')L.title={en:'Keyword Rehearsal',es:'Ensayo con palabras clave'};
       // Dec 21 fix 1 (Scout for Steven): the seven-step 1.2 shows its own summary (its learning objective) wherever Today lists it, not the old lesson's
+      if(voiceNumber(L.id)===4){L.summary={en:'I can explain how speakers and listeners create meaning together.',es:'Puedo explicar cómo colaboran quienes hablan y quienes escuchan para construir el significado.'};}
       if(voiceNumber(L.id)===2)L.summary={en:"I can explain how a nonverbal clue can change what the same words seem to mean.",es:"Puedo explicar cómo una pista no verbal puede cambiar el significado que les damos a las mismas palabras."};
       // Dec 21 fix 2 (corrected 12:47 by Scout for Steven): 1.3 is the approved eight-step "My virtual locker" lesson; one title wherever it is listed, matching My Modules and the lesson's own first step
       if(L.id==="u1-symbols-and-meaning")L.title={en:"My virtual locker",es:"Mi casillero virtual"};
     }
-    var voiceTitles={"u1-classroom-orientation": {"en": "Finding Your Voice", "es": "Encuentra tu voz"}, "u1-respectful-audience": {"en": "Same Words, Different Meanings", "es": "Mismas palabras, distintos significados"}};
+    var voiceTitles={"u1-transactional-communication":{en:"Are You Listening?",es:"¿Me estás escuchando?"},"u1-classroom-orientation": {"en": "Finding Your Voice", "es": "Encuentra tu voz"}, "u1-respectful-audience": {"en": "Same Words, Different Meanings", "es": "Mismas palabras, distintos significados"}};
     function voiceNumber(id) {
       if(!root.SLBuild||!root.SLBuild.preview||!voiceTitles[id])return 0;
       if(id==='u1-classroom-orientation'&&new URLSearchParams(root.location.search).get('essentials')==='1')return 0;
-      return id==='u1-classroom-orientation'?1:2
+      return id==='u1-transactional-communication'?4:id==='u1-classroom-orientation'?1:2
     }
     /** Dec 21 fix 3: where the earlier 1.2 cards still show (print, college path), they are an ungraded archive: no code to submit. */
     function archive12(lang){var es=lang==="es",q=new URLSearchParams(root.location.search);q.delete("essentials");q.set("lang",es?"es":"en");
       return '<div class="cc-draftend" data-cc-archive><p><strong>'+(es?"Archivo · práctica sin calificación":"Archive · ungraded practice")+"</strong></p><p>"+(es?"Esta es la versión anterior de la lección 1.2. No da un código de Canvas. Para la tarea 1.2 de Canvas, usa la lección de siete pasos.":"This is the earlier version of Lesson 1.2. It gives no Canvas code. For Canvas Assignment 1.2, use the seven-step lesson.")+'</p><p><a class="btn primary" href="lesson12.html?'+q.toString()+'">'+(es?"Abrir la lección 1.2 de siete pasos":"Open the seven-step Lesson 1.2")+" →</a></p></div>"}
     function legacyDone(L,pth){try{var C=CC();if(!C||!L)return false;var ids=ccIdsLegacy(L,cardsFor(L,pth));if(!ids.length)return false;var S=C.summary(L.id,ids);return S.answered>=S.n||!!(C.honored&&C.scoredOnly&&C.scoredOnly(L.id)&&C.honored(L.id,ids))}catch(e){return false}}
-    function voiceStatus(id){try{return JSON.parse(root.localStorage.getItem('voice-v2:'+id)||'{}')||{}}catch(e){return {}}}
+    function voiceStatus(id){try{if(id==='u1-transactional-communication'&&root.SL79?.earned(id)){let state=JSON.parse(root.localStorage.getItem('voice-v2:'+id)||'{}');return Object.assign({},state,{done:true})}return JSON.parse(root.localStorage.getItem('voice-v2:'+id)||'{}')||{}}catch(e){return {}}}
     function lockerScreen79(s){return root.SL79&&s?.screen==='concept'&&s.place?.kind==='initial'&&GL.F.path!=='col'&&s.place.lesson==='u1-symbols-and-meaning'}
     function voiceScreen(s){return s&&s.screen==='concept'&&s.place&&s.place.kind==='initial'&&GL.F.path!=='col'&&voiceNumber(s.place.lesson)}
     function voiceFrame(el,L,o,num){
@@ -3550,11 +3551,11 @@
       q.delete('essentials');q.set('lang',o.lang);q.set('dark',root.localStorage.getItem('speakup-theme')==='dark'?'1':'0');
       f.id='voiceLesson';f.lang=o.lang;f.dataset.lid=L.id;f.title=voiceTitles[L.id][o.lang]||voiceTitles[L.id].en;
       f.style.cssText='width:100%;border:0;display:block;height:760px';
-      f.src=(num===1?'finding-your-voice.html':'lesson12.html')+'?'+q.toString();
+      f.src=(num===4?'lesson14.html':num===1?'finding-your-voice.html':'lesson12.html')+'?'+q.toString();
       var links=root.document.createElement('div');links.style.padding='8px 0';
       var guide=root.document.createElement('a');guide.href='#/concept/u1-classroom-orientation/guide';guide.textContent=Lx('Course Essentials · Classroom guide','Información del curso · Guía de clase');links.appendChild(guide);
       var readiness=root.document.createElement('a');var q2=new URLSearchParams(location.search);q2.set('essentials','1');readiness.href='?'+q2.toString()+'#/concept/u1-classroom-orientation';readiness.textContent=Lx('Classroom readiness','Preparación para la clase');links.appendChild(root.document.createTextNode(' · '));links.appendChild(readiness);
-      el.replaceChildren(f,links)
+      if(num===4)el.replaceChildren(f);else el.replaceChildren(f,links)
     }
     root.addEventListener('message',function(e){
       var f=root.document.getElementById('voiceLesson'),d=e.data;
@@ -3562,6 +3563,7 @@
       f.style.height=Math.max(360,Math.min(10000,d.height))+'px';
       if(d.top&&f.getBoundingClientRect().top<0)f.scrollIntoView({block:'start'});
       var id=f.dataset.lid,done=d.done===true&&Array.isArray(d.score)&&d.score.length===2&&d.score.every(function(a){return Array.isArray(a)&&typeof a[0]==='boolean'&&typeof a[1]==='boolean'});
+      if(id==='u1-transactional-communication'&&!done&&voiceStatus(id).done)done=true;
       var record={done:done,step:d.step,viewed:true,finished:done,score:done?d.score:null};
       try{root.localStorage.setItem('voice-v2:'+id,JSON.stringify(record))}catch(ignore){}
       var next=root.document.querySelector('.cm-nav .cm-next'),hint=root.document.getElementById('cm-hint');

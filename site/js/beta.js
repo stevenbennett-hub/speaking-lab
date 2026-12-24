@@ -476,7 +476,7 @@
     return home();   // #/modules and everything omitted: the beta home
   }
   root.SLBeta = { catalog47:function(){return LESSONS.slice()}, projectEarned: earned44, allowed: function (h) { return allowed(h); } };   // Dec 16: Resources V2 asks which addresses this review carries
-  var voiceTitles={"u1-classroom-orientation": {"en": "Finding Your Voice", "es": "Encuentra tu voz"}, "u1-respectful-audience": {"en": "Same Words, Different Meanings", "es": "Mismas palabras, distintos significados"}};
+  var voiceTitles={"u1-transactional-communication":{en:"Are You Listening?",es:"¿Me estás escuchando?"},"u1-classroom-orientation": {"en": "Finding Your Voice", "es": "Encuentra tu voz"}, "u1-respectful-audience": {"en": "Same Words, Different Meanings", "es": "Mismas palabras, distintos significados"}};
   var research60={"u2-gale-search-strategies":{num:"2.5",en:"Can I Trust This Source?",es:"¿Puedo confiar en esta fuente?"},"u2-reading-research-notes":{num:"2.6",en:"Find It, Cite It, Say It",es:"Busca, cita y comparte"}};
   function studio43() {
     var next=research60[location.hash.replace(/^#\/concept\//,"").replace(/\/$/,"")];
@@ -917,7 +917,7 @@ function open56(){
   function fixTheory() {
     Array.prototype.forEach.call(doc.querySelectorAll("#sl2 a[href='#/theory']"), function (a) { a.setAttribute("href", "#/resources"); a.setAttribute("data-m1b-lib", ""); });
   }
-  function earned44(id){
+  function earned44(id){if(id==='u1-transactional-communication'&&root.SL79?.earned(id))return true;
     if(voiceTitles[id])try{return JSON.parse(root.localStorage.getItem('voice-v2:'+id)||'{}').done===true}catch(e){return false}
     if(research60[id]){
       try{var r60=JSON.parse(localStorage.getItem("sl:"+research60[id].num+":split:v1")||sessionStorage.getItem("slpreview:sl:"+research60[id].num+":split:v1")||"null");

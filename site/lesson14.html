@@ -1,0 +1,205 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>1.4 · Are You Listening? | Speak Up</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f4f4fc;--paper:white;--ink:#201d3b;--soft:#5b586f;--violet:#5532b5;--edge:#dcd9eb;--lav:#f0edfc;--mint:#e0f5ee;--green:#09624e;--sun:#fff2db;--brown:#784215;--blue:#e7f0fc;--ocean:#214d81;--button:#5735be;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;margin:0}
+body.night{color-scheme:dark;--bg:#11121e;--paper:#1c1e30;--ink:#f2f2ff;--soft:#c4c5da;--violet:#c5b2ff;--edge:#41435b;--lav:#302945;--mint:#173c36;--green:#9de6ce;--sun:#403222;--brown:#ffda9c;--blue:#203651;--ocean:#b5d6ff;--button:#6844cd}
+.wrap{max-width:830px;margin:auto;padding:16px 20px 50px}header,.line,footer,.tools,.bar,.brand{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.line,footer,.bar{justify-content:space-between}.brand{font-size:20px;letter-spacing:-.7px}.logo{display:flex;align-items:center;justify-content:center;gap:3px;width:35px;height:35px;border-radius:12px;background:var(--button)}i{width:3px;background:white;border-radius:4px;height:10px}i:nth-child(2){height:22px}i:nth-child(3){height:16px}
+button,textarea,input{font:inherit;color:inherit}button,summary,a{cursor:pointer;touch-action:manipulation}button,textarea,input[type=text],details{border:1px solid var(--edge);background:var(--paper);border-radius:13px;padding:12px 16px}button{font-weight:680;min-height:46px;text-align:left}button:hover,details:hover{border-color:var(--violet)}button:disabled{opacity:.58;cursor:default}summary,a,.purple{color:var(--violet);font-weight:700}a{text-underline-offset:3px}summary{padding:7px 0}details{margin:12px 0;padding:7px 15px}button:focus-visible,textarea:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #de8b26;outline-offset:3px}
+.tools button,.quiet,.sub{font-size:.87rem;min-height:40px;padding:8px 11px}.quiet{background:none;border-color:transparent;color:var(--soft)}.bar{margin:18px 0 7px;font-size:.9rem}.bar button{padding-left:0}.track{background:var(--edge);height:8px;border-radius:20px;margin-bottom:15px;overflow:hidden}.track div{height:100%;border-radius:inherit;background:linear-gradient(90deg,#137b72,#7857de)}
+article{background:var(--paper);border-radius:24px;border:1px solid var(--edge);padding:clamp(18px,4vw,36px);box-shadow:0 8px 26px #22184d06;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(1.85rem,5vw,2.55rem);line-height:1.1;letter-spacing:-.047em;margin-bottom:20px;outline:none}h2{font-size:1.29rem;line-height:1.22;letter-spacing:-.025em;margin-top:23px}h3{font-size:1.07rem}p:last-child{margin-bottom:0}.k{font-size:.78rem;font-weight:800;letter-spacing:.115em;color:var(--soft);text-transform:uppercase;margin-bottom:10px}.small,small{font-size:.91rem;color:var(--soft)}.photo{object-position:center 28%;display:block;width:100%;aspect-ratio:2.12;object-fit:cover;border-radius:17px;margin:0 0 18px}.talk{display:flex;gap:14px;align-items:flex-start;padding:13px 0}.talk+.talk{border-top:1px solid var(--edge)}.talk img{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 2px var(--edge)}.talk b{color:var(--violet);display:block}
+.ask{background:linear-gradient(115deg,#291954,#5a37b3);color:white;border-radius:17px;padding:20px;margin:19px 0;font-size:1.35rem;font-weight:730;line-height:1.28;letter-spacing:-.022em}.ask .k{color:#d5ccff}.box,.note,.info,.warn{padding:17px;border-radius:16px;margin:12px 0;background:var(--lav)}.box b,.note b,.info b,.warn b{display:block;color:var(--violet);margin-bottom:3px}.note{background:var(--mint)}.note b{color:var(--green)}.info{background:var(--blue)}.info b{color:var(--ocean)}.warn{background:var(--sun)}.warn b{color:var(--brown)}
+footer{border-top:1px solid var(--edge);padding-top:18px;margin-top:22px}.primary,button[aria-pressed=true]{color:white;background:var(--button);border-color:var(--button)}.primary{text-align:center;padding:14px 22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:10px;margin:12px 0}.stack{display:grid;gap:9px;margin:12px 0}.stack button{line-height:1.35;font-weight:560}.tile{display:flex;flex-direction:column;gap:9px;align-items:flex-start;padding:15px;font-size:1.12rem}.tile img{object-position:center 32%;width:100%;border-radius:9px;aspect-ratio:2.5;object-fit:cover}.tile span{font-weight:450;font-size:1rem}.tile small{font-size:.81rem;color:var(--violet);background:var(--lav);padding:6px 10px;border-radius:10px;box-shadow:0 0 10px #8a6de835;margin-top:auto}.tile b{color:var(--violet)}
+textarea,input[type=text]{width:100%;display:block;min-height:94px;resize:vertical;margin:7px 0 14px;line-height:1.45;background:var(--paper)}input[type=text]{min-height:44px;font-weight:750}.field{display:block;margin:16px 0}.field small{display:block;margin-top:4px}.check{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-bottom:1px solid var(--edge);cursor:pointer}.check input{width:21px;height:21px;flex-shrink:0;accent-color:var(--button);margin-top:2px}.end{text-align:center;margin:22px auto;color:var(--soft);font-size:.84rem}.end button{display:block;margin:0 auto 9px}.quiz{margin:18px 0 24px}.reason:empty{display:none}.reason{margin-top:14px}.win{background:var(--mint);border-radius:17px;padding:20px;margin:18px 0}.win h2{margin:0 0 6px;color:var(--green)}#notice{color:var(--brown);font-size:.95rem;margin:8px 0}#status{font-size:.8rem;color:var(--soft)}.intro{font-size:1.06rem}ul,ol{padding-left:24px}li{margin-bottom:7px}#storage{background:var(--sun);padding:8px}#storage:empty{display:none}
+@media(max-width:550px){.wrap{padding:12px 12px 32px}.photo{aspect-ratio:1.76}.talk img{height:40px;width:40px}.talk{gap:10px}.bar{margin-top:10px}.brand{font-size:18px}body{font-size:16px}textarea[hidden]{display:none}.tools{gap:5px}.tools button{font-size:.83rem}footer button{padding:11px 12px}footer .primary{flex:1;padding:12px}.grid{grid-template-columns:1fr}.tile img{aspect-ratio:2.8}.ask{font-size:1.18rem}.logo{width:30px;height:30px}}
+[hidden]{display:none!important}select{display:block;background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:12px;font:inherit;font-size:16px;padding:13px;width:100%;margin:8px 0}select:focus-visible{outline:3px solid #de8b26}#matchResult{margin-bottom:20px}#matchResult:focus{outline:none}.photo{object-position:50% 32%}.big{width:100%;margin:8px 0 18px;padding:16px}.tick{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--edge);padding:13px 0}.tick input{width:22px;height:22px;flex-shrink:0;accent-color:var(--violet)}button:disabled{cursor:default}button.primary:disabled{opacity:.55}#hint{color:var(--soft);font-size:.9rem;margin-top:12px}.big span{display:block;margin:10px 0}a{color:var(--violet)}.big>b{display:flex;align-items:center;gap:16px}.big svg{flex-shrink:0}.info{white-space:pre-line}article:has([data-flip="v2"]) .big b{color:var(--ocean)}article:has([data-flip="v3"]) .big b{color:var(--green)}#reflection{min-height:155px} .banner{display:block;width:100%;border-radius:16px;margin:14px 0}.models,.terms{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.models button[aria-pressed=true]{background:var(--violet);color:white}.flow{display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;text-align:center;gap:6px;margin:15px 0}.flow img,.word img{width:min(76px,100%);display:block;border-radius:50%;margin:0 auto 6px}.flow strong{display:block;font-size:2em;line-height:1;color:var(--violet)}.word{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;overflow-wrap:anywhere;padding:12px}.word span{margin-top:auto;border-radius:12px;padding:3px 8px;box-shadow:0 0 9px #8a69ef66;font-size:.85rem}.word small{font-weight:450}blockquote{overflow-wrap:anywhere;margin:12px 0;border-left:4px solid var(--violet);padding-left:12px}a{color:var(--violet)}.check input{flex-shrink:0}#hint{font-weight:650}button{overflow-wrap:anywhere}button:focus-visible,a:focus-visible{outline:3px solid #dc8b25;outline-offset:3px}@media(max-width:420px){.terms{grid-template-columns:1fr}.word img{width:58px}.flow,.models{font-size:.88rem}.models button{padding:6px}}body.embedded header{display:none}</style></head>
+<body><div class="wrap"><header><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Speak Up</b></div><div class="tools"><button id="mode"></button><button id="lang"></button></div></header>
+<div id="storage" role="status"></div><div class="bar"><button id="overview" class="quiet"></button><span id="status"></span></div><div class="track" aria-hidden="true"><div id="progress"></div></div>
+<main id="app"></main><div class="end"><button id="restart" class="quiet"></button><a id="home" target="_top" href="index.html#/m1beta"></a></div></div>
+<script>
+const pics=["media/conversations/portraits/jordan.webp", "media/conversations/portraits/maya.webp", "media/conversations/portraits/imani.webp", "media/conversations/portraits/mateo.webp", "media/learn-studio/benefits181.webp"], names=['Jordan','Maya','Imani','Mateo'], $=id=>document.getElementById(id);
+const t=(a,b)=>es?b:a,esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function save(){queueMicrotask(report);s.step=step;s.es=es;s.dark=dark;try{localStorage.setItem(key,JSON.stringify(s))}catch{available=false}
+$('status').textContent=available?t('Saved on this device','Guardado aquí'):'';
+$('storage').textContent=available?'':t('Storage is unavailable. Keep this page open and copy your work before leaving.','No se puede guardar. Mantén la página abierta y copia tu trabajo antes de salir.')}
+function talk(i,en,sp){return '<div class="talk"><img src="'+pics[i]+'" alt=""><p><b>'+names[i]+'</b>'+t(en,sp)+'</p></div>'}
+function photo(i,en,sp){return '<img class="photo" src="'+pics[i]+'" alt="'+t(en,sp)+'">'}
+function block(cls,title,body){return '<div class="'+cls+'"><b>'+title+'</b>'+body+'</div>'}
+function field(key,title,hint=''){return '<label class="field"><b>'+title+'</b><small>'+hint+' '+t('Write in any language. Use at least three different words.','Escribe en cualquier idioma. Usa al menos tres palabras distintas.')+'</small><textarea dir="auto" data-key="'+key+'" id="'+key+'" rows="3">'+esc(s[key])+'</textarea></label>'}
+function fold(title,inside){return '<details><summary>'+title+'</summary><p>'+inside+'</p></details>'}
+function choice(key,ask,opts,right,why){
+ let picked=s[key],answered=picked!=null,correct=picked===right;
+ return '<section class="quiz"><h3>'+ask+'</h3><div class="stack">'+opts.map((opt,i)=>'<button data-choice="'+key+'" data-n="'+i+'" aria-pressed="'+(picked===i)+'" '+(answered&&(key==='a'||key==='b')?'disabled style="opacity:1"':'')+'>'+(picked===i&&correct?'✓ ':'')+opt+'</button>').join('')+'</div><div id="feedback'+key+'" tabindex="-1" role="status" class="reason">'+(answered?block(correct?'note':'warn',correct?t('Yes.','Así es.'):t('Look again.','Fíjate bien.'),(correct?'':t('Best answer: ','Mejor respuesta: ')+opts[right]+(/[.!?…][”’»"']?$/u.test(opts[right].trim())?' ':'. '))+why):'')+'</div></section>'
+}
+const key='slpreview:listening14-v2',qs=new URLSearchParams(location.search)
+let available=true,s={}
+try{s=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{available=false}
+let es=qs.has('lang')?qs.get('lang')==='es':!!s.es,dark=qs.has("dark")?qs.get("dark")==="1":!!s.dark,step=s.step||1,began=0
+const p=(a,b)=>'<p>'+t(a,b)+'</p>',h=(a,b)=>'<h2>'+t(a,b)+'</h2>'
+const titles=[['Are You Listening?','¿Me estás escuchando?'],['A clue, not a conclusion','Una pista, no una conclusión'],['Two ways to picture communication','Dos modelos de comunicación'],['Trace the exchange','Sigue el intercambio'],['Encoding and decoding','Codificar y decodificar'],['Read the room','Interpreta las señales'],['Quick Check','Comprobación rápida'],['Share a locker story','Comparte una historia de tu casillero'],['What changed?','¿Qué cambió?']]
+const eq=()=>t('How do speakers and listeners work together to create meaning?','¿Cómo colaboran quienes hablan y quienes escuchan para construir el significado?')
+const ask=()=>'<div class="ask"><div class="k">'+t('Essential question','Pregunta esencial')+'</div>'+eq()+'</div>'
+const tick=(k,a,b)=>'<label class="check"><input type="checkbox" data-check="'+k+'" '+(s[k]?'checked':'')+'>'+t(a,b)+'</label>'
+const quote=k=>'<blockquote>'+esc(s[k])+'</blockquote>'
+const terms=()=>[
+[1,t('Sender and receiver','Emisor y receptor'),t('A sender expresses an idea. A receiver interprets it. Maya is doing both as she speaks and watches Jordan.','El emisor expresa una idea. El receptor la interpreta. Maya hace ambas cosas al hablar y observar a Jordan.')],
+[1,t('Message','Mensaje'),t('What someone communicates. Maya tells Jordan why the camera matters.','Lo que alguien comunica. Maya le cuenta a Jordan por qué le importa la cámara.')],
+[0,t('Channel','Canal'),t('How a message travels. Jordan hears Maya’s voice and sees her gestures.','Cómo se transmite un mensaje. Jordan oye la voz de Maya y ve sus gestos.')],
+[0,t('Feedback','Retroalimentación'),t('A response that the speaker can notice. Jordan raises an eyebrow while Maya talks.','Una respuesta que puede percibir quien habla. Jordan levanta una ceja mientras Maya habla.')],
+[2,t('Context','Contexto'),t('The setting, relationships and expectations. Imani explains a family tradition differently to friends and to a new class.','El entorno, las relaciones y las expectativas. Imani explica una tradición familiar de forma distinta a sus amigos y a una clase nueva.')],
+[3,t('Noise','Ruido'),t('Anything that interferes with understanding. Mateo misses a detail while worrying about his own turn.','Cualquier interferencia que dificulta entender. Mateo pierde un detalle porque le preocupa su turno.')]]
+const menu=(k,q,opts,r,why)=>choice(k,t(...q),opts.map(x=>t(...x)),r,t(...why))
+function diagram(){
+ const both=!!s.two
+ return '<div class="models">'+['Linear','Transactional'].map((x,i)=>'<button data-model="'+i+'" aria-pressed="'+(+both===i)+'">'+t(x,['Lineal','Transaccional'][i])+'</button>').join('')+'</div><div class="flow"><div><img alt="" src="'+pics[1]+'">Maya</div><div>'+t('Spoken words','Palabras')+'<strong aria-hidden="true">⟶</strong>'+(both?'<strong aria-hidden="true">⟵</strong>'+t('Facial expression','Expresión facial'):'')+'</div><div><img alt="" src="'+pics[0]+'">Jordan</div></div>'+
+ (both?block('note',t('At the same time','Al mismo tiempo'),t('Maya speaks to Jordan while Jordan’s face sends a signal back. Each person is sending and receiving. Dean Barnlund’s transactional model helps explain this shared process.','Maya habla con Jordan mientras el rostro de Jordan le envía una señal. Cada persona envía y recibe mensajes. El modelo transaccional de Dean Barnlund explica este proceso compartido.')):
+ block('box',t('One direction','Una dirección'),t('Maya’s words travel to Jordan. The linear model associated with Claude Shannon and Warren Weaver traces transmission, like an announcement over the school intercom. Where is Jordan’s response?','Las palabras de Maya llegan a Jordan. El modelo lineal asociado con Claude Shannon y Warren Weaver muestra la transmisión, como un anuncio por el altavoz escolar. ¿Dónde está la respuesta de Jordan?')))
+}
+const model=()=>t('I noticed a raised eyebrow. I would ask which part needs more detail.','Vi que levantó una ceja. Preguntaría qué parte necesita más detalles.')
+const demo=()=>t('My key reminds me of the first day I walked home on my own.','Mi llave me recuerda el primer día que volví a casa sin compañía.')
+const follow=()=>t('What made that day memorable?','¿Qué hizo que recordaras ese día?')
+function content(){switch(step){
+case 1:return '<img class="banner" src="media/banners/camera14.webp" alt="'+t('Maya shows Jordan a camera. He tilts his head and raises an eyebrow.','Maya le muestra una cámara a Jordan. Él inclina la cabeza y levanta una ceja.')+'">'+
+talk(1,'“I put this camera in my virtual locker because it reminds me of my grandfather.”','«Puse esta cámara en mi casillero virtual porque me recuerda a mi abuelo».')+
+p('Jordan tilts his head. He hasn’t said a word.','Jordan inclina la cabeza. No ha dicho ni una palabra.')+
+talk(1,'“Oh, I should explain. He taught me to take pictures.”','«Ah, les cuento por qué. Él me enseñó a tomar fotos».')+
+h('How can someone change the way you speak without saying a word?','¿Cómo puede alguien cambiar tu manera de hablar sin decir una palabra?')+ask()+
+block('box',t('Learning objective','Objetivo de aprendizaje'),t('I can trace how two people send and receive messages at the same time.','Puedo explicar cómo dos personas envían y reciben mensajes al mismo tiempo.'))+
+block('note',t('Speaking objective','Objetivo de expresión oral'),t('I can tell a short story, check what my listener understood and adjust one detail.','Puedo contar una historia breve, comprobar qué entendió quien me escucha y ajustar un detalle.'))+
+menu('goal',['What will you practice?','¿Qué vas a practicar?'],[['Listing the objects in my locker','Enumerar los objetos de mi casillero'],['Adapting my story to a listener’s response','Adaptar mi historia a la reacción de quien escucha'],['Memorizing a story without changing it','Memorizar una historia sin cambiarla']],1,['Look for what happens between two people.','Fíjate en lo que sucede entre dos personas.'])
+case 2:return p('In 1.3, you chose an object with a story. Your listener doesn’t have that memory yet.','En 1.3 elegiste un objeto con una historia. Quien te escucha todavía no conoce ese recuerdo.')+
+talk(1,'“I thought Jordan knew why I chose the camera. Then I noticed his face.”','«Pensé que Jordan sabía por qué elegí la cámara. Entonces vi su expresión».')+
+field('notice',t('What did Maya see, and what might it mean?','¿Qué vio Maya y qué podría significar?'),t('I noticed… One possibility is…','Noté… Una posibilidad es…'))+
+(s.reveal?quote('notice')+talk(0,'“I was wondering whether that was his camera. Now I get why it matters.”','«Me preguntaba si era su cámara. Ahora entiendo por qué es importante».')+
+block('info',t('Check your guess','Comprueba tu interpretación'),t('An expression can be feedback. It cannot tell us exactly what someone thinks. Try asking, “What did you picture?”','Una expresión puede ser retroalimentación. No nos dice exactamente lo que piensa alguien. Prueba a preguntar «¿Qué te imaginaste?».')):'<button id="reveal">'+t('See Jordan’s side','Descubre qué pensó Jordan')+'</button>')
+case 3:return p('Compare both views of the same moment. Switch to Transactional and look for what the first arrow leaves out.','Compara dos formas de ver el mismo momento. Selecciona Transaccional y busca lo que falta en la primera flecha.')+diagram()+
+(s.viewed?menu('signal',['What happens while Maya is talking?','¿Qué sucede mientras Maya habla?'],[['Maya sends words and receives a visual response.','Maya envía palabras y recibe una respuesta visual.'],['Jordan starts communicating only after Maya stops.','Jordan empieza a comunicarse solo cuando Maya termina.'],['Maya can tell exactly what Jordan thinks.','Maya sabe exactamente qué piensa Jordan.']],0,['The two signals overlap. Maya still needs to check what the expression means.','Las señales coinciden en el tiempo. Maya aún necesita comprobar qué significa la expresión.']):'')
+case 4:return p('Flip each card to name a part of the exchange. Which part helped Maya decide to explain more?','Voltea cada tarjeta para identificar una parte del intercambio. ¿Qué parte ayudó a Maya a decidir que debía explicar más?')+
+'<div class="terms">'+terms().map(([i,name,def],j)=>'<button class="word" data-term="'+j+'" aria-pressed="'+!!s['open'+j]+'"><img src="'+pics[i]+'" alt=""><b>'+name+'</b><small>'+(s['open'+j]?def:t('What does this mean?','¿Qué significa?'))+'</small><span>'+(s['seen'+j]?'✓ ':'')+t('Flip card','Voltear tarjeta')+'</span></button>').join('')+'</div>'
+case 5:return p('In 1.3, “home” carried personal meaning. Now follow that idea from one mind to another.','En 1.3, «casa» tenía un significado personal. Ahora sigue esa idea de una persona a otra.')+
+block('box',t('Encoding · idea → words','Codificación · idea → palabras'),t('Imani remembers Sunday dinners at her grandmother’s table. She turns that memory into a message.','Imani recuerda las cenas de los domingos en casa de su abuela. Convierte ese recuerdo en un mensaje.'))+
+talk(2,'“I really miss home.”','«Extraño mucho mi casa».')+
+block('note',t('Decoding · words → meaning','Decodificación · palabras → significado'),t('Mateo interprets the words through his own experience. He pictures his bedroom before his family moved.','Mateo interpreta las palabras desde su propia experiencia. Se imagina su cuarto antes de la mudanza.'))+
+talk(3,'“Me too. I miss my old room.”','«Yo también. Extraño mi cuarto de antes».')+
+field('clarify',t('Speak as Imani. What could you say so Mateo pictures the memory you meant?','Habla como Imani. ¿Qué dirías para que Mateo se imagine el recuerdo que querías comunicar?'),t('What I miss is…','Lo que extraño es…'))+
+(s.repair?talk(2,'“I miss everyone talking at once around my grandma’s table.”','«Extraño que todos hablaran a la vez en la mesa de mi abuela».')+p('Mateo’s reply revealed a difference. Imani encoded the idea again with a more specific detail. Compare your version with hers.','La respuesta de Mateo reveló una diferencia. Imani volvió a codificar la idea con un detalle más preciso. Compara tu versión con la suya.'):'<button id="repair">'+t('Compare with Imani','Comparar con Imani')+'</button>')
+case 6:return p('Mateo is explaining his locker item to the class. Try each situation. Choose a response that checks your interpretation.','Mateo explica a la clase el objeto que eligió. Prueba cada situación. Elige una respuesta que compruebe tu interpretación.')+
+menu('confused',['Jordan frowns as you describe a game.','Jordan frunce el ceño cuando describes un juego.'],[['Repeat the same words more loudly.','Repetir lo mismo en voz más alta.'],['Ask whether a quick example would help.','Preguntar si ayudaría un ejemplo breve.']],1,['A frown alone cannot tell you whether volume is the issue.','El gesto por sí solo no indica si el problema es el volumen.'])+
+menu('interest',['Maya leans forward as you mention the final play.','Maya se inclina hacia delante al oír sobre la última jugada.'],[['Ask what she wants to know about the play.','Preguntarle qué quiere saber de la jugada.'],['Assume she wants the whole season’s history.','Suponer que quiere la historia de toda la temporada.']],0,['Interest is possible. A question lets Maya guide the detail.','Quizá tenga interés. Una pregunta permite que Maya guíe la explicación.'])+
+menu('away',['Imani looks away during your story.','Imani aparta la mirada mientras hablas.'],[['Stop until she makes eye contact.','Detenerte hasta que te mire a los ojos.'],['Pause naturally and invite her to share what stood out.','Hacer una pausa natural y preguntarle qué le llamó la atención.']],1,['People listen in different ways. Eye contact alone cannot measure attention.','Cada persona escucha a su manera. El contacto visual por sí solo no mide la atención.'])
+case 7:return p('Try two new situations. Your first answers appear in your code. You earn practice credit for finishing at any score.','Prueba dos situaciones nuevas. El código registra tus primeras respuestas. Recibes crédito por terminar con cualquier puntuación.')+
+menu('a',['A coach says “light practice,” meaning fewer drills. Sam pictures lighter weights. What is Sam doing?','Un entrenador dice «práctica ligera» porque habrá menos ejercicios. Sam se imagina pesas de poco peso. ¿Qué hace Sam?'],[['Encoding an instruction for the team','Codifica una instrucción para el equipo'],['Choosing a channel to reach the coach','Elige un canal para hablar con el entrenador'],['Decoding the words using a different meaning','Decodifica las palabras con otro significado']],2,['Sam receives the phrase and gives it meaning. The coach encoded it. The voice carried it.','Sam recibe la frase y le da un significado. El entrenador la codificó y la voz la transmitió.'])+
+menu('b',['A guide points to a trail. While speaking, she sees hikers turn the other way and adds a landmark. What makes this transactional?','Una guía señala un sendero. Mientras habla, ve que el grupo gira al otro lado y añade un punto de referencia. ¿Qué hace que esto sea transaccional?'],[['She receives feedback while giving directions.','Recibe retroalimentación mientras da indicaciones.'],['She uses both a hand gesture and her voice.','Usa un gesto de la mano y la voz.'],['She knows more about the area than the hikers.','Conoce la zona mejor que el grupo.']],0,['The hikers’ movement shapes her next words. Two channels or expertise alone would not show that exchange.','El movimiento del grupo influye en sus palabras. Usar dos canales o conocer la zona no demuestra por sí solo ese intercambio.'])
+case 8:return ask()+p('Choose an object from your virtual locker or invent one. Use any language and your approved supports. No names or recordings.','Elige un objeto de tu casillero virtual o inventa uno. Usa cualquier idioma y los apoyos autorizados. Sin nombres ni grabaciones.')+
+'<details '+(s.solo?'open':'')+'><summary>'+t('Need a different way to participate?','¿Necesitas otra forma de participar?')+'</summary>'+p('Join a group of three, work with your teacher or use the independent practice below.','Únete a un grupo de tres, trabaja con tu profesor o usa la práctica individual.')+'<button id="solo">'+(s.solo?t('Return to partner practice','Volver a la práctica en pareja'):t('Practice independently','Practicar por mi cuenta'))+'</button></details>'+
+(s.solo?block('info',t('Independent practice','Práctica individual'),t('Tell your story aloud. Imagine your listener asks, “Why did you keep it?” Add a detail. Then read Mateo’s story below, restate it and ask your own follow-up aloud. Write a possible reply.','Cuenta tu historia en voz alta. Imagina que alguien pregunta «¿Por qué lo guardaste?». Añade un detalle. Luego lee la historia de Mateo, resúmela y haz tu propia pregunta en voz alta. Escribe una posible respuesta.')):
+block('box',t('Speaker · one minute','Quien habla · un minuto'),t('Tell the story behind your object. Notice a reaction and check what the listener understood. Add or change one detail.','Cuenta la historia de tu objeto. Observa una reacción y comprueba qué entendió quien escucha. Añade o cambia un detalle.'))+
+block('note',t('Listener · then switch roles','Quien escucha · luego cambien de turno'),t('Restate one idea in your own words. Ask a follow-up and listen to the answer. Take turns until everyone has done both jobs.','Resume una idea con tus palabras. Haz una pregunta de seguimiento y escucha la respuesta. Túrnense hasta que todos realicen ambas tareas.')))+
+h('Example exchange','Ejemplo de intercambio')+talk(3,demo(),demo())+talk(0,follow(),follow())+talk(3,'“I finally felt trusted.”','«Por fin sentí que confiaban en mí».')+
+field('adjust',t('What feedback did you receive and how did you adjust?','¿Qué reacción recibiste y cómo ajustaste tu relato?'),t('When I noticed… I added…','Cuando noté… añadí…'))+
+field('asked',s.solo?t('What else would you ask Mateo?','¿Qué más le preguntarías a Mateo?'):t('What follow-up did you ask?','¿Qué pregunta de seguimiento hiciste?'),t('You said… How did…?','Dijiste… ¿Cómo…?'))+
+(s.solo?field('reply',t('How might Mateo respond?','¿Cómo podría responder Mateo?'),t('He might say…','Tal vez diría…'))+tick('practice','I practiced both roles independently or used approved supports.','Practiqué ambos papeles por mi cuenta o usé los apoyos autorizados.'):tick('practice','We each told a story, listened and asked a question or used approved supports.','Cada uno contó una historia, escuchó e hizo una pregunta o usó los apoyos autorizados.'))
+case 9:return ask()+block('info',t('Your follow-up','Tu pregunta de seguimiento'),esc(s.asked))+journal().map(([k,q,hint])=>field(k,q,hint)).join('')+
+p('In 1.5 you’ll explore what gets in the way of understanding. For now, finish to get your code. Copy your work and paste it into your Canvas journal when assigned. Nothing is sent automatically.','En 1.5 explorarás qué dificulta la comprensión. Ahora termina para obtener tu código. Copia tu trabajo y pégalo en el diario de Canvas cuando se te indique. Nada se envía automáticamente.')+
+'<button class="primary" id="finish">'+t('Finish lesson','Terminar la lección')+'</button><div id="result" role="status"></div>'
+}}
+function journal(){return [
+['learned',s.solo?t('What did Mateo’s answer teach you? Include one detail.','¿Qué aprendiste de la respuesta de Mateo? Incluye un detalle.'):t('What did you learn from your partner? Include one detail.','¿Qué aprendiste de tu compañero? Incluye un detalle.'),t('I learned that…','Aprendí que…')],
+['changed',t('How did that add to or change your thinking?','¿Cómo amplió o cambió esa idea tu forma de pensar?'),t('I used to think… Now…','Antes pensaba… Ahora…')],
+['reflection',eq(),t('Use an example. While I was speaking…','Usa un ejemplo. Mientras hablaba…')]]}
+const norm=x=>String(x||'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}]/gu,'')
+function valid(k){
+ let x=(s[k]||'').normalize('NFC').toLowerCase(),n=norm(x)
+ if(['whatmadethatdaymemorable','quéhizoquerecordarasesedía','mykeyremindsmeofthefirstdayiwalkedhomeonmyown','millavemerecuerdaelprimerdíaquevolvíacasasincompañía','idontknow','nosé','ifinallyfelttrusted','porfinsentíqueconfiabanenmí'].includes(n)||/___|asdf|qwerty/.test(x))return false
+ if(/[\p{Script=Myanmar}\p{Script=Lao}\p{Script=Han}\p{Script=Katakana}\p{Script=Hiragana}\p{Script=Thai}\p{Script=Khmer}]/u.test(x))return new Set(n).size>=4
+ const words=(x.match(/\p{L}[\p{L}\p{M}]*/gu)||[]).filter(w=>!/^(.)(?:\1)+$/u.test(w)&&!['ok','okay','test','abc'].includes(w))
+ return new Set(words).size>=3&&words.some(w=>w.length>1)
+}
+function distinct(keys){return keys.every(valid)&&new Set(keys.map(k=>norm(s[k]))).size===keys.length}
+function pass(n){return [false,s.goal===1,valid('notice')&&s.reveal,s.viewed&&s.signal===0,[0,1,2,3,4,5].every(j=>s['seen'+j]),valid('clarify')&&s.repair,s.confused===1&&s.interest===0&&s.away===1,s.a!=null&&s.b!=null,s.practice&&distinct(s.solo?['adjust','asked','reply']:['adjust','asked']),distinct(['learned','changed','reflection'])][n]}
+function ready(){return Array.from({length:9},(_,i)=>i+1).every(pass)}
+function output(){return ['1.4 · '+t(...titles[0]),s.done?s.code:t('Draft','Borrador'),s.solo?t('Independent practice','Práctica individual'):t('Partner practice','Práctica en pareja'),...[[ 'notice',t('Observation','Observación')],['clarify',t('Clarification','Aclaración')],['adjust',t('Feedback and adjustment','Reacción y ajuste')],['asked',t('Follow-up','Pregunta de seguimiento')],...(s.solo?[['reply',t('Possible reply','Posible respuesta')]]:[]),...journal()].map(([k,q])=>q+'\n'+(s[k]||''))].join('\n\n')}
+function gate(){
+ let hint=[null,['Choose what you will practice.','Elige lo que vas a practicar.'],['Write your idea, then reveal Jordan’s response.','Escribe tu idea y descubre la respuesta de Jordan.'],['View both models and check your answer.','Mira ambos modelos y comprueba tu respuesta.'],['Flip each of the six cards.','Voltea las seis tarjetas.'],['Write a clarification, then compare it with Imani’s.','Escribe una aclaración y compárala con la de Imani.'],['Try all three and use the feedback to revise.','Prueba las tres y revisa tus respuestas.'],['Answer both questions.','Responde ambas preguntas.'],['Use your own words, give different responses and confirm practice.','Usa tus propias palabras, da respuestas distintas y confirma la práctica.'],['Write three different responses.','Escribe tres respuestas distintas.']]
+ $('hint').textContent=pass(step)?'':t(...hint[step])
+ if($('next'))$('next').disabled=!pass(step)
+ if(step===9){
+ $('finish').hidden=!!s.done;$('finish').disabled=!pass(9)
+ $('result').innerHTML=s.done?block('note',t('Lesson complete','Lección completada'),esc(s.code))+'<a target="_top" href="index.html'+esc(params())+'#/concept/u1-communication-barriers">'+t('Continue to 1.5 →','Continuar a 1.5 →')+'</a>':''
+ }
+}
+function params(){const q=new URLSearchParams(location.search);q.set('lang',es?'es':'en');q.set('dark',dark?'1':'0');return '?'+q}
+function report(){
+ const done=!!s.earned
+ const d={wyVoice:4,done,finished:done,viewed:true,step:step-1,score:done?[[s.a===2,!!s.fastA],[s.b===0,!!s.fastB]]:null,height:Math.ceil(document.body.getBoundingClientRect().height)+16,top:report.last!==step}
+ report.last=step
+ if(parent!==window)parent.postMessage(d,location.origin)
+ else try{localStorage.setItem('slpreview:voice-v2:u1-transactional-communication',JSON.stringify(d))}catch{}
+}
+function sum4(x){let h=2166136261;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)>>>0}const A="ABCDEFGHJKMNPQRSTVWXYZ23456789";let o="";for(let j=0;j<4;j++){o+=A[h%A.length];h=Math.floor(h/A.length)}return o}
+function codeOf(s){const fast=Number(!!s.fastA)+Number(!!s.fastB);const base='M1L04V2 '+(Number(s.a===2)+Number(s.b===0))+'/2 F'+fast+(fast>=2?' CHECK':' OK');return base+' #'+sum4('sl-cc|'+base)}
+function render(){if(step===7&&!began)began=Date.now();
+ $('home').textContent=t('← Back to course','← Volver al curso');$('home').href='index.html'+params()+'#/m1beta';document.title='1.4 · '+t(...titles[0])+' | Speak Up';document.documentElement.lang=es?'es':'en';document.body.classList.toggle('night',dark);
+ $('lang').textContent=t('Español','English');$('mode').textContent=dark?t('☀ Light','☀ Claro'):t('◐ Dark','◐ Oscuro');
+ $('overview').textContent=step===1?t('Module 1 · Speech','Módulo 1 · Oratoria'):t('← Lesson overview','← Inicio de la lección');$('overview').disabled=step===1;
+ $('restart').textContent=t('Start over','Volver a empezar');
+ $('progress').style.width=100*step/9+'%';
+ $('app').innerHTML='<article><div class="k">1.4 · '+t('Card ','Tarjeta ')+step+' / 9</div><h1 tabindex="-1">'+t(...titles[step-1])+'</h1>'+content()+
+ '<footer>'+(step>1?'<button id="back">'+t('← Back','← Atrás')+'</button>':'<span></span>')+(step<9?'<button id="next" class="primary">'+(step===1?t('Let’s get started →','Empecemos →'):step===8?t('Journal →','Diario →'):t('Continue →','Continuar →'))+'</button>':'')+'</footer></article>';
+
+ document.body.classList.toggle('embedded',parent!==window)
+ document.querySelector('footer').insertAdjacentHTML('beforebegin','<div id="hint" aria-live="polite"></div><button id="copy">'+(s.done?t('Copy all my work','Copiar todo mi trabajo'):t('Copy my work','Copiar mi trabajo'))+'</button> <small role="status" id="copied"></small>'+fold(t('Course essentials · 25 minutes','Información del curso · 25 minutos'),p('Kansas speaking and listening · discuss, interpret feedback and adapt a message. Lesson examples are original.','Expresión oral y comprensión auditiva de Kansas · dialogar, interpretar reacciones y adaptar un mensaje. Los ejemplos son originales.')+'<a target="_blank" rel="noopener" href="https://alg.manifoldapp.org/read/exploring-public-speaking-the-free-dalton-state-college-public-speaking-textbook-edition-4-2-2023/section/0a39e997-ce2c-4bb5-8e56-701ef46714aa#understanding-the-process-of-public-speaking">Barton &amp; Tucker · Exploring Public Speaking §1.3 ↗</a><br><a target="_blank" rel="noopener" href="https://courses.lumenlearning.com/publicspeakingprinciples/chapter/models-of-communication/">Lumen · Models of Communication ↗</a>'))
+ gate();save()
+}
+function move(n){step=n;render();document.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0)}
+async function copy(){
+ const x=output()
+ try{await navigator.clipboard.writeText(x);$('copied').textContent=s.done?t('Copied. Paste into Canvas.','Se copió. Pega el texto en Canvas.'):t('Draft copied.','Borrador copiado.')}
+ catch{$('copied').innerHTML='<textarea id="backup" readonly aria-label="Copy / Copiar">'+esc(x)+'</textarea>';$('backup').select()}
+}
+$('app').oninput=e=>{let a=e.target,k=a.dataset.key||a.dataset.check;if(!k)return;s[k]=a.type==='checkbox'?a.checked:a.value;s.done=false;$('copied').textContent='';gate();save()}
+$('app').onclick=e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return
+ const {term,choice:k,n,model}=b.dataset
+ if(b.id==='copy')return copy()
+ if(b.id==='next'&&pass(step))return move(step+1)
+ if(b.id==='back')return move(step-1)
+ if(b.id==='finish'){
+ for(let i=1;i<=9;i++)if(!pass(i))return move(i)
+ s.done=s.earned=true;s.code=s.code||codeOf(s);gate();save();$('result').scrollIntoView({block:'nearest'});return
+ }
+ if(term!=null){s['open'+term]=!s['open'+term];s['seen'+term]=true;render();document.querySelector('[data-term="'+term+'"]').focus({preventScroll:true});return}
+ if(model!=null){s.two=model==='1';s.viewed=s.viewed||s.two;render();document.querySelector('[data-model="'+model+'"]').focus({preventScroll:true});return}
+ if(b.id==='reveal'||b.id==='repair'){
+ const f=step===2?'notice':'clarify'
+ if(!valid(f)){$('hint').textContent=t('Write at least three different words first.','Primero escribe al menos tres palabras distintas.');$(f).focus();return}
+ s[b.id]=true;render();$('next').scrollIntoView({block:'nearest'});return
+ }
+ if(b.id==='solo'){
+ for(let field of ['asked','adjust','reply','practice','learned','changed','reflection']){s[(s.solo?'solo':'pair')+field]=s[field];s[field]=s[(!s.solo?'solo':'pair')+field]}
+ s.solo=!s.solo;s.done=false;render();$('solo').focus();return
+ }
+ if(k){
+ if(k==='a'||k==='b'){if(s[k]!=null)return;const words=b.closest('section').innerText.trim().split(/\s+/).length;s[k==='a'?'fastA':'fastB']=Date.now()-began<1000*Math.max(4,Math.min(20,words/6));began=Date.now()}
+ s[k]=+n;render();$('feedback'+k).focus({preventScroll:true});$('feedback'+k).scrollIntoView({block:'nearest'})
+ }
+}
+$('mode').onclick=()=>{dark=!dark;render()}
+$('lang').onclick=()=>{es=!es;render()}
+$('overview').onclick=()=>move(1)
+$('restart').onclick=()=>{if(confirm(t('Clear this draft? First answers and earned credit stay.','¿Borrar el borrador? Se conservan las primeras respuestas y el crédito obtenido.'))){s={earned:s.earned,code:s.code,a:s.a,b:s.b,fastA:s.fastA,fastB:s.fastB};move(1)}}
+if(window.ResizeObserver)new ResizeObserver(report).observe(document.body)
+render()
+</script><script>(function listen(){
+ let synth=window.speechSynthesis;if(!synth||!window.SpeechSynthesisUtterance)return;
+ const nav=document.createElement('div');nav.style.cssText='display:flex;gap:.6rem;justify-content:center;margin:12px;flex-wrap:wrap';
+ const read=document.createElement('button'),stop=document.createElement('button');
+ nav.append(read,stop);document.body.prepend(nav);
+ function labels(){let es=document.documentElement.lang==='es';read.textContent=es?'Escuchar este paso':'Listen to this step';stop.textContent=es?'Detener':'Stop';}
+ labels();new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ read.onclick=()=>{synth.cancel();const text=(document.querySelector('.cover78:not([hidden])')||document.querySelector('#root, #app, main')||document.body).innerText;
+ const msg=new SpeechSynthesisUtterance(text);msg.lang=document.documentElement.lang==='es'?'es-US':'en-US';msg.rate=.92;synth.speak(msg)};
+ stop.onclick=()=>synth.cancel();window.addEventListener('pagehide',stop.onclick);
+ document.addEventListener('click',e=>{if(!nav.contains(e.target)&&e.target.closest('button,a'))synth.cancel()},true);
+}
+
+)()</script></body></html>
