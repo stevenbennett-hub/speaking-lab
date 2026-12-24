@@ -2113,6 +2113,24 @@ export function prepare(site, { tag, commit, date }) {
     }
     writeFileSync(dayPath,JSON.stringify(days));writeFileSync(checkPath,JSON.stringify(checks));
   }
+  // HS preview only. Keep the college and archived lesson content intact.
+  if(existsSync(join(site,'lesson12.html')) && existsSync(join(site,'js/lesson79.js'))){
+    const template=readFileSync(new URL('./benefits181.html',import.meta.url),'utf8');
+    writeFileSync(join(site,'lesson12.html'),template.replace('</body>',()=>'<script>('+listen.toString()+')()</script></body>'));
+    writeFileSync(join(site,'media/learn-studio/benefits181.webp'),readFileSync(new URL('./banner181.webp',import.meta.url)));
+    for (const name of readdirSync(join(site,'js')).filter(n=>/^(learn(-guided)?|beta(-[a-f0-9]+)?)\.js$/.test(n))){
+      const file=join(site,'js',name);
+      let script=readFileSync(file,'utf8')
+        .replaceAll('Same Words, Different Meanings','Why Public Speaking Matters')
+        .replaceAll('Mismas palabras, distintos significados','¿Para qué sirve hablar en público?')
+        .replace('I can explain how a nonverbal clue can change what the same words seem to mean.','I can explain the personal, professional and public benefits of public speaking.')
+        .replace('Puedo explicar cómo una pista no verbal puede cambiar el significado que les damos a las mismas palabras.','Puedo explicar los beneficios personales, profesionales y comunitarios de hablar en público.')
+        .replace("'wySeven12v1'","'benefits12-v1'")
+        .replace('const work=vn===1?raw79:vn?raw79.S?.[raw79.u]:raw79;','const work=raw79;')
+        .replace("f.src=(num===1?", "if(num===2)q.set('v','181');f.src=(num===1?");
+      writeFileSync(file,script);
+    }
+  }
   return { pages, result: check(site, { preview: true }) };
 }
 
