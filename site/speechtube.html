@@ -76,6 +76,27 @@ body>header .center-nav a{min-height:44px;display:flex;align-items:center;justif
 .screen.noise .static{display:block;animation:fz .12s steps(3) infinite}@keyframes fz{to{transform:translate(4%,-3%)}}
 
 
+#situation{width:100%;min-width:0;background:var(--card,#fff);border:1px solid var(--line,#cac6df);border-radius:16px;margin-top:16px;text-align:left;overflow-wrap:anywhere}
+#situation summary{font-weight:800;cursor:pointer;padding:16px;color:#50309b}
+.dark #situation summary,.dark #situation a{color:#d8caff}
+#situation article{padding:0 16px 16px;line-height:1.5}
+#situation p{margin:0 0 12px}
+#situation a{color:#4d3297;text-decoration:underline}
+#situation .mateo{padding:14px;background:#8874df18;border-radius:12px}
+#situation .scene{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+#situation img{width:58px;height:58px;object-fit:cover;border-radius:50%;flex:none}
+#situation .cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin:14px 0}
+#situation button{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 10px;border:1px solid #9383c7;border-radius:14px;padding:12px;color:inherit;background:transparent;text-align:left;cursor:pointer;font:inherit}
+#situation button[aria-pressed=true]{background:#4eafa81a;border-color:#4aa89a}
+#situation button span{grid-column:1/-1}
+#situation button small{grid-column:1/-1;justify-self:start;border-radius:16px;padding:3px 10px;background:#5a38b3;color:#fff;font-weight:700;box-shadow:0 0 9px #946bff80}
+#situation :focus-visible{outline:3px solid #9670f4;outline-offset:3px}
+#situation footer{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9rem}
+#journal .jLens{display:block;border-inline-start:3px solid #7652bc;padding-left:10px;margin:10px 0}
+#journal .jLens b{display:block;color:#563697}
+#journal #jStem{font-style:italic}
+.set:has(#journal[open]){position:static}
+#situation{color:#212039;color-scheme:light}.dark #situation{color:#f8f7ff;color-scheme:dark}
 #journal{width:100%;min-width:0;margin-top:14px;background:#fff9e9;color:#203733;border-radius:12px;box-shadow:0 4px #d8cba9;color-scheme:light}
 #journal summary{cursor:pointer;padding:12px 16px;font-weight:800}
 #journal summary span{float:right;font-weight:500;font-size:.88rem}
@@ -151,7 +172,7 @@ body>header .center-nav a{min-height:44px;display:flex;align-items:center;justif
 </style></head>
 <body class="center69"><header></header>
 <main class="room">
- <div class="top"><h1 tabindex="-1">Speech<span>Tube</span></h1><div id="banner"></div><p class="rhback" id="rhback" hidden></p><section class="week" id="week" aria-labelledby="weekH"></section></div>
+ <div class="top"><h1 tabindex="-1">Speech<span>Tube</span></h1><div id="banner"></div><p class="rhback" id="rhback" hidden></p><section class="week" id="week" aria-labelledby="weekH"></section><details id="situation" data-notr></details></div>
  <div class="floor">
   <section class="set" id="set" data-l="tv">
    <div id="viewing" style="width:100%;min-width:0" aria-live="polite" tabindex="-1"></div><div class="tv"><div class="bezel"><div class="screen" id="screen">
@@ -168,8 +189,8 @@ body>header .center-nav a{min-height:44px;display:flex;align-items:center;justif
     </div></div></div>
    <div class="feet" aria-hidden="true"><i></i><i></i></div>
    <details id="journal" hidden><summary id="jTitle"></summary><article>
-    <div id="jSteps"></div><p id="jInfo"></p><label for="jNote" id="jQuestion"></label>
-    <textarea id="jNote" rows="2"></textarea>
+    <div id="jSteps"></div><button id="jGuide" type="button"></button><p id="jInfo"></p><label for="jNote" id="jLens" class="jLens"></label><small id="jFocus"></small><p id="jQuestion"></p><p id="jStem"></p>
+    <textarea id="jNote" rows="4" aria-describedby="jQuestion jStem"></textarea>
     <div><small id="jSave" role="status"></small><button id="jClear" type="button"></button><button type="button" id="jFinish"></button></div>
     <section id="jExport" hidden>
       <p id="jDirections"></p>
@@ -438,6 +459,17 @@ function notebook(active){
  t("What did King want his listeners to think or do differently?","¿Qué quería King que su público pensara o hiciera de otra manera?"),
  t("I think King wanted ___ because he said…","Creo que King quería que ___ porque dijo…")]
  ];
+ const lenses=[
+ [t("Situation","Situación"),t("What problem called for a speech now? Who could help change it? Name one constraint that shaped their options.","¿Qué problema requería un discurso en ese momento? ¿Quién podía ayudar a resolverlo? Identifica un condicionante que influyó en sus opciones."),t("The issue was ___. ___ could act, but ___ affected their options.","El problema era ___. ___ podía actuar, pero ___ influyó en sus opciones.")],
+ [t("Strategy","Estrategia"),t("Identify one choice the speaker made. Use a specific detail to explain how it could influence that audience.","Identifica una decisión de quien dio el discurso. Usa un detalle concreto para explicar cómo podría influir en ese público."),t("The speaker uses ___ to help the audience ___.","Quien habla usa ___ para ayudar al público a ___.")],
+ [t("Evaluate & apply","Evalúa y aplica"),t("How well did that choice fit the situation? Support your judgment with evidence. How would you use or adapt it in your own speech?","¿Qué tan adecuada fue esa decisión para la situación? Justifica tu opinión con evidencia. ¿Cómo la usarías o adaptarías en tu propio discurso?"),t("It worked well or fell short because ___. In my speech, I would ___.","Funcionó o se quedó corta porque ___. En mi discurso, yo ___.")]
+ ];
+ pages.forEach((p,i)=>{p[0]=lenses[i][0];p[3]=lenses[i][2]});
+ $("#jLens").textContent=lenses[page][1];
+ $("#jStem").textContent=t("Try starting with… ","Puedes empezar así… ")+pages[page][3];
+ $("#jGuide").textContent=t("See Mateo’s example ↑","Ver el ejemplo de Mateo ↑");
+ $("#jGuide").onclick=()=>{const d=$("#situation");d.open=true;d.querySelector("summary").focus();d.scrollIntoView({block:"start"})};
+ $("#jFocus").textContent=t("Optional focus question","Pregunta de apoyo opcional");
  $("#jTitle").textContent=t("Speech notebook · ","Cuaderno · ")+title(speech);
  const steps=$("#jSteps"),note=$("#jNote"),status=$("#jSave");
  function report(){status.textContent=draft.saved?t("Notes stay in this browser","Notas solo en este navegador"):t("Unsaved · Copy before leaving","Sin guardar · Copia antes de salir")}
@@ -463,7 +495,7 @@ function notebook(active){
  finish.onclick=()=>{
  const missing=entries.findIndex(e=>!e.trim());
  if(missing>=0){page=missing;notebook(true);status.textContent=t("Add a note here first.","Primero escribe una nota aquí.");note.focus();return}
- review.value=["SpeechTube · "+speech.who+" · "+title(speech)+" ("+speech.y+")",...pages.map((p,i)=>(i+1)+". "+p[2]+"\n"+entries[i].trim())].join("\n\n");
+ review.value=["SpeechTube · "+speech.who+" · "+title(speech)+" ("+speech.y+")",...pages.map((p,i)=>(i+1)+". "+p[0]+" · "+lenses[i][1]+"\n"+t("Focus: ","Apoyo: ")+p[2]+"\n"+entries[i].trim())].join("\n\n");
  $("#jDirections").textContent=t("Not submitted yet. Copy your review or download it. In Canvas, open the assignment for this speech in SpeechTube Reviews. Paste your text or upload the file, then select Submit Assignment.","Aún no has enviado la reseña. Cópiala o descárgala. En Canvas, abre la tarea de este discurso en SpeechTube Reviews. Pega el texto o sube el archivo y selecciona Enviar tarea.");
  result.textContent="";$("#jExport").hidden=false;review.focus();review.scrollTop=0;
  };
@@ -600,7 +632,34 @@ function drawNotes(){
  $("#notes").innerHTML=`<h3>${esc(L("srcH"))}</h3><p>${esc(L("srcP"))}</p>${head(L("th"))}${TAPES.map(x=>row([esc(x.who+", "+title(x)+" ("+x.y+")"),esc(x.ch),x.sec?clock(x.sec):"–",(x.small?`<span class="flag">${esc(L("small"))}</span> `:"")+(x.n?esc(two(x.n)):"")])).join("")}</tbody></table>
  <h3>${esc(L("photoH"))}</h3><p>${esc(L("photoP"))}${none.length?" "+esc(t("Illustrated cover · ","Portada ilustrada · ")+none.join(", ")):""}</p>${head(L("ph3"))}${Object.entries(PHOTOS).map(([w,p])=>row([esc(w),esc(by(p)),ext(p.lic,p.label),ext(p.link,"Wikimedia Commons")])).join("")}</tbody></table>`;
 }
+function drawSituation(){
+ const panel=$("#situation");
+ const flipped=Array.from(panel.querySelectorAll("button"),b=>b.getAttribute("aria-pressed")==="true");
+ const cards=[
+ ["jordan",t("Exigence","Exigencia"),t("What needs to change, and why speak up now?","¿Qué debe cambiar y por qué hay que hablar ahora?"),t("A problem that speaking up could help solve.","Un problema que se podría resolver en parte al hablar de él."),t("The last bus leaves before practice ends. Students have to leave early or miss their ride.","El último autobús sale antes de que termine la práctica. Hay que salir temprano o perder el autobús.")],
+ ["imani",t("Audience","Público"),t("Who could act on the message?","¿Quién puede actuar en respuesta al mensaje?"),t("People who could be persuaded to help make the change.","Personas a quienes se puede convencer de que ayuden a lograr el cambio."),t("The school board can consider funding. Families can tell the board how many students need a ride.","La junta escolar puede considerar cómo financiar el servicio. Las familias pueden explicar cuántos estudiantes necesitan transporte.")],
+ ["maya",t("Constraints","Condicionantes"),t("What makes action harder or easier?","¿Qué dificulta o facilita el cambio?"),t("Facts, beliefs or circumstances that shape a decision.","Hechos, creencias o circunstancias que influyen en una decisión."),t("A tight budget limits options. A list of students who need a ride could help the board plan a route.","Un presupuesto limitado reduce las opciones. Una lista de estudiantes que necesitan transporte puede ayudar a la junta a planificar una ruta.")]
+ ];
+ panel.innerHTML=`<summary>${t("How do we analyze a speech?","¿Cómo analizamos un discurso?")}</summary><article>
+ <p>${t("There are many ways to analyze rhetoric. In SpeechTube, we start with Lloyd Bitzer’s idea of the rhetorical situation. We ask what called for the speech, who could act and what shaped their options.","Hay muchas formas de analizar la retórica. En SpeechTube partimos de la idea de la situación retórica de Lloyd Bitzer. Preguntamos qué motivó el discurso, quién podía actuar y qué influyó en sus opciones.")}</p>
+ <div class="mateo"><div class="scene"><img src="media/conversations/portraits/mateo.webp" alt=""><b>${t("Mateo makes a case for a later bus","Mateo pide un autobús que salga más tarde")}</b></div>
+ ${t("Mateo keeps leaving practice early to catch the last bus. He has two minutes to speak at a school board meeting. What should he say?","Mateo tiene que salir temprano de la práctica para tomar el último autobús. Tiene dos minutos para hablar ante la junta escolar. ¿Qué debería decir?")}</div>
+ <div class="cards">${cards.map((c,i)=>`<button type="button" aria-pressed="false"><img alt="" src="media/conversations/portraits/${c[0]}.webp"><b>${c[1]}</b><span></span><small></small></button>`).join("")}</div>
+ <p><b>${t("From situation to strategy","De la situación a la estrategia")}</b> · ${t("Mateo could ask, “Could we try one late bus on practice days for a month and count how many students ride?” How does a short trial address the board’s budget concerns?","Mateo podría preguntar: «¿Podemos probar durante un mes un autobús que salga más tarde los días de práctica y contar cuántos estudiantes lo usan?». ¿Cómo responde esta prueba breve a las preocupaciones de la junta sobre el presupuesto?")}</p>
+ <p>${t("Your turn. Choose a tape and open the notebook below the player. Use a specific moment to explain how a choice fits the situation. What would you try in your own speech?","Ahora te toca. Elige una cinta y abre el cuaderno debajo del reproductor. Usa un momento concreto para explicar cómo una decisión responde a la situación. ¿Qué probarías en tu propio discurso?")}</p>
+ <footer><a href="${esc(centerLink("index.html","/theory"))}">${t("Explore the Theory Library","Explora la Biblioteca de Teorías")}</a><a target="_blank" rel="noopener noreferrer" href="https://wac.gmu.edu/wp-content/uploads/bitzer.pdf">Lloyd F. Bitzer · The Rhetorical Situation (1968) ↗</a></footer></article>`;
+ panel.querySelectorAll("button").forEach((b,i)=>{
+  const c=cards[i];
+  function flip(back){
+    b.setAttribute("aria-pressed",String(back));
+    b.querySelector("span").textContent=back?c[3]+" "+c[4]:c[2];
+    b.querySelector("small").textContent=back?t("Show question","Ver pregunta"):t("Flip card","Voltear tarjeta");
+  }
+  b.onclick=()=>flip(b.getAttribute("aria-pressed")!=="true");flip(!!flipped[i]);
+ });
+}
 function drawAll(){
+ drawSituation();
  document.documentElement.lang=es?"es":"en";document.title="Speak Up · SpeechTube";
  $("#banner").innerHTML=SLBanner.html("speechtube",{es});
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=L(e.dataset.t));document.querySelectorAll("[data-l]").forEach(e=>e.setAttribute("aria-label",L(e.dataset.l)));
@@ -616,5 +675,6 @@ $("#skip").addEventListener("click",()=>run&&run.skip());
 addEventListener("keydown",e=>{if(e.key==="Escape"&&run)run.skip()});
 drawAll();
 // speechtube.html#dream opens with that tape at the front of the search, ready to pick (nothing plays by itself).
+if(q.get("guide")==="1")$("#situation").open=true;
 {const x=TAPES.find(x=>"#"+x.k===location.hash);if(x){$("#find").value=x.who+" "+title(x);drawShelf();const b=$(`.tape[data-i="${TAPES.indexOf(x)}"]`);if(b)b.focus()}}
 </script></body></html>
