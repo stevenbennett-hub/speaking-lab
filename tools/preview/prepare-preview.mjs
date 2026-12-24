@@ -10,7 +10,7 @@
 //   4. then runs the pre-publication check (tools/preview/prepublish-check.mjs --preview) and fails on any problem.
 // The Canvas safeguard (D4) and name badges until likeness approval (D2) are already in the site code and data.
 import { runInNewContext } from "node:vm";
-import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
+import { rmSync, readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -2105,6 +2105,10 @@ export function prepare(site, { tag, commit, date }) {
     if(existsSync(audioPath)){
       const audio=JSON.parse(readFileSync(audioPath,'utf8'));
       for(const key of Object.keys(audio.items))if(/^objcheck:w01d1:(goal|orient)(:|$)/.test(key))delete audio.items[key];
+      // Exclude only the retired checks' recordings from this staged preview.
+      for(const id of ['goal','orient'])for(const lang of ['en','es']){
+        rmSync(join(site,'media/narration/objcheck/w01d1',id+'.'+lang+'.mp3'),{force:true});
+      }
       writeFileSync(audioPath,JSON.stringify(audio));
     }
     writeFileSync(dayPath,JSON.stringify(days));writeFileSync(checkPath,JSON.stringify(checks));
