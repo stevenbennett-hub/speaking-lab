@@ -14313,6 +14313,25 @@
         "statement": "Steven reviewed the lesson, approved the Card 6 changes and requested publication of this redesign on preview for Duet review. No production release."
       },
       "provenance": "Mateo café interview image reused from the previous preview."
+    },
+    {
+      "file": "media/banners/crossing62.webp",
+      "sha256": "024188aec2a08de93231acaedb2c818506a18852915d465d83964b02e4a5699d",
+      "status": "instructor-approved",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-24",
+        "scope": "6.2 opening banner, bilingual public preview only",
+        "statement": "Approve the banner for the 6.2 preview"
+      },
+      "release": "public-preview",
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "date": "2026-12-24",
+        "scope": "6.2 opening banner, bilingual public preview only",
+        "statement": "Approve the banner for the 6.2 preview"
+      },
+      "provenance": "Original generated illustration of Mateo and Imani with their crosswalk plan."
     }
   ]
 }

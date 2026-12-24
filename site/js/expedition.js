@@ -174,7 +174,9 @@
     var groups=POINTS.map(function(){return []})
     if(C.some(function(x){return x.mod===6})){
       var draft61={};try{draft61=JSON.parse(localStorage.getItem("speaking-lab.bitzer.lesson.1")||"{}")||{}}catch(_){}
-      groups[5].push({id:"u6-why-speak-now",title:tx47("Why Speak Now?","¿Por qué hablar ahora?"),number:"6.1",done:!!draft61.done,started:!!draft61.i,badge:""})
+      groups[5].push({id:"u6-why-speak-now",title:tx47("Why Speak Now?","¿Por qué hablar ahora?"),number:"6.1",done:!!draft61.done,started:!!draft61.i,badge:""});
+      var draft62={};try{draft62=JSON.parse(localStorage.getItem("speaking-lab.two-voices.62")||"{}")||{}}catch(_){}
+      groups[5].push({id:"u6-two-voices",title:tx47("Two Voices, One Movement","Dos voces, un movimiento"),number:"6.2",done:!!draft62.earned,started:!!draft62.i,badge:""})
     }
     C.forEach(function(x){
       var i=x.mod-1, a=groups[i], rec=records[x.id]||{}, orig=native[x.id], started=!!rec.viewed, done=root.SL79?.catalog[x.id]?root.SL79.earned(x.id):orig?orig.complete:!!rec.finished
@@ -202,7 +204,7 @@
     var next=last||a.find(function(l){return l.started&&!l.done})||a.find(function(l){return !l.done})||a[0]
     var title=esc(T.camps[es()?1:0][i]),name=esc(t("module"))+" "+(i+1)
     var count=d+" / "+a.length
-    function link(l){if(l.id==="u6-why-speak-now")return "why-speak-now.html?lang="+tx47("en","es");return "#/concept/"+encodeURIComponent(l.id)}
+    function link(l){if(l.id==="u6-two-voices")return "two-voices.html?lang="+tx47("en","es");if(l.id==="u6-why-speak-now")return "why-speak-now.html?lang="+tx47("en","es");return "#/concept/"+encodeURIComponent(l.id)}
     var summary='<div class="xpd-card xpd-next" data-xpd-next><span class="xpd-micro">'+name+' · '+title+'</span><h3 class="xpd-nh">'+(next?next.number+" · "+esc(next.title):tx47("No lessons yet","Aún no hay lecciones"))+'</h3><p>'+count+' '+tx47('lessons complete','lecciones completadas')+'</p>'+
       (next?'<a class="btn primary xpd-primary" data-xpd-primary href="'+link(next)+'">'+(next.done?tx47("Review lesson","Repasar lección"):next.started?tx47("Continue learning","Continuar"):tx47("Start lesson","Empezar"))+' →</a>':'')+
       '<button class="xpd-quiet" type="button" data-xpd-details>'+tx47("See lessons","Ver lecciones")+' ↓</button></div>'

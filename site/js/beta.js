@@ -503,7 +503,8 @@
   var state={};try{state=JSON.parse(localStorage.getItem("speaking-lab.bitzer.lesson.1")||"{}")||{}}catch(_){}
   var label=es?"¿Por qué hablar ahora?":"Why Speak Now?";
   var mark=state.done?(es?" · Completada":" · Complete"):state.i?(es?" · Continuar":" · Resume"):"";
-  return '<li data-notr><a class="cm-maplink mw-link" href="why-speak-now.html?'+q.toString().replace(/&/g,"&amp;")+'">6.1 · '+label+mark+'</a></li><li data-notr><span class="cm-maplink" style="display:block;padding:10px 14px" aria-disabled="true">6.2 · '+(es?'El Dr. King y Malcolm X · Próximamente':'Dr. King and Malcolm X · Coming soon')+'</span></li>';
+  var two={};try{two=JSON.parse(localStorage.getItem("speaking-lab.two-voices.62")||"{}")||{}}catch(_){}
+  return '<li data-notr><a class="cm-maplink mw-link" href="why-speak-now.html?'+q.toString().replace(/&/g,"&amp;")+'">6.1 · '+label+mark+'</a></li><li data-notr><a class="cm-maplink mw-link" href="two-voices.html?'+q.toString().replace(/&/g,"&amp;")+'">6.2 · '+(es?'Dos voces, un movimiento · King y Malcolm X':'Two Voices, One Movement · King and Malcolm X')+(two.earned?(es?' · Completada':' · Complete'):two.i?(es?' · Continuar':' · Resume'):'')+'</a></li>';
 }
   function climbHref(lesson){
     var q=new URLSearchParams(location.search);q.delete("essentials");q.set("lang",es()?"es":"en");
