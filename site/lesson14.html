@@ -97,7 +97,8 @@ case 8:return ask()+p('Choose an object from your virtual locker or invent one. 
 (s.solo?block('info',t('Independent practice','Práctica individual'),t('Tell your story aloud. Imagine a question your listener might ask, such as “Why did you keep it?” Add a detail. Then read Mateo’s story below, restate it and ask your own follow-up aloud. Write a possible reply.','Cuenta tu historia en voz alta. Imagina una pregunta que te haría quien te escucha, por ejemplo, «¿Por qué lo guardaste?». Añade un detalle. Luego lee la historia de Mateo, resúmela y haz tu propia pregunta en voz alta. Escribe una posible respuesta.')):
 block('box',t('Speaker · one minute','Quien habla · un minuto'),t('Tell the story behind your object. Notice a reaction and check what the listener understood. Add or change one detail.','Cuenta la historia de tu objeto. Observa una reacción y comprueba qué entendió quien escucha. Añade o cambia un detalle.'))+
 block('note',t('Listener · then switch roles','Quien escucha · luego cambien de turno'),t('Restate one idea in your own words. Ask a follow-up and listen to the answer. Take turns until everyone has done both jobs.','Resume una idea con tus palabras. Haz una pregunta de seguimiento y escucha la respuesta. Túrnense hasta que todos realicen ambas tareas.')))+
-h('Example exchange','Ejemplo de intercambio')+talk(3,'“'+demo()+'”','«'+demo().slice(0,-1)+'».')+talk(0,'“'+follow()+'”','«'+follow()+'»')+talk(3,'“I finally felt trusted. Is it clear why?”','«Por fin sentí que confiaban en mí. ¿Queda claro por qué?».')+
+h('Example exchange','Ejemplo de intercambio')+talk(3,'“'+demo()+'”','«'+demo().slice(0,-1)+'».')+talk(0,'“'+follow()+'”','«'+follow()+'».')+talk(3,'“I finally felt trusted. Is it clear why?”','«Por fin sentí que confiaban en mí. ¿Queda claro por qué?».')+
+p('Jordan tilts his head.','Jordan inclina la cabeza.')+
 talk(3,'“You looked puzzled, so I’ll add that my mom handed me the key that morning.”','«Te vi con cara de duda, así que añado que mi mamá me dio la llave esa mañana».')+
 field('adjust',s.solo?t('What question did you imagine, and what detail did you add?','¿Qué pregunta imaginaste y qué detalle añadiste?'):t('What feedback did you receive and how did you adjust?','¿Qué reacción recibiste y cómo ajustaste tu relato?'),s.solo?t('I imagined… I added…','Imaginé… Añadí…'):t('When I noticed… I added…','Cuando noté… añadí…'))+
 field('asked',s.solo?t('What else would you ask Mateo?','¿Qué más le preguntarías a Mateo?'):t('What follow-up did you ask?','¿Qué pregunta de seguimiento hiciste?'),t('You said… How did…?','Dijiste… ¿Cómo…?'))+
@@ -131,6 +132,7 @@ const examples=[
  'Pensé que Jordan sabía por qué elegí la cámara. Entonces vi su expresión.',
  'I was wondering whether that was your uncle’s camera. Now I get why it matters.',
  'Me preguntaba si la cámara era de tu tío. Ahora entiendo por qué es importante.',
+ 'Jordan tilts his head.','Jordan inclina la cabeza.',
  'I really miss home.','Extraño mucho mi hogar.','Me too. I miss my old room.','Yo también. Extraño mi cuarto de antes.',
  'I miss everyone talking at once around my grandma’s table.','Extraño que todos hablaran a la vez en la mesa de mi abuela.',
  'My key reminds me of the first day I walked home on my own.','Mi llave me recuerda el primer día que volví solo a casa.',
@@ -142,29 +144,26 @@ const examples=[
 ].flatMap(line=>line.split(/[.!?]+/)).map(tokens).filter(words=>words.length>=3)
  .map(words=>' '+words.join(' ')+' ')
 const starterOnly=new Set(Object.values(stems).flat().map(norm))
+const plain=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC')
+const phrase=x=>' '+tokens(plain(x)).join(' ')+' '
+// Remove longer models before overlapping starters. Keep the student's original text for Canvas.
+const remove=[...examples,
+ 'everyone talking at once around my grandma’s table','que todos hablaran a la vez en la mesa de mi abuela',
+ 'finally felt trusted','por fin sentí que confiaban en mí',
+ ...Object.values(stems).flat().filter(x=>tokens(x).length>1),'Añadí','Imaginé'
+].map(phrase).sort((a,b)=>b.length-a.length)
 function ownWords(k,value){
- let answer=' '+tokens(value).join(' ')+' '
- for(const phrase of stems[k]||[]){
-  const part=' '+tokens(phrase).join(' ')+' '
-  if(answer.startsWith(part)||['I added','It might mean','Podría significar','Añadí','Now','Ahora'].includes(phrase))
-   answer=answer.replace(part,' ')
- }
- return answer.trim()
+ let answer=phrase(value)
+ for(const line of remove)while(answer.includes(line))answer=answer.replace(line,' ')
+ return answer.replace(/ what (?:\S+ ){0,2}made (?:\S+ )?(?:that|the) (?:\S+ )?day (?:\S+ )?memorable /gu,' ')
+  .replace(/ que (?:\S+ )?hizo (?:\S+ )?especial (?:\S+ )?ese (?:\S+ )?dia /gu,' ').trim()
 }
-function copied(value){
- const text=' '+tokens(value).join(' ')+' '
- if(examples.some(line=>text.includes(line)))return true
- // One added word inside the model follow-up still leaves the original question.
- const words=text.trim()
- return /\bwhat (?:\S+ )?made (?:\S+ )?that (?:\S+ )?day (?:\S+ )?memorable\b/u.test(words)||
-  /\bqué (?:\S+ )?hizo (?:\S+ )?especial (?:\S+ )?ese (?:\S+ )?día(?: |$)/u.test(words)
-}
-const finishMessage=()=>t('Finish the sentence in your own words.','Termina la oración con tus propias palabras.')
+const finishMessage=()=>t('Add at least three different words of your own beyond the starter or example.','Añade al menos tres palabras distintas que no sean del ejemplo ni del inicio de la oración.')
 function valid(k){
  const value=s[k]||''
- if(starterOnly.has(norm(value))||copied(value)||/___|asdf|qwerty/i.test(value))return false
+ if(starterOnly.has(norm(value))||/___|asdf|qwerty/i.test(value))return false
  const x=ownWords(k,value),n=norm(x)
- if(['idontknow','nosé'].includes(n))return false
+ if(['idontknow','nose'].includes(n))return false
  if(/[\p{Script=Myanmar}\p{Script=Lao}\p{Script=Han}\p{Script=Katakana}\p{Script=Hiragana}\p{Script=Thai}\p{Script=Khmer}]/u.test(x))return new Set(n).size>=4
  const words=(x.match(/\p{L}[\p{L}\p{M}]*/gu)||[]).filter(w=>!/^(.)(?:\1)+$/u.test(w)&&!['ok','okay','test','abc'].includes(w))
  return new Set(words).size>=3&&words.some(w=>w.length>1)
@@ -177,7 +176,7 @@ function output(){return ['1.4 · '+t(...titles[0]),s.done?t('Your Canvas code',
 function gate(){
  let hint=[null,['Choose what you will practice.','Elige lo que vas a practicar.'],['Write your idea, then reveal Jordan’s response.','Escribe tu idea y descubre la respuesta de Jordan.'],['View both models and check your answer.','Mira ambos modelos y comprueba tu respuesta.'],allFlipped()?['Choose the term for Jordan’s response.','Elige el término que describe la respuesta de Jordan.']:['Flip each of the six cards.','Voltea las seis tarjetas.'],['Write a clarification, then compare it with Imani’s.','Escribe una aclaración y compárala con la de Imani.'],['Try all three and use the feedback to revise.','Prueba las tres y revisa tus respuestas.'],['Answer both questions.','Responde ambas preguntas.'],['Use your own words, give different responses and confirm practice.','Usa tus propias palabras, da respuestas distintas y confirma la práctica.'],['Write three different responses.','Escribe tres respuestas distintas.']]
  for(const el of document.querySelectorAll('textarea[data-key]')){
-  const invalid=!!el.value.trim()&&!valid(el.dataset.key)
+  const invalid=el!==document.activeElement&&!!el.value.trim()&&!valid(el.dataset.key)
   el.setAttribute('aria-invalid',String(invalid))
   const error=$('error-'+el.dataset.key),message=invalid?finishMessage():''
   if(error.textContent!==message)error.textContent=message
@@ -228,6 +227,7 @@ async function copy(){
  try{await navigator.clipboard.writeText(x);$('copied').textContent=s.done?t('Copied. Paste into Canvas.','Se copió. Pega el texto en Canvas.'):t('Draft copied.','Borrador copiado.')}
  catch{$('copied').innerHTML='<textarea id="backup" readonly aria-label="Copy / Copiar">'+esc(x)+'</textarea>';$('backup').select()}
 }
+$('app').addEventListener('focusout',()=>setTimeout(gate))
 $('app').oninput=e=>{let a=e.target,k=a.dataset.key||a.dataset.check;if(!k)return;s[k]=a.type==='checkbox'?a.checked:a.value;s.done=!!(s.earned&&s.code&&ready());$('copied').textContent='';gate();save()}
 $('app').onclick=e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return

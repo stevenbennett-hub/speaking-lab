@@ -2163,12 +2163,20 @@ export function prepare(site, { tag, commit, date }) {
         en:'I can trace how two people send and receive messages at the same time.',
         es:'Puedo describir paso a paso cómo dos personas envían y reciben mensajes al mismo tiempo.'
       };
+      lesson.objectives.lang={
+        en:'I can tell a short story, check what my listener understood and adjust one detail.',
+        es:'Puedo contar una historia breve, comprobar qué entendió quien me escucha y ajustar un detalle.'
+      };
       writeFileSync(record,JSON.stringify(lesson));
-      const catalogFile=join(site,'js/learn.js');
-      if(existsSync(catalogFile)){
+      for(const name of ['learn.js','learn-guided.js']){
+        const catalogFile=join(site,'js',name);
+        if(!existsSync(catalogFile))continue;
         const src=readFileSync(catalogFile,'utf8');
-        writeFileSync(catalogFile,src.replace('"1.4":{"t":["Transactional Communication","Comunicación transaccional"]',
-          '"1.4":{"t":'+JSON.stringify([lesson.title.en,lesson.title.es])));
+        writeFileSync(catalogFile,src
+          .replace('"1.4":{"t":["Transactional Communication","Comunicación transaccional"]',
+            '"1.4":{"t":'+JSON.stringify([lesson.title.en,lesson.title.es]))
+          .replace(/(if\(voiceNumber\(L\.id\)===4\)\{L\.summary=)\{[^}]*\}/,
+            '$1'+JSON.stringify(lesson.objectives.learn)));
       }
     }
   }
