@@ -2960,7 +2960,7 @@ function save(id,s){
 }
 function valid(s){return /\p{L}/u.test(s)&&!s.includes('___')}
 function total(s){return [0,1].filter(i=>Number.isInteger(s.a[i])).length}
-function read14(id){if((id!=='u1-transactional-communication'&&id!=='u1-communication-barriers'&&id!=='u1-speech-anxiety'&&id!=='u1-delivery-fundamentals')||!w.SLBuild?.preview)return {};try{return JSON.parse(localStorage.getItem('voice-v2:'+id)||'{}')||{}}catch{return {}}}
+function read14(id){if((id!=='u1-transactional-communication'&&id!=='u1-communication-barriers'&&id!=='u1-speech-anxiety'&&id!=='u1-delivery-fundamentals'&&id!=='u1-speaking-way')||!w.SLBuild?.preview)return {};try{return JSON.parse(localStorage.getItem('voice-v2:'+id)||'{}')||{}}catch{return {}}}
 function earned(id){
  if(read14(id).done)return true;
  const prior=catalog[id]?.prior;
@@ -2968,8 +2968,8 @@ function earned(id){
 }
 function status(id){
  const v14=read14(id);
- if(v14.done&&v14.score)return {state:'complete',answered:2,n:2,right:v14.score.filter(a=>a[0]).length,where:id==='u1-delivery-fundamentals'?'1.7':id==='u1-speech-anxiety'?'1.6':id==='u1-communication-barriers'?'1.5':'1.4'};
- if((id==='u1-speech-anxiety'||id==='u1-delivery-fundamentals')&&w.SLBuild?.preview&&!earned(id)){try{const work=JSON.parse(localStorage.getItem(id==='u1-delivery-fundamentals'?'delivery17-v1':'confidence16-v1')||'{}'),attempts=[work.a,work.b].filter(n=>n!=null).length;if(attempts)return {state:'partial',answered:attempts,n:2,right:Number(work.a===2)+Number(work.b===0),where:id==='u1-delivery-fundamentals'?'1.7':'1.6'}}catch{}}
+ if(v14.done&&v14.score)return {state:'complete',answered:2,n:2,right:v14.score.filter(a=>a[0]).length,where:id==='u1-speaking-way'?'1.8':id==='u1-delivery-fundamentals'?'1.7':id==='u1-speech-anxiety'?'1.6':id==='u1-communication-barriers'?'1.5':'1.4'};
+ if((id==='u1-speech-anxiety'||id==='u1-delivery-fundamentals'||id==='u1-speaking-way')&&w.SLBuild?.preview&&!earned(id)){try{const work=JSON.parse(localStorage.getItem(id==='u1-speaking-way'?'pvlegs18-v1':id==='u1-delivery-fundamentals'?'delivery17-v1':'confidence16-v1')||'{}'),attempts=[work.a,work.b].filter(n=>n!=null).length;if(attempts)return {state:'partial',answered:attempts,n:2,right:id==='u1-speaking-way'?Number(work.a===1)+Number(work.b===2):Number(work.a===2)+Number(work.b===0),where:id==='u1-speaking-way'?'1.8':id==='u1-delivery-fundamentals'?'1.7':'1.6'}}catch{}}
  const s=read(id),c=catalog[id],num=c?.num||'1.3';
  return {state:s.code?'complete':earned(id)?'honored':total(s)?'partial':'todo',answered:total(s),n:2,right:s.right||0,where:num};
 }
@@ -3352,6 +3352,17 @@ function render(root,L,o,i,cards,finish){
      if(next)next.textContent=t('Quick Check →','Comprobación →');
    }
    const prompt=add(card,'section','','practice79');
+   if(w.SLBuild?.preview){
+    const score=add(prompt,'details','','score18');
+    const title=t('Speech score · Mark and rehearse my words (optional)','Partitura del discurso · Marcar y ensayar mis palabras (opcional)');
+    add(score,'summary',title).style.cursor='pointer';
+    score.ontoggle=()=>{
+      if(!score.open||score.querySelector('iframe'))return;
+      const frame=add(score,'iframe','');
+      frame.title=title;frame.style.cssText='display:block;width:100%;height:min(75vh,740px);border:0';
+      frame.src='lesson18.html?'+new URLSearchParams({rehearse:id,lang:o.lang,dark:document.documentElement.dataset.theme==='dark'?'1':'0'});
+    };
+   }
    if(!c.cases)add(prompt,'strong',t('Try it aloud','Pruébalo en voz alta'));
    add(prompt,'p',c.cases?t('Practice with a partner, on your own, or use your speaking alternative. Nothing is recorded. Mark your practice complete when you finish.','Practica con un compañero, por tu cuenta o usa tu alternativa de expresión oral. No se graba nada. Marca la práctica como completada cuando termines.'):c.practice[es]);
    const b=button(prompt,t('I practiced or used my alternative','Practiqué o usé mi alternativa'),()=>{
