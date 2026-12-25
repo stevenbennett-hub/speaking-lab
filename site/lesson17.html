@@ -48,7 +48,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop17()})
 function play17(n,button){
  stop17();window.speechSynthesis?.cancel()
  const id=run17,base=es?4:0,maya=step===5
- const files=maya?(n?['maya2','maya3']:['maya0']):['exchange'+base,'exchange'+(base+n+1)]
+ const files=maya?(n?['maya-b-clean']:['maya0']):['exchange'+base,'exchange'+(base+n+1)]
  const gap=maya?500:[0,2000,3000][n]
  button.setAttribute('aria-pressed','true')
  const player=audio17=new Audio()
