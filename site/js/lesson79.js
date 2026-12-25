@@ -2960,7 +2960,7 @@ function save(id,s){
 }
 function valid(s){return /\p{L}/u.test(s)&&!s.includes('___')}
 function total(s){return [0,1].filter(i=>Number.isInteger(s.a[i])).length}
-function read14(id){if((id!=='u1-transactional-communication'&&id!=='u1-communication-barriers')||!w.SLBuild?.preview)return {};try{return JSON.parse(localStorage.getItem('voice-v2:'+id)||'{}')||{}}catch{return {}}}
+function read14(id){if((id!=='u1-transactional-communication'&&id!=='u1-communication-barriers'&&id!=='u1-speech-anxiety')||!w.SLBuild?.preview)return {};try{return JSON.parse(localStorage.getItem('voice-v2:'+id)||'{}')||{}}catch{return {}}}
 function earned(id){
  if(read14(id).done)return true;
  const prior=catalog[id]?.prior;
@@ -2968,7 +2968,8 @@ function earned(id){
 }
 function status(id){
  const v14=read14(id);
- if(v14.done&&v14.score)return {state:'complete',answered:2,n:2,right:v14.score.filter(a=>a[0]).length,where:id==='u1-communication-barriers'?'1.5':'1.4'};
+ if(v14.done&&v14.score)return {state:'complete',answered:2,n:2,right:v14.score.filter(a=>a[0]).length,where:id==='u1-speech-anxiety'?'1.6':id==='u1-communication-barriers'?'1.5':'1.4'};
+ if(id==='u1-speech-anxiety'&&w.SLBuild?.preview&&!earned(id)){try{const work=JSON.parse(localStorage.getItem('confidence16-v1')||'{}'),attempts=[work.a,work.b].filter(n=>n!=null).length;if(attempts)return {state:'partial',answered:attempts,n:2,right:Number(work.a===2)+Number(work.b===0),where:'1.6'}}catch{}}
  const s=read(id),c=catalog[id],num=c?.num||'1.3';
  return {state:s.code?'complete':earned(id)?'honored':total(s)?'partial':'todo',answered:total(s),n:2,right:s.right||0,where:num};
 }
