@@ -14408,6 +14408,25 @@
       },
       "sha256": "bd79ace12a448cb26e2aeb7d6bc1825b5c78041cb96579516f174e2494ed8d76",
       "provenance": "Original four-panel illustration from Speaking-Lab-Delivery-Fundamentals-1.7-v2.html."
+    },
+    {
+      "file": "media/learn-studio/comic-fan.png",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "scope": "Communication Comics after 1.5, bilingual activity and enlarged illustration on the development preview only",
+        "date": "2026-12-24",
+        "statement": "Looks great, let’s get with Claude and add Communication Comics between 1.5 and 1.6, get it on the live preview for me to review and send it over to Duet for scoring."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "scope": "Communication Comics after 1.5, bilingual activity and enlarged illustration on the development preview only",
+        "date": "2026-12-24",
+        "statement": "Looks great, let’s get with Claude and add Communication Comics between 1.5 and 1.6, get it on the live preview for me to review and send it over to Duet for scoring."
+      },
+      "sha256": "a380dcbf4c4dfdc9fd6150ab07cd9eb04f5dfd8415c15859bdf1749f09ce52ba",
+      "provenance": "Original illustrated example from the approved Communication Comics mockup, Our Biggest Fan."
     }
   ]
 }

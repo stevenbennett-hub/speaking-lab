@@ -128,7 +128,7 @@ function gate(){
  $('next')?.setAttribute('data-wait',!pass(step))
  if(step===10){
  $('finish').hidden=!!s.done;$('finish').setAttribute('data-wait',!pass(10))
- $('result').innerHTML=s.done?block('note',t('Lesson complete','Lección completada'),t("Your Canvas code","Tu código de Canvas")+" · "+esc(s.code))+'<a target="_top" href="index.html'+esc(params())+'#/concept/u1-speech-anxiety">'+t('Continue to 1.6 →','Continuar a 1.6 →')+'</a>':safe()
+ $('result').innerHTML=s.done?block('note',t('Lesson complete','Lección completada'),t("Your Canvas code","Tu código de Canvas")+" · "+esc(s.code))+'<a target="_top" href="communication-comics.html'+esc(params())+'">'+t('Communication Comics · 10–15 min →','Cómics de comunicación · 10–15 min →')+'</a>':safe()
  }
 }
 const says=W.feedback({root:$('app'),es:()=>es,test,kind})
