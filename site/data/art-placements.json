@@ -14427,6 +14427,25 @@
       },
       "sha256": "a380dcbf4c4dfdc9fd6150ab07cd9eb04f5dfd8415c15859bdf1749f09ce52ba",
       "provenance": "Original illustrated example from the approved Communication Comics mockup, Our Biggest Fan."
+    },
+    {
+      "file": "media/learn-studio/audience21.png",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "scope": "Requested 2.1 development preview only. Game night opening, Grandma reveal and two photo club flashcards from the bilingual draft.",
+        "date": "2026-12-24",
+        "statement": "Let’s get with Claude and get 2.1 on the live preview for me to review and send it over to Duet for scoring."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "scope": "Requested 2.1 development preview only. Game night opening, Grandma reveal and two photo club flashcards from the bilingual draft.",
+        "date": "2026-12-24",
+        "statement": "Let’s get with Claude and get 2.1 on the live preview for me to review and send it over to Duet for scoring."
+      },
+      "sha256": "d54e2e28b609d38689dc7cd0b87f5846922e700ae9ef9807ceaaae507c90264d",
+      "provenance": "Original four scenes generated for the requested Speaking Lab 2.1 review using course character references."
     }
   ]
 }

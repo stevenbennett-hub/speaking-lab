@@ -176,6 +176,7 @@
   /** Dec 14: the class wrap-up lists today's lessons with their codes (items: [{ lid, ids, title }]). */
   function wrapHtml(items, lang) {
     var rows = items.map(function (it) {
+      if(it.num===21&&it.voice?.done&&it.voice.score?.length===2){var r21=it.voice.score,f21=r21.filter(a=>a[1]).length;return '<li class="cc-wraprow">'+esc(it.title)+' <code>'+esc(code('M2L01V2',{right:r21.filter(a=>a[0]).length,answered:2,n:2,fast:f21,flag:f21>=2}))+'</code></li>'}
       if(root.SL79?.catalog[it.lid]){
         var receipt=root.SL79.read(it.lid).code;
         return receipt?'<li class="cc-wraprow">'+esc(it.title)+' <code>'+esc(receipt)+'</code></li>':'';
