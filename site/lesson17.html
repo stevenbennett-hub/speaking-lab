@@ -24,10 +24,11 @@ $('status').textContent=available?t('Saved on this device','Guardado aquí'):'';
 $('storage').textContent=available?'':t('Storage is unavailable. Keep this page open and copy your work before leaving.','No se puede guardar. Mantén la página abierta y copia tu trabajo antes de salir.')}
 function talk(i,en,sp){W_.line(t(en,sp));return '<div class="talk"><img src="'+pics[i]+'" alt=""><p><b>'+names[i]+'</b>'+t(en,sp)+'</p></div>'}
 function photo(i,en,sp){return '<img class="photo" src="'+pics[i]+'" alt="'+t(en,sp)+'">'}
-function block(cls,title,body){return '<div class="'+cls+'"><b>'+title+'</b>'+body+'</div>'}
-function field(key,title,hint=''){W_.ask(key,title,hint);return '<label class="field"><b>'+title+'</b><small>'+hint+' '+t('Write in any language.','Escribe en cualquier idioma.')+'</small><textarea dir="auto" data-key="'+key+'" id="'+key+'" rows="3">'+esc(s[key])+'</textarea></label>'}
+function block(cls,title,body){if(cataloging17)W_.ask('_lesson',body);return '<div class="'+cls+'"><b>'+title+'</b>'+body+'</div>'}
+function field(key,title,hint=''){W_.ask(key,title,hint);if(cataloging17)for(const line of W.parse(hint).prompts)W_.ask('_lesson',line);return '<label class="field"><b>'+title+'</b><small>'+hint+' '+t('Write in any language.','Escribe en cualquier idioma.')+'</small><textarea dir="auto" data-key="'+key+'" id="'+key+'" rows="3">'+esc(s[key])+'</textarea></label>'}
 function fold(title,inside){return '<details><summary>'+title+'</summary><p>'+inside+'</p></details>'}
 function choice(key,ask,opts,right,why){
+ if(cataloging17){W_.ask('_lesson',ask);W_.ask('_lesson',why)}
  let picked=s[key],answered=picked!=null,correct=picked===right;
  return '<section class="quiz"><h3>'+ask+'</h3><div class="stack">'+opts.map((opt,i)=>'<button data-choice="'+key+'" data-n="'+i+'" aria-pressed="'+(picked===i)+'" '+(answered&&(key==='a'||key==='b')?'disabled style="opacity:1"':'')+'>'+(picked===i&&correct?'✓ ':'')+opt+'</button>').join('')+'</div><div id="feedback'+key+'" tabindex="-1" role="status" class="reason">'+(answered?block(correct?'note':'warn',correct?t('Yes.','Así es.'):(key==='a'||key==='b'?t('Not quite.','No exactamente.'):t('Look again.','Fíjate bien.')),!correct&&/^c\d+$/.test(key)?t('Does it start in the surroundings, the body, the mind or the meaning?','¿Empieza en el entorno, el cuerpo, la mente o el significado?'):(correct?'':t('Best answer: ','Mejor respuesta: ')+opts[right]+(/[.!?…][”’»"']?$/u.test(opts[right].trim())?' ':'. '))+why):'')+'</div></section>'
 }
@@ -36,10 +37,11 @@ const W=SLWriting,LESSON='u1-delivery-fundamentals',KEYS=['notice','opening','as
 // An unreadable draft is set aside, not overwritten. Finished work keeps counting while it is unchanged.
 let {state:s,available,recovered}=W.load(key);W.keep(s,KEYS)
 let es=qs.has('lang')?qs.get('lang')==='es':!!s.es,dark=qs.has("dark")?qs.get("dark")==="1":!!s.dark,step=Math.min(9,Math.max(1,Math.trunc(+s.step)||1)),began=0
-const p=(a,b)=>'<p>'+t(a,b)+'</p>',h=(a,b)=>'<h2>'+t(a,b)+'</h2>'
-let audio17=null,delay17,run17=0
+let cataloging17=false
+const p=(a,b)=>{const line=t(a,b);if(cataloging17)W_.ask('_lesson',line);return '<p>'+line+'</p>'},h=(a,b)=>'<h2>'+t(a,b)+'</h2>'
+let audio17=null,run17=0
 function stop17(){
- ++run17;clearTimeout(delay17)
+ ++run17
  if(audio17){audio17.onended=audio17.onerror=null;audio17.pause();audio17=null}
  document.querySelectorAll('[data-play]').forEach(b=>b.setAttribute('aria-pressed','false'))
  if($('now'))$('now').textContent=''
@@ -48,33 +50,24 @@ window.addEventListener('pagehide',stop17)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop17()})
 function play17(n,button){
  stop17();window.speechSynthesis?.cancel()
- const id=run17,base=es?4:0,maya=step===5
- const files=maya?(n?['maya-b-clean']:['maya0']):['exchange'+base,'exchange'+(base+n+1)]
- const gap=maya?500:[0,2000,3000][n]
+ const id=run17,maya=step===5
+ // Each comparison uses identical speech samples. The silence is in the file.
+ const file=maya?(n?'maya-b-clean.mp3':'maya0.mp3'):'pause-'+(es?'es':'en')+'-'+'abc'[n]+'.wav'
  button.setAttribute('aria-pressed','true')
  const player=audio17=new Audio()
  function failed(){if(id!==run17)return;stop17();$('now').textContent=t('Audio unavailable. Open the script or try again.','Audio no disponible. Abre el guion o vuelve a intentarlo.');$('script17').open=true}
- function part(j){
+ $('now').textContent='ABC'[n]+' · '+(maya?'Maya':'Jordan + Imani')
+ player.onerror=failed
+ player.onended=()=>{
   if(id!==run17)return
-  $('now').textContent='ABC'[n]+' · '+(maya?'Maya':j?'Imani':'Jordan')
-  player.onerror=failed
-  player.onended=()=>{
-   if(id!==run17)return
-   if(j+1===files.length){
-    stop17();$('now').textContent=t('Finished · ','Listo · ')+'ABC'[n]
-    return
-   }
-   $('now').textContent=t('Pause…','Pausa…')
-   delay17=setTimeout(()=>part(j+1),gap)
-  }
-  player.src='media/delivery17/'+files[j]+'.mp3'
-  player.playbackRate=Number($('speed17').value)
-  player.play().catch(failed)
+  stop17();$('now').textContent=t('Finished · ','Listo · ')+'ABC'[n]
  }
- part(0)
+ player.src='media/delivery17/'+file
+ player.playbackRate=Number($('speed17').value)
+ player.play().catch(failed)
 }
 function player17(maya=false){
- const caption=maya?t('A · Maya: Listen to this. “The meeting starts at four. Bring your notebook.” That was basically my entire announcement yesterday.<br><br>B · Maya: Wow. I thought the words were clear. Let me try again. The meeting starts at… FOUR. Bring your notebook.<br><br><i>In B, Maya leaves a moment of silence before “four” and gives the word more force. The time is what stays with you.</i>','A · Maya: Escucha esto. «La reunión empieza a las cuatro. Trae tu cuaderno». Así fue prácticamente todo mi anuncio de ayer.<br><br>B · Maya: Vaya. Pensé que las palabras estaban claras. Déjame intentarlo otra vez. La reunión empieza a las… CUATRO. Trae tu cuaderno.<br><br><i>En B, Maya deja un momento de silencio antes de «cuatro» y dice la palabra con más fuerza. La hora es lo que se queda en la memoria.</i>'):t('Jordan asks “Can I go first?” Imani says “That’s fine.”<br><br>A · Immediate reply.<br>B · Two seconds of silence, then her voice rises on “fine.”<br>C · A longer wait (3 seconds) before the reply.','Jordan pregunta «¿Puedo empezar yo?». Imani responde «Está bien».<br><br>A · Responde enseguida.<br>B · Espera dos segundos y sube el tono en «bien».<br>C · Espera más tiempo (tres segundos) antes de responder.')
+ const caption=maya?t('A · Maya: Listen to this. “The meeting starts at four. Bring your notebook.” That was basically my entire announcement yesterday.<br><br>B · Maya: Wow. I thought the words were clear. Let me try again. The meeting starts at… FOUR. Bring your notebook.<br><br><i>In B, Maya leaves a moment of silence before “four” and gives the word more force. The time is what stays with you.</i>','A · Maya: Escucha esto. «La reunión empieza a las cuatro. Trae tu cuaderno». Así fue prácticamente todo mi anuncio de ayer.<br><br>B · Maya: Vaya. Pensé que las palabras estaban claras. Déjame intentarlo otra vez. La reunión empieza a las… CUATRO. Trae tu cuaderno.<br><br><i>En B, Maya deja un momento de silencio antes de «cuatro» y dice la palabra con más fuerza. La hora es lo que se queda en la memoria.</i>'):t('Jordan asks “Can I go first?” Imani replies “That’s fine.” Their voices sound the same each time.<br><br>At 1× speed<br>A · Imani answers right away.<br>B · She waits 2 seconds.<br>C · She waits 3 seconds.','Jordan pregunta «¿Puedo empezar yo?». Imani responde «Está bien». Sus voces suenan igual en cada toma.<br><br>A velocidad normal (1×)<br>A · Imani responde enseguida.<br>B · Espera 2 segundos.<br>C · Espera 3 segundos.')
  return '<section class="deck17"><div class="k">'+(maya?t('Maya · English audio','Maya · Audio en inglés'):t('Jordan + Imani · English','Jordan + Imani · Español'))+'</div><div class="row17">'+(maya?['A','B']:['A','B','C']).map((x,i)=>'<button data-play="'+i+'" aria-pressed="false">▶ '+t('Take ','Toma ')+x+'</button>').join('')+btn('stop17','■ Stop','■ Detener')+'</div><div class="row17"><label>'+t('Speed','Velocidad')+' <select id="speed17"><option value=".8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option></select></label><strong id="now" role="status"></strong></div><small>'+t('AI voices by ElevenLabs · Tap a take to replay.','Voces de IA de ElevenLabs · Pulsa una toma para repetirla.')+'</small><details id="script17"><summary>'+t('Script and silent option','Guion y opción sin audio')+'</summary><p>'+caption+'</p></details></section>'
 }
 document.addEventListener('change',e=>{if(e.target.id==='speed17'&&audio17)audio17.playbackRate=Number(e.target.value)})
@@ -102,7 +95,7 @@ const terms=[
 [2,'Emphasis','Énfasis','Making part of a message stand out. Imani stretches “today” to highlight the deadline.','Destacar parte de un mensaje. Imani alarga «hoy» para resaltar el plazo.']]
 function flips(...ids){return '<div class="terms">'+ids.map(j=>{const [i,en,sp,a,b]=terms[j];return '<button class="word" data-term="'+j+'" aria-pressed="'+!!s['open'+j]+'"><img src="'+pics[i]+'" alt=""><b>'+t(en,sp)+'</b><small>'+(s['open'+j]?t(a,b):t('What does it mean for '+names[i]+'?','¿Qué significa para '+names[i]+'?'))+'</small><span>'+(s['seen'+j]?'✓ ':'')+t('Flip card','Voltear tarjeta')+'</span></button>'}).join('')+'</div>'}
 function evidence(){return [
-['notice',t('What changed in Imani’s delivery, and what might it mean to Jordan?','¿Qué cambió en la forma de responder de Imani y qué podría significar para Jordan?'),t('I noticed… It might mean…','Noté que… Podría significar…')],
+['notice',t('What changed between takes, and how might Jordan understand the same reply differently?','¿Qué cambió entre las tomas y cómo podría Jordan interpretar de otra manera la misma respuesta?'),t('I noticed… It might mean…','Noté que… Podría significar…')],
 ['opening',t('Write the opening you will deliver twice.','Escribe el inicio que vas a presentar dos veces.'),t('My object reminds me of…','Mi objeto me recuerda…')],
 ['asked',s.solo?t('What new follow-up would you ask Jordan about his reading?','¿Qué otra pregunta le harías a Jordan sobre su lectura?'):t('What follow-up did you ask as the listener?','Al escuchar, ¿qué pregunta hiciste para saber más?'),t('Why did you…?','¿Por qué decidiste…?')]]}
 function journal(){return [
@@ -117,11 +110,12 @@ p('Jordan takes a step forward, then stops. He’s unsure whether Imani wanted t
 block('box',t('Learning objective','Objetivo de aprendizaje'),t('I can explain how a change in voice or body language affects what a listener understands.','Puedo explicar cómo un cambio de voz o de lenguaje corporal influye en lo que entiende quien escucha.'))+
 block('note',t('Speaking objective','Objetivo de expresión oral'),t('I can deliver the same opening twice, change one thing and check what stood out.','Puedo presentar el mismo inicio dos veces, cambiar un detalle y comprobar qué se destacó.'))+
 menu('goal',['What will you practice?','¿Qué vas a practicar?'],[['Change the wording to shorten a speech','Cambiar las palabras para acortar un discurso'],['Keep the words and test a delivery choice','Mantener las palabras y probar otra forma de decirlas'],['Predict the listener’s answer before speaking','Predecir la respuesta del público antes de hablar']],1,['Keep the words steady so you can compare how they come across.','Mantén las mismas palabras para comparar cómo se entienden.'])
-case 2:return p('Listen to all three versions or open the script. Each time Jordan asks to go first, Imani uses the same words. Notice when she starts, how her voice moves and what each version might tell Jordan.','Escucha las tres versiones o abre el guion. Cada vez que Jordan pide empezar, Imani usa las mismas palabras. Fíjate en cuándo empieza a responder, cómo cambia su voz y qué podría entender Jordan en cada versión.')+
+case 2:return p('Play all three takes at the same speed or read the script. Jordan and Imani say the same words in the same way. Listen for the one difference.','Escucha las tres tomas a la misma velocidad o lee el guion. Jordan e Imani dicen las mismas palabras de la misma manera. Escucha qué cambia.')+
 player17()+field(...evidence()[0])+btn('reveal','Compare observations','Compara observaciones')+
-(s.reveal?block('info',t('What you can hear','Lo que puedes oír'),t('A starts right away. B adds two seconds and the voice rises at the end. C adds three seconds. The wait might suggest hesitation, or Imani may just be thinking. Only she can explain.','A empieza enseguida. En B hay dos segundos de pausa y el tono sube al final. En C hay tres segundos de pausa. Tal vez Imani duda o solo está pensando. Solo ella puede explicarlo.'))+talk(0,'“I noticed you paused. How do you feel about going second?”','«Noté una pausa. ¿Qué te parece hablar en segundo lugar?»'):'')
-case 3:return p('You described a clue. Vocal delivery is how you use your voice to carry a message. Flip both cards to name two parts of that clue.','Describiste una pista. La expresión vocal es la forma de usar la voz para comunicar un mensaje. Voltea ambas tarjetas para identificar dos aspectos de esa pista.')+quote('notice')+flips(0,1)+
-block('info',t('Try it','Inténtalo'),t('Say “That’s fine.” Let your voice fall. Now say “That’s fine?” and let it rise. You can also trace the two paths with your hand.','Di «Está bien» bajando el tono. Ahora di «¿Está bien?» subiéndolo. También puedes trazar los dos movimientos con la mano.'))+
+(s.reveal?block('info',t('What you can hear','Lo que puedes oír'),t('Only the pause changed. At 1×, Imani answers right away in A, after two seconds in B and after three in C. Jordan might hear hesitation, or Imani might simply be thinking. Ask her to find out.','Solo cambió la pausa. A velocidad normal, Imani responde enseguida en A, después de dos segundos en B y después de tres en C. Jordan podría pensar que Imani duda. Quizá solo está pensando. Pregúntale para saberlo.'))+talk(0,'“I noticed you paused. How do you feel about going second?”','«Noté una pausa. ¿Qué te parece hablar en segundo lugar?»'):'')
+case 3:return p('You heard the wait change. Now keep the timing steady and explore the sound of a voice. Flip both cards, then try one change at a time.','Cambió la espera entre las voces. Ahora mantén el mismo ritmo y explora cómo suena una voz. Voltea ambas tarjetas y prueba un cambio a la vez.')+quote('notice')+flips(0,1)+
+block('info',t('1 · Pitch','1 · Tono'),t('Say “That’s fine” on a steady low note, then on a steady higher note. Keep the same speed and volume. Or trace two level lines at different heights.','Di «Está bien» con un tono grave y constante. Repítelo con un tono más agudo y constante. Mantén la velocidad y el volumen. También puedes trazar dos líneas horizontales a distintas alturas.'))+
+block('info',t('2 · Inflection','2 · Inflexión'),t('Start at the same pitch both times. Say “That’s fine” with a level ending, then let only “fine” rise. Keep the timing and volume steady. Or trace a flat line, then one that curves up at the end.','Empieza las dos veces con el mismo tono. Di «Está bien» sin cambiar el tono. Repítelo y sube el tono solo en «bien». Mantén el ritmo y el volumen. También puedes trazar una línea recta y otra que suba al final.'))+
 menu('clue',['Which observation describes inflection?','¿Qué observación describe la inflexión?'],[['Her voice rose on the last word','Su tono subió en la última palabra'],['She waited before answering','Esperó antes de responder'],['Her voice was easy to hear from the back','Su voz se oía bien desde el fondo']],0,['A change in pitch is inflection. A wait is a pause. Loudness is volume.','Un cambio de tono es una inflexión. La espera es una pausa. La intensidad de la voz es el volumen.'])
 case 4:return p('Jordan checked what Imani meant. Now help your listener catch a detail. Flip each card, then try the reminder.','Jordan comprobó qué quiso decir Imani. Ahora ayuda a tu público a captar un detalle. Voltea cada tarjeta y prueba el aviso.')+flips(2,3,4,5)+
 block('note',t('Keep the volume steady','Mantén el mismo volumen'),t('Say “Meet in the library at three” smoothly. Repeat it with a short pause before “at three.” You can tap the rhythm and leave a silent beat. Notice which detail stands out.','Di «Nos vemos en la biblioteca a las tres» de corrido. Repítelo con una pausa breve antes de «a las tres». Puedes marcar el ritmo dejando un tiempo de silencio. Fíjate en qué detalle se destaca.'))+
@@ -157,7 +151,17 @@ const PEERS=k=>KEYS
 function test(k,alone){return W.kept(s,k)?{ok:true}:W_.check(k,s[k],{kind:kind(k),peers:alone?[]:PEERS(k).filter(o=>o!==k&&KEYS.indexOf(o)<KEYS.indexOf(k)).map(o=>s[o])})}
 const valid=k=>test(k).ok
 const distinct=keys=>keys.every(valid)
-function prime(){const was=[es,step,s.solo];try{for(es of [false,true])for(s.solo of [false,true])for(step=1;step<=9;step++)content()}catch{}[es,step,s.solo]=was;if(was[2]===undefined)delete s.solo}
+function prime(){
+ // Collect both language paths without copying student responses into the prompt bank.
+ const was=[es,step,s]
+ try{
+  cataloging17=true
+  for(es of [false,true])for(const solo of [false,true]){
+   s={solo,reveal:true,time:1}
+   for(step=1;step<=9;step++)content()
+  }
+ }finally{cataloging17=false;[es,step,s]=was}
+}
 const written=['notice','opening','asked','learned','changed','reflection']
 function pass(n){return [false,s.goal===1,valid('notice')&&s.reveal,s.seen0&&s.seen1&&s.clue===0,[2,3,4,5].every(j=>s['seen'+j])&&s.reminder,s.time===1,s.body===2,s.level!=null&&s.tried&&distinct(written.slice(0,2)),s.a!=null&&s.b!=null,s.practice&&distinct(written)][n]}
 function ready(){return Array.from({length:9},(_,i)=>i+1).every(pass)}

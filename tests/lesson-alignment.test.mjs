@@ -27,3 +27,22 @@ test("all seven lesson pages load the shared check and parse", async () => {
     assert.ok(!/three different words|tres palabras distintas/i.test(page), f + " still asks for a word count");
   }
 });
+
+test("1.7 changes only the silence between the same two voices", () => {
+  for (const [language, split] of [["en", 24720], ["es", 25800]]) {
+    const pcm = letter => {
+      const wav = readFileSync(at("site/media/delivery17/pause-" + language + "-" + letter + ".wav"));
+      assert.equal(wav.toString("ascii", 36, 40), "data");
+      assert.equal(wav.readUInt32LE(24), 24000);
+      assert.equal(wav.readUInt16LE(22), 1);
+      assert.equal(wav.readUInt16LE(34), 16);
+      return wav.subarray(44);
+    };
+    const a = pcm("a");
+    assert.ok(a.length > split * 2);
+    for (const [letter, seconds] of [["b", 2], ["c", 3]]) {
+      const expected = Buffer.concat([a.subarray(0, split * 2), Buffer.alloc(48000 * seconds), a.subarray(split * 2)]);
+      assert.ok(pcm(letter).equals(expected), language + " take " + letter);
+    }
+  }
+});
