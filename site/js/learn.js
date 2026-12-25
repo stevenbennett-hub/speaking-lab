@@ -4119,6 +4119,22 @@
         });
       }
       if (SK) SK.after();
+      if(root.SLBuild?.preview && cards[i]?.type==='practice' && !el.querySelector('.score18')){
+        var target18=el.querySelector('.lr-stage article')||el.querySelector('article');
+        if(target18){
+          var panel18=root.document.createElement('details'),label18=root.document.createElement('summary');
+          panel18.className='score18';panel18.style.margin='1rem 0';
+          label18.textContent=o.lang==='es'?'Partitura del discurso · Marcar y ensayar mis palabras (opcional)':'Speech score · Mark and rehearse my words (optional)';
+          label18.style.cursor='pointer';panel18.appendChild(label18);target18.appendChild(panel18);
+          panel18.ontoggle=function(){
+            if(!panel18.open||panel18.querySelector('iframe'))return;
+            var frame=root.document.createElement('iframe');
+            frame.title=label18.textContent;frame.style.cssText='display:block;width:100%;height:min(75vh,740px);border:0';
+            frame.src='lesson18.html?'+new URLSearchParams({rehearse:L.id,lang:o.lang,dark:root.document.documentElement.dataset.theme==='dark'?'1':'0'});
+            panel18.appendChild(frame);
+          };
+        }
+      }
       if (root.SLNarration && root.SLNarration.sync) root.SLNarration.sync(); // keeps playing only if the same item is still shown
       if (CUR.embedded && api.cmGateSync) root.setTimeout(api.cmGateSync, 0);
       if (o.d1stopped) { var lv0 = $("lr-live"); if (lv0) root.setTimeout(function () { lv0.textContent = d1s("gateHint", o); }, 60); }
