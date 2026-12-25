@@ -195,7 +195,15 @@ ${m}`);
     swap("try{s=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{available=false}", "{const saved=SLWriting.load(key);s=saved.state;available=saved.available;SLWriting.keep(s," + JSON.stringify(keys) + ")}");
     s = s.replace(/esc\(s\.asked\)\)/g, () => "'<span data-own>'+esc(s.asked)+'</span>')");
     s = s.replace("(document.querySelector('.cover78:not([hidden])')||document.querySelector('#root, #app, main')||document.body).innerText", "SLWriting.spoken(document.querySelector('.cover78:not([hidden])')||document.querySelector('#root, #app, main')||document.body)");
-    swap("</script><script>(function listen(){", "SLWriting.feedback({root:$('app'),es:()=>es,test:k=>k==='asked'||k==='r'?test(k):{ok:true},kind:k=>k==='asked'?'question':'response'})\n</script><script>(function listen(){");
+    // Listen never reads what a student wrote, wherever a card shows it again.
+    const mine = x => "'<span data-own>'+" + x + "+'</span>'";
+    s = s.replace(/,esc\(s\.(first|list)\)\)/g, (_, k) => "," + mine("esc(s." + k + ")") + ")")
+      .replaceAll("map(i=>esc(s['story'+i]))", "map(i=>s['story'+i]?" + mine("esc(s['story'+i])") + ":'')")
+      .replace("esc(s.list).replaceAll('\\n','<br>'))", mine("esc(s.list).replaceAll('\\n','<br>')") + ")")
+      .replace(/(\bblock\('info',t\('[^']*','[^']*'\),)(esc\((?:[^()]|\([^()]*\))*\))\)/g, (_, a, b) => a + mine(b) + ")")
+      .replaceAll("'<p>'+esc(s[k])+'</p>'", "'<p data-own>'+esc(s[k])+'</p>'");
+    // Every card in both languages, on both paths and after each answer: none of it counts as a student’s own words.
+    swap("</script><script>(function listen(){", "{const was=[es,step,s];for(es of [false,true])for(const solo of [false,true])for(const n of [0,1,2]){s=SLWriting.showing({solo},[" + [...s.matchAll(/data-key="(\w+)"|field\('(\w+)'/g)].map(m => m[1] || m[2]).filter((k, i, all) => all.indexOf(k) === i).map(k => JSON.stringify(k)).concat('"story1"', '"story2"', '"story3"').join() + "],n);for(step=1;step<=" + last + ";step++)try{BOOK.page(content())}catch{}}[es,step,s]=was}\nBOOK.watch($('app'),()=>s);SLWriting.feedback({root:$('app'),es:()=>es,test:k=>k==='asked'||k==='r'?test(k):{ok:true},kind:k=>k==='asked'?'question':'response'})\n</script><script>(function listen(){");
     write(file, s);
   }
   installHeritage(site);

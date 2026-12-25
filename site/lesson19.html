@@ -95,20 +95,21 @@ btn('solo',s.solo?'Switch to partner':'Working independently?',s.solo?'Trabajar 
 (s.solo?p('Say your line and answer the essential question. Then play the listener. Identify Imani’s source, ask her a new question and answer from her example.','Di tu frase y responde la pregunta esencial. Luego haz el papel de oyente con el ejemplo de Imani. Identifica su fuente, hazle otra pregunta y responde según su ejemplo.'):'<ol>'+[['Say your line. Then use it to answer the essential question.','Di tu frase. Luego úsala para responder la pregunta esencial.'],['Your partner names the source they heard and asks a follow-up.','Tu compañero identifica la fuente que escuchó y hace una pregunta de seguimiento.'],['Answer, then switch roles.','Responde y luego intercambien papeles.'],['Below, write what happened when you were the listener.','Abajo, escribe lo que pasó cuando te tocó escuchar.']].map(x=>'<li>'+t(...x)+'</li>').join('')+'</ol>')+F('heard')+F('asked')+F('reply')+tick('both','I practiced both roles.','Practiqué ambos papeles.')
 case 9:return ask()+p('Leave out names. Finish all three thoughts, then copy or download your work and submit it yourself in Canvas under 1.9.','Omite los nombres. Completa las tres ideas, copia o descarga tu trabajo y entrégalo en Canvas en la tarea 1.9.')+F('learned')+F('changed')+F('reflection')+block('note',t('Next · 1.10','Sigue · 1.10'),t('When you make your keyword card, keep a source cue beside any borrowed fact. A personal memory can stand on its own.','Al preparar tu ficha de palabras clave, anota la fuente junto a cada dato ajeno. Un recuerdo personal se sostiene por sí solo.'))+btn('finish','Finish lesson','Terminar la lección')+'<div id="result" role="status"></div>'
 }}
-if(s.earned&&s.scope==null){s.legacy19=true;if(s.kept?.length===7)s.kept.splice(2,0,null)}W.keep(s,keys);
+if(s.earned&&s.scope==null){s.legacy19=true;if(Array.isArray(s.kept)&&s.kept.length===7)s.kept.splice(2,0,null)}W.keep(s,keys);
 ["Eight of our ten players missed their first free throw of the season.","Ocho de los diez integrantes del equipo fallaron su primer tiro libre de la temporada","My basketball represents the perseverance and unwavering dedication that have shaped my personal development.","Mi balón representa la perseverancia y la dedicación inquebrantable que han marcado mi desarrollo personal","Basketball taught me how to keep going, even when I wanted to quit.","El baloncesto me enseñó a seguir adelante, incluso cuando quería rendirme","I missed my first free throw, and I had company. Our team’s March newsletter says / eight of the ten of us started the season that way.","Fallé mi primer tiro libre, y no fui el único. El boletín de marzo de nuestro equipo dice / que ocho de los diez empezamos así la temporada"].forEach(x=>W_.line(x))
-function test(k){if(W.kept(s,k)&&s.kept[keys.indexOf(k)]===s[k])return {ok:true};const r=W_.check(k,String(s[k]||'').replace(/^(?:Jordan|Maya|Imani|Mateo)\s*[:：]\s*/i,''),{kind:kind(k),peers:keys.slice(2,Math.max(2,keys.indexOf(k))).map(x=>s[x])});return k==='line'&&r.ok&&String(s.line).split('/').filter(x=>norm(x)).length<2?{ok:false,reason:'pause'}:r}
+function test(k){if(W.kept(s,k))return {ok:true};const r=W_.check(k,String(s[k]||'').replace(/^(?:Jordan|Maya|Imani|Mateo)\s*[:：]\s*/i,''),{kind:kind(k),peers:keys.slice(2,Math.max(2,keys.indexOf(k))).map(x=>s[x])});return k==='line'&&r.ok&&String(s.line).split('/').filter(x=>norm(x)).length<2?{ok:false,reason:'pause'}:r}
 function valid(k){return test(k).ok}
 const norm=x=>String(x||'').match(/\p{L}/u)
 const distinct=list=>list.every(valid)
 // A copied card line is not an answer. Four short phrases stay open on their own because a student could honestly write them.
 const OPEN=/^(Giving credit|Still name the source|Dar crédito|Cita la fuente)\.?$/
-const learn=x=>x.replaceAll('&amp;','&').replaceAll('&quot;','"').replace(/^✓\s*/, '').split(/(?<=[.?!][”»]?)\s+/).forEach(y=>{if(/\p{L}/u.test(y))OPEN.test(y.trim())?W_.line(y):W_.ask('page',y)})
+const learn=x=>x.replaceAll('&amp;','&').replaceAll('&quot;','"').replace(/^✓\s*/, '').split(/(?<=[.?!][”»]?)\s+/).forEach(y=>{if(/\p{L}/u.test(y))OPEN.test(y.trim())?W_.line(y):(W_.ask('page',y),W_.page(y))})
 {const was=[es,step,s]
  for(es of [false,true]){learn(t('Write in any language.','Escribe en cualquier idioma.'));titles.forEach(x=>learn(t(...x)))
   for(const solo of [false,true])for(const n of [0,1,2]){s={solo,scope:n,goal:n,fact:n,ai:n,a:n,b:n,open0:true,open1:true,open2:true,open3:true}
    for(step=1;step<=9;step++)content().split(/<[^>]+>/).forEach(learn)}}
  ;[es,step,s]=was}
+W_.watch($('app'),()=>s);
 const says=W.feedback({root:$('app'),es:()=>es,test,kind})
 const safe=()=>{const old=W.earlier(LESSON);return (s.earned&&s.code&&!s.done?block('info',t('You already earned this code','Ya obtuviste este código'),esc(s.code)+'<br>'+t('Your credit is safe. Finish the open parts before you copy your work again.','Tu crédito está guardado. Completa lo que falta antes de volver a copiar tu trabajo.')):'')+(old&&!s.earned?block('info',t('Earlier code on this device','Código anterior en este dispositivo'),esc(old.code)):'')}
 function recovery(){if(!recovered)return'';return '<div class="warn" data-own><b>'+t('We couldn’t open part of your last draft.','No pudimos abrir parte de tu último borrador.')+'</b>'+t('Your readable answers are back. The full original is still saved here.','Recuperamos las respuestas legibles. El original completo sigue guardado aquí.')+'<details><summary>'+t('See the original','Ver el original')+'</summary><textarea readonly rows="4" aria-label="'+t('Original draft','Borrador original')+'">'+esc(recovered)+'</textarea></details></div>'}
@@ -176,7 +177,7 @@ $('app').onclick=e=>{
  if(b.id==='finish'){
  if(!pass(9))return says.all()
  for(let i=1;i<=9;i++)if(!pass(i))return move(i)
- s.done=s.earned=true;s.code=s.code||codeOf(s);s.kept=keys.map(k=>s[k]);gate();save();$('result').scrollIntoView({block:'nearest'});return
+ s.done=s.earned=true;s.code=s.code||codeOf(s);s.kept=null;W.keep(s,keys);gate();save();$('result').scrollIntoView({block:'nearest'});return
  }
  if(term!=null){s['open'+term]=!s['open'+term];s['seen'+term]=true;render();document.querySelector('[data-term="'+term+'"]').focus({preventScroll:true});return}
  if(b.id==='solo'){

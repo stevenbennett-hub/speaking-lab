@@ -132,16 +132,91 @@
   };
   const message = (reason, es, kind) => (SAY[reason === 'filler' && kind === 'question' ? 'fillerQuestion' : reason] || SAY.blank)[es ? 1 : 0];
 
+  /** A stand-in for saved work while a lesson reads its own cards: no student writing, every question answered with choice n,
+      flip cards open. fields are the writing boxes; own holds real settings such as { solo: true }. */
+  function showing(own, fields, n, more = {}) {
+    const mine = { ...own, ...more }, quiet = new Set(['done', 'earned', 'code', 'kept', 'recovered', 'legacy', 'legacy19', 'priorCredit', 'before', 'fastA', 'fastB', 'step']);
+    return new Proxy(mine, { get: (o, k) => typeof k !== 'string' || k in o ? o[k] : fields.includes(k) ? '' : quiet.has(k) ? undefined : /^(open|flip|seen|reveal|model|r\d$)/.test(k) ? true : n, has: () => true });
+  }
+
   /** Remembers each field's prompt and each character line, in both languages, as a lesson draws them. */
   function book() {
     const hints = {}, prompts = {}, models = new Set();
     const add = (map, k, x) => { if (x) (map[k] = map[k] || new Set()).add(x); };
     // A starter from another box, still unfilled, is unfinished here too. “¿Por qué?” stays a whole question.
+    // Every authored line a lesson can show, in both languages. Student writing never goes in here.
+    const texts = new Set(), whole = new Set(); let all = '';
+    const flat = x => ' ' + bare(x) + ' ', untag = x => String(x ?? '').replace(/<[^>]+>/g, ' ');
+    function page(...list) {
+      for (const x of list.flat(Infinity).flatMap(y => /<[a-z/]/i.test(y ?? '') ? [y, ...String(y).replace(/<textarea[^]*?<\/textarea>/g, ' ').split(/<[^>]+>/)] : [y])) {
+        const text = untag(String(x ?? '').replace(/<textarea[^]*?<\/textarea>/g, ' ')); if (!bare(text)) continue;
+        texts.add(text.trim());
+        for (const y of [text, ...sentences(text)]) whole.add(bare(y));
+        all += '|' + flat(text);
+      }
+    }
+    /** Learn whatever a lesson actually shows, as it is shown: headings, credits, hints and Canvas steps too.
+        Anything the student wrote is left out: marked text, boxes, and any line that shares words with saved work. */
+    function watch(root, state) {
+      root = root.ownerDocument.body; // hints and Canvas steps can sit outside the card
+      const deep = x => typeof x === 'string' ? [bare(x)] : x && typeof x === 'object' ? Object.values(x).flatMap(deep) : [];
+      const see = host => {
+        const mine = deep(state()).filter(x => x.length > 2), walk = root.ownerDocument.createTreeWalker(host, 4), done = new Set();
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+          const el = n.parentElement; if (!el || el.closest('textarea,script,style,select,blockquote,[data-own],.fieldError,.lessonExports,#copied,#copyResult')) continue;
+          const block = el.closest('p,li,h1,h2,h3,summary,button,label,.k,div') || el, line = el === block || block.querySelector('[data-own],textarea,select,blockquote') ? n.data : block.textContent;
+          for (const x of [n.data, line]) {
+            const text = bare(x); if (done.has(text) || text.split(' ').length < 4) continue; done.add(text);
+            if (!whole.has(text) && !mine.some(y => (' ' + text + ' ').includes(' ' + y + ' ') || (' ' + y + ' ').includes(' ' + text + ' '))) page(x);
+          }
+        }
+      };
+      see(root); new w.MutationObserver(() => see(root)).observe(root, { childList: true, subtree: true });
+    }
+    const LONG = 5; // shorter runs of shared words are ordinary language
+    function fromCards(value, starters, deep = true) {
+      const w = tokens(value); if (!w.length || !all) return false;
+      if (/\bM\d+L\d+(V\d+)? \d\/\d F\d/.test(value)) return true; // a completion code is not an answer
+      const n = w.length, first = Math.max(0, ...starters.map(p => startsWith(w, p[0]) ? p[0].length : 0));
+      // 1. The whole answer is card text laid end to end: “Purpose · To explain…”
+      const run = w.map((_, i) => { let j = i + LONG; if (j > n || !all.includes(' ' + w.slice(i, j).join(' ') + ' ')) return 0; while (j < n && all.includes(' ' + w.slice(i, j + 1).join(' ') + ' ')) j++; return j; });
+      const reach = Array(n + 1).fill(0); reach[0] = 1;
+      const go = (i, j) => { reach[j] = 1; };
+      for (let i = 0; i < n; i++) if (reach[i]) {
+        if (!i && first) go(0, first);
+        for (let j = i + 1; j <= Math.min(n, i + 60); j++) if (whole.has(w.slice(i, j).join(' '))) go(i, j);
+        for (let j = i + LONG; j <= run[i]; j++) go(i, j);
+        if (junk(w[i])) go(i, i + 1); // “ok” beside a card line adds nothing
+      }
+      if (reach[n] && n > 1) return true;
+      // 2. Several short pieces of a card, one after another.
+      const parts = sentences(value);
+      if (parts.length > 1 && parts.every(x => all.includes(flat(x))) && parts.some(x => tokens(x).length > 2)) return true;
+      // 3. A long card line, with nothing that is an answer by itself beside it.
+      const rest = []; let took = false;
+      for (let i = first; i < n;) if (run[i]) { took = true; i = run[i]; rest.push('.'); } else rest.push(w[i++]);
+      if (took && !check(rest.join(' ')).ok) return true;
+      // 4. The same line with any short label before or after it.
+      if (deep) for (const m of String(value).matchAll(/\s*[:·|•–—=]\s*|\s+-+\s+|\n+/gu)) {
+        const a = String(value).slice(0, m.index), b = String(value).slice(m.index + m[0].length);
+        if (tokens(a).length <= LONG && tokens(b).length > 1 && fromCards(b, starters, false) || tokens(b).length <= LONG && tokens(a).length > 1 && fromCards(a, starters, false)) return true;
+      }
+      return false;
+    }
     const borrowed = x => { const all = bare(x); return !!all && Object.values(hints).some(set => [...set].some(h => parse(h).starters.some(s => { const y = s.flat(); return y.join(' ') === all && !y.every(z => ASKS.has(z)); }))); };
     return {
       ask(k, title, hint) { add(prompts, k, title); add(hints, k, hint); },
       line(x) { models.add(x); },
-      check: (k, value, o = {}) => borrowed(value) ? { ok: false, reason: 'unfinished' } : check(value, { ...o, hints: [...(hints[k] || [])], prompts: [...new Set(Object.values(prompts).flatMap(set=>[...set]))], models: [...models] })
+      /** All authored text a lesson can show, both languages and every path. Copying any of it is explained as copied. */
+      page, watch, texts: () => [...texts],
+      /** o.cards: false for a name or title the student is meant to take from the page. */
+      check(k, value, o = {}) {
+        if (borrowed(value)) return { ok: false, reason: 'unfinished' };
+        const r = check(value, { ...o, hints: [...(hints[k] || [])], prompts: [...new Set(Object.values(prompts).flatMap(set=>[...set]))], models: [...models] });
+        // “What happened?” is a real question even when a card asks it too.
+        if (!r.ok || o.cards === false || !all || o.kind === 'question' && tokens(value).length < 3 && tokens(value).some(x => ASKS.has(x))) return r;
+        return fromCards(value, Object.values(hints).flatMap(set => [...set]).flatMap(h => parse(h).starters)) ? { ok: false, reason: 'copied' } : r;
+      }
     };
   }
 
@@ -158,27 +233,43 @@
     try { w.localStorage.setItem(key + ':recovered', raw); } catch { available = false; }
     return { state, available, recovered: raw };
   }
-  /** Work finished before this check existed keeps counting while it is unchanged. */
+  /** Work finished before this check existed keeps counting while it is unchanged, box by box: { why: 'text', … }.
+      It never carries over to another box. Earned status and codes are stored apart from this and never depend on it. */
+  const words = x => typeof x === 'string' && !!x.trim(), map = x => !!x && typeof x === 'object' && !Array.isArray(x);
   function keep(state, keys) {
-    if (state.done && !Array.isArray(state.kept)) state.kept = keys.map(k => state[k]).filter(x => typeof x === 'string' && x.trim());
+    const old = state.kept;
+    if (Array.isArray(old)) {
+      // Earlier saves listed the answers in box order. A shorter list has lost its order, so match what each box still holds.
+      const inOrder = old.length === keys.length;
+      state.kept = Object.fromEntries(keys.filter((k, i) => words(state[k]) && (inOrder ? old[i] === state[k] : old.includes(state[k]))).map(k => [k, state[k]]));
+    } else if (state.done && !map(old)) state.kept = Object.fromEntries(keys.filter(k => words(state[k])).map(k => [k, state[k]]));
     return state;
   }
-  const kept = (state, k) => !!(state.earned || state.done) && Array.isArray(state.kept) && state.kept.includes(state[k]);
+  const kept = (state, k) => !!(state.earned || state.done) && map(state.kept) && words(state[k]) && Object.hasOwn(state.kept, k) && state.kept[k] === state[k];
   /** A code and reflection earned in the earlier version of a lesson on this device. */
   function earlier(id) {
     try { const x = JSON.parse(w.localStorage.getItem('slpreview:lesson79:' + id) || 'null'); return x && typeof x.code === 'string' && x.code ? { code: x.code, text: String(x.text || '') } : null; } catch { return null; }
   }
-  /** The authored words on screen. Student writing, quoted answers and codes are never read aloud. */
+  /** The authored words on screen. Student writing, quoted answers, menus and codes are never read aloud.
+      The page is only read: nothing is hidden or moved, so a menu keeps its choice and its focus. */
+  const PRIVATE = '[data-own],blockquote,textarea,input,select,datalist,script,style,template,#result,#copied,#copyResult,#workTools,.lessonExports,.fieldError';
   function spoken(host) {
-    const hide = [...host.querySelectorAll('[data-own],blockquote,textarea,input,#result,#copied,#copyResult,#workTools,.lessonExports,.fieldError')], was = hide.map(x => x.style.display);
-    hide.forEach(x => { x.style.display = 'none'; });
-    const text = host.innerText;
-    hide.forEach((x, i) => { x.style.display = was[i]; });
-    return text;
+    const view = host.ownerDocument.defaultView, inline = /^(inline|contents|ruby)/;
+    const read = node => {
+      if (node.nodeType === 3) return node.data.replace(/\s+/g, ' ');
+      if (node.nodeType !== 1 || node.matches(PRIVATE)) return '';
+      if (node.localName === 'br') return '\n';
+      const css = view.getComputedStyle(node);
+      if (css.display === 'none' || css.visibility === 'hidden') return '';
+      const inside = node.localName === 'details' && !node.open ? [...node.children].filter(x => x.localName === 'summary').slice(0, 1) : [...node.childNodes];
+      const text = inside.map(read).join('');
+      return inline.test(css.display) ? text : '\n' + text + '\n';
+    };
+    return read(host).split('\n').map(x => x.trim()).filter(Boolean).join('\n');
   }
 
   /** Per-field feedback. Nothing appears while a student types: it waits until they leave the field or try to continue. */
-  function feedback({ root, attr = 'data-key', es, test, kind = () => 'response' }) {
+  function feedback({ root, attr = 'data-key', es, test, kind = () => 'response', say }) {
     const doc = root.ownerDocument || root, sel = 'textarea[' + attr + ']', key = el => el.getAttribute(attr);
     let down = false, waiting = null;
     const err = el => doc.getElementById('fe-' + key(el));
@@ -194,7 +285,7 @@
         el.setAttribute('aria-describedby', [el.getAttribute('aria-describedby'), box.id].filter(Boolean).join(' '));
       }
       el.setAttribute('aria-invalid', 'true');
-      const text = message(r.reason, es(), kind(key(el))); if (box.textContent !== text) box.textContent = text;
+      const text = say?.(r.reason, es(), kind(key(el))) || message(r.reason, es(), kind(key(el))); if (box.textContent !== text) box.textContent = text;
       return false;
     }
     const later = el => { if (el.value.trim()) show(el); };
@@ -214,5 +305,5 @@
     css.textContent = '.fieldError{display:block;margin-top:6px;padding:8px 12px;border-left:4px solid #b45309;border-radius:8px;background:#fff3da;color:#6b3a00;font-weight:600;font-size:.95rem;line-height:1.4}.night .fieldError,.dark .fieldError,body.night .fieldError{background:#3d2b0c;color:#ffe2ad}button[data-wait=true]{opacity:.62}#hint.ask-now{font-weight:700}';
     w.document.head.append(css);
   }
-  return { check, message, book, load, keep, kept, earlier, spoken, feedback, tokens, contains, parse };
+  return { check, message, book, showing, load, keep, kept, earlier, spoken, feedback, tokens, contains, parse };
 });

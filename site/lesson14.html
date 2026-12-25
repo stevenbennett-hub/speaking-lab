@@ -124,6 +124,8 @@ function test(k,alone){return W.kept(s,k)?{ok:true}:W_.check(k,s[k],{kind:kind(k
 const valid=k=>test(k).ok
 const distinct=keys=>keys.every(valid)
 function prime(){const was=[es,step,s.solo];try{for(es of [false,true])for(s.solo of [false,true])for(step=1;step<=9;step++)content()}catch{}[es,step,s.solo]=was;if(was[2]===undefined)delete s.solo}
+// Every card in both languages, on both paths and after each answer: none of it counts as a student’s own words.
+function cards(){const was=[es,step,s];for(es of [false,true]){W_.page(titles.map(x=>t(...x)));for(const solo of [false,true])for(const v of [0,1,2]){s=W.showing({solo},KEYS,v);for(step=1;step<=9;step++)try{W_.page(content())}catch{}}}[es,step,s]=was}
 const allFlipped=()=>[0,1,2,3,4,5].every(j=>s['seen'+j])
 function pass(n){return [false,s.goal===1,valid('notice')&&s.reveal,s.viewed&&s.signal===0,allFlipped()&&(s.feedbackTerm===1||s.priorCredit&&s.feedbackTerm==null),valid('clarify')&&s.repair,s.confused===1&&s.interest===0&&s.away===1,s.a!=null&&s.b!=null,s.practice&&distinct(s.solo?['adjust','asked','reply']:['adjust','asked']),distinct(['learned','changed','reflection'])][n]}
 function ready(){return Array.from({length:9},(_,i)=>i+1).every(pass)}
@@ -139,6 +141,7 @@ function gate(){
  $('result').innerHTML=s.done?block('note',t('Lesson complete','Lección completada'),t('Your Canvas code','Tu código de Canvas')+' · '+esc(s.code))+'<a target="_top" href="index.html'+esc(params())+'#/concept/u1-communication-barriers">'+t('Continue to 1.5 →','Continuar a 1.5 →')+'</a>':safe()
  }
 }
+W_.watch($('app'),()=>s);
 const says=W.feedback({root:$('app'),es:()=>es,test,kind})
 function explain(){const hint=$('hint');if(!hint)return;hint.classList.add('ask-now');if(says.all())hint.scrollIntoView({block:'center'})}
 // A code earned once stays on screen, even while the student edits.
@@ -224,7 +227,7 @@ $('restart').onclick=()=>{sure(t('Clear this draft? First answers and earned cre
 if(s.done&&s.earned&&s.code&&s.feedbackTerm==null)s.priorCredit=true
 savePreferences()
 if(window.ResizeObserver)new ResizeObserver(report).observe(document.body)
-prime()
+prime();cards()
 render()
 </script><script>(function listen(){
  let synth=window.speechSynthesis;if(!synth||!window.SpeechSynthesisUtterance)return;

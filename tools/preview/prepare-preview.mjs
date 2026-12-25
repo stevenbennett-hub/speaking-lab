@@ -298,7 +298,7 @@ function readOriginal(id){`);
  edit('locker55.html',s=>{
  const quick=[{"prompt":["What association gives Dev’s sneakers a connotation?","¿Qué asociación les da una connotación a los tenis de Dev?"],"options":[["a","They are white high-tops.","Son tenis blancos de caña alta."],["b","They stand for earning a team spot.","Representan ganarse un puesto en el equipo."],["c","They are his shoes for practice.","Son sus tenis para entrenar."]],"best":"b","feedback":["Making the team gives the shoes personal meaning.","Entrar al equipo les da un sentido personal."]},{"prompt":["Two students put the same bus pass on their slides. Which claim can you support before hearing their stories?","Dos estudiantes muestran el mismo pase de autobús. ¿Qué puedes afirmar antes de oír sus historias?"],"options":[["a","The same symbol could carry different meanings.","El mismo símbolo puede tener sentidos distintos."],["b","Both chose it to represent independence.","Ambos lo eligieron por la independencia."],["c","Both chose it to honor their neighborhood.","Ambos lo eligieron por su barrio."]],"best":"a","feedback":["A symbol alone cannot tell us which connection each student made.","El símbolo por sí solo no revela la conexión de cada persona."]}];
  return s.replace(/let quick=\[[\s\S]*?\];\nfunction question/,'let quick='+JSON.stringify(quick)+';\nfunction question').replace("let {lang}=st,mode=false;", "if(!st.finished&&!st.bank160){st.answers=[];st.fast=[];st.bank160=true}let {lang}=st,mode=false;");});
- const labels=[['Finding Your Voice','Encuentra tu voz'],['Nonverbal Communication','Comunicación no verbal'],['My Virtual Locker','Mi casillero virtual'],['Transactional Communication','Comunicación transaccional'],['Communication Barriers','Barreras de comunicación'],['Speaking Anxiety','Ansiedad al hablar'],['Delivery Fundamentals','Fundamentos de la presentación'],['PVLEGS','PVLEGS'],['Ethical Communication','Comunicación ética'],['Keyword Rehearsal','Ensayo con palabras clave']];
+ const labels=[['Finding Your Voice','Encuentra tu voz'],['Nonverbal Communication','Comunicación no verbal'],['My Virtual Locker','Mi casillero virtual'],['Transactional Communication','Comunicación transaccional'],['Communication Barriers','Barreras de comunicación'],['Speaking Anxiety','Ansiedad al hablar'],['Delivery Fundamentals','Fundamentos de la presentación'],['PVLEGS','PVLEGS'],['Ethical Communication','Comunicación ética'],['Say It, Don’t Read It','Dilo sin leerlo']];
  json('learn/review/u1',a=>{
  const J=a.journey,L=J.lessons,P=J.paragraphs;
  J.lessons=[null,a.quizLessons[0],...L.slice(1,7),a.quizLessons[1],...L.slice(7)];
@@ -2558,7 +2558,7 @@ function field(k,title,hint='',stems=[]){writingBook.ask(k,title,hint);for(const
  js=js.replace('function generate(c,s){',`function journalCheck(c,text){
    const hints=['I tried ___ and noticed ___ because ___.','Probé ___ y observé ___ porque ___.'];
    if(c.cases) for(const lang of [0,1])hints.push(teachingPair(c.cases[0],(...v)=>v[lang]).journal);
-   return w.SLWriting.check(text,{prompts:[...c.prompt,'Write one or two sentences in your own words.','Escribe una o dos oraciones con tus propias palabras.'],hints});
+   return w.SLWriting.check(text,{prompts:[...c.prompt,...(c.qs||[]).flatMap(([q,options])=>[...q,...options.flat()]),'Write one or two sentences in your own words.','Escribe una o dos oraciones con tus propias palabras.'],hints});
  }
  function generate(c,s){`)
  .replace('!valid(s.text)','!journalCheck(c,s.text).ok')

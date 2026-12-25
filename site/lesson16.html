@@ -118,6 +118,8 @@ function test(k,alone){return W.kept(s,k)?{ok:true}:W_.check(k,s[k],{kind:kind(k
 const valid=k=>test(k).ok
 const distinct=keys=>keys.every(valid)
 function prime(){const was=[es,step,s.solo];try{for(es of [false,true])for(s.solo of [false,true])for(step=1;step<=9;step++)content()}catch{}[es,step,s.solo]=was;if(was[2]===undefined)delete s.solo}
+// Every card in both languages, on both paths and after each answer: none of it counts as a student’s own words.
+function cards(){const was=[es,step,s];for(es of [false,true]){W_.page(titles.map(x=>t(...x)));for(const solo of [false,true])for(const v of [0,1,2]){s=W.showing({solo},KEYS,v);for(step=1;step<=9;step++)try{W_.page(content())}catch{}}}[es,step,s]=was}
 const written=['clarify','opening','asked','learned','changed','reflection']
 function pass(n){return [false,s.goal===1,s.seen0&&s.seen1&&s.signal===0,s.seen2&&s.pause,s.pattern===1,s.seen3&&valid('clarify')&&s.reveal,s.plan===2&&(valid('myPlan')||!!s.earned&&!s.myPlan),s.level!=null&&s.tried&&distinct(written.slice(0,2)),s.a!=null&&s.b!=null,s.practice&&distinct(written)][n]}
 function ready(){return Array.from({length:9},(_,i)=>i+1).every(pass)}
@@ -133,6 +135,7 @@ function gate(){
  $('result').innerHTML=s.done?block('note',t('Lesson complete','Lección completada'),t("Your Canvas code","Tu código de Canvas")+" · "+esc(s.code))+'<a target="_top" href="index.html'+esc(params())+'#/concept/u1-delivery-fundamentals">'+t('Continue to 1.7 →','Continuar a 1.7 →')+'</a>':safe()
  }
 }
+W_.watch($('app'),()=>s);
 const says=W.feedback({root:$('app'),es:()=>es,test,kind})
 function explain(){const hint=$('hint');if(!hint)return;hint.classList.add('ask-now');if(says.all())hint.scrollIntoView({block:'center'})}
 // A code earned once stays on screen, even while the student edits.
@@ -204,7 +207,7 @@ function sure(text,yes){
 }
 $('restart').onclick=()=>{sure(t('Clear this draft? First answers and earned credit stay.','¿Borrar el borrador? Se conservan las primeras respuestas y el crédito obtenido.'),()=>{s={earned:s.earned,code:s.code,a:s.a,b:s.b,fastA:s.fastA,fastB:s.fastB};move(1)})}
 if(window.ResizeObserver)new ResizeObserver(report).observe(document.body)
-prime()
+prime();cards()
 render()
 </script><script>(function listen(){
  let synth=window.speechSynthesis;if(!synth||!window.SpeechSynthesisUtterance)return;

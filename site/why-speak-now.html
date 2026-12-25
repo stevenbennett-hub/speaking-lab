@@ -115,12 +115,14 @@ const kind=k=>k==='follow'?'question':['need', 'who', 'limit'].includes(k)?'labe
 const test=k=>W.kept(d,k)?{ok:true}:BOOK.check(k,val(k),{kind:kind(k),peers:kind(k)==='label'?[]:PEERS(k).filter(o=>o!==k&&KEYS.indexOf(o)<KEYS.indexOf(k)).map(val)});
 const enough=k=>test(k).ok,rule=k=>{const x=test(k);return x.ok?'':W.message(x.reason,d.es,kind(k))};
 function prime(){const was=[d.es,d.i,d.solo];try{for(d.es of [false,true])for(d.solo of [false,true])for(d.i=0;d.i<9;d.i++)content()}catch{}[d.es,d.i,d.solo]=was}
+function cards(){const was=d;for(const es of [false,true])for(const solo of [false,true])for(const v of [0,1,2]){d=W.showing({es,solo},KEYS,v,{i:0});for(let i=0;i<9;i++){d.i=i;try{BOOK.page(content())}catch{}}}d=was}
 function mode(){return d.solo?t('Independent practice with Mateo','Práctica individual con Mateo'):t('Partner exchange','Intercambio en pareja')}
 function evidence(){return [[t('To the principal','A la directora'),'first'],[t('To classmates','A la clase'),'second'],[t('Follow-up question','Pregunta de seguimiento'),'follow'],...(d.solo?[[t('Possible reply','Posible respuesta'),'reply']]:[])]}
 function recordText(){return ['6.1 · '+t('Why speak now?','¿Por qué hablar ahora?'),mode(),d.done?d.code:t('Draft','Borrador')+(d.earned&&d.code?' · '+t('Code already earned','Código ya obtenido')+' · '+d.code:''),...evidence().map(([q,k])=>q+'\n'+val(k)),...journal().map(([q],i)=>q+'\n'+val('j'+i))].join('\n\n')}
 let start={},reader=window.speechSynthesis,sequence=0
 function stopReading(){sequence++;reader?.cancel()}
 $('#stop').onclick=stopReading
+BOOK.watch($('#card'),()=>d);
 const says=W.feedback({root:$('#card'),attr:'data-field',es:()=>d.es,test,kind});
 $('#listen').onclick=()=>{
  stopReading()
@@ -182,6 +184,6 @@ document.addEventListener('click',async ev=>{
  try{await navigator.clipboard.writeText(txt);$('#copyResult').textContent=d.done?t('Copied. Paste into Canvas.','Se copió. Pega el texto en Canvas.'):t('Draft copied. Finish to get your code.','Borrador copiado. Termina para obtener tu código.')}catch{$('#copyResult').innerHTML='<textarea readonly rows="6" aria-label="'+t('Select and copy','Selecciona y copia')+'">'+e(txt)+'</textarea>';$('#copyResult textarea').select()}
 });
 if(!d.code&&d.q1!=null&&d.attempt1==null){delete d.q1;delete d.q2}
-prime();
+prime();cards();
 render();
 </script></html>

@@ -118,6 +118,8 @@ function test(k,alone){return W.kept(s,k)?{ok:true}:W_.check(k,s[k],{kind:kind(k
 const valid=k=>test(k).ok
 const distinct=keys=>keys.every(valid)
 function prime(){const was=[es,step,s.solo];try{for(es of [false,true])for(s.solo of [false,true])for(step=1;step<=10;step++)content()}catch{}[es,step,s.solo]=was;if(was[2]===undefined)delete s.solo}
+// Every card in both languages, on both paths and after each answer: none of it counts as a student’s own words.
+function cards(){const was=[es,step,s];for(es of [false,true]){W_.page(titles.map(x=>t(...x)));for(const solo of [false,true])for(const v of [0,1,2]){s=W.showing({solo},KEYS,v);for(step=1;step<=10;step++)try{W_.page(content())}catch{}}}[es,step,s]=was}
 function pass(n){return [false,s.goal===1,valid('notice')&&s.reveal,s.signal===0,labels().every((_,i)=>s['seen'+i]),cases().every((x,i)=>s['c'+i]===x[1]),s.cue===1,s.outcome===2,distinct(['notice','clarify'])&&s.repair,s.a!=null&&s.b!=null,s.practice&&distinct(['notice','clarify','asked','adjust','reply','learned','changed','reflection'])][n]}
 function ready(){return Array.from({length:10},(_,i)=>i+1).every(pass)}
 const earlierWork=()=>{const old=W.earlier(LESSON);return old&&old.code!==s.code?[t('Earlier version of this lesson','Versión anterior de esta lección')+' · '+old.code+(old.text?'\n'+old.text:'')]:[]}
@@ -131,6 +133,7 @@ function gate(){
  $('result').innerHTML=s.done?block('note',t('Lesson complete','Lección completada'),t("Your Canvas code","Tu código de Canvas")+" · "+esc(s.code))+'<a target="_top" href="communication-comics.html'+esc(params())+'">'+t('Communication Comics · 15–20 min →','Cómics de comunicación · 15–20 min →')+'</a><br><a target="_top" href="index.html'+esc(params())+'#/concept/u1-speech-anxiety">'+t('Continue to 1.6 →','Continuar a 1.6 →')+'</a>':safe()
  }
 }
+W_.watch($('app'),()=>s);
 const says=W.feedback({root:$('app'),es:()=>es,test,kind})
 function explain(){const hint=$('hint');if(!hint)return;hint.classList.add('ask-now');if(says.all())hint.scrollIntoView({block:'center'})}
 // A code earned once stays on screen, even while the student edits.
@@ -203,7 +206,7 @@ function sure(text,yes){
 }
 $('restart').onclick=()=>{sure(t('Clear this draft? First answers and earned credit stay.','¿Borrar el borrador? Se conservan las primeras respuestas y el crédito obtenido.'),()=>{s={earned:s.earned,code:s.code,a:s.a,b:s.b,fastA:s.fastA,fastB:s.fastB};move(1)})}
 if(window.ResizeObserver)new ResizeObserver(report).observe(document.body)
-prime()
+prime();cards()
 render()
 </script><script>(function listen(){
  let synth=window.speechSynthesis;if(!synth||!window.SpeechSynthesisUtterance)return;

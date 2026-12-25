@@ -96,3 +96,42 @@ test("Original short responses survive the bilingual directions check", () => {
  assert.equal(b.check("reflection","He looked away. She stopped.").reason,"copied");
  assert.equal(b.check("reflection","He looked away. I thought he was confused.").ok,true);
 });
+
+test("earlier answers keep counting box by box, and never move to another box", () => {
+ const KEYS=["asked","learned","why"];
+ const s={done:true,code:"M1L04V2 0/2 F0 OK #AAAA",asked:"ok",learned:"",why:"because"};
+ W.keep(s,KEYS);
+ assert.equal(W.kept(s,"asked"),true);
+ s.why="ok"; assert.equal(W.kept(s,"why"),false,"text kept for one box does not count in another");
+ s.why="because"; assert.equal(W.kept(s,"why"),true);
+ assert.equal(W.kept({...s,done:false,earned:false},"asked"),false);
+ // Lists saved by the earlier version turn into boxes, in order, and do not credit a changed box.
+ const list={earned:true,asked:"ok",learned:"new words",why:"ok",kept:["ok","old words","because"]};
+ W.keep(list,KEYS);
+ assert.deepEqual({...list.kept},{asked:"ok"});
+ assert.equal(W.kept(list,"why"),false);
+ assert.equal(s.code,"M1L04V2 0/2 F0 OK #AAAA");
+});
+test("copied card text is explained with any label, in either language", () => {
+ const b=W.book();
+ b.ask("asked","What follow-up question did you ask?","Why did you…?");
+ b.page("<h2>Your turn</h2><p>To explain to my classmates how Maya fixed the bike.</p>","Explicar a mi clase cómo Maya arregló la bicicleta.");
+ for(const x of ["To explain to my classmates how Maya fixed the bike.","Purpose · To explain to my classmates how Maya fixed the bike.","Best answer: To explain to my classmates how Maya fixed the bike","Maya said: “To explain to my classmates how Maya fixed the bike.”","Propósito · Explicar a mi clase cómo Maya arregló la bicicleta.","ok To explain to my classmates how Maya fixed the bike."])
+   assert.equal(b.check("why",x).reason,"copied",x);
+ for(const x of ["“To explain to my classmates how Maya fixed the bike.” My grandfather taught me that too.","Maya fixed the bike.","Mi clase quiere saber más.","她修好了自行车","She fixed it"])
+   assert.equal(b.check("why",x).ok,true,x);
+ assert.equal(b.check("why","M1L09V1 2/2 F0 OK #7KQ2").reason,"copied");
+ b.page("What happened?");
+ assert.equal(b.check("asked","What happened?",{kind:"question"}).ok,true,"a real question may also appear on a card");
+ assert.equal(b.check("name","To explain to my classmates how Maya fixed the bike.",{kind:"label",cards:false}).ok,true);
+});
+test("priming a lesson never shows the check a student’s writing", () => {
+ const s=W.showing({solo:true},["asked","why"],2,{cue:0});
+ assert.deepEqual([s.solo,s.asked,s.why,s.done,s.kept,s.open1,s.q1,s.cue],[true,"","",undefined,undefined,true,2,0]);
+});
+test("Module 1, 2.1 and Unit 6 lessons register their cards with the shared check", () => {
+ for(const f of ["lesson14","lesson15","lesson16","lesson17","lesson18","lesson19","lesson110","lesson21","two-voices","why-speak-now"]){
+   const page=readFileSync(new URL(`../site/${f}.html`,import.meta.url),"utf8");
+   assert.match(page,/\.watch\(/,f); assert.match(page,/\.keep\(/,f); assert.match(page,/\.kept\(/,f);
+ }
+});
