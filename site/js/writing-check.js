@@ -148,12 +148,16 @@
     const texts = new Set(), whole = new Set(); let all = '';
     const flat = x => ' ' + bare(x) + ' ', untag = x => String(x ?? '').replace(/<[^>]+>/g, ' ');
     function page(...list) {
-      for (const x of list.flat(Infinity).flatMap(y => /<[a-z/]/i.test(y ?? '') ? [y, ...String(y).replace(/<textarea[^]*?<\/textarea>/g, ' ').split(/<[^>]+>/)] : [y])) {
+      for (const x of list.flat(Infinity).map(y => typeof y === 'string' ? y.replace(/="data:[^"]*"/g, '') : y).flatMap(y => /<[a-z/]/i.test(y ?? '') ? [y, ...String(y).replace(/<textarea[^]*?<\/textarea>/g, ' ').split(/<[^>]+>/)] : [y])) {
         const text = untag(String(x ?? '').replace(/<textarea[^]*?<\/textarea>/g, ' ')); if (!bare(text)) continue;
         texts.add(text.trim());
         for (const y of [text, ...sentences(text)]) whole.add(bare(y));
         all += '|' + flat(text);
       }
+    }
+    /** A model shown to compare with after writing. Copying a full sentence of it is copying; sharing some of its words is not. */
+    function exact(...list) {
+      for (const x of list.flat(Infinity)) { const text = untag(x); texts.add(text.trim()); whole.add(bare(text)); for (const y of sentences(text)) if (tokens(y).length >= LONG) whole.add(bare(y)); }
     }
     /** Learn whatever a lesson actually shows, as it is shown: headings, credits, hints and Canvas steps too.
         Anything the student wrote is left out: marked text, boxes, and any line that shares words with saved work. */
@@ -163,8 +167,8 @@
       const see = host => {
         const mine = deep(state()).filter(x => x.length > 2), walk = root.ownerDocument.createTreeWalker(host, 4), done = new Set();
         for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-          const el = n.parentElement; if (!el || el.closest('textarea,script,style,select,blockquote,[data-own],.fieldError,.lessonExports,#copied,#copyResult')) continue;
-          const block = el.closest('p,li,h1,h2,h3,summary,button,label,.k,div') || el, line = el === block || block.querySelector('[data-own],textarea,select,blockquote') ? n.data : block.textContent;
+          const el = n.parentElement; if (!el || el.closest('textarea,script,style,select,blockquote,[data-own],[data-model],.fieldError,.lessonExports,#copied,#copyResult')) continue;
+          const block = el.closest('p,li,h1,h2,h3,summary,button,label,.k,div') || el, line = el === block || block.querySelector('[data-own],[data-model],textarea,select,blockquote') ? n.data : block.textContent;
           for (const x of [n.data, line]) {
             const text = bare(x); if (done.has(text) || text.split(' ').length < 4) continue; done.add(text);
             if (!whole.has(text) && !mine.some(y => (' ' + text + ' ').includes(' ' + y + ' ') || (' ' + y + ' ').includes(' ' + text + ' '))) page(x);
@@ -174,7 +178,7 @@
       see(root); new w.MutationObserver(() => see(root)).observe(root, { childList: true, subtree: true });
     }
     const LONG = 5; // shorter runs of shared words are ordinary language
-    function fromCards(value, starters, deep = true) {
+    function fromCards(value, starters, deep = true, asks = false) {
       const w = tokens(value); if (!w.length || !all) return false;
       if (/\bM\d+L\d+(V\d+)? \d\/\d F\d/.test(value)) return true; // a completion code is not an answer
       const n = w.length, first = Math.max(0, ...starters.map(p => startsWith(w, p[0]) ? p[0].length : 0));
@@ -184,7 +188,7 @@
       const go = (i, j) => { reach[j] = 1; };
       for (let i = 0; i < n; i++) if (reach[i]) {
         if (!i && first) go(0, first);
-        for (let j = i + 1; j <= Math.min(n, i + 60); j++) if (whole.has(w.slice(i, j).join(' '))) go(i, j);
+        for (let j = i + 1; j <= Math.min(n, i + 60); j++) if (whole.has(w.slice(i, j).join(' ')) && !(asks && first && i === first && j === n && j - i < LONG)) go(i, j); // in a question box, “Why did you…” + “pause?” is the student’s question, even if a button says “Pause”
         for (let j = i + LONG; j <= run[i]; j++) go(i, j);
         if (junk(w[i])) go(i, i + 1); // “ok” beside a card line adds nothing
       }
@@ -208,14 +212,14 @@
       ask(k, title, hint) { add(prompts, k, title); add(hints, k, hint); },
       line(x) { models.add(x); },
       /** All authored text a lesson can show, both languages and every path. Copying any of it is explained as copied. */
-      page, watch, texts: () => [...texts],
+      page, exact, watch, texts: () => [...texts],
       /** o.cards: false for a name or title the student is meant to take from the page. */
       check(k, value, o = {}) {
         if (borrowed(value)) return { ok: false, reason: 'unfinished' };
         const r = check(value, { ...o, hints: [...(hints[k] || [])], prompts: [...new Set(Object.values(prompts).flatMap(set=>[...set]))], models: [...models] });
         // “What happened?” is a real question even when a card asks it too.
         if (!r.ok || o.cards === false || !all || o.kind === 'question' && tokens(value).length < 3 && tokens(value).some(x => ASKS.has(x))) return r;
-        return fromCards(value, Object.values(hints).flatMap(set => [...set]).flatMap(h => parse(h).starters)) ? { ok: false, reason: 'copied' } : r;
+        return fromCards(value, Object.values(hints).flatMap(set => [...set]).flatMap(h => parse(h).starters), true, o.kind === 'question') ? { ok: false, reason: 'copied' } : r;
       }
     };
   }

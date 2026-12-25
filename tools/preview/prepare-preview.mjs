@@ -2533,22 +2533,40 @@ export function connectWriting(site,commit){
   if(f==='speech-v43.html'){
     html=html.replace(/function ok79\(\)\{[\s\S]*?return false\s*\}/, `function ok79(){
       const label=document.querySelector('label[for="reflection79"]');
-      const r=SLWriting.check(notes.reflection79,{prompts:[label?.textContent||'', 'Write one or two sentences in your own words.','Escribe una o dos oraciones con tus propias palabras.']});
+      let r=SLWriting.check(notes.reflection79,{prompts:[label?.textContent||'', 'Write one or two sentences in your own words.','Escribe una o dos oraciones con tus propias palabras.']});
+      if(r.ok&&!complete)r=cards79().check('reflection79',notes.reflection79,{peers:core79().map(k=>notes[k])});
       if(r.ok)return true;
       document.getElementById('status79').textContent=SLWriting.message(r.reason,T(false,true));
       document.getElementById('reflection79').focus();return false
     }`);
   }else if(f!=='index.html'){
-    html=html.replace("function field(k,title,hint='',stems=[]){",`const writingBook=SLWriting.book();
+    // Core practice and the reflection need the student's own words, before the next step and before the code.
+    // A student who has already earned the code keeps it, whatever they change later.
+    const core=f==='lesson25.html'?"{judgment:5}":"{lab2150:3,lab2151:4,lab2152:5,lab2153:6}";
+    html=html.replace(/function ready\(k\)\{[^\n]+/,()=>`const CORE=${core};let cardsRead=false
+if(s.finished)s.earned=true
+// Every card in both languages, with each question answered each way and no student writing.
+function cardBook(){
+ if(cardsRead)return writingBook;cardsRead=true;const was=[s,clock,clockFor];
+ try{for(const lang of [0,1])for(const v of [0,1,2])for(let k=0;k<8;k++){s={...was[0],lang,k,person:'',notes:{},answers:{0:v,1:v,2:v,3:v,4:v},finished:false,earned:false};writingBook.page(titles.map(x=>x.split('|')),page().replace(/<p data-model>([^]*?)<\\/p>/g,(_,x)=>{writingBook.exact(x);return ' '}))}}
+ finally{[s,clock,clockFor]=was}
+ writingBook.watch(D('app'),()=>s.notes);return writingBook
+}
+function written(k){
+ if(s.finished||s.earned||!(k in CORE)&&k!=='reflection')return{ok:true};
+ // Search terms may use the page's own words.
+ return cardBook().check(k,note(k),k==='lab2150'?{kind:'label',cards:false}:{peers:k==='reflection'?Object.keys(CORE).filter(x=>x!=='lab2150').map(note):[]})
+}
+function ready(k){return written(k).ok}
+const says=SLWriting.feedback({root:D('app'),attr:'id',es:()=>!!s.lang,test:written})`)
+    .replace("function field(k,title,hint='',stems=[]){",`const writingBook=SLWriting.book();
 function field(k,title,hint='',stems=[]){writingBook.ask(k,title,hint);for(const stem of stems)writingBook.ask(k,title,stem);`)
-    .replace(/function hasReflection\(\)\{[\s\S]*?\(note\('reflection'\)\)\}/,`function hasReflection(){return s.finished||writingBook.check('reflection',note('reflection')).ok}`)
-    .replace('function writeNote(el){',`function writeNote(el){
-      if(el.id==='reflection'){
-       const r=writingBook.check('reflection',el.value);
-       let msg=D('writingHint');
-       if(!msg){msg=document.createElement('p');msg.id='writingHint';msg.role='status';el.after(msg)}
-       msg.textContent=r.ok?'':SLWriting.message(r.reason,T(false,true));
-      }`);
+    .replace(/function hasReflection\(\)\{[\s\S]*?\(note\('reflection'\)\)\}/,`function hasReflection(){return written('reflection').ok}`)
+    .replace('function finishReflection(){',x=>x+`const gap=Object.keys(CORE).find(k=>!written(k).ok);if(gap){s.k=CORE[gap];draw();says.all();return}`)
+    .replace('s.finished=true;save()','s.finished=s.earned=true;save()')
+    .replace("if(el.id==='reflection'){s.finished=false","if(el.id==='reflection'&&!s.earned){s.finished=false")
+    .replace('Write one sentence. Then tell a partner.','Write one sentence. Then tell a partner, or say it aloud on your own.').replace('Escribe una oración. Luego dísela a un compañero.','Escribe una oración. Luego dísela a un compañero o dila en voz alta por tu cuenta.');
+    if(!html.includes('function cardBook()')||!html.includes('&&!s.earned){s.finished=false'))throw Error('Practice check did not attach in '+f)
   }
   save(f,html.replaceAll('Use at least two different words and fill in any blanks.','Use your own words and finish any starter.').replaceAll('Usa al menos dos palabras distintas y completa los espacios.','Usa tus propias palabras y completa el inicio.'));
  }

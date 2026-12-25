@@ -135,3 +135,16 @@ test("Module 1, 2.1 and Unit 6 lessons register their cards with the shared chec
    assert.match(page,/\.watch\(/,f); assert.match(page,/\.keep\(/,f); assert.match(page,/\.kept\(/,f);
  }
 });
+test("a question starter plus the student’s own words is a question, even when a button uses the same words", () => {
+ const b=W.book();
+ b.ask("asked","What did you ask?","Why did you…?");b.ask("asked","¿Qué preguntaste?","¿Por qué…?");b.ask("notice","What did you notice?","She… because…");
+ b.page("<button>Pause</button><button>Slow down</button><h2>Stop</h2><p>Haz una pausa</p>","Why did you wait before the last word?","She paused before the last word because");
+ for(const x of ["Why did you pause?","Why did you slow down?","Why did you stop?","¿Por qué haz una pausa?"])assert.equal(b.check("asked",x,{kind:"question"}).ok,true,x);
+ for(const x of ["Why did you wait before the last word?","Why did you…?","Slow down","Best question: Why did you wait before the last word?"])assert.equal(b.check("asked",x,{kind:"question"}).ok,false,x);
+ assert.equal(b.check("notice","She paused before the last word because").ok,false);
+});
+test("a model shown after writing: a full copy is explained, shared words are not", () => {
+ const b=W.book();b.page("Your purpose");b.exact("To explain to new students how a neighbor helped start the garden.");
+ for(const x of ["To explain to new students how a neighbor helped start the garden.","Purpose · To explain to new students how a neighbor helped start the garden","Your purpose. To explain to new students how a neighbor helped start the garden."])assert.equal(b.check("p",x).reason,"copied",x);
+ for(const x of ["To explain to new students how a neighbor helped.","How a neighbor helped start the garden with seeds."])assert.equal(b.check("p",x).ok,true,x);
+});

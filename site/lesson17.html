@@ -148,7 +148,8 @@ p('Finish for your code. Copy or download your work, then paste it into your Can
 }}
 const PEERS=k=>KEYS
 // The same check as every Module 1 and Unit 6 lesson. It explains what to fix, field by field.
-function test(k,alone){return W.kept(s,k)?{ok:true}:W_.check(k,s[k],{kind:kind(k),peers:alone?[]:PEERS(k).filter(o=>o!==k&&KEYS.indexOf(o)<KEYS.indexOf(k)).map(o=>s[o])})}
+const clue17=new Set()
+function test(k,alone){return W.kept(s,k)||k==='notice'&&clue17.has(W.tokens(s[k]).join(' '))?{ok:true}:W_.check(k,s[k],{kind:kind(k),peers:alone?[]:PEERS(k).filter(o=>o!==k&&KEYS.indexOf(o)<KEYS.indexOf(k)).map(o=>s[o])})}
 const valid=k=>test(k).ok
 const distinct=keys=>keys.every(valid)
 // A copied card line is not an answer. Quoted lines stay examples, so a short honest “I noticed a pause.” still passes.
@@ -163,7 +164,7 @@ function prime(){
    for(const solo of [false,true])for(const sign of [0,1,2])for(const right of [1,0]){
     // Flip cards open, and every question answered both ways, so definitions, choices and feedback are read too.
     s={solo,sign,reveal:true,goal:right,clue:1-right,time:right,body:2*right,a:2*right,b:1-right,...Object.fromEntries([0,1,2,3,4,5].map(j=>['open'+j,true]))}
-    for(step=1;step<=9;step++)content().replace(/<button data-choice="clue"[^]*?<\/button>/g,'').split(/<[^>]+>/).forEach(learn)
+    for(step=1;step<=9;step++)content().replace(/<button data-choice="clue"[^>]*>([^]*?)<\/button>/g,(all,x)=>{clue17.add(W.tokens(x.replace(/<[^>]+>/g,' ')).join(' '));return all}).split(/<[^>]+>/).forEach(learn)
    }
   }
  }finally{cataloging17=false;[es,step,s]=was}
