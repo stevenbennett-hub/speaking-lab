@@ -294,7 +294,7 @@ function readOriginal(id){`);
  edit('locker55.html',s=>{
  const quick=[{"prompt":["What association gives Dev’s sneakers a connotation?","¿Qué asociación les da una connotación a los tenis de Dev?"],"options":[["a","They are white high-tops.","Son tenis blancos de caña alta."],["b","They stand for earning a team spot.","Representan ganarse un puesto en el equipo."],["c","They are his shoes for practice.","Son sus tenis para entrenar."]],"best":"b","feedback":["Making the team gives the shoes personal meaning.","Entrar al equipo les da un sentido personal."]},{"prompt":["Two students put the same bus pass on their slides. Which claim can you support before hearing their stories?","Dos estudiantes muestran el mismo pase de autobús. ¿Qué puedes afirmar antes de oír sus historias?"],"options":[["a","The same symbol could carry different meanings.","El mismo símbolo puede tener sentidos distintos."],["b","Both chose it to represent independence.","Ambos lo eligieron por la independencia."],["c","Both chose it to honor their neighborhood.","Ambos lo eligieron por su barrio."]],"best":"a","feedback":["A symbol alone cannot tell us which connection each student made.","El símbolo por sí solo no revela la conexión de cada persona."]}];
  return s.replace(/let quick=\[[\s\S]*?\];\nfunction question/,'let quick='+JSON.stringify(quick)+';\nfunction question').replace("let {lang}=st,mode=false;", "if(!st.finished&&!st.bank160){st.answers=[];st.fast=[];st.bank160=true}let {lang}=st,mode=false;");});
- const labels=[['Finding Your Voice','Encuentra tu voz'],['Nonverbal Communication','Comunicación no verbal'],['My Virtual Locker','Mi casillero virtual'],['Transactional Communication','Comunicación transaccional'],['Communication Barriers','Barreras de comunicación'],['Speaking Anxiety','Ansiedad al hablar'],['Delivery Fundamentals','Fundamentos de la presentación'],['PVLEGS','PVLEGS'],['Ethical Communication','Comunicación ética'],['Keyword Rehearsal','Ensayo con palabras clave']];
+ const labels=[['Finding Your Voice','Encuentra tu voz'],['Nonverbal Communication','Comunicación no verbal'],['My Virtual Locker','Mi casillero virtual'],['Are You Listening?','¿Me estás escuchando?'],['Communication Barriers','Barreras de comunicación'],['Speaking Anxiety','Ansiedad al hablar'],['Delivery Fundamentals','Fundamentos de la presentación'],['PVLEGS','PVLEGS'],['Ethical Communication','Comunicación ética'],['Keyword Rehearsal','Ensayo con palabras clave']];
  json('learn/review/u1',a=>{
  const J=a.journey,L=J.lessons,P=J.paragraphs;
  J.lessons=[null,a.quizLessons[0],...L.slice(1,7),a.quizLessons[1],...L.slice(7)];
@@ -2145,6 +2145,31 @@ export function prepare(site, { tag, commit, date }) {
         .replace('query55.delete("practice");','query55.delete("practice");query55.set("v","190");')
         .replace("f.src=(num===1?", "q.set('v','190');f.src=(num===1?");
       writeFileSync(file,script);
+    }
+  }
+  // Match the preview's course record to the nine-card 1.4 experience.
+  // Keep the approved source record and college pacing intact.
+  {
+    const record=join(site,'data/learn/u1-transactional-communication.json');
+    if(existsSync(record)&&existsSync(join(site,'lesson14.html'))){
+      const lesson=JSON.parse(readFileSync(record,'utf8'));
+      lesson.title={en:'Are You Listening?',es:'¿Me estás escuchando?'};
+      lesson.essentialQuestion={
+        en:'How do speakers and listeners work together to create meaning?',
+        es:'¿Cómo colaboran quienes hablan y quienes escuchan para construir el significado?'
+      };
+      lesson.minutes.hs=25;
+      lesson.objectives.learn={
+        en:'I can trace how two people send and receive messages at the same time.',
+        es:'Puedo describir paso a paso cómo dos personas envían y reciben mensajes al mismo tiempo.'
+      };
+      writeFileSync(record,JSON.stringify(lesson));
+      const catalogFile=join(site,'js/learn.js');
+      if(existsSync(catalogFile)){
+        const src=readFileSync(catalogFile,'utf8');
+        writeFileSync(catalogFile,src.replace('"1.4":{"t":["Transactional Communication","Comunicación transaccional"]',
+          '"1.4":{"t":'+JSON.stringify([lesson.title.en,lesson.title.es])));
+      }
     }
   }
   return { pages, result: check(site, { preview: true }) };
