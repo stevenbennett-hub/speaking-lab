@@ -14465,6 +14465,25 @@
       },
       "sha256": "d54e2e28b609d38689dc7cd0b87f5846922e700ae9ef9807ceaaae507c90264d",
       "provenance": "Original four scenes generated for the requested Speaking Lab 2.1 review using course character references."
+    },
+    {
+      "file": "media/learn-studio/jordan-reads-maya-listens.webp",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "scope": "Existing Jordan reading to Maya opening from Claude’s bilingual Lesson 1.10, development preview only.",
+        "date": "2026-12-25",
+        "statement": "Sounds good, let’s get with Claude and address all of Duet’s findings on 1.10, get it on the live preview for me to review and send it back to Duet for scoring."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "scope": "Existing Jordan reading to Maya opening from Claude’s bilingual Lesson 1.10, development preview only.",
+        "date": "2026-12-25",
+        "statement": "Sounds good, let’s get with Claude and address all of Duet’s findings on 1.10, get it on the live preview for me to review and send it back to Duet for scoring."
+      },
+      "sha256": "d6fa04dd17264d6da8a65807fa1160da8fc7b89421eac3038028dae5e48775e2",
+      "provenance": "Original opening illustration as supplied in Claude’s lesson-1.10-files-v3.zip, unchanged."
     }
   ]
 }
