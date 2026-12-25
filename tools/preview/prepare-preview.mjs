@@ -2148,6 +2148,7 @@ export function prepare(site, { tag, commit, date }) {
     }
   }
   configureLessonControls(site);
+  alignNoise(site);
   return { pages, result: check(site, { preview: true }) };
 }
 
@@ -2410,4 +2411,68 @@ function introduceVoice(site,layout){
   const end=original.indexOf('+goals(16)',start);
   if(start<0||end<start||!original.slice(start,end).includes('If I had the mic'))throw Error('Missing 1.1 dialogue');
   writeFileSync(page,original.slice(0,start)+'+t('+exchange(1)+','+exchange(2)+')'+original.slice(end));
+}
+
+// Apply to the preview copy only. The approved source and its historical review stay intact.
+export function alignNoise(site){
+ const id='u1-communication-barriers', record='data/learn/'+id+'.json'
+ const read=p=>readFileSync(join(site,p),'utf8')
+ const write=(p,x)=>writeFileSync(join(site,p),typeof x==='string'?x:JSON.stringify(x))
+ const edit=(file,fn)=>{if(existsSync(join(site,file)))write(file,fn(read(file)))}
+ if(!existsSync(join(site,record)))return
+ const lesson=JSON.parse(read(record))
+ const card=lesson.cards.find(c=>c.image?.src?.en?.includes('noise-four-types'))
+ if(!card)return
+ const lex=s=>s.replaceAll('Physical noise','Contextual noise').replaceAll('physical noise','contextual noise')
+  .replaceAll('Ruido físico','Ruido contextual').replaceAll('ruido físico','ruido contextual')
+  .replaceAll('Physiological noise','Physical noise').replaceAll('physiological noise','physical noise')
+  .replaceAll('Ruido fisiológico','Ruido físico').replaceAll('ruido fisiológico','ruido físico')
+ const keys=s=>s.replaceAll('"physical-noise"','"contextual-noise"').replaceAll('"physiological-noise"','"physical-noise"')
+ const env=lesson.vocabulary.find(v=>v.id==='physical-noise')
+ const body=lesson.vocabulary.find(v=>v.id==='physiological-noise')
+ if(!env||!body)return
+ Object.assign(env,{id:'contextual-noise',pronounce:{en:'kuhn-TEKS-choo-uhl NOYZ'},term:{en:'contextual noise',es:'ruido contextual'},
+  def:{en:'Interference from the surroundings, such as hallway music or construction outside.',es:'Interferencia del entorno, como música en el pasillo o una obra afuera.'},
+  example:{en:'A fan drowns out the directions.',es:'Un ventilador impide oír las instrucciones.'}})
+ Object.assign(body,{id:'physical-noise',pronounce:{en:'FIZ-ih-kuhl NOYZ'},term:{en:'physical noise',es:'ruido físico'},
+  def:{en:'Interference from the body, such as hunger, tiredness or a headache. Some books call it physiological noise.',es:'Interferencia del cuerpo, como el hambre, el cansancio o un dolor de cabeza. Algunos libros lo llaman ruido fisiológico.'},
+  example:{en:'A headache makes it hard to focus.',es:'Un dolor de cabeza dificulta la concentración.'}})
+ for(const c of lesson.cards)if(c.terms)c.terms=JSON.parse(keys(JSON.stringify(c.terms)))
+ for(const lang of ['en','es']){
+  card.body[lang][0]=lex(card.body[lang][0])
+  card.body[lang][1]=card.body[lang][1].replace(/^.*?(?=Watching unrelated media|Ver contenidos ajenos)/,'')
+  const svg='media/learn/'+id+'/noise-four-types.'+lang+'.svg'
+  write(svg,lex(read(svg)).replace('physical, psychological, physiological','contextual, psychological, physical').replace('físico, psicológico, fisiológico','contextual, psicológico, físico'))
+  card.image.src[lang]=svg
+  card.image.text[lang]=lex(card.image.text[lang])
+ }
+ card.image.alt={en:'Contextual noise comes from the surroundings, physical noise from the body, psychological noise from thoughts or feelings and semantic noise from differences in meaning.',es:'El ruido contextual viene del entorno, el físico del cuerpo, el psicológico de los pensamientos o emociones y el semántico de las diferencias de significado.'}
+ card.image.caption={en:'Four kinds of noise',es:'Cuatro tipos de ruido'}
+ write(record,lesson)
+ edit('data/vault-terms.json',s=>{
+  const data=JSON.parse(s), row=data[id]
+  if(!row)return s
+  delete row['physiological-noise']
+  for(const {id:key,term,def,example} of [env,body])row[key]={term,def,example,college:false}
+  return data
+ })
+ edit('data/learn/card-checks/u1.json',lex)
+ edit('data/learn/review/u1.json',s=>lex(s).replaceAll('The context of the drill','The outcome of the drill').replaceAll('El contexto del ejercicio','El resultado del ejercicio'))
+ for(const js of ['learn','learn-guided','lesson79','vocab-standalone'])edit('js/'+js+'.js',s=>keys(lex(s))
+   .replaceAll('physical|físico','contextual|contextual').replaceAll('physiological|fisiológico','physical|físico')
+   .replaceAll('Physical and psychological','Contextual and psychological').replaceAll('Físico y psicológico','Contextual y psicológico')
+   .replaceAll('Semantic and physiological','Semantic and physical').replaceAll('Semántico y fisiológico','Semántico y físico')
+   .replaceAll('Only physical','Only contextual').replaceAll('Solo físico','Solo contextual'))
+ edit('index.html',s=>lex(s
+  .replaceAll(' Your textbook calls physical noise contextual and physiological noise physical.','')
+  .replaceAll(' Tu libro de texto llama contextual al ruido físico y físico al ruido fisiológico.','')
+  .replaceAll(' Your textbook calls it contextual noise.','').replaceAll(' Tu libro de texto lo llama ruido contextual.','')
+  .replace(/; (your textbook calls it|tu libro lo llama) [^)]{1,35}\)/g,')')
+  .replace(/ \((Textbook: (physical|contextual) noise|Libro: ruido (físico|contextual))\.\)/g,'')
+  .replaceAll('; the textbook says contextual','').replaceAll('; el libro dice contextual','')
+  .replace(/physical( · |, )physiological/g,'contextual$1physical').replace(/físico( · |, )fisiológico/g,'contextual$1físico')
+  .replaceAll('physical (textbook: contextual)','contextual').replaceAll('physiological (textbook: physical)','physical')
+  .replaceAll('físico (libro: contextual)','contextual').replaceAll('fisiológico (libro: físico)','físico')
+  .replaceAll('Physical (in the environment)','Contextual (in the environment)').replaceAll('Físico (en el entorno)','Contextual (en el entorno)')
+  .replaceAll('Physiological (in the body)','Physical (in the body)').replaceAll('Fisiológico (en el cuerpo)','Físico (en el cuerpo)')))
 }
