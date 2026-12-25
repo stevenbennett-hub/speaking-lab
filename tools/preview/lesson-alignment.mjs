@@ -98,6 +98,17 @@ export function alignLessons(site) {
     write(f, s);
   }
 
+  // Preserve the earlier translation checks. Apply the lesson vocabulary to their reviewed output.
+  const review19 = "data/learn/review/u1.json";
+  if (has(review19)) {
+    const revised = read(review19)
+      .replaceAll("¿Qué afirmación distingue correctamente entre citar una fuente, explicar el uso de una herramienta y pedir permiso?", "¿Qué afirmación distingue correctamente la atribución, la declaración de uso y el permiso?")
+      .replaceAll("Explicar qué herramienta usaste sustituye tanto la cita como el permiso.", "La declaración de uso sustituye tanto la cita como el permiso.")
+      .replaceAll("Citar una fuente y explicar qué herramienta usaste significan lo mismo.", "La atribución y la declaración de uso significan lo mismo.");
+    JSON.parse(revised);
+    write(review19, revised);
+  }
+
   /* ---- 1.5 practice bank uses the lesson’s four names ---- */
   const bankFile = "data/learn/skills/u1-communication-barriers.json";
   if (has(bankFile)) {
