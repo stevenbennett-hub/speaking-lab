@@ -14,7 +14,25 @@ Object.assign(d,loaded.state);bad=!loaded.available
 if(qs.get('review')!=='1'&&d.preview){d.i=d.resume;d.preview=false}
 if(!Number.isInteger(d.i)||d.i<0||d.i>8)d.i=0
 if(qs.has('lang'))d.es=qs.get('lang')==='es'
-if(qs.has('dark'))d.dark=qs.get('dark')==='1'
+// The course header owns the embedded theme. Do not redraw the lesson while a student writes.
+let courseRoot=null
+try{if(parent!==window && parent.location.origin===location.origin)courseRoot=parent.document.documentElement}catch{}
+function applyTheme(){
+ document.body.classList.toggle('dark',!!d.dark)
+ document.documentElement.style.colorScheme=d.dark?'dark':'light'
+}
+function followCourse(){
+ d.dark=courseRoot.dataset.theme==='dark'
+ applyTheme()
+ document.querySelectorAll('a[target="_top"]').forEach(a=>{let u=new URL(a.href);if(u.searchParams.has('dark')){u.searchParams.set('dark',d.dark?'1':'0');a.href=u.href}})
+}
+if(courseRoot){
+ followCourse()
+ const themeWatcher=new MutationObserver(followCourse)
+ themeWatcher.observe(courseRoot,{attributes:true,attributeFilter:['data-theme']})
+ addEventListener('pagehide',()=>themeWatcher.disconnect())
+ addEventListener('pageshow',()=>{followCourse();themeWatcher.observe(courseRoot,{attributes:true,attributeFilter:['data-theme']})})
+}else if(qs.has('dark'))d.dark=qs.get('dark')==='1'
 let began=0,prev=-1
 function link(hash){let q=new URLSearchParams(qs);q.set('dark',d.dark?'1':'0');q.set('lang',d.es?'es':'en');return 'index.html?'+esc(q.toString())+'#/'+hash}
 function listen(){if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return warn(t('Select text and use device read-aloud.|Selecciona el texto y usa la lectura del dispositivo.'))
@@ -87,8 +105,8 @@ function save(){queueMicrotask(sync);try{localStorage.setItem(K,JSON.stringify(d
 $('aside').innerHTML=bad?'<div class=alert>'+t('Saving unavailable. Copy or download before leaving.|No se pudo guardar. Copia o descarga antes de salir.')+exportsUI()+'</div>':''
 $('footer').textContent=t(d.done?'Practice complete • Next up in 2.2, give feedback a speaker can use.|Práctica completa • En 2.2 aprenderás a dar comentarios útiles.':'Review draft • Your teacher checks meaning.|Borrador de revisión • Tu docente revisa el significado.')+(bad?'':t(' Saved in this browser.| Guardado en este navegador.'))
 if($('pre'))$('pre').textContent=report()}
-function jump(i){if(!d.preview){d.resume=d.i;d.preview=true}d.i=i;draw()}function resume(){d.i=d.resume;d.preview=false;draw()}function draw(top=true){window.speechSynthesis?.cancel();let active=document.activeElement,old=active?.getAttribute('onclick');clearError();document.documentElement.lang=d.es?'es':'en';document.body.classList.toggle('dark',!!d.dark)
-$('header').innerHTML='<strong>Speak Up <small> / 2.1</small></strong><div class=row>'+btn(d.es?'English':'Español','d.es=!d.es;draw(false)')+btn(d.dark?'☀ Light|☀ Claro':'☾ Dark|☾ Oscuro','d.dark=!d.dark;draw(false)')+'</div>'
+function jump(i){if(!d.preview){d.resume=d.i;d.preview=true}d.i=i;draw()}function resume(){d.i=d.resume;d.preview=false;draw()}function draw(top=true){window.speechSynthesis?.cancel();let active=document.activeElement,old=active?.getAttribute('onclick');clearError();document.documentElement.lang=d.es?'es':'en';applyTheme()
+$('header').innerHTML='<strong>Speak Up <small> / 2.1</small></strong><div class=row>'+btn(d.es?'English':'Español','d.es=!d.es;draw(false)')+(courseRoot?'':btn(d.dark?'☀ Light|☀ Claro':'☾ Dark|☾ Oscuro','d.dark=!d.dark;draw(false)'))+'</div>'
 $('#review').innerHTML=qs.get('review')==='1'?detail('Teacher review • Jump to a card|Revisión docente • Ir a una tarjeta',t('Skip ahead without earning completion. Responses you enter still save.|Avanza sin marcar la lección como terminada. Las respuestas se guardan.')+titles.map((x,i)=>btn((i+1)+' · '+t(x),'jump('+i+')','option')).join('')):''
 $('.track').innerHTML=titles.map((_,i)=>'<i class="'+(i<=d.i?'on':'')+'"></i>').join('')
 $('#meta').innerHTML='<div class=row><b class=tag>'+t('Audience • Card |Público • Tarjeta ')+(d.i+1)+' / 9</b><small>· '+[1,2,2,2,1,4,5,2,4][d.i]+' min'+(d.i?'':t(' • 23 min total| • 23 min en total'))+'</small></div>'
