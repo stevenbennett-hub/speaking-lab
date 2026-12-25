@@ -528,7 +528,7 @@
         "revise": {
           "label": {
             "en": "Now draft a central idea for your own person (not saved).",
-            "es": "Ahora escribe una idea central para tu propia persona (no se guarda)."
+            "es": "Ahora escribe una idea central para la persona que elijas (no se guarda)."
           },
           "hint": {
             "en": "Name their roots, one achievement, a challenge and why it still matters.",
@@ -674,7 +674,7 @@
       "minutes": 2,
       "prompt": {
         "en": "Tell a partner one thing your audience should understand about your person and one fact you still need to verify.",
-        "es": "Dile a tu pareja de trabajo qué debería comprender el público sobre tu persona y qué dato necesitas verificar."
+        "es": "Dile a tu compañero qué debería comprender el público sobre la persona que elegiste y qué dato necesitas verificar."
       },
       "frames": {
         "en": [

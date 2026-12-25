@@ -209,7 +209,7 @@
    },
    "prompt": {
     "en": "It is the first ten minutes of class and you have a routine restroom request. What applies?",
-    "es": "Han pasado diez minutos de clase y tienes una solicitud habitual para ir al baño. ¿Qué corresponde?"
+    "es": "Estás en los primeros diez minutos de clase y quieres pedir un pase no urgente para ir al baño. ¿Qué corresponde?"
    },
    "options": [
     {
@@ -795,7 +795,7 @@
      "id": "a",
      "text": {
       "en": "Raise your hand at an appropriate time and ask for help, or ask your shoulder partner if you're working independently.",
-      "es": "Levanta la mano en un momento adecuado y pide ayuda, o pregúntale a tu compañero de al lado si estás trabajando de forma independiente."
+      "es": "Levanta la mano en un momento adecuado y pide ayuda, o, si estás trabajando de forma independiente, pregúntale a tu compañero de al lado."
      },
      "feedback": {
       "en": "Yes. You express your need without disrupting learning. You could say, “I’m stuck on this part. Could you help me?”",

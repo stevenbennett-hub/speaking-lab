@@ -431,7 +431,7 @@
         ],
         "explanation": {
           "en": "Identify the four elements. Match the source type.",
-          "es": "Identifica los cuatro elementos. Identifica el tipo de fuente."
+          "es": "Identifica los cuatro elementos. Usa el modelo que corresponde al tipo de fuente."
         }
       }
     },
@@ -528,7 +528,7 @@
         ],
         "es": [
           "Identifica los cuatro elementos.",
-          "Identifica el tipo de fuente.",
+          "Usa el modelo que corresponde al tipo de fuente.",
           "Verifica cada referencia generada."
         ]
       }

@@ -1401,7 +1401,7 @@ const catalog={
       [
         [
           "Which method best fits a prepared live how-to speech?",
-          "¿Qué método se adapta mejor a un discurso práctico preparado en vivo?"
+          "¿Qué método se adapta mejor a un discurso de demostración preparado que se presenta en vivo?"
         ],
         [
           [
@@ -2489,7 +2489,7 @@ const catalog={
       [
         [
           "What can the rising music establish?",
-          "¿Qué puede comunicar la música que va subiendo de volumen?"
+          "¿Qué puede establecer la música que va subiendo de volumen?"
         ],
         [
           [

@@ -21,7 +21,7 @@
     { "id": "persistent-learner", "level": "knowledge", "status": "active", "units": [], "glyph": "climb",
       "title": { "en": "Persistent Learner", "es": "Aprendiz persistente" },
       "about": { "en": "You tried again and improved. Mistakes are part of learning.", "es": "Lo intentaste de nuevo y mejoraste. Los errores son parte del aprendizaje." },
-      "criteria": [ { "type": "improved", "count": 3, "label": { "en": "Raise your best score on 3 different reading checks or practice tests", "es": "Sube tu mejor puntuación en 3 comprobaciones de lectura o exámenes de práctica diferentes" } } ] },
+      "criteria": [ { "type": "improved", "count": 3, "label": { "en": "Raise your best score on 3 different reading checks or practice tests", "es": "Supera tu mejor puntuación en 3 comprobaciones de lectura o exámenes de práctica diferentes" } } ] },
 
     { "id": "active-listener", "level": "applied", "status": "active", "units": [1], "glyph": "ear",
       "title": { "en": "Active Listener", "es": "Oyente activo" },
@@ -87,10 +87,10 @@
         { "type": "btp", "episode": "ep1", "part": "apply", "label": { "en": "Reflect and Apply: 4 of 5 or better", "es": "Reflexiona y aplica: 4 de 5 o más" } } ] },
     { "id": "independent-thinker", "level": "applied", "status": "active", "units": [1, 2, 3, 4, 5, 6], "glyph": "lightbulb", "integrations": ["ai-coach"],
       "title": { "en": "Independent Thinker", "es": "Pensador independiente" },
-      "about": { "en": "Earned in the AI Coaching Studio: classify every AI ethics situation with the right reason, tell when a student kept or gave away ownership of their thinking, and fact-check a simulated AI answer. It recognizes practice in a digital studio, not a teacher-verified academic performance.", "es": "Se obtiene en el Estudio de coaching con IA: clasifica cada situación de ética de IA con la razón correcta, distingue cuándo un estudiante conservó o entregó su pensamiento y verifica una respuesta de IA simulada. Reconoce la práctica en un estudio digital, no un desempeño académico verificado por el maestro." },
+      "about": { "en": "Earned in the AI Coaching Studio: classify every AI ethics situation with the right reason, tell when a student kept or gave away ownership of their thinking, and fact-check a simulated AI answer. It recognizes practice in a digital studio, not a teacher-verified academic performance.", "es": "Se obtiene en el Estudio de coaching con IA: clasifica cada situación de ética de IA con la razón correcta, distingue cuándo un estudiante conservó el control de su pensamiento y cuándo se lo cedió a la IA y verifica una respuesta de IA simulada. Reconoce la práctica en un estudio digital, no un desempeño académico verificado por el profesor." },
       "criteria": [
         { "type": "ai", "part": "ethics", "label": { "en": "AI Ethics Lab: every situation and reason correct", "es": "Laboratorio de ética de IA: cada situación y razón correctas" } },
-        { "type": "ai", "part": "ownership", "label": { "en": "Cognitive ownership: every scenario correct", "es": "Control del pensamiento: cada escenario correcto" } },
+        { "type": "ai", "part": "ownership", "label": { "en": "Cognitive ownership: every scenario correct", "es": "Propiedad cognitiva: cada escenario correcto" } },
         { "type": "ai", "part": "factcheck", "label": { "en": "AI Fact Checker: every claim, source and the final decision correct", "es": "Verificador de IA: cada afirmación, fuente y la decisión final correctas" } } ] },
     { "id": "citation-specialist", "level": "applied", "status": "active", "units": [2, 3, 6], "glyph": "quote", "integrations": ["research-studio", "apa-academy"],
       "title": { "en": "Citation Specialist", "es": "Especialista en citas" },

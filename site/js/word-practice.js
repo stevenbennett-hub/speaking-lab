@@ -1492,7 +1492,7 @@ const entries={
   "persuasive-goal": {
    "example": {
     "en": "Maya wants five classmates to sign up by Friday.",
-    "es": "Maya quiere que cinco compañeros se inscriban antes del viernes."
+    "es": "Maya quiere que cinco compañeros se inscriban a más tardar el viernes."
    },
    "starter": {
     "en": "After my speech, I hope listeners will ___.",
@@ -1610,7 +1610,7 @@ const entries={
   "term-2": {
    "example": {
     "en": "Imani interviews a local shop owner about foot traffic.",
-    "es": "Imani entrevista a un comerciante del barrio sobre el paso de peatones."
+    "es": "Imani entrevista a un comerciante del barrio sobre cuántas personas pasan a pie por la zona."
    },
    "starter": {
     "en": "A local source I could ask about ___ is ___.",

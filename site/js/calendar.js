@@ -59,7 +59,7 @@
       if (m.number && m.number % 10 === 0) { const js = ck.journalSet(m.set);
         add({ id: `journal-set-${m.set}`, type: "journal", cat: "journal", set: m.set, date: m.date, unit: m.unit, graded: { status: "approved", points: 100, category: "practice" },
           title: { en: `Journals ${(m.set - 1) * 10 + 1}–${m.set * 10} · Check Canvas for the due date`, es: `Diarios ${(m.set - 1) * 10 + 1}–${m.set * 10} · Consulta la fecha de entrega en Canvas` },
-          note: { en: "You write the last journal of the set in this class. Mr. Bennett announces when the set is collected.", es: "En esta clase escribes el último diario del grupo. El Sr. Bennett avisa cuándo se recoge." },
+          note: { en: "You write the last journal of the set in this class. Mr. Bennett announces when the set is collected.", es: "En esta clase escribes la última entrada de diario de la serie. El Sr. Bennett avisa cuándo se recoge la serie." },
           canvas: js.canvas }); }
       for (const it of items) {
         const text = String(it.t || "");

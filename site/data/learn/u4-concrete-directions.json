@@ -510,7 +510,7 @@
           "Evaluate instructional language for ambiguity and audience knowledge. Explain how too much technical detail can obscure a step while too little creates uncertainty. Revise one instruction using a visible completion criterion."
         ],
         "es": [
-          "Evalúa el lenguaje instructivo según ambigüedad y conocimientos del público. Explica cómo demasiados detalles técnicos pueden ocultar un paso y muy pocos crear incertidumbre. Revisa una instrucción usando un criterio visible de finalización."
+          "Evalúa el lenguaje instructivo según ambigüedad y conocimientos del público. Explica cómo demasiados detalles técnicos pueden ocultar un paso y muy pocos crear incertidumbre. Reescribe una instrucción usando un criterio visible de finalización."
         ]
       },
       "path": "col"

@@ -76,7 +76,7 @@
   "objectives": {
     "learn": {
       "en": "I can log in to Gale and find at least one credible source about my person.",
-      "es": "Puedo entrar a Gale y encontrar al menos una fuente confiable sobre mi persona."
+      "es": "Puedo entrar a Gale y encontrar al menos una fuente confiable sobre la persona que elegí."
     },
     "lang": {
       "en": "I can read a source's title and summary to decide whether it answers my question.",
@@ -745,7 +745,7 @@
         "kind": "single",
         "prompt": {
           "en": "A result names your person but its summary discusses a different subject. What next?",
-          "es": "Un resultado nombra a tu persona, pero su resumen trata otro tema. ¿Qué haces?"
+          "es": "Un resultado nombra a la persona que elegiste, pero su resumen trata otro tema. ¿Qué haces?"
         },
         "options": [
           {

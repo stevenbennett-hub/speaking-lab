@@ -296,7 +296,7 @@ const rows=[
   "Pride and Prejudice · Elizabeth, ch. 11",
   "https://www.gutenberg.org/files/1342/1342-h/1342-h",
   "Elizabeth draws a line between teasing and cruelty.",
-  "Elizabeth pone límites a las burlas.",
+  "Elizabeth distingue entre bromear y ser cruel.",
   4,
   "Before sharing a joke, ask who might pay for the laugh.",
   "Antes de compartir un chiste, piensa quién podría pagar el precio de la risa."
@@ -494,7 +494,7 @@ const rows=[
   "La voz del poema se resiste a quienes quieren humillarla.",
   3,
   "Let our response to exclusion be to show up again together.",
-  "Respondamos a la exclusión volviendo a presentarnos en grupo."
+  "Respondamos a la exclusión volviendo a estar presentes, todos juntos."
  ],
  [
   2,

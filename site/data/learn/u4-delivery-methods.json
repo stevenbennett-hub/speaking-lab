@@ -410,7 +410,7 @@
         "kind": "single",
         "prompt": {
           "en": "Which method best fits a prepared live how-to speech?",
-          "es": "¿Qué método se adapta mejor a un discurso práctico preparado en vivo?"
+          "es": "¿Qué método se adapta mejor a un discurso de demostración preparado que se presenta en vivo?"
         },
         "options": [
           {
@@ -470,7 +470,7 @@
       "minutes": 2,
       "prompt": {
         "en": "Explain a simple paper-folding step twice: first from a written sentence, then from a keyword. Discuss which allows you to focus on your listener.",
-        "es": "Explica un paso sencillo para doblar papel dos veces: primero con una oración escrita, luego con una palabra clave. Comenta cuál permite centrarte en quien escucha."
+        "es": "Explica dos veces un paso sencillo para doblar papel: primero con una oración escrita, luego con una palabra clave. Comenta cuál permite centrarte en quien escucha."
       },
       "frames": {
         "en": [

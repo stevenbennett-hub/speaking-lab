@@ -129,7 +129,7 @@
   const PAGES = [
     ["", { en: "Studio home", es: "Inicio" }],
     ["academy", { en: "AI Literacy Academy", es: "Academia de alfabetización en IA" }],
-    ["ownership", { en: "Cognitive Ownership", es: "Control del pensamiento" }],
+    ["ownership", { en: "Cognitive Ownership", es: "Propiedad cognitiva" }],
     ["think", { en: "Think first: Speech Coach", es: "Piensa primero: entrenador" }],
     ["prompts", { en: "Prompt Library", es: "Biblioteca de prompts" }],
     ["ethics", { en: "AI Ethics Lab", es: "Laboratorio de ética de IA" }],
@@ -150,7 +150,7 @@
     const m = mastery(C, rec), b = D.achievements.badges.find(x => x.id === "independent-thinker"), ac = academyResult(C, rec);
     const tiles = [
       ["academy", { en: "How AI works and fails: hallucinations, fake citations, bias, privacy, integrity, disclosure.", es: "Cómo funciona y falla la IA: alucinaciones, citas falsas, sesgo, privacidad, integridad, declaración." }, `${ac.right} / ${ac.total}`],
-      ["ownership", { en: "Think, Consult, Evaluate, Revise, Own. Did they keep their thinking or give it away?", es: "Piensa, Consulta, Evalúa, Revisa, Hazlo tuyo. ¿Conservaron su pensamiento o lo entregaron?" }, m.ownership ? "✓" : ""],
+      ["ownership", { en: "Think, Consult, Evaluate, Revise, Own. Did they keep their thinking or give it away?", es: "Piensa, Consulta, Evalúa, Revisa, Hazlo tuyo. ¿Siguieron pensando por su cuenta o dejaron que la IA pensara por ellos?" }, m.ownership ? "✓" : ""],
       ["think", { en: "Questions to answer yourself before any AI: topic, thesis, research, organization, rehearsal.", es: "Preguntas para responder tú mismo antes de usar IA: tema, tesis, investigación, organización, ensayo." }, ""],
       ["prompts", { en: "Searchable coaching prompts that question and explain, never write. Copy only when allowed.", es: "Prompts de coaching que preguntan y explican, nunca escriben. Cópialos solo cuando esté permitido." }, ""],
       ["ethics", { en: "Appropriate, not appropriate, or needs permission? Decide and explain.", es: "¿Apropiado, no apropiado o necesita permiso? Decide y explica." }, m.ethics ? "✓" : ""],
@@ -160,7 +160,7 @@
     return wrap("", `<h1 class="sl2-h1">${h(pick(C.tagline))}</h1>
       <p class="sl2-lead">${h(pick(C.promise))}</p>
       ${permBox(perm())}
-      <ol class="ai-steps" aria-label="${L("Cognitive ownership: five steps", "Control del pensamiento: cinco pasos")}">${C.ownership.stages.map((s, i) => `<li><span class="btp-num">${i + 1}</span> <b>${h(pick(s.name))}</b> <span>${h(pick(s.what))}</span></li>`).join("")}</ol>
+      <ol class="ai-steps" aria-label="${L("Cognitive ownership: five steps", "Propiedad cognitiva: cinco pasos")}">${C.ownership.stages.map((s, i) => `<li><span class="btp-num">${i + 1}</span> <b>${h(pick(s.name))}</b> <span>${h(pick(s.what))}</span></li>`).join("")}</ol>
       <ul class="sl2-tiles ai-tiles">${tiles.map(([id, d, tag]) => `<li><a class="sl2-tile" href="#/ai/${id}"><b>${h(pick(PAGES.find(p => p[0] === id)[1]))}</b><span>${h(pick(d))}</span>${tag ? `<span class="sl2-pill">${h(tag)}</span>` : ""}</a></li>`).join("")}</ul>
       ${b ? `<section class="sl2-card"><h2 class="sl2-h2">${h(pick(b.title))}</h2><p>${h(pick(b.about))}</p><ul class="sl2-crit">${b.criteria.map(c => `<li class="${m[c.part] ? "is-done" : ""}">${m[c.part] ? ICON.check : ICON.open} <span>${h(pick(c.label))}${m[c.part] ? ` <span class="sr">${L("(done)", "(hecho)")}</span>` : ""}</span></li>`).join("")}</ul><p class="sl2-small">${L("Copying prompts or opening pages never earns it.", "Copiar prompts o abrir páginas nunca la otorga.")}</p></section>` : ""}
       <p class="btp-missing">${h(pick(C.noLiveAi))}</p>`);
@@ -182,14 +182,14 @@
 
   function viewOwnership() {
     const O = C.ownership, r = ownershipResult(C, rec), checked = !!rec.checked.own;
-    return wrap("ownership", `<h1 class="sl2-h1">${L("Cognitive Ownership", "Control del pensamiento")}</h1><p class="sl2-lead">${h(pick(O.intro))}</p>
+    return wrap("ownership", `<h1 class="sl2-h1">${L("Cognitive Ownership", "Propiedad cognitiva")}</h1><p class="sl2-lead">${h(pick(O.intro))}</p>
       <ol class="ai-stages">${O.stages.map((s, i) => `<li class="sl2-card"><p class="sl2-kicker">${L("Step", "Paso")} ${i + 1}</p><h2 class="sl2-h3">${h(pick(s.name))}</h2><p>${T(s.what)}</p><p class="ai-ask"><b>${L("Ask yourself:", "Pregúntate:")}</b> ${h(pick(s.ask))}</p></li>`).join("")}</ol>
-      <h2 class="sl2-h2">${L("Kept it or gave it away?", "¿Lo conservó o lo entregó?")}</h2><p>${T(O.check)}</p>
+      <h2 class="sl2-h2">${L("Kept it or gave it away?", "¿Conservó el control o lo cedió?")}</h2><p>${T(O.check)}</p>
       <div id="aiBody"><form onsubmit="return false">${O.scenarios.map(s => {
         const a = rec.own[s.id], ok = checked && a === s.answer, bad = checked && a != null && a !== s.answer, st = O.stages.find(x => x.id === s.stage);
         return `<fieldset class="btp-item${ok ? " is-ok" : bad ? " is-bad" : ""}"><legend><span class="sl2-pill">${h(pick(st.name))}</span> ${T(s.text)}</legend><div class="btp-opts">
           <label><input type="radio" name="own-${s.id}" data-ai="own" data-id="${s.id}" value="kept" data-k="own-${s.id}-kept"${a === "kept" ? " checked" : ""}> ${L("Kept ownership", "Conservó el control")}</label>
-          <label><input type="radio" name="own-${s.id}" data-ai="own" data-id="${s.id}" value="gave" data-k="own-${s.id}-gave"${a === "gave" ? " checked" : ""}> ${L("Gave it away", "Lo entregó")}</label></div>
+          <label><input type="radio" name="own-${s.id}" data-ai="own" data-id="${s.id}" value="gave" data-k="own-${s.id}-gave"${a === "gave" ? " checked" : ""}> ${L("Gave it away", "Cedió el control")}</label></div>
           ${checked && a != null ? `<p class="btp-fb">${ok ? `${ICON.check} <b>${L("Right.", "Correcto.")}</b>` : `<b>${L("Look again.", "Mira otra vez.")}</b>`} ${T(s.why)}</p>` : ""}</fieldset>`; }).join("")}
         <p><button type="button" class="btn primary" data-ai="owncheck" data-k="owncheck">${L("Check my answers", "Revisar mis respuestas")}</button></p>
         ${checked ? statusLine(r.done ? L("All correct.", "Todo correcto.") : L(`${r.right} of ${r.total} correct. Change any answer and check again.`, `${r.right} de ${r.total} correctas. Cambia cualquier respuesta y revisa otra vez.`), r.done) : ""}</form></div>`);
@@ -264,7 +264,7 @@
         return `<fieldset class="btp-item${ok ? " is-ok" : bad ? " is-bad" : ""}"><legend>“${T(c.text)}”</legend><div class="btp-opts btp-col">${Object.entries(F.verdicts).map(([v, lab]) => `<label><input type="radio" name="fc-${c.id}" data-ai="fcc" data-id="${c.id}" value="${v}" data-k="fcc-${c.id}-${v}"${a === v ? " checked" : ""}> ${h(pick(lab))}</label>`).join("")}</div>
           ${checked && a != null ? `<p class="btp-fb">${ok ? `${ICON.check} <b>${L("Right.", "Correcto.")}</b> ${T(c.why)}` : `<b>${L("Look again.", "Mira otra vez.")}</b> ${i < 2 ? "" : L("Check the source lookups below.", "Revisa las búsquedas de fuentes abajo.")}`}</p>` : ""}</fieldset>`; }).join("")}</div>
       <h2 class="sl2-h2">${L("2. The AI's sources: look them up", "2. Las fuentes de la IA: búscalas")}</h2>
-      <p>${L("For each reference, mark what publication information is missing, look it up, and decide whether it can be found.", "Para cada referencia, marca qué información de publicación falta, búscala y decide si se puede encontrar.")}</p>
+      <p>${L("For each reference, mark what publication information is missing, look it up, and decide whether it can be found.", "Para cada referencia, marca qué información de publicación falta, busca la fuente y decide si se puede encontrar.")}</p>
       ${F.sources.map(s => {
         const sel = Array.isArray(rec.fc.src[s.id]) ? rec.fc.src[s.id] : [], res = r.sources[s.id], ok = checked && res.fields && res.real, looked = rec.fc.looked[s.id];
         return `<fieldset class="btp-case${checked ? (ok ? " is-ok" : " is-bad") : ""}"><legend><code>${h(s.text)}</code></legend>

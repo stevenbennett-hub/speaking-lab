@@ -25,7 +25,7 @@
     { id: "speaking", label: { en: "Speaking practice", es: "Práctica oral" }, expect: { en: "You practice speaking in a low-stakes way. It is practice, not a graded speech.", es: "Practicas hablar sin presión. Es práctica, no un discurso calificado." } },
     { id: "presentation", label: { en: "Formal presentations", es: "Presentaciones formales" }, expect: { en: "Speeches are given to the class. Speakers present; the audience listens respectfully.", es: "Se presentan discursos a la clase. Quienes presentan hablan; el público escucha con respeto." } },
     { id: "research", label: { en: "Research and writing", es: "Investigación y redacción" }, expect: { en: "You find, read and evaluate sources, and write.", es: "Buscas, lees y evalúas fuentes, y escribes." } },
-    { id: "preparation", label: { en: "Independent preparation", es: "Preparación individual" }, expect: { en: "You prepare your own work, such as an outline or rehearsal.", es: "Preparas tu propio trabajo, como un esquema o un ensayo." } },
+    { id: "preparation", label: { en: "Independent preparation", es: "Preparación individual" }, expect: { en: "You prepare your own work, such as an outline or rehearsal.", es: "Preparas tu propio trabajo, como un esquema o el ensayo de tu discurso." } },
     { id: "reflection", label: { en: "Reflection", es: "Reflexión" }, expect: { en: "You look back at what you learned and how it went.", es: "Repasas lo que aprendiste y cómo te fue." } }
   ];
   const AGENDA_TYPE_IDS = AGENDA_TYPES.map(t => t.id);

@@ -525,7 +525,7 @@
             "correct": false,
             "feedback": {
               "en": "Credibility alone cannot make unrelated evidence relevant.",
-              "es": "La credibilidad por sí sola no vuelve relevante una evidencia ajena."
+              "es": "La credibilidad por sí sola no vuelve relevante una evidencia que no tiene relación."
             }
           },
           {
