@@ -130,7 +130,7 @@ test("priming a lesson never shows the check a student’s writing", () => {
  assert.deepEqual([s.solo,s.asked,s.why,s.done,s.kept,s.open1,s.q1,s.cue],[true,"","",undefined,undefined,true,2,0]);
 });
 test("Module 1, 2.1 and Unit 6 lessons register their cards with the shared check", () => {
- for(const f of ["lesson14","lesson15","lesson16","lesson17","lesson18","lesson19","lesson110","lesson21","two-voices","why-speak-now"]){
+ for(const f of ["lesson14","lesson15","lesson16","lesson17","lesson18","lesson19","lesson110","lesson21","lesson28","two-voices","why-speak-now"]){
    const page=readFileSync(new URL(`../site/${f}.html`,import.meta.url),"utf8");
    assert.match(page,/\.watch\(/,f); assert.match(page,/\.keep\(/,f); assert.match(page,/\.kept\(/,f);
  }

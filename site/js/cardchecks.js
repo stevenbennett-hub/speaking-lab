@@ -177,6 +177,8 @@
   function wrapHtml(items, lang) {
     var rows = items.map(function (it) {
       if(it.num===21&&it.voice?.done&&it.voice.score?.length===2){var r21=it.voice.score,f21=r21.filter(a=>a[1]).length;return '<li class="cc-wraprow">'+esc(it.title)+' <code>'+esc(code('M2L01V2',{right:r21.filter(a=>a[0]).length,answered:2,n:2,fast:f21,flag:f21>=2}))+'</code></li>'}
+      // 2.8 keeps its code format. A code from the earlier version, if there is one, stays the one listed.
+      if(it.num===28&&it.voice?.done&&it.voice.score?.length===2&&!root.SL79?.read(it.lid).code){var r28=it.voice.score,f28=r28.filter(a=>a[1]).length;return '<li class="cc-wraprow">'+esc(it.title)+' <code>'+esc(code('M2L08',{right:r28.filter(a=>a[0]).length,answered:2,n:2,fast:f28,flag:f28>=2}))+'</code></li>'}
       if(root.SL79?.catalog[it.lid]){
         var receipt=root.SL79.read(it.lid).code;
         return receipt?'<li class="cc-wraprow">'+esc(it.title)+' <code>'+esc(receipt)+'</code></li>':'';

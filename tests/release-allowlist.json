@@ -24,6 +24,7 @@
   "index (14).html",
   "tests/planner-people.test.mjs",
   "tests/practice-attempt.test.mjs",
+  "tests/lesson28.test.mjs",
   "tests/tools/learn-prod-filter.mjs",
   "tests/tools/learn-lib.mjs",
   "tests/browser/preview_rc9.py",
