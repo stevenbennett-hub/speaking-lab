@@ -117,6 +117,17 @@ export function alignLessons(site) {
       copyFileSync(at(art.startsWith("portrait:") ? "media/conversations/portraits/" + art.slice(9) + ".webp" : "media/vocabulary/" + art + ".webp"), at("media/vocabulary/" + slug + ".webp"));
       row[id] = { term, def, example, college: false }; index[id] = [slug, "c02", false]; words[id] = { example, starter };
     }
+    // Let 1.9 students find the speaker sense of credibility under the same saved term as 2.4.
+    const ethicsId = "u1-ethical-communication";
+    const ethicsWords = {};
+    for (const [id,slug,art,term,def,example,starter] of [
+      ["credibility","m1-9-credibility-mateo","m2-4-credibility-mateo",T("credibility","credibilidad"),T("How believable you are to your audience.","La confianza que inspiras en tu público."),T("Jordan can explain each word in his speech.","Jordan puede explicar cada palabra de su discurso."),T("I trust this speaker because…","Confío en esta persona porque…")],
+      ["ethics","m1-9-ethics-imani","m1-9-attribution-imani",T("ethics","ética"),T("Principles that guide honest and fair choices.","Principios que guían las decisiones honestas y justas."),T("Maya says where she found the number.","Maya dice de dónde sacó la cifra."),T("I can be fair to my source by…","Puedo ser justo con mi fuente si…")]
+    ]) {
+      terms[ethicsId][id] = {term,def,example,college:false};
+      ethicsWords[id] = {example,starter};
+      copyFileSync(at("media/vocabulary/"+art+".webp"),at("media/vocabulary/"+slug+".webp"));
+    }
     write("data/vault-terms.json", terms);
     const key = ' "u1-ethical-communication": {\n  "num": "1.9",';
     for (const f of scripts.filter(x => x.endsWith("lesson79.js"))) { const s = read(f); need(s.split(key).length === 2, "Vault index"); write(f, s.replace(key, () => ' "u1-speaking-way": ' + JSON.stringify({ num: "1.8", terms: index }) + ",\n" + key)); }
@@ -124,16 +135,19 @@ export function alignLessons(site) {
     const groups = "\n const sharedTerms={\n";
     // Near neighbors never compete as answers to one clue, because more than one could be right.
     const pool = "const pool=mix(unique(rows)).filter(x=>x.key!==c.key&&";
-    const near = [["m1-8-poise-imani", "m1-7-posture-imani"], ["m1-8-voice-jordan", "m1-7-vocal-delivery-jordan"], ["m1-8-life-mateo", "m1-7-vocal-delivery-jordan"], ["m1-8-speed-mateo", "m1-7-pace-mateo"]];
+    const near = [["m2-4-credibility-mateo","m1-9-credibility-mateo"], ["m1-8-poise-imani", "m1-7-posture-imani"], ["m1-8-voice-jordan", "m1-7-vocal-delivery-jordan"], ["m1-8-life-mateo", "m1-7-vocal-delivery-jordan"], ["m1-8-speed-mateo", "m1-7-pace-mateo"]];
     for (const f of ["js/lesson79.js", "js/vault-breakers.js"]) if (has(f)) {
       let s = read(f); need(s.includes(pool), "game answers in " + f);
       s = s.replace(pool, () => pool + "!NEAR.some(n=>n.includes(x.slug)&&n.includes(c.slug))&&").replace("function challenge(c,kind,rows,l){", () => "const NEAR=" + JSON.stringify(near) + ";\nfunction challenge(c,kind,rows,l){");
-      if (f.endsWith("lesson79.js")) { need(s.includes(groups), "shared words"); s = s.replace(groups, () => groups + '  "eye-contact": ["m1-7-eye-contact-maya","m1-8-eye-contact-maya"],\n  "gesture": ["m4-5-gesture-maya","m1-8-gestures-imani"],\n'); }
+      if (f.endsWith("lesson79.js")) { need(s.includes(groups), "shared words"); s = s.replace(groups, () => groups + '  "credibility": ["m2-4-credibility-mateo","m1-9-credibility-mateo"],\n  "eye-contact": ["m1-7-eye-contact-maya","m1-8-eye-contact-maya"],\n  "gesture": ["m4-5-gesture-maya","m1-8-gestures-imani"],\n'); }
       write(f, s);
     }
     // The builder copies the practice sentences into both entry points, so each copy gets the same six.
     const mark = /( "u1-ethical-communication": \{\s+"plagiarism": \{\s+"example")/;
-    for (const f of ["js/word-practice.js", "js/lesson79.js", "js/vocab-standalone.js"]) if (has(f)) { const s = read(f); need(mark.test(s), "practice sentences in " + f); write(f, s.replace(mark, m => ' "u1-speaking-way": ' + JSON.stringify(words) + ",\n" + m)); }
+    for (const f of ["js/word-practice.js", "js/lesson79.js", "js/vocab-standalone.js"]) if (has(f)) {
+      const s = read(f); need(mark.test(s), "practice sentences in " + f);
+      write(f, s.replace(mark, m => ' "u1-speaking-way": ' + JSON.stringify(words) + ",\n" + m.replace('"plagiarism"',JSON.stringify(ethicsWords).slice(1,-1)+', "plagiarism"')));
+    }
   }
 
   /* ---- a finished lesson never loses its first-attempt score to a later empty report ---- */

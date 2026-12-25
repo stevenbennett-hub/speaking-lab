@@ -32,7 +32,7 @@
    "essential": true,
    "from": "learn",
    "en": "Apply the class AI policy: grammar and spelling feedback by default, honest disclosure, assignment permissions.",
-   "es": "Aplicar la política de IA de la clase: retroalimentación de gramática y ortografía por defecto, divulgación honesta y permisos de cada tarea."
+   "es": "Aplicar la política de IA de la clase: retroalimentación de gramática y ortografía por defecto, declaración de uso honesta y permisos de cada tarea."
   },
   {
    "id": "o4",
@@ -40,7 +40,7 @@
    "path": "col",
    "from": "col",
    "en": "Distinguish attribution, AI disclosure and assignment permission.",
-   "es": "Distinguir entre atribución, divulgación del uso de IA y permiso de la tarea."
+   "es": "Distinguir entre atribución, declaración de uso de IA y permiso de la tarea."
   }
  ],
  "questions": [
@@ -590,7 +590,7 @@
    "kind": "single",
    "prompt": {
     "en": "What is a disclosure?",
-    "es": "¿Qué es una divulgación?"
+    "es": "¿Qué es una declaración de uso?"
    },
    "options": [
     {
@@ -628,7 +628,7 @@
    ],
    "explain": {
     "en": "A disclosure is a truthful statement about how a tool was used.",
-    "es": "Una divulgación es una declaración verdadera sobre cómo se usó una herramienta."
+    "es": "Una declaración de uso explica con honestidad cómo se usó una herramienta."
    },
    "review": "c02"
   },
@@ -835,14 +835,14 @@
    "kind": "single",
    "prompt": {
     "en": "What is the difference between a disclosure and a citation?",
-    "es": "¿Cuál es la diferencia entre una divulgación y una cita?"
+    "es": "¿Cuál es la diferencia entre una declaración de uso y una cita?"
    },
    "options": [
     {
      "id": "a",
      "text": {
       "en": "A disclosure explains tool use; a citation identifies a source of evidence or ideas.",
-      "es": "La divulgación explica el uso de una herramienta; la cita identifica la fuente de una evidencia o idea."
+      "es": "La declaración de uso explica el uso de una herramienta; la cita identifica la fuente de una evidencia o idea."
      },
      "correct": true
     },
@@ -858,7 +858,7 @@
      "id": "c",
      "text": {
       "en": "A citation explains tool use; a disclosure names an author.",
-      "es": "La cita explica el uso de una herramienta; la divulgación nombra a un autor."
+      "es": "La cita explica el uso de una herramienta; la declaración de uso nombra a un autor."
      },
      "correct": false
     },
@@ -866,7 +866,7 @@
      "id": "d",
      "text": {
       "en": "A disclosure is only for college classes.",
-      "es": "La divulgación es solo para clases universitarias."
+      "es": "La declaración de uso es solo para clases universitarias."
      },
      "correct": false
     }
@@ -885,14 +885,14 @@
    "kind": "single",
    "prompt": {
     "en": "A student uses AI to draft a section where AI drafting wasn't permitted, then adds a disclosure. Is the work now acceptable?",
-    "es": "Un estudiante usa la IA para redactar una sección cuando eso no estaba permitido, y luego agrega una divulgación. ¿Ahora el trabajo es aceptable?"
+    "es": "Un estudiante usa la IA para redactar una sección cuando eso no estaba permitido, y luego agrega una declaración de uso. ¿Ahora el trabajo es aceptable?"
    },
    "options": [
     {
      "id": "a",
      "text": {
       "en": "No: disclosure doesn't make unauthorized work acceptable.",
-      "es": "No: la divulgación no vuelve aceptable un trabajo no autorizado."
+      "es": "No: la declaración de uso no vuelve aceptable un trabajo no autorizado."
      },
      "correct": true
     },
@@ -916,14 +916,14 @@
      "id": "d",
      "text": {
       "en": "Yes, if the disclosure appears clearly on the first page.",
-      "es": "Sí, si la divulgación aparece claramente en la primera página."
+      "es": "Sí, si la declaración de uso aparece claramente en la primera página."
      },
      "correct": false
     }
    ],
    "explain": {
     "en": "Permission comes first. Disclosure and citation describe what happened; they don't authorize it.",
-    "es": "Primero va el permiso. La divulgación y la cita describen lo que ocurrió; no lo autorizan."
+    "es": "Primero va el permiso. La declaración de uso y la cita describen lo que ocurrió; no lo autorizan."
    },
    "review": "c09",
    "path": "col"
@@ -973,7 +973,7 @@
    ],
    "explain": {
     "en": "Attribution, disclosure and permission are three separate responsibilities, and all three apply here.",
-    "es": "La atribución, la divulgación y el permiso son tres responsabilidades distintas, y aquí se aplican las tres."
+    "es": "La atribución, la declaración de uso y el permiso son tres responsabilidades distintas, y aquí se aplican las tres."
    },
    "review": "c09",
    "path": "col"

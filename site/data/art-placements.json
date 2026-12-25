@@ -14429,6 +14429,25 @@
       "provenance": "Original illustrated example from the approved Communication Comics mockup, Our Biggest Fan."
     },
     {
+      "file": "media/learn-studio/comic-fan.webp",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "scope": "Communication Comics after 1.5, bilingual activity and enlarged illustration on the development preview only",
+        "date": "2026-12-24",
+        "statement": "Looks great, let’s get with Claude and add Communication Comics between 1.5 and 1.6, get it on the live preview for me to review and send it over to Duet for scoring."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "scope": "Communication Comics after 1.5, bilingual activity and enlarged illustration on the development preview only",
+        "date": "2026-12-24",
+        "statement": "Looks great, let’s get with Claude and add Communication Comics between 1.5 and 1.6, get it on the live preview for me to review and send it over to Duet for scoring."
+      },
+      "sha256": "8ed6b52dd3b882bffad7e3b4608588cac23a9a3371caf7c7bf9a2568eb38984e",
+      "provenance": "WebP delivery copy of the original illustrated example from the approved Communication Comics mockup, Our Biggest Fan."
+    },
+    {
       "file": "media/learn-studio/audience21.png",
       "status": "instructor-approved",
       "release": "public-preview",

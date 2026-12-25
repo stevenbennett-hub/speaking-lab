@@ -2732,7 +2732,7 @@
     "kind": "single",
     "prompt": {
      "en": "Which statement correctly separates attribution, disclosure and permission?",
-     "es": "¿Qué afirmación distingue correctamente la atribución, la divulgación y el permiso?"
+     "es": "¿Qué afirmación distingue correctamente la atribución, la declaración de uso y el permiso?"
     },
     "options": [
      {
@@ -2747,7 +2747,7 @@
       "id": "b",
       "text": {
        "en": "Disclosure replaces both attribution and permission.",
-       "es": "La divulgación reemplaza la atribución y el permiso."
+       "es": "La declaración de uso reemplaza la atribución y el permiso."
       },
       "correct": false
      },
@@ -2763,7 +2763,7 @@
       "id": "d",
       "text": {
        "en": "Attribution and disclosure mean the same thing.",
-       "es": "La atribución y la divulgación significan lo mismo."
+       "es": "La atribución y la declaración de uso significan lo mismo."
       },
       "correct": false
      }

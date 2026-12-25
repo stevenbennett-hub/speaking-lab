@@ -81,3 +81,18 @@ test('journal prompts in all six modules reject verbatim copies in either langua
  }
  assert.equal(modules.size,6);
 });
+
+test("Original short responses survive the bilingual directions check", () => {
+ const b=W.book();
+ for(const x of ["Say it in your own words and give credit aloud.","Lee los dos papeles en voz alta."]) {
+   b.ask("page",x);
+   assert.equal(b.check("reflection",x).reason,"copied");
+ }
+ b.ask("asked","What did you ask?","¿Por qué…?");
+ assert.equal(b.check("asked","¿Por qué…?",{kind:"question"}).ok,false);
+ assert.equal(b.check("asked","¿Por qué?",{kind:"question"}).ok,true);
+ for(const x of ["Es ruido semántico.","Es honesta.","He nodded."])assert.equal(b.check("reflection",x).ok,true);
+ b.line("He looked away. She stopped.");
+ assert.equal(b.check("reflection","He looked away. She stopped.").reason,"copied");
+ assert.equal(b.check("reflection","He looked away. I thought he was confused.").ok,true);
+});

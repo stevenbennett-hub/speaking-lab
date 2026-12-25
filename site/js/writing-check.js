@@ -78,11 +78,14 @@
     const parsed = hints.map(parse), starters = parsed.flatMap(x => x.starters);
     const fixed = new Set([...prompts, ...parsed.flatMap(x => x.prompts)].flatMap(x => [bare(String(x).replace(/<[^>]+>/g, ' ')), ...sentences(String(x).replace(/<[^>]+>/g, ' ')).map(bare)]).filter(Boolean));
     if (kind !== 'label') for (const model of models) for (const line of sentences(model)) if (tokens(line).length > 4 || UNSPACED.test(line)) fixed.add(bare(line));
+    // Every sentence came from the page, short ones included: “You breathed… I heard ‘empty’ clearly.”
+    const lines = new Set(models.flatMap(sentences).map(bare)), parts = sentences(text).map(bare);
+    if (kind !== 'label' && parts.length > 1 && parts.every(x => fixed.has(x) || lines.has(x))) return no('copied');
     const kept = sentences(text).filter(x => !fixed.has(bare(x)));
     if (!kept.length || fixed.has(bare(text))) return no('copied');
     const rest = kept.join(' . '), mine = own(kept[0], starters).concat(...kept.slice(1).map(x => own(x, starters)));
     // “Why?” and “¿Por qué?” are whole questions, even where the starter begins the same way.
-    if (!mine.length) return kind === 'question' && MARK.test(text) && tokens(rest).every(x => ASKS.has(x)) ? { ok: true } : no('unfinished');
+    if (!mine.length) return kind === 'question' && MARK.test(text) && !/…|\.{3}/.test(text) && tokens(rest).every(x => ASKS.has(x)) ? { ok: true } : no('unfinished');
 
     const all = tokens(rest), unspaced = UNSPACED.test(rest), marked = MARK.test(text);
     if (mash(plain(text)) || EMPTY.has(bare(rest)) || EMPTY.has(mine.join(' '))) return no('filler');
@@ -124,7 +127,8 @@
     duplicate: ['This matches another answer. Write something different here.', 'Es igual a otra respuesta. Escribe algo distinto aquí.'],
     question: ['Write it as a question. Adding a question mark (?) works in any language.', 'Escríbelo como pregunta. Puedes añadir signos de interrogación (¿?).'],
     detail: ['Say a little more. What happened, or why?', 'Di un poco más. ¿Qué pasó o por qué?'],
-    moment: ['Use words from your opening.', 'Usa palabras de tu inicio.']
+    moment: ['Use words from your opening.', 'Usa palabras de tu inicio.'],
+    pause: ['Add / between the source and the fact, where you will pause.', 'Añade / entre la fuente y el dato, donde harás la pausa.']
   };
   const message = (reason, es, kind) => (SAY[reason === 'filler' && kind === 'question' ? 'fillerQuestion' : reason] || SAY.blank)[es ? 1 : 0];
 
@@ -132,10 +136,12 @@
   function book() {
     const hints = {}, prompts = {}, models = new Set();
     const add = (map, k, x) => { if (x) (map[k] = map[k] || new Set()).add(x); };
+    // A starter from another box, still unfilled, is unfinished here too. “¿Por qué?” stays a whole question.
+    const borrowed = x => { const all = bare(x); return !!all && Object.values(hints).some(set => [...set].some(h => parse(h).starters.some(s => { const y = s.flat(); return y.join(' ') === all && !y.every(z => ASKS.has(z)); }))); };
     return {
       ask(k, title, hint) { add(prompts, k, title); add(hints, k, hint); },
       line(x) { models.add(x); },
-      check: (k, value, o = {}) => check(value, { ...o, hints: [...(hints[k] || [])], prompts: [...new Set(Object.values(prompts).flatMap(set=>[...set]))], models: [...models] })
+      check: (k, value, o = {}) => borrowed(value) ? { ok: false, reason: 'unfinished' } : check(value, { ...o, hints: [...(hints[k] || [])], prompts: [...new Set(Object.values(prompts).flatMap(set=>[...set]))], models: [...models] })
     };
   }
 

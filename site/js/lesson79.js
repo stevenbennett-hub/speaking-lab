@@ -3944,6 +3944,8 @@ if(window.SL79){const sheet=document.createElement('style');sheet.textContent="#
  "u1-ethical-communication": {
   "num": "1.9",
   "terms": {
+   "credibility": ["m1-9-credibility-mateo","c02",false],
+   "ethics": ["m1-9-ethics-imani","c02",false],
    "plagiarism": [
     "m1-9-plagiarism-jordan",
     "c02",

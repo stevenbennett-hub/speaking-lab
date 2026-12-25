@@ -3541,6 +3541,9 @@
       if(L.id==="u1-symbols-and-meaning")L.title={en:"My virtual locker",es:"Mi casillero virtual"};
     }
     var voiceTitles={"u2-audience-analysis":{en:"Who’s in the Room?",es:"¿Quién te escucha?"},"u1-ethical-communication":{"en":"What makes someone a trustworthy speaker?","es":"¿Qué hace que confiemos en quien habla?"},"u1-speaking-way":{en:"PVLEGS: The Bulldog Speaking Way",es:"PVLEGS: La manera Bulldog de hablar"},"u1-delivery-fundamentals":{en:"Same Words, Different Meanings",es:"Mismas palabras, distintos significados"},"u1-speech-anxiety":{en:"What If I Get Nervous?",es:"¿Y si siento nervios?"},"u1-communication-barriers":{en:"Did My Message Get Through?",es:"¿Se entendió mi mensaje?"},"u1-transactional-communication":{en:"Are You Listening?",es:"¿Me estás escuchando?"},"u1-classroom-orientation": {"en": "Finding Your Voice", "es": "Encuentra tu voz"}, "u1-respectful-audience": {"en": "Same Words, Different Meanings", "es": "Mismas palabras, distintos significados"}};
+    function comicLink19(id,es){if(id!=='u1-communication-barriers'||!root.SLBuild?.preview||GL?.F?.path==='col')return '';
+      const q=new URLSearchParams(root.location.search);q.set('lang',es?'es':'en');q.set('dark',root.document.documentElement.dataset.theme==='dark'?'1':'0');
+      return '<li><a class="cm-maplink mw-link" href="communication-comics.html?'+view.esc(q.toString())+'">'+(es?'Cómics de comunicación':'Communication Comics')+'</a></li>'}
     function voiceNumber(id) {
       if(!root.SLBuild||!root.SLBuild.preview||!voiceTitles[id])return 0;
       if(id==='u1-classroom-orientation'&&new URLSearchParams(root.location.search).get('essentials')==='1')return 0;
@@ -4275,7 +4278,7 @@
           var done = x.r.complete, tag = done ? (es ? "Lección completa" : "Lesson complete") : e.viewed && !e.finished ? (es ? "En progreso" : "In progress") : e.finished ? (es ? "Tarjetas terminadas" : "Cards finished") : "";
           var t = x.L.title ? (es ? x.L.title.es || x.L.title.en : x.L.title.en) : x.lesson;
           if(Number(n)===6 && root.SLToday?.roster[x.lesson])t=root.SLToday.roster[x.lesson][0]+" · "+t;
-          return '<li><a class="cm-maplink mw-link' + (x.lesson === curId ? " is-current" : "") + '" href="#/concept/' + view.esc(x.lesson) + '"' + (x.lesson === curId ? ' aria-current="page"' : "") + ">" + view.esc(t) + (tag ? '<span class="cm-mapdate">' + tag + "</span>" : "") + "</a></li>";
+          return '<li><a class="cm-maplink mw-link' + (x.lesson === curId ? " is-current" : "") + '" href="#/concept/' + view.esc(x.lesson) + '"' + (x.lesson === curId ? ' aria-current="page"' : "") + ">" + view.esc(t) + (tag ? '<span class="cm-mapdate">' + tag + "</span>" : "") + "</a></li>"+comicLink19(x.lesson,es);
         }).join("");
         var more = [hasReview ? ["#/review/u" + n, es ? "Repaso del módulo" : "Module Review"] : null, ["#/unit/" + n + "/lessons", es ? "Lecciones y diarios" : "Lessons and journals"], ["#/unit/" + n + "/guide", es ? "Guía del módulo" : "Module guide"], ["#/unit/" + n + "/labs", es ? "Laboratorios y estudios" : "Labs and studios"]].filter(Boolean)
           .map(function (m) { return '<li><a href="' + m[0] + '">' + m[1] + "</a></li>"; }).join("");
@@ -4806,7 +4809,7 @@
           if (here[pid]) { var later = firstMeeting() && p.lesson !== DAY1.lesson, j = -1; GL.screens.forEach(function (s, n) { if (j < 0 && (!later && s.key === p.key && s.screen === "goals" || s.placement === pid)) j = n; });
             var on = GL.screens[GL.i] && (GL.screens[GL.i].placement ? GL.screens[GL.i].placement === pid : !later && GL.screens[GL.i].key === p.key);
             if (j >= 0 && cmLock(GL.screens[j])) return '<li><span class="cm-maplink is-locked" data-cm-locked="' + view.esc(p.lesson) + '"><span aria-hidden="true">🔒</span> ' + view.esc(name || p.lesson) + ' <span class="cm-tag">' + cmx("unlock80") + "</span></span></li>";
-            return '<li><button type="button" class="cm-maplink' + (later ? "" : " is-today") + (on ? " is-current" : "") + '" data-cm-go="' + j + '"' + (on ? ' aria-current="step"' : "") + ">" + prefix + view.esc(name || p.lesson) + (later && mapIndex>1 ? "" : '<span class="cm-tag">' + (later ? Lx("Up next", "Después") : cmx("today")) + "</span>") + (function () { try { var g0 = root.SLSkill && root.SLSkill.gate ? root.SLSkill.gate(p.lesson, GL.F.path) : null; return g0 && g0.required && g0.met ? ' <span class="cm-tag">' + cmx("completed") + "</span>" : ""; } catch (e0) { return ""; } })() + "</button></li>"; }   // TA6.1: today's lesson also shows Completed
+            return '<li><button type="button" class="cm-maplink' + (later ? "" : " is-today") + (on ? " is-current" : "") + '" data-cm-go="' + j + '"' + (on ? ' aria-current="step"' : "") + ">" + prefix + view.esc(name || p.lesson) + (later && mapIndex>1 ? "" : '<span class="cm-tag">' + (later ? Lx("Up next", "Después") : cmx("today")) + "</span>") + (function () { try { var g0 = root.SLSkill && root.SLSkill.gate ? root.SLSkill.gate(p.lesson, GL.F.path) : null; return g0 && g0.required && g0.met ? ' <span class="cm-tag">' + cmx("completed") + "</span>" : ""; } catch (e0) { return ""; } })() + "</button></li>"+comicLink19(p.lesson,lng()==="es"); }   // TA6.1: today's lesson also shows Completed
           if (!name) return '<li><span class="cm-maplink is-locked">' + cmx("soon") + "</span></li>";
           // TA6.1 (D3): every approved lesson of an open module is open for learning and review (no per-lesson date lock;
           // dated class pages keep their schedule). "Completed" = SkillScore 80 or a teacher's authorization (the gate).
@@ -4815,7 +4818,7 @@
           var recP = (loadP().placements || {})[pid] || {}, doneP = gg && gg.required !== false ? !!(gg && gg.required && gg.met && gg.by) : !!recP.finished;
           var qc = api.ccStatus(p.lesson).state;
           if (/^u1-/.test(p.lesson) && qc !== "none" && p.lesson!==DAY1.lesson) doneP = qc==="complete" || qc==="honored";
-          return '<li><a class="cm-maplink" href="#/concept/' + view.esc(p.lesson) + '">' + prefix + view.esc(name) + (doneP ? ' <span class="cm-tag">' + cmx("completed") + "</span>" : "") + "</a></li>";
+          return '<li><a class="cm-maplink" href="#/concept/' + view.esc(p.lesson) + '">' + prefix + view.esc(name) + (doneP ? ' <span class="cm-tag">' + cmx("completed") + "</span>" : "") + "</a></li>"+comicLink19(p.lesson,lng()==="es");
         }).join("") + "</ul>";
         // TA6.1 labels (D8, Spanish for fluent review): Current Module / Open for Learning and Review / Opens [date].
         var state = root.SLBeta && info.open && u.id > 1 ? Lx("Review draft", "Borrador para revisión") : isCur ? cmx("current") : info.open ? cmx("openLearn") : (info.at ? cmx("opens", { d: X.fmtAt ? X.fmtAt(info.at) : fmt(String(info.at).slice(0, 10)) }) : cmx("locked"));   // TA6.1 acceptance: one complete date format everywhere (weekday, date, release time)
