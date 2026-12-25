@@ -36,6 +36,7 @@
   "tests/rhetoric-week.test.mjs",
   "tests/release-allowlist.json",
   "tests/finish.test.mjs",
+    "tests/people-ids.test.mjs",
     "tests/writing-check.test.mjs",
     "tests/lesson-alignment.test.mjs",
   "tests/media-baseline.json",

@@ -304,7 +304,7 @@ body #app:has(>.cover78:not([hidden])){padding:0}
   root.SLCardChecks = { of: of, html: html, verdict: verdict, record: record, rec: rec, fastLimit: fastLimit, wordsIn: wordsIn, summary: summary, code: code, verify: verify, assignment: assignment, scoredOnly: scoredOnly, staged: staged, superseded: superseded, honored: honored, original: function (lid, cid) { var L = lessonCfg(lid); return !!(L && L.cards[cid]); }, endHtml: endHtml, wrapHtml: wrapHtml, ready: function (id) { var n = modOf(id); return n ? load(n) : null; }, KEY: KEY };
 })(window);
 
-</script><script>
+</script><script src="js/people-ids.js"></script><script>
 let es=false,n=0,answers={},left=30,timer=null,complete=false,token='';
 const T=(a,b)=>es?b:a, app=document.getElementById('app');
 function box(a,b,c='box'){return '<section class="'+c+'"><h2>'+a+'</h2>'+b+'</section>'}
@@ -334,7 +334,7 @@ function save(){
  const view={card20,flipped20,seen20,filter,group,groupName:sets[group][0],y:scrollY,top:document.querySelector('.people')?.scrollTop||0,
  expanded:[...document.querySelectorAll('.tile button[aria-expanded="true"]')].map(b=>Number(b.id.slice(6))),
  panels:[...document.querySelectorAll('article details')].map(d=>d.open)}
- const snapshot={coleman40:true,legacy39:true,num,resume29,editing28,purposeVersion:2,steps:8,n,es,answers,memory,complete,picks,notes,view}
+ const snapshot={coleman40:true,legacy39:true,num,resume29,editing28,purposeVersion:2,steps:8,n,es,answers,memory,complete,picks,people:SLPeople.ids(picks),notes,view}
  const data=JSON.stringify(snapshot);cache31[num]=data
  try{sessionStorage.setItem(key,data)}catch{}
  try{history.replaceState({...history.state,sl23:snapshot},'')}catch{}
@@ -360,7 +360,7 @@ function restore(){
  const v=state.answers[id]
  if(Number.isInteger(v)&&v>=0&&v<=([3,4,5,7].includes(id)?3:2))answers[id]=v
  }
- picks=[...new Set((state.picks||[]).filter(i=>Number.isInteger(i)&&people[i]))].slice(0,2)
+ picks=SLPeople.picks(state)
  notes=Object.fromEntries(Object.entries(state.notes||{}).filter(([k,v])=>typeof v==='string'))
  n=!plan&&state.n>2&&picks.length!==2?2:state.n;es=state.es===true;memory=state.memory
  if(n===0&&Number.isInteger(state.resume29?.step)&&state.resume29.step>0&&state.resume29.step<8)resume29=state.resume29
@@ -549,6 +549,7 @@ const people=[    { n: "Frederick Douglass", f: "rights", d: ["Escaped slavery a
     { n: "Madam C. J. Walker", f: "edu", d: ["Entrepreneur who built a hair-care business and became one of the first self-made women millionaires in America.", "Empresaria que creó un negocio de productos para el cabello y fue una de las primeras mujeres millonarias por esfuerzo propio en Estados Unidos."] },
 ].sort((a,b)=>a.n.localeCompare(b.n))
 let picks=[],notes={},filter=''
+SLPeople.order(people)
 function esc(x){return String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
 function area(k,label){return '<label class="entry">'+label+'<textarea rows="2" maxlength="550" oninput="notes[\''+k+'\']=this.value;save()">'+esc(notes[k]||'')+'</textarea></label>'}
 function refreshPicks(message){
