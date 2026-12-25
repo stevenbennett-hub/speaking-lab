@@ -2193,6 +2193,7 @@ export function prepare(site, { tag, commit, date }) {
   }
   alignLessons(site);
   connectWriting(site,commit);
+  installLessonThemes(site,commit);
   return { pages, result: check(site, { preview: true }) };
 }
 
@@ -2569,4 +2570,30 @@ function field(k,title,hint='',stems=[]){writingBook.ask(k,title,hint);for(const
  .replaceAll(/Usa al menos (dos palabras distintas|tres palabras o caracteres distintos) y completa los espacios\./g,'Completa el inicio o escribe tu propia respuesta.');
  if(!js.includes('const passes=')||!js.includes('!journalCheck(c,s.text).ok')||!js.includes('show.disabled=!passes()'))throw Error('Shared journal check did not attach');
  save(f,js);
+}
+
+function installLessonThemes(site,commit) {
+  if (!existsSync(join(site,'js/lesson-theme.js'))) return;
+  const pages = ['index','ad-detective','media-detective','finding-your-voice','locker55','communication-comics','speech-v43','why-speak-now','two-voices',
+    ...readdirSync(site).filter(n=>/^lesson\d+\.html$/.test(n)).map(n=>n.slice(0,-5))];
+  for (const name of pages) {
+    const path=join(site,name+'.html');
+    if (!existsSync(path)) continue;
+    let html=readFileSync(path,'utf8');
+    if (html.includes('js/lesson-theme.js?')) continue;
+    const legacy=['locker55','speech-v43','lesson25','lesson26'].includes(name);
+    // Connect the lesson's private render state before its first draw. No re-render on a theme change.
+    if(name==='media-detective'){
+      html=html.replace(/@media\(prefers-color-scheme:dark\)\{body(\{[^}]+\})\}/,':root[data-theme=dark] body$1');
+    } else if(name==='ad-detective'){
+      html=html.replace('function applyTheme(){','function applyTheme(){if(window.SLLessonTheme)return;');
+    } else if (!legacy && name!=='index') {
+      const start=/^(?:let (?:es=.*?,\s*)?dark=(?:qs|q)\.has\([^\n]+|(?:}else )?if\((?:params|qs)\.has\('dark'\)\)d\.dark=[^\n]+)/m;
+      if (!start.test(html)) throw Error('Missing theme binding in '+name);
+      html=html.replace(start,line=>line+'\n;window.SLLessonTheme?.bind(value=>{'+(line.includes(')d.dark=')?'d.dark':'dark')+'=value});');
+    }
+    if(name==='two-voices')html=html.replace("pref('lang',d.es?'es':'en');pref('theme',d.dark?'dark':'light');","pref('lang',d.es?'es':'en');");
+    const script='<script src="js/lesson-theme.js?v='+commit.slice(0,12)+'" data-page="'+name+'"'+(legacy?' data-legacy':'')+'></script>';
+    writeFileSync(path,html.replace(/<title[ >]/i,match=>script+match));
+  }
 }
