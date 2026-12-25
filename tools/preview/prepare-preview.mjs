@@ -9,6 +9,7 @@
 //      longer added to the public preview; its files are not in this release);
 //   4. then runs the pre-publication check (tools/preview/prepublish-check.mjs --preview) and fails on any problem.
 // The Canvas safeguard (D4) and name badges until likeness approval (D2) are already in the site code and data.
+import { applyControls } from './lesson-controls.mjs';
 import { runInNewContext } from "node:vm";
 import { rmSync, readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -2147,6 +2148,7 @@ export function prepare(site, { tag, commit, date }) {
       writeFileSync(file,script);
     }
   }
+  applyControls(site);
   return { pages, result: check(site, { preview: true }) };
 }
 
