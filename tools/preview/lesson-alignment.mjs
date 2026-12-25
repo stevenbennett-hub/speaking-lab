@@ -198,4 +198,114 @@ ${m}`);
     swap("</script><script>(function listen(){", "SLWriting.feedback({root:$('app'),es:()=>es,test:k=>k==='asked'||k==='r'?test(k):{ok:true},kind:k=>k==='asked'?'question':'response'})\n</script><script>(function listen(){");
     write(file, s);
   }
+  installHeritage(site);
+}
+
+function heritageFile(name) {
+ return readFileSync(new URL('./heritage/'+name,import.meta.url),'utf8');
+}
+// Freeze the original sl30 index order. The profile gallery uses a different order.
+const plannerSource='const hpOld='+heritageFile('legacy-names.json')+',hpRoster=hpOld;\n'+heritageFile('planner.js');
+const practiceSource=heritageFile('practice.js');
+const researchSource=heritageFile('research.js');
+function installHeritage(site) {
+ const patch=(file,fn)=>{let path=join(site,file);if(!existsSync(path))return;let html=readFileSync(path,'utf8');if(html.includes('<!--hp215-->'))return
+ let change=(a,b)=>{if(typeof a==='string'&&!html.includes(a))throw Error(file+' missing '+a.slice(0,55));html=html.replace(a,()=>b)}
+ fn(change);writeFileSync(path,html.replace('</html>','<!--hp215--></html>'))}
+ patch('my-speeches.html',r=>{
+ r('<script src="js/speech-word.js"', '<script src="js/heritage-data.js?v=215"></script><script src="js/speech-word.js"')
+ r("Object.defineProperty(db,'3',{get(){return db[semesterKey]},set(v){db[semesterKey]=v}});",`
+const hpKey='slpreview:heritage-planner:v1:'+semesterKey
+let hpRaw=null,hpData,hpFault=false
+try{hpRaw=localStorage.getItem(hpKey);hpData=hpRaw===null?(db[semesterKey]?JSON.parse(JSON.stringify(db[semesterKey])):undefined):JSON.parse(hpRaw)
+if(hpData!==undefined&&(!hpData||typeof hpData!=='object'||Array.isArray(hpData)))throw Error('draft')
+}catch{hpFault=true;hpData=undefined}
+Object.defineProperty(db,'3',{get(){return hpData},set(v){hpData=v}})
+function hpSave(){
+ try{
+ if(hpFault||localStorage.getItem(hpKey)!==hpRaw)throw Error('changed')
+ const raw=JSON.stringify(hpData);localStorage.setItem(hpKey,raw);hpRaw=raw;ok=true
+ }catch{ok=false}
+ if($('#status'))$('#status').textContent=statusText()
+}
+`)
+
+ r('function save(){try{','function save(){if(n===3)return hpSave();try{')
+ r("function go(i,tab=0){","function go(i,tab=0){if(i===3&&(!Number.isInteger(tab)||tab<0||tab>8))tab=0;")
+ r('Saving unavailable. Download a copy.','Save unavailable or changed in another tab. Download this draft before reloading.')
+ r("if(t===5&&running)","if((n===3?t===6:t===5)&&running)")
+ r('d.tab=t;db.last=n;', 'if(n===3)d.hpStep=t;else d.tab=t;db.last=n;')
+ r("let last=db.last,foot=", "if(n===3){$('main').innerHTML=hpScreen();tick();return}\nlet last=db[3]?.hpStep!=null&&db.last==null?3:db.last,foot=")
+ r("+db[last].tab+", "+(last===3?db[3].hpStep||0:db[last].tab)+")
+ r("let name=names()[i];","let name=i===3?hpTitle():names()[i];")
+ r("i===3?L(' Speech',''):L(' Speaking','')","i===3?'':L(' Speaking','')")
+ r("let count=data[i].req.filter","let count=i===3?hpDone(db[3]):data[i].req.filter")
+ r("+(count?'<small>'", "+(i===3?'<small>'+months()[term]+' · '+count+'/9 '+H('stages checked|etapas marcadas')+'</small><div class=marks><div style=\"width:'+count/9*100+'%\"></div></div>':count?'<small>'")
+ r("+(db[i]?.tab||0)+", "+(i===3?db[3]?.hpStep||0:db[i]?.tab||0)+")
+ r(/\nrender\(\)\s*<\/script>/,'\n'+plannerSource+'\n</script>')
+ })
+ patch('speech-v43.html',r=>{
+ r("if(plan&&n<7)return planning()", "")
+ r("if(complete)return grid(box(T('Lesson complete'", "if(complete&&n===7)return grid(box(T('Lesson complete'")
+
+ r('function lesson79(){',practiceSource+'\nfunction lesson79(){\nif(n<7&&(plan||n>=2))return hpPractice()')
+ r('function content(){return lesson79()', "function content(){return lesson79()+(n===7?hpBridge():'')")
+ r("if(!plan&&i>2&&picks.length!==2)i=2","")
+ r("!plan&&dest>2&&picks.length!==2?2:dest","dest")
+ r("!plan&&state.n>2&&picks.length!==2?2:state.n","state.n")
+ r("if(backState&&(!plan&&backState.n>2?picks.length===2:true))","if(backState)")
+ r("if(plan&&!picks.length)picks=(prior.picks||[]).filter(i=>people[i])","")
+ r("if(!plan&&n===2){document.getElementById('find').value=filter;searchPeople(filter)}","")
+ r("if(!plan&&n===2){\n  for(const i of resumeView.expanded", "if(!plan&&n===2&&document.querySelector('.people')){\n  for(const i of resumeView.expanded")
+
+ r("for(let id of [1,3,4,5,6,7,8,9])","for(let id of [1,2,3,4,5,6,7,8,9])")
+ r(/let req=n===7\?\[8,9\].*?req.every\(k=>answers\[k\]!=null\);/,"let req=n===7?[8,9]:plan?(n===1?[1]:n===2?[3,4,5,7]:n===3?[6]:[]):n===0?[1]:n===3?[2]:n===4?[3]:[],ready=req.every(k=>answers[k]!=null);")
+ r(/ready\?'':plan&&n===0\?L\(.*?:T\('Make a choice for each question\.'/,"ready?'':T('Make a choice for each question.'")
+ r("let req=n===7?", `titles= (plan?['Can I say that?|¿Puedo decir eso?','What does the evidence show?|¿Qué demuestran los datos?','Sort the evidence|Clasifica las pruebas','What lasts?|¿Qué perdura?','One central idea|Una idea central','Preview the points|Anticipa los puntos','Try it aloud|Practica en voz alta']:['Narrow your topic|Delimita tu tema','Words you’ll use|Palabras clave','Topic to purpose|Del tema al propósito','Focus the purpose|Precisa el propósito','Ask a research question|Haz una pregunta de investigación','Practice with a new story|Practica con otra historia','Try it with a partner|Practica en pareja']).map(L).concat(titles[7])
+let req=n===7?`)
+ r("In February, you’ll give a 3–5 minute informative speech for Black History Month.|En febrero darás un discurso informativo de 3 a 5 minutos para el Mes de la Historia Afroamericana.","Maya has three minutes for a practice speech. Listen for the problem with her topic.|Maya tiene tres minutos para practicar un discurso. Identifica el problema con su tema.")
+ r(/I can choose a person and a backup[^']+/,'I can narrow a topic to one purpose and a research question.|Puedo delimitar un tema y formular un propósito y una pregunta de investigación.')
+ r(/I can tell a partner why I chose this person[^']+/,'I can explain my focus to a partner and revise it.|Puedo explicar mi enfoque a otra persona y mejorarlo.')
+ r(/p\(plan\?L\('Keep your copy of the slides.*?\)\),'hero'/,"p(T('Your practice stays here. Your project is in My Speeches.','Tu práctica se guarda aquí. Tu proyecto está en Mis discursos.')),'hero'")
+ r("Start 2.4 · Build your speech plan|Empezar 2.4 · Planifica tu discurso","Start 2.4 · Can I say that?|Empezar 2.4 · ¿Puedo decir eso?")
+ r(/const ask=plan\?T\('How do your three main points.*?\n/,"const ask=plan?T('How can you check that a detail supports your main idea?','¿Cómo verificas que un detalle respalda tu idea central?'):T('How did a narrower purpose help you ask a better question?','¿Cómo te ayudó un propósito más preciso a formular una mejor pregunta?')\n")
+ r(/\(\(plan&&picks.length\)\|\|picks.length>=2\)\?export30\(\):picks.map\(i=>people\[i\].n\).join\('.*?'\)/,"''")
+ r(/fieldText\(notes,Object.keys\(notes\).filter\(k=>!k.startsWith\('why'\).*?\)\)\)/,"fieldText(notes,Object.keys(notes).filter(k=>k.startsWith('skill215_')||k==='reflection79'))")
+ r(/"2\.3": \{"t": \["Discover Your Person".*?"size": 8\}/,JSON.stringify({"2.3":{t:["Narrow your topic","Delimita tu tema"],pic:"media/art/m1/maya-presents-960.webp",alt:["Maya","Maya"],r:[["I narrow a topic to one purpose.","I share a research question."],["Delimito un tema y defino un propósito.","Comparto una pregunta de investigación."]],size:8}}).slice(1,-1))
+ r('"Build Your Speech Plan", "Planifica tu discurso"','"Can I say that?", "¿Puedo decir eso?"')
+ })
+ for(let j of [5,6])patch('lesson2'+j+'.html',r=>{
+ r("function page(){switch(s.k){",(j===6?researchSource+'\n':'')+"function page(){"+(j===6?"if(s.k>=3&&s.k<=6)return hpResearch();":"")+"switch(s.k){")
+ r("+page()+'<footer>'",`+page()+(s.k===7?'<p><a class="link" href="my-speeches.html'+courseQuery()+'&amp;planner=heritage&amp;stage=3">'+T('My Speeches · Heritage Speech Planner →','Mis discursos · Planificador de herencia cultural →')+'</a></p>':'')+'<footer>'`)
+ if(j===6){
+ r(/function allowed\(\)\{[^\n]+/,"function allowed(){return s.k===1?s.answers[0]!=null:s.k>=3&&s.k<=6?ready('lab215'+(s.k-3)):true}")
+ r(/function lock\(\)\{if\(s.k===4\).*?;if\(D\('next'\)\)/,"function lock(){if(D('next'))")
+ r("Choose a person, finish your question and add a keyword.","Add search terms for the library question.")
+ r("Elige a alguien, completa tu pregunta y añade una palabra clave.","Añade palabras clave para la pregunta sobre la biblioteca.")
+ r(/function textNotes\(\)\{[^\n]+/,"function textNotes(){return [0,1,2,3].map(i=>L(titles[i+3])+'\\n'+note('lab215'+i)).join('\\n\\n')}")
+ r(' You can reconnect your 2.4 plan in Step 4.','')
+ r(' Podrás recuperar tu plan de 2.4 en el paso 4.','')
+ r("draw();restorePlace()","draw()")
+ r("Find a new source|Busca una fuente nueva","Compare results|Compara los resultados")
+ }
+ })
+ for (const name of readdirSync(join(site,'js')).filter(x=>/^beta(-[a-f0-9]+)?\.js$/.test(x))){
+ const f=join(site,'js',name),s=readFileSync(f,'utf8')
+ writeFileSync(f,s.replaceAll('Discover Your Person','Narrow Your Topic').replaceAll('Descubre a tu protagonista','Delimita tu tema').replaceAll('Build Your Speech Plan','Can I Say That?').replaceAll('Planifica tu discurso','¿Puedo decir eso?'))
+ }
+ const path=join(site,'js','lesson79.js')
+ if(existsSync(path)){
+ const js=readFileSync(path,'utf8')
+ if(!js.includes('hpLink215'))writeFileSync(path,js.replace("const assigned=box.querySelector('.lr-assigned');",()=>`
+ if(end&&id.startsWith('u2-')){
+  const hpLink215=add(top,'a',t('Apply this skill later · Heritage Speech Planner →','Aplica esta habilidad después · Planificador de herencia cultural →'))
+  const params=new URLSearchParams(location.search)
+  params.set('lang',o.lang);params.set('planner','heritage')
+  params.set('stage',({'2.1':1,'2.2':7,'2.7':5,'2.8':5,'2.9':4,'2.10':4,'2.11':3})[c.num]||1)
+  hpLink215.href='my-speeches.html?'+params.toString()
+ }
+ const assigned=box.querySelector('.lr-assigned');`).replace("const field=add(area,'textarea');field.id='journal79';",()=>`
+ if(id.startsWith('u2-'))add(area,'p',t('Use the lesson example for practice. Save your presentation work in My Speeches.','Practica con el ejemplo de la lección. Guarda el trabajo de tu presentación en Mis discursos.'))
+ const field=add(area,'textarea');field.id='journal79';`))
+ }
 }
