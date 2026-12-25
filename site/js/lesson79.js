@@ -2973,12 +2973,15 @@ function status(id){
  const s=read(id),c=catalog[id],num=c?.num||'1.3';
  return {state:s.code?'complete':earned(id)?'honored':total(s)?'partial':'todo',answered:total(s),n:2,right:s.right||0,where:num};
 }
+// Unit 6 code prefixes belong to the lesson, not its place in the list. Renumbering a lesson never changes its code.
+const codeIds={'u6-understanding-persuasion':'M6L03','u6-ethos-pathos-logos':'M6L04','u6-debatable-question':'M6L05','u6-claim-arguments':'M6L06','u6-evidence-map':'M6L07','u6-sound-reasoning':'M6L08','u6-fallacies-ads':'M6L09','u6-persuasive-slides':'M6L12','u6-counterargument':'M6L13','u6-persuasive-closing':'M6L14','u6-persuasive-rehearsal':'M6L15','u6-ad-social-pressure':'M6L10','u6-ad-ethical-persuasion':'M6L11'};
 function generate(c,s){
  if(total(s)!==2||!valid(s.text)||c.cases&&(!s.tried||!c.cases.every(n=>s.cases?.[n])))return false;
  const [m,n]=c.num.split('.');
  s.right=c.qs.filter((q,i)=>q[2]===s.a[i]).length;
  const fast=(s.fast||[]).filter(Boolean).length;
- s.code=w.SLCardChecks.code('M'+m+'L'+n.padStart(2,'0'),{n:2,answered:2,right:s.right,fast,flag:fast===2});
+ const own=Object.keys(codeIds).find(id=>catalog[id]===c);
+ s.code=w.SLCardChecks.code(own?codeIds[own]:'M'+m+'L'+n.padStart(2,'0'),{n:2,answered:2,right:s.right,fast,flag:fast===2});
  return true;
 }
 const caseBuild=encodeURIComponent(w.SLBuild.build?.commit||'paired-1');

@@ -26,7 +26,8 @@
   "tests/tools/learn-lib.mjs",
   "tests/browser/preview_rc9.py",
   "tools/preview/prepare-preview.mjs",
-  "tools/preview/prepublish-check.mjs", "tools/preview/stage-prototype-audio.mjs",
+  "tools/preview/prepublish-check.mjs",
+    "tools/preview/lesson-alignment.mjs", "tools/preview/stage-prototype-audio.mjs",
   "site",
   "tests/release.test.mjs",
   "tests/ad-recovery.test.mjs",
@@ -35,6 +36,8 @@
   "tests/rhetoric-week.test.mjs",
   "tests/release-allowlist.json",
   "tests/finish.test.mjs",
+    "tests/writing-check.test.mjs",
+    "tests/lesson-alignment.test.mjs",
   "tests/media-baseline.json",
   ".github/workflows/deploy.yml",
   "RELEASE_NOTES.md"

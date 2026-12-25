@@ -17,26 +17,27 @@ textarea,input[type=text]{width:100%;display:block;min-height:94px;resize:vertic
 <body><div class="wrap"><header><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Speak Up</b></div><div class="tools"><button id="mode"></button><button id="lang"></button></div></header>
 <div id="storage" role="status"></div><div class="bar"><button id="overview" class="quiet"></button><span id="status"></span></div><div class="track" aria-hidden="true"><div id="progress"></div></div>
 <main id="app"></main><div class="end"><button id="restart" class="quiet"></button><a id="home" target="_top" href="index.html#/m1beta"></a></div></div>
-<script>
+<script src="js/writing-check.js"></script><script>
 const pics=["media/conversations/portraits/jordan.webp", "media/conversations/portraits/maya.webp", "media/conversations/portraits/imani.webp", "media/conversations/portraits/mateo.webp", "media/learn-studio/benefits181.webp"], names=['Jordan','Maya','Imani','Mateo'], $=id=>document.getElementById(id);
 const t=(a,b)=>es?b:a,esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function save(){queueMicrotask(report);s.step=step;s.es=es;s.dark=dark;try{localStorage.setItem(key,JSON.stringify(s))}catch{available=false}
 const tools=$('workTools');if(tools){tools.hidden=available&&step!==9;$('copy').textContent=s.done?t('Copy all my work','Copiar todo mi trabajo'):t('Copy my work','Copiar mi trabajo')}
 $('status').textContent=available?t('Saved on this device','Guardado aquí'):'';
 $('storage').textContent=available?'':t('Storage is unavailable. Keep this page open and copy your work before leaving.','No se puede guardar. Mantén la página abierta y copia tu trabajo antes de salir.')}
-function talk(i,en,sp){return '<div class="talk"><img src="'+pics[i]+'" alt=""><p><b>'+names[i]+'</b>'+t(en,sp)+'</p></div>'}
+function talk(i,en,sp){W_.line(t(en,sp));return '<div class="talk"><img src="'+pics[i]+'" alt=""><p><b>'+names[i]+'</b>'+t(en,sp)+'</p></div>'}
 function photo(i,en,sp){return '<img class="photo" src="'+pics[i]+'" alt="'+t(en,sp)+'">'}
 function block(cls,title,body){return '<div class="'+cls+'"><b>'+title+'</b>'+body+'</div>'}
-function field(key,title,hint=''){return '<label class="field"><b>'+title+'</b><small>'+hint+' '+t('Write in any language. Add at least three different words of your own.','Escribe en cualquier idioma. Añade al menos tres palabras distintas con tus propias ideas.')+'</small><textarea dir="auto" data-key="'+key+'" id="'+key+'" rows="3" aria-describedby="error-'+key+'">'+esc(s[key])+'</textarea><span class="error" id="error-'+key+'" aria-live="polite"></span></label>'}
+function field(key,title,hint=''){W_.ask(key,title,hint);return '<label class="field"><b>'+title+'</b><small>'+hint+' '+t('Write in any language.','Escribe en cualquier idioma.')+'</small><textarea dir="auto" data-key="'+key+'" id="'+key+'" rows="3">'+esc(s[key])+'</textarea></label>'}
 function fold(title,inside){return '<details><summary>'+title+'</summary><p>'+inside+'</p></details>'}
 function choice(key,ask,opts,right,why){
  let picked=s[key],answered=picked!=null,correct=picked===right;
  return '<section class="quiz"><h3>'+ask+'</h3><div class="stack">'+opts.map((opt,i)=>'<button data-choice="'+key+'" data-n="'+i+'" aria-pressed="'+(picked===i)+'" '+(answered&&(key==='a'||key==='b')?'disabled style="opacity:1"':'')+'>'+(picked===i&&correct?'✓ ':'')+opt+'</button>').join('')+'</div><div id="feedback'+key+'" tabindex="-1" role="status" class="reason">'+(answered?block(correct?'note':'warn',correct?t('Yes.','Así es.'):(key==='a'||key==='b')?t('Not quite.','No exactamente.'):t('Look again.','Fíjate bien.'),(correct?'':t('Best answer: ','Mejor respuesta: ')+opts[right]+(/[.!?…][”’»"']?$/u.test(opts[right].trim())?' ':'. '))+why):'')+'</div></section>'
 }
 const key='slpreview:listening14-v2',qs=new URLSearchParams(location.search)
-let available=true,s={}
-try{s=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{available=false}
-let es=qs.has('lang')?qs.get('lang')==='es':!!s.es,dark=qs.has("dark")?qs.get("dark")==="1":!!s.dark,step=s.step||1,began=0
+const W=SLWriting,LESSON='u1-transactional-communication',KEYS=['notice','clarify','adjust','asked','reply','learned','changed','reflection'],W_=W.book(),kind=k=>k==='asked'?'question':'response'
+// An unreadable draft is set aside, not overwritten. Finished work keeps counting while it is unchanged.
+let {state:s,available,recovered}=W.load(key);W.keep(s,KEYS)
+let es=qs.has('lang')?qs.get('lang')==='es':!!s.es,dark=qs.has("dark")?qs.get("dark")==="1":!!s.dark,step=Math.min(9,Math.max(1,Math.trunc(+s.step)||1)),began=0
 const p=(a,b)=>'<p>'+t(a,b)+'</p>',h=(a,b)=>'<h2>'+t(a,b)+'</h2>'
 const titles=[['Are You Listening?','¿Me estás escuchando?'],['A clue, not a conclusion','Una pista, no una conclusión'],['Two ways to picture communication','Dos modelos de comunicación'],['Trace the exchange','Sigue el intercambio'],['Encoding and decoding','Codificar y decodificar'],['Read the room','Interpreta las señales'],['Quick Check','Comprobación rápida'],['Share a locker story','Comparte una historia de tu casillero'],['What changed?','¿Qué cambió?']]
 const eq=()=>t('How do speakers and listeners work together to create meaning?','¿Cómo colaboran quienes hablan y quienes escuchan para construir el significado?')
@@ -109,7 +110,7 @@ talk(3,'“You looked puzzled, so I’ll add that my mom handed me the key that 
 field('adjust',s.solo?t('What question did you imagine, and what detail did you add?','¿Qué pregunta imaginaste y qué detalle añadiste?'):t('What feedback did you receive and how did you adjust?','¿Qué reacción recibiste y cómo ajustaste tu relato?'),s.solo?t('I imagined… I added…','Imaginé… Añadí…'):t('When I noticed… I added…','Cuando noté… añadí…'))+
 field('asked',s.solo?t('What else would you ask Mateo?','¿Qué más le preguntarías a Mateo?'):t('What follow-up did you ask?','¿Qué pregunta de seguimiento hiciste?'),t('You said… How did…?','Dijiste… ¿Cómo…?'))+
 (s.solo?field('reply',t('How might Mateo respond?','¿Cómo podría responder Mateo?'),t('He might say…','Tal vez diría…'))+tick('practice','I practiced both roles independently or used approved supports.','Practiqué ambos papeles por mi cuenta o usé los apoyos autorizados.'):tick('practice','We each told a story, listened and asked a question or used approved supports.','Cada uno contó una historia, escuchó e hizo una pregunta o usó los apoyos autorizados.'))
-case 9:return ask()+block('info',t('Your follow-up','Tu pregunta de seguimiento'),esc(s.asked))+journal().map(([k,q,hint])=>field(k,q,hint)).join('')+
+case 9:return ask()+block('info',t('Your follow-up','Tu pregunta de seguimiento'),'<span data-own>'+esc(s.asked)+'</span>')+journal().map(([k,q,hint])=>field(k,q,hint)).join('')+
 p('In 1.5 you’ll explore what gets in the way of understanding. For now, finish to get your code. Copy your work and paste it into your Canvas journal when assigned. Nothing is sent automatically.','En 1.5 explorarás qué dificulta la comprensión. Ahora termina para obtener tu código. Copia tu trabajo y pégalo en el diario de Canvas cuando se te indique. Nada se envía automáticamente.')+
 '<button class="primary" id="finish">'+t('Finish lesson','Terminar la lección')+'</button><div id="result" role="status"></div>'
 }}
@@ -117,84 +118,32 @@ function journal(){return [
 ['learned',s.solo?t('What did Mateo’s answer teach you? Include one detail.','¿Qué aprendiste de la respuesta de Mateo? Incluye un detalle.'):t('What did you learn from your partner? Include one detail.','¿Qué aprendiste de tu compañero? Incluye un detalle.'),t('I learned that…','Aprendí que…')],
 ['changed',t('How did that add to or change your thinking?','¿Cómo amplió o cambió esa idea tu forma de pensar?'),t('I used to think… Now…','Antes pensaba… Ahora…')],
 ['reflection',eq(),t('Use an example. While I was speaking…','Usa un ejemplo. Mientras hablaba…')]]}
-const norm=x=>String(x||'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}]/gu,'')
-const tokens=x=>String(x||'').normalize('NFC').toLowerCase().match(/\p{L}[\p{L}\p{M}]*/gu)||[]
-const stems={
- notice:['Maya saw','It might mean','Maya vio','Podría significar','I noticed','One possibility is','Noté','Una posibilidad es'],
- clarify:['What I miss is','Lo que extraño es'],
- adjust:['When I noticed','I added','Cuando noté','Añadí','I imagined','Imaginé'],
- asked:['You said','How did','Dijiste','Cómo'],reply:['He might say','Tal vez diría'],
- learned:['I learned that','Aprendí que'],changed:['I used to think','Now','Antes pensaba','Ahora'],
- reflection:['Use an example','While I was speaking','Usa un ejemplo','Mientras hablaba']
-}
-const examples=[
- 'How do speakers and listeners work together to create meaning?',
- '¿Cómo colaboran quienes hablan y quienes escuchan para construir el significado?',
- 'I put this camera in my virtual locker because it reminds me of my uncle.',
- 'Puse esta cámara en mi casillero virtual porque me recuerda a mi tío.',
- 'Oh, I should explain. He gave it to me, and now I notice small things.',
- 'Ah, te cuento por qué. Él me la regaló y ahora me fijo en los pequeños detalles.',
- 'I thought Jordan knew why I chose the camera. Then I noticed his face.',
- 'Pensé que Jordan sabía por qué elegí la cámara. Entonces vi su expresión.',
- 'I was wondering whether that was your uncle’s camera. Now I get why it matters.',
- 'Me preguntaba si la cámara era de tu tío. Ahora entiendo por qué es importante.',
- 'Jordan tilts his head.','Jordan inclina la cabeza.',
- 'I really miss home.','Extraño mucho mi hogar.','Me too. I miss my old room.','Yo también. Extraño mi cuarto de antes.',
- 'I miss everyone talking at once around my grandma’s table.','Extraño que todos hablaran a la vez en la mesa de mi abuela.',
- 'My key reminds me of the first day I walked home on my own.','Mi llave me recuerda el primer día que volví solo a casa.',
- 'Mi llave me recuerda el primer día que volví a casa sin compañía.',
- 'What made that day memorable?','¿Qué hizo especial ese día?','¿Qué hizo que recordaras ese día?',
- 'I finally felt trusted. Is it clear why?','Por fin sentí que confiaban en mí. ¿Queda claro por qué?',
- 'You looked puzzled, so I’ll add that my mom handed me the key that morning.',
- 'Te vi con cara de duda, así que añado que mi mamá me dio la llave esa mañana.'
-].flatMap(line=>line.split(/[.!?]+/)).map(tokens).filter(words=>words.length>=3)
- .map(words=>' '+words.join(' ')+' ')
-const starterOnly=new Set(Object.values(stems).flat().map(norm))
-const plain=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC')
-const phrase=x=>' '+tokens(plain(x)).join(' ')+' '
-// Remove longer models before overlapping starters. Keep the student's original text for Canvas.
-const remove=[...examples,
- 'everyone talking at once around my grandma’s table','que todos hablaran a la vez en la mesa de mi abuela',
- 'finally felt trusted','por fin sentí que confiaban en mí',
- ...Object.values(stems).flat().filter(x=>tokens(x).length>1),'Añadí','Imaginé'
-].map(phrase).sort((a,b)=>b.length-a.length)
-function ownWords(k,value){
- let answer=phrase(value)
- for(const line of remove)while(answer.includes(line))answer=answer.replace(line,' ')
- return answer.replace(/ what (?:\S+ ){0,2}made (?:\S+ )?(?:that|the) (?:\S+ )?day (?:\S+ )?memorable /gu,' ')
-  .replace(/ que (?:\S+ )?hizo (?:\S+ )?especial (?:\S+ )?ese (?:\S+ )?dia /gu,' ').trim()
-}
-const finishMessage=()=>t('Add at least three different words of your own beyond the starter or example.','Añade al menos tres palabras distintas que no sean del ejemplo ni del inicio de la oración.')
-function valid(k){
- const value=s[k]||''
- if(starterOnly.has(norm(value))||/___|asdf|qwerty/i.test(value))return false
- const x=ownWords(k,value),n=norm(x)
- if(['idontknow','nose'].includes(n))return false
- if(/[\p{Script=Myanmar}\p{Script=Lao}\p{Script=Han}\p{Script=Katakana}\p{Script=Hiragana}\p{Script=Thai}\p{Script=Khmer}]/u.test(x))return new Set(n).size>=4
- const words=(x.match(/\p{L}[\p{L}\p{M}]*/gu)||[]).filter(w=>!/^(.)(?:\1)+$/u.test(w)&&!['ok','okay','test','abc'].includes(w))
- return new Set(words).size>=3&&words.some(w=>w.length>1)
-}
-function distinct(keys){return keys.every(valid)&&new Set(keys.map(k=>norm(ownWords(k,s[k])))).size===keys.length}
+const PEERS=k=>['learned','changed','reflection'].includes(k)?['learned','changed','reflection']:s.solo?['adjust','asked','reply']:['adjust','asked']
+// The same check as every Module 1 and Unit 6 lesson. It explains what to fix, field by field.
+function test(k,alone){return W.kept(s,k)?{ok:true}:W_.check(k,s[k],{kind:kind(k),peers:alone?[]:PEERS(k).filter(o=>o!==k&&KEYS.indexOf(o)<KEYS.indexOf(k)).map(o=>s[o])})}
+const valid=k=>test(k).ok
+const distinct=keys=>keys.every(valid)
+function prime(){const was=[es,step,s.solo];try{for(es of [false,true])for(s.solo of [false,true])for(step=1;step<=9;step++)content()}catch{}[es,step,s.solo]=was;if(was[2]===undefined)delete s.solo}
 const allFlipped=()=>[0,1,2,3,4,5].every(j=>s['seen'+j])
 function pass(n){return [false,s.goal===1,valid('notice')&&s.reveal,s.viewed&&s.signal===0,allFlipped()&&(s.feedbackTerm===1||s.priorCredit&&s.feedbackTerm==null),valid('clarify')&&s.repair,s.confused===1&&s.interest===0&&s.away===1,s.a!=null&&s.b!=null,s.practice&&distinct(s.solo?['adjust','asked','reply']:['adjust','asked']),distinct(['learned','changed','reflection'])][n]}
 function ready(){return Array.from({length:9},(_,i)=>i+1).every(pass)}
-function output(){return ['1.4 · '+t(...titles[0]),s.done?t('Your Canvas code','Tu código de Canvas')+' · '+s.code:t('Draft','Borrador'),s.solo?t('Independent practice','Práctica individual'):t('Partner practice','Práctica en pareja'),...[[ 'notice',t('Observation','Observación')],['clarify',t('Clarification','Aclaración')],['adjust',t('Feedback and adjustment','Reacción y ajuste')],['asked',t('Follow-up','Pregunta de seguimiento')],...(s.solo?[['reply',t('Possible reply','Posible respuesta')]]:[]),...journal()].map(([k,q])=>q+'\n'+(s[k]||''))].join('\n\n')}
+const earlierWork=()=>{const old=W.earlier(LESSON);return old&&old.code!==s.code?[t('Earlier version of this lesson','Versión anterior de esta lección')+' · '+old.code+(old.text?'\n'+old.text:'')]:[]}
+function output(){return ['1.4 · '+t(...titles[0]),s.done?t('Your Canvas code','Tu código de Canvas')+' · '+s.code:t('Draft · not finished','Borrador · sin terminar')+(s.earned&&s.code?'\n'+t('Code already earned','Código ya obtenido')+' · '+s.code:''),...earlierWork(),s.solo?t('Independent practice','Práctica individual'):t('Partner practice','Práctica en pareja'),...[[ 'notice',t('Observation','Observación')],['clarify',t('Clarification','Aclaración')],['adjust',t('Feedback and adjustment','Reacción y ajuste')],['asked',t('Follow-up','Pregunta de seguimiento')],...(s.solo?[['reply',t('Possible reply','Posible respuesta')]]:[]),...journal()].map(([k,q])=>q+'\n'+(s[k]||''))].join('\n\n')}
 function gate(){
- let hint=[null,['Choose what you will practice.','Elige lo que vas a practicar.'],['Write your idea, then reveal Jordan’s response.','Escribe tu idea y descubre la respuesta de Jordan.'],['View both models and check your answer.','Mira ambos modelos y comprueba tu respuesta.'],allFlipped()?['Choose the term for Jordan’s response.','Elige el término que describe la respuesta de Jordan.']:['Flip each of the six cards.','Voltea las seis tarjetas.'],['Write a clarification, then compare it with Imani’s.','Escribe una aclaración y compárala con la de Imani.'],['Try all three and use the feedback to revise.','Prueba las tres y revisa tus respuestas.'],['Answer both questions.','Responde ambas preguntas.'],['Use your own words, give different responses and confirm practice.','Usa tus propias palabras, da respuestas distintas y confirma la práctica.'],['Write three different responses.','Escribe tres respuestas distintas.']]
- for(const el of document.querySelectorAll('textarea[data-key]')){
-  const invalid=el!==document.activeElement&&!!el.value.trim()&&!valid(el.dataset.key)
-  el.setAttribute('aria-invalid',String(invalid))
-  const error=$('error-'+el.dataset.key),message=invalid?finishMessage():''
-  if(error.textContent!==message)error.textContent=message
- }
+ let hint=[null,['Choose what you will practice.','Elige lo que vas a practicar.'],['Write your idea, then reveal Jordan’s response.','Escribe tu idea y descubre la respuesta de Jordan.'],['View both models and check your answer.','Mira ambos modelos y comprueba tu respuesta.'],allFlipped()?['Choose the term for Jordan’s response.','Elige el término que describe la respuesta de Jordan.']:['Flip each of the six cards.','Voltea las seis tarjetas.'],['Write a clarification, then compare it with Imani’s.','Escribe una aclaración y compárala con la de Imani.'],['Try all three and use the feedback to revise.','Prueba las tres y revisa tus respuestas.'],['Answer both questions.','Responde ambas preguntas.'],['Complete each answer and confirm your practice.','Completa cada respuesta y confirma la práctica.'],['Answer all three questions. Then finish for your code.','Responde las tres preguntas. Luego termina para obtener tu código.']]
  $('hint').textContent=pass(step)?'':t(...hint[step])
- if($('next'))$('next').disabled=!pass(step)
+ $('next')?.setAttribute('data-wait',!pass(step))
  $('copy').textContent=s.done?t('Copy all my work','Copiar todo mi trabajo'):t('Copy my work','Copiar mi trabajo')
  if(step===9){
- $('finish').hidden=!!s.done;$('finish').disabled=!pass(9)
- $('result').innerHTML=s.done?block('note',t('Lesson complete','Lección completada'),t('Your Canvas code','Tu código de Canvas')+' · '+esc(s.code))+'<a target="_top" href="index.html'+esc(params())+'#/concept/u1-communication-barriers">'+t('Continue to 1.5 →','Continuar a 1.5 →')+'</a>':''
+ $('finish').hidden=!!s.done;$('finish').setAttribute('data-wait',!pass(9))
+ $('result').innerHTML=s.done?block('note',t('Lesson complete','Lección completada'),t('Your Canvas code','Tu código de Canvas')+' · '+esc(s.code))+'<a target="_top" href="index.html'+esc(params())+'#/concept/u1-communication-barriers">'+t('Continue to 1.5 →','Continuar a 1.5 →')+'</a>':safe()
  }
 }
+const says=W.feedback({root:$('app'),es:()=>es,test,kind})
+function explain(){const hint=$('hint');if(!hint)return;hint.classList.add('ask-now');if(says.all())hint.scrollIntoView({block:'center'})}
+// A code earned once stays on screen, even while the student edits.
+const safe=()=>{const old=W.earlier(LESSON);return (s.earned&&s.code&&!s.done?block('info',t('You already earned this code','Ya obtuviste este código'),esc(s.code)+'<br>'+t('Your credit is safe. Finish the open parts before you copy your work again.','Tu crédito está guardado. Completa lo que falta antes de volver a copiar tu trabajo.')):'')+(old&&!s.earned?block('info',t('Earlier code on this device','Código anterior en este dispositivo'),esc(old.code)):'')}
+function recovery(){if(!recovered)return'';return '<div class="warn" data-own><b>'+t('We couldn’t open part of your last draft.','No pudimos abrir parte de tu último borrador.')+'</b>'+t('Your readable answers are back. The full original is still saved here.','Recuperamos las respuestas legibles. El original completo sigue guardado aquí.')+'<details><summary>'+t('See the original','Ver el original')+'</summary><textarea readonly rows="4" aria-label="'+t('Original draft','Borrador original')+'">'+esc(recovered)+'</textarea></details></div>'}
 function params(){const q=new URLSearchParams(location.search);q.set('lang',es?'es':'en');q.set('dark',dark?'1':'0');return '?'+q}
 function report(){
  const done=!!s.earned
@@ -220,7 +169,7 @@ function render(){
  $('overview').textContent=step===1?t('Module 1 · Speech','Módulo 1 · Oratoria'):t('← Lesson overview','← Inicio de la lección');$('overview').disabled=step===1;
  $('restart').textContent=t('Start over','Volver a empezar');
  $('progress').style.width=100*step/9+'%';
- $('app').innerHTML='<article><div class="k">1.4 · '+t('Card ','Tarjeta ')+step+' / 9</div><h1 tabindex="-1">'+t(...titles[step-1])+'</h1>'+content()+
+ $('app').innerHTML='<article><div class="k">1.4 · '+t('Card ','Tarjeta ')+step+' / 9</div><h1 tabindex="-1">'+t(...titles[step-1])+'</h1>'+recovery()+content()+
  '<footer>'+(step>1?'<button id="back">'+t('← Back','← Atrás')+'</button>':'<span></span>')+(step<9?'<button id="next" class="primary">'+(step===1?t('Let’s get started →','Empecemos →'):step===8?t('Journal →','Diario →'):t('Continue →','Continuar →'))+'</button>':'')+'</footer></article>';
 
  document.body.classList.toggle('embedded',parent!==window)
@@ -240,17 +189,17 @@ $('app').onclick=e=>{
  const {term,choice:k,n,model}=b.dataset
  if(b.id==='download'){const file=document.createElement('a');file.href=URL.createObjectURL(new Blob([output()],{type:'text/plain;charset=utf-8'}));file.download='1.4.txt';file.click();setTimeout(()=>URL.revokeObjectURL(file.href),4000);return}
  if(b.id==='copy')return copy()
- if(b.id==='next'&&pass(step))return move(step+1)
+ if(b.id==='next')return pass(step)?move(step+1):explain()
  if(b.id==='back')return move(step-1)
  if(b.id==='finish'){
- for(let i=1;i<=9;i++)if(!pass(i))return move(i)
- s.done=s.earned=true;s.code=s.code||codeOf(s);$('copied').textContent='';gate();save();$('result').scrollIntoView({block:'nearest'});return
+ for(let i=1;i<=9;i++)if(!pass(i)){if(i!==step)move(i);return explain()}
+ s.done=s.earned=true;s.code=s.code||codeOf(s);s.kept=null;W.keep(s,KEYS);$('copied').textContent='';gate();save();$('result').scrollIntoView({block:'nearest'});return
  }
  if(term!=null){s['open'+term]=!s['open'+term];s['seen'+term]=true;render();document.querySelector('[data-term="'+term+'"]').focus({preventScroll:true});return}
  if(model!=null){s.two=model==='1';s.viewed=s.viewed||s.two;render();document.querySelector('[data-model="'+model+'"]').focus({preventScroll:true});return}
  if(b.id==='reveal'||b.id==='repair'){
  const f=step===2?'notice':'clarify'
- if(!valid(f)){$('hint').textContent=finishMessage();$(f).focus();return}
+ if(!valid(f)){explain();return}
  s[b.id]=true;if(s.earned&&s.code)s.done=ready();render();$('next').scrollIntoView({block:'nearest'});return
  }
  if(b.id==='solo'){
@@ -265,11 +214,17 @@ $('app').onclick=e=>{
 $('mode').onclick=()=>{dark=!dark;savePreferences();render()}
 $('lang').onclick=()=>{es=!es;savePreferences();render()}
 $('overview').onclick=()=>move(1)
-$('restart').onclick=()=>{if(confirm(t('Clear this draft? First answers and earned credit stay.','¿Borrar el borrador? Se conservan las primeras respuestas y el crédito obtenido.'))){s={earned:s.earned,code:s.code,a:s.a,b:s.b,fastA:s.fastA,fastB:s.fastB};move(1)}}
+function sure(text,yes){
+ let box=$('sure');if(box){box.remove();return}
+ $('restart').insertAdjacentHTML('afterend','<div id="sure" class="warn"><p>'+text+'</p><button id="sureYes">'+t('Clear and start over','Borrar y empezar')+'</button> <button id="sureNo">'+t('Keep my work','Conservar mi trabajo')+'</button></div>');box=$('sure')
+ $('sureYes').onclick=()=>{box.remove();yes()};$('sureNo').onclick=()=>{box.remove();$('restart').focus()};$('sureNo').focus()
+}
+$('restart').onclick=()=>{sure(t('Clear this draft? First answers and earned credit stay.','¿Borrar el borrador? Se conservan las primeras respuestas y el crédito obtenido.'),()=>{s={earned:s.earned,code:s.code,a:s.a,b:s.b,fastA:s.fastA,fastB:s.fastB};move(1)})}
 // Completed earlier versions predate the feedback question. Keep credit and code on return.
 if(s.done&&s.earned&&s.code&&s.feedbackTerm==null)s.priorCredit=true
 savePreferences()
 if(window.ResizeObserver)new ResizeObserver(report).observe(document.body)
+prime()
 render()
 </script><script>(function listen(){
  let synth=window.speechSynthesis;if(!synth||!window.SpeechSynthesisUtterance)return;
@@ -278,7 +233,7 @@ render()
  nav.append(read,stop);document.body.prepend(nav);
  function labels(){let es=document.documentElement.lang==='es';read.textContent=es?'Escuchar este paso':'Listen to this step';stop.textContent=es?'Detener':'Stop';}
  labels();new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- read.onclick=()=>{synth.cancel();const text=(document.querySelector('.cover78:not([hidden])')||document.querySelector('#root, #app, main')||document.body).innerText;
+ read.onclick=()=>{synth.cancel();const text=SLWriting.spoken(document.querySelector('#app'));
  const msg=new SpeechSynthesisUtterance(text);msg.lang=document.documentElement.lang==='es'?'es-US':'en-US';msg.rate=.92;synth.speak(msg)};
  stop.onclick=()=>synth.cancel();window.addEventListener('pagehide',stop.onclick);
  document.addEventListener('click',e=>{if(!nav.contains(e.target)&&e.target.closest('button,a'))synth.cancel()},true);

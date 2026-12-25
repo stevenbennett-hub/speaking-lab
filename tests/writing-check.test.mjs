@@ -1,0 +1,83 @@
+// The shared Module 1 and Unit 6 writing check: what students may write, in any language, and what it explains.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+const require = createRequire(import.meta.url);
+const vm = await import("node:vm");
+const src = readFileSync(new URL("../site/js/writing-check.js", import.meta.url), "utf8");
+const box = { module: { exports: {} } }; box.globalThis = box; vm.runInNewContext(src, box);
+const W = box.module.exports;
+const say = (v, o) => { const r = W.check(v, o); return r.ok ? "ok" : r.reason; };
+
+const Q = { kind: "question", hints: ["Why did you…?", "¿Por qué decidiste…?"], prompts: ["What follow-up question did you ask?", "¿Qué pregunta de seguimiento hiciste?"] };
+const R = { hints: ["Today she… Write in any language.", "Hoy ella… Escribe en cualquier idioma.", "At first I thought… Now…", "Use an example. While I was speaking…"], prompts: ["What did Maya do today that would help you listen?"], models: ["“How did that help on your second try?”", "“You looked puzzled, so I’ll add that my mom handed me the key that morning.”"] };
+
+test("genuine questions pass, however short and in any script", () => {
+  for (const v of ["Why?", "¿Por qué?", "Por que", "لماذا؟", "什么？", "为什么", "Why did you pause?", "¿Por qué guardaste la llave?", "How did you know", "Tell me more about the camera", "I asked why she paused", "ဘာကြောင့်လဲ", "ເປັນຫຍັງ", "Kwa nini?", "Camera?", "ทำไม", "Tại sao bạn dừng lại?", "Maxaad u joogsatay?"])
+    assert.equal(say(v, Q), "ok", v);
+});
+test("genuine short responses pass, however short and in any script", () => {
+  for (const v of ["Today she paused.", "Hoy ella respiró.", "Hoy pausó", "She breathed first", "她停顿了", "今天她停了一下", "ယနေ့ သူမ ရပ်နားခဲ့သည်", "ມື້ນີ້ນາງຢຸດ", "توقفت اليوم", "At first I thought pauses were bad. Now I use them.", "My blue key", "Three times she stopped", "It’s clearer", "Okay so she paused"])
+    assert.equal(say(v, R), "ok", v);
+});
+test("a quoted example stays part of the answer", () => {
+  for (const v of ["Mateo asked “How did that help on your second try?” and it made me think.", "“How did that help on your second try?” That question made me slow down.", "I noticed she said today she would try again."])
+    assert.equal(say(v, R), "ok", v);
+});
+test("blank, copied, unfinished, filler and duplicate writing is explained", () => {
+  const cases = [["", "blank"], ["   ", "blank"], ["…!!", "blank"], ["Today she", "unfinished"], ["Today she…", "unfinished"], ["At first I thought… Now…", "unfinished"], ["Use an example. While I was speaking", "unfinished"], ["What did Maya do today that would help you listen?", "copied"], ["How did that help on your second try?", "copied"],
+    ["This ___ matters", "unfinished"], ["blue green purple", "filler"], ["rojo azul", "filler"], ["asdf asdf", "filler"], ["aaaa bbbb", "filler"], ["ok", "filler"], ["idk", "filler"], ["I don’t know", "filler"], ["No lo sé", "filler"], ["不知道", "filler"], ["Today she idk", "filler"], ["1 2 3", "filler"], ["word word word", "filler"], ["a b c", "filler"], ["paused", "detail"]];
+  for (const [v, want] of cases) assert.equal(say(v, R), want, JSON.stringify(v));
+  assert.equal(say("She breathed first.", { ...R, peers: ["she breathed FIRST"] }), "duplicate");
+});
+test("a question field asks for a question and says how to fix it", () => {
+  for (const [v, want] of [["Why did you…?", "unfinished"], ["¿Por qué decidiste…?", "unfinished"], ["What follow-up question did you ask?", "copied"], ["blue green purple", "filler"], ["my key is old", "question"], ["ok?", "ok"], ["idk", "filler"]])
+    if (v !== "ok?") assert.equal(say(v, Q), want, v);
+  assert.equal(say("my key is old?", Q), "ok");
+  for (const v of ["¿Por qué?", "Why?"]) assert.equal(say(v, { kind: "question", hints: ["Why…?", "¿Por qué…?"] }), "ok", v);
+});
+test("a label can be one word, and a coaching moment comes from the opening", () => {
+  const o = { kind: "label", within: "Esta llave me recuerda mi primer trabajo." };
+  for (const v of ["llave", "primer trabajo", "Mi primer trabajo", "RECUERDA"]) assert.equal(say(v, o), "ok", v);
+  assert.equal(say("bicicleta", o), "moment");
+  assert.equal(say("钥匙", { kind: "label", within: "这把钥匙让我想起第一份工作" }), "ok");
+  assert.equal(say("the coach", { kind: "label", hints: ["I would speak to…"] }), "ok");
+  assert.equal(say("I would speak to", { kind: "label", hints: ["I would speak to…"] }), "unfinished");
+});
+test("every reason has a message in both languages", () => {
+  for (const r of ["blank", "unfinished", "copied", "filler", "duplicate", "question", "detail", "moment"]) for (const es of [false, true]) assert.ok(W.message(r, es).length > 10);
+  assert.notEqual(W.message("filler", false, "question"), W.message("filler", false));
+});
+test("finished work keeps counting while it is unchanged", () => {
+  const s = W.keep({ done: true, earned: true, notice: "blue green purple" }, ["notice", "asked"]);
+  assert.ok(W.kept(s, "notice")); s.notice = "blue green"; assert.ok(!W.kept(s, "notice"));
+  assert.ok(!W.kept(W.keep({ notice: "x" }, ["notice"]), "notice"));
+});
+test("an unreadable draft is set aside, and its answers and code come back", () => {
+  const mem = {}; const w2 = { module: { exports: {} }, localStorage: { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = v; } } }; w2.globalThis = w2; vm.runInNewContext(src, w2);
+  mem.k = '{"notice":"She said \\"hi\\" twice","earned":true,"code":"M1L08V1 2/2 F0 OK #ABCD","marks":{"0":"P"},"learned":"cut of';
+  const r = w2.module.exports.load("k");
+  assert.equal(r.state.notice, 'She said "hi" twice'); assert.equal(r.state.earned, true); assert.equal(r.state.code, "M1L08V1 2/2 F0 OK #ABCD"); assert.equal(r.state.learned, undefined);
+  assert.equal(mem["k:recovered"], mem.k);
+  mem.k = "5"; assert.equal(JSON.stringify(w2.module.exports.load("k").state), "{}");
+});
+
+test('a copied prompt from another field cannot stand in for an answer',()=>{
+ const book=W.book();
+ book.ask('learned','What did you learn from your partner?','I learned that…');
+ book.ask('changed','How did that change your thinking?','At first I thought… Now…');
+ assert.equal(book.check('changed','What did you learn from your partner?').reason,'copied');
+ assert.equal(book.check('changed','My partner heard the ending.').ok,true);
+});
+test('journal prompts in all six modules reject verbatim copies in either language',()=>{
+ const source=readFileSync(new URL('../site/js/lesson79.js',import.meta.url),'utf8');
+ const catalog=JSON.parse(source.split('const catalog=')[1].split('\n};')[0]+'}');
+ const modules=new Set();
+ for(const lesson of Object.values(catalog)){
+   modules.add(lesson.num.split('.')[0]);
+   for(const text of lesson.prompt)assert.equal(say(text,{prompts:lesson.prompt}),'copied',lesson.num);
+   for(const text of ['Today she paused.','Hoy hizo una pausa.','她停顿了。'])assert.equal(say(text,{prompts:lesson.prompt}),'ok',lesson.num);
+ }
+ assert.equal(modules.size,6);
+});

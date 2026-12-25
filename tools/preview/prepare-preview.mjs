@@ -9,6 +9,7 @@
 //      longer added to the public preview; its files are not in this release);
 //   4. then runs the pre-publication check (tools/preview/prepublish-check.mjs --preview) and fails on any problem.
 // The Canvas safeguard (D4) and name badges until likeness approval (D2) are already in the site code and data.
+import { alignLessons } from "./lesson-alignment.mjs";
 import { runInNewContext } from "node:vm";
 import { rmSync, readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -170,8 +171,8 @@ export function ready(site){
  s=swap(s,"if(cards[i].type==='practice'){", "if(c.num==='1.10'&&cards[i].id==='c01')add(card,'p',t("+JSON.stringify(task.en)+","+JSON.stringify(task.es)+"));if(c.num==='1.10'&&cards[i].id==='c10')add(card,'p',t("+JSON.stringify(model.en)+","+JSON.stringify(model.es)+"));if(cards[i].type==='practice'){");
  s=swap(s,'if(s.tried||s.code){b.setAttribute', "if(c.num==='1.10')("+rehearse.toString()+")(card,s,t,()=>save(id,s));if(s.tried||s.code){b.setAttribute");
  s=swap(s,'if(c.cases&&!s.code){', "if(c.num==='1.10'&&!s.code&&!s.tried){button(card,t('Rehearse twice first','Ensaya dos veces primero'),()=>{},true).dataset.lrGo=String(cards.findIndex(x=>x.type==='practice'));return}if(c.cases&&!s.code){");
- s=swap(s,"const label=add(area,'label',c.prompt[es]);", "if(c.num.startsWith('1.'))add(area,'p',t('Reflect in any language with at least three distinct words or characters. I tried ___ and noticed ___ because ___.','Usa al menos tres palabras o caracteres distintos en cualquier idioma. Probé ___ y observé ___ porque ___.'));const label=add(area,'label',c.prompt[es]);");
- s=s.replaceAll('!valid(s.text)',"!(c.num.startsWith('1.')?("+evidence.toString()+")(s.text):valid(s.text))");
+ s=swap(s,"const label=add(area,'label',c.prompt[es]);", "if(c.num.startsWith('1.'))add(area,'p',t('Reflect in your own words in any language. I tried ___ and noticed ___ because ___.','Reflexiona con tus propias palabras en cualquier idioma. Probé ___ y observé ___ porque ___.'));const label=add(area,'label',c.prompt[es]);");
+
  return s;
  });
  edit('js/learn.js',s=>swap(s,'function cmBody(s) { var b = cmBody0(s); return activityDirections(s)',dayPlan.toString()+'\nfunction cmBody(s) { var b = cmBody0(s); return dayPlan()+activityDirections(s)'));
@@ -219,7 +220,10 @@ function rehearsalTrace(parent,num,s,t,save){
  make('p',t('Speak, use your approved alternative or work with a listener. Note what you observed, then change one thing. Use your own words in any language. These notes go with your reflection.','Habla, usa tu alternativa aprobada o trabaja con alguien. Anota lo observado y cambia una cosa. Escribe en cualquier idioma. Estas notas acompañan tu reflexión.'));
  const fields=['tryA','tryB'].map((key,i)=>{const line=make('label',(i+1)+' · '+t(prompts[i*2],prompts[i*2+1]));line.style.cssText='display:grid;margin-block:12px;gap:6px';const input=document.createElement('textarea');input.rows=2;input.maxLength=280;input.value=s[key]||'';input.style.cssText='max-width:100%;min-width:0;padding:.55em;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px';line.append(input);input.oninput=()=>{s[key]=input.value;save();status.textContent=''};return input});
  const status=make('p','');status.setAttribute('role','status');
- return ()=>{const a=fields.map(f=>f.value.trim().toLowerCase());let i=a.findIndex(v=>(v.match(/[\p{L}\p{N}]/gu)||[]).length<2);if(i===-1&&a[0]===a[1])i=1;if(i<0)return true;status.textContent=t('Add two different notes, at least two letters or digits each.','Agrega dos notas distintas con al menos dos letras o cifras cada una.');fields[i].focus();return false}
+ return ()=>{const a=fields.map(f=>f.value);for(let i=0;i<a.length;i++){
+  const r=window.SLWriting.check(a[i],{prompts,peers:a.slice(0,i)});
+  if(!r.ok){status.textContent=window.SLWriting.message(r.reason,t(false,true));fields[i].focus();return false}
+ }return true}
 }
 
 function deliveryDemo(card,t,es){
@@ -2153,17 +2157,6 @@ export function prepare(site, { tag, commit, date }) {
   }
   configureLessonControls(site);
   alignNoise(site);
-  // Align the preview course record with the nine-card delivery lesson.
-  {
-    const file=join(site,'data/learn/u1-delivery-fundamentals.json');
-    if(existsSync(file)&&existsSync(join(site,'lesson17.html'))){
-      const lesson=JSON.parse(readFileSync(file,'utf8'));
-      lesson.title={en:'Same Words, Different Meanings',es:'Mismas palabras, distintos significados'};
-      lesson.essentialQuestion={en:'How can the way I deliver a message change what someone understands?',es:'¿Cómo puede mi forma de dar un mensaje cambiar lo que entiende la otra persona?'};
-      lesson.minutes.hs=25;
-      writeFileSync(file,JSON.stringify(lesson));
-    }
-  }
   // Match the preview's course record to the nine-card 1.4 experience.
   // Keep the approved source record and college pacing intact.
   {
@@ -2176,6 +2169,7 @@ export function prepare(site, { tag, commit, date }) {
         es:'¿Cómo colaboran quienes hablan y quienes escuchan para construir el significado?'
       };
       lesson.minutes.hs=25;
+      lesson.minutes.col=Math.max(lesson.minutes.col,27); // includes the college cards
       lesson.objectives.learn={
         en:'I can trace how two people send and receive messages at the same time.',
         es:'Puedo describir paso a paso cómo dos personas envían y reciben mensajes al mismo tiempo.'
@@ -2197,6 +2191,8 @@ export function prepare(site, { tag, commit, date }) {
       }
     }
   }
+  alignLessons(site);
+  connectWriting(site,commit);
   return { pages, result: check(site, { preview: true }) };
 }
 
@@ -2523,4 +2519,54 @@ export function alignNoise(site){
   .replaceAll('físico (libro: contextual)','contextual').replaceAll('fisiológico (libro: físico)','físico')
   .replaceAll('Physical (in the environment)','Contextual (in the environment)').replaceAll('Físico (en el entorno)','Contextual (en el entorno)')
   .replaceAll('Physiological (in the body)','Physical (in the body)').replaceAll('Fisiológico (en el cuerpo)','Físico (en el cuerpo)')))
+}
+
+// Run after the preview templates are generated, including alternate lesson layouts.
+export function connectWriting(site,commit){
+ const file=name=>join(site,name),load=name=>readFileSync(file(name),'utf8'),save=(name,s)=>writeFileSync(file(name),s);
+ if(!existsSync(file('js/writing-check.js')))return;
+ const script='<script src="js/writing-check.js?v='+commit.slice(0,12)+'"></script>';
+ for(const f of ['index.html','lesson25.html','lesson26.html','speech-v43.html']){
+  if(!existsSync(file(f)))continue;
+  let html=load(f).replace(/<script\b/i,()=>script+'<script');
+  if(f==='speech-v43.html'){
+    html=html.replace(/function ok79\(\)\{[\s\S]*?return false\s*\}/, `function ok79(){
+      const label=document.querySelector('label[for="reflection79"]');
+      const r=SLWriting.check(notes.reflection79,{prompts:[label?.textContent||'', 'Write one or two sentences in your own words.','Escribe una o dos oraciones con tus propias palabras.']});
+      if(r.ok)return true;
+      document.getElementById('status79').textContent=SLWriting.message(r.reason,T(false,true));
+      document.getElementById('reflection79').focus();return false
+    }`);
+  }else if(f!=='index.html'){
+    html=html.replace("function field(k,title,hint='',stems=[]){",`const writingBook=SLWriting.book();
+function field(k,title,hint='',stems=[]){writingBook.ask(k,title,hint);for(const stem of stems)writingBook.ask(k,title,stem);`)
+    .replace(/function hasReflection\(\)\{[\s\S]*?\(note\('reflection'\)\)\}/,`function hasReflection(){return s.finished||writingBook.check('reflection',note('reflection')).ok}`)
+    .replace('function writeNote(el){',`function writeNote(el){
+      if(el.id==='reflection'){
+       const r=writingBook.check('reflection',el.value);
+       let msg=D('writingHint');
+       if(!msg){msg=document.createElement('p');msg.id='writingHint';msg.role='status';el.after(msg)}
+       msg.textContent=r.ok?'':SLWriting.message(r.reason,T(false,true));
+      }`);
+  }
+  save(f,html.replaceAll('Use at least two different words and fill in any blanks.','Use your own words and finish any starter.').replaceAll('Usa al menos dos palabras distintas y completa los espacios.','Usa tus propias palabras y completa el inicio.'));
+ }
+ const f='js/lesson79.js';if(!existsSync(file(f)))return;
+ let js=load(f);
+ if(!js.includes('function generate(c,s)'))return;
+ js=js.replace('function generate(c,s){',`function journalCheck(c,text){
+   const hints=['I tried ___ and noticed ___ because ___.','Probé ___ y observé ___ porque ___.'];
+   if(c.cases) for(const lang of [0,1])hints.push(teachingPair(c.cases[0],(...v)=>v[lang]).journal);
+   return w.SLWriting.check(text,{prompts:[...c.prompt,'Write one or two sentences in your own words.','Escribe una o dos oraciones con tus propias palabras.'],hints});
+ }
+ function generate(c,s){`)
+ .replace('!valid(s.text)','!journalCheck(c,s.text).ok')
+ .replace('const notice=add(area,\'small\');',`const help=add(area,'small');help.role='status';help.id='journalTip';field.setAttribute('aria-describedby',help.id);
+  const passes=()=>{const r=journalCheck(c,s.text);help.textContent=r.ok||!s.text?'':w.SLWriting.message(r.reason,!!es);return r.ok};
+  const notice=add(area,'small');`)
+ .replaceAll('!valid(s.text)','!passes()')
+ .replaceAll(/Use at least (two different words|three distinct words or characters) and fill in any blanks\./g,'Finish the starter or write your own response.')
+ .replaceAll(/Usa al menos (dos palabras distintas|tres palabras o caracteres distintos) y completa los espacios\./g,'Completa el inicio o escribe tu propia respuesta.');
+ if(!js.includes('const passes=')||!js.includes('!journalCheck(c,s.text).ok')||!js.includes('show.disabled=!passes()'))throw Error('Shared journal check did not attach');
+ save(f,js);
 }

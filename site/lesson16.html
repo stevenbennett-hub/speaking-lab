@@ -15,26 +15,27 @@ textarea,input[type=text]{width:100%;display:block;min-height:94px;resize:vertic
 <body><div class="wrap"><header><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Speak Up</b></div><div class="tools"><button id="mode"></button><button id="lang"></button></div></header>
 <div id="storage" role="status"></div><div class="bar"><button id="overview" class="quiet"></button><span id="status"></span></div><div class="track" aria-hidden="true"><div id="progress"></div></div>
 <main id="app"></main><div class="end"><button id="restart" class="quiet"></button><a id="home" target="_top" href="index.html#/m1beta"></a></div></div>
-<script>
+<script src="js/writing-check.js"></script><script>
 const pics=["media/conversations/portraits/jordan.webp", "media/conversations/portraits/maya.webp", "media/conversations/portraits/imani.webp", "media/conversations/portraits/mateo.webp", "media/learn-studio/benefits181.webp"], names=['Jordan','Maya','Imani','Mateo'], $=id=>document.getElementById(id);
 const t=(a,b)=>es?b:a,esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function save(){queueMicrotask(report);s.step=step;s.es=es;s.dark=dark;try{localStorage.setItem(key,JSON.stringify(s));if(parent===window){localStorage.setItem('slpreview:speakup-lang',es?'es':'en');localStorage.setItem('slpreview:speakup-theme',dark?'dark':'light')}}catch{available=false}
 const tools=$('workTools');if(tools){tools.hidden=available&&step!==9;$('copy').textContent=s.done?t('Copy all my work','Copiar todo mi trabajo'):t('Copy my work','Copiar mi trabajo')}
 $('status').textContent=available?t('Saved on this device','Guardado aquí'):'';
 $('storage').textContent=available?'':t('Storage is unavailable. Keep this page open and copy your work before leaving.','No se puede guardar. Mantén la página abierta y copia tu trabajo antes de salir.')}
-function talk(i,en,sp){return '<div class="talk"><img src="'+pics[i]+'" alt=""><p><b>'+names[i]+'</b>'+t(en,sp)+'</p></div>'}
+function talk(i,en,sp){W_.line(t(en,sp));return '<div class="talk"><img src="'+pics[i]+'" alt=""><p><b>'+names[i]+'</b>'+t(en,sp)+'</p></div>'}
 function photo(i,en,sp){return '<img class="photo" src="'+pics[i]+'" alt="'+t(en,sp)+'">'}
 function block(cls,title,body){return '<div class="'+cls+'"><b>'+title+'</b>'+body+'</div>'}
-function field(key,title,hint=''){return '<label class="field"><b>'+title+'</b><small>'+hint+' '+t('Write in any language. Use at least three different words.','Escribe en cualquier idioma. Usa al menos tres palabras distintas.')+'</small><textarea dir="auto" data-key="'+key+'" id="'+key+'" rows="3">'+esc(s[key])+'</textarea></label>'}
+function field(key,title,hint=''){W_.ask(key,title,hint);return '<label class="field"><b>'+title+'</b><small>'+hint+' '+t('Write in any language.','Escribe en cualquier idioma.')+'</small><textarea dir="auto" data-key="'+key+'" id="'+key+'" rows="3">'+esc(s[key])+'</textarea></label>'}
 function fold(title,inside){return '<details><summary>'+title+'</summary><p>'+inside+'</p></details>'}
 function choice(key,ask,opts,right,why){
  let picked=s[key],answered=picked!=null,correct=picked===right;
  return '<section class="quiz"><h3>'+ask+'</h3><div class="stack">'+opts.map((opt,i)=>'<button data-choice="'+key+'" data-n="'+i+'" aria-pressed="'+(picked===i)+'" '+(answered&&(key==='a'||key==='b')?'disabled style="opacity:1"':'')+'>'+(picked===i&&correct?'✓ ':'')+opt+'</button>').join('')+'</div><div id="feedback'+key+'" tabindex="-1" role="status" class="reason">'+(answered?block(correct?'note':'warn',correct?t('Yes.','Así es.'):(key==='a'||key==='b'?t('Not quite.','No exactamente.'):t('Look again.','Fíjate bien.')),!correct&&/^c\d+$/.test(key)?t('Does it start in the surroundings, the body, the mind or the meaning?','¿Empieza en el entorno, el cuerpo, la mente o el significado?'):(correct?'':t('Best answer: ','Mejor respuesta: ')+opts[right]+(/[.!?…][”’»"']?$/u.test(opts[right].trim())?' ':'. '))+why):'')+'</div></section>'
 }
 const key='slpreview:confidence16-v1',qs=new URLSearchParams(location.search)
-let available=true,s={}
-try{s=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{available=false}
-let es=qs.has('lang')?qs.get('lang')==='es':!!s.es,dark=qs.has("dark")?qs.get("dark")==="1":!!s.dark,step=s.step||1,began=0
+const W=SLWriting,LESSON='u1-speech-anxiety',KEYS=['clarify','myPlan','opening','asked','learned','changed','reflection'],W_=W.book(),kind=k=>k==='asked'?'question':'response'
+// An unreadable draft is set aside, not overwritten. Finished work keeps counting while it is unchanged.
+let {state:s,available,recovered}=W.load(key);W.keep(s,KEYS)
+let es=qs.has('lang')?qs.get('lang')==='es':!!s.es,dark=qs.has("dark")?qs.get("dark")==="1":!!s.dark,step=Math.min(9,Math.max(1,Math.trunc(+s.step)||1)),began=0
 const p=(a,b)=>'<p>'+t(a,b)+'</p>',h=(a,b)=>'<h2>'+t(a,b)+'</h2>'
 const titles=[['What If I Get Nervous?','¿Y si siento nervios?'],['A worry gets in the way','Una preocupación interfiere'],['Why is my heart racing?','¿Por qué me late tan rápido el corazón?'],['Can I trust every thought?','¿Puedo confiar en todo lo que pienso?'],['Cognitive restructuring','Reestructuración cognitiva'],['What can I control?','¿Qué puedo controlar?'],['Confidence Ladder','Escalera de confianza'],['Quick Check','Comprobación rápida'],['Share your strategy','Comparte tu estrategia']]
 const eq=()=>t('How can I speak with confidence even when I feel nervous?','¿Cómo puedo hablar con confianza aunque sienta nervios?')
@@ -51,7 +52,8 @@ const terms=[
 function flips(...ids){return '<div class="terms">'+ids.map(j=>{const [i,en,sp,a,b]=terms[j];return '<button class="word" data-term="'+j+'" aria-pressed="'+!!s['open'+j]+'"><img src="'+pics[i]+'" alt=""><b>'+t(en,sp)+'</b><small>'+(s['open'+j]?t(a,b):t('What does it mean for '+names[i]+'?','¿Qué significa para '+names[i]+'?'))+'</small><span>'+(s['seen'+j]?'✓ ':'')+t('Flip card','Voltear tarjeta')+'</span></button>'}).join('')+'</div>'}
 const ladder=[['Just me','A solas'],['One listener','Una persona'],['Small group','Grupo pequeño'],['Ready to share','Ante la clase']]
 function evidence(){return [
-['clarify',t('What could Maya tell herself instead?','¿Qué podría decirse Maya en su lugar?'),t('I can’t know… I can…','No puedo saber… Puedo…')],
+['clarify',t('What could Maya tell herself instead? Use one piece of evidence and one action she can take.','¿Qué podría decirse Maya en su lugar? Usa una evidencia y una acción que ella pueda hacer.'),t('Yesterday… Today I can…','Ayer… Hoy puedo…')],
+['myPlan',t('Write a plan for the next time nerves show up. It can be for you or an invented speaker.','Escribe un plan para la próxima vez que aparezcan los nervios. Puede ser para ti o para alguien inventado.'),t('If I feel…, I can… I know it could help because…','Si siento…, puedo… Creo que ayudará porque…')],
 ['opening',t('Write your Virtual Locker opening.','Escribe el inicio de tu discurso del casillero virtual.'),t('This ___ represents ___ because ___.','Este objeto representa ___ porque ___.')],
 ['asked',s.solo?t('What follow-up would you ask Jordan?','¿Qué pregunta le harías a Jordan para saber más?'):t('What follow-up did you ask your partner?','¿Qué pregunta hiciste para saber más de la idea de tu pareja?'),t('How did you…?','¿Cómo lograste…?')]]}
 function journal(){return [
@@ -62,14 +64,14 @@ function content(){switch(step){
 case 1:return '<img class="banner" src="media/art/m1/maya-presents-960.webp" alt="'+t('Maya holds a note card as three classmates listen.','Maya sostiene una ficha frente a tres compañeros.')+'">'+
 p('It’s Maya’s turn to practice her Virtual Locker speech. Her first keyword is “camera.” Her heart speeds up.','Le toca a Maya ensayar su discurso del casillero virtual. Su primera palabra clave es «cámara». El corazón se le acelera.')+
 talk(1,'“I know the story. But if I forget one word, I’ll ruin the whole speech.”','«Conozco la historia. Pero si olvido una palabra, voy a arruinar todo el discurso».')+
-talk(0,'“Yesterday you paused, and I still wanted to hear more about that camera.”','«Ayer hiciste una pausa y aun así me contaste cómo conseguiste esa cámara».')+ask()+
+talk(0,'“Yesterday you paused, and I still wanted to hear more about that camera.”','«Ayer hiciste una pausa y aun así quise saber más sobre esa cámara».')+ask()+
 block('box',t('Learning objective','Objetivo de aprendizaje'),t('I can use evidence to turn a worried thought into a realistic plan.','Puedo usar evidencia para transformar una preocupación en un plan realista.'))+
 block('note',t('Speaking objective','Objetivo de expresión oral'),t('I can use my plan to practice my opening twice, even with nerves.','Puedo usar mi plan para ensayar el inicio dos veces aunque sienta nervios.'))+
 menu('goal',['What is today’s goal?','¿Cuál es la meta de hoy?'],[['Memorize every word of my opening','Memorizar cada palabra del inicio'],['Use a realistic plan to begin while nervous','Usar un plan realista para empezar con nervios'],['Choose the most interesting locker object','Elegir el objeto más interesante del casillero']],1,['We’ll check a thought, then try the plan aloud.','Vamos a comprobar una idea y probar el plan en voz alta.'])
 case 2:return p('In 1.5, thoughts that distracted a speaker were psychological noise. Maya is listening to a prediction about failure instead of thinking about her camera. Flip both cards to name the worry.','En 1.5, los pensamientos que distraían al hablar eran ruido psicológico. Maya se concentra en la posibilidad de fallar y pierde de vista su cámara. Voltea las dos tarjetas para identificar la preocupación.')+flips(0,1)+
 block('note',t('The connection','La conexión'),t('Speech anxiety is one form of communication apprehension. You can speak with nerves by checking your thought and rehearsing one action you control.','La ansiedad al hablar en público es una forma de aprensión a la comunicación. Puedes hablar con nervios si revisas lo que piensas y ensayas una acción que depende de ti.'))+
 menu('signal',['Mateo chats easily with friends but worries about giving a toast. Which term is more specific?','Mateo conversa con amigos sin problema, pero le preocupa dar un brindis. ¿Qué término es más específico?'],[['Speech anxiety','Ansiedad al hablar en público'],['Communication apprehension','Aprensión a la comunicación']],0,['A toast is a speech to an audience. The broader term also covers conversations.','Un brindis es un discurso ante un público. El término más amplio incluye también las conversaciones.'])
-case 3:return p('Maya knows her story. Why is her heart racing? Flip the card to find out.','Maya conoce su historia. ¿Por qué se le acelera el corazón? Voltea la tarjeta para averiguarlo.')+flips(2)+
+case 3:return p('Maya knows her story, and her heart still races. It happens to Mateo too. Flip the card to find out why.','Maya conoce su historia y aun así se le acelera el corazón. A Mateo también le pasa. Voltea la tarjeta para averiguar por qué.')+flips(2)+
 block('info',t('Try a pause','Prueba una pausa'),t('A racing heart or shaky hands can be signs of alertness. They don’t predict how the speech will go. Look at one keyword. Pause, breathe comfortably and say it. You can also point to it.','El corazón acelerado o las manos temblorosas pueden ser señales de alerta. No predicen cómo saldrá el discurso. Mira una palabra clave. Haz una pausa, respira con calma y di la palabra. También puedes señalarla.'))+
 tick('pause','I tried the pause or my alternative.','Probé la pausa o mi alternativa.')+p('Your body can be on alert. Now check the story your mind tells about it.','Tu cuerpo puede estar alerta. Ahora revisa cómo interpretas esa sensación.')
 case 4:return p('A feeling is real. A conclusion can still be wrong. Look for the leap in each thought.','Lo que sientes es real. Aun así, tu conclusión puede ser equivocada. Fíjate en cómo se llega a cada conclusión.')+
@@ -88,11 +90,12 @@ case 6:return h('Your new thought for Maya','Tu nueva idea para Maya')+quote('cl
 block('box',t('Mental preparation','Preparación mental'),t('Check the prediction. Picture pausing and finding your next word.','Cuestiona la predicción. Imagínate haciendo una pausa y encontrando la siguiente palabra.'))+
 block('info',t('Contextual preparation','Preparación del entorno'),t('Check the space. Stand where you’ll speak and see whether your notes are easy to read.','Conoce el lugar. Ponte donde vas a hablar y comprueba si puedes leer tus notas.'))+
 block('note',t('Speech preparation','Preparación del discurso'),t('Say the opening aloud twice. Try pausing before your first word the second time.','Di el inicio en voz alta dos veces. La segunda vez, haz una pausa antes de la primera palabra.'))+
-menu('plan',['Maya has rehearsed at home but can’t read her notes from the lectern. Which step addresses the problem directly?','Maya ensayó en casa, pero no puede leer sus notas desde el atril. ¿Qué paso resuelve ese problema directamente?'],[['Rehearse the ending again at home','Volver a ensayar el final en casa'],['Picture herself recovering from a pause','Imaginar que continúa tras una pausa'],['Test larger keywords at the lectern','Probar palabras más grandes en el atril']],2,['Testing in the actual space addresses the distance. Take one action into rehearsal.','Probar en el lugar real tiene en cuenta la distancia. Pon una acción en práctica al ensayar.'])
+menu('plan',['Maya has rehearsed at home but can’t read her notes from the lectern. Which step addresses the problem directly?','Maya ensayó en casa, pero no puede leer sus notas desde el atril. ¿Qué paso resuelve ese problema directamente?'],[['Rehearse the ending again at home','Volver a ensayar el final en casa'],['Picture herself recovering from a pause','Imaginar que continúa tras una pausa'],['Test larger keywords at the lectern','Probar palabras más grandes en el atril']],2,['Testing in the actual space addresses the distance. Take one action into rehearsal.','Probar en el lugar real tiene en cuenta la distancia. Pon una acción en práctica al ensayar.'])+
+ h('Your plan','Tu plan')+field(...evidence()[1])
 case 7:return p('Start at any level. Stay there, repeat or stop. More listeners are optional. Use an approved alternative at any level. No recording or personal disclosure.','Empieza en cualquier nivel. Puedes quedarte ahí, repetir o parar. No tienes que aumentar el público. Puedes usar una alternativa aprobada en cualquier nivel. No se graba nada ni tienes que contar algo personal.')+
 '<div class="stack">'+ladder.map((x,i)=>'<button data-level="'+i+'" aria-pressed="'+(s.level===i)+'">'+(i+1)+' · '+t(...x)+'</button>').join('')+'</div>'+
-p('Choose a real or invented object. Adapt your idea for Maya to your own opening.','Elige un objeto real o inventado. Adapta tu idea para Maya al inicio de tu discurso.')+quote('clarify')+field(...evidence()[1])+
-block('note',t('Two tries · about 2 minutes','Dos intentos · unos 2 minutos'),t('First, say your opening at your chosen level. Next, pause, use a keyword and repeat the same opening. Notice what helped. You can use your usual communication support.','Primero di el inicio en el nivel elegido. Luego haz una pausa, usa una palabra clave y repite el mismo inicio. Fíjate en lo que te ayudó. Puedes usar tu apoyo habitual para comunicarte.'))+
+p('Choose a real or invented object. Keep your plan in view as you practice the opening.','Elige un objeto real o inventado. Ten tu plan a la vista mientras ensayas el inicio.')+(s.myPlan?quote('myPlan'):quote('clarify'))+field(...evidence()[2])+
+block('note',t('Two tries · about 2 minutes','Dos intentos · unos 2 minutos'),t('First, say your opening at your chosen level. Next, use your plan and repeat the same opening. Notice what helped. You can use your usual communication support.','Primero di el inicio en el nivel elegido. Luego usa tu plan y repite el mismo inicio. Fíjate en lo que te ayudó. Puedes usar tu apoyo habitual para comunicarte.'))+
 tick('tried','I tried both rounds or my approved alternative.','Hice los dos intentos o mi alternativa aprobada.')
 case 8:return p('Use what you practiced in two new situations. Your first choice counts for each question.','Aplica lo que practicaste a dos situaciones nuevas. Cuenta la primera respuesta de cada pregunta.')+
 menu('a',['Jordan lost his place at one team meeting. Now he thinks, “I’m a bad speaker in every group.” Which pattern fits?','Jordan perdió el hilo en una reunión del equipo. Ahora piensa: «Hablo mal en todos los grupos». ¿Qué patrón encaja?'],[['Fortune telling','Adivinar el futuro'],['All-or-nothing thinking','Pensamiento de todo o nada'],['Overgeneralization','Generalización excesiva']],2,['One meeting became a rule about every group. Jordan could look for a time he explained something clearly.','Una reunión se convirtió en regla para todos los grupos. Jordan podría recordar una ocasión en que explicó algo con claridad.'])+
@@ -104,44 +107,37 @@ talk(0,'“I can start even if I’m nervous. I put the word ‘key’ on my car
 talk(2,'“How did that help on your second try?”','«¿Cómo te ayudó en el segundo intento?»')+
 talk(0,'“I paused, saw ‘key’ and remembered the day I got my first job.”','«Hice una pausa, vi “llave” y recordé el día en que conseguí mi primer trabajo».')+
 (s.solo?block('box',t('Independent practice','Práctica individual'),t('Answer the essential question aloud with your opening as an example. Play both roles. Ask Jordan a new follow-up, then answer as Jordan using his example. Use an approved alternative as needed.','Responde en voz alta la pregunta esencial con tu inicio como ejemplo. Haz ambos papeles. Hazle otra pregunta a Jordan y responde como él usando su ejemplo. Puedes usar una alternativa aprobada.')):block('box',t('Partner exchange','Intercambio en pareja'),t('A answers the essential question using the opening above or a fictional example. B listens and asks a follow-up about the strategy. A answers. Switch roles so both ask and answer. Leave names out.','A responde la pregunta esencial con el inicio de arriba o un ejemplo inventado. B escucha y hace una pregunta sobre la estrategia. A responde. Cambien de papel para que ambos pregunten y respondan. No escriban nombres.')))+
-field(...evidence()[2])+tick('practice',s.solo?'I practiced both roles or used my alternative.':'We switched roles and both asked and answered.',s.solo?'Practiqué ambos papeles o usé mi alternativa.':'Cambiamos de papel y ambos preguntamos y respondimos.')+
+field(...evidence()[3])+tick('practice',s.solo?'I practiced both roles or used my alternative.':'We switched roles and both asked and answered.',s.solo?'Practiqué ambos papeles o usé mi alternativa.':'Cambiamos de papel y ambos preguntamos y respondimos.')+
 h('My learning journal','Mi diario de aprendizaje')+ask()+journal().map(x=>field(...x)).join('')+
 p('Finish for your code. Copy or download your work, then paste it into your Canvas journal and submit it yourself. Nothing is sent automatically.','Termina para obtener tu código. Copia o descarga tu trabajo, pégalo en el diario de Canvas y envíalo tú. Nada se envía automáticamente.')+
 '<button class="primary" id="finish">'+t('Finish lesson','Terminar la lección')+'</button><div id="result" role="status"></div>'
 }}
-const norm=x=>String(x||'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}]/gu,'')
-const phrase=x=>' '+(String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase().replace(/[’']/g,'').match(/\p{L}[\p{L}\p{M}]*/gu)||[]).join(' ')+' '
-const models='I learned that|Aprendí que|At first I thought|Antes pensaba|When I speak I can|Al hablar puedo|How did you|Cómo lograste|I can’t know I can|No puedo saber Puedo|I don’t know|No lo sé|This represents because|Este objeto representa porque|How did that help on your second try|Cómo te ayudó en el segundo intento|How can I speak with confidence even when I feel nervous|Cómo puedo hablar con confianza aunque sienta nervios'.split('|').map(phrase)
-function own(x){
- let value=phrase(x)
- for(const part of models)while(value.includes(part))value=value.replace(part,' ')
- return value.trim()
-}
-function valid(k){
- let x=(s[k]||'').normalize('NFC').toLowerCase(),n=norm(x)
- const empty=[]
- if(!n||empty.some(v=>norm(v)===n)||/___|asdf|qwerty|^(.)\1+$/u.test(x))return false
- if(/[\p{Script=Myanmar}\p{Script=Lao}\p{Script=Han}\p{Script=Katakana}\p{Script=Hiragana}\p{Script=Thai}\p{Script=Khmer}]/u.test(x))return new Set(n).size>=4
- const added=own(x).split(' ').filter(w=>w&&!['ok','okay','test','abc','yes','si'].includes(w))
- if(new Set(added).size<2)return false
- const words=(x.match(/\p{L}[\p{L}\p{M}]*/gu)||[]).filter(w=>!/^(.)(?:\1)+$/u.test(w)&&!['ok','okay','test','abc'].includes(w))
- return new Set(words).size>=3&&words.some(w=>w.length>1)
-}
-function distinct(keys){return keys.every(valid)&&new Set(keys.map(k=>norm(own(s[k])))).size===keys.length}
+const PEERS=k=>KEYS
+// The same check as every Module 1 and Unit 6 lesson. It explains what to fix, field by field.
+function test(k,alone){return W.kept(s,k)?{ok:true}:W_.check(k,s[k],{kind:kind(k),peers:alone?[]:PEERS(k).filter(o=>o!==k&&KEYS.indexOf(o)<KEYS.indexOf(k)).map(o=>s[o])})}
+const valid=k=>test(k).ok
+const distinct=keys=>keys.every(valid)
+function prime(){const was=[es,step,s.solo];try{for(es of [false,true])for(s.solo of [false,true])for(step=1;step<=9;step++)content()}catch{}[es,step,s.solo]=was;if(was[2]===undefined)delete s.solo}
 const written=['clarify','opening','asked','learned','changed','reflection']
-function pass(n){return [false,s.goal===1,s.seen0&&s.seen1&&s.signal===0,s.seen2&&s.pause,s.pattern===1,s.seen3&&valid('clarify')&&s.reveal,s.plan===2,s.level!=null&&s.tried&&distinct(written.slice(0,2)),s.a!=null&&s.b!=null,s.practice&&distinct(written)][n]}
+function pass(n){return [false,s.goal===1,s.seen0&&s.seen1&&s.signal===0,s.seen2&&s.pause,s.pattern===1,s.seen3&&valid('clarify')&&s.reveal,s.plan===2&&(valid('myPlan')||!!s.earned&&!s.myPlan),s.level!=null&&s.tried&&distinct(written.slice(0,2)),s.a!=null&&s.b!=null,s.practice&&distinct(written)][n]}
 function ready(){return Array.from({length:9},(_,i)=>i+1).every(pass)}
-function output(){return ['1.6 · '+t(...titles[0]),s.done?t('Your Canvas code','Tu código de Canvas')+' · '+s.code:t('Draft','Borrador'),eq(),s.solo?t('Independent','Individual'):t('Partner','En pareja'),...[...evidence(),...journal()].map(([k,q])=>q+'\n'+(s[k]||''))].join('\n\n')}
+const earlierWork=()=>{const old=W.earlier(LESSON);return old&&old.code!==s.code?[t('Earlier version of this lesson','Versión anterior de esta lección')+' · '+old.code+(old.text?'\n'+old.text:'')]:[]}
+function output(){return ['1.6 · '+t(...titles[0]),s.done?t('Your Canvas code','Tu código de Canvas')+' · '+s.code:t('Draft · not finished','Borrador · sin terminar')+(s.earned&&s.code?'\n'+t('Code already earned','Código ya obtenido')+' · '+s.code:''),...earlierWork(),eq(),s.solo?t('Independent','Individual'):t('Partner','En pareja'),...[...evidence(),...journal()].map(([k,q])=>q+'\n'+(s[k]||''))].join('\n\n')}
 function gate(){
- const hint=[null,['Choose today’s goal.','Elige la meta.'],['Flip both cards and check your answer.','Voltea ambas tarjetas y revisa tu respuesta.'],['Flip the card and confirm your pause.','Voltea la tarjeta y confirma la pausa.'],['Check your choice.','Revisa tu respuesta.'],['Flip the card, write your idea in your own words and compare.','Voltea la tarjeta, escribe tu idea con tus palabras y compara.'],['Check your plan.','Revisa tu plan.'],['Choose a level, write a new opening and confirm practice.','Elige un nivel, escribe un inicio nuevo y confirma la práctica.'],['Answer both questions.','Responde ambas preguntas.'],['Confirm practice and write a different response in each field. Add two words of your own to each starter.','Confirma la práctica y escribe respuestas distintas. Añade dos palabras propias a cada frase inicial.']]
- if($('reveal'))$('reveal').disabled=!valid('clarify')
+ const hint=[null,['Choose today’s goal.','Elige la meta.'],['Flip both cards and check your answer.','Voltea ambas tarjetas y revisa tu respuesta.'],['Flip the card and confirm your pause.','Voltea la tarjeta y confirma la pausa.'],['Check your choice.','Revisa tu respuesta.'],['Flip the card, write Maya’s new thought and compare.','Voltea la tarjeta, escribe la nueva idea de Maya y compara.'],['Choose Maya’s next step and write your plan.','Elige el siguiente paso de Maya y escribe tu plan.'],['Choose a level, write a new opening and confirm practice.','Elige un nivel, escribe un inicio nuevo y confirma la práctica.'],['Answer both questions.','Responde ambas preguntas.'],['Confirm your practice and answer each question.','Confirma la práctica y responde cada pregunta.']]
+ $('reveal')?.setAttribute('data-wait',!valid('clarify'))
  $('hint').textContent=pass(step)?'':t(...hint[step])
- if($('next'))$('next').disabled=!pass(step)
+ $('next')?.setAttribute('data-wait',!pass(step))
  if(step===9){
- $('finish').hidden=!!s.done;$('finish').disabled=!pass(9)
- $('result').innerHTML=s.done?block('note',t('Lesson complete','Lección completada'),t("Your Canvas code","Tu código de Canvas")+" · "+esc(s.code))+'<a target="_top" href="index.html'+esc(params())+'#/concept/u1-delivery-fundamentals">'+t('Continue to 1.7 →','Continuar a 1.7 →')+'</a>':''
+ $('finish').hidden=!!s.done;$('finish').setAttribute('data-wait',!pass(9))
+ $('result').innerHTML=s.done?block('note',t('Lesson complete','Lección completada'),t("Your Canvas code","Tu código de Canvas")+" · "+esc(s.code))+'<a target="_top" href="index.html'+esc(params())+'#/concept/u1-delivery-fundamentals">'+t('Continue to 1.7 →','Continuar a 1.7 →')+'</a>':safe()
  }
 }
+const says=W.feedback({root:$('app'),es:()=>es,test,kind})
+function explain(){const hint=$('hint');if(!hint)return;hint.classList.add('ask-now');if(says.all())hint.scrollIntoView({block:'center'})}
+// A code earned once stays on screen, even while the student edits.
+const safe=()=>{const old=W.earlier(LESSON);return (s.earned&&s.code&&!s.done?block('info',t('You already earned this code','Ya obtuviste este código'),esc(s.code)+'<br>'+t('Your credit is safe. Finish the open parts before you copy your work again.','Tu crédito está guardado. Completa lo que falta antes de volver a copiar tu trabajo.')):'')+(old&&!s.earned?block('info',t('Earlier code on this device','Código anterior en este dispositivo'),esc(old.code)):'')}
+function recovery(){if(!recovered)return'';return '<div class="warn" data-own><b>'+t('We couldn’t open part of your last draft.','No pudimos abrir parte de tu último borrador.')+'</b>'+t('Your readable answers are back. The full original is still saved here.','Recuperamos las respuestas legibles. El original completo sigue guardado aquí.')+'<details><summary>'+t('See the original','Ver el original')+'</summary><textarea readonly rows="4" aria-label="'+t('Original draft','Borrador original')+'">'+esc(recovered)+'</textarea></details></div>'}
 function params(){const q=new URLSearchParams(location.search);q.set('lang',es?'es':'en');q.set('dark',dark?'1':'0');return '?'+q}
 function report(){
  const done=!!s.earned
@@ -158,7 +154,7 @@ function render(){if(step===8&&!began)began=Date.now();
  $('overview').textContent=step===1?t('Module 1 · Speech','Módulo 1 · Oratoria'):t('← Lesson overview','← Inicio de la lección');$('overview').disabled=step===1;
  $('restart').textContent=t('Start over','Volver a empezar');
  $('progress').style.width=100*step/9+'%';
- $('app').innerHTML='<article><div class="k">1.6 · '+(step===1?t('25 min · ','25 min · '):'')+t('Card ','Tarjeta ')+step+' / 9</div><h1 tabindex="-1">'+t(...titles[step-1])+'</h1>'+content()+
+ $('app').innerHTML='<article><div class="k">1.6 · '+(step===1?t('25 min · ','25 min · '):'')+t('Card ','Tarjeta ')+step+' / 9</div><h1 tabindex="-1">'+t(...titles[step-1])+'</h1>'+recovery()+content()+
  '<footer>'+(step>1?'<button id="back">'+t('← Back','← Atrás')+'</button>':'<span></span>')+(step<9?'<button id="next" class="primary">'+(step===1?t('Let’s get started →','Empecemos →'):step===8?t('Share →','Compartir →'):t('Continue →','Continuar →'))+'</button>':'')+'</footer></article>';
 
  document.body.classList.toggle('embedded',parent!==window)
@@ -177,15 +173,16 @@ $('app').onclick=e=>{
  const {term,choice:k,n,model}=b.dataset
  if(b.id==='download'){const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([output()],{type:'text/plain;charset=utf-8'}));link.download='1.6.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);return}
  if(b.id==='copy')return copy()
- if(b.id==='next'&&pass(step))return move(step+1)
+ if(b.id==='next')return pass(step)?move(step+1):explain()
  if(b.id==='back')return move(step-1)
  if(b.id==='finish'){
- for(let i=1;i<=9;i++)if(!pass(i))return move(i)
- s.done=s.earned=true;s.code=s.code||codeOf(s);gate();save();$('result').scrollIntoView({block:'nearest'});return
+ for(let i=1;i<=9;i++)if(!pass(i)){if(i!==step)move(i);return explain()}
+ s.done=s.earned=true;s.code=s.code||codeOf(s);s.kept=null;W.keep(s,KEYS);gate();save();$('result').scrollIntoView({block:'nearest'});return
  }
  if(term!=null){s['open'+term]=!s['open'+term];s['seen'+term]=true;render();document.querySelector('[data-term="'+term+'"]').focus({preventScroll:true});return}
  if(b.dataset.level!=null){s.level=+b.dataset.level;render();document.querySelector('[data-level="'+s.level+'"]').focus({preventScroll:true});return}
- if(b.id==='reveal'&&valid('clarify')){
+ if(b.id==='reveal'){
+ if(!valid('clarify'))return explain()
  s.reveal=true;render();$('next').scrollIntoView({block:'nearest'});return
  }
  if(b.id==='solo'){
@@ -200,8 +197,14 @@ $('app').onclick=e=>{
 $('mode').onclick=()=>{dark=!dark;render()}
 $('lang').onclick=()=>{es=!es;render()}
 $('overview').onclick=()=>move(1)
-$('restart').onclick=()=>{if(confirm(t('Clear this draft? First answers and earned credit stay.','¿Borrar el borrador? Se conservan las primeras respuestas y el crédito obtenido.'))){s={earned:s.earned,code:s.code,a:s.a,b:s.b,fastA:s.fastA,fastB:s.fastB};move(1)}}
+function sure(text,yes){
+ let box=$('sure');if(box){box.remove();return}
+ $('restart').insertAdjacentHTML('afterend','<div id="sure" class="warn"><p>'+text+'</p><button id="sureYes">'+t('Clear and start over','Borrar y empezar')+'</button> <button id="sureNo">'+t('Keep my work','Conservar mi trabajo')+'</button></div>');box=$('sure')
+ $('sureYes').onclick=()=>{box.remove();yes()};$('sureNo').onclick=()=>{box.remove();$('restart').focus()};$('sureNo').focus()
+}
+$('restart').onclick=()=>{sure(t('Clear this draft? First answers and earned credit stay.','¿Borrar el borrador? Se conservan las primeras respuestas y el crédito obtenido.'),()=>{s={earned:s.earned,code:s.code,a:s.a,b:s.b,fastA:s.fastA,fastB:s.fastB};move(1)})}
 if(window.ResizeObserver)new ResizeObserver(report).observe(document.body)
+prime()
 render()
 </script><script>(function listen(){
  let synth=window.speechSynthesis;if(!synth||!window.SpeechSynthesisUtterance)return;
@@ -210,7 +213,7 @@ render()
  nav.append(read,stop);document.body.prepend(nav);
  function labels(){let es=document.documentElement.lang==='es';read.textContent=es?'Escuchar este paso':'Listen to this step';stop.textContent=es?'Detener':'Stop';}
  labels();new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- read.onclick=()=>{synth.cancel();const text=(document.querySelector('.cover78:not([hidden])')||document.querySelector('#root, #app, main')||document.body).innerText;
+ read.onclick=()=>{synth.cancel();const text=SLWriting.spoken(document.querySelector('#app'));
  const msg=new SpeechSynthesisUtterance(text);msg.lang=document.documentElement.lang==='es'?'es-US':'en-US';msg.rate=.92;synth.speak(msg)};
  stop.onclick=()=>synth.cancel();window.addEventListener('pagehide',stop.onclick);
  document.addEventListener('click',e=>{if(!nav.contains(e.target)&&e.target.closest('button,a'))synth.cancel()},true);
