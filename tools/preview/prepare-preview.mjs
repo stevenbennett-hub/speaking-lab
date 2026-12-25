@@ -2135,8 +2135,12 @@ export function prepare(site, { tag, commit, date }) {
     for (const name of readdirSync(join(site,'js')).filter(n=>/^(learn(-guided)?|beta(-[a-f0-9]+)?)\.js$/.test(n))){
       const file=join(site,'js',name);
       let script=readFileSync(file,'utf8')
-        .replaceAll('Same Words, Different Meanings','Why Public Speaking Matters')
-        .replaceAll('Mismas palabras, distintos significados','¿Para qué sirve hablar en público?')
+        .replace(/("u1-respectful-audience":\s*)\{"en":\s*"Same Words, Different Meanings",\s*"es":\s*"Mismas palabras, distintos significados"\}/g,
+          '$1{"en":"Why Public Speaking Matters","es":"¿Para qué sirve hablar en público?"}')
+        .replace('"1.7":{"t":["Vocal and Nonverbal Delivery","Expresión vocal y no verbal"]',
+          '"1.7":{"t":["Same Words, Different Meanings","Mismas palabras, distintos significados"]')
+        // Arena indexes count only visible lessons. Keep the course number for 1.7.
+        .replace("<h3>1.'+(i+1)", "<h3>1.'+(x.lesson==='u1-delivery-fundamentals'?7:i+1)")
         .replace('I can explain how a nonverbal clue can change what the same words seem to mean.','I can explain the personal, professional and public benefits of public speaking.')
         .replace('Puedo explicar cómo una pista no verbal puede cambiar el significado que les damos a las mismas palabras.','Puedo explicar los beneficios personales, profesionales y comunitarios de hablar en público.')
         .replace("'wySeven12v1'","'benefits12-v1'")
@@ -2149,6 +2153,17 @@ export function prepare(site, { tag, commit, date }) {
   }
   configureLessonControls(site);
   alignNoise(site);
+  // Align the preview course record with the nine-card delivery lesson.
+  {
+    const file=join(site,'data/learn/u1-delivery-fundamentals.json');
+    if(existsSync(file)&&existsSync(join(site,'lesson17.html'))){
+      const lesson=JSON.parse(readFileSync(file,'utf8'));
+      lesson.title={en:'Same Words, Different Meanings',es:'Mismas palabras, distintos significados'};
+      lesson.essentialQuestion={en:'How can the way I deliver a message change what someone understands?',es:'¿Cómo puede mi forma de dar un mensaje cambiar lo que entiende la otra persona?'};
+      lesson.minutes.hs=25;
+      writeFileSync(file,JSON.stringify(lesson));
+    }
+  }
   // Match the preview's course record to the nine-card 1.4 experience.
   // Keep the approved source record and college pacing intact.
   {

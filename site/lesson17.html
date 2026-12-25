@@ -25,7 +25,7 @@ $('storage').textContent=available?'':t('Storage is unavailable. Keep this page 
 function talk(i,en,sp){return '<div class="talk"><img src="'+pics[i]+'" alt=""><p><b>'+names[i]+'</b>'+t(en,sp)+'</p></div>'}
 function photo(i,en,sp){return '<img class="photo" src="'+pics[i]+'" alt="'+t(en,sp)+'">'}
 function block(cls,title,body){return '<div class="'+cls+'"><b>'+title+'</b>'+body+'</div>'}
-function field(key,title,hint=''){return '<label class="field"><b>'+title+'</b><small>'+hint+' '+t('Write in any language. Use at least three different words.','Escribe en cualquier idioma. Usa al menos tres palabras distintas.')+'</small><textarea dir="auto" data-key="'+key+'" id="'+key+'" rows="3">'+esc(s[key])+'</textarea></label>'}
+function field(key,title,hint=''){return '<label class="field"><b>'+title+'</b><small>'+hint+' '+t('Write in any language. Use your own words. Short answers are welcome.','Escribe en cualquier idioma. Usa tus propias palabras. Puedes responder brevemente.')+'</small><textarea dir="auto" data-key="'+key+'" id="'+key+'" rows="3">'+esc(s[key])+'</textarea></label>'}
 function fold(title,inside){return '<details><summary>'+title+'</summary><p>'+inside+'</p></details>'}
 function choice(key,ask,opts,right,why){
  let picked=s[key],answered=picked!=null,correct=picked===right;
@@ -87,7 +87,7 @@ function visual17(){
  return '<div class="row17">'+signs.map(([a,b],i)=>'<button data-sign="'+i+'" aria-pressed="'+(i===j)+'">'+t(a,b)+'</button>').join('')+'</div><figure class="example pic'+j+'" aria-live="polite"><div class="maya17" role="img" aria-label="'+t(x[2],x[3])+'"></div><figcaption><b>'+t(x[0],x[1])+'</b> · '+t(x[4],x[5])+'</figcaption></figure>'
 }
 const titles=[['Same Words, Different Meanings','Mismas palabras, distintos significados'],['How did that sound?','¿Cómo sonó?'],['The shape of a reply','El tono de una respuesta'],['Make a word stand out','Destaca una palabra'],['Maya’s announcement','El anuncio de Maya'],['What can listeners see?','¿Qué puede ver el público?'],['One line, two ways','Una frase, dos versiones'],['Quick Check','Comprobación rápida'],['What came through?','¿Qué se entendió?']]
-const eq=()=>t('How can the way I deliver a message change what someone understands?','¿Cómo puede mi forma de dar un mensaje cambiar lo que entiende la otra persona?')
+const eq=(tr=t)=>tr('How can the way I deliver a message change what someone understands?','¿Cómo puede mi forma de dar un mensaje cambiar lo que entiende la otra persona?')
 const ask=()=>'<div class="ask"><div class="k">'+t('Essential question','Pregunta esencial')+'</div>'+eq()+'</div>'
 const tick=(k,a,b)=>'<label class="check"><input type="checkbox" data-check="'+k+'" '+(s[k]?'checked':'')+'>'+t(a,b)+'</label>'
 const quote=k=>'<blockquote>'+esc(s[k])+'</blockquote>'
@@ -101,14 +101,14 @@ const terms=[
 [0,'Pause','Pausa','A moment of silence. Jordan leaves a beat before the date so listeners are ready for it.','Un momento de silencio. Jordan se detiene antes de decir la fecha para que el público se prepare.'],
 [2,'Emphasis','Énfasis','Making part of a message stand out. Imani stretches “today” to highlight the deadline.','Destacar parte de un mensaje. Imani alarga «hoy» para resaltar el plazo.']]
 function flips(...ids){return '<div class="terms">'+ids.map(j=>{const [i,en,sp,a,b]=terms[j];return '<button class="word" data-term="'+j+'" aria-pressed="'+!!s['open'+j]+'"><img src="'+pics[i]+'" alt=""><b>'+t(en,sp)+'</b><small>'+(s['open'+j]?t(a,b):t('What does it mean for '+names[i]+'?','¿Qué significa para '+names[i]+'?'))+'</small><span>'+(s['seen'+j]?'✓ ':'')+t('Flip card','Voltear tarjeta')+'</span></button>'}).join('')+'</div>'}
-function evidence(){return [
-['notice',t('What changed in Imani’s delivery across the takes?','¿Qué cambió en la forma de responder de Imani entre las tomas?'),t('I noticed…','Noté que…')],
-['opening',t('Write the opening you will deliver twice.','Escribe el inicio que vas a presentar dos veces.'),t('My object reminds me of…','Mi objeto me recuerda…')],
-['asked',s.solo?t('What new follow-up would you ask Jordan about his reading?','¿Qué otra pregunta le harías a Jordan sobre su lectura?'):t('What follow-up did you ask as the listener?','Al escuchar, ¿qué pregunta hiciste para saber más?'),t('Why did you…?','¿Por qué decidiste…?')]]}
-function journal(){return [
-['learned',s.solo?t('What did you learn from Jordan’s example?','¿Qué aprendiste del ejemplo de Jordan?'):t('What did you learn from your partner?','¿Qué aprendiste de tu pareja?'),t('I learned that…','Aprendí que…')],
-['changed',t('How did that change or add to your thinking?','¿Cómo cambió o amplió eso tu forma de pensar?'),t('At first I thought… Now…','Antes pensaba… Ahora…')],
-['reflection',eq(),t('Use a specific example. When I speak, I can…','Usa un ejemplo concreto. Al hablar, puedo…')]]}
+function evidence(tr=t,solo=s.solo){return [
+['notice',tr('What changed in Imani’s delivery, and what might it mean to Jordan?','¿Qué cambió en la forma de responder de Imani y qué podría significar para Jordan?'),tr('I noticed… It might mean…','Noté que… Podría significar…')],
+['opening',tr('Write the opening you will deliver twice.','Escribe el inicio que vas a presentar dos veces.'),tr('My object reminds me of…','Mi objeto me recuerda…')],
+['asked',solo?tr('What new follow-up would you ask Jordan about his reading?','¿Qué otra pregunta le harías a Jordan sobre su lectura?'):tr('What follow-up did you ask as the listener?','Al escuchar, ¿qué pregunta hiciste para saber más?'),tr('Why did you…?','¿Por qué decidiste…?')]]}
+function journal(tr=t,solo=s.solo){return [
+['learned',solo?tr('What did you learn from Jordan’s example?','¿Qué aprendiste del ejemplo de Jordan?'):tr('What did you learn from your partner?','¿Qué aprendiste de tu pareja?'),tr('I learned that…','Aprendí que…')],
+['changed',tr('How did that change or add to your thinking?','¿Cómo cambió o amplió eso tu forma de pensar?'),tr('At first I thought… Now…','Antes pensaba… Ahora…')],
+['reflection',eq(tr),tr('Use a specific example. When I speak, I can…','Usa un ejemplo concreto. Al hablar, puedo…')]]}
 function content(){switch(step){
 case 1:return '<div class="scene17" role="img" aria-label="'+t('Jordan shows Imani and classmates his sketch for two lunch lines.','Jordan muestra a Imani y al grupo su dibujo de dos filas para el almuerzo.')+'"></div>'+
 p('Jordan and Imani are about to present a plan for shorter lunch lines. In 1.6, a pause helped a speaker get started. This time, listen for what a pause might tell someone else.','Jordan e Imani van a presentar un plan para acortar las filas del almuerzo. En 1.6, una pausa ayudó a empezar a hablar. Ahora fíjate en lo que una pausa podría comunicar a otra persona.')+
@@ -154,29 +154,35 @@ p('Finish for your code. Copy or download your work, then paste it into your Can
 }}
 const norm=x=>String(x||'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}]/gu,'')
 const phrase=x=>' '+(String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase().replace(/[’']/g,'').match(/\p{L}[\p{L}\p{M}]*/gu)||[]).join(' ')+' '
-const models='I noticed|Noté que|I learned that|Aprendí que|At first I thought|Antes pensaba|When I speak I can|Al hablar puedo|Why did you|Por qué decidiste|In take A I noticed|In take B I noticed|In take C I noticed|En la toma A noté|En la toma B noté|En la toma C noté|My object reminds me of|Mi objeto me recuerda|Why did you pause there|Por qué hiciste esa pausa|I don’t know|No lo sé|How can the way I deliver a message change what someone understands|Cómo puede mi forma de dar un mensaje cambiar lo que entiende la otra persona'.split('|').map(phrase)
-function own(x){
- let value=phrase(x)
- for(const part of models)while(value.includes(part))value=value.replace(part,' ')
- return value.trim()
+// Compare full answers with prompts in either language. A starter plus one detail is enough.
+const prompts17=new Set()
+for(const tr of [(en,sp)=>en,(en,sp)=>sp]){
+ for(const solo of [false,true]){
+  for(const [,question,hint] of [...evidence(tr,solo),...journal(tr,solo)]){
+   prompts17.add(phrase(question))
+   prompts17.add(phrase(hint))
+  }
+ }
 }
+const stems17='I noticed|Noté que|It might mean|Podría significar|I learned that|Aprendí que|At first I thought|Antes pensaba|When I speak I can|Al hablar puedo|Why did you|Por qué decidiste|In take A I noticed|In take B I noticed|In take C I noticed|En la toma A noté|En la toma B noté|En la toma C noté|My object reminds me of|Mi objeto me recuerda|Use a specific example|Usa un ejemplo concreto'.split('|').map(phrase)
 function valid(k){
- let x=(s[k]||'').normalize('NFC').toLowerCase(),n=norm(x)
- const empty=[]
- if(!n||empty.some(v=>norm(v)===n)||/___|asdf|qwerty|^(.)\1+$/u.test(x))return false
- if(/[\p{Script=Myanmar}\p{Script=Lao}\p{Script=Han}\p{Script=Katakana}\p{Script=Hiragana}\p{Script=Thai}\p{Script=Khmer}]/u.test(x))return new Set(n).size>=4
- const added=own(x).split(' ').filter(w=>w&&!['ok','okay','test','abc','yes','si'].includes(w))
- if(new Set(added).size<2)return false
- const words=(x.match(/\p{L}[\p{L}\p{M}]*/gu)||[]).filter(w=>!/^(.)(?:\1)+$/u.test(w)&&!['ok','okay','test','abc'].includes(w))
- return new Set(words).size>=3&&words.some(w=>w.length>1)
+ const x=String(s[k]||'').trim(),full=phrase(x)
+ if(prompts17.has(full)||/___|asdf|qwerty/i.test(x))return false
+ let rest=full
+ for(const start of stems17)if(rest.startsWith(start))rest=rest.slice(start.length-1)
+ if(prompts17.has(rest)||stems17.includes(rest)||['i dont know','no lo se','why did you pause there','por que hiciste esa pausa','what changed in imanis delivery across the takes','que cambio en la forma de responder de imani entre las tomas'].includes(full.trim()))return false
+ const words=rest.trim().split(/\s+/).filter(w=>w&&!/^(?:ok|okay|test|abc|yes|si|now|ahora|no|idk|(\p{L})\1+)$/u.test(w))
+ if(!words.length||!words.some(w=>w.length>1||/\p{Script=Han}/u.test(w)))return false
+ if(words.length>1&&new Set(words).size===1)return false
+ return k==='asked'||rest!==full||words.length>1||/[\p{Script=Myanmar}\p{Script=Lao}\p{Script=Han}\p{Script=Katakana}\p{Script=Hiragana}\p{Script=Thai}\p{Script=Khmer}]/u.test(rest)
 }
-function distinct(keys){return keys.every(valid)&&new Set(keys.map(k=>norm(own(s[k])))).size===keys.length}
+function distinct(keys){return keys.every(valid)&&new Set(keys.map(k=>phrase(s[k]))).size===keys.length}
 const written=['notice','opening','asked','learned','changed','reflection']
 function pass(n){return [false,s.goal===1,valid('notice')&&s.reveal,s.seen0&&s.seen1&&s.clue===0,[2,3,4,5].every(j=>s['seen'+j])&&s.reminder,s.time===1,s.body===2,s.level!=null&&s.tried&&distinct(written.slice(0,2)),s.a!=null&&s.b!=null,s.practice&&distinct(written)][n]}
 function ready(){return Array.from({length:9},(_,i)=>i+1).every(pass)}
 function output(){return ['1.7 · '+t(...titles[0]),s.done?t('Your Canvas code','Tu código de Canvas')+' · '+s.code:t('Draft','Borrador'),eq(),s.solo?t('Independent','Individual'):t('Partner','En pareja'),...[...evidence(),...journal()].map(([k,q])=>q+'\n'+(s[k]||''))].join('\n\n')}
 function gate(){
- const hint=[null,['Choose your goal.','Elige tu meta.'],['Write your observation, then compare.','Escribe tu observación y compara.'],['Flip both cards and check your answer.','Voltea ambas tarjetas y revisa tu respuesta.'],['Flip all four cards and confirm your practice.','Voltea las cuatro tarjetas y confirma la práctica.'],['Check the announcement again.','Revisa el anuncio.'],['Choose the action that identifies the supply.','Elige la acción que identifica el útil.'],['Write a new opening, choose one change and confirm rehearsal.','Escribe un inicio nuevo, elige un cambio y confirma el ensayo.'],['Answer both questions.','Responde ambas preguntas.'],['Confirm practice and use a different response in every field. Add two words of your own to each starter.','Confirma la práctica y escribe respuestas distintas. Añade dos palabras propias a cada frase inicial.']]
+ const hint=[null,['Choose your goal.','Elige tu meta.'],['Describe a clue and a possible meaning, then compare.','Describe una pista y un posible significado. Luego compara.'],['Flip both cards and check your answer.','Voltea ambas tarjetas y revisa tu respuesta.'],['Flip all four cards and confirm your practice.','Voltea las cuatro tarjetas y confirma la práctica.'],['Check the announcement again.','Revisa el anuncio.'],['Choose the action that identifies the supply.','Elige la acción que identifica el útil.'],['Write a new opening, choose one change and confirm rehearsal.','Escribe un inicio nuevo, elige un cambio y confirma el ensayo.'],['Answer both questions.','Responde ambas preguntas.'],['Confirm practice and use a different response in every field. Use your own words instead of copying a prompt.','Confirma la práctica y escribe respuestas distintas. Usa tus propias palabras sin copiar la consigna.']]
  if($('reveal'))$('reveal').disabled=!valid('notice')
  $('hint').textContent=pass(step)?'':t(...hint[step])
  if($('next'))$('next').disabled=!pass(step)
