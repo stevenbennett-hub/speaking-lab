@@ -14370,6 +14370,44 @@
       },
       "sha256": "3cf38fea4bd94ba0465939c300c883531b24f4c1ebe8c357fc2bf00ab85108d7",
       "provenance": "Original generated illustration of Mateo showing Imani his worn running shoes."
+    },
+    {
+      "file": "media/banners/lunch17.jpg",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "scope": "Bilingual Lesson 1.7 · Card 1 opening scene of Jordan and Imani discussing the lunch plan on the public development preview only",
+        "date": "2026-12-24",
+        "statement": "Yes, I approve both artwork placements for 1.7. Let’s get it on the live preview for me to review and send it over to Duet for scoring."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "scope": "Bilingual Lesson 1.7 · Card 1 opening scene of Jordan and Imani discussing the lunch plan on the public development preview only",
+        "date": "2026-12-24",
+        "statement": "Yes, I approve both artwork placements for 1.7. Let’s get it on the live preview for me to review and send it over to Duet for scoring."
+      },
+      "sha256": "7e697e9ea2f0d5bdaca7e3c0d51f232d33f904c0c980fcca3dcdefb2a7d80a2f",
+      "provenance": "Original scene from the saved Lesson-1.2-Guided-Audio.html. Only the lunch-line panel is displayed."
+    },
+    {
+      "file": "media/learn-studio/choices17.webp",
+      "status": "instructor-approved",
+      "release": "public-preview",
+      "approval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "scope": "Bilingual Lesson 1.7 · Card 6 examples of Maya demonstrating gaze, posture, gesture and volume on the public development preview only",
+        "date": "2026-12-24",
+        "statement": "Yes, I approve both artwork placements for 1.7. Let’s get it on the live preview for me to review and send it over to Duet for scoring."
+      },
+      "releaseApproval": {
+        "by": "Steven Bennett (instructor), relayed by Scout",
+        "scope": "Bilingual Lesson 1.7 · Card 6 examples of Maya demonstrating gaze, posture, gesture and volume on the public development preview only",
+        "date": "2026-12-24",
+        "statement": "Yes, I approve both artwork placements for 1.7. Let’s get it on the live preview for me to review and send it over to Duet for scoring."
+      },
+      "sha256": "bd79ace12a448cb26e2aeb7d6bc1825b5c78041cb96579516f174e2494ed8d76",
+      "provenance": "Original four-panel illustration from Speaking-Lab-Delivery-Fundamentals-1.7-v2.html."
     }
   ]
 }
