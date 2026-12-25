@@ -21,7 +21,7 @@ test("the PVLEGS words are complete, have permanent ids and reuse approved art",
 });
 test("all seven lesson pages load the shared check and parse", async () => {
   const { Script } = await import("node:vm");
-  for (const f of ["lesson14", "lesson15", "lesson16", "lesson17", "lesson18", "why-speak-now", "two-voices"]) {
+  for (const f of ["lesson14", "lesson15", "lesson16", "lesson17", "lesson18", "lesson19", "why-speak-now", "two-voices"]) {
     const page = read("site/" + f + ".html"); assert.equal(page.split('src="js/writing-check.js"').length, 2, f);
     for (const [, js] of page.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Script(js, { filename: f });
     assert.ok(!/three different words|tres palabras distintas/i.test(page), f + " still asks for a word count");

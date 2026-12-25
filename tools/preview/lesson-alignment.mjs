@@ -5,6 +5,7 @@ import { join } from "node:path";
 
 const T = (en, es) => ({ en, es });
 export const MODULE_ONE = {
+  "u1-ethical-communication": {"num":"1.9","title":{"en":"What makes someone a trustworthy speaker?","es":"¿Qué hace que confiemos en quien habla?"},"question":{"en":"What makes someone a trustworthy speaker?","es":"¿Qué hace que confiemos en quien habla?"},"learn":{"en":"I can explain how my choice of words, sources and AI help affects trust.","es":"Puedo explicar cómo influyen mis palabras, mis fuentes y el uso de la IA en la confianza del público."},"speak":{"en":"I can explain an idea in my own words and give credit aloud for a borrowed fact.","es":"Puedo explicar una idea con mis palabras y citar en voz alta la fuente de un dato ajeno."},"minutes":{"hs":25,"col":25}},
   "u1-transactional-communication": { num: "1.4", title: T("Are You Listening?", "¿Me estás escuchando?"), minutes: { hs: 25, col: 27 },
     question: T("How do speakers and listeners work together to create meaning?", "¿Cómo colaboran quienes hablan y quienes escuchan para construir el significado?"),
     learn: T("I can trace how two people send and receive messages at the same time.", "Puedo describir paso a paso cómo dos personas envían y reciben mensajes al mismo tiempo."),
