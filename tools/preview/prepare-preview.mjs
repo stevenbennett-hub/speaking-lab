@@ -2149,6 +2149,39 @@ export function prepare(site, { tag, commit, date }) {
   }
   configureLessonControls(site);
   alignNoise(site);
+  // Match the preview's course record to the nine-card 1.4 experience.
+  // Keep the approved source record and college pacing intact.
+  {
+    const record=join(site,'data/learn/u1-transactional-communication.json');
+    if(existsSync(record)&&existsSync(join(site,'lesson14.html'))){
+      const lesson=JSON.parse(readFileSync(record,'utf8'));
+      lesson.title={en:'Are You Listening?',es:'¿Me estás escuchando?'};
+      lesson.essentialQuestion={
+        en:'How do speakers and listeners work together to create meaning?',
+        es:'¿Cómo colaboran quienes hablan y quienes escuchan para construir el significado?'
+      };
+      lesson.minutes.hs=25;
+      lesson.objectives.learn={
+        en:'I can trace how two people send and receive messages at the same time.',
+        es:'Puedo describir paso a paso cómo dos personas envían y reciben mensajes al mismo tiempo.'
+      };
+      lesson.objectives.lang={
+        en:'I can tell a short story, check what my listener understood and adjust one detail.',
+        es:'Puedo contar una historia breve, comprobar qué entendió quien me escucha y ajustar un detalle.'
+      };
+      writeFileSync(record,JSON.stringify(lesson));
+      for(const name of ['learn.js','learn-guided.js']){
+        const catalogFile=join(site,'js',name);
+        if(!existsSync(catalogFile))continue;
+        const src=readFileSync(catalogFile,'utf8');
+        writeFileSync(catalogFile,src
+          .replace('"1.4":{"t":["Transactional Communication","Comunicación transaccional"]',
+            '"1.4":{"t":'+JSON.stringify([lesson.title.en,lesson.title.es]))
+          .replace(/(if\(voiceNumber\(L\.id\)===4\)\{L\.summary=)\{[^}]*\}/,
+            '$1'+JSON.stringify(lesson.objectives.learn)));
+      }
+    }
+  }
   return { pages, result: check(site, { preview: true }) };
 }
 
