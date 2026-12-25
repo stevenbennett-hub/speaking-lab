@@ -40,14 +40,14 @@
    "path": "col",
    "from": "col",
    "en": "Use a brief speaking outline to rehearse extemporaneously.",
-   "es": "Usar un esquema breve para ensayar de forma improvisada pero preparada."
+   "es": "Usar un esquema breve para practicar la expresión extemporánea."
   },
   {
    "id": "o5",
    "essential": true,
    "from": "learn",
-   "en": "Organize a speech around a central idea with an introduction, body and conclusion.",
-   "es": "Organizar un discurso en torno a una idea central, con introducción, desarrollo y conclusión."
+   "en": "Link three stories to one message using cues and bridges.",
+   "es": "Conectar tres historias con un mensaje mediante pistas y puentes."
   }
  ],
  "questions": [
@@ -107,7 +107,7 @@
    "kind": "single",
    "prompt": {
     "en": "What is extemporaneous delivery?",
-    "es": "¿Qué es la presentación improvisada pero preparada?"
+    "es": "¿Qué es la expresión extemporánea?"
    },
    "options": [
     {
@@ -145,7 +145,7 @@
    ],
    "explain": {
     "en": "Extemporaneous delivery is prepared speaking with brief notes and flexible wording: neither reading nor improvising.",
-    "es": "La presentación improvisada pero preparada consiste en hablar con preparación, notas breves y palabras flexibles: ni leer ni improvisar."
+    "es": "La expresión extemporánea consiste en hablar con preparación, notas breves y palabras flexibles: ni leer ni improvisar."
    },
    "review": "c02"
   },
@@ -943,58 +943,58 @@
    "kind": "single",
    "review": "c10",
    "prompt": {
-    "en": "Which opening does the most of an introduction's job?",
-    "es": "¿Qué inicio cumple mejor la función de una introducción?"
+    "en": "Your story starts when the lights went out during your solo. Which cue brings back that moment?",
+    "es": "Tu historia comienza cuando se apagaron las luces durante tu solo. ¿Qué pista te recuerda ese momento?"
    },
    "options": [
     {
      "id": "a",
      "text": {
-      "en": "“Hi, I'm going to talk about guitar now,” then straight into my first point.",
-      "es": "«Hola, ahora voy a hablar de la guitarra», y luego directo a mi primer punto."
+      "en": "Music · my school",
+      "es": "Música · mi escuela"
      },
      "correct": false,
      "feedback": {
-      "en": "This names the topic, but nothing gets attention, and listeners never hear your central idea or what's coming.",
-      "es": "Esto nombra el tema, pero nada capta la atención, y el público nunca oye tu idea central ni lo que viene."
+      "en": "The cue connects a specific event to the performance.",
+      "es": "La pista conecta un suceso concreto con la actuación."
      }
     },
     {
      "id": "b",
      "text": {
-      "en": "A short story about my first chord, then my central idea and a preview of three points.",
-      "es": "Una historia breve sobre mi primer acorde, luego mi idea central y un adelanto de tres puntos."
+      "en": "Solo · sudden darkness",
+      "es": "Solo · oscuridad repentina"
      },
      "correct": true
     },
     {
      "id": "c",
      "text": {
-      "en": "A surprising fact about guitars, then a pause before the body of the speech.",
-      "es": "Un dato sorprendente sobre guitarras y luego una pausa antes del desarrollo."
+      "en": "Stage · favorite song",
+      "es": "Escenario · canción favorita"
      },
      "correct": false,
      "feedback": {
-      "en": "A surprising fact can get attention, but this opening stops there: no central idea and no preview.",
-      "es": "Un dato sorprendente puede captar la atención, pero este inicio se queda ahí: sin idea central y sin adelanto."
+      "en": "The cue connects a specific event to the performance.",
+      "es": "La pista conecta un suceso concreto con la actuación."
      }
     },
     {
      "id": "d",
      "text": {
-      "en": "A list of every detail and example I'll mention, so nothing in my speech is a surprise later.",
-      "es": "Una lista de cada detalle y ejemplo que mencionaré, para que nada de mi discurso sorprenda después."
+      "en": "Concert · last spring",
+      "es": "Concierto · primavera pasada"
      },
      "correct": false,
      "feedback": {
-      "en": "A preview names the main points briefly. Listing every detail turns the introduction into the whole speech.",
-      "es": "Un adelanto nombra brevemente los puntos principales. Enumerar cada detalle convierte la introducción en todo el discurso."
+      "en": "The cue connects a specific event to the performance.",
+      "es": "La pista conecta un suceso concreto con la actuación."
      }
     }
    ],
    "explain": {
-    "en": "An introduction gets attention, connects with listeners, states the central idea and previews the main points. The story does all four jobs before the body begins.",
-    "es": "Una introducción capta la atención, conecta con el público, dice la idea central y adelanta los puntos principales. La historia cumple las cuatro funciones antes del desarrollo."
+    "en": "The cue connects a specific event to the performance.",
+    "es": "La pista conecta un suceso concreto con la actuación."
    }
   },
   {
@@ -1004,58 +1004,58 @@
    "kind": "single",
    "review": "c09",
    "prompt": {
-    "en": "Which sentence is a central idea for a self-introduction about learning guitar?",
-    "es": "¿Qué oración es una idea central para una presentación personal sobre aprender guitarra?"
+    "en": "You kept a torn sketch, a patched bag and a repaired chair. Which closing idea connects them?",
+    "es": "Guardaste un dibujo roto, una bolsa remendada y una silla reparada. ¿Qué idea final los conecta?"
    },
    "options": [
     {
      "id": "a",
      "text": {
-      "en": "I'm going to talk to you today about my guitar and my music.",
-      "es": "Hoy les voy a hablar de mi guitarra y de mi música."
+      "en": "I carry my bag everywhere.",
+      "es": "Llevo mi bolsa a todas partes."
      },
      "correct": false,
      "feedback": {
-      "en": "This announces the topic, but it doesn't say what you want listeners to understand about it.",
-      "es": "Esto anuncia el tema, pero no dice qué quieres que el público entienda sobre él."
+      "en": "Each object shows how you give things another chance.",
+      "es": "Cada objeto muestra cómo les das otra oportunidad a las cosas."
      }
     },
     {
      "id": "b",
      "text": {
-      "en": "My speech covers my first lesson, my practice and my first song.",
-      "es": "Mi discurso trata de mi primera clase, mi práctica y mi primera canción."
+      "en": "I sketch when I feel calm.",
+      "es": "Dibujo cuando estoy en calma."
      },
      "correct": false,
      "feedback": {
-      "en": "This previews possible main points. A central idea is the one message those points support.",
-      "es": "Esto adelanta posibles puntos principales. La idea central es el mensaje que esos puntos apoyan."
+      "en": "Each object shows how you give things another chance.",
+      "es": "Cada objeto muestra cómo les das otra oportunidad a las cosas."
      }
     },
     {
      "id": "c",
      "text": {
-      "en": "Learning guitar taught me to be patient with myself.",
-      "es": "Aprender guitarra me enseñó a tener paciencia conmigo mismo."
+      "en": "I give worn things a second life.",
+      "es": "Les doy otra vida a las cosas usadas."
      },
      "correct": true
     },
     {
      "id": "d",
      "text": {
-      "en": "Many people around the world enjoy playing guitar.",
-      "es": "Mucha gente en todo el mundo disfruta tocar la guitarra."
+      "en": "I like working with wood.",
+      "es": "Me gusta trabajar con madera."
      },
      "correct": false,
      "feedback": {
-      "en": "This is a general fact about guitar, not your message about yourself.",
-      "es": "Este es un dato general sobre la guitarra, no tu mensaje sobre ti."
+      "en": "Each object shows how you give things another chance.",
+      "es": "Cada objeto muestra cómo les das otra oportunidad a las cosas."
      }
     }
    ],
    "explain": {
-    "en": "A central idea is one sentence that says something about the topic. “Learning guitar taught me to be patient with myself” makes a point the main points can support; the others announce, list or state a general fact.",
-    "es": "La idea central es una oración que dice algo sobre el tema. «Aprender guitarra me enseñó a tener paciencia conmigo mismo» presenta una idea que los puntos principales pueden apoyar; las otras anuncian, enumeran o dan un dato general."
+    "en": "Each object shows how you give things another chance.",
+    "es": "Cada objeto muestra cómo les das otra oportunidad a las cosas."
    }
   },
   {
@@ -1065,58 +1065,58 @@
    "kind": "single",
    "review": "c11",
    "prompt": {
-    "en": "In chronological order, from earliest to latest, which order fits these main points?",
-    "es": "En orden cronológico, del más antiguo al más reciente, ¿qué orden corresponde a estos puntos principales?"
+    "en": "Your whistle reminds you of coaching. Your recipe reminds you of teaching your brother. Which bridge connects the stories?",
+    "es": "El silbato te recuerda cuando entrenabas a un equipo. La receta te recuerda cuando enseñabas a tu hermano. ¿Qué puente conecta las historias?"
    },
    "options": [
     {
      "id": "a",
      "text": {
-      "en": "Playing for my family → daily practice → first lesson",
-      "es": "Tocar para mi familia → práctica diaria → primera clase"
+      "en": "My whistle has a long blue cord.",
+      "es": "Mi silbato tiene un cordón azul largo."
      },
      "correct": false,
      "feedback": {
-      "en": "That's reverse chronological order, latest first. It can work in a speech, but this question asks for earliest to latest.",
-      "es": "Ese es el orden cronológico inverso, de lo más reciente a lo más antiguo. Puede funcionar en un discurso, pero esta pregunta pide del más antiguo al más reciente."
+      "en": "The bridge uses teaching to move from the field to the kitchen.",
+      "es": "El puente usa la idea de enseñar para pasar de la cancha a la cocina."
      }
     },
     {
      "id": "b",
      "text": {
-      "en": "Daily practice → first lesson → playing for my family",
-      "es": "Práctica diaria → primera clase → tocar para mi familia"
+      "en": "I keep that recipe in a drawer.",
+      "es": "Guardo esa receta en un cajón."
      },
      "correct": false,
      "feedback": {
-      "en": "Daily practice came after the first lesson. Look for what happened first.",
-      "es": "La práctica diaria vino después de la primera clase. Busca lo que pasó primero."
+      "en": "The bridge uses teaching to move from the field to the kitchen.",
+      "es": "El puente usa la idea de enseñar para pasar de la cancha a la cocina."
      }
     },
     {
      "id": "c",
      "text": {
-      "en": "First lesson → daily practice → playing for my family",
-      "es": "Primera clase → práctica diaria → tocar para mi familia"
+      "en": "I taught on the field and then in our kitchen.",
+      "es": "Enseñé en la cancha y luego en la cocina."
      },
      "correct": true
     },
     {
      "id": "d",
      "text": {
-      "en": "First lesson → playing for my family → daily practice",
-      "es": "Primera clase → tocar para mi familia → práctica diaria"
+      "en": "That is the end of my coaching story.",
+      "es": "Así termina mi historia como entrenador."
      },
      "correct": false,
      "feedback": {
-      "en": "Close: it starts at the right point, but playing for family came after the practice.",
-      "es": "¡Casi! Empieza en el punto correcto, pero tocar para la familia vino después de la práctica."
+      "en": "The bridge uses teaching to move from the field to the kitchen.",
+      "es": "El puente usa la idea de enseñar para pasar de la cancha a la cocina."
      }
     }
    ],
    "explain": {
-    "en": "Chronological order follows time. From earliest to latest: the first lesson, then daily practice, then playing for family.",
-    "es": "El orden cronológico sigue el tiempo. Del más antiguo al más reciente: la primera clase, luego la práctica diaria y después tocar para la familia."
+    "en": "The bridge uses teaching to move from the field to the kitchen.",
+    "es": "El puente usa la idea de enseñar para pasar de la cancha a la cocina."
    }
   },
   {
@@ -1126,58 +1126,58 @@
    "kind": "single",
    "review": "c11",
    "prompt": {
-    "en": "Your speech explains why the band room is too crowded after school and what the school could do. Which pattern fits?",
-    "es": "Tu discurso explica por qué el salón de banda está demasiado lleno después de clases y qué podría hacer la escuela. ¿Qué patrón encaja?"
+    "en": "Your listener lost the connection between two stories. How can you test a new bridge cue?",
+    "es": "Tu oyente perdió el hilo entre dos historias. ¿Cómo puedes probar una nueva pista para el puente?"
    },
    "options": [
     {
      "id": "a",
      "text": {
-      "en": "Problem–solution",
-      "es": "Problema–solución"
+      "en": "Change one cue and repeat the same sequence.",
+      "es": "Cambia una pista y repite la misma secuencia."
      },
      "correct": true
     },
     {
      "id": "b",
      "text": {
-      "en": "Spatial (by place)",
-      "es": "Espacial (por lugar)"
+      "en": "Change the cue and reverse both stories.",
+      "es": "Cambia la pista e invierte las historias."
      },
      "correct": false,
      "feedback": {
-      "en": "A spatial pattern moves from place to place. The band room is the setting here, not the organizing idea.",
-      "es": "Un patrón espacial va de un lugar a otro. Aquí el salón de banda es el lugar, no la idea que organiza el discurso."
+      "en": "Keep the stories, order and delivery reminder steady and listen for the effect of one change.",
+      "es": "Mantén las historias, el orden y el recordatorio de expresión oral para observar el efecto de un cambio."
      }
     },
     {
      "id": "c",
      "text": {
-      "en": "Chronological",
-      "es": "Cronológico"
+      "en": "Keep the cue and replace the first story.",
+      "es": "Conserva la pista y cambia la primera historia."
      },
      "correct": false,
      "feedback": {
-      "en": "Time order would tell when things happened, but this speech has to explain a problem and an answer.",
-      "es": "El orden de tiempo contaría cuándo pasaron las cosas, pero este discurso debe explicar un problema y una respuesta."
+      "en": "Keep the stories, order and delivery reminder steady and listen for the effect of one change.",
+      "es": "Mantén las historias, el orden y el recordatorio de expresión oral para observar el efecto de un cambio."
      }
     },
     {
      "id": "d",
      "text": {
-      "en": "Topical (by category)",
-      "es": "Temático (por categoría)"
+      "en": "Change every cue and speak more slowly.",
+      "es": "Cambia todas las pistas y habla más despacio."
      },
      "correct": false,
      "feedback": {
-      "en": "Topics by category could describe the room, but they wouldn't build toward what the school could do.",
-      "es": "Los temas por categoría podrían describir el salón, pero no llevarían a lo que la escuela podría hacer."
+      "en": "Keep the stories, order and delivery reminder steady and listen for the effect of one change.",
+      "es": "Mantén las historias, el orden y el recordatorio de expresión oral para observar el efecto de un cambio."
      }
     }
    ],
    "explain": {
-    "en": "The speech names a problem (a crowded band room) and then proposes what the school could do: the problem–solution pattern.",
-    "es": "El discurso presenta un problema (un salón de banda demasiado lleno) y luego propone qué podría hacer la escuela: el patrón problema–solución."
+    "en": "Keep the stories, order and delivery reminder steady and listen for the effect of one change.",
+    "es": "Mantén las historias, el orden y el recordatorio de expresión oral para observar el efecto de un cambio."
    }
   },
   {

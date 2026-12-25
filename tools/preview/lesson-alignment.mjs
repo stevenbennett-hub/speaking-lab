@@ -5,6 +5,7 @@ import { join } from "node:path";
 
 const T = (en, es) => ({ en, es });
 export const MODULE_ONE = {
+  "u1-keyword-rehearsal": {"num":"1.10","title":{"en":"Say It, Don’t Read It","es":"Dilo sin leerlo"},"question":{"en":"How can a few words help me give a whole speech?","es":"¿Cómo pueden unas pocas palabras ayudarme a dar un discurso completo?"},"learn":{"en":"I can turn my speech into brief cues that help me remember each idea.","es":"Puedo convertir mi discurso en pistas breves que me ayuden a recordar cada idea."},"speak":{"en":"I can rehearse with one card, change one cue and explain what improved.","es":"Puedo ensayar con una sola tarjeta, cambiar una pista y explicar qué mejoró."},"minutes":{"hs":32,"col":32}},
   "u1-ethical-communication": {"num":"1.9","title":{"en":"What makes someone a trustworthy speaker?","es":"¿Qué hace que confiemos en quien habla?"},"question":{"en":"What makes someone a trustworthy speaker?","es":"¿Qué hace que confiemos en quien habla?"},"learn":{"en":"I can explain how my choice of words, sources and AI help affects trust.","es":"Puedo explicar cómo influyen mis palabras, mis fuentes y el uso de la IA en la confianza del público."},"speak":{"en":"I can explain an idea in my own words and give credit aloud for a borrowed fact.","es":"Puedo explicar una idea con mis palabras y citar en voz alta la fuente de un dato ajeno."},"minutes":{"hs":25,"col":25}},
   "u1-transactional-communication": { num: "1.4", title: T("Are You Listening?", "¿Me estás escuchando?"), minutes: { hs: 25, col: 27 },
     question: T("How do speakers and listeners work together to create meaning?", "¿Cómo colaboran quienes hablan y quienes escuchan para construir el significado?"),
@@ -81,6 +82,7 @@ export function alignLessons(site) {
     write(file, L);
   }
   old.push([T("The Bulldog Speaking Way · PVLEGS", "La manera Bulldog de hablar · PVLEGS"), MODULE_ONE["u1-speaking-way"].title]);
+  old.push([T("Keyword Rehearsal", "Ensayo con palabras clave"), MODULE_ONE["u1-keyword-rehearsal"].title]);
   const rename = s => old.reduce((y, [a, b]) => y.replaceAll(a.en, b.en).replaceAll(a.es, b.es), s);
   for (const f of ["data/theory-library.json", "data/learn/conversations/registry.json", "data/learn/objective-checks.json", "data/finish.json", ...scripts]) if (has(f)) write(f, rename(read(f)));
   // The lesson cover repeats the same two goals a student sees inside the lesson.
