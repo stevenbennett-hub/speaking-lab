@@ -22,6 +22,7 @@
   "tsconfig.json",
   "vite.config.ts",
   "index (14).html",
+  "tests/planner-people.test.mjs",
   "tests/tools/learn-prod-filter.mjs",
   "tests/tools/learn-lib.mjs",
   "tests/browser/preview_rc9.py",

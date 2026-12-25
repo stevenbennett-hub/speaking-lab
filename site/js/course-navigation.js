@@ -108,7 +108,7 @@
     const lang=es?'es':'en', t=(en,sp)=>es?sp:en;
     host.lang=lang;host.toggleAttribute('night',dark);header.toggleAttribute('data-night',dark);
     const query=new URLSearchParams(location.search);
-    for(const k of ['lesson','essentials','from'])query.delete(k);
+    for(const k of ['lesson','essentials','from','planner','stage'])query.delete(k);
     query.set('lang',lang);query.set('dark',dark?'1':'0');
     if (!shell) {
       const state = new URL(location.href);state.searchParams.set("lang",lang);state.searchParams.set("dark",dark?"1":"0");

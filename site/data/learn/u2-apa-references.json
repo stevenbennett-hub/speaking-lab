@@ -63,8 +63,8 @@
   },
   "objectives": {
     "learn": {
-      "en": "I can write APA 7 references using MyBib and Gale's Cite tool, and check them for errors.",
-      "es": "Puedo escribir referencias APA 7 usando MyBib y la herramienta Cite de Gale, y revisarlas para encontrar errores."
+      "en": "I can write APA 7 references with a citation tool, such as MyBib or Gale’s Cite tool, and check them for errors.",
+      "es": "Puedo escribir referencias APA 7 con una herramienta de citas, como MyBib o Cite de Gale, y revisarlas para encontrar errores."
     },
     "lang": {
       "en": "I can name the parts of a reference: author, date, title and source.",
@@ -205,10 +205,10 @@
       ],
       "body": {
         "en": [
-          "A reference gives another person a way to identify and retrieve a source. APA 7 organizes information in a consistent way. Today use the assigned MyBib and Gale Cite tools as starting points, then compare their output with the source and the appropriate APA example."
+          "A reference gives another person a way to identify and retrieve a source. APA 7 organizes information in a consistent way. Today start with a citation tool, such as MyBib or Gale Cite. Then compare its result with the source and the right APA example."
         ],
         "es": [
-          "Una referencia permite a otra persona identificar y recuperar una fuente. APA 7 organiza la información de manera coherente. Hoy usa las herramientas asignadas MyBib y Cite de Gale como punto de partida; luego compara el resultado con la fuente y el ejemplo APA adecuado."
+          "Una referencia permite a otra persona identificar y recuperar una fuente. APA 7 organiza la información de manera coherente. Hoy empieza con una herramienta de citas, como MyBib o Cite de Gale. Luego compara el resultado con la fuente y el ejemplo APA adecuado."
         ]
       },
       "readingIds": [
