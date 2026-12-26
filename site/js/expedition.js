@@ -97,7 +97,7 @@
         var l = byId[b.lesson] || null; return { id: b.id, lesson: b.lesson, name: pick(b.name), claim: pick(b.claim), icon: ICONS[i % ICONS.length], earned: !!(l && l.badgeOn), on: l && l.badgeOn, L: l };
       });
       if(root.SLBeta && root.SLBeta.projectEarned) projectWins().forEach(function(won,i){
-        var id=["u2-topic-and-purpose","u2-credible-sources","u2-gale-search-strategies","u2-reading-research-notes"][i], name=i===2?tx47("Source Checker","Verificación de fuentes"):i===3?tx47("Source Speaker","Cita oral"):i?(es()?"Planificación del discurso":"Speech Planner"):(es()?"Exploración del tema":"Topic Explorer");
+        var id=["u2-topic-and-purpose","u2-credible-sources","u2-gale-search-strategies","u2-reading-research-notes"][i], name=i===2?tx47("Source Checker","Verificación de fuentes"):i===3?tx47("Evidence Checker","Verificación de evidencia"):i?(es()?"Planificación del discurso":"Speech Planner"):(es()?"Exploración del tema":"Topic Explorer");
         badges.push({id:"speech-project-"+i,lesson:id,name:name,earned:won,on:null,
           L:{id:id,title:("2."+(3+i)+" · ")+name,complete:won,finished:won},
           claim:i>=2?tx47("Answer both questions, reflect and get your Canvas code.","Responde ambas preguntas, reflexiona y obtén tu código de Canvas."):es()?"Responde ambas preguntas, reflexiona y obtén tu código de Canvas.":"Answer both questions, reflect and get your Canvas code.",
@@ -184,9 +184,10 @@
       if(j>=0){
         var number="2."+(3+j), save=null
         for(var k=0;k<2&&!save;k++)try{save=JSON.parse(root[k?"sessionStorage":"localStorage"].getItem(j>=2?((k?"slpreview:":"")+"sl:"+number+":split:v1"):(k?"slpreview:":"")+"sl30:"+number))}catch(ignore){}
+        if(j===3)try{save=JSON.parse(root.localStorage.getItem('slpreview:google26:v4')||'null')||save;if(save.i)save={...save,k:save.i}}catch(ignore){}
         done=wins[j];started=!!(save&&(save.k||save.n||save.resume29||save.complete||Object.keys(save.answers||{}).length))
         if(started)latestProject=x.id
-        name=j>=2?name:j?tx47("Build Your Speech Plan","Planifica tu discurso"):tx47("Discover Your Person","Descubre a tu protagonista")
+        name=j===3?tx47("Google Is Not Your Source","Google no es tu fuente"):j>=2?name:j?tx47("Build Your Speech Plan","Planifica tu discurso"):tx47("Discover Your Person","Descubre a tu protagonista")
       }
       var badge=M.badges.filter(function(b){return b.lesson===x.id&&b.earned}).map(function(b){return b.name}).join(" · ")
       a.push({id:x.id,title:name,number:x.mod+"."+(a.length+(x.mod===6?2:1)),done:!!done,started:started||!!(orig&&orig.viewed),badge:badge})
