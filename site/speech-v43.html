@@ -959,7 +959,7 @@ function ok79(){
 }
 async function copy79(both){
  if(!complete||!ok79())return
- const text=(both?token+'\n\n':'')+notes.reflection79.trim()
+ const text=(both?token+'\n\n'+(typeof report79==='function'?report79():notes.reflection79.trim()):notes.reflection79.trim())
  try{await navigator.clipboard.writeText(text);document.getElementById('status79').textContent=T('Copied.','Se copió.')}
  catch{prompt(T('Copy this text','Copia este texto'),text)}
 }

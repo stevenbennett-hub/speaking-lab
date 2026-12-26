@@ -9,7 +9,7 @@
 //      longer added to the public preview; its files are not in this release);
 //   4. then runs the pre-publication check (tools/preview/prepublish-check.mjs --preview) and fails on any problem.
 // The Canvas safeguard (D4) and name badges until likeness approval (D2) are already in the site code and data.
-import { alignLessons } from "./lesson-alignment.mjs";
+import { SHELL, LISTEN, alignLessons } from "./lesson-alignment.mjs";
 import { runInNewContext } from "node:vm";
 import { rmSync, readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -2529,7 +2529,7 @@ export function connectWriting(site,commit){
  const script='<script src="js/writing-check.js?v='+commit.slice(0,12)+'"></script>';
  for(const f of ['index.html','lesson25.html','lesson26.html','speech-v43.html']){
   if(!existsSync(file(f)))continue;
-  let html=load(f).replace(/<script\b/i,()=>script+'<script');
+  let html=load(f).replace(/<script\b/i,()=>script+(f==='index.html'?'':'<script>window.SL_SHELL='+JSON.stringify(SHELL).replace(/</g,'\\u003c')+'</script>')+'<script');
   if(f==='speech-v43.html'){
     html=html.replace(/function ok79\(\)\{[\s\S]*?return false\s*\}/, `function ok79(){
       const label=document.querySelector('label[for="reflection79"]');
@@ -2550,11 +2550,12 @@ function cardBook(){
  if(cardsRead)return writingBook;cardsRead=true;const was=[s,clock,clockFor];
  try{for(const lang of [0,1])for(const v of [0,1,2])for(let k=0;k<8;k++){s={...was[0],lang,k,person:'',notes:{},answers:{0:v,1:v,2:v,3:v,4:v},finished:false,earned:false};writingBook.page(titles.map(x=>x.split('|')),page().replace(/<p data-model>([^]*?)<\\/p>/g,(_,x)=>{writingBook.exact(x);return ' '}))}}
  finally{[s,clock,clockFor]=was}
- writingBook.watch(D('app'),()=>s.notes);return writingBook
+ writingBook.page('Copy my work','Copiar mi trabajo','Review answers','Ver respuestas','Review notes','Ver apuntes','I’m ready when','Puedo avanzar cuando','Let’s get started',globalThis.SL_SHELL||[]);writingBook.watch(D('app'),()=>s.notes);return writingBook
 }
 function written(k){
  if(s.finished||s.earned||!(k in CORE)&&k!=='reflection')return{ok:true};
- // Search terms may use the page's own words.
+ // Search terms may use the page's own words, but a button or heading isn't a search.
+ if(k==='lab2150'&&(globalThis.SL_SHELL||[]).some(x=>SLWriting.tokens(x).join(' ')===SLWriting.tokens(note(k)).join(' ')&&note(k).trim()))return{ok:false,reason:'copied'}
  return cardBook().check(k,note(k),k==='lab2150'?{kind:'label',cards:false}:{peers:k==='reflection'?Object.keys(CORE).filter(x=>x!=='lab2150').map(note):[]})
 }
 function ready(k){return written(k).ok}
@@ -2567,7 +2568,9 @@ function field(k,title,hint='',stems=[]){writingBook.ask(k,title,hint);for(const
     .replace("if(el.id==='reflection'){s.finished=false","if(el.id==='reflection'&&!s.earned){s.finished=false")
     .replace('Write one sentence. Then tell a partner.','Write one sentence. Then tell a partner, or say it aloud on your own.').replace('Escribe una oración. Luego dísela a un compañero.','Escribe una oración. Luego dísela a un compañero o dila en voz alta por tu cuenta.');
     if(!html.includes('function cardBook()')||!html.includes('&&!s.earned){s.finished=false'))throw Error('Practice check did not attach in '+f)
+    html=html.replace("+p(result())+","+'<p data-own>'+result()+'</p>'+");if(!html.includes('<p data-own>'))throw Error('Code is not marked private in '+f)
   }
+  if(f!=='index.html')html+=LISTEN;
   save(f,html.replaceAll('Use at least two different words and fill in any blanks.','Use your own words and finish any starter.').replaceAll('Usa al menos dos palabras distintas y completa los espacios.','Usa tus propias palabras y completa el inicio.'));
  }
  const f='js/lesson79.js';if(!existsSync(file(f)))return;

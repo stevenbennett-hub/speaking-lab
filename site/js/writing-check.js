@@ -20,7 +20,7 @@
   const sentences = x => String(x ?? '').split(/[.!?؟。！？။។༎।\n]+/u).map(y => y.trim()).filter(y => tokens(y).length);
 
   const VAGUE = new Set(['ok', 'okay', 'k', 'test', 'testing', 'abc', 'blah', 'yes', 'yeah', 'yep', 'no', 'nope', 'nah', 'si', 'idk', 'idc', 'dunno', 'nothing', 'nada', 'none', 'na', 'whatever', 'stuff', 'hola', 'hi', 'hello', 'lol', 'lorem', 'ipsum', 'xd', 'jaja', 'haha'].map(plain));
-  const EMPTY = new Set(['i dont know', 'i do not know', 'dont know', 'not sure', 'im not sure', 'no idea', 'i have no idea', 'n a', 'no se', 'no lo se', 'no se que poner', 'ni idea', 'no tengo idea', 'je ne sais pas', 'nao sei', 'sijui', 'لا أعرف', 'لا اعرف', '不知道', '我不知道', 'မသိဘူး', 'ບໍ່ຮູ້'].map(bare));
+  const EMPTY = new Set(['i dont know', 'i do not know', 'dont know', 'not sure', 'im not sure', 'no idea', 'i have no idea', 'n a', 'no se', 'no lo se', 'no se que poner', 'ni idea', 'no tengo idea', 'je ne sais pas', 'nao sei', 'sijui', 'لا أعرف', 'لا اعرف', '不知道', '我不知道', '몰라요', '모르겠어요', '모르겠습니다', '없어요', '없습니다', 'မသိဘူး', 'ບໍ່ຮູ້'].map(bare));
   // Only lists of nothing but colors or numbers, such as “blue green purple.”
   const LIST = new Set(('red blue green yellow purple orange pink black white brown gray grey rojo azul verde amarillo amarilla morado morada naranja rosa rosado negro negra blanco blanca cafe gris marron ' +
     'one two three four five six seven eight nine ten uno dos tres cuatro cinco seis siete ocho nueve diez').split(' '));
@@ -109,7 +109,8 @@
       return { ok: true };
     }
     // “Today she paused.” is a complete idea. “paused” on its own needs the rest of the thought.
-    if (all.length < 2 && !(unspaced && new Set(all.join('')).size > 1)) return no('detail');
+    // One Korean word can be a whole sentence: “도왔어요” means “(they) helped.”
+    if (all.length < 2 && !(unspaced && new Set(all.join('')).size > 1) && !/\p{Script=Hangul}{3}/u.test(all[0].normalize('NFC'))) return no('detail');
     return { ok: true };
   }
   function contains(whole, part) {

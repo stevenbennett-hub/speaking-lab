@@ -235,8 +235,8 @@
     }
    ],
    "explain": {
-    "en": "The lesson says to notice what you need without comparing yourself with classmates.",
-    "es": "La lección dice que notes lo que necesitas sin compararte con tus compañeros."
+    "en": "Nerves feel different to different people. Notice what you need instead of comparing yourself with classmates.",
+    "es": "Cada persona vive los nervios de forma distinta. Fíjate en lo que necesitas en lugar de compararte con tus compañeros."
    },
    "review": "c03"
   },
@@ -284,8 +284,8 @@
     }
    ],
    "explain": {
-    "en": "The lesson's example calls waiting for no nerves an unhelpful expectation: confidence grows by practicing while some nerves remain.",
-    "es": "El ejemplo de la lección dice que esperar a no tener nervios es una expectativa poco útil: la confianza crece practicando aunque queden algunos nervios."
+    "en": "Waiting until you feel no nerves is an unhelpful expectation: confidence grows by practicing while some nerves remain.",
+    "es": "Esperar a no tener nervios es una expectativa poco útil: la confianza crece practicando aunque queden algunos nervios."
    },
    "review": "c05"
   },
@@ -393,8 +393,8 @@
    "tier": 2,
    "kind": "single",
    "prompt": {
-    "en": "A student feels too anxious to participate in a speaking activity. What does the lesson suggest?",
-    "es": "Un estudiante se siente demasiado ansioso para participar en una actividad oral. ¿Qué sugiere la lección?"
+    "en": "A student feels too anxious to participate in a speaking activity. What is a good first step?",
+    "es": "Un estudiante se siente demasiado ansioso para participar en una actividad oral. ¿Cuál es un buen primer paso?"
    },
    "options": [
     {
@@ -480,8 +480,8 @@
     }
    ],
    "explain": {
-    "en": "Pausing, focusing on one message and preparing an opening are all in the lesson. Comparing yourself with others adds pressure.",
-    "es": "Hacer una pausa, concentrarse en un mensaje y preparar la introducción están en la lección. Compararte con otros añade presión."
+    "en": "Pausing, focusing on one message and preparing an opening all give you something you can do. Comparing yourself with others adds pressure.",
+    "es": "Hacer una pausa, concentrarse en un mensaje y preparar la introducción son cosas que puedes hacer tú. Compararte con otros añade presión."
    },
    "review": "c04"
   },
