@@ -477,11 +477,11 @@
   }
   root.SLBeta = { catalog47:function(){return LESSONS.slice()}, projectEarned: earned44, allowed: function (h) { return allowed(h); } };   // Dec 16: Resources V2 asks which addresses this review carries
   var voiceTitles={"u2-audience-analysis":{en:"Who’s in the Room?",es:"¿Quién te escucha?"},"u2-apa-references":{en:"Building APA 7 References",es:"Elaboración de referencias APA 7"},"u2-oral-citations":{en:"Citing Sources Out Loud",es:"Citas orales de fuentes"},"u1-communication-barriers":{en:"Did My Message Get Through?",es:"¿Se entendió mi mensaje?"},"u1-transactional-communication":{en:"Are You Listening?",es:"¿Me estás escuchando?"},"u1-classroom-orientation": {"en": "Finding Your Voice", "es": "Encuentra tu voz"}, "u1-respectful-audience": {"en": "Same Words, Different Meanings", "es": "Mismas palabras, distintos significados"}};
-  var research60={"u2-gale-search-strategies":{num:"2.5",en:"Can I Trust This Source?",es:"¿Puedo confiar en esta fuente?"},"u2-reading-research-notes":{num:"2.6",en:"Find It, Cite It, Say It",es:"Busca, cita y comparte"}};
+  var research60={"u2-gale-search-strategies":{num:"2.5",en:"Can I Trust This Source?",es:"¿Puedo confiar en esta fuente?"},"u2-reading-research-notes":{num:"2.6",en:"Google Is Not Your Source",es:"Google no es tu fuente"}};
   function studio43() {
     var next=research60[location.hash.replace(/^#\/concept\//,"").replace(/\/$/,"")];
     if(next && next.num){
-      var u=new URL("lesson"+next.num.replace(".","")+".html",location.href);
+      var u=new URL(next.num==="2.6"?"google26.html":"lesson"+next.num.replace(".","")+".html",location.href);
       u.search=location.search;u.searchParams.set("lang",es()?"es":"en");
       location.replace(u.href);return true;
     }
@@ -925,6 +925,7 @@ function open56(){
   function earned44(id){if((id==='u2-audience-analysis'||id==='u2-apa-references'||id==='u2-oral-citations')&&root.SL79?.earned(id))return true;if((id==='u1-transactional-communication'||id==='u1-communication-barriers')&&root.SL79?.earned(id))return true;
     if(voiceTitles[id])try{return JSON.parse(root.localStorage.getItem('voice-v2:'+id)||'{}').done===true}catch(e){return false}
     if(research60[id]){
+      if(research60[id].num==="2.6")try{if(JSON.parse(localStorage.getItem("slpreview:google26:v4")||"{}").earned)return true}catch(ignore){}
       try{var r60=JSON.parse(localStorage.getItem("sl:"+research60[id].num+":split:v1")||sessionStorage.getItem("slpreview:sl:"+research60[id].num+":split:v1")||"null");
         return !!(r60 && r60.finished && r60.answers && r60.answers[3]!=null && r60.answers[4]!=null && r60.notes && String(r60.notes.reflection||"").trim());
       }catch(e){return false;}
