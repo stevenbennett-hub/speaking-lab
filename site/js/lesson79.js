@@ -2979,7 +2979,19 @@ function status(id){
 }
 // Unit 6 code prefixes belong to the lesson, not its place in the list. Renumbering a lesson never changes its code.
 const codeIds={'u6-understanding-persuasion':'M6L03','u6-ethos-pathos-logos':'M6L04','u6-debatable-question':'M6L05','u6-claim-arguments':'M6L06','u6-evidence-map':'M6L07','u6-sound-reasoning':'M6L08','u6-fallacies-ads':'M6L09','u6-persuasive-slides':'M6L12','u6-counterargument':'M6L13','u6-persuasive-closing':'M6L14','u6-persuasive-rehearsal':'M6L15','u6-ad-social-pressure':'M6L10','u6-ad-ethical-persuasion':'M6L11'};
+const journalQuestions={"2.2":{"en":"What feedback helps a speaker improve?","es":"¿Qué retroalimentación ayuda a mejorar a un orador?"},"2.9":{"en":"How can a thesis guide the audience through a speech?","es":"¿Cómo puede una tesis orientar al público durante un discurso?"},"2.10":{"en":"Why do you need different notes for planning and speaking?","es":"¿Por qué necesitas notas distintas para preparar y exponer?"},"2.11":{"en":"What makes evidence useful to a listener?","es":"¿Qué hace útil la evidencia para el público?"}};
+function m2Check(s,questions){
+ const peers=[];
+ for(const [i,v] of (s.journal||[]).entries()){
+  const kind=i===0?'question':'response';
+  const result=w.SLWriting.check(v,{kind,peers,prompts:questions,hints:questions});
+  if(!result.ok)return {i,kind,reason:result.reason};
+  peers.push(v);
+ }
+ return peers.length===4?null:{i:0,kind:'question',reason:'blank'};
+}
 function generate(c,s){
+ if(journalQuestions[c.num]&&(!s.journalReady||!w.SLWriting||m2Check(s,[])))return false;
  if(total(s)!==2||!valid(s.text)||c.cases&&(!s.tried||!c.cases.every(n=>s.cases?.[n])))return false;
  const [m,n]=c.num.split('.');
  s.right=c.qs.filter((q,i)=>q[2]===s.a[i]).length;
@@ -3384,7 +3396,7 @@ function render(root,L,o,i,cards,finish){
  s.atEnd=true;save(id,s);
  card.className='lr-card final79';card.replaceChildren();
  const title=add(card,'h2',t('Quick Check and reflection','Comprobación y reflexión'),'lr-h2');title.id='lr-h';title.tabIndex=-1;
- add(card,'p',t('Answer both questions and write a short reflection. Submit your code and reflection in Canvas for full practice credit, even if you miss both questions.','Responde las dos preguntas y escribe una reflexión breve. Entrega el código y la reflexión en Canvas para recibir todo el crédito de práctica aunque falles ambas preguntas.'));
+ add(card,'p',journalQuestions[c.num]?t('Answer both questions, then share and write three responses. Your score does not reduce practice credit.','Responde las dos preguntas. Después comparte y escribe tres respuestas. Tu puntuación no reduce el crédito por practicar.'):t('Answer both questions and write a short reflection. Submit your code and reflection in Canvas for full practice credit, even if you miss both questions.','Responde las dos preguntas y escribe una reflexión breve. Entrega el código y la reflexión en Canvas para recibir todo el crédito de práctica aunque falles ambas preguntas.'));
  if(!s.code&&earned(id)){add(card,'p',t('Your earlier completion still counts. You can use this version for practice.','Tu trabajo anterior sigue contando. Puedes usar esta versión para practicar.'));
   const prior=w.SLCardChecks.summary(id,c.prior);
   const priorCode=w.SLCardChecks.code(id,prior);
@@ -3432,6 +3444,48 @@ function render(root,L,o,i,cards,finish){
     add(message,'p',t('You answered both questions. Now use your evidence to reflect.','Respondiste las dos preguntas. Ahora reflexiona con tus pruebas.'));
   }
   if(c.cases)add(area,'small',t('JOURNAL · ','DIARIO · ')+c.num);
+  if(journalQuestions[c.num]){
+    const eq=journalQuestions[c.num];
+    const solo=!!s.independent;
+    add(area,'h3',t('Share and reflect','Comparte y reflexiona'));
+    add(area,'p',t(eq.en,eq.es));
+    button(area,solo?t('Work with a partner','Trabajar en pareja'):t('Working on your own?','¿Trabajas por tu cuenta?'),()=>{s[solo?'soloDraft':'pairDraft']=s.journal;s.independent=!solo;s.journal=s[solo?'pairDraft':'soloDraft']||['','','',''];s.journalReady=false;save(id,s);paint()});
+    add(area,'p',solo?t('Say your answer with an example. Take the listener’s role and ask yourself a follow-up. Check your example and answer again.','Responde en voz alta con un ejemplo. Adopta el papel de oyente y hazte otra pregunta. Revisa tu ejemplo y responde de nuevo.'):t('A answers with an example. B asks which detail makes it clearer. A explains. Switch roles and ask your own question. Leave out names.','A responde con un ejemplo. B pregunta qué detalle lo aclara. A explica. Cambien de papel y hagan su propia pregunta. Omitan los nombres.'));
+    add(area,'p',t('Write in any language. Use your own words.','Escribe en cualquier idioma. Usa tus propias palabras.'));
+    const prompts=[t('What follow-up question did you ask?','¿Qué pregunta de seguimiento hiciste?'),solo?t('What did you notice when you checked your example?','¿Qué notaste al revisar tu ejemplo?'):t('What did you learn from your partner?','¿Qué aprendiste de tu pareja?'),t('How did your thinking change or stay the same? Why?','¿Cómo cambió o se mantuvo tu opinión? ¿Por qué?'),t(eq.en,eq.es)];
+    const starts=[t('Which detail…?','¿Qué detalle…?'),t('I noticed…','Noté que…'),t('At first I thought…','Al principio pensaba…'),t('My example shows…','Mi ejemplo muestra…')];
+    if(!s.journal){s.journal=['','','',''];s.previousJournal=s.text||''}
+    if(s.previousJournal)add(area,'p',t('Earlier writing · ','Texto anterior · ')+s.previousJournal);
+    const fields=prompts.map((p,i)=>{
+      const lab=add(area,'label',p);lab.htmlFor='m2answer'+i;
+      const a=add(area,'textarea');a.id=lab.htmlFor;a.rows=2;a.value=s.journal[i];a.dir='auto';a.placeholder=starts[i];a.style.width='100%';return a;
+    });
+    const state=add(area,'p');state.role='status';
+    const notify=add(area,'p');notify.role='status';
+    const submit=button(area,t('Get my Canvas code','Obtener mi código de Canvas'),()=>{
+      if(!generate(c,s))return;save(id,s);finish();paint('done');
+    },true);
+    submit.hidden=!!s.code;
+    const refresh=()=>{
+      const gap=w.SLWriting?m2Check(s,prompts.concat(starts)):{i:0};
+      s.journalReady=!gap;submit.disabled=!!gap;
+      s.text=[solo?t('Independent','Individual'):t('Partner','En pareja'),...prompts.map((p,i)=>p+'\n'+s.journal[i])].join('\n\n');
+      state.textContent=gap?(gap.reason?prompts[gap.i]+' '+w.SLWriting.message(gap.reason,!!es,gap.kind):t('Reload to restore writing checks.','Vuelve a cargar la página para revisar tu texto.')):'';
+      notify.textContent=save(id,s)?'':t('Saving failed. Copy or download now.','No se guardó. Copia o descarga ahora.');
+    };
+    fields.forEach((a,i)=>a.oninput=()=>{s.journal[i]=a.value;refresh()});refresh();
+    const work=()=>[c.num,s.journalReady&&s.code?'':t('DRAFT','BORRADOR'),s.code||'',s.text,s.previousJournal||''].filter(Boolean).join('\n\n');
+    button(area,t('Copy work','Copiar trabajo'),async()=>{try{await navigator.clipboard.writeText(work());state.textContent=t('Copied','Copiado')}catch{const box=add(area,'textarea');box.value=work();box.readOnly=true;box.setAttribute('aria-label',t('Copy work','Copiar trabajo'));box.select()}});
+    button(area,t('Download','Descargar'),()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([work()],{type:'text/plain;charset=utf-8'}));a.download='Speaking-Lab-'+c.num+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+    if(s.code){
+      const result=add(area,'section','','result79');result.tabIndex=-1;
+      add(result,'code',s.code);add(result,'p',t('Paste your completed work and code into Canvas → Modules → Speaking Lab. Select Submit Assignment.','Pega tu trabajo completo y el código en Canvas → Módulos → Speaking Lab. Selecciona Entregar tarea.'));
+      button(result,t('Review this lesson','Repasar esta lección'),()=>{}).dataset.lrGo='0';
+      add(result,'a',t('My Modules →','Mis módulos →'),'btn primary').href='#/m1beta';
+      if(focus==='done')result.focus();
+    }
+    return;
+  }
   const label=add(area,'label',c.prompt[es]);label.htmlFor='journal79';
   add(area,'p',t('Write one or two sentences in your own words.','Escribe una o dos oraciones con tus propias palabras.'));
   if(c.cases){
