@@ -23,3 +23,12 @@ test("the course opens 2.7 from its own address and still knows the earlier work
   assert.match(l79, /if\(read14\(id\)\.done\)return true;/);
   assert.match(l79, /return !!read\(id\)\.code/);
 });
+test("2.7 shows KCUR's update line, teaches sentence case and keeps addresses out of Listen", () => {
+  assert.match(js, /Updated: May 23, 2025 at 4:10 PM CDT/);
+  assert.match(js, /capitalization\/sentence-case/);
+  assert.doesNotMatch(js, /Copy the headline as it appears/);
+  assert.equal((js.match(/class="url"(?! data-own)/g) || []).length, 0);
+});
+test("headings and buttons are refused in every 2.7 box; details from the source are not", () => {
+  assert.match(js, /reason:'detail27'/); assert.match(js, /BOOK\.page\(furniture\(\)\)/); assert.match(js, /pageLine\(s\[k\]\)/);
+});
