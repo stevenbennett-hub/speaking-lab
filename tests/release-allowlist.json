@@ -25,6 +25,7 @@
   "tests/planner-people.test.mjs",
   "tests/practice-attempt.test.mjs",
   "tests/repairs-r3.test.mjs",
+  "tests/lesson27.test.mjs",
   "tests/tools/learn-prod-filter.mjs",
   "tests/tools/learn-lib.mjs",
   "tests/browser/preview_rc9.py",
