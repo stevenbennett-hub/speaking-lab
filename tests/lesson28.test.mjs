@@ -25,3 +25,10 @@ test("the course opens 2.8 from its own address and still knows the earlier work
   assert.match(l79, /if\(read14\(id\)\.done\)return true;/);
   assert.match(l79, /return !!read\(id\)\.code/);
 });
+test("2.8 knows the written reference on card 2 and every page label", () => {
+  assert.match(js, /BOOK\.page\(seen,names,KCUR,'Echlin, G\. \(2024, April 6\)\./); assert.match(js, /BOOK\.page\(furniture\(\)\)/);
+});
+test("on card 8 the names of the clues are a real answer", () => {
+  assert.match(js, /const CLUES=new Set\('who why where when/);
+  assert.match(js, /if\(k==='heard'&&s\[k\]/);
+});
