@@ -168,7 +168,7 @@ function pitchCard(){
 
 }
 function flash(k,term,def,example){
- return '<details class=flash ontoggle="if(!this.open)this.querySelector(&quot;audio&quot;).pause()"><summary>'+introSpan(tr(term))+'</summary><p>'+introSpan(tr(def))+'</p><strong>'+tr(example).split(/(?<=\.) /).map(introSpan).join(' ')+'</strong>'+introControls(k,tr(term))+'</details>'
+ return '<details class=flash ontoggle="if(!this.open)this.querySelector(&quot;audio&quot;).pause()"><summary>'+introSpan(tr(term))+'</summary><p>'+introSpan(tr(def))+'</p><strong>'+tr(example).replace(/\. /g,'.\u0000').split('\u0000').map(introSpan).join(' ')+'</strong>'+introControls(k,tr(term))+'</details>'
 }
 function introBridge(text){return '<div><p>'+text.split('. ').map((v,i)=>introSpan(v+(i?'':'.'))).join(' ')+'</p>'+introControls(3,t('the explanation','la explicación'))+'</div>'}
 function introGoal(k,title,body){return '<section><h2>'+introSpan(title)+'</h2><p>'+introSpan(body)+'</p>'+introControls(k,title)+'</section>'}

@@ -123,7 +123,7 @@ $('main').innerHTML='<h1 tabindex=-1>'+t(titles[d.i])+'</h1>'+page()
 $('nav').innerHTML='<div class=row>'+(d.i?btn('← Back|← Atrás','d.i--;draw()')+btn('Overview|Inicio','d.i=0;draw()'):'')+'</div>'+btn(d.i===8?'Finish 2.1|Terminar 2.1':'Continue →|Continuar →','next()','primary')
 save();if(!top&&old){[...document.querySelectorAll('button')].find(b=>b.getAttribute('onclick')===old)?.focus({preventScroll:true})}if(top){$('h1').focus({preventScroll:true});scrollTo(0,0)}}
 // A copied card line is not an answer.
-const learn=x=>x.split(/\n|(?<=[.?!][”»]?)\s+/).forEach(y=>{y=y.trim();if(!/\p{L}/u.test(y))return;book.ask('page',y);book.page(y);for(const [,q] of y.matchAll(/[“«]([^”»]+)[”»]?/gu))if(q!==y)learn(q)})
+const learn=x=>x.replace(/([.?!][”»]?)\s+/g,'$1\n').split('\n').forEach(y=>{y=y.trim();if(!/\p{L}/u.test(y))return;book.ask('page',y);book.page(y);for(const [,q] of y.matchAll(/[“«]([^”»]+)[”»]?/gu))if(q!==y)learn(q)})
 {const was=d,start=began
  for(const es of [false,true]){
   d={es};for(const [k,[p,h]] of Object.entries(fields))book.ask(k,t(p),t(h))

@@ -41,7 +41,7 @@ function rowsFor(cards){
 }
 function challenge(c,kind,rows,l){
  const term=x=>x.term[l],ex=x=>x.model.example[l],t=(a,b)=>l==='es'?b:a;
- const hide=(s,x)=>s.replace(new RegExp('(?<![\\p{L}])'+term(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','giu'),'___');
+ const hide=(s,x)=>s.replace(new RegExp('(^|[^\\p{L}])'+term(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','giu'),'$1___');
  const pool=mix(unique(rows)).filter(x=>x.key!==c.key&&term(x).toLowerCase()!==term(c).toLowerCase());
  const others=[],used=new Set();
  for(const x of pool){

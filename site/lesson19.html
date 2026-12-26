@@ -103,7 +103,7 @@ const norm=x=>String(x||'').match(/\p{L}/u)
 const distinct=list=>list.every(valid)
 // A copied card line is not an answer. Four short phrases stay open on their own because a student could honestly write them.
 const OPEN=/^(Giving credit|Still name the source|Dar crédito|Cita la fuente)\.?$/
-const learn=x=>x.replaceAll('&amp;','&').replaceAll('&quot;','"').replace(/^✓\s*/, '').split(/(?<=[.?!][”»]?)\s+/).forEach(y=>{if(/\p{L}/u.test(y))OPEN.test(y.trim())?W_.line(y):(W_.ask('page',y),W_.page(y))})
+const learn=x=>x.replaceAll('&amp;','&').replaceAll('&quot;','"').replace(/^✓\s*/, '').replace(/([.?!][”»]?)\s+/g,'$1\u0000').split('\u0000').forEach(y=>{if(/\p{L}/u.test(y))OPEN.test(y.trim())?W_.line(y):(W_.ask('page',y),W_.page(y))})
 {const was=[es,step,s]
  for(es of [false,true]){learn(t('Write in any language.','Escribe en cualquier idioma.'));titles.forEach(x=>learn(t(...x)))
   for(const solo of [false,true])for(const n of [0,1,2]){s={solo,scope:n,goal:n,fact:n,ai:n,a:n,b:n,open0:true,open1:true,open2:true,open3:true}

@@ -38,7 +38,7 @@
   /** “At first I thought… Now…” → starter pieces. “Use an example.” → a prompt sentence. */
   function parse(hint) {
     const starters = [], prompts = [];
-    for (const part of String(hint ?? '').replace(/<[^>]+>/g, ' ').split(/(?<=[.?!])\s+(?=\S)/u)) {
+    for (const part of String(hint ?? '').replace(/<[^>]+>/g, ' ').replace(/([.?!])\s+(?=\S)/gu, '$1\u0000').split('\u0000')) {
       if (/…|\.\.\.|_{2,}/.test(part)) {
         const pieces = part.split(/…|\.\.\.|_{2,}/).map(tokens).filter(x => x.length);
         if (pieces.length) starters.push(pieces);
@@ -208,6 +208,8 @@
       }
       return false;
     }
+    // Buttons and labels most lessons share. None of them is a student's own idea.
+    page('Speak Up|Speaking Lab|Module 1 · Speech|Módulo 1 · Oratoria|My Modules|Mis módulos|English|Español|Light|Claro|Dark|Oscuro|Listen|Escuchar|Listen to this step|Escuchar este paso|Stop|Detener|Copy|Copiar|Copy my work|Copiar mi trabajo|Copy my draft|Copiar mi borrador|Copy all my work|Copiar todo mi trabajo|Copy code and reflection|Copiar código y reflexión|Download|Descargar|Back|Atrás|Back to course|Volver al curso|Overview|Inicio|Lesson overview|Inicio de la lección|Resumen de la lección|Continue|Continuar|Next|Siguiente|Let’s get started|Empecemos|Start over|Volver a empezar|Clear and start over|Borrar y empezar|Keep my work|Conservar mi trabajo|Saved on this device|Guardado aquí|Guardado en este dispositivo|Before you continue|Antes de continuar|Flip card|Voltear tarjeta|Finish lesson|Terminar la lección|Lesson complete|Lección completada|Choose your goal|Elige tu meta|Choose the goal|Elige la meta|Choose today’s goal|Elige la meta de hoy|Check your choice|Revisa tu respuesta|Journal|Diario|Rehearse|Ensayar|Share|Compartir|Finish 2.1|Terminar 2.1|See Jordan’s side|Mira lo que piensa Jordan'.split('|'));
     const borrowed = x => { const all = bare(x); return !!all && Object.values(hints).some(set => [...set].some(h => parse(h).starters.some(s => { const y = s.flat(); return y.join(' ') === all && !y.every(z => ASKS.has(z)); }))); };
     return {
       ask(k, title, hint) { add(prompts, k, title); add(hints, k, hint); },
