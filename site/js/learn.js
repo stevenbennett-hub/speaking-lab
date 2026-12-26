@@ -5750,6 +5750,28 @@ function mount(ex){
  ready.append(make('h2','',tx('I’m ready when…','Puedo avanzar cuando…')),list);
  const items=criteria?[...criteria.querySelectorAll('li')].map(x=>x.textContent):data.r[lang];
  items.forEach(line=>list.append(make('li','',line)));
+ if(moduleQuestions[n]){
+  const checks={
+   '2.2':[['Name one change the speaker can try','Proponer un cambio que pueda probar quien habla'],['Give the speech a grade','Calificar el discurso'],0,['A useful comment gives the speaker a next step.','Un comentario útil le da a quien habla un próximo paso.']],
+   '2.9':[['List every detail in my notes','Enumerar todos los detalles de mis apuntes'],['Connect my main points to one thesis','Relacionar mis puntos principales con una tesis'],1,['A thesis tells listeners how the points fit together.','La tesis muestra al público cómo se relacionan los puntos.']],
+   '2.10':[['Turn a planned idea into speaking cues','Convertir una idea en palabras clave para hablar'],['Read my whole outline aloud','Leer todo mi esquema en voz alta'],0,['Short cues help you look up and speak to listeners.','Las palabras clave te ayudan a levantar la vista y hablar al público.']],
+   '2.11':[['Collect as many facts as possible','Reunir todos los datos posibles'],['Explain how evidence supports a point','Explicar cómo la evidencia respalda una idea'],1,['Listeners need to hear the connection between a fact and a point.','El público necesita entender cómo se relacionan el dato y la idea.']]
+  };
+  const check=checks[n], feedback=make('p','');feedback.setAttribute('role','status');
+  ready.append(make('h3','',tx('What will you practice?','¿Qué practicarás?')));
+  go.disabled=true;
+  const choices=check.slice(0,2).map((labels,i)=>{
+   const b=make('button','',tx(...labels));b.type='button';
+   b.style.cssText='display:block;text-align:left;background:transparent;color:inherit;border:1px solid currentColor;border-radius:12px;padding:.75rem;margin:.5rem 0;width:100%;font:inherit;cursor:pointer';
+   b.onclick=()=>{
+    choices.forEach(x=>{x.setAttribute('aria-pressed',String(x===b));x.style.fontWeight=x===b?'700':'400'});
+    go.disabled=i!==check[2];
+    feedback.textContent=(go.disabled?tx('Try again. ','Inténtalo de nuevo. '):tx('Yes. ','Así es. '))+tx(...check[3]);
+   };
+   ready.append(b);return b;
+  });
+  ready.append(feedback);
+ }
  sheet.append(ready,foot);foot.append(go);
  const addNote=(summary,contents)=>{
   let fold=make('details','notes78');fold.append(make('summary','',summary));contents.forEach(x=>fold.append(x));sheet.append(fold)
