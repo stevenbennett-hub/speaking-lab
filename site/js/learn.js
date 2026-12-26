@@ -5734,7 +5734,18 @@ function mount(ex){
  if(data.pic.startsWith('media/ad-detective/')){pic.style.setProperty('aspect-ratio','3/1','important');pic.style.setProperty('height','auto','important')}
  pic.classList.add('pic78');pic.loading='eager';sheet.append(pic);
  const criteria=locker&&host.querySelector('.criteria');
- pair.classList.add('pair78');sheet.append(ex,pair,ks);
+ pair.classList.add('pair78');sheet.append(ex);
+ // These course covers replace the original introduction, including its question.
+ const moduleQuestions={"2.2":{"en":"What feedback helps a speaker improve?","es":"¿Qué retroalimentación ayuda a mejorar a un orador?"},"2.9":{"en":"How can a thesis guide the audience through a speech?","es":"¿Cómo puede una tesis orientar al público durante un discurso?"},"2.10":{"en":"Why do you need different notes for planning and speaking?","es":"¿Por qué necesitas notas distintas para preparar y exponer?"},"2.11":{"en":"What makes evidence useful to a listener?","es":"¿Qué hace útil la evidencia para el público?"}};
+ if(moduleQuestions[n]){
+   const question=make('section','m2-essential');
+   question.style.cssText='background:#48258a;color:#fff;border-radius:16px;padding:1rem 1.25rem;margin:1rem 0;overflow-wrap:anywhere';
+   const heading=make('h2','',tx('Essential question','Pregunta esencial'));
+   const prompt=make('p','',moduleQuestions[n][es?'es':'en']);
+   for(const part of [heading,prompt]){part.style.setProperty('color','#fff','important');part.style.margin='0.25rem 0';question.append(part)}
+   sheet.append(question);
+ }
+ sheet.append(pair,ks);
  const ready=make('div','ready78'),list=make('ul','');
  ready.append(make('h2','',tx('I’m ready when…','Puedo avanzar cuando…')),list);
  const items=criteria?[...criteria.querySelectorAll('li')].map(x=>x.textContent):data.r[lang];
