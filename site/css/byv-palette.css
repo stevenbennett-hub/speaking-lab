@@ -1,0 +1,26 @@
+/* BuildYourVoice.org homepage c25c6cd. Shared across all six modules.
+   Keep component feedback, content illustrations and accessibility overrides separate. */
+:root {
+  --byv-base: #f4f3ff;
+  --byv-panel: white;
+  --byv-line: #dfdfef;
+  --byv-ink: #101342;
+  --byv-soft: #474962;
+  --byv-accent: #6920c9;
+  --byv-blue: #155be6;
+  --byv-purple: #8611e7;
+  --byv-gold: #ac6200;
+  --byv-button: #8019df;
+}
+:root[data-theme="dark"], :root.night, body.night, body.dark {
+  --byv-base: #090a19;
+  --byv-panel: #15172d;
+  --byv-line: #393c59;
+  --byv-ink: #fafaff;
+  --byv-soft: #cccee4;
+  --byv-accent: #d39aff;
+  --byv-blue: #489aff;
+  --byv-purple: #ac53ff;
+  --byv-gold: #ffbf32;
+  --byv-button: #8019df;
+}

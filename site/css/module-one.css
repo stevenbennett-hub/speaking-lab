@@ -1,12 +1,13 @@
+@import url("./byv-palette.css");
 /* Module 1. Same colors in the course shell, independent lessons and practice. */
 :root{
- --m1-ink:#201d38;--m1-muted:#55516d;--m1-accent:#5031b5;--m1-teal:#12645c;
- --m1-line:#dad7e9;--m1-panel:#fff;--m1-soft:#f6f5fc;--m1-learn:#f0eefc;--m1-speak:#e1f3ee;
+ --m1-ink: var(--byv-ink);--m1-muted: var(--byv-soft);--m1-accent: var(--byv-accent);--m1-teal:#12645c;
+ --m1-line: var(--byv-line);--m1-panel: var(--byv-panel);--m1-soft:#f6f5fc;--m1-learn:#f0eefc;--m1-speak:#e1f3ee;
  --m1-learn-ink:#1c1937;--m1-speak-ink:#1b4642;
 }
 :root[data-theme=dark],body.night,body.dark{
- --m1-ink:#f5f3ff;--m1-muted:#cdc9e1;--m1-accent:#c8baff;--m1-teal:#98e1d7;
- --m1-line:#4e496b;--m1-panel:#222038;--m1-soft:#2a2743;--m1-learn:#322c50;--m1-speak:#183f3d;
+ --m1-ink: var(--byv-ink);--m1-muted: var(--byv-soft);--m1-accent: var(--byv-accent);--m1-teal:#98e1d7;
+ --m1-line: var(--byv-line);--m1-panel: var(--byv-panel);--m1-soft:#2a2743;--m1-learn:#322c50;--m1-speak:#183f3d;
  --m1-learn-ink:#f3efff;--m1-speak-ink:#e2faf4
 }
 /* Keep the entire lesson title clickable and the numbers aligned. */
@@ -146,3 +147,20 @@ body .cover78 img.pic78[src*="maya-presents"],body img[src*="maya-presents-"]{
   max-height:none!important;object-fit:cover!important;
 }
 @media(max-width:620px){body .cover78 img.pic78[src*="maya-presents"],body img[src*="maya-presents-"]{aspect-ratio:auto!important}}
+
+/* The early independent lessons use main or article instead of .lr-card. */
+body:is(.m1-sheet,.m1-locker) {
+  background-color: var(--byv-base);
+  color: var(--byv-ink);
+}
+body.m1-sheet main, body.m1-locker article {
+  background-color: var(--byv-panel);
+  color: var(--byv-ink);
+  border-color: var(--byv-line);
+}
+body.m1-sheet :is(button:not(.good,.bad,.on,.primary,[aria-pressed=true],:disabled),textarea,select,input,details):not(:hover,:focus-visible) {
+  background-color: var(--byv-panel);
+  color: var(--byv-ink);
+  border-color: var(--byv-line);
+}
+body.m1-sheet :is(button.primary,button.on:not(.good,.bad),#nextLink:not([hidden])) { background:var(--byv-button); color:white; }

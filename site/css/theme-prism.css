@@ -1,3 +1,4 @@
+@import url("./byv-palette.css");
 /* Theme (Dec 11, 2026): Prism Light / Obsidian Dark. Styling only: loaded after app.css, it overrides
    color tokens, type, buttons, cards and the lesson progress bar. No layout order, artwork position, label, route or behavior
    changes; module identity colors (--m1…--m6, --u1…--u6) and the gold achievement color are kept. Removing this <link>
@@ -18,38 +19,38 @@
   --display: "SL Inter Display", "SL Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --body: "SL Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   /* classic page tokens */
-  --bg: #FBFAFE; --surface: #F3F0FA; --surface-2: #E9E4F5; --ink: #1B1730; --text: #2C2842; --muted: #5D5775; --line: #DDD7EC;
-  --accent: #5B3FD0; --accent-ink: #4A31B5; --accent-soft: #EFEBFC;
+  --bg: var(--byv-base); --surface: var(--byv-panel); --surface-2: #E9E4F5; --ink: var(--byv-ink); --text: var(--byv-ink); --muted: var(--byv-soft); --line: var(--byv-line);
+  --accent: var(--byv-accent); --accent-ink: var(--byv-accent); --accent-soft: #EFEBFC;
   /* application tokens */
-  --app-bg: #F6F4FB; --app-surface: #FFFFFF; --app-surface-2: #F3F0FA; --app-line: #E2DDF0; --app-ink: #1B1730; --app-text: #2C2842; --app-muted: #5D5775;
-  --app-teal: #5B3FD0; --app-teal-bg: #EFEBFC; --app-on-teal: #FFFFFF;
-  --app-header: #FFFFFF; --app-header-ink: #1B1730; --app-header-muted: #4E4868; --app-header-line: #E2DDF0;
-  --app-chip: #EFEBFA; --app-chip-on: #5B3FD0; --app-chip-on-ink: #FFFFFF; --app-track: #E6E1F3;
+  --app-bg: var(--byv-base); --app-surface: var(--byv-panel); --app-surface-2: #F3F0FA; --app-line: var(--byv-line); --app-ink: var(--byv-ink); --app-text: var(--byv-ink); --app-muted: var(--byv-soft);
+  --app-teal: var(--byv-accent); --app-teal-bg: #EFEBFC; --app-on-teal: #FFFFFF;
+  --app-header: var(--byv-panel); --app-header-ink: var(--byv-ink); --app-header-muted: var(--byv-soft); --app-header-line: var(--byv-line);
+  --app-chip: #EFEBFA; --app-chip-on: var(--byv-button); --app-chip-on-ink: white; --app-track: var(--byv-line);
   --sh-1: 0 1px 2px rgba(27, 23, 48, .04), 0 6px 20px rgba(76, 52, 170, .06); --sh-2: 0 14px 36px rgba(27, 23, 48, .12);
-  --focus: 3px solid #5B3FD0;
+  --focus: 3px solid var(--byv-accent);
   /* theme-only tokens */
-  --pz-btn: #5B3FD0; --pz-btn-hover: #4A31B5; --pz-btn-ink: #FFFFFF;
-  --pz-outline: #C9C0E4; --pz-outline-hover: #5B3FD0;
-  --pz-brand: #5B3FD0; --pz-nav-on: #F1EDFD; --pz-nav-hover: #F6F4FB;
-  --pz-page: linear-gradient(180deg, #FCFBFF 0, #F4F1FC 520px, #F6F4FB 100%);
-  --pz-bar: linear-gradient(90deg, #8268EE, #5B3FD0);
+  --pz-btn: var(--byv-button); --pz-btn-hover: #4A31B5; --pz-btn-ink: #FFFFFF;
+  --pz-outline: #C9C0E4; --pz-outline-hover: var(--byv-accent);
+  --pz-brand: var(--byv-accent); --pz-nav-on: #F1EDFD; --pz-nav-hover: var(--byv-base);
+  --pz-page: var(--byv-base);
+  --pz-bar: linear-gradient(90deg, var(--byv-purple), var(--byv-accent));
 }
 
 /* ---------- Obsidian Dark ---------- */
 :root[data-theme="dark"] {
-  --bg: #111114; --surface: #1B1B21; --surface-2: #24242C; --ink: #F2F0F7; --text: #DCD9E4; --muted: #A9A5B6; --line: #2F2F38;
-  --accent: #B9A6FF; --accent-ink: #C7B8FF; --accent-soft: #2A2440;
-  --app-bg: #111114; --app-surface: #1B1B21; --app-surface-2: #222229; --app-line: #2F2F38; --app-ink: #F2F0F7; --app-text: #DCD9E4; --app-muted: #A9A5B6;
-  --app-teal: #B9A6FF; --app-teal-bg: #2A2440; --app-on-teal: #15121F;
-  --app-header: #0C0C0F; --app-header-ink: #F2F0F7; --app-header-muted: #B8B4C6; --app-header-line: #2A2A33;
-  --app-chip: #26262E; --app-chip-on: #B9A6FF; --app-chip-on-ink: #15121F; --app-track: #2C2C35;
+  --bg: var(--byv-base); --surface: var(--byv-panel); --surface-2: #24242C; --ink: var(--byv-ink); --text: var(--byv-ink); --muted: var(--byv-soft); --line: var(--byv-line);
+  --accent: var(--byv-accent); --accent-ink: var(--byv-accent); --accent-soft: #2A2440;
+  --app-bg: var(--byv-base); --app-surface: var(--byv-panel); --app-surface-2: #222229; --app-line: var(--byv-line); --app-ink: var(--byv-ink); --app-text: var(--byv-ink); --app-muted: var(--byv-soft);
+  --app-teal: var(--byv-accent); --app-teal-bg: #2A2440; --app-on-teal: #15121F;
+  --app-header: var(--byv-panel); --app-header-ink: var(--byv-ink); --app-header-muted: var(--byv-soft); --app-header-line: var(--byv-line);
+  --app-chip: #26262E; --app-chip-on: var(--byv-button); --app-chip-on-ink: white; --app-track: var(--byv-line);
   --sh-1: 0 1px 2px rgba(0, 0, 0, .35); --sh-2: 0 14px 40px rgba(0, 0, 0, .5);
-  --focus: 3px solid #B9A6FF;
-  --pz-btn: #6347D6; --pz-btn-hover: #5539C4; --pz-btn-ink: #FFFFFF;
-  --pz-outline: #44444F; --pz-outline-hover: #B9A6FF;
-  --pz-brand: #B9A6FF; --pz-nav-on: #1F1D2A; --pz-nav-hover: #18181E;
-  --pz-page: radial-gradient(1100px 420px at 50% -180px, rgba(122, 92, 240, .09), transparent 70%), #111114;
-  --pz-bar: linear-gradient(90deg, #8E74F5, #B9A6FF);
+  --focus: 3px solid var(--byv-accent);
+  --pz-btn: var(--byv-button); --pz-btn-hover: #5539C4; --pz-btn-ink: #FFFFFF;
+  --pz-outline: #44444F; --pz-outline-hover: var(--byv-accent);
+  --pz-brand: var(--byv-accent); --pz-nav-on: #1F1D2A; --pz-nav-hover: var(--byv-base);
+  --pz-page: var(--byv-base);
+  --pz-bar: linear-gradient(90deg, var(--byv-purple), var(--byv-accent));
 }
 /* the Learning Support Manager's higher-contrast option keeps working over the theme */
 :root[data-ls-contrast] { --app-muted: var(--app-ink); --app-line: #6A6385; --pz-outline: #6A6385; }
@@ -101,3 +102,12 @@ a.prefbtn[aria-current] { outline: 2px solid var(--app-teal); }
 .sl2 .res-q:hover, :root[data-theme="dark"] .sl2 .res-q:hover { background: var(--app-surface-2); border-color: var(--app-teal); }
 .sl2 .res-q:focus-visible { border-color: var(--app-teal); }
 .res-q-ic { background: var(--app-teal-bg); color: var(--app-teal); }
+
+/* Practice panels share the lesson palette. Keep feedback and higher-contrast settings. */
+:root .spv, :root[data-theme="dark"] .spv {
+  --spv-card: var(--byv-panel);
+  --spv-ink: var(--byv-ink);
+  --spv-line: var(--app-line);
+  --spv-muted: var(--app-muted);
+  --spv-violet: var(--byv-accent);
+}
