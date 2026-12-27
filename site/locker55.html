@@ -53,6 +53,25 @@ function update(o){Object.assign(st,o);save();draw()}
 lesson.onclick=()=>{mode=false;draw()};arena.onclick=()=>{mode=true;draw()};language.onclick=()=>{lang=1-lang;update({lang})}
 const bank=[[], [], [{"kind": "mc", "prompt": ["What is a connotation?", "¿Qué es una connotación?"], "options": [["a", "An association linked to a word or sign.", "Asociación vinculada a una palabra o signo."], ["b", "A conventional literal meaning.", "Significado literal convencional."], ["c", "Circumstances that help shape interpretation.", "Circunstancias que influyen en la interpretación."]], "best": "a", "feedback": ["A connotation is an association linked to a word or sign. A denotation is the conventional literal meaning.", "Una connotación es una asociación vinculada a una palabra o un signo. Una denotación es el significado literal convencional."]}, {"kind": "mc", "prompt": ["A partner says your slides should be “simple.” Which reply clarifies instead of assuming?", "Tu pareja dice que tus diapositivas deben ser «sencillas». ¿Qué respuesta aclara en lugar de suponer?"], "options": [["a", "“Do you mean fewer words on each slide, or fewer slides?”", "«¿Quieres decir menos palabras en cada diapositiva o menos diapositivas?»"], ["b", "“Simple means no pictures. Everyone knows that.”", "«Sencillas quiere decir sin imágenes. Todo el mundo lo sabe»."], ["c", "“Okay,” and then guess what they meant.", "«Está bien», y luego adivinar lo que quiso decir."]], "best": "a", "feedback": ["A clarifying question names the word that could be understood differently and offers concrete meanings to choose from.", "Una pregunta aclaratoria señala la palabra que podría entenderse de otra manera y ofrece significados concretos para elegir."]}, {"prompt": ["Which line gives the denotation of “camera”?", "¿Qué frase expresa la denotación de «cámara»?"], "options": [["a", "A device for taking pictures.", "Un aparato para tomar fotos."], ["b", "A reminder of summer trips.", "Un recuerdo de viajes de verano."], ["c", "A way to feel creative.", "Una forma de sentirme creativo."]], "best": "a", "feedback": ["Denotation is the dictionary meaning.", "La denotación es el significado del diccionario."]}, {"prompt": ["Which introduction explains why an item matters?", "¿Qué presentación explica por qué importa un objeto?"], "options": [["a", "My bike has two silver wheels.", "Mi bicicleta tiene dos ruedas plateadas."], ["b", "My bike sits by the door.", "Mi bicicleta está junto a la puerta."], ["c", "My bike gives me independence.", "Mi bicicleta me da independencia."]], "best": "c", "feedback": ["Independence tells us what the bike represents.", "La independencia nos dice qué representa la bicicleta."]}, {"prompt": ["Two classmates choose a dog photo. What can you conclude?", "Dos estudiantes eligen una foto de un perro. ¿Qué puedes concluir?"], "options": [["a", "Both want to work with animals.", "Ambos quieren trabajar con animales."], ["b", "Their reasons may be different.", "Sus motivos pueden ser diferentes."], ["c", "Both have dogs at home.", "Ambos tienen perros en casa."]], "best": "b", "feedback": ["The same symbol can carry different meanings.", "Un símbolo puede tener varios significados."]}]];
 const params55=new URLSearchParams(location.search);
+// The locker has no local theme switch. Follow its course without changing student work.
+(function syncLockerPalette(){
+  let host;
+  try { if (parent !== window) host = parent.document.documentElement; } catch (_) {}
+  function paintLocker(){
+    let mode = host ? host.dataset.theme || 'light' : '';
+    if (!mode && params55.has('dark')) mode = params55.get('dark') === '1' ? 'dark' : 'light';
+    if (!mode) try { mode = localStorage.getItem('speakup-theme'); } catch (_) {}
+    document.body.classList.toggle('dark', mode ? mode === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  paintLocker();
+  if (host) {
+    const watch = new MutationObserver(paintLocker);
+    const start = () => { paintLocker(); watch.observe(host,{attributes:true,attributeFilter:['data-theme']}); };
+    start();
+    window.addEventListener('pagehide', () => watch.disconnect());
+    window.addEventListener('pageshow', start);
+  }
+})();
 lang=st.lang=params55.get('lang')==='es'?1:0;
 mode=params55.has('practice');
 function sync55(){

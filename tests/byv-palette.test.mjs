@@ -47,6 +47,7 @@ test('The six modules use the shared Build Your Voice palette', () => {
   }
   for(const path of frames){
     const html=read(path);
+    if (path==='locker55.html') assert.ok(html.includes('syncLockerPalette'));
     if(html.includes('css/module-one.css')) {
       assert.match(html,/<body class="m1-sheet/,path);
     } else {

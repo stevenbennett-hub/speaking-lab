@@ -153,14 +153,26 @@ body:is(.m1-sheet,.m1-locker) {
   background-color: var(--byv-base);
   color: var(--byv-ink);
 }
-body.m1-sheet main, body.m1-locker article {
+body.m1-voice main, body.m1-locker article {
   background-color: var(--byv-panel);
   color: var(--byv-ink);
   border-color: var(--byv-line);
 }
-body.m1-sheet :is(button:not(.good,.bad,.on,.primary,[aria-pressed=true],:disabled),textarea,select,input,details):not(:hover,:focus-visible) {
+body.m1-sheet :is(button:not(.good,.bad,.on,.pick,.primary,[aria-pressed=true],:disabled),textarea,select,input,details):not(:hover,:focus-visible) {
   background-color: var(--byv-panel);
   color: var(--byv-ink);
   border-color: var(--byv-line);
 }
 body.m1-sheet :is(button.primary,button.on:not(.good,.bad),#nextLink:not([hidden])) { background:var(--byv-button); color:white; }
+
+body.m1-locker :is(#story53, #story53 aside, details.targets, textarea) {
+  color: var(--byv-ink);
+  background: var(--byv-panel);
+  border-color: var(--byv-line);
+  caret-color: currentColor;
+}
+body.m1-locker summary { color:var(--byv-accent); }
+body.m1-locker.dark summary:hover { background:var(--m1-soft); }
+body.m1-locker.dark .answers button:disabled:not(.good,.bad) {
+  background:var(--byv-panel); color:var(--byv-soft);
+}
